@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-01",
+  "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
+  "files": [
+    {
+      "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv",
+      "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv",
+      "source": "MARFY",
+      "type": "marfy_prehled",
+      "group": "EnerkomJBC_01",
+      "period": "2026-10",
+      "status": "current"
+    },
+    {
+      "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv",
+      "path": "DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv",
+      "source": "MARFY",
+      "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-10",
+      "status": "current"
+    },
+    {
+      "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv",
+      "path": "DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv",
+      "source": "MARFY",
+      "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "current"
+    },
+    {
+      "name": "edc_sdileni_sk-EnerkomJBC_01_2026-10.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-10.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-10",
+      "status": "current"
+    },
+    {
+      "name": "edc_sdileni_sk-EnerkomJBC_01_2026-11.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-11.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "current"
+    },
+    {
+      "name": "edc_vyroba_sk-EnerkomJBC_01_2026-10.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-10.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-10",
+      "status": "current"
+    },
+    {
+      "name": "edc_vyroba_sk-EnerkomJBC_01_2026-11.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-11.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "current"
+    },
+    {
+      "name": "edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "old",
+      "superseded_by": "edc_vyroba_sk-EnerkomJBC_01_2026-11.csv"
+    }
+  ]
+}
