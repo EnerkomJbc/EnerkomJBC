@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Sdílení ENERKOM Jablonecko, z.s.</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -369,6 +370,7 @@
                     <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/" target="_blank" rel="noopener noreferrer">⌂ Hlavní přehled – index</a>
                     <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/test.html" target="_blank" rel="noopener noreferrer">🧪 Testovací stránka</a>
                     <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
+                    <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
                     <a class="header-menu-item" role="menuitem" href="https://enerkom-jablonecko.org/" target="_blank" rel="noopener noreferrer">🌐 Web ENERKOM Jablonecko</a>
                     <a class="header-menu-item" role="menuitem" href="mailto:info@enerkom-jablonecko.org">✉ E-mail ENERKOM</a>
                     <button type="button" class="header-menu-item" id="headerEditGuidance" role="menuitem">▤ Pokyny pro úpravy</button>
@@ -2164,6 +2166,48 @@ historyStatus.textContent = 'Načítám seznam období…';
         return dataManifestPromise;
     }
 
+    async function downloadDataWebZip() {
+        const button = document.getElementById('headerDownloadDataZip');
+        if (!button || button.disabled) return;
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Připravuji ZIP…';
+        button.title = 'Stahujeme CSV soubory z GitHubu';
+        try {
+            if (typeof JSZip === 'undefined') throw new Error('Knihovna pro vytvoření ZIP není dostupná. Obnov stránku a zkus to znovu.');
+            const files = await loadDataManifest();
+            if (!files.length) throw new Error('Manifest neobsahuje žádné soubory.');
+            const zip = new JSZip();
+            const manifestResponse = await fetch(HISTORY_MANIFEST_URL + '?download=' + Date.now());
+            if (!manifestResponse.ok) throw new Error('Manifest se nepodařilo stáhnout (HTTP ' + manifestResponse.status + ').');
+            zip.file('DATA_WEB/manifest.json', await manifestResponse.text());
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                button.textContent = 'Stahuji ' + (i + 1) + '/' + files.length + '…';
+                const response = await fetch(HISTORY_DATA_BASE + file.path);
+                if (!response.ok) throw new Error('Soubor ' + file.name + ' se nepodařilo stáhnout (HTTP ' + response.status + ').');
+                zip.file(file.path, await response.blob());
+            }
+            button.textContent = 'Vytvářím ZIP…';
+            const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'DATA_WEB.zip';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+            button.title = 'Staženo ' + files.length + ' datových souborů.';
+        } catch (error) {
+            alert('Stažení DATA_WEB do ZIP se nezdařilo: ' + error.message);
+            button.title = error.message;
+        } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    }
+
     function uploadInfoDateRange(file) {
         const name = String(file.name || '');
         const exact = name.match(/za_obdobi_(\d{2})-(\d{2})-(\d{4})_(\d{2})-(\d{2})-(\d{4})/i);
@@ -2356,6 +2400,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
         document.getElementById('headerSourceData')?.addEventListener('click', () => { closeMenu(); document.getElementById('sourceDataOpen')?.click(); });
         document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeMenu(); openUploadInfo(); });
+        document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { closeMenu(); downloadDataWebZip(); });
         document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeMenu(); document.getElementById('editGuidanceOpen')?.click(); });
         document.addEventListener('click', event => { if (!event.target.closest('#headerMenuWrap')) closeMenu(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
