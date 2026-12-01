@@ -2159,9 +2159,9 @@ historyStatus.textContent = 'Načítám seznam období…';
 
     function uploadInfoDateRange(file) {
         const name = String(file.name || '');
-        const exact = name.match(/za_obdobi_(\\d{2})-(\\d{2})-(\\d{4})_(\\d{2})-(\\d{2})-(\\d{4})/i);
+        const exact = name.match(/za_obdobi_(\d{2})-(\d{2})-(\d{4})_(\d{2})-(\d{2})-(\d{4})/i);
         if (exact) return { from: new Date(+exact[3], +exact[2]-1, +exact[1]), to: new Date(+exact[6], +exact[5]-1, +exact[4]) };
-        const month = String(file.period || '').match(/^(\\d{4})-(\\d{2})$/) || name.match(/_(\\d{4})-(\\d{2})(?:_OLD_|\\.csv)/i);
+        const month = String(file.period || '').match(/^(\d{4})-(\d{2})$/) || name.match(/_(\d{4})-(\d{2})(?:_OLD_|\.csv)/i);
         if (month) return { from: new Date(+month[1], +month[2]-1, 1), to: new Date(+month[1], +month[2], 0) };
         return null;
     }
