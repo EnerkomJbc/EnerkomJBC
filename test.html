@@ -134,11 +134,20 @@ function renderConsumer(){let id=$('consumerPick').value||consumers[0]?.EAN_o;le
 function renderSource(){let id=$('sourcePick').value||sources[0]?.EAN_v;let data=rows.filter(r=>r.EAN_v===id).sort((a,b)=>+a.Priorita-+b.Priorita);let first=data[0];$('sourceDetail').innerHTML=first?'<div class="detail"><b>'+esc(first['Alias.1'])+'</b><div class="hint">'+esc(first['Člen.1'])+' · EAN '+esc(id)+' · '+data.length+' propojení</div></div>'+table(data.map(r=>({'Odběr':r.Alias,'Vlastník odběru':r['Člen'],'Priorita':r.Priorita,'Nastavené %':r['Procento sdílení'],'Skutečné %':r['Skutečné sdílení'],'Dlouhodobý průměr':r['Dlouhodobý průměr skutečného sdílení']})),[['Odběr','Odběr'],['Vlastník odběru','Vlastník odběru'],['Priorita','Priorita'],['Nastavené %','Nastavené %'],['Skutečné %','Skutečné %'],['Dlouhodobý průměr','Dlouhodobý průměr']]):'<p>Bez dat</p>'}
 function renderAll(){let q=$('allSearch').value.toLowerCase(),p=$('priorityFilter').value;let data=rows.filter(r=>(!p||r.Priorita===p)&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));$('allTable').innerHTML=table(data.map(r=>({'Odběr':r.Alias,'Výrobna':r['Alias.1'],'Priorita':r.Priorita,'Nastavené %':r['Procento sdílení'],'Skutečné %':r['Skutečné sdílení'],'Průměr':r['Dlouhodobý průměr skutečného sdílení']})),[['Odběr','Odběr'],['Výrobna','Výrobna'],['Priorita','Priorita'],['Nastavené %','Nastavené %'],['Skutečné %','Skutečné %'],['Průměr','Dlouhodobý průměr']])}
 const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
-const DATA_FILES=[{"name":"sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv"},{"name":"sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv"},{"name":"prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv","path":"DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv"}];
-let configRequest=0;
+const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
+let DATA_FILES=null, dataManifestPromise=null;
 function jsonp(action,params,done){
- if(action==='list'){done({ok:true,files:DATA_FILES.map(file=>({name:file.name,id:file.path}))});return;}
- let file=DATA_FILES.find(item=>item.path===params.id);
+ if(action==='list'){
+  if(Array.isArray(DATA_FILES)){done({ok:true,files:DATA_FILES.map(file=>({name:file.name,id:file.path}))});return;}
+  if(!dataManifestPromise)dataManifestPromise=fetch(DATA_MANIFEST_URL+'?v=51').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(manifest=>{
+   if(!manifest||!Array.isArray(manifest.files))throw Error('Manifest neobsahuje seznam souborů.');
+   DATA_FILES=manifest.files.filter(file=>file.status!=='old'&&file.name&&file.path).map(file=>({name:file.name,path:file.path}));
+   return DATA_FILES;
+  });
+  dataManifestPromise.then(files=>done({ok:true,files:files.map(file=>({name:file.name,id:file.path}))})).catch(err=>done({ok:false,error:'Seznam CSV na GitHubu se nepodařilo načíst: '+err.message}));
+  return;
+ }
+ let file=(DATA_FILES||[]).find(item=>item.path===params.id);
  if(!file){done({ok:false,error:'Soubor není v seznamu DATA_WEB.'});return;}
  fetch(DATA_BASE_URL+file.path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(content=>done({ok:true,content})).catch(err=>done({ok:false,error:'CSV z GitHubu se nepodařilo načíst: '+err.message}));
 }
