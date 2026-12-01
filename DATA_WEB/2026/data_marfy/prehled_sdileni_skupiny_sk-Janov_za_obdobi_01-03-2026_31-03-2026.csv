@@ -1,0 +1,4 @@
+﻿Datum od;Čas od;Datum do;Čas do;EANd;EANo;Množství sdílené energie (kWh);Cena za sdílenou energii (Kč);Aplikovaná marže za kwh;Marže za sdílenou energii (Kč);Cena celkem (Kč)
+01.03.2026;00:00:00;31.03.2026;23:45:00;FVE Janov_1132 (EANd 0382) (859182400409410382);odběr Stoupající_26 (859182400304423630);0.62;0.00;0.00;0.00;0.00
+01.03.2026;00:00:00;31.03.2026;23:45:00;FVE Janov_1132 (EANd 0382) (859182400409410382);odběr Janov_1132 DaFiNa (859182400402360967);8.97;0.00;0.00;0.00;0.00
+01.03.2026;00:00:00;31.03.2026;23:45:00;FVE Janov_1132 (EANd 0382) (859182400409410382);odběr Mlýnská_8 (859182400402472967);8.28;0.00;0.00;0.00;0.00
