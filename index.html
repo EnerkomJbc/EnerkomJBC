@@ -2197,6 +2197,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             document.body.appendChild(link);
             link.click();
             link.remove();
+            closeMenu();
             setTimeout(() => URL.revokeObjectURL(url), 30000);
             button.title = 'Staženo ' + files.length + ' datových souborů.';
         } catch (error) {
@@ -2400,7 +2401,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
         document.getElementById('headerSourceData')?.addEventListener('click', () => { closeMenu(); document.getElementById('sourceDataOpen')?.click(); });
         document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeMenu(); openUploadInfo(); });
-        document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { closeMenu(); downloadDataWebZip(); });
+        document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { downloadDataWebZip(); });
         document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeMenu(); document.getElementById('editGuidanceOpen')?.click(); });
         document.addEventListener('click', event => { if (!event.target.closest('#headerMenuWrap')) closeMenu(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
