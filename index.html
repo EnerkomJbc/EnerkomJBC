@@ -1500,7 +1500,7 @@ initAndRenderGeoMap = function() {
 
     // === CSV historie z adresáře DATA_WEB na GitHub Pages ===
     const HISTORY_DATA_BASE = 'https://enerkomjbc.github.io/EnerkomJBC/';
-    const HISTORY_FILES = [{"name":"sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv"},{"name":"sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv"},{"name":"prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv","path":"DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv"},{"name":"edc_sdileni_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-10.csv"},{"name":"edc_vyroba_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-10.csv"},{"name":"edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv","path":"DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv"},{"name":"edc_sdileni_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv","path":"DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv"},{"name":"edc_vyroba_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-11.csv"},{"name":"edc_sdileni_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-11.csv"}];
+    const HISTORY_FILES = [{"name":"prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv","path":"DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv"}];
     const historyModal = document.getElementById('historyModal');
     const historyStatus = document.getElementById('historyStatus');
     const historyList = document.getElementById('historyList');
@@ -1594,7 +1594,7 @@ initAndRenderGeoMap = function() {
     function openHistory() {
         historyModal.style.display = 'flex';
         historyList.innerHTML = '';
-        if (!HISTORY_API_URL.startsWith('https://script.google.com/macros/s/')) {
+        if (!HISTORY_FILES.length) {
             historyStatus.textContent = 'Historie zatím není nakonfigurovaná. Je potřeba nasadit přiložený Google Apps Script a vložit jeho URL do souboru HTML.';
             return;
         }
@@ -2093,7 +2093,7 @@ initAndRenderGeoMap = function() {
     }
 
     function loadLatestHistoryPeriod() {
-        if (!HISTORY_API_URL.startsWith('https://script.google.com/macros/s/')) {
+        if (!HISTORY_FILES.length) {
             document.getElementById('file-name').textContent = 'Automatické načítání historie není nakonfigurováno.';
             finishStartupProgressBranch(true);
             return;
