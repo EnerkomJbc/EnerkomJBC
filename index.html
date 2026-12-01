@@ -2091,7 +2091,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     }
 
     function loadLatestHistoryPeriod() {
-        if (!HISTORY_FILES.length) {
+        if (Array.isArray(HISTORY_FILES) && HISTORY_FILES.length === 0) {
             document.getElementById('file-name').textContent = 'Automatické načítání historie není nakonfigurováno.';
             finishStartupProgressBranch(true);
             return;
