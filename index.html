@@ -302,6 +302,18 @@
         .header-menu-item { display:flex; align-items:center; width:100%; gap:9px; padding:10px 11px; border:0; border-radius:6px; background:#fff; color:#355b36; text-align:left; font:inherit; font-size:13px; cursor:pointer; }
         .header-menu-item:hover { background:#f1f7f1; }
         .header-menu-item svg { width:17px; height:17px; flex:none; }
+        .upload-info-modal { display:none; position:fixed; inset:0; z-index:6100; background:rgba(15,23,42,.55); align-items:center; justify-content:center; padding:18px; }
+        .upload-info-dialog { width:min(1050px,100%); max-height:88vh; overflow:auto; background:#fff; border-radius:13px; box-shadow:0 18px 55px rgba(0,0,0,.28); padding:22px; }
+        .upload-info-dialog h2 { margin:0 0 7px; color:var(--brand-dark); font-size:22px; }
+        .upload-info-help { margin:0 0 14px; color:#64748b; font-size:13px; line-height:1.5; }
+        .upload-info-table-wrap { overflow:auto; max-height:62vh; border:1px solid #e2e8e2; border-radius:8px; }
+        .upload-info-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .upload-info-table th { position:sticky; top:0; z-index:1; background:#eef4ee; }
+        .upload-info-table td, .upload-info-table th { padding:9px 10px; border-bottom:1px solid #e5eae5; text-align:left; vertical-align:top; }
+        .upload-info-table td:first-child { overflow-wrap:anywhere; min-width:260px; }
+        .upload-info-status-old { color:#9a5b32; font-weight:700; }
+        .upload-info-status-current { color:#397044; font-weight:700; }
+        .upload-info-summary { margin:10px 0 0; color:#64748b; font-size:12px; }
         @media(max-width:700px) {
             .tables-section.compact .table-wrapper:nth-child(2) { max-height:var(--compact-table-height,420px); }
         }
@@ -338,9 +350,9 @@
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Dostupná období:&#10;• ENERKOM JBC 01 – 11 období&#10;• JANOV – 8 období&#10;• PALACKÉHO – 1 období" aria-label="Historie. Dostupná období: ENERKOM JBC 01 – 11 období, JANOV – 8 období, PALACKÉHO – 1 období.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 51" aria-label="Historie dat, verze aplikace 51.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                Historie
+                <span id="historyButtonLabel">Historie V51</span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -350,6 +362,7 @@
                 <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Další informace">☰</button>
                 <div class="header-menu-popover" id="headerMenuPopover" role="menu">
                     <button type="button" class="header-menu-item" id="headerSourceData" role="menuitem">ⓘ Zdroj dat</button>
+                    <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD</button>
                     <button type="button" class="header-menu-item" id="headerEditGuidance" role="menuitem">▤ Pokyny pro úpravy</button>
                     <a class="header-menu-item" id="headerTestPage" role="menuitem" href="test.html">🧪 Test – struktura sdílení</a>
                 </div>
@@ -718,6 +731,17 @@
     <p>Tyto CSV soubory následně využívá naše webová aplikace ENERKOM Jablonecko, která z nich vytváří přehledy a grafy sdílení elektrické energie.</p>
     <div class="source-note"><strong>Tok dat:</strong> EDC → MARFY – ECM System Solutions → CSV soubory → webový přehled ENERKOM Jablonecko.</div>
     <div class="source-note" style="margin-top:14px;"><strong>Registrujete nový výrobní zdroj FVE?</strong><p style="margin:6px 0 10px;">Připravili jsme samostatný obrazový návod, který krok za krokem ukazuje registraci účtu a přidání zdroje v portálu EDC.</p><a href="navod-registrace-edc.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:var(--brand-green);color:#fff;text-decoration:none;padding:10px 15px;border-radius:6px;font-weight:700;">Otevřít návod na registraci zdroje FVE na EDC ↗</a></div>
+  </div>
+</div>
+
+<div class="upload-info-modal" id="uploadInfoModal" role="dialog" aria-modal="true" aria-labelledby="uploadInfoTitle">
+  <div class="upload-info-dialog">
+    <button type="button" class="history-close" id="uploadInfoClose" aria-label="Zavřít">×</button>
+    <h2 id="uploadInfoTitle">InfoUPLOAD – přehled CSV souborů</h2>
+    <p class="upload-info-help">Seznam všech CSV evidovaných v datovém úložišti webu DATA_WEB. Platnost „od–do“ je převzata z názvu souboru, případně odvozena z měsíce exportu. Starší nahrazené soubory jsou označené jako OLD.</p>
+    <div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div>
+    <div class="upload-info-table-wrap" id="uploadInfoTableWrap" hidden></div>
+    <div id="uploadInfoSummary" class="upload-info-summary"></div>
   </div>
 </div>
 
@@ -1503,6 +1527,8 @@ initAndRenderGeoMap = function() {
     const HISTORY_MANIFEST_URL = HISTORY_DATA_BASE + 'DATA_WEB/manifest.json';
     let HISTORY_FILES = null;
     let historyManifestPromise = null;
+    let DATA_MANIFEST_FILES = null;
+    let dataManifestPromise = null;
     const historyModal = document.getElementById('historyModal');
     const historyStatus = document.getElementById('historyStatus');
     const historyList = document.getElementById('historyList');
@@ -2116,15 +2142,96 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
     }
 
+
+    function loadDataManifest() {
+        if (Array.isArray(DATA_MANIFEST_FILES)) return Promise.resolve(DATA_MANIFEST_FILES);
+        if (!dataManifestPromise) {
+            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=51')
+                .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+                .then(manifest => {
+                    if (!manifest || !Array.isArray(manifest.files)) throw new Error('Manifest neobsahuje seznam souborů.');
+                    DATA_MANIFEST_FILES = manifest.files.filter(file => file && file.path && file.name);
+                    return DATA_MANIFEST_FILES;
+                });
+        }
+        return dataManifestPromise;
+    }
+
+    function uploadInfoDateRange(file) {
+        const name = String(file.name || '');
+        const exact = name.match(/za_obdobi_(\\d{2})-(\\d{2})-(\\d{4})_(\\d{2})-(\\d{2})-(\\d{4})/i);
+        if (exact) return { from: new Date(+exact[3], +exact[2]-1, +exact[1]), to: new Date(+exact[6], +exact[5]-1, +exact[4]) };
+        const month = String(file.period || '').match(/^(\\d{4})-(\\d{2})$/) || name.match(/_(\\d{4})-(\\d{2})(?:_OLD_|\\.csv)/i);
+        if (month) return { from: new Date(+month[1], +month[2]-1, 1), to: new Date(+month[1], +month[2], 0) };
+        return null;
+    }
+
+    function uploadInfoDate(date) {
+        return date ? date.toLocaleDateString('cs-CZ') : '—';
+    }
+
+    function openUploadInfo() {
+        const modal = document.getElementById('uploadInfoModal');
+        const status = document.getElementById('uploadInfoStatus');
+        const wrap = document.getElementById('uploadInfoTableWrap');
+        const summary = document.getElementById('uploadInfoSummary');
+        modal.style.display = 'flex';
+        wrap.hidden = true;
+        wrap.innerHTML = '';
+        summary.textContent = '';
+        status.textContent = 'Načítám seznam CSV souborů z DATA_WEB…';
+        loadDataManifest().then(files => {
+            const sorted = files.slice().sort((a,b) => {
+                const source = String(a.source || '').localeCompare(String(b.source || ''), 'cs');
+                if (source) return source;
+                const period = String(b.period || '').localeCompare(String(a.period || ''));
+                return period || String(a.name).localeCompare(String(b.name), 'cs');
+            });
+            const rows = sorted.map(file => {
+                const range = uploadInfoDateRange(file);
+                const type = ({ marfy_prehled:'MARFY – přehled sdílení', marfy_sestava:'MARFY – sestava', edc_vyroba:'EDC – výroba', edc_sdileni:'EDC – sdílení' })[file.type] || file.type || 'CSV';
+                const state = file.status === 'old' ? 'OLD' : 'Aktuální';
+                const tr = document.createElement('tr');
+                [file.source || '—', type, file.group || '—', uploadInfoDate(range?.from), uploadInfoDate(range?.to), state, file.name].forEach((value, index) => {
+                    const td = document.createElement('td');
+                    td.textContent = value;
+                    if (index === 5) td.className = file.status === 'old' ? 'upload-info-status-old' : 'upload-info-status-current';
+                    tr.appendChild(td);
+                });
+                return tr;
+            });
+            const table = document.createElement('table');
+            table.className = 'upload-info-table';
+            const thead = document.createElement('thead');
+            const headRow = document.createElement('tr');
+            ['Zdroj','Typ souboru','Skupina','Platnost od','Platnost do','Stav','Název souboru'].forEach(label => {
+                const th = document.createElement('th'); th.textContent = label; headRow.appendChild(th);
+            });
+            thead.appendChild(headRow); table.appendChild(thead);
+            const tbody = document.createElement('tbody');
+            rows.forEach(row => tbody.appendChild(row));
+            table.appendChild(tbody);
+            wrap.appendChild(table);
+            wrap.hidden = false;
+            status.textContent = 'V datovém úložišti je evidováno CSV souborů: ' + files.length + '.';
+            summary.textContent = 'Zobrazeny jsou i starší verze označené OLD; ty se v běžném přehledu historie nepoužívají.';
+        }).catch(error => {
+            status.textContent = 'Seznam CSV se nepodařilo načíst: ' + error.message;
+        });
+    }
+
+    const uploadInfoModal = document.getElementById('uploadInfoModal');
+    document.getElementById('uploadInfoClose')?.addEventListener('click', () => { uploadInfoModal.style.display = 'none'; });
+    uploadInfoModal?.addEventListener('click', event => { if (event.target === uploadInfoModal) uploadInfoModal.style.display = 'none'; });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && uploadInfoModal) uploadInfoModal.style.display = 'none'; });
+
     function historyJsonp(action, params, onResult) {
         if (action === 'list') {
             if (Array.isArray(HISTORY_FILES)) { onResult({ ok: true, files: HISTORY_FILES.map(file => ({ name: file.name, id: file.path })) }); return; }
             if (!historyManifestPromise) {
-                historyManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=51')
-                    .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
-                    .then(manifest => {
-                        if (!manifest || !Array.isArray(manifest.files)) throw new Error('Manifest neobsahuje seznam souborů.');
-                        HISTORY_FILES = manifest.files
+                historyManifestPromise = loadDataManifest()
+                    .then(files => {
+                        HISTORY_FILES = files
                             .filter(file => file.type === 'marfy_prehled' && file.status !== 'old' && file.path && file.name)
                             .map(file => ({ name: file.name, path: file.path }));
                         return HISTORY_FILES;
@@ -2241,6 +2348,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             menuButton.setAttribute('aria-expanded', String(open));
         });
         document.getElementById('headerSourceData')?.addEventListener('click', () => { closeMenu(); document.getElementById('sourceDataOpen')?.click(); });
+        document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeMenu(); openUploadInfo(); });
         document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeMenu(); document.getElementById('editGuidanceOpen')?.click(); });
         document.addEventListener('click', event => { if (!event.target.closest('#headerMenuWrap')) closeMenu(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
