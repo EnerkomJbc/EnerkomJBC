@@ -680,7 +680,7 @@
         <p>Uživatel bude ručně nahrávat zdrojová CSV do Google Drive, do složky <strong>web_histori/upload</strong>. Zpracovaná provozní data budou ve složce <strong>web_histori/DATA_WEB</strong> a jejich kopie na GitHubu. Hlavní web má načítat připravená data z GitHubu, nikoliv z upload složky.</p>
         <ul>
           <li>Jsou čtyři typy zdrojových CSV: MARFY přehled, MARFY sestava, EDC výroba a EDC sdílení.</li>
-          <li>Struktura DATA_WEB: nejprve rok, v něm podsložky MARFY a EDC, dále měsíční data. Pro každý typ a měsíc se plánuje aktuální a předchozí verze OLD. Maximum je 48 CSV v podsložce MARFY a 48 v EDC za rok.</li>
+          <li>Struktura DATA_WEB: nejprve rok, potom složky <strong>data_marfy</strong> a <strong>data_edc</strong>. CSV leží přímo v těchto složkách bez měsíčních podsložek; období a starší kopie (_OLD_) se rozlišují v názvu souboru. Stejná cesta se používá na GitHubu i v cílovém úložišti Google Disku.</li>
           <li>Ruční tlačítko v administraci se má česky jmenovat <strong>ÚKLID DAT</strong>. Po spuštění má roztřídit a zkontrolovat upload, připravit náhled změn, po potvrzení aktualizovat DATA_WEB a GitHub a teprve po ověření úspěchu odstranit zpracované soubory z upload.</li>
           <li>Při chybě publikace se zdrojové soubory nesmí smazat. Mazání proběhne až po ověření výsledku.</li>
           <li>Aktuálnost se musí vyhodnocovat samostatně pro každý ze čtyř typů podle skutečných dat v CSV. MARFY a EDC mohou končit různými dny. Datum vytvoření souboru není automaticky datem aktuálnosti dat.</li>
@@ -1500,7 +1500,9 @@ initAndRenderGeoMap = function() {
 
     // === CSV historie z adresáře DATA_WEB na GitHub Pages ===
     const HISTORY_DATA_BASE = 'https://enerkomjbc.github.io/EnerkomJBC/';
-    const HISTORY_FILES = [{"name":"prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv","path":"DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv"}];
+    const HISTORY_MANIFEST_URL = HISTORY_DATA_BASE + 'DATA_WEB/manifest.json';
+    let HISTORY_FILES = null;
+    let historyManifestPromise = null;
     const historyModal = document.getElementById('historyModal');
     const historyStatus = document.getElementById('historyStatus');
     const historyList = document.getElementById('historyList');
@@ -1594,11 +1596,7 @@ initAndRenderGeoMap = function() {
     function openHistory() {
         historyModal.style.display = 'flex';
         historyList.innerHTML = '';
-        if (!HISTORY_FILES.length) {
-            historyStatus.textContent = 'Historie zatím není nakonfigurovaná. Je potřeba nasadit přiložený Google Apps Script a vložit jeho URL do souboru HTML.';
-            return;
-        }
-        historyStatus.textContent = 'Načítám seznam období…';
+historyStatus.textContent = 'Načítám seznam období…';
         historyJsonp('list', {}, data => {
             if (!data || !data.ok) { historyStatus.textContent = data?.error || 'Seznam období se nepodařilo načíst.'; return; }
             historyFilesCache = removeContainedHistoryExports(Array.isArray(data.files) ? data.files : [])
@@ -2120,10 +2118,23 @@ initAndRenderGeoMap = function() {
 
     function historyJsonp(action, params, onResult) {
         if (action === 'list') {
-            onResult({ ok: true, files: HISTORY_FILES.map(file => ({ name: file.name, id: file.path })) });
+            if (Array.isArray(HISTORY_FILES)) { onResult({ ok: true, files: HISTORY_FILES.map(file => ({ name: file.name, id: file.path })) }); return; }
+            if (!historyManifestPromise) {
+                historyManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=51')
+                    .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+                    .then(manifest => {
+                        if (!manifest || !Array.isArray(manifest.files)) throw new Error('Manifest neobsahuje seznam souborů.');
+                        HISTORY_FILES = manifest.files
+                            .filter(file => file.type === 'marfy_prehled' && file.status !== 'old' && file.path && file.name)
+                            .map(file => ({ name: file.name, path: file.path }));
+                        return HISTORY_FILES;
+                    });
+            }
+            historyManifestPromise.then(files => onResult({ ok: true, files: files.map(file => ({ name: file.name, id: file.path })) }))
+                .catch(error => onResult({ ok: false, error: 'Seznam CSV na GitHubu se nepodařilo načíst: ' + error.message }));
             return;
         }
-        const file = HISTORY_FILES.find(item => item.path === params.id);
+        const file = (HISTORY_FILES || []).find(item => item.path === params.id);
         if (!file) { onResult({ ok: false, error: 'Požadovaný CSV soubor není v seznamu DATA_WEB.' }); return; }
         fetch(HISTORY_DATA_BASE + file.path)
             .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.text(); })
