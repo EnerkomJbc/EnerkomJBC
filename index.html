@@ -596,25 +596,28 @@
         <h4>2. Čtyři druhy zdrojových dat</h4>
         <ul><li>MARFY – přehled sdílení (<strong>marfy_prehled</strong>)</li><li>MARFY – sestava skupiny (<strong>marfy_sestava</strong>)</li><li>EDC – výroba (<strong>edc_vyroba</strong>)</li><li>EDC – sdílení (<strong>edc_sdileni</strong>)</li></ul>
         <h4>3. Jak budou data uspořádána</h4>
-        <p>V <strong>DATA_WEB</strong> budou data rozdělena nejprve podle roku a potom podle zdroje a měsíce. Pro každý typ dat se bude uchovávat aktuální a předchozí verze označená <strong>OLD</strong>.</p>
+        <p>V <strong>DATA_WEB</strong> budou data rozdělena nejprve podle roku a potom podle zdroje. Uvnitř zdrojové složky budou všechny CSV přímo vedle sebe – bez podsložek pro měsíce, aktuální nebo OLD. Období a verze budou rozlišeny v názvu souboru.</p>
         <pre>DATA_WEB/
 └── 2026/
-      ├── MARFY/
-      │   └── měsíce – přehled a sestava
-      └── EDC/
-          └── měsíce – výroba a sdílení</pre>
-        <p>Pro jeden rok to znamená maximálně 48 CSV v MARFY a 48 CSV v EDC, tedy 96 souborů celkem.</p>
+    ├── data_marfy/
+    │   ├── marfy_prehled a marfy_sestava – všechny měsíce
+    │   └── starší verze označené v názvu _OLD
+    └── data_edc/
+        ├── edc_vyroba a edc_sdileni – všechny měsíce
+        └── starší verze označené v názvu _OLD</pre>
+        <p>Stejná struktura a názvy souborů budou na Google Disku i GitHubu. Počet CSV není pevně omezen na 48; závisí na počtu období a uložených verzí.</p>
         <h4>4. Jak bude probíhat úklid dat</h4>
-        <p>Úklid se bude spouštět ručně tlačítkem <strong>ÚKLID DAT</strong> v administraci webovky. Projde soubory v upload, rozpozná jejich typ a období, zkontroluje obsah, porovná jej s uloženými daty a připraví aktuální a předchozí verze.</p>
-        <p>Před změnami ukáže přehled výsledků a souborů určených k odstranění. Po potvrzení aktualizuje DATA_WEB a jeho kopii na GitHubu. Soubory z upload smaže až po ověření, že publikace proběhla správně. Při chybě zůstanou původní soubory zachovány.</p>
+        <p>Nové soubory ENERKOM nahraje do složky <strong>upload</strong>. Úklid rozpozná zdroj a typ, určí skupinu a období podle názvu i obsahu CSV, zkontroluje data a porovná je s již uloženými soubory. Před změnami ukáže přehled nových, nahrazovaných, duplicitních a případně chybných souborů.</p>
+        <p>Po potvrzení uloží připravené soubory do příslušné složky DATA_WEB na Google Disku a do stejné cesty na GitHubu. Starší verze zůstanou ve stejné složce s označením _OLD v názvu. Upload se vyprázdní až po ověření obou kopií a načítání webem; při chybě zůstanou původní soubory zachovány.</p>
         <h4>5. Aktuálnost dat</h4>
-        <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto bude zjišťovat samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV, nikoliv pouze podle data vytvoření souboru. Webovka bude zobrazovat, do jakého data má každý zdroj data.</p>
+        <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto zjišťuje samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV, nikoliv pouze podle data vytvoření souboru. U EDC exportů se kontroluje také rozsah dat a typ sloupců.</p>
         <h4>6. Odkud bude čerpat webovka</h4>
-        <p>Google Disk bude sloužit k nahrávání a přípravě dat. GitHub bude obsahovat zveřejněnou kopii připravených dat a webovka bude načítat data odtud. ENERKOM nebude muset soubory ručně upravovat ani nahrávat na GitHub.</p>
-        <p><strong>Stav záměru:</strong> Toto je plánovaná koncepce. Automatický úklid, správa složek, synchronizace dat na GitHub a nové načítání webovkou zatím nejsou implementovány. Budou realizovány a ověřeny v dalších verzích.</p>
+        <p>Google Disk slouží k nahrávání a přípravě dat. GitHub obsahuje zveřejněnou kopii připravených CSV ve stejné adresářové struktuře. Webovka načítá soubory přímo z GitHub Pages podle seznamu souborů (manifestu); nespoléhá na automatický výpis obsahu adresáře.</p>
+        <p><strong>Stav záměru:</strong> Struktura DATA_WEB na GitHubu a načítání MARFY CSV z ní jsou zaváděny ve verzi 51. Google Disk zatím není propojen s ChatGPT, proto jeho složky a synchronizaci nelze dokončit. Automatický úklid a bezpečné mazání upload budou doplněny až po ověření celého postupu.</p>
       </div>
     </section>
     <ol class="version-history">
+      <li><span class="version-number">Verze 51</span><span>Nová struktura DATA_WEB podle roku a zdroje; uložení CSV na GitHubu a přechod načítání historie na GitHub Pages.</span></li>
       <li><span class="version-number">Verze 50</span><span>Optimalizace hlavní stránky: sbalitelné přehledy zdrojů a odběrných míst a souhrnného grafu s tabulkou; nové rozbalovací menu v hlavičce pro otevření oken Zdroj dat a Pokyny pro úpravy.</span></li>
       <li><span class="version-number">Verze 49</span><span>Doplnění koncepce ukládání a přípravy dat MARFY a EDC; podsekce je dostupná uvnitř historie verzí. Plánované řešení zatím není implementováno.</span></li>
       <li><span class="version-number">Verze 48</span><span>Optimalizace velikosti webu: velký obrázek v sekci Zdroj dat přesunut do samostatného souboru WebP na GitHub Pages a načítá se až při otevření této sekce.</span></li>
@@ -1495,9 +1498,9 @@ initAndRenderGeoMap = function() {
 
 
 
-    // === Historie CSV z veřejné složky Google Disku ===
-    // Po nasazení Apps Scriptu vlož jeho URL do HISTORY_API_URL.
-    const HISTORY_API_URL = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec';
+    // === CSV historie z adresáře DATA_WEB na GitHub Pages ===
+    const HISTORY_DATA_BASE = 'https://enerkomjbc.github.io/EnerkomJBC/';
+    const HISTORY_FILES = [{"name":"sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv"},{"name":"sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv"},{"name":"prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv","path":"DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-10-2026_31-10-2026.csv"},{"name":"edc_sdileni_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-10.csv"},{"name":"edc_vyroba_sk-EnerkomJBC_01_2026-10.csv","path":"DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-10.csv"},{"name":"edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv","path":"DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv"},{"name":"edc_sdileni_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv","path":"DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv"},{"name":"edc_vyroba_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-11.csv"},{"name":"edc_sdileni_sk-EnerkomJBC_01_2026-11.csv","path":"DATA_WEB/2026/data_edc/edc_sdileni_sk-EnerkomJBC_01_2026-11.csv"}];
     const historyModal = document.getElementById('historyModal');
     const historyStatus = document.getElementById('historyStatus');
     const historyList = document.getElementById('historyList');
@@ -2116,16 +2119,16 @@ initAndRenderGeoMap = function() {
     }
 
     function historyJsonp(action, params, onResult) {
-        const callbackName = 'historyCallback_' + (++historyRequestCounter);
-        const script = document.createElement('script');
-        const query = new URLSearchParams({ action, callback: callbackName, ...params, _: String(Date.now()) });
-        let finished = false;
-        const cleanup = () => { if (finished) return; finished = true; delete window[callbackName]; script.remove(); };
-        window[callbackName] = data => { cleanup(); onResult(data); };
-        script.onerror = () => { cleanup(); onResult({ok:false,error:'Nepodařilo se spojit s Google Diskem. Zkontroluj připojení a nastavení sdílení.'}); };
-        script.src = HISTORY_API_URL + (HISTORY_API_URL.includes('?') ? '&' : '?') + query.toString();
-        document.body.appendChild(script);
-        setTimeout(() => { if (!finished) { cleanup(); onResult({ok:false,error:'Požadavek na Google Disk vypršel.'}); } }, 30000);
+        if (action === 'list') {
+            onResult({ ok: true, files: HISTORY_FILES.map(file => ({ name: file.name, id: file.path })) });
+            return;
+        }
+        const file = HISTORY_FILES.find(item => item.path === params.id);
+        if (!file) { onResult({ ok: false, error: 'Požadovaný CSV soubor není v seznamu DATA_WEB.' }); return; }
+        fetch(HISTORY_DATA_BASE + file.path)
+            .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.text(); })
+            .then(content => onResult({ ok: true, content }))
+            .catch(error => onResult({ ok: false, error: 'CSV z GitHubu se nepodařilo načíst: ' + error.message }));
     }
 
     function loadHistoryFile(file, button, automatic = false) {
