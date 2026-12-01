@@ -300,6 +300,8 @@
         .header-menu-popover { display:none; position:absolute; z-index:3000; right:0; top:calc(100% + 7px); min-width:205px; padding:6px; background:#fff; border:1px solid #d5e2d5; border-radius:9px; box-shadow:0 8px 24px rgba(0,0,0,.16); }
         .header-menu-popover.open { display:block; }
         .header-menu-item { display:flex; align-items:center; width:100%; gap:9px; padding:10px 11px; border:0; border-radius:6px; background:#fff; color:#355b36; text-align:left; font:inherit; font-size:13px; cursor:pointer; }
+        .header-menu-links-heading { padding:9px 11px 3px; margin-top:4px; border-top:1px solid #e3ebe3; color:#718171; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+        a.header-menu-item { text-decoration:none; }
         .header-menu-item:hover { background:#f1f7f1; }
         .header-menu-item svg { width:17px; height:17px; flex:none; }
         .upload-info-modal { display:none; position:fixed; inset:0; z-index:6100; background:rgba(15,23,42,.55); align-items:center; justify-content:center; padding:18px; }
@@ -363,8 +365,13 @@
                 <div class="header-menu-popover" id="headerMenuPopover" role="menu">
                     <button type="button" class="header-menu-item" id="headerSourceData" role="menuitem">ⓘ Zdroj dat</button>
                     <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD</button>
+                    <div class="header-menu-links-heading">Odkazy ENERKOM</div>
+                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/" target="_blank" rel="noopener noreferrer">⌂ Hlavní přehled – index</a>
+                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/test.html" target="_blank" rel="noopener noreferrer">🧪 Testovací stránka</a>
+                    <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
+                    <a class="header-menu-item" role="menuitem" href="https://enerkom-jablonecko.org/" target="_blank" rel="noopener noreferrer">🌐 Web ENERKOM Jablonecko</a>
+                    <a class="header-menu-item" role="menuitem" href="mailto:info@enerkom-jablonecko.org">✉ E-mail ENERKOM</a>
                     <button type="button" class="header-menu-item" id="headerEditGuidance" role="menuitem">▤ Pokyny pro úpravy</button>
-                    <a class="header-menu-item" id="headerTestPage" role="menuitem" href="test.html">🧪 Test – struktura sdílení</a>
                 </div>
             </div>
         </div>
