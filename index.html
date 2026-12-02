@@ -411,9 +411,9 @@
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 52" aria-label="Historie dat, verze aplikace 52.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 53" aria-label="Historie dat, verze aplikace 53.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V52</span>
+                <span id="historyButtonLabel">Historie V53</span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -673,7 +673,7 @@
     </a>
     <button type="button" class="version-toggle" id="versionToggle" aria-expanded="false" aria-controls="versionPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M8 2h8"/></svg>
-      <span><strong>Verze aplikace</strong><small>Aktuální verze: 52</small></span>
+      <span><strong>Verze aplikace</strong><small>Aktuální verze: 53</small></span>
       <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <button type="button" class="footer-icon-btn" id="editGuidanceOpen" title="Pokyny pro úpravy" aria-label="Pokyny pro úpravy">
@@ -720,6 +720,7 @@
       </div>
     </section>
     <ol class="version-history">
+      <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
       <li><span class="version-number">Verze 52</span><span>Úprava KPI celkové sdílené energie na součet od začátku a za aktuální rok; InfoUPLOAD doplněn o čtyři samostatné řádky aktuálnosti dat a přehled obsahu úložiště; navigace rozdělena na MENU a DATA.</span></li>
       <li><span class="version-number">Verze 51</span><span>Nová struktura DATA_WEB podle roku a zdroje; uložení CSV na GitHubu a přechod načítání historie na GitHub Pages.</span></li>
       <li><span class="version-number">Verze 50</span><span>Optimalizace hlavní stránky: sbalitelné přehledy zdrojů a odběrných míst a souhrnného grafu s tabulkou; nové rozbalovací menu v hlavičce pro otevření oken Zdroj dat a Pokyny pro úpravy.</span></li>
@@ -2311,7 +2312,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     function loadDataManifest() {
         if (Array.isArray(DATA_MANIFEST_FILES)) return Promise.resolve(DATA_MANIFEST_FILES);
         if (!dataManifestPromise) {
-            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=52')
+            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=53')
                 .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
                 .then(manifest => {
                     if (!manifest || !Array.isArray(manifest.files)) throw new Error('Manifest neobsahuje seznam souborů.');
