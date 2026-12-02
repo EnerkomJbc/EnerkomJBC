@@ -23,7 +23,7 @@
         /* Firemní hlavička (Návrh 1 + Návrh 4) */
         .brand-header {
             background: white;
-            padding: 16px 24px;
+            padding: 10px 20px;
             border-radius: 10px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
             border-top: 4px solid var(--brand-green);
@@ -31,14 +31,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
+            gap: 16px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
         }
-        .header-logo { display: flex; align-items: center; flex: 0 0 auto; margin-left: 22px; }
-        .header-logo svg { height: 62px; width: auto; }
-        .header-title-box { text-align: left; flex: 0 1 auto; min-width: 0; }
-        h1 { margin: 0; font-size: 23px; color: var(--brand-dark); }
-        #file-name { margin-top: 5px; font-size: 13px; color: #64748b; }
+        .header-logo { display: flex; align-items: center; flex: 0 0 auto; margin: 0; }
+        .header-logo svg { height: 54px; width: auto; }
+        .header-upload { display: flex; align-items: center; margin-left: auto; flex: 0 0 auto; }
+        .map-section-heading { margin: 0 0 14px; padding: 0 2px; }
+        .map-section-heading h1 { margin: 0; font-size: 23px; color: var(--brand-dark); }
+        #file-name { margin-top: 4px; font-size: 13px; color: #64748b; }
         .startup-progress { display:none; margin:-5px 0 18px; padding:14px 18px; background:#fff; border:1px solid #d8e5d8; border-left:4px solid var(--brand-green); border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,.045); }
         .startup-progress.visible { display:block; }
         .startup-progress-heading { display:flex; align-items:center; gap:9px; color:#334b36; font-weight:700; font-size:14px; }
@@ -49,8 +51,6 @@
         .startup-progress-meta { display:flex; justify-content:space-between; gap:10px; margin-top:6px; color:#64748b; font-size:12px; }
         .startup-progress-percent { color:#355b36; font-weight:700; font-variant-numeric:tabular-nums; }
         @media(max-width:600px) { .startup-progress { padding:12px 13px; } .startup-progress-meta { flex-wrap:wrap; } }
-        .header-upload { display: flex; align-items: center; margin-left: auto; }
-        
         .file-btn { background: var(--brand-green); color: white; padding: 11px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.2s; box-shadow: 0 2px 4px rgba(116,156,117,0.3); }
         .file-btn:hover { background: var(--brand-green-dark); }
         #fileInput { display: none; }
@@ -122,17 +122,23 @@
         .history-group.primary .history-group-toggle { color:var(--brand-green-dark); }
         .history-group-arrow { display:inline-block; transition:transform .15s; color:#64748b; }
         .history-group.collapsed .history-group-arrow { transform:rotate(-90deg); }
+        @media(max-width:1100px) {
+            .kpi-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+        }
         @media(max-width:900px) {
-            .brand-header { justify-content: flex-start; }
-            .header-title-box { flex: 1 1 100%; }
-            .header-logo { margin-left: 0; }
-            .header-upload { margin-left: auto; }
+            .brand-header { gap: 10px; padding: 9px 14px; }
+            .header-logo svg { height: 46px; }
+            .header-upload { margin-left: auto; gap: 7px; }
+            .file-btn { padding: 9px 12px; font-size: 12px; }
         }
         @media(max-width:600px) {
-            .brand-header { gap: 12px; }
-            .header-title-box { flex-basis: 100%; }
-            .header-logo svg { height: 48px; }
-            .header-upload { margin-left: 0; justify-content:center; }
+            .brand-header { gap: 8px; }
+            .header-logo svg { height: 40px; }
+            .header-upload { gap: 6px; }
+            .file-btn { padding: 8px 9px; font-size: 11px; }
+            .map-section-heading h1 { font-size: 20px; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+            .kpi-card { padding: 11px 7px; }
             .history-file { align-items:flex-start; flex-direction:column; }
         }
 
@@ -161,8 +167,8 @@
         @media(max-width:650px) { .source-flow { grid-template-columns:1fr; } .info-dialog { padding:16px; } #mini-history-chart { height:220px; } }
 
         /* Souhrnné karty (Návrh 4 - zelený akcent) */
-        .kpi-grid { display: grid; grid-template-columns: repeat(5, max-content); justify-content: space-between; align-items: stretch; gap: 12px; margin-bottom: 18px; }
-        .kpi-card { width: max-content; max-width: 100%; background: white; padding: 14px 18px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #d5e2d5; border-left: 4px solid var(--brand-green); text-align: center; }
+        .kpi-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.72fr) minmax(0,1.08fr) minmax(0,1.05fr); align-items: stretch; gap: 12px; margin-bottom: 18px; width: 100%; }
+        .kpi-card { width: 100%; min-width: 0; box-sizing: border-box; background: white; padding: 14px 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #d5e2d5; border-left: 4px solid var(--brand-green); text-align: center; }
         .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: bold; margin-bottom: 4px; }
         .kpi-value { font-size: 22px; font-weight: bold; color: var(--brand-dark); }
 
@@ -238,7 +244,7 @@
         .version-toggle { width:100%; cursor:pointer; }
         .version-toggle .version-chevron { margin-left:auto; width:17px; height:17px; transition:transform .2s; }
         .version-toggle[aria-expanded="true"] .version-chevron { transform:rotate(180deg); }
-        .version-panel { display:none; margin-top:10px; padding:15px 18px; background:#fff; border:1px solid #d5e2d5; border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .version-panel { scroll-margin-top: 18px; display:none; margin-top:10px; padding:15px 18px; background:#fff; border:1px solid #d5e2d5; border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
         .version-panel.open { display:block; }
         .version-panel .data-vision { margin:0 0 16px; border:1px solid #d5e2d5; border-radius:9px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05); overflow:hidden; }
         .data-vision-toggle { display:flex; align-items:center; gap:11px; width:100%; padding:13px 16px; border:0; background:#fff; color:#355b36; text-align:left; font:inherit; cursor:pointer; }
@@ -363,10 +369,6 @@
 <div class="container">
     <!-- Návrh 1 + Návrh 4: Firemní hlavička s logem vlevo a tlačítkem nahrání vpravo -->
     <header class="brand-header">
-        <div class="header-title-box">
-            <h1 id="main-title">Interaktivní mapa sdílení energie</h1>
-            <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
-        </div>
         <div class="header-logo">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 95" width="380" height="95">
   <g transform="translate(8, 5)">
@@ -487,6 +489,12 @@
             <label for="hideZeroFlows">Skrýt nulové toky (0 kWh)</label>
         </div>
     </div>
+
+    <!-- Nadpis hlavního přehledu a map -->
+    <section class="map-section-heading" aria-labelledby="main-title">
+        <h1 id="main-title">Interaktivní mapa sdílení energie</h1>
+        <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
+    </section>
 
     <!-- Přepínač pohledů -->
     <div class="view-switcher">
@@ -832,7 +840,7 @@
         const expanded = versionToggle.getAttribute('aria-expanded') === 'true';
         versionToggle.setAttribute('aria-expanded', String(!expanded));
         versionPanel.classList.toggle('open', !expanded);
-        if (!expanded) requestAnimationFrame(() => versionPanel.scrollIntoView({ behavior: 'smooth', block: 'end' }));
+        if (!expanded) requestAnimationFrame(() => versionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     });
     
     // Vnořenou vizi dat lze otevřít až uvnitř rozbalené historie verzí.
