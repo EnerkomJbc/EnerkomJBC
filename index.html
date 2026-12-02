@@ -706,7 +706,7 @@
         <h4>2. Čtyři druhy zdrojových dat</h4>
         <ul><li>MARFY – přehled sdílení (<strong>marfy_prehled</strong>)</li><li>MARFY – sestava skupiny (<strong>marfy_sestava</strong>)</li><li>EDC – výroba (<strong>edc_vyroba</strong>)</li><li>EDC – sdílení (<strong>edc_sdileni</strong>)</li></ul>
         <h4>3. Jak budou data uspořádána</h4>
-        <p>V <strong>DATA_WEB</strong> budou data rozdělena nejprve podle roku a potom podle zdroje. Uvnitř zdrojové složky budou všechny CSV přímo vedle sebe – bez podsložek pro měsíce, aktuální nebo OLD. Období a verze budou rozlišeny v názvu souboru.</p>
+        <p>V <strong>DATA_WEB</strong> budou data rozdělena nejprve podle roku a potom podle zdroje. Uvnitř zdrojové složky budou všechny CSV přímo vedle sebe – bez podsložek pro jednotlivé měsíce či stavy. Období a verze budou rozlišeny v názvu souboru.</p>
         <pre>DATA_WEB/
 └── 2026/
     ├── data_marfy/
@@ -794,7 +794,7 @@
         <p>Uživatel bude ručně nahrávat zdrojová CSV do Google Drive, do složky <strong>web_histori/upload</strong>. Zpracovaná provozní data budou ve složce <strong>web_histori/DATA_WEB</strong> a jejich kopie na GitHubu. Hlavní web má načítat připravená data z GitHubu, nikoliv z upload složky.</p>
         <ul>
           <li>Jsou čtyři typy zdrojových CSV: MARFY přehled, MARFY sestava, EDC výroba a EDC sdílení.</li>
-          <li>Struktura DATA_WEB: nejprve rok, potom složky <strong>data_marfy</strong> a <strong>data_edc</strong>. CSV leží přímo v těchto složkách bez měsíčních podsložek. Období se určuje z názvu a skutečného obsahu CSV a eviduje v manifestu; nepoužívej příponu ani označení OLD v názvech souborů.</li>
+          <li>Struktura DATA_WEB: nejprve rok, potom složky <strong>data_marfy</strong> a <strong>data_edc</strong>. CSV leží přímo v těchto složkách bez měsíčních podsložek. Období se určuje z názvu a skutečného obsahu CSV a eviduje v manifestu; názvy souborů neobsahují zvláštní příponu pro starší kopie.</li>
           <li>Tlačítko <strong>ÚKLID DAT</strong> je v horní liště vedle DATA. Potvrzení spouští nasazený Apps Script endpoint; skript zpracuje CSV v Drive Upload, roztřídí je podle zdroje, typu a období, synchronizuje DATA_WEB na GitHub a zdrojové soubory odstraní až po ověření úspěšného dokončení.</li>
           <li>Při chybě publikace se zdrojové soubory nesmí smazat. Mazání proběhne až po ověření výsledku.</li>
           <li>Aktuálnost se musí vyhodnocovat samostatně pro každý ze čtyř typů podle skutečných dat v CSV. MARFY a EDC mohou končit různými dny. Datum vytvoření souboru není automaticky datem aktuálnosti dat.</li>
@@ -2379,7 +2379,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         const name = String(file.name || '');
         const exact = name.match(/za_obdobi_(\d{2})-(\d{2})-(\d{4})_(\d{2})-(\d{2})-(\d{4})/i);
         if (exact) return { from: new Date(+exact[3], +exact[2]-1, +exact[1]), to: new Date(+exact[6], +exact[5]-1, +exact[4]) };
-        const month = String(file.period || '').match(/^(\d{4})-(\d{2})$/) || name.match(/_(\d{4})-(\d{2})(?:_OLD_|\.csv)/i);
+        const month = String(file.period || '').match(/^(\d{4})-(\d{2})$/) || name.match(/_(\d{4})-(\d{2})\.csv$/i);
         if (month) return { from: new Date(+month[1], +month[2]-1, 1), to: new Date(+month[1], +month[2], 0) };
         return null;
     }
