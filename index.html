@@ -716,10 +716,11 @@
         <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto zjišťuje samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV, nikoliv pouze podle data vytvoření souboru. U EDC exportů se kontroluje také rozsah dat a typ sloupců.</p>
         <h4>6. Odkud bude čerpat webovka</h4>
         <p>Google Disk slouží k nahrávání a přípravě dat. GitHub obsahuje zveřejněnou kopii připravených CSV ve stejné adresářové struktuře. Webovka načítá soubory přímo z GitHub Pages podle seznamu souborů (manifestu); nespoléhá na automatický výpis obsahu adresáře.</p>
-        <p><strong>Stav záměru:</strong> Struktura DATA_WEB na GitHubu a načítání MARFY CSV z ní jsou zaváděny ve verzi 51. Google Disk zatím není propojen s ChatGPT, proto jeho složky a synchronizaci nelze dokončit. Automatický úklid a bezpečné mazání upload budou doplněny až po ověření celého postupu.</p>
+        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na Google Disku a GitHubu je zavedena. Apps Script kopíruje a synchronizuje CSV do GitHubu; manifest eviduje čtyři typy dat MARFY a EDC včetně období a aktuálnosti. Web načítá historii MARFY a přehled datových souborů z DATA_WEB. Starší CSV zůstávají zachována ve stejných složkách.</p>
       </div>
     </section>
     <ol class="version-history">
+      <li><span class="version-number">Verze 54</span><span>Aktualizace načítání manifestu DATA_WEB; InfoUPLOAD nyní pracuje s novými EDC exporty za listopad 2026 a správně rozlišuje výrobu a sdílení.</span></li>
       <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
       <li><span class="version-number">Verze 52</span><span>Úprava KPI celkové sdílené energie na součet od začátku a za aktuální rok; InfoUPLOAD doplněn o čtyři samostatné řádky aktuálnosti dat a přehled obsahu úložiště; navigace rozdělena na MENU a DATA.</span></li>
       <li><span class="version-number">Verze 51</span><span>Nová struktura DATA_WEB podle roku a zdroje; uložení CSV na GitHubu a přechod načítání historie na GitHub Pages.</span></li>
@@ -2312,7 +2313,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     function loadDataManifest() {
         if (Array.isArray(DATA_MANIFEST_FILES)) return Promise.resolve(DATA_MANIFEST_FILES);
         if (!dataManifestPromise) {
-            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=53')
+            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=54')
                 .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
                 .then(manifest => {
                     if (!manifest || !Array.isArray(manifest.files)) throw new Error('Manifest neobsahuje seznam souborů.');
