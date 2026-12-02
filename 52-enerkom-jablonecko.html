@@ -2335,9 +2335,11 @@ historyStatus.textContent = 'Načítám seznam období…';
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const csv = await response.text();
             const lines = csv.trim().split(/\r?\n/);
+            const dateColumn = file.type === 'marfy_prehled' ? 2 : 0; // MARFY přehled: Datum do; EDC: Datum
             for (let i = lines.length - 1; i >= 1; i--) {
-                const firstCell = lines[i].split(';')[0].replace(/^"|"$/g,'').trim();
-                const match = firstCell.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+                const cells = lines[i].split(';');
+                const value = String(cells[dateColumn] || '').replace(/^"|"$/g,'').trim();
+                const match = value.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
                 if (match) return new Date(+match[3], +match[2]-1, +match[1]);
             }
         } catch (error) {
@@ -2349,8 +2351,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     function uploadInfoChip(label, state, detail = '', icon = false) {
         const chip = document.createElement('span');
         chip.className = 'upload-month-chip ' + state;
-        const title = detail ? label + ' – ' + detail : label;
-        chip.title = title;
+        chip.title = detail ? label + ' – ' + detail : label;
         const name = document.createElement('span');
         name.textContent = label;
         chip.appendChild(name);
@@ -2368,104 +2369,107 @@ historyStatus.textContent = 'Načítám seznam období…';
         const host = document.getElementById('uploadInfoCalendar');
         if (!host) return;
         host.innerHTML = '';
-        const now = new Date();
-        const currentStart = new Date(now.getFullYear(), now.getMonth(), 1);
-        const visibleMonths = Array.from({length:6}, (_, i) => new Date(now.getFullYear(), now.getMonth()-5+i, 1));
+
+        const validFiles = files.filter(file => file && file.status !== 'old' && uploadInfoMonthKey(file));
+        const latestKey = validFiles.map(uploadInfoMonthKey).sort().slice(-1)[0];
+        if (!latestKey) {
+            uploadInfoTypes.forEach(source => {
+                const row = document.createElement('div');
+                row.className = 'upload-info-calendar-row';
+                const name = document.createElement('div');
+                name.className = 'upload-info-calendar-name';
+                name.textContent = source.label;
+                const track = document.createElement('div');
+                track.className = 'upload-info-calendar-track';
+                track.appendChild(uploadInfoChip('Data nejsou k dispozici', 'missing'));
+                row.append(name, track);
+                host.appendChild(row);
+            });
+            return;
+        }
+
+        const [latestYear, latestMonth] = latestKey.split('-').map(Number);
+        const latestStart = new Date(latestYear, latestMonth - 1, 1);
+        const visibleMonths = Array.from({length:6}, (_, i) =>
+            new Date(latestYear, latestMonth - 6 + i, 1));
+        const firstVisible = visibleMonths[0];
+
         for (const source of uploadInfoTypes) {
-            const currentFiles = files.filter(file => file.type === source.type && file.status !== 'old');
+            const currentFiles = validFiles.filter(file => file.type === source.type);
             const monthMap = new Map();
             currentFiles.forEach(file => {
                 const key = uploadInfoMonthKey(file);
-                if (!key) return;
                 if (!monthMap.has(key)) monthMap.set(key, []);
                 monthMap.get(key).push(file);
             });
+
             const row = document.createElement('div');
             row.className = 'upload-info-calendar-row';
             const name = document.createElement('div');
             name.className = 'upload-info-calendar-name';
             name.textContent = source.label;
-            row.appendChild(name);
             const track = document.createElement('div');
             track.className = 'upload-info-calendar-track';
+            row.append(name, track);
+            host.appendChild(row);
 
             const allKeys = Array.from(monthMap.keys()).sort();
             const olderKeys = allKeys.filter(key => {
                 const [y,m] = key.split('-').map(Number);
-                return new Date(y,m-1,1) < visibleMonths[0];
+                return new Date(y,m-1,1) < firstVisible;
             });
             if (olderKeys.length) {
-                const [firstYear,firstMonth] = olderKeys[0].split('-').map(Number);
-                const lastVisiblePrevious = new Date(visibleMonths[0].getFullYear(), visibleMonths[0].getMonth()-1, 1);
-                const firstDate = new Date(firstYear,firstMonth-1,1);
-                const firstLabel = uploadInfoMonthLabel(firstDate);
-                const lastLabel = uploadInfoMonthLabel(lastVisiblePrevious);
+                const firstDate = new Date(...olderKeys[0].split('-').map(Number).map((v,i)=>i===1?v-1:v));
+                const lastOlder = new Date(firstVisible.getFullYear(), firstVisible.getMonth()-1, 1);
+                const firstLabel = uploadInfoMonthLabel(firstDate).replace(/\b(20\d{2})\b/g, (_, year) => year.slice(-2));
+                const lastLabel = uploadInfoMonthLabel(lastOlder).replace(/\b(20\d{2})\b/g, (_, year) => year.slice(-2));
+                const rangeLabel = firstDate.getFullYear() === lastOlder.getFullYear()
+                    ? firstLabel.replace(' ' + String(firstDate.getFullYear()).slice(-2),'') + '–' + lastLabel
+                    : firstLabel + ' – ' + lastLabel;
                 let allComplete = true;
-                let anyPartial = false;
-                for (let d = new Date(firstDate); d <= lastVisiblePrevious; d = new Date(d.getFullYear(),d.getMonth()+1,1)) {
+                for (let d = new Date(firstDate); d <= lastOlder; d = new Date(d.getFullYear(),d.getMonth()+1,1)) {
                     const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
                     const candidates = monthMap.get(key) || [];
-                    if (!candidates.length) allComplete = false;
-                    const lastDay = new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
-                    const complete = candidates.some(file => {
+                    const monthEnd = new Date(d.getFullYear(),d.getMonth()+1,0);
+                    const covered = candidates.some(file => {
                         const range = uploadInfoDateRange(file);
-                        return range && range.from <= d && range.to >= new Date(d.getFullYear(),d.getMonth(),lastDay);
+                        return range && range.from <= d && range.to >= monthEnd;
                     });
-                    if (!complete) {
-                        allComplete = false;
-                        if (candidates.some(file => {
-                            const range = uploadInfoDateRange(file);
-                            return range && range.to >= d && range.to < new Date(d.getFullYear(),d.getMonth(),lastDay);
-                        })) anyPartial = true;
-                    }
+                    if (!covered) allComplete = false;
                 }
-                const shortYearLabel = label => label.replace(/\\b(20\\d{2})\\b/g, (_, year) => year.slice(-2));
-                const rangeLabel = firstDate.getFullYear() === lastVisiblePrevious.getFullYear()
-                    ? shortYearLabel(firstLabel).replace(' ' + String(firstDate.getFullYear()).slice(-2),'') + '–' + shortYearLabel(lastLabel)
-                    : shortYearLabel(firstLabel) + ' – ' + shortYearLabel(lastLabel);
-                track.appendChild(uploadInfoChip(rangeLabel, allComplete ? 'complete' : (anyPartial ? 'partial' : 'missing'), '', allComplete));
+                track.appendChild(uploadInfoChip(rangeLabel, allComplete ? 'complete' : 'missing', '', allComplete));
             }
 
             for (const month of visibleMonths) {
                 const key = month.getFullYear() + '-' + String(month.getMonth()+1).padStart(2,'0');
                 const candidates = monthMap.get(key) || [];
-                const lastDay = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-                let ranges = candidates.map(file => ({file, range:uploadInfoDateRange(file)})).filter(item => item.range);
-                if (month.getTime() === currentStart.getTime()) {
-                    // V aktuálním měsíci nepovažujeme měsíční název souboru za důkaz,
-                    // že data sahají až do posledního dne měsíce.
-                    const exactMarfyRanges = candidates
-                        .filter(file => file.type === 'marfy_prehled')
-                        .map(file => ({file, range:uploadInfoDateRange(file)}))
-                        .filter(item => item.range && item.range.to < new Date(month.getFullYear(),month.getMonth()+1,1));
-                    ranges = exactMarfyRanges;
-                    const edcFile = candidates.filter(file => file.type === 'edc_sdileni' || file.type === 'edc_vyroba')
-                        .sort((a,b) => String(b.name).localeCompare(String(a.name)))[0];
-                    if (edcFile) {
-                        const actualEnd = await uploadInfoActualCsvEnd(edcFile);
-                        if (actualEnd) ranges.push({file:edcFile, range:{from:new Date(month),to:actualEnd}});
-                    }
+                const monthEnd = new Date(month.getFullYear(),month.getMonth()+1,0);
+                if (!candidates.length) {
+                    track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month).replace(/\b(20\d{2})\b/g, (_, year) => year.slice(-2)), 'missing', 'Bez dat'));
+                    continue;
                 }
-                const full = month.getTime() < currentStart.getTime() && ranges.some(item =>
-                    item.range.from <= month && item.range.to >= new Date(month.getFullYear(),month.getMonth(),lastDay));
-                if (full) {
-                    track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month).replace(/\\b(20\\d{2})\\b/g, (_, year) => year.slice(-2)), 'complete', '', true));
+
+                let endDate = null;
+                if (key === latestKey) {
+                    const actualDates = await Promise.all(candidates.map(file => uploadInfoActualCsvEnd(file)));
+                    actualDates.forEach(date => { if (date && (!endDate || date > endDate)) endDate = date; });
+                }
+                if (!endDate) {
+                    candidates.forEach(file => {
+                        const range = uploadInfoDateRange(file);
+                        if (range && (!endDate || range.to > endDate)) endDate = range.to;
+                    });
+                }
+
+                const monthLabel = uploadInfoMonthLabel(month).replace(/\b(20\d{2})\b/g, (_, year) => year.slice(-2));
+                if (endDate && endDate >= monthEnd) {
+                    track.appendChild(uploadInfoChip(monthLabel, 'complete', '', true));
+                } else if (endDate && endDate.getFullYear() === month.getFullYear() && endDate.getMonth() === month.getMonth()) {
+                    track.appendChild(uploadInfoChip(monthLabel, 'partial', 'Data do ' + endDate.toLocaleDateString('cs-CZ')));
                 } else {
-                    let endDate = null;
-                    ranges.forEach(item => { if (!endDate || item.range.to > endDate) endDate = item.range.to; });
-                    if (endDate && endDate.getMonth() === month.getMonth() && endDate.getFullYear() === month.getFullYear()) {
-                        const dateText = 'Data do ' + endDate.toLocaleDateString('cs-CZ');
-                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'partial', dateText));
-                    } else if (month.getTime() === currentStart.getTime()) {
-                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'partial', 'Data do —'));
-                    } else if (candidates.length) {
-                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'partial', 'Rozsah neověřen'));
-                    } else {
-                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'missing', 'Bez dat'));
-                    }
+                    track.appendChild(uploadInfoChip(monthLabel, 'partial', 'Rozsah neověřen'));
                 }
             }
-            host.appendChild(row);
         }
     }
 
@@ -2491,6 +2495,8 @@ historyStatus.textContent = 'Načítám seznam období…';
         const summary = document.getElementById('uploadInfoSummary');
         const detailsButton = document.getElementById('uploadInfoDetailsToggle');
         modal.style.display = 'flex';
+        const dialog = modal.querySelector('.upload-info-dialog');
+        if (dialog) dialog.scrollTop = 0;
         wrap.hidden = true;
         wrap.innerHTML = '';
         detailsButton.setAttribute('aria-expanded','false');
