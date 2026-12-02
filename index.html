@@ -94,7 +94,7 @@
         .cleanup-dialog { width:min(760px,100%); height:min(680px,90vh); background:#fff; border-radius:12px; box-shadow:0 18px 55px rgba(0,0,0,.3); display:flex; flex-direction:column; overflow:hidden; }
         .cleanup-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; background:#f4f8f4; color:#294d2c; font-weight:700; }
         .cleanup-dialog-head button { border:0; border-radius:6px; padding:7px 11px; background:#e1ebe1; color:#294d2c; cursor:pointer; font-size:16px; }
-        .cleanup-frame { border:0; width:100%; flex:1; min-height:0; background:#fff; }
+        .cleanup-result { flex:1; min-height:0; overflow:auto; padding:22px; color:#26332a; white-space:pre-wrap; font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; background:#fff; }\n        .cleanup-result.loading { color:#526052; font:16px/1.5 Arial,sans-serif; }\n        .cleanup-result.success { color:#246b38; }\n        .cleanup-result.error { color:#a32626; }
         .history-modal { display:none; position:fixed; inset:0; z-index:5000; background:rgba(15,23,42,.48); align-items:center; justify-content:center; padding:18px; }
         .history-dialog { width:min(560px, 100%); max-height: min(78vh, 680px); overflow:auto; background:#fff; border-radius:12px; box-shadow:0 16px 50px rgba(0,0,0,.25); padding:22px; }
         .history-dialog h2 { margin:0 0 8px; color:var(--brand-dark); font-size:20px; }
@@ -723,11 +723,11 @@
         <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto zjišťuje samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV, nikoliv pouze podle data vytvoření souboru. U EDC exportů se kontroluje také rozsah dat a typ sloupců.</p>
         <h4>6. Odkud bude čerpat webovka</h4>
         <p>Google Disk slouží k nahrávání a přípravě dat. GitHub obsahuje zveřejněnou kopii připravených CSV ve stejné adresářové struktuře. Webovka načítá soubory přímo z GitHub Pages podle seznamu souborů (manifestu); nespoléhá na automatický výpis obsahu adresáře.</p>
-        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na Google Disku a GitHubu je zavedena. Tlačítko ÚKLID DAT spouští dávkové zpracování složky Upload přes nasazenou webovou aplikaci Apps Script; zpracování třídí CSV, synchronizuje DATA_WEB s GitHubem a maže vstupní soubory až po úspěšném ověření. Zobrazení výsledku v iframe Google Apps Script blokuje Firefox; přechod na JSONP odpověď přímo v aplikaci je otevřený úkol. Manifest eviduje čtyři typy dat MARFY a EDC včetně období a aktuálnosti.</p>
+        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na Google Disku a GitHubu je zavedena. Tlačítko ÚKLID DAT spouští dávkové zpracování složky Upload přes nasazenou webovou aplikaci Apps Script; zpracování třídí CSV, synchronizuje DATA_WEB s GitHubem a maže vstupní soubory až po úspěšném ověření. Výsledek dávkového zpracování se vrací přes JSONP a zobrazuje přímo v modálním okně aplikace; neotevírá nové okno ani nevkládá stránku Apps Scriptu do iframe. Manifest eviduje čtyři typy dat MARFY a EDC včetně období a aktuálnosti.</p>
       </div>
     </section>
     <ol class="version-history">
-      <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Následuje dokončení zobrazení výsledku bez iframe.</span></li>
+      <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Výsledek úklidu se zobrazuje přímo v aplikaci přes JSONP bez vyskakovacího okna; zbývá ověřit nasazení, přístupová oprávnění, semafor a rozpoznávání EDC exportů.</span></li>
       <li><span class="version-number">Verze 54</span><span>Aktualizace načítání manifestu DATA_WEB; InfoUPLOAD nyní pracuje s novými EDC exporty za listopad 2026 a správně rozlišuje výrobu a sdílení.</span></li>
       <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
       <li><span class="version-number">Verze 52</span><span>Úprava KPI celkové sdílené energie na součet od začátku a za aktuální rok; InfoUPLOAD doplněn o čtyři samostatné řádky aktuálnosti dat a přehled obsahu úložiště; navigace rozdělena na MENU a DATA.</span></li>
@@ -800,7 +800,7 @@
           <li>Aktuálnost se musí vyhodnocovat samostatně pro každý ze čtyř typů podle skutečných dat v CSV. MARFY a EDC mohou končit různými dny. Datum vytvoření souboru není automaticky datem aktuálnosti dat.</li>
           <li>V budoucnu lze při úklidu vytvářet i vlastní normalizované datové soubory pro web, ale jejich formát se musí odvodit z reálných potřeb současné aplikace a zachovat informaci o zdroji a aktuálnosti.</li>
         </ul>
-        <p><strong>Důležité – otevřené úkoly:</strong> Dokončit JSONP odpověď Apps Scriptu pro akci process, aby výsledek úklidu šel zobrazit přímo v aplikaci bez iframe (Google Apps Script blokuje vložení do iframe). Serverová odpověď musí vracet strukturované údaje o výsledku a chyby, nikoliv HTML stránku. EDC období se určuje z prvního a posledního data ve sloupci Datum; hlavičky IN-…/OUT-… označují EDC sdílení, zatímco dvojice EANd-EANo označují EDC výrobu. Ověřit rozpoznání typu i období při každém novém uploadu; chybný měsíc nesmí skončit jako undefined-YYYY. Ověřit manifest pro všechny čtyři typy exportů a semafor. Všechny chyby zpracování musí ponechat zdrojové soubory v Upload.</p>
+        <p><strong>Důležité – otevřené úkoly:</strong> Ověřit nasazení JSONP odpovědi Apps Scriptu pro akci process a zobrazení výsledku přímo v modálním okně. Zkontrolovat přístupová oprávnění endpointu, semafor a správné rozpoznávání EDC exportů. Serverová odpověď vrací strukturované údaje o výsledku a chybách, nikoliv HTML stránku. EDC období se určuje z prvního a posledního data ve sloupci Datum; hlavičky IN-…/OUT-… označují EDC sdílení, zatímco dvojice EANd-EANo označují EDC výrobu. Ověřit rozpoznání typu i období při každém novém uploadu; chybný měsíc nesmí skončit jako undefined-YYYY. Ověřit manifest pro všechny čtyři typy exportů a semafor. Všechny chyby zpracování musí ponechat zdrojové soubory v Upload.</p>
         <p><strong>Potvrzení:</strong> O nahrání na GitHub informuj jako o dokončeném pouze tehdy, když nástroj potvrdí úspěšné uložení. Pokud se publikace nepodaří, sděl to výslovně a neslibuj, že je aplikace na webu aktualizovaná.</p>
       </div>
     </div></div></div>
@@ -2812,18 +2812,61 @@ historyStatus.textContent = 'Načítám seznam období…';
         document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeHeaderMenus(); openUploadInfo(); });
         document.getElementById('headerCleanupData')?.addEventListener('click', () => {
             closeHeaderMenus();
-            const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec?action=process';
+            const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec';
             if (!window.confirm('Spustit ÚKLID DAT?\n\nSoubory ve složce Upload budou zkontrolovány, roztříděny a po úspěšné synchronizaci s GitHubem odstraněny ze složky Upload.')) return;
-            const modal = document.getElementById('cleanupModal');
-            const frame = document.getElementById('cleanupFrame');
-            if (!modal || !frame) { window.location.href = endpoint; return; }
-            modal.classList.add('open');
-            frame.src = endpoint;
 
+            const modal = document.getElementById('cleanupModal');
+            const resultBox = document.getElementById('cleanupResult');
+            const button = document.getElementById('headerCleanupData');
+            if (!modal || !resultBox) return;
+
+            modal.classList.add('open');
+            resultBox.className = 'cleanup-result loading';
+            resultBox.textContent = 'Probíhá kontrola a zpracování souborů ve složce Upload…\n\nNevypínej stránku.';
+            if (button) button.disabled = true;
+
+            const callbackName = 'enerkomCleanupResponse';
+            const oldScript = document.getElementById('enerkomCleanupRequest');
+            if (oldScript) oldScript.remove();
+
+            window[callbackName] = function(result) {
+                if (button) button.disabled = false;
+                resultBox.className = 'cleanup-result ' + (result && result.ok ? 'success' : 'error');
+
+                if (!result || typeof result !== 'object') {
+                    resultBox.textContent = 'Server vrátil neplatnou odpověď. Zkontroluj prosím stav složky Upload a protokol Apps Scriptu.';
+                } else if (result.ok) {
+                    resultBox.textContent =
+                        (result.message || 'Zpracování dokončeno.') + '\n\n' +
+                        'Zpracováno CSV: ' + (result.processed ?? 0) + '\n' +
+                        'Nově vloženo / aktualizováno: ' + (result.changed ?? 0) + '\n' +
+                        'Odstraněno ze složky Upload: ' + (result.removed ?? 0);
+                } else {
+                    resultBox.textContent =
+                        (result.message || 'Zpracování se nepodařilo.') + '\n\n' +
+                        (result.error || 'Podrobnosti nejsou k dispozici.');
+                }
+
+                const request = document.getElementById('enerkomCleanupRequest');
+                if (request) request.remove();
+                try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+            };
+
+            const script = document.createElement('script');
+            script.id = 'enerkomCleanupRequest';
+            script.async = true;
+            script.onerror = function() {
+                if (button) button.disabled = false;
+                resultBox.className = 'cleanup-result error';
+                resultBox.textContent = 'Nepodařilo se spojit s Apps Scriptem. Ověř přihlášení ke správnému Google účtu a nasazení webové aplikace. Před dalším spuštěním zkontroluj stav složky Upload.';
+                script.remove();
+                try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+            };
+            script.src = endpoint + '?action=process&callback=' + callbackName + '&_=' + Date.now();
+            document.head.appendChild(script);
         });
         document.getElementById('cleanupModalClose')?.addEventListener('click', () => {
             document.getElementById('cleanupModal')?.classList.remove('open');
-            document.getElementById('cleanupFrame')?.setAttribute('src', 'about:blank');
         });
         document.getElementById('cleanupModal')?.addEventListener('click', event => {
             if (event.target.id === 'cleanupModal') document.getElementById('cleanupModal').classList.remove('open');
@@ -2844,7 +2887,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             <span id="cleanupModalTitle">🧹 Výsledek úklidu dat</span>
             <button type="button" id="cleanupModalClose" aria-label="Zavřít">✕ Zavřít</button>
         </div>
-        <iframe class="cleanup-frame" id="cleanupFrame" title="Výsledek zpracování Upload" src="about:blank"></iframe>
+        <div class="cleanup-result loading" id="cleanupResult" role="status" aria-live="polite">Zde se zobrazí výsledek zpracování.</div>
     </div>
 </div>
 
