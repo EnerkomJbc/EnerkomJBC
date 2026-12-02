@@ -33,7 +33,7 @@
             justify-content: space-between;
             gap: 16px;
             flex-wrap: nowrap;
-            overflow-x: auto;
+            overflow: visible;
         }
         .header-logo { display: flex; align-items: center; flex: 0 0 auto; margin: 0; }
         .header-logo svg { height: 54px; width: auto; }
@@ -175,11 +175,11 @@
         @media(max-width:600px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; } .kpi-card { padding:11px 7px; } }
 
         /* Ovládací lišta heatmapy */
-        .config-section { background: white; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8e2; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
-        .config-group { display: flex; align-items: center; gap: 7px; font-size: 13.5px; white-space: nowrap; flex: 0 0 auto; }
-        #manualLimitsGroup { flex-wrap: nowrap !important; white-space: nowrap; flex: 0 0 auto; }
+        .config-section { background: white; padding: 8px 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8e2; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 9px; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+        .config-group { display: flex; align-items: center; gap: 4px; font-size: clamp(10px, .82vw, 12px); white-space: nowrap; flex: 0 1 auto; min-width: 0; }
+        #manualLimitsGroup { flex-wrap: nowrap !important; white-space: nowrap; flex: 0 1 auto; gap: 8px !important; min-width: 0; }
         .config-group input[type="checkbox"] { accent-color: var(--brand-green); width: 16px; height: 16px; cursor: pointer; }
-        .config-input { width: 58px; padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; }
+        .config-input { width: 45px; min-width: 0; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; }
         .btn-apply { background: var(--brand-green); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
         .btn-apply:hover { background: var(--brand-green-dark); }
         
@@ -484,28 +484,28 @@
     <div class="config-section">
         <div class="config-group">
             <input type="checkbox" id="enableHeatmap" checked onchange="toggleHeatmapInputs()">
-            <label for="enableHeatmap"><strong>Zapnout barevnou Heatmapu toků</strong></label>
+            <label for="enableHeatmap"><strong>HeatMapa</strong></label>
         </div>
         <div class="config-group" id="autoScaleWrapper">
             <input type="checkbox" id="autoScaleHeatmap" checked onchange="toggleHeatmapInputs()">
-            <label for="autoScaleHeatmap"><strong>Automatická 5stupňová škála (dle maxima v CSV)</strong></label>
+            <label for="autoScaleHeatmap"><strong>Škála 5 stupňů</strong></label>
         </div>
-        <div id="manualLimitsGroup" class="disabled-opt" style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+        <div id="manualLimitsGroup" class="disabled-opt" style="display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;">
             <div class="config-group">
-                <label>Silný tok (Červená) od:</label>
+                <label>Silný (červená) od:</label>
                 <input type="number" id="limitRed" class="config-input" value="50" min="0">
                 <span>kWh</span>
             </div>
             <div class="config-group">
-                <label>Střední tok (Modrá) od:</label>
+                <label>Střední (modrá) od:</label>
                 <input type="number" id="limitBlue" class="config-input" value="15" min="0">
                 <span>kWh</span>
             </div>
             <button class="btn-apply" onclick="updateVisualizations()">Použít</button>
         </div>
-        <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 15px;">
+        <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 8px;">
             <input type="checkbox" id="hideZeroFlows" checked onchange="updateVisualizations()">
-            <label for="hideZeroFlows">Skrýt nulové toky (0 kWh)</label>
+            <label for="hideZeroFlows">Bez nulových (0 kWh)</label>
         </div>
     </div>
 
