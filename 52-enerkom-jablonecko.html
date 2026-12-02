@@ -2496,6 +2496,22 @@ historyStatus.textContent = 'Načítám seznam období…';
         detailsButton.textContent = 'Zobrazit seznam CSV souborů';
         summary.textContent = '';
         status.textContent = 'Načítám seznam CSV souborů z DATA_WEB…';
+        const calendarHost = document.getElementById('uploadInfoCalendar');
+        if (calendarHost) {
+            calendarHost.innerHTML = '';
+            uploadInfoTypes.forEach(source => {
+                const row = document.createElement('div');
+                row.className = 'upload-info-calendar-row';
+                const name = document.createElement('div');
+                name.className = 'upload-info-calendar-name';
+                name.textContent = source.label;
+                const track = document.createElement('div');
+                track.className = 'upload-info-calendar-track';
+                track.textContent = 'Načítám aktuálnost…';
+                row.append(name, track);
+                calendarHost.appendChild(row);
+            });
+        }
         loadDataManifest().then(async files => {
             await uploadInfoRenderCalendar(files);
             uploadInfoRenderCounts(files);
@@ -2534,6 +2550,22 @@ historyStatus.textContent = 'Načítám seznam období…';
             summary.textContent = 'Datum platnosti v seznamu vychází z názvu nebo měsíce exportu; datum nahrání souboru je samostatná informace.';
         }).catch(error => {
             status.textContent = 'Seznam CSV se nepodařilo načíst: ' + error.message;
+            const calendarHost = document.getElementById('uploadInfoCalendar');
+            if (calendarHost) {
+                calendarHost.innerHTML = '';
+                uploadInfoTypes.forEach(source => {
+                    const row = document.createElement('div');
+                    row.className = 'upload-info-calendar-row';
+                    const name = document.createElement('div');
+                    name.className = 'upload-info-calendar-name';
+                    name.textContent = source.label;
+                    const track = document.createElement('div');
+                    track.className = 'upload-info-calendar-track';
+                    track.appendChild(uploadInfoChip('Aktuálnost nelze načíst', 'missing', error.message));
+                    row.append(name, track);
+                    calendarHost.appendChild(row);
+                });
+            }
         });
     }
 
