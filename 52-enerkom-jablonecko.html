@@ -178,7 +178,7 @@
         @media(max-width:600px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; } .kpi-card { padding:11px 7px; } }
 
         /* Ovládací lišta heatmapy */
-        .config-section { background: white; padding: 8px 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8e2; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 9px; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+        /* Nastavení mapy je v rozbalovacím hamburger menu. */
         .config-group { display: flex; align-items: center; gap: 4px; font-size: clamp(10px, .82vw, 12px); white-space: nowrap; flex: 0 1 auto; min-width: 0; }
         #manualLimitsGroup { flex-wrap: nowrap !important; white-space: nowrap; flex: 0 1 auto; gap: 8px !important; min-width: 0; }
         .config-group input[type="checkbox"] { accent-color: var(--brand-green); width: 16px; height: 16px; cursor: pointer; }
@@ -187,7 +187,15 @@
         .btn-apply:hover { background: var(--brand-green-dark); }
         
         /* Přepínač pohledů (Návrh 4 - zelený styl) */
-        .view-switcher { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+        .map-toolbar { position: relative; z-index: 4100; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; overflow: visible; }
+        .view-switcher { display: flex; justify-content: center; gap: 10px; margin-bottom: 0; flex-wrap: nowrap; overflow: visible; white-space: nowrap; }
+        .map-settings-menu { position: relative; flex: 0 0 auto; }
+        .map-settings-toggle { min-width: 48px; }
+        .config-section { display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 4200; width: min(620px, calc(100vw - 40px)); box-sizing: border-box; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); border: 1px solid #d5dfd5; margin: 0; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; overflow: visible; white-space: normal; }
+        .map-settings-menu.open .config-section { display: flex; }
+        .config-section .config-group { flex: 0 0 auto; }
+        .config-section #manualLimitsGroup { flex-wrap: wrap !important; white-space: normal; }
+        @media(max-width:700px) { .map-toolbar { justify-content: flex-start; } .view-switcher { justify-content: flex-start; overflow-x: auto; max-width: calc(100% - 58px); } .view-btn { padding: 8px 10px; font-size: 12px; } .config-section { right: 0; max-width: calc(100vw - 40px); } }
         .view-btn { padding: 10px 16px; border: 2px solid var(--brand-green); background: white; color: var(--brand-green-dark); border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; flex: 0 0 auto; }
         .view-icon { width: 21px; height: 21px; flex: 0 0 21px; }
         .view-btn.active { background: var(--brand-green); color: white; }
@@ -478,39 +486,48 @@
     </section>
 
     <!-- Přepínač pohledů -->
+    <div class="map-toolbar">
     <div class="view-switcher">
         <button class="view-btn" id="btnViewNetwork" onclick="switchView('network')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5 16 4l9 5v10l-9 5-9-5zM7 8.5l9 5 9-4.5M16 13.5V24M3 27l6-3 6 3 6-3 8 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="8.5" r="2.3" fill="currentColor"/><circle cx="16" cy="13.5" r="2.3" fill="currentColor"/><circle cx="25" cy="9" r="2.3" fill="currentColor"/></svg><span>Síťová mapa (Uzly a šipky)</span></button>
         <button class="view-btn" id="btnViewSankey" onclick="switchView('sankey')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h7l7 6h10M4 16h7l7 0h10M4 25h7l7-6h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m24 9 4 4-4 4M24 12l4 4-4 4M24 15l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sankey diagram (Toky kWh)</span></button>
         <button class="view-btn active" id="btnViewGeomap" onclick="switchView('geomap')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 13c0 7-9 15-9 15S7 20 7 13a9 9 0 1 1 18 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Živá geografická mapa (Enerkom)</span></button>
     </div>
-
-    <div class="config-section">
-        <div class="config-group">
-            <input type="checkbox" id="enableHeatmap" checked onchange="toggleHeatmapInputs()">
-            <label for="enableHeatmap"><strong>HeatMapa</strong></label>
-        </div>
-        <div class="config-group" id="autoScaleWrapper">
-            <input type="checkbox" id="autoScaleHeatmap" checked onchange="toggleHeatmapInputs()">
-            <label for="autoScaleHeatmap"><strong>Škála 5 stupňů</strong></label>
-        </div>
-        <div id="manualLimitsGroup" class="disabled-opt" style="display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;">
-            <div class="config-group">
-                <label>Silný (červená) od:</label>
-                <input type="number" id="limitRed" class="config-input" value="50" min="0">
-                <span>kWh</span>
-            </div>
-            <div class="config-group">
-                <label>Střední (modrá) od:</label>
-                <input type="number" id="limitBlue" class="config-input" value="15" min="0">
-                <span>kWh</span>
-            </div>
-            <button class="btn-apply" onclick="updateVisualizations()">Použít</button>
-        </div>
-        <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 8px;">
-            <input type="checkbox" id="hideZeroFlows" checked onchange="updateVisualizations()">
-            <label for="hideZeroFlows">Bez nulových (0 kWh)</label>
+        <div class="map-settings-menu" id="mapSettingsMenu">
+            <button type="button" class="view-btn map-settings-toggle" id="mapSettingsToggle" aria-expanded="false" aria-controls="mapSettingsPanel" title="Nastavení mapy" onclick="toggleMapSettings(event)">
+                <svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span>Nastavení</span>
+            </button>
+<div class="config-section" id="mapSettingsPanel" role="region" aria-label="Nastavení mapy">
+                    <div class="config-group">
+                        <input type="checkbox" id="enableHeatmap" checked onchange="toggleHeatmapInputs()">
+                        <label for="enableHeatmap"><strong>HeatMapa</strong></label>
+                    </div>
+                    <div class="config-group" id="autoScaleWrapper">
+                        <input type="checkbox" id="autoScaleHeatmap" checked onchange="toggleHeatmapInputs()">
+                        <label for="autoScaleHeatmap"><strong>Škála 5 stupňů</strong></label>
+                    </div>
+                    <div id="manualLimitsGroup" class="disabled-opt" style="display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;">
+                        <div class="config-group">
+                            <label>Silný (červená) od:</label>
+                            <input type="number" id="limitRed" class="config-input" value="50" min="0">
+                            <span>kWh</span>
+                        </div>
+                        <div class="config-group">
+                            <label>Střední (modrá) od:</label>
+                            <input type="number" id="limitBlue" class="config-input" value="15" min="0">
+                            <span>kWh</span>
+                        </div>
+                        <button class="btn-apply" onclick="updateVisualizations()">Použít</button>
+                    </div>
+                    <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 8px;">
+                        <input type="checkbox" id="hideZeroFlows" checked onchange="updateVisualizations()">
+                        <label for="hideZeroFlows">Bez nulových (0 kWh)</label>
+                    </div>
+                </div>
         </div>
     </div>
+
+
 
     <!-- Síťová mapa -->
     <div id="network-container">
@@ -843,6 +860,16 @@
 
 <script>
 
+    const brandHeader = document.querySelector('.brand-header');
+    if (brandHeader) {
+        brandHeader.addEventListener('click', (event) => {
+            if (event.target.closest('button, a, input, select, textarea, label')) return;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        brandHeader.style.cursor = 'pointer';
+        brandHeader.setAttribute('title', 'Kliknutím se vrátíte na začátek stránky');
+    }
+
     const versionToggle = document.getElementById('versionToggle');
     const versionPanel = document.getElementById('versionPanel');
     versionToggle.addEventListener('click', () => {
@@ -979,6 +1006,31 @@
         }
         return null;
     }
+
+    function toggleMapSettings(event) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById('mapSettingsMenu');
+        const button = document.getElementById('mapSettingsToggle');
+        const isOpen = menu.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    document.addEventListener('click', (event) => {
+        const menu = document.getElementById('mapSettingsMenu');
+        if (menu && !menu.contains(event.target)) {
+            menu.classList.remove('open');
+            const button = document.getElementById('mapSettingsToggle');
+            if (button) button.setAttribute('aria-expanded', 'false');
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            const menu = document.getElementById('mapSettingsMenu');
+            const button = document.getElementById('mapSettingsToggle');
+            if (menu) menu.classList.remove('open');
+            if (button) button.setAttribute('aria-expanded', 'false');
+        }
+    });
 
     function switchView(view) {
         currentView = view;
