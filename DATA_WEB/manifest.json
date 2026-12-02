@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -199,7 +199,8 @@
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
       "period": "2026-11",
-      "status": "current"
+      "status": "old",
+      "superseded_by": "Export-dat-2026-12-02-02-10-report-02_12_2026_14_10.csv"
     },
     {
       "name": "edc_vyroba_sk-EnerkomJBC_01_2026-11.csv",
@@ -208,7 +209,8 @@
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
       "period": "2026-11",
-      "status": "current"
+      "status": "old",
+      "superseded_by": "Export-dat-2026-12-02-02-11-report-02_12_2026_14_11.csv"
     },
     {
       "name": "edc_vyroba_sk-EnerkomJBC_01_2026-11_OLD_2026-11-26.csv",
@@ -261,6 +263,24 @@
       "path": "DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-11.csv",
       "source": "MARFY",
       "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "current"
+    },
+    {
+      "name": "Export-dat-2026-12-02-02-10-report-02_12_2026_14_10.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-02-02-10-report-02_12_2026_14_10.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "current"
+    },
+    {
+      "name": "Export-dat-2026-12-02-02-11-report-02_12_2026_14_11.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-02-02-11-report-02_12_2026_14_11.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
       "period": "2026-11",
       "status": "current"
