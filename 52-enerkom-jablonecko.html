@@ -175,16 +175,18 @@
         @media(max-width:600px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; } .kpi-card { padding:11px 7px; } }
 
         /* Ovládací lišta heatmapy */
-        .config-section { background: white; padding: 14px 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8e2; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
-        .config-group { display: flex; align-items: center; gap: 7px; font-size: 13.5px; }
+        .config-section { background: white; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8e2; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+        .config-group { display: flex; align-items: center; gap: 7px; font-size: 13.5px; white-space: nowrap; flex: 0 0 auto; }
+        #manualLimitsGroup { flex-wrap: nowrap !important; white-space: nowrap; flex: 0 0 auto; }
         .config-group input[type="checkbox"] { accent-color: var(--brand-green); width: 16px; height: 16px; cursor: pointer; }
         .config-input { width: 58px; padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; }
         .btn-apply { background: var(--brand-green); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
         .btn-apply:hover { background: var(--brand-green-dark); }
         
         /* Přepínač pohledů (Návrh 4 - zelený styl) */
-        .view-switcher { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
-        .view-btn { padding: 10px 20px; border: 2px solid var(--brand-green); background: white; color: var(--brand-green-dark); border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+        .view-switcher { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+        .view-btn { padding: 10px 16px; border: 2px solid var(--brand-green); background: white; color: var(--brand-green-dark); border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; flex: 0 0 auto; }
+        .view-icon { width: 21px; height: 21px; flex: 0 0 21px; }
         .view-btn.active { background: var(--brand-green); color: white; }
         .view-btn:hover:not(.active) { background: var(--brand-green-light); }
 
@@ -464,6 +466,21 @@
     <div id="history-compare" class="history-compare" style="display:none"></div>
 
     <!-- Konfigurace 5stupňové heatmapy -->
+    
+
+    <!-- Nadpis hlavního přehledu a map -->
+    <section class="map-section-heading" aria-labelledby="main-title">
+        <h1 id="main-title">Interaktivní mapa sdílení energie</h1>
+        <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
+    </section>
+
+    <!-- Přepínač pohledů -->
+    <div class="view-switcher">
+        <button class="view-btn" id="btnViewNetwork" onclick="switchView('network')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5 16 4l9 5v10l-9 5-9-5zM7 8.5l9 5 9-4.5M16 13.5V24M3 27l6-3 6 3 6-3 8 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="8.5" r="2.3" fill="currentColor"/><circle cx="16" cy="13.5" r="2.3" fill="currentColor"/><circle cx="25" cy="9" r="2.3" fill="currentColor"/></svg><span>Síťová mapa (Uzly a šipky)</span></button>
+        <button class="view-btn" id="btnViewSankey" onclick="switchView('sankey')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h7l7 6h10M4 16h7l7 0h10M4 25h7l7-6h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m24 9 4 4-4 4M24 12l4 4-4 4M24 15l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sankey diagram (Toky kWh)</span></button>
+        <button class="view-btn active" id="btnViewGeomap" onclick="switchView('geomap')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 13c0 7-9 15-9 15S7 20 7 13a9 9 0 1 1 18 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Živá geografická mapa (Enerkom)</span></button>
+    </div>
+
     <div class="config-section">
         <div class="config-group">
             <input type="checkbox" id="enableHeatmap" checked onchange="toggleHeatmapInputs()">
@@ -490,19 +507,6 @@
             <input type="checkbox" id="hideZeroFlows" checked onchange="updateVisualizations()">
             <label for="hideZeroFlows">Skrýt nulové toky (0 kWh)</label>
         </div>
-    </div>
-
-    <!-- Nadpis hlavního přehledu a map -->
-    <section class="map-section-heading" aria-labelledby="main-title">
-        <h1 id="main-title">Interaktivní mapa sdílení energie</h1>
-        <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
-    </section>
-
-    <!-- Přepínač pohledů -->
-    <div class="view-switcher">
-        <button class="view-btn" id="btnViewNetwork" onclick="switchView('network')">Síťová mapa (Uzly a šipky)</button>
-        <button class="view-btn" id="btnViewSankey" onclick="switchView('sankey')">Sankey diagram (Toky kWh)</button>
-        <button class="view-btn active" id="btnViewGeomap" onclick="switchView('geomap')">Živá geografická mapa (Enerkom)</button>
     </div>
 
     <!-- Síťová mapa -->
