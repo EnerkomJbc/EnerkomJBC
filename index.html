@@ -727,7 +727,7 @@
       </div>
     </section>
     <ol class="version-history">
-      <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Výsledek úklidu se zobrazuje přímo v aplikaci přes JSONP bez vyskakovacího okna; zbývá ověřit nasazení, přístupová oprávnění, semafor a rozpoznávání EDC exportů.</span></li>
+      <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Výsledek úklidu se zobrazuje přímo v aplikaci přes JSONP bez vyskakovacího okna. Zavírání výsledkového okna funguje tlačítkem Zavřít i klávesou Escape. InfoUPLOAD zobrazuje pouze aktuální soubory; nahrazené revize se do přehledu ani počtů nezahrnují.</span></li>
       <li><span class="version-number">Verze 54</span><span>Aktualizace načítání manifestu DATA_WEB; InfoUPLOAD nyní pracuje s novými EDC exporty za listopad 2026 a správně rozlišuje výrobu a sdílení.</span></li>
       <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
       <li><span class="version-number">Verze 52</span><span>Úprava KPI celkové sdílené energie na součet od začátku a za aktuální rok; InfoUPLOAD doplněn o čtyři samostatné řádky aktuálnosti dat a přehled obsahu úložiště; navigace rozdělena na MENU a DATA.</span></li>
@@ -800,7 +800,7 @@
           <li>Aktuálnost se musí vyhodnocovat samostatně pro každý ze čtyř typů podle skutečných dat v CSV. MARFY a EDC mohou končit různými dny. Datum vytvoření souboru není automaticky datem aktuálnosti dat.</li>
           <li>V budoucnu lze při úklidu vytvářet i vlastní normalizované datové soubory pro web, ale jejich formát se musí odvodit z reálných potřeb současné aplikace a zachovat informaci o zdroji a aktuálnosti.</li>
         </ul>
-        <p><strong>Důležité – otevřené úkoly:</strong> Ověřit nasazení JSONP odpovědi Apps Scriptu pro akci process a zobrazení výsledku přímo v modálním okně. Zkontrolovat přístupová oprávnění endpointu, semafor a správné rozpoznávání EDC exportů. Serverová odpověď vrací strukturované údaje o výsledku a chybách, nikoliv HTML stránku. EDC období se určuje z prvního a posledního data ve sloupci Datum; hlavičky IN-…/OUT-… označují EDC sdílení, zatímco dvojice EANd-EANo označují EDC výrobu. Ověřit rozpoznání typu i období při každém novém uploadu; chybný měsíc nesmí skončit jako undefined-YYYY. Ověřit manifest pro všechny čtyři typy exportů a semafor. Všechny chyby zpracování musí ponechat zdrojové soubory v Upload.</p>
+        <p><strong>Důležité – otevřené úkoly:</strong> Dále ověřit přístupová oprávnění endpointu a semafor EDC. InfoUPLOAD má zobrazovat pouze aktuální soubory; starší nahrazené revize se odstraňují z DATA_WEB a nezobrazují se v počtech ani seznamu. Historická období jednotlivých měsíců zůstávají zachována pro grafy a přehled vývoje. EDC období se určuje z prvního a posledního data ve sloupci Datum; hlavičky IN-…/OUT-… označují EDC sdílení, zatímco dvojice EANd-EANo označují EDC výrobu. Ověřit rozpoznání typu i období při každém novém uploadu; chybný měsíc nesmí skončit jako undefined-YYYY. Ověřit manifest pro všechny čtyři typy exportů a semafor. Všechny chyby zpracování musí ponechat zdrojové soubory v Upload.</p>
         <p><strong>Potvrzení:</strong> O nahrání na GitHub informuj jako o dokončeném pouze tehdy, když nástroj potvrdí úspěšné uložení. Pokud se publikace nepodaří, sděl to výslovně a neslibuj, že je aplikace na webu aktualizovaná.</p>
       </div>
     </div></div></div>
@@ -2562,11 +2562,10 @@ historyStatus.textContent = 'Načítám seznam období…';
         host.innerHTML = '';
         uploadInfoTypes.forEach(source => {
             const current = files.filter(file => file.type === source.type && file.status !== 'old').length;
-            const old = files.filter(file => file.type === source.type && file.status === 'old').length;
             const card = document.createElement('div');
             card.className = 'upload-info-count';
             const strong = document.createElement('strong'); strong.textContent = source.label;
-            const span = document.createElement('span'); span.textContent = current + ' aktuálních · ' + old + ' historických';
+            const span = document.createElement('span'); span.textContent = current + ' souborů';
             card.append(strong,span); host.appendChild(card);
         });
     }
@@ -2605,7 +2604,8 @@ historyStatus.textContent = 'Načítám seznam období…';
         loadDataManifest().then(async files => {
             await uploadInfoRenderCalendar(files);
             uploadInfoRenderCounts(files);
-            const sorted = files.slice().sort((a,b) => {
+            const activeFiles = files.filter(file => file.status !== 'old');
+            const sorted = activeFiles.slice().sort((a,b) => {
                 const source = String(a.source || '').localeCompare(String(b.source || ''), 'cs');
                 if (source) return source;
                 const period = String(b.period || '').localeCompare(String(a.period || ''));
@@ -2614,12 +2614,10 @@ historyStatus.textContent = 'Načítám seznam období…';
             const rows = sorted.map(file => {
                 const range = uploadInfoDateRange(file);
                 const type = ({ marfy_prehled:'MARFY – přehled sdílení', marfy_sestava:'MARFY – sestava', edc_vyroba:'EDC – výroba', edc_sdileni:'EDC – sdílení' })[file.type] || file.type || 'CSV';
-                const state = file.status === 'old' ? 'Historický' : 'Aktuální';
                 const tr = document.createElement('tr');
-                [file.source || '—', type, file.group || '—', uploadInfoDate(range?.from), uploadInfoDate(range?.to), state, file.name].forEach((value, index) => {
+                [file.source || '—', type, file.group || '—', uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name].forEach(value => {
                     const td = document.createElement('td');
                     td.textContent = value;
-                    if (index === 5) td.className = file.status === 'old' ? 'upload-info-status-old' : 'upload-info-status-current';
                     tr.appendChild(td);
                 });
                 return tr;
@@ -2628,7 +2626,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             table.className = 'upload-info-table';
             const thead = document.createElement('thead');
             const headRow = document.createElement('tr');
-            ['Zdroj','Typ souboru','Skupina','Platnost od','Platnost do','Stav','Název souboru'].forEach(label => {
+            ['Zdroj','Typ souboru','Skupina','Platnost od','Platnost do','Název souboru'].forEach(label => {
                 const th = document.createElement('th'); th.textContent = label; headRow.appendChild(th);
             });
             thead.appendChild(headRow); table.appendChild(thead);
@@ -2636,7 +2634,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             rows.forEach(row => tbody.appendChild(row));
             table.appendChild(tbody);
             wrap.appendChild(table);
-            status.textContent = 'V datovém úložišti je evidováno CSV souborů: ' + files.length + '.';
+            status.textContent = 'V datovém úložišti je evidováno aktuálních CSV souborů: ' + activeFiles.length + '.';
             summary.textContent = 'Datum platnosti v seznamu vychází z názvu nebo měsíce exportu; datum nahrání souboru je samostatná informace.';
         }).catch(error => {
             status.textContent = 'Seznam CSV se nepodařilo načíst: ' + error.message;
@@ -2865,11 +2863,21 @@ historyStatus.textContent = 'Načítám seznam období…';
             script.src = endpoint + '?action=process&callback=' + callbackName + '&_=' + Date.now();
             document.head.appendChild(script);
         });
-        document.getElementById('cleanupModalClose')?.addEventListener('click', () => {
-            document.getElementById('cleanupModal')?.classList.remove('open');
+        // Modal je v HTML až za tímto skriptem, proto používáme delegaci událostí.
+        // Tím je zavírací tlačítko funkční i po načtení celé stránky.
+        document.addEventListener('click', event => {
+            if (event.target.closest('#cleanupModalClose')) {
+                document.getElementById('cleanupModal')?.classList.remove('open');
+                return;
+            }
+            if (event.target.id === 'cleanupModal') {
+                event.target.classList.remove('open');
+            }
         });
-        document.getElementById('cleanupModal')?.addEventListener('click', event => {
-            if (event.target.id === 'cleanupModal') document.getElementById('cleanupModal').classList.remove('open');
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                document.getElementById('cleanupModal')?.classList.remove('open');
+            }
         });
         document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { closeHeaderMenus(); downloadDataWebZip(); });
         document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('editGuidanceOpen')?.click(); });
