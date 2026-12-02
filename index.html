@@ -161,8 +161,8 @@
         @media(max-width:650px) { .source-flow { grid-template-columns:1fr; } .info-dialog { padding:16px; } #mini-history-chart { height:220px; } }
 
         /* Souhrnné karty (Návrh 4 - zelený akcent) */
-        .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-bottom: 18px; }
-        .kpi-card { background: white; padding: 14px 18px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #d5e2d5; border-left: 4px solid var(--brand-green); text-align: center; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(5, max-content); justify-content: space-between; align-items: stretch; gap: 12px; margin-bottom: 18px; }
+        .kpi-card { width: max-content; max-width: 100%; background: white; padding: 14px 18px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #d5e2d5; border-left: 4px solid var(--brand-green); text-align: center; }
         .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: bold; margin-bottom: 4px; }
         .kpi-value { font-size: 22px; font-weight: bold; color: var(--brand-dark); }
 
@@ -635,7 +635,7 @@
     </a>
     <button type="button" class="version-toggle" id="versionToggle" aria-expanded="false" aria-controls="versionPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M8 2h8"/></svg>
-      <span><strong>Verze aplikace</strong><small>Aktuální verze: 51</small></span>
+      <span><strong>Verze aplikace</strong><small>Aktuální verze: 52</small></span>
       <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <button type="button" class="footer-icon-btn" id="editGuidanceOpen" title="Pokyny pro úpravy" aria-label="Pokyny pro úpravy">
@@ -832,6 +832,7 @@
         const expanded = versionToggle.getAttribute('aria-expanded') === 'true';
         versionToggle.setAttribute('aria-expanded', String(!expanded));
         versionPanel.classList.toggle('open', !expanded);
+        if (!expanded) requestAnimationFrame(() => versionPanel.scrollIntoView({ behavior: 'smooth', block: 'end' }));
     });
     
     // Vnořenou vizi dat lze otevřít až uvnitř rozbalené historie verzí.
@@ -2312,14 +2313,14 @@ historyStatus.textContent = 'Načítám seznam období…';
     ];
 
     function uploadInfoMonthKey(file) {
-        const period = String(file.period || '').match(/^(\\d{4})-(\\d{2})$/);
+        const period = String(file.period || '').match(/^(\d{4})-(\d{2})$/);
         if (period) return period[1] + '-' + period[2];
         const range = uploadInfoDateRange(file);
         return range ? range.from.getFullYear() + '-' + String(range.from.getMonth()+1).padStart(2,'0') : null;
     }
 
     function uploadInfoMonthLabel(date, short = false) {
-        const month = date.toLocaleDateString('cs-CZ', { month: short ? 'short' : 'long' }).replace(/\\.$/,'');
+        const month = date.toLocaleDateString('cs-CZ', { month: short ? 'short' : 'long' }).replace(/\.$/,'');
         return short ? month.slice(0,3) + ' ' + String(date.getFullYear()).slice(-2) : month + ' ' + date.getFullYear();
     }
 
@@ -2333,7 +2334,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             const response = await fetch(HISTORY_DATA_BASE + file.path);
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const csv = await response.text();
-            const lines = csv.trim().split(/\\r?\\n/);
+            const lines = csv.trim().split(/\r?\n/);
             for (let i = lines.length - 1; i >= 1; i--) {
                 const firstCell = lines[i].split(';')[0].replace(/^"|"$/g,'').trim();
                 const match = firstCell.match(/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/);
