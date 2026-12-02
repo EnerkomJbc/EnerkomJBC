@@ -2430,12 +2430,18 @@ historyStatus.textContent = 'Načítám seznam období…';
                 const lastDay = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
                 let ranges = candidates.map(file => ({file, range:uploadInfoDateRange(file)})).filter(item => item.range);
                 if (month.getTime() === currentStart.getTime()) {
-                    // U aktuálního měsíce ověřujeme denní rozsah EDC přímo z posledního CSV.
+                    // V aktuálním měsíci nepovažujeme měsíční název souboru za důkaz,
+                    // že data sahají až do posledního dne měsíce.
+                    const exactMarfyRanges = candidates
+                        .filter(file => file.type === 'marfy_prehled')
+                        .map(file => ({file, range:uploadInfoDateRange(file)}))
+                        .filter(item => item.range && item.range.to < new Date(month.getFullYear(),month.getMonth()+1,1));
+                    ranges = exactMarfyRanges;
                     const edcFile = candidates.filter(file => file.type === 'edc_sdileni' || file.type === 'edc_vyroba')
                         .sort((a,b) => String(b.name).localeCompare(String(a.name)))[0];
                     if (edcFile) {
                         const actualEnd = await uploadInfoActualCsvEnd(edcFile);
-                        if (actualEnd) ranges = [{file:edcFile, range:{from:new Date(month),to:actualEnd}}];
+                        if (actualEnd) ranges.push({file:edcFile, range:{from:new Date(month),to:actualEnd}});
                     }
                 }
                 const full = month.getTime() < currentStart.getTime() && ranges.some(item =>
