@@ -9,7 +9,7 @@
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
-      "period": "undefined-2026",
+      "period": "2026-11",
       "status": "current"
     },
     {
@@ -18,7 +18,7 @@
       "source": "EDC",
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
-      "period": "undefined-2026",
+      "period": "2026-11",
       "status": "current"
     },
     {
@@ -27,7 +27,7 @@
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
-      "period": "undefined-2026",
+      "period": "2026-09",
       "status": "current"
     },
     {
@@ -36,9 +36,8 @@
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
-      "period": "undefined-2026",
-      "status": "old",
-      "superseded_by": "Export-dat-2026-12-02-03-03-report-02_12_2026_15_03.csv"
+      "period": "2026-07",
+      "status": "current"
     },
     {
       "name": "edc_sdileni_sk-EnerkomJBC_01_2026-10.csv",
