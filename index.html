@@ -305,6 +305,43 @@
         a.header-menu-item { text-decoration:none; }
         .header-menu-item:hover { background:#f1f7f1; }
         .header-menu-item svg { width:17px; height:17px; flex:none; }
+        .header-data-wrap { position:relative; display:flex; align-items:center; }
+        .data-btn { min-height:42px; }
+        .header-data-popover { min-width:245px; }
+        .kpi-energy-card { min-width:0; }
+        .kpi-energy-numbers { display:flex; align-items:baseline; justify-content:center; gap:9px; white-space:nowrap; font-size:clamp(17px,1.8vw,23px); font-weight:800; color:var(--brand-dark); font-variant-numeric:tabular-nums; }
+        .kpi-energy-divider { color:#94a3b8; font-weight:400; }
+        .kpi-energy-descriptions { display:flex; justify-content:space-around; gap:8px; margin-top:4px; color:#64748b; font-size:10px; line-height:1.25; white-space:nowrap; }
+        .upload-info-currentness, .upload-info-storage { margin:15px 0 18px; padding:14px; border:1px solid #dce8dc; border-radius:9px; background:#fbfdfb; }
+        .upload-info-currentness h3, .upload-info-storage h3 { margin:0 0 12px; font-size:16px; }
+        .upload-info-calendar { display:flex; flex-direction:column; gap:10px; }
+        .upload-info-calendar-row { display:flex; align-items:center; gap:9px; min-width:0; }
+        .upload-info-calendar-name { flex:0 0 150px; color:#334155; font-size:13px; font-weight:700; }
+        .upload-info-calendar-track { display:flex; align-items:center; flex-wrap:nowrap; gap:5px; min-width:0; overflow-x:auto; padding:2px 2px 7px; }
+        .upload-month-chip { display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; padding:7px 9px; border:1px solid transparent; border-radius:7px; white-space:nowrap; font-size:11px; font-weight:650; }
+        .upload-month-chip.complete { background:#e9f4e9; border-color:#cfe4cf; color:#315d37; }
+        .upload-month-chip.partial { background:#fff4df; border-color:#f0d7a4; color:#8a5a13; }
+        .upload-month-chip.missing { background:#f1f3f1; border-color:#e1e5e1; color:#788278; }
+        .upload-month-chip svg { width:15px; height:15px; flex:0 0 auto; }
+        .upload-month-chip .month-date { font-weight:700; }
+        .upload-info-legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; color:#64748b; font-size:11px; }
+        .upload-info-legend span { display:inline-flex; align-items:center; gap:5px; }
+        .legend-dot { display:inline-block; width:8px; height:8px; border-radius:50%; }
+        .legend-dot.complete { background:#3d914b; } .legend-dot.partial { background:#d99a2b; } .legend-dot.missing { background:#aeb8ae; }
+        .upload-info-counts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+        .upload-info-count { padding:9px 10px; border:1px solid #e1e9e1; border-radius:7px; background:#fff; }
+        .upload-info-count strong { display:block; font-size:12px; color:#334155; }
+        .upload-info-count span { display:block; margin-top:3px; color:#64748b; font-size:11px; }
+        .upload-info-details-toggle { margin:10px 0 0; padding:8px 12px; border:1px solid #cbd9cb; border-radius:6px; background:#fff; color:#355b36; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+        .upload-info-details-toggle:hover { background:#f1f7f1; }
+        .upload-info-table-wrap[hidden] { display:none; }
+        @media(max-width:760px) {
+            .upload-info-calendar-row { align-items:flex-start; flex-direction:column; gap:4px; }
+            .upload-info-calendar-name { flex:auto; }
+            .upload-info-calendar-track { width:100%; max-width:100%; }
+            .upload-info-counts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .kpi-energy-descriptions { font-size:9px; }
+        }
         .upload-info-modal { display:none; position:fixed; inset:0; z-index:6100; background:rgba(15,23,42,.55); align-items:center; justify-content:center; padding:18px; }
         .upload-info-dialog { width:min(1050px,100%); max-height:88vh; overflow:auto; background:#fff; border-radius:13px; box-shadow:0 18px 55px rgba(0,0,0,.28); padding:22px; }
         .upload-info-dialog h2 { margin:0 0 7px; color:var(--brand-dark); font-size:22px; }
@@ -353,24 +390,30 @@
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 51" aria-label="Historie dat, verze aplikace 51.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 52" aria-label="Historie dat, verze aplikace 52.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V51</span>
+                <span id="historyButtonLabel">Historie V52</span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
                 GRAF
             </button>
-            <div class="header-menu-wrap" id="headerMenuWrap">
-                <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Další informace">☰</button>
-                <div class="header-menu-popover" id="headerMenuPopover" role="menu">
-                    <button type="button" class="header-menu-item" id="headerSourceData" role="menuitem">ⓘ Zdroj dat</button>
-                    <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD</button>
-                    <div class="header-menu-links-heading">Odkazy ENERKOM</div>
-                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/" target="_blank" rel="noopener noreferrer">⌂ Hlavní přehled – index</a>
+            <div class="header-data-wrap" id="headerDataWrap">
+                <button type="button" class="file-btn graph-btn data-btn" id="headerDataButton" aria-label="Otevřít datové nástroje" aria-expanded="false" aria-controls="headerDataPopover" title="Datové nástroje">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+                    DATA
+                </button>
+                <div class="header-menu-popover header-data-popover" id="headerDataPopover" role="menu">
+                    <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD – aktuálnost dat</button>
                     <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/test.html" target="_blank" rel="noopener noreferrer">🧪 Testovací stránka</a>
                     <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
                     <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
+                </div>
+            </div>
+            <div class="header-menu-wrap" id="headerMenuWrap">
+                <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Informace a odkazy">☰</button>
+                <div class="header-menu-popover" id="headerMenuPopover" role="menu">
+                    <button type="button" class="header-menu-item" id="headerSourceData" role="menuitem">ⓘ Zdroj dat</button>
                     <a class="header-menu-item" role="menuitem" href="https://enerkom-jablonecko.org/" target="_blank" rel="noopener noreferrer">🌐 Web ENERKOM Jablonecko</a>
                     <a class="header-menu-item" role="menuitem" href="mailto:info@enerkom-jablonecko.org">✉ E-mail ENERKOM</a>
                     <button type="button" class="header-menu-item" id="headerEditGuidance" role="menuitem">▤ Pokyny pro úpravy</button>
@@ -394,10 +437,10 @@
             <div class="kpi-label">Sdílená energie – vybrané období</div>
             <div class="kpi-value" id="kpi-total-kwh">0.00 kWh</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-energy-card">
             <div class="kpi-label">Sdílená energie – celkem</div>
-            <div class="kpi-value" id="kpi-all-time-kwh">Načítám…</div>
-            <div style="font-size:10px;color:#64748b;margin-top:3px;">Všechny skupiny a dostupná období</div>
+            <div class="kpi-energy-numbers"><span id="kpi-all-time-kwh">Načítám…</span><span class="kpi-energy-divider">/</span><span id="kpi-current-year-kwh">Načítám…</span></div>
+            <div class="kpi-energy-descriptions"><span>MWh od začátku sdílení</span><span>kWh za rok <span id="kpi-current-year-label">2026</span></span></div>
         </div>
         <div class="kpi-card">
             <div class="kpi-label">Zdroje</div>
@@ -639,6 +682,7 @@
       </div>
     </section>
     <ol class="version-history">
+      <li><span class="version-number">Verze 52</span><span>Úprava KPI celkové sdílené energie na součet od začátku a za aktuální rok; InfoUPLOAD doplněn o čtyři samostatné řádky aktuálnosti dat a přehled obsahu úložiště; navigace rozdělena na MENU a DATA.</span></li>
       <li><span class="version-number">Verze 51</span><span>Nová struktura DATA_WEB podle roku a zdroje; uložení CSV na GitHubu a přechod načítání historie na GitHub Pages.</span></li>
       <li><span class="version-number">Verze 50</span><span>Optimalizace hlavní stránky: sbalitelné přehledy zdrojů a odběrných míst a souhrnného grafu s tabulkou; nové rozbalovací menu v hlavičce pro otevření oken Zdroj dat a Pokyny pro úpravy.</span></li>
       <li><span class="version-number">Verze 49</span><span>Doplnění koncepce ukládání a přípravy dat MARFY a EDC; podsekce je dostupná uvnitř historie verzí. Plánované řešení zatím není implementováno.</span></li>
@@ -746,11 +790,21 @@
 <div class="upload-info-modal" id="uploadInfoModal" role="dialog" aria-modal="true" aria-labelledby="uploadInfoTitle">
   <div class="upload-info-dialog">
     <button type="button" class="history-close" id="uploadInfoClose" aria-label="Zavřít">×</button>
-    <h2 id="uploadInfoTitle">InfoUPLOAD – přehled CSV souborů</h2>
-    <p class="upload-info-help">Seznam všech CSV evidovaných v datovém úložišti webu DATA_WEB. Platnost „od–do“ je převzata z názvu souboru, případně odvozena z měsíce exportu. Starší nahrazené soubory jsou označené jako OLD.</p>
-    <div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div>
-    <div class="upload-info-table-wrap" id="uploadInfoTableWrap" hidden></div>
-    <div id="uploadInfoSummary" class="upload-info-summary"></div>
+    <h2 id="uploadInfoTitle">InfoUPLOAD – aktuálnost a obsah dat</h2>
+    <p class="upload-info-help">Každý řádek sleduje samostatný druh CSV. Zelená fajfka označuje kompletní měsíc; oranžová políčka ukazují neúplné období a datum posledních dostupných dat.</p>
+    <section class="upload-info-currentness">
+      <h3>Aktuálnost dat – posledních 6 měsíců + starší období</h3>
+      <div id="uploadInfoCalendar" class="upload-info-calendar"></div>
+      <div class="upload-info-legend"><span><i class="legend-dot complete"></i> Kompletní měsíc</span><span><i class="legend-dot partial"></i> Neúplné období</span><span><i class="legend-dot missing"></i> Data nejsou k dispozici</span></div>
+    </section>
+    <section class="upload-info-storage">
+      <h3>Obsah datového úložiště</h3>
+      <div id="uploadInfoCounts" class="upload-info-counts"></div>
+      <div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div>
+      <button type="button" class="upload-info-details-toggle" id="uploadInfoDetailsToggle" aria-expanded="false">Zobrazit seznam CSV souborů</button>
+      <div class="upload-info-table-wrap" id="uploadInfoTableWrap" hidden></div>
+      <div id="uploadInfoSummary" class="upload-info-summary"></div>
+    </section>
   </div>
 </div>
 
@@ -1897,7 +1951,17 @@ historyStatus.textContent = 'Načítám seznam období…';
                 allHistorySummaries = Array.from(grouped.values()).sort((a,b) => a.end - b.end);
                 if (!allHistorySelectedPeriodKey && allHistorySummaries.length) allHistorySelectedPeriodKey = allHistorySummaries[allHistorySummaries.length - 1].key;
                 const allTimeTotal = successful.reduce((sum, result) => sum + summarizeHistoryMatrix(result.matrix, result.file.name).total, 0);
-                document.getElementById('kpi-all-time-kwh').textContent = `${allTimeTotal.toLocaleString('cs-CZ', {minimumFractionDigits:2, maximumFractionDigits:2})} kWh`;
+                const currentYear = new Date().getFullYear();
+                const currentYearTotal = successful.reduce((sum, result) => {
+                    const period = extractPeriodFromFilename(result.file.name);
+                    return period && period.from.getFullYear() === currentYear
+                        ? sum + summarizeHistoryMatrix(result.matrix, result.file.name).total
+                        : sum;
+                }, 0);
+                const yearLabel = document.getElementById('kpi-current-year-label');
+                if (yearLabel) yearLabel.textContent = String(currentYear);
+                animateKpiValue(document.getElementById('kpi-all-time-kwh'), allTimeTotal / 1000, 2);
+                animateKpiValue(document.getElementById('kpi-current-year-kwh'), currentYearTotal, 2);
                 renderAllHistoryChart();
                 const failedCount = results.length - successful.length;
                 status.textContent = `Načteno ${successful.length} souborů ze ${files.length}; souhrn obsahuje ${allHistorySummaries.length} období ze skupin JANOV, PALACKÉHO a ENERKOM JBC 01.${failedCount ? ` Pozor: ${failedCount} souborů se nepodařilo načíst.` : ''}`;
@@ -1909,6 +1973,24 @@ historyStatus.textContent = 'Načítám seznam období…';
                 finishStartupProgressBranch(true);
             });
         });
+    }
+
+
+    // Čistě vizuální animace již vypočtené hodnoty KPI; načítání ani výpočty dat nemění.
+    function animateKpiValue(element, target, decimals = 2) {
+        if (!element || !Number.isFinite(target)) return;
+        const formatter = value => value.toLocaleString('cs-CZ', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) { element.textContent = formatter(target); return; }
+        const duration = 850;
+        const start = performance.now();
+        const frame = now => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            element.textContent = formatter(target * eased);
+            if (progress < 1) requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
     }
 
     function loadSelectedHistoryPeriod(period) {
@@ -2155,7 +2237,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     function loadDataManifest() {
         if (Array.isArray(DATA_MANIFEST_FILES)) return Promise.resolve(DATA_MANIFEST_FILES);
         if (!dataManifestPromise) {
-            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=51')
+            dataManifestPromise = fetch(HISTORY_MANIFEST_URL + '?v=52')
                 .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
                 .then(manifest => {
                     if (!manifest || !Array.isArray(manifest.files)) throw new Error('Manifest neobsahuje seznam souborů.');
@@ -2197,7 +2279,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             document.body.appendChild(link);
             link.click();
             link.remove();
-            closeMenu();
+            window.closeHeaderMenus?.();
             setTimeout(() => URL.revokeObjectURL(url), 30000);
             button.title = 'Staženo ' + files.length + ' datových souborů.';
         } catch (error) {
@@ -2222,17 +2304,194 @@ historyStatus.textContent = 'Načítám seznam období…';
         return date ? date.toLocaleDateString('cs-CZ') : '—';
     }
 
+    const uploadInfoTypes = [
+        { type:'marfy_prehled', label:'MARFY – přehled' },
+        { type:'marfy_sestava', label:'MARFY – sestava' },
+        { type:'edc_sdileni', label:'EDC – sdílení' },
+        { type:'edc_vyroba', label:'EDC – výroba' }
+    ];
+
+    function uploadInfoMonthKey(file) {
+        const period = String(file.period || '').match(/^(\\d{4})-(\\d{2})$/);
+        if (period) return period[1] + '-' + period[2];
+        const range = uploadInfoDateRange(file);
+        return range ? range.from.getFullYear() + '-' + String(range.from.getMonth()+1).padStart(2,'0') : null;
+    }
+
+    function uploadInfoMonthLabel(date, short = false) {
+        const month = date.toLocaleDateString('cs-CZ', { month: short ? 'short' : 'long' }).replace(/\\.$/,'');
+        return short ? month.slice(0,3) + ' ' + String(date.getFullYear()).slice(-2) : month + ' ' + date.getFullYear();
+    }
+
+    function uploadInfoCheckIcon() {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="#3d914b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12.2 2.8 2.8 5.8-6"/></svg>';
+    }
+
+    async function uploadInfoActualCsvEnd(file) {
+        if (!file || !file.path) return null;
+        try {
+            const response = await fetch(HISTORY_DATA_BASE + file.path);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const csv = await response.text();
+            const lines = csv.trim().split(/\\r?\\n/);
+            for (let i = lines.length - 1; i >= 1; i--) {
+                const firstCell = lines[i].split(';')[0].replace(/^"|"$/g,'').trim();
+                const match = firstCell.match(/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/);
+                if (match) return new Date(+match[3], +match[2]-1, +match[1]);
+            }
+        } catch (error) {
+            console.warn('Aktuálnost CSV nelze ověřit:', file.name, error);
+        }
+        return null;
+    }
+
+    function uploadInfoChip(label, state, detail = '', icon = false) {
+        const chip = document.createElement('span');
+        chip.className = 'upload-month-chip ' + state;
+        const title = detail ? label + ' – ' + detail : label;
+        chip.title = title;
+        const name = document.createElement('span');
+        name.textContent = label;
+        chip.appendChild(name);
+        if (icon) chip.insertAdjacentHTML('beforeend', uploadInfoCheckIcon());
+        if (detail) {
+            const extra = document.createElement('span');
+            extra.className = 'month-date';
+            extra.textContent = detail;
+            chip.appendChild(extra);
+        }
+        return chip;
+    }
+
+    async function uploadInfoRenderCalendar(files) {
+        const host = document.getElementById('uploadInfoCalendar');
+        if (!host) return;
+        host.innerHTML = '';
+        const now = new Date();
+        const currentStart = new Date(now.getFullYear(), now.getMonth(), 1);
+        const visibleMonths = Array.from({length:6}, (_, i) => new Date(now.getFullYear(), now.getMonth()-5+i, 1));
+        for (const source of uploadInfoTypes) {
+            const currentFiles = files.filter(file => file.type === source.type && file.status !== 'old');
+            const monthMap = new Map();
+            currentFiles.forEach(file => {
+                const key = uploadInfoMonthKey(file);
+                if (!key) return;
+                if (!monthMap.has(key)) monthMap.set(key, []);
+                monthMap.get(key).push(file);
+            });
+            const row = document.createElement('div');
+            row.className = 'upload-info-calendar-row';
+            const name = document.createElement('div');
+            name.className = 'upload-info-calendar-name';
+            name.textContent = source.label;
+            row.appendChild(name);
+            const track = document.createElement('div');
+            track.className = 'upload-info-calendar-track';
+
+            const allKeys = Array.from(monthMap.keys()).sort();
+            const olderKeys = allKeys.filter(key => {
+                const [y,m] = key.split('-').map(Number);
+                return new Date(y,m-1,1) < visibleMonths[0];
+            });
+            if (olderKeys.length) {
+                const [firstYear,firstMonth] = olderKeys[0].split('-').map(Number);
+                const lastVisiblePrevious = new Date(visibleMonths[0].getFullYear(), visibleMonths[0].getMonth()-1, 1);
+                const firstDate = new Date(firstYear,firstMonth-1,1);
+                const firstLabel = uploadInfoMonthLabel(firstDate);
+                const lastLabel = uploadInfoMonthLabel(lastVisiblePrevious);
+                let allComplete = true;
+                let anyPartial = false;
+                for (let d = new Date(firstDate); d <= lastVisiblePrevious; d = new Date(d.getFullYear(),d.getMonth()+1,1)) {
+                    const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+                    const candidates = monthMap.get(key) || [];
+                    if (!candidates.length) allComplete = false;
+                    const lastDay = new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+                    const complete = candidates.some(file => {
+                        const range = uploadInfoDateRange(file);
+                        return range && range.from <= d && range.to >= new Date(d.getFullYear(),d.getMonth(),lastDay);
+                    });
+                    if (!complete) {
+                        allComplete = false;
+                        if (candidates.some(file => {
+                            const range = uploadInfoDateRange(file);
+                            return range && range.to >= d && range.to < new Date(d.getFullYear(),d.getMonth(),lastDay);
+                        })) anyPartial = true;
+                    }
+                }
+                const rangeLabel = firstDate.getFullYear() === lastVisiblePrevious.getFullYear()
+                    ? firstLabel.replace(' ' + firstDate.getFullYear(),'') + '–' + lastLabel
+                    : firstLabel + ' – ' + lastLabel;
+                track.appendChild(uploadInfoChip(rangeLabel, allComplete ? 'complete' : (anyPartial ? 'partial' : 'missing'), '', allComplete));
+            }
+
+            for (const month of visibleMonths) {
+                const key = month.getFullYear() + '-' + String(month.getMonth()+1).padStart(2,'0');
+                const candidates = monthMap.get(key) || [];
+                const lastDay = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+                let ranges = candidates.map(file => ({file, range:uploadInfoDateRange(file)})).filter(item => item.range);
+                if (month.getTime() === currentStart.getTime()) {
+                    // U aktuálního měsíce ověřujeme denní rozsah EDC přímo z posledního CSV.
+                    const edcFile = candidates.filter(file => file.type === 'edc_sdileni' || file.type === 'edc_vyroba')
+                        .sort((a,b) => String(b.name).localeCompare(String(a.name)))[0];
+                    if (edcFile) {
+                        const actualEnd = await uploadInfoActualCsvEnd(edcFile);
+                        if (actualEnd) ranges = [{file:edcFile, range:{from:new Date(month),to:actualEnd}}];
+                    }
+                }
+                const full = month.getTime() < currentStart.getTime() && ranges.some(item =>
+                    item.range.from <= month && item.range.to >= new Date(month.getFullYear(),month.getMonth(),lastDay));
+                if (full) {
+                    track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'complete', '', true));
+                } else {
+                    let endDate = null;
+                    ranges.forEach(item => { if (!endDate || item.range.to > endDate) endDate = item.range.to; });
+                    if (endDate && endDate.getMonth() === month.getMonth() && endDate.getFullYear() === month.getFullYear()) {
+                        const dateText = 'Data do ' + endDate.toLocaleDateString('cs-CZ');
+                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'partial', dateText));
+                    } else if (month.getTime() === currentStart.getTime()) {
+                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'partial', 'Data do —'));
+                    } else if (candidates.length) {
+                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'partial', 'Rozsah neověřen'));
+                    } else {
+                        track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'missing', 'Bez dat'));
+                    }
+                }
+            }
+            host.appendChild(row);
+        }
+    }
+
+    function uploadInfoRenderCounts(files) {
+        const host = document.getElementById('uploadInfoCounts');
+        if (!host) return;
+        host.innerHTML = '';
+        uploadInfoTypes.forEach(source => {
+            const current = files.filter(file => file.type === source.type && file.status !== 'old').length;
+            const old = files.filter(file => file.type === source.type && file.status === 'old').length;
+            const card = document.createElement('div');
+            card.className = 'upload-info-count';
+            const strong = document.createElement('strong'); strong.textContent = source.label;
+            const span = document.createElement('span'); span.textContent = current + ' aktuálních · ' + old + ' OLD';
+            card.append(strong,span); host.appendChild(card);
+        });
+    }
+
     function openUploadInfo() {
         const modal = document.getElementById('uploadInfoModal');
         const status = document.getElementById('uploadInfoStatus');
         const wrap = document.getElementById('uploadInfoTableWrap');
         const summary = document.getElementById('uploadInfoSummary');
+        const detailsButton = document.getElementById('uploadInfoDetailsToggle');
         modal.style.display = 'flex';
         wrap.hidden = true;
         wrap.innerHTML = '';
+        detailsButton.setAttribute('aria-expanded','false');
+        detailsButton.textContent = 'Zobrazit seznam CSV souborů';
         summary.textContent = '';
         status.textContent = 'Načítám seznam CSV souborů z DATA_WEB…';
-        loadDataManifest().then(files => {
+        loadDataManifest().then(async files => {
+            await uploadInfoRenderCalendar(files);
+            uploadInfoRenderCounts(files);
             const sorted = files.slice().sort((a,b) => {
                 const source = String(a.source || '').localeCompare(String(b.source || ''), 'cs');
                 if (source) return source;
@@ -2264,14 +2523,21 @@ historyStatus.textContent = 'Načítám seznam období…';
             rows.forEach(row => tbody.appendChild(row));
             table.appendChild(tbody);
             wrap.appendChild(table);
-            wrap.hidden = false;
             status.textContent = 'V datovém úložišti je evidováno CSV souborů: ' + files.length + '.';
-            summary.textContent = 'Zobrazeny jsou i starší verze označené OLD; ty se v běžném přehledu historie nepoužívají.';
+            summary.textContent = 'Datum platnosti v seznamu vychází z názvu nebo měsíce exportu; datum nahrání souboru je samostatná informace.';
         }).catch(error => {
             status.textContent = 'Seznam CSV se nepodařilo načíst: ' + error.message;
         });
     }
 
+    document.getElementById('uploadInfoDetailsToggle')?.addEventListener('click', () => {
+        const button = document.getElementById('uploadInfoDetailsToggle');
+        const wrap = document.getElementById('uploadInfoTableWrap');
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        wrap.hidden = expanded;
+        button.textContent = expanded ? 'Zobrazit seznam CSV souborů' : 'Skrýt seznam CSV souborů';
+    });
     const uploadInfoModal = document.getElementById('uploadInfoModal');
     document.getElementById('uploadInfoClose')?.addEventListener('click', () => { uploadInfoModal.style.display = 'none'; });
     uploadInfoModal?.addEventListener('click', event => { if (event.target === uploadInfoModal) uploadInfoModal.style.display = 'none'; });
@@ -2392,19 +2658,35 @@ historyStatus.textContent = 'Načítám seznam období…';
 
         const menuButton = document.getElementById('headerMenuButton');
         const menu = document.getElementById('headerMenuPopover');
-        const closeMenu = () => { menu?.classList.remove('open'); menuButton?.setAttribute('aria-expanded','false'); };
+        const dataButton = document.getElementById('headerDataButton');
+        const dataMenu = document.getElementById('headerDataPopover');
+        const closeHeaderMenus = () => {
+            menu?.classList.remove('open');
+            dataMenu?.classList.remove('open');
+            menuButton?.setAttribute('aria-expanded','false');
+            dataButton?.setAttribute('aria-expanded','false');
+        };
+        window.closeHeaderMenus = closeHeaderMenus;
         menuButton?.addEventListener('click', event => {
             event.stopPropagation();
             const open = !menu.classList.contains('open');
-            menu.classList.toggle('open', open);
-            menuButton.setAttribute('aria-expanded', String(open));
+            closeHeaderMenus();
+            if (open) { menu.classList.add('open'); menuButton.setAttribute('aria-expanded','true'); }
         });
-        document.getElementById('headerSourceData')?.addEventListener('click', () => { closeMenu(); document.getElementById('sourceDataOpen')?.click(); });
-        document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeMenu(); openUploadInfo(); });
-        document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { downloadDataWebZip(); });
-        document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeMenu(); document.getElementById('editGuidanceOpen')?.click(); });
-        document.addEventListener('click', event => { if (!event.target.closest('#headerMenuWrap')) closeMenu(); });
-        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+        dataButton?.addEventListener('click', event => {
+            event.stopPropagation();
+            const open = !dataMenu.classList.contains('open');
+            closeHeaderMenus();
+            if (open) { dataMenu.classList.add('open'); dataButton.setAttribute('aria-expanded','true'); }
+        });
+        document.getElementById('headerSourceData')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('sourceDataOpen')?.click(); });
+        document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeHeaderMenus(); openUploadInfo(); });
+        document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { closeHeaderMenus(); downloadDataWebZip(); });
+        document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('editGuidanceOpen')?.click(); });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('#headerMenuWrap') && !event.target.closest('#headerDataWrap')) closeHeaderMenus();
+        });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeHeaderMenus(); });
     })();
 
 </script>
