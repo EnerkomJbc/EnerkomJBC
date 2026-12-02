@@ -727,7 +727,7 @@
       </div>
     </section>
     <ol class="version-history">
-      <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Výsledek úklidu se zobrazuje přímo v aplikaci přes JSONP bez vyskakovacího okna. Zavírání výsledkového okna funguje tlačítkem Zavřít i klávesou Escape. InfoUPLOAD zobrazuje pouze aktuální soubory; nahrazené revize se do přehledu ani počtů nezahrnují.</span></li>
+      <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Úklid se spouští přímo bez potvrzovacího dialogu; výsledek se zobrazuje ve vlastním okně aplikace přes JSONP. Zavírání výsledkového okna funguje tlačítkem Zavřít i klávesou Escape. InfoUPLOAD zobrazuje pouze aktuální soubory; nahrazené revize se do přehledu ani počtů nezahrnují.</span></li>
       <li><span class="version-number">Verze 54</span><span>Aktualizace načítání manifestu DATA_WEB; InfoUPLOAD nyní pracuje s novými EDC exporty za listopad 2026 a správně rozlišuje výrobu a sdílení.</span></li>
       <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
       <li><span class="version-number">Verze 52</span><span>Úprava KPI celkové sdílené energie na součet od začátku a za aktuální rok; InfoUPLOAD doplněn o čtyři samostatné řádky aktuálnosti dat a přehled obsahu úložiště; navigace rozdělena na MENU a DATA.</span></li>
@@ -799,6 +799,11 @@
           <li>Při chybě publikace se zdrojové soubory nesmí smazat. Mazání proběhne až po ověření výsledku.</li>
           <li>Aktuálnost se musí vyhodnocovat samostatně pro každý ze čtyř typů podle skutečných dat v CSV. MARFY a EDC mohou končit různými dny. Datum vytvoření souboru není automaticky datem aktuálnosti dat.</li>
           <li>V budoucnu lze při úklidu vytvářet i vlastní normalizované datové soubory pro web, ale jejich formát se musí odvodit z reálných potřeb současné aplikace a zachovat informaci o zdroji a aktuálnosti.</li>
+        </ul>
+        <h4>Plánované změny pro verzi 56</h4>
+        <ul>
+          <li><strong>ÚKLID DAT – průběh:</strong> při spuštění ihned zobrazit v okně aplikace jednoduchou animovanou indikaci (točící se kolečko) a text, že probíhá zpracování. Po dokončení nahradit indikaci skutečným výsledkem. Procenta nepoužívat, dokud aplikace neumí měřit skutečný průběh jednotlivých kroků. Během zpracování má být zřejmé, že stránka pracuje a nemá se zavírat.</li>
+          <li><strong>Semafor aktuálnosti dat:</strong> opravit vyhodnocování a zobrazení stavů včetně zeleného záření. Po posledním upgradu Apps Scriptu se zelený stav přestal zobrazovat; porovnat aktuální chování s poslední známou funkční podobou a zjistit, zda změnu způsobila úprava úklidu nebo práce s manifestem. Neodstraňovat přitom přehled aktuálnosti jednotlivých datových zdrojů.</li>
         </ul>
         <p><strong>Důležité – otevřené úkoly:</strong> Dále ověřit přístupová oprávnění endpointu a semafor EDC. InfoUPLOAD má zobrazovat pouze aktuální soubory; starší nahrazené revize se odstraňují z DATA_WEB a nezobrazují se v počtech ani seznamu. Historická období jednotlivých měsíců zůstávají zachována pro grafy a přehled vývoje. EDC období se určuje z prvního a posledního data ve sloupci Datum; hlavičky IN-…/OUT-… označují EDC sdílení, zatímco dvojice EANd-EANo označují EDC výrobu. Ověřit rozpoznání typu i období při každém novém uploadu; chybný měsíc nesmí skončit jako undefined-YYYY. Ověřit manifest pro všechny čtyři typy exportů a semafor. Všechny chyby zpracování musí ponechat zdrojové soubory v Upload.</p>
         <p><strong>Potvrzení:</strong> O nahrání na GitHub informuj jako o dokončeném pouze tehdy, když nástroj potvrdí úspěšné uložení. Pokud se publikace nepodaří, sděl to výslovně a neslibuj, že je aplikace na webu aktualizovaná.</p>
@@ -2811,7 +2816,6 @@ historyStatus.textContent = 'Načítám seznam období…';
         document.getElementById('headerCleanupData')?.addEventListener('click', () => {
             closeHeaderMenus();
             const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec';
-            if (!window.confirm('Spustit ÚKLID DAT?\n\nSoubory ve složce Upload budou zkontrolovány, roztříděny a po úspěšné synchronizaci s GitHubem odstraněny ze složky Upload.')) return;
 
             const modal = document.getElementById('cleanupModal');
             const resultBox = document.getElementById('cleanupResult');
