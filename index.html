@@ -89,6 +89,12 @@
         .all-history-graph th, .all-history-graph td { padding:9px 10px; border-bottom:1px solid #e2e8e2; text-align:left; }
         .all-history-graph th { background:#f5f8f5; color:#475569; }
         @media(max-width:600px) { .all-history-chart { height:300px; } .all-history-graph { padding:14px; } }
+        .cleanup-modal { display:none; position:fixed; inset:0; z-index:6000; background:rgba(15,23,42,.58); align-items:center; justify-content:center; padding:16px; }
+        .cleanup-modal.open { display:flex; }
+        .cleanup-dialog { width:min(760px,100%); height:min(680px,90vh); background:#fff; border-radius:12px; box-shadow:0 18px 55px rgba(0,0,0,.3); display:flex; flex-direction:column; overflow:hidden; }
+        .cleanup-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; background:#f4f8f4; color:#294d2c; font-weight:700; }
+        .cleanup-dialog-head button { border:0; border-radius:6px; padding:7px 11px; background:#e1ebe1; color:#294d2c; cursor:pointer; font-size:16px; }
+        .cleanup-frame { border:0; width:100%; flex:1; min-height:0; background:#fff; }
         .history-modal { display:none; position:fixed; inset:0; z-index:5000; background:rgba(15,23,42,.48); align-items:center; justify-content:center; padding:18px; }
         .history-dialog { width:min(560px, 100%); max-height: min(78vh, 680px); overflow:auto; background:#fff; border-radius:12px; box-shadow:0 16px 50px rgba(0,0,0,.25); padding:22px; }
         .history-dialog h2 { margin:0 0 8px; color:var(--brand-dark); font-size:20px; }
@@ -2807,7 +2813,19 @@ historyStatus.textContent = 'Načítám seznam období…';
             closeHeaderMenus();
             const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec?action=process';
             if (!window.confirm('Spustit ÚKLID DAT?\n\nSoubory ve složce Upload budou zkontrolovány, roztříděny a po úspěšné synchronizaci s GitHubem odstraněny ze složky Upload.')) return;
-            window.open(endpoint, '_blank', 'noopener');
+            const modal = document.getElementById('cleanupModal');
+            const frame = document.getElementById('cleanupFrame');
+            if (!modal || !frame) { window.location.href = endpoint; return; }
+            modal.classList.add('open');
+            frame.src = endpoint;
+
+        });
+        document.getElementById('cleanupModalClose')?.addEventListener('click', () => {
+            document.getElementById('cleanupModal')?.classList.remove('open');
+            document.getElementById('cleanupFrame')?.setAttribute('src', 'about:blank');
+        });
+        document.getElementById('cleanupModal')?.addEventListener('click', event => {
+            if (event.target.id === 'cleanupModal') document.getElementById('cleanupModal').classList.remove('open');
         });
         document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { closeHeaderMenus(); downloadDataWebZip(); });
         document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('editGuidanceOpen')?.click(); });
@@ -2816,6 +2834,16 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
         document.addEventListener('keydown', event => { if (event.key === 'Escape') closeHeaderMenus(); });
     })();
+
+<div class="cleanup-modal" id="cleanupModal" role="dialog" aria-modal="true" aria-labelledby="cleanupModalTitle">
+    <div class="cleanup-dialog">
+        <div class="cleanup-dialog-head">
+            <span id="cleanupModalTitle">🧹 Výsledek úklidu dat</span>
+            <button type="button" id="cleanupModalClose" aria-label="Zavřít">✕ Zavřít</button>
+        </div>
+        <iframe class="cleanup-frame" id="cleanupFrame" title="Výsledek zpracování Upload" src="about:blank"></iframe>
+    </div>
+</div>
 
 </script>
 
