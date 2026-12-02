@@ -336,9 +336,9 @@
         .upload-info-details-toggle:hover { background:#f1f7f1; }
         .upload-info-table-wrap[hidden] { display:none; }
         @media(max-width:760px) {
-            .upload-info-calendar-row { align-items:flex-start; flex-direction:column; gap:4px; }
-            .upload-info-calendar-name { flex:auto; }
-            .upload-info-calendar-track { width:100%; max-width:100%; }
+            .upload-info-calendar-row { align-items:center; flex-direction:row; gap:7px; }
+            .upload-info-calendar-name { flex:0 0 118px; }
+            .upload-info-calendar-track { flex:1 1 auto; width:0; max-width:100%; }
             .upload-info-counts { grid-template-columns:repeat(2,minmax(0,1fr)); }
             .kpi-energy-descriptions { font-size:9px; }
         }
@@ -2419,9 +2419,10 @@ historyStatus.textContent = 'Načítám seznam období…';
                         })) anyPartial = true;
                     }
                 }
+                const shortYearLabel = label => label.replace(/\\b(20\\d{2})\\b/g, (_, year) => year.slice(-2));
                 const rangeLabel = firstDate.getFullYear() === lastVisiblePrevious.getFullYear()
-                    ? firstLabel.replace(' ' + firstDate.getFullYear(),'') + '–' + lastLabel
-                    : firstLabel + ' – ' + lastLabel;
+                    ? shortYearLabel(firstLabel).replace(' ' + String(firstDate.getFullYear()).slice(-2),'') + '–' + shortYearLabel(lastLabel)
+                    : shortYearLabel(firstLabel) + ' – ' + shortYearLabel(lastLabel);
                 track.appendChild(uploadInfoChip(rangeLabel, allComplete ? 'complete' : (anyPartial ? 'partial' : 'missing'), '', allComplete));
             }
 
@@ -2448,7 +2449,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                 const full = month.getTime() < currentStart.getTime() && ranges.some(item =>
                     item.range.from <= month && item.range.to >= new Date(month.getFullYear(),month.getMonth(),lastDay));
                 if (full) {
-                    track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month), 'complete', '', true));
+                    track.appendChild(uploadInfoChip(uploadInfoMonthLabel(month).replace(/\\b(20\\d{2})\\b/g, (_, year) => year.slice(-2)), 'complete', '', true));
                 } else {
                     let endDate = null;
                     ranges.forEach(item => { if (!endDate || item.range.to > endDate) endDate = item.range.to; });
