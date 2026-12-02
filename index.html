@@ -426,6 +426,7 @@
                 </button>
                 <div class="header-menu-popover header-data-popover" id="headerDataPopover" role="menu">
                     <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD – aktuálnost dat</button>
+                    <button type="button" class="header-menu-item" id="headerCleanupData" role="menuitem">🧹 ÚKLID DAT – zpracovat Upload</button>
                     <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/test.html" target="_blank" rel="noopener noreferrer">🧪 Testovací stránka</a>
                     <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
                     <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
@@ -2802,6 +2803,12 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
         document.getElementById('headerSourceData')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('sourceDataOpen')?.click(); });
         document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeHeaderMenus(); openUploadInfo(); });
+        document.getElementById('headerCleanupData')?.addEventListener('click', () => {
+            closeHeaderMenus();
+            const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec?action=process';
+            if (!window.confirm('Spustit ÚKLID DAT?\n\nSoubory ve složce Upload budou zkontrolovány, roztříděny a po úspěšné synchronizaci s GitHubem odstraněny ze složky Upload.')) return;
+            window.open(endpoint, '_blank', 'noopener');
+        });
         document.getElementById('headerDownloadDataZip')?.addEventListener('click', () => { closeHeaderMenus(); downloadDataWebZip(); });
         document.getElementById('headerEditGuidance')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('editGuidanceOpen')?.click(); });
         document.addEventListener('click', event => {
