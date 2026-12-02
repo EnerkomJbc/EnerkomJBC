@@ -2337,7 +2337,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             const lines = csv.trim().split(/\r?\n/);
             for (let i = lines.length - 1; i >= 1; i--) {
                 const firstCell = lines[i].split(';')[0].replace(/^"|"$/g,'').trim();
-                const match = firstCell.match(/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/);
+                const match = firstCell.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
                 if (match) return new Date(+match[3], +match[2]-1, +match[1]);
             }
         } catch (error) {
