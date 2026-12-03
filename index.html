@@ -1233,6 +1233,7 @@
 
     let currentDataMode = 'github';
     let lastGithubMatrix = null;
+    let currentTestFileName = '';
 
     function setDataMode(mode, fileName = '') {
         currentDataMode = mode;
@@ -1240,7 +1241,8 @@
         const fileLabel = document.getElementById('dataModeFileName');
         if (!banner) return;
         banner.classList.toggle('visible', mode === 'test');
-        if (fileLabel && mode === 'test') fileLabel.textContent = `Soubor: ${fileName}. Data jsou pouze v tomto náhledu; nejsou uložena do DATA_WEB ani na GitHub.`;
+        if (mode === 'test' && fileName) currentTestFileName = fileName;
+        if (fileLabel && mode === 'test') fileLabel.textContent = `Soubor: ${currentTestFileName}. Data jsou pouze v tomto náhledu; nejsou uložena do DATA_WEB ani na GitHub.`;
     }
 
     document.getElementById('returnGithubData')?.addEventListener('click', () => {
@@ -1284,7 +1286,7 @@
     function processRawMatrix(matrix, onProcessed = null, sourceMode = 'github') {
         if (!matrix || matrix.length < 2) { if (typeof onProcessed === 'function') onProcessed(false); return; }
         if (sourceMode === 'github') { lastGithubMatrix = matrix.map(row => Array.isArray(row) ? row.slice() : row); setDataMode('github'); }
-        else setDataMode('test', document.getElementById('dataModeFileName')?.textContent || 'ručně načtený soubor');
+        else setDataMode('test', currentTestFileName || 'ručně načtený soubor');
         let headers = matrix[0].map(h => String(h).trim());
         
         let idxSrc = headers.findIndex(h => h.toLowerCase().includes('eand'));
@@ -1333,9 +1335,9 @@
         if (!datesFrom.length || !datesTo.length) return;
         const parseDate = value => {
             const text = String(value || '').trim();
-            let m = text.match(/^(\\d{1,2})[.\\/-](\\d{1,2})[.\\/-](\\d{4})$/);
+            let m = text.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
             if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
-            m = text.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);
+            m = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
             if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
             const parsed = new Date(text);
             return Number.isNaN(parsed.getTime()) ? null : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
@@ -2660,7 +2662,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                 const key = month.getFullYear() + '-' + String(month.getMonth()+1).padStart(2,'0');
                 const candidates = monthMap.get(key) || [];
                 const monthEnd = new Date(month.getFullYear(),month.getMonth()+1,0);
-                const monthLabel = uploadInfoMonthLabel(month).replace(/\\b(20\\d{2})\\b/g, (_, year) => year.slice(-2));
+                const monthLabel = uploadInfoMonthLabel(month).replace(/\\b(20\d{2})\\b/g, (_, year) => year.slice(-2));
                 if (!candidates.length) {
                     track.appendChild(uploadInfoChip(monthLabel, 'missing', 'Bez dat'));
                     continue;
