@@ -48,6 +48,16 @@
         .map-section-heading { margin: 0 0 14px; padding: 0 2px; }
         .map-section-heading h1 { margin: 0; font-size: 23px; color: var(--brand-dark); }
         #file-name { margin-top: 4px; font-size: 13px; color: #64748b; }
+        #main-title .date-range { font-weight:700; white-space:nowrap; }
+        #main-title .date-range.complete { color:#347342; }
+        #main-title .date-range.partial { color:#b96b20; }
+        .data-mode-banner { display:none; align-items:center; justify-content:space-between; gap:12px; margin-top:9px; padding:9px 12px; border:1px solid #d69a35; border-left:4px solid #d69a35; border-radius:7px; background:#fff8eb; color:#80551b; font-size:13px; }
+        .data-mode-banner.visible { display:flex; }
+        .data-mode-banner strong { display:block; }
+        .data-mode-banner small { display:block; margin-top:2px; color:#8a6a3b; }
+        .data-mode-banner button { flex:0 0 auto; border:1px solid #b9852d; border-radius:5px; background:#fff; color:#80551b; padding:7px 10px; font-weight:700; cursor:pointer; }
+        .data-mode-banner button:hover { background:#fff0d6; }
+        @media(max-width:600px) { .data-mode-banner { align-items:flex-start; flex-direction:column; } }
         .startup-progress { display:none; margin:-5px 0 18px; padding:14px 18px; background:#fff; border:1px solid #d8e5d8; border-left:4px solid var(--brand-green); border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,.045); }
         .startup-progress.visible { display:block; }
         .startup-progress-heading { display:flex; align-items:center; gap:9px; color:#334b36; font-weight:700; font-size:14px; }
@@ -382,10 +392,18 @@
         .upload-info-dialog h2 { margin:0 0 7px; color:var(--brand-dark); font-size:22px; }
         .upload-info-help { margin:0 0 14px; color:#64748b; font-size:13px; line-height:1.5; }
         .upload-info-table-wrap { overflow:auto; max-height:62vh; border:1px solid #e2e8e2; border-radius:8px; }
-        .upload-info-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .upload-info-table { width:100%; min-width:900px; table-layout:fixed; border-collapse:collapse; font-size:12px; }
         .upload-info-table th { position:sticky; top:0; z-index:1; background:#eef4ee; }
-        .upload-info-table td, .upload-info-table th { padding:9px 10px; border-bottom:1px solid #e5eae5; text-align:left; vertical-align:top; }
-        .upload-info-table td:first-child { overflow-wrap:anywhere; min-width:260px; }
+        .upload-info-table td, .upload-info-table th { padding:6px 6px; border-bottom:1px solid #e5eae5; text-align:left; vertical-align:middle; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .upload-info-table th:nth-child(1), .upload-info-table td:nth-child(1) { width:9%; }
+        .upload-info-table th:nth-child(2), .upload-info-table td:nth-child(2) { width:7%; }
+        .upload-info-table th:nth-child(3), .upload-info-table td:nth-child(3) { width:10%; }
+        .upload-info-table th:nth-child(4), .upload-info-table td:nth-child(4) { width:12%; }
+        .upload-info-table th:nth-child(5), .upload-info-table td:nth-child(5) { width:15%; }
+        .upload-info-table th:nth-child(6), .upload-info-table td:nth-child(6), .upload-info-table th:nth-child(7), .upload-info-table td:nth-child(7) { width:9%; }
+        .upload-info-table th:nth-child(8), .upload-info-table td:nth-child(8) { width:29%; }
+        .upload-info-table td:nth-child(1), .upload-info-table th:nth-child(1) { padding-right:3px; }
+        .upload-info-table td:nth-child(2), .upload-info-table th:nth-child(2) { padding-left:3px; }
         .upload-info-status-old { color:#9a5b32; font-weight:700; }
         .upload-info-status-current { color:#397044; font-weight:700; }
         .upload-info-summary { margin:10px 0 0; color:#64748b; font-size:12px; }
@@ -525,6 +543,10 @@
     <section class="map-section-heading" aria-labelledby="main-title">
         <h1 id="main-title">Interaktivní mapa sdílení energie</h1>
         <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
+        <div class="data-mode-banner" id="dataModeBanner" role="status" aria-live="polite">
+            <div><strong>TESTOVACÍ DATA – LOKÁLNÍ NÁHLED</strong><small id="dataModeFileName">Data jsou načtena pouze v této stránce. Nejsou uložena do DATA_WEB ani na GitHub.</small></div>
+            <button type="button" id="returnGithubData">Zpět na ostrá data z GitHubu</button>
+        </div>
     </section>
 
     <!-- Přepínač pohledů -->
@@ -1024,7 +1046,7 @@
     const RED_PIN_ICON = createPinIcon('#DB4436');
     const BLUE_PIN_ICON = createPinIcon('#2B7CE9');
 
-    document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+    document.getElementById('fileInput').addEventListener('change', event => handleFileSelect(event, null, 'test'));
     document.getElementById('resetPhysicsBtn').addEventListener('click', () => {
         if(network) {
             network.setOptions({ physics: { enabled: true } });
@@ -1209,10 +1231,35 @@
         if (currentView === 'geomap') initAndRenderGeoMap();
     }
 
-    function handleFileSelect(e, onProcessed = null) {
+    let currentDataMode = 'github';
+    let lastGithubMatrix = null;
+
+    function setDataMode(mode, fileName = '') {
+        currentDataMode = mode;
+        const banner = document.getElementById('dataModeBanner');
+        const fileLabel = document.getElementById('dataModeFileName');
+        if (!banner) return;
+        banner.classList.toggle('visible', mode === 'test');
+        if (fileLabel && mode === 'test') fileLabel.textContent = `Soubor: ${fileName}. Data jsou pouze v tomto náhledu; nejsou uložena do DATA_WEB ani na GitHub.`;
+    }
+
+    document.getElementById('returnGithubData')?.addEventListener('click', () => {
+        if (!lastGithubMatrix) { alert('Ostrá data z GitHubu zatím nejsou v této relaci načtena. Obnov stránku.'); return; }
+        setDataMode('github');
+        document.getElementById('file-name').textContent = 'Zdroj: GitHub – DATA_WEB';
+        processRawMatrix(lastGithubMatrix, null, 'github');
+    });
+
+    function handleFileSelect(e, onProcessed = null, sourceMode = 'test') {
         const file = e.target.files[0];
         if (!file) return;
-        document.getElementById('file-name').innerText = `Načtený soubor: ${file.name}`;
+        if (sourceMode === 'test') {
+            setDataMode('test', file.name);
+            document.getElementById('file-name').innerText = `Ručně načtený soubor: ${file.name}`;
+        } else {
+            setDataMode('github');
+            document.getElementById('file-name').innerText = `Zdroj: GitHub – ${file.name}`;
+        }
         
         const fileExt = file.name.split('.').pop().toLowerCase();
         if (fileExt === 'xlsx' || fileExt === 'xls') {
@@ -1223,19 +1270,21 @@
                 const firstSheetName = workbook.SheetNames[0];
                 const worksheet = workbook.Sheets[firstSheetName];
                 const json = XLSX.utils.sheet_to_json(worksheet, {header: 1});
-                processRawMatrix(json, onProcessed);
+                processRawMatrix(json, onProcessed, sourceMode);
             };
             reader.readAsArrayBuffer(file);
         } else {
             Papa.parse(file, {
                 skipEmptyLines: true,
-                complete: function(results) { processRawMatrix(results.data, onProcessed); }
+                complete: function(results) { processRawMatrix(results.data, onProcessed, sourceMode); }
             });
         }
     }
 
-    function processRawMatrix(matrix, onProcessed = null) {
+    function processRawMatrix(matrix, onProcessed = null, sourceMode = 'github') {
         if (!matrix || matrix.length < 2) { if (typeof onProcessed === 'function') onProcessed(false); return; }
+        if (sourceMode === 'github') { lastGithubMatrix = matrix.map(row => Array.isArray(row) ? row.slice() : row); setDataMode('github'); }
+        else setDataMode('test', document.getElementById('dataModeFileName')?.textContent || 'ručně načtený soubor');
         let headers = matrix[0].map(h => String(h).trim());
         
         let idxSrc = headers.findIndex(h => h.toLowerCase().includes('eand'));
@@ -1280,15 +1329,35 @@
 
     function updateDateTitleDynamic(datesFrom, datesTo) {
         const titleEl = document.getElementById('main-title');
-        if (datesFrom.length > 0 && datesTo.length > 0) {
-            datesFrom.sort();
-            datesTo.sort();
-            let minDateStr = datesFrom[0];
-            let maxDateStr = datesTo[datesTo.length - 1];
-            titleEl.innerText = `Interaktivní mapa sdílení energie (${minDateStr} – ${maxDateStr})`;
-        } else {
-            titleEl.innerText = "Interaktivní mapa sdílení energie";
+        titleEl.textContent = 'Interaktivní mapa sdílení energie';
+        if (!datesFrom.length || !datesTo.length) return;
+        const parseDate = value => {
+            const text = String(value || '').trim();
+            let m = text.match(/^(\\d{1,2})[.\\/-](\\d{1,2})[.\\/-](\\d{4})$/);
+            if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+            m = text.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);
+            if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+            const parsed = new Date(text);
+            return Number.isNaN(parsed.getTime()) ? null : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+        };
+        const fromDates = datesFrom.map(parseDate).filter(Boolean).sort((a,b) => a-b);
+        const toDates = datesTo.map(parseDate).filter(Boolean).sort((a,b) => a-b);
+        if (!fromDates.length || !toDates.length) return;
+        const first = fromDates[0], last = toDates[toDates.length - 1];
+        const fmt = date => `${String(date.getDate()).padStart(2,'0')}.${String(date.getMonth()+1).padStart(2,'0')}.${date.getFullYear()}`;
+        let complete = true;
+        let cursor = new Date(first.getFullYear(), first.getMonth(), 1);
+        const lastMonth = new Date(last.getFullYear(), last.getMonth(), 1);
+        while (cursor <= lastMonth) {
+            const monthStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+            const monthEnd = new Date(cursor.getFullYear(), cursor.getMonth()+1, 0);
+            if (first > monthStart || last < monthEnd) { complete = false; break; }
+            cursor.setMonth(cursor.getMonth()+1);
         }
+        const range = document.createElement('span');
+        range.className = 'date-range ' + (complete ? 'complete' : 'partial');
+        range.textContent = ` (${fmt(first)} – ${fmt(last)})`;
+        titleEl.appendChild(range);
     }
 
     function buildNetworkAndTables() {
@@ -1940,7 +2009,8 @@ historyStatus.textContent = 'Načítám seznam období…';
                 const merged = matrices[0].slice();
                 matrices.slice(1).forEach(matrix => merged.push(...matrix.slice(1)));
                 document.getElementById('history-compare').innerHTML = ''; document.getElementById('history-compare').style.display = 'none';
-                document.getElementById('file-name').textContent = `Sloučená období: ${selected.map(f => periodLabel(f.name)).join('; ')}`;
+                setDataMode('github');
+                document.getElementById('file-name').textContent = `Zdroj: GitHub – sloučená období: ${selected.map(f => periodLabel(f.name)).join('; ')}`;
                 processRawMatrix(merged);
             } else {
                 renderHistoryComparison(results);
@@ -2711,7 +2781,9 @@ historyStatus.textContent = 'Načítám seznam období…';
                 file.group || '—', state.label, uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name];
             values.forEach((value, index) => {
                 const td = document.createElement('td');
-                td.textContent = value;
+                const shortValue = index === 2 ? ({ marfy_prehled:'Přehled', marfy_sestava:'Sestava', edc_vyroba:'Výroba', edc_sdileni:'Sdílení' })[file.type] || value : index === 4 ? ({ complete:'Kompletní', partial:'Neúplné', unknown:'Neověřeno' })[state.state] : value;
+                td.textContent = shortValue;
+                td.title = index === 7 ? file.name : String(value);
                 if (index === 4) td.className = 'upload-info-state';
                 tr.appendChild(td);
             });
@@ -2902,7 +2974,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             const csvFile = new File([data.content], file.name, { type: 'text/csv;charset=utf-8' });
             if (automatic) completeStartupProgressTask('CSV soubor stažen. Zpracováváme jeho záznamy…');
             document.getElementById('file-name').innerText = `Období: ${periodLabel(file.name)}`;
-            handleFileSelect({ target: { files: [csvFile] } }, automatic ? (ok) => { completeStartupProgressTask(ok ? 'Aktuální data byla zpracována.' : 'CSV soubor se nepodařilo zpracovat.'); finishStartupProgressBranch(ok ? null : true); } : null);
+            handleFileSelect({ target: { files: [csvFile] } }, automatic ? (ok) => { completeStartupProgressTask(ok ? 'Aktuální data byla zpracována.' : 'CSV soubor se nepodařilo zpracovat.'); finishStartupProgressBranch(ok ? null : true); } : null, 'github');
             closeHistory();
         });
     }
