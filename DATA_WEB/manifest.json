@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -9,7 +9,7 @@
       "source": "EDC",
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
-      "period": "2026-11",
+      "period": "undefined-2026",
       "status": "current"
     },
     {
@@ -18,7 +18,7 @@
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
-      "period": "2026-11",
+      "period": "undefined-2026",
       "status": "current"
     },
     {
@@ -27,7 +27,7 @@
       "source": "EDC",
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
-      "period": "2026-09",
+      "period": "undefined-2026",
       "status": "current"
     },
     {
@@ -36,7 +36,7 @@
       "source": "EDC",
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
-      "period": "2026-07",
+      "period": "undefined-2026",
       "status": "current"
     },
     {
@@ -45,7 +45,7 @@
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
-      "period": "2026-08",
+      "period": "undefined-2026",
       "status": "current"
     },
     {
