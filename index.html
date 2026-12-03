@@ -406,6 +406,7 @@
         .upload-info-row-partial .upload-info-state { color:#b96b20; }
         .upload-info-row-unknown .upload-info-state { color:#64748b; }
         .upload-info-table td:last-child { min-width:260px; overflow-wrap:anywhere; }
+        .cleanup-progress[hidden] { display:none; }
         .cleanup-progress { display:flex; align-items:center; gap:15px; padding:18px 22px; background:#f6faf6; border-bottom:1px solid #e1ebe1; color:#355b36; }
         .cleanup-spinner { width:38px; height:38px; flex:0 0 38px; border:4px solid #dce9dc; border-top-color:#5b8c5e; border-right-color:#5b8c5e; border-radius:50%; animation:cleanup-spin .85s linear infinite; }
         .cleanup-progress-text { font-size:14px; line-height:1.45; font-weight:600; }
@@ -2762,16 +2763,18 @@ historyStatus.textContent = 'Načítám seznam období…';
         if (uploadInfoSelectedYear !== 'all' && !years.includes(uploadInfoSelectedYear)) uploadInfoSelectedYear = 'all';
         yearSelect.value = uploadInfoSelectedYear;
         yearSelect.onchange = () => { uploadInfoSelectedYear = yearSelect.value; uploadInfoRenderFileTable(); };
-        document.getElementById('uploadInfoTypesAll')?.addEventListener('click', () => {
+        const allTypesButton = document.getElementById('uploadInfoTypesAll');
+        const noTypesButton = document.getElementById('uploadInfoTypesNone');
+        if (allTypesButton) allTypesButton.onclick = () => {
             uploadInfoSelectedTypes = new Set(uploadInfoTypes.map(item => item.type));
             uploadInfoBuildFilters(uploadInfoListFiles);
             uploadInfoRenderFileTable();
-        }, { once:true });
-        document.getElementById('uploadInfoTypesNone')?.addEventListener('click', () => {
+        };
+        if (noTypesButton) noTypesButton.onclick = () => {
             uploadInfoSelectedTypes.clear();
             uploadInfoBuildFilters(uploadInfoListFiles);
             uploadInfoRenderFileTable();
-        }, { once:true });
+        };
         filters.hidden = false;
     }
 
