@@ -346,7 +346,7 @@
         .upload-info-currentness, .upload-info-storage { margin:15px 0 18px; padding:14px; border:1px solid #dce8dc; border-radius:9px; background:#fbfdfb; }
         .upload-info-currentness h3, .upload-info-storage h3 { margin:0 0 12px; font-size:16px; }
         .upload-info-calendar { display:flex; flex-direction:column; gap:10px; }
-        .upload-info-calendar-nav { display:flex; align-items:center; justify-content:center; gap:14px; margin:0 0 5px; color:#526452; font-size:12px; font-weight:700; }
+        .upload-info-calendar-controls { flex:0 0 27px; display:flex; align-items:center; gap:3px; }
         .upload-info-calendar-arrow { width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #cbd9cb; border-radius:6px; background:#fff; color:#315d37; font-size:21px; line-height:1; cursor:pointer; }
         .upload-info-calendar-arrow:hover:not(:disabled) { background:#edf6ed; }
         .upload-info-calendar-arrow:disabled { opacity:.28; cursor:default; }
@@ -2462,7 +2462,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         return chip;
     }
 
-    let uploadInfoHistoryOffsetMonths = 0;
+    const uploadInfoHistoryOffsets = {};
 
     async function uploadInfoRenderCalendar(files) {
         const host = document.getElementById('uploadInfoCalendar');
@@ -2489,37 +2489,15 @@ historyStatus.textContent = 'Načítám seznam období…';
         }
 
         const [latestYear, latestMonth] = latestKey.split('-').map(Number);
-        const latestStart = new Date(latestYear, latestMonth - 1, 1);
         const latestWindowStart = new Date(latestYear, latestMonth - 6, 1);
         const maxBack = Math.max(0, (latestWindowStart.getFullYear() - 2026) * 12 + latestWindowStart.getMonth());
-        uploadInfoHistoryOffsetMonths = Math.min(uploadInfoHistoryOffsetMonths, maxBack);
-        const windowStart = new Date(latestWindowStart.getFullYear(), latestWindowStart.getMonth() - uploadInfoHistoryOffsetMonths, 1);
-        const visibleMonths = Array.from({length:6}, (_, i) => new Date(windowStart.getFullYear(), windowStart.getMonth() + i, 1));
-        const nav = document.createElement('div');
-        nav.className = 'upload-info-calendar-nav';
-        const olderButton = document.createElement('button');
-        olderButton.type = 'button';
-        olderButton.className = 'upload-info-calendar-arrow';
-        olderButton.textContent = '‹';
-        olderButton.title = 'Starší měsíce';
-        olderButton.setAttribute('aria-label', 'Zobrazit starší měsíce');
-        olderButton.disabled = uploadInfoHistoryOffsetMonths >= maxBack;
-        const newerButton = document.createElement('button');
-        newerButton.type = 'button';
-        newerButton.className = 'upload-info-calendar-arrow';
-        newerButton.textContent = '›';
-        newerButton.title = 'Novější měsíce';
-        newerButton.setAttribute('aria-label', 'Zobrazit novější měsíce');
-        newerButton.disabled = uploadInfoHistoryOffsetMonths === 0;
-        const range = document.createElement('span');
-        const rangeEnd = visibleMonths[5];
-        range.textContent = uploadInfoMonthLabel(visibleMonths[0]) + ' – ' + uploadInfoMonthLabel(rangeEnd);
-        olderButton.addEventListener('click', () => { uploadInfoHistoryOffsetMonths = Math.min(maxBack, uploadInfoHistoryOffsetMonths + 1); uploadInfoRenderCalendar(files); });
-        newerButton.addEventListener('click', () => { uploadInfoHistoryOffsetMonths = Math.max(0, uploadInfoHistoryOffsetMonths - 1); uploadInfoRenderCalendar(files); });
-        nav.append(olderButton, range, newerButton);
-        host.appendChild(nav);
 
         for (const source of uploadInfoTypes) {
+            const offset = Math.min(uploadInfoHistoryOffsets[source.type] || 0, maxBack);
+            uploadInfoHistoryOffsets[source.type] = offset;
+            const windowStart = new Date(latestWindowStart.getFullYear(), latestWindowStart.getMonth() - offset, 1);
+            const visibleMonths = Array.from({length:6}, (_, i) => new Date(windowStart.getFullYear(), windowStart.getMonth() + i, 1));
+
             const currentFiles = validFiles.filter(file => file.type === source.type);
             const monthMap = new Map();
             currentFiles.forEach(file => {
@@ -2535,9 +2513,39 @@ historyStatus.textContent = 'Načítám seznam období…';
             const name = document.createElement('div');
             name.className = 'upload-info-calendar-name';
             name.textContent = source.label;
+
+            const controls = document.createElement('div');
+            controls.className = 'upload-info-calendar-controls';
+            const olderButton = document.createElement('button');
+            olderButton.type = 'button';
+            olderButton.className = 'upload-info-calendar-arrow';
+            olderButton.textContent = '‹';
+            olderButton.title = 'Starší měsíce';
+            olderButton.setAttribute('aria-label', 'Zobrazit starší měsíce pro ' + source.label);
+            olderButton.disabled = offset >= maxBack;
+            olderButton.addEventListener('click', () => {
+                uploadInfoHistoryOffsets[source.type] = Math.min(maxBack, offset + 1);
+                uploadInfoRenderCalendar(files);
+            });
+            controls.appendChild(olderButton);
+
+            if (offset > 0) {
+                const newerButton = document.createElement('button');
+                newerButton.type = 'button';
+                newerButton.className = 'upload-info-calendar-arrow';
+                newerButton.textContent = '›';
+                newerButton.title = 'Novější měsíce';
+                newerButton.setAttribute('aria-label', 'Zobrazit novější měsíce pro ' + source.label);
+                newerButton.addEventListener('click', () => {
+                    uploadInfoHistoryOffsets[source.type] = Math.max(0, offset - 1);
+                    uploadInfoRenderCalendar(files);
+                });
+                controls.appendChild(newerButton);
+            }
+
             const track = document.createElement('div');
             track.className = 'upload-info-calendar-track';
-            row.append(name, track);
+            row.append(name, controls, track);
             host.appendChild(row);
 
             for (const month of visibleMonths) {
@@ -2588,6 +2596,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     }
 
     function openUploadInfo() {
+        Object.keys(uploadInfoHistoryOffsets).forEach(key => { uploadInfoHistoryOffsets[key] = 0; });
         const modal = document.getElementById('uploadInfoModal');
         const status = document.getElementById('uploadInfoStatus');
         const wrap = document.getElementById('uploadInfoTableWrap');
