@@ -1234,6 +1234,20 @@
     let currentDataMode = 'github';
     let lastGithubMatrix = null;
     let currentTestFileName = '';
+    let activeFilenameDateRanges = null;
+
+    function setDateRangesFromFileNames(files) {
+        const ranges = (files || []).map(file => {
+            const match = String(file?.name || '').match(/_za_obdobi_(\\d{2}-\\d{2}-\\d{4})_(\\d{2}-\\d{2}-\\d{4})/i);
+            if (!match) return null;
+            const parse = value => {
+                const [day, month, year] = value.split('-').map(Number);
+                return new Date(year, month - 1, day);
+            };
+            return { from: parse(match[1]), to: parse(match[2]) };
+        }).filter(range => range && !Number.isNaN(range.from.getTime()) && !Number.isNaN(range.to.getTime()));
+        activeFilenameDateRanges = ranges.length ? ranges : null;
+    }
 
     function setDataMode(mode, fileName = '') {
         currentDataMode = mode;
@@ -1255,6 +1269,7 @@
     function handleFileSelect(e, onProcessed = null, sourceMode = 'test') {
         const file = e.target.files[0];
         if (!file) return;
+        setDateRangesFromFileNames([file]);
         if (sourceMode === 'test') {
             setDataMode('test', file.name);
             document.getElementById('file-name').innerText = `Ručně načtený soubor: ${file.name}`;
@@ -1332,8 +1347,8 @@
     function updateDateTitleDynamic(datesFrom, datesTo) {
         const titleEl = document.getElementById('main-title');
         titleEl.textContent = 'Interaktivní mapa sdílení energie';
-        if (!datesFrom.length || !datesTo.length) return;
         const parseDate = value => {
+            if (value instanceof Date) return value;
             const text = String(value || '').trim();
             let m = text.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
             if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
@@ -1342,10 +1357,15 @@
             const parsed = new Date(text);
             return Number.isNaN(parsed.getTime()) ? null : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
         };
-        const fromDates = datesFrom.map(parseDate).filter(Boolean).sort((a,b) => a-b);
-        const toDates = datesTo.map(parseDate).filter(Boolean).sort((a,b) => a-b);
-        if (!fromDates.length || !toDates.length) return;
-        const first = fromDates[0], last = toDates[toDates.length - 1];
+        let ranges = activeFilenameDateRanges;
+        if (!ranges || !ranges.length) {
+            const fromDates = datesFrom.map(parseDate).filter(Boolean);
+            const toDates = datesTo.map(parseDate).filter(Boolean);
+            if (!fromDates.length || !toDates.length) return;
+            ranges = [{ from: new Date(Math.min(...fromDates)), to: new Date(Math.max(...toDates)) }];
+        }
+        const first = new Date(Math.min(...ranges.map(range => range.from.getTime())));
+        const last = new Date(Math.max(...ranges.map(range => range.to.getTime())));
         const fmt = date => `${String(date.getDate()).padStart(2,'0')}.${String(date.getMonth()+1).padStart(2,'0')}.${date.getFullYear()}`;
         let complete = true;
         let cursor = new Date(first.getFullYear(), first.getMonth(), 1);
@@ -1353,7 +1373,8 @@
         while (cursor <= lastMonth) {
             const monthStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
             const monthEnd = new Date(cursor.getFullYear(), cursor.getMonth()+1, 0);
-            if (first > monthStart || last < monthEnd) { complete = false; break; }
+            const monthRanges = ranges.filter(range => range.from.getFullYear() === cursor.getFullYear() && range.from.getMonth() === cursor.getMonth());
+            if (!monthRanges.length || monthRanges.some(range => range.from > monthStart || range.to < monthEnd)) { complete = false; break; }
             cursor.setMonth(cursor.getMonth()+1);
         }
         const range = document.createElement('span');
@@ -2012,11 +2033,13 @@ historyStatus.textContent = 'Načítám seznam období…';
                 matrices.slice(1).forEach(matrix => merged.push(...matrix.slice(1)));
                 document.getElementById('history-compare').innerHTML = ''; document.getElementById('history-compare').style.display = 'none';
                 setDataMode('github');
+                setDateRangesFromFileNames(selected);
                 document.getElementById('file-name').textContent = `Zdroj: GitHub – sloučená období: ${selected.map(f => periodLabel(f.name)).join('; ')}`;
                 processRawMatrix(merged);
             } else {
                 renderHistoryComparison(results);
                 const newest = results.slice().sort((a,b) => periodEndTimestamp(b.file.name) - periodEndTimestamp(a.file.name))[0];
+                setDateRangesFromFileNames([newest.file]);
                 document.getElementById('file-name').textContent = `Porovnání ${results.length} období – mapa zobrazuje nejnovější: ${periodLabel(newest.file.name)}`;
                 processRawMatrix(newest.matrix);
             }
