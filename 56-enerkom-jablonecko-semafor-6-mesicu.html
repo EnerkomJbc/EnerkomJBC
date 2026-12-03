@@ -1233,6 +1233,7 @@
 
     let currentDataMode = 'github';
     let lastGithubMatrix = null;
+    let lastGithubDateRanges = null;
     let currentTestFileName = '';
     let activeFilenameDateRanges = null;
 
@@ -1262,6 +1263,7 @@
     document.getElementById('returnGithubData')?.addEventListener('click', () => {
         if (!lastGithubMatrix) { alert('Ostrá data z GitHubu zatím nejsou v této relaci načtena. Obnov stránku.'); return; }
         setDataMode('github');
+        activeFilenameDateRanges = lastGithubDateRanges ? lastGithubDateRanges.map(range => ({ from:new Date(range.from), to:new Date(range.to) })) : null;
         document.getElementById('file-name').textContent = 'Zdroj: GitHub – DATA_WEB';
         processRawMatrix(lastGithubMatrix, null, 'github');
     });
@@ -1300,7 +1302,11 @@
 
     function processRawMatrix(matrix, onProcessed = null, sourceMode = 'github') {
         if (!matrix || matrix.length < 2) { if (typeof onProcessed === 'function') onProcessed(false); return; }
-        if (sourceMode === 'github') { lastGithubMatrix = matrix.map(row => Array.isArray(row) ? row.slice() : row); setDataMode('github'); }
+        if (sourceMode === 'github') {
+            lastGithubMatrix = matrix.map(row => Array.isArray(row) ? row.slice() : row);
+            lastGithubDateRanges = activeFilenameDateRanges ? activeFilenameDateRanges.map(range => ({ from:new Date(range.from), to:new Date(range.to) })) : null;
+            setDataMode('github');
+        }
         else setDataMode('test', currentTestFileName || 'ručně načtený soubor');
         let headers = matrix[0].map(h => String(h).trim());
         
