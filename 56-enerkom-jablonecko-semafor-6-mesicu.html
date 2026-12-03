@@ -392,7 +392,7 @@
         .upload-info-dialog h2 { margin:0 0 7px; color:var(--brand-dark); font-size:22px; }
         .upload-info-help { margin:0 0 14px; color:#64748b; font-size:13px; line-height:1.5; }
         .upload-info-table-wrap { overflow:auto; max-height:62vh; border:1px solid #e2e8e2; border-radius:8px; }
-        .upload-info-table { width:100%; min-width:900px; table-layout:fixed; border-collapse:collapse; font-size:12px; }
+        .upload-info-table { width:100%; min-width:760px; table-layout:fixed; border-collapse:collapse; font-size:12px; }
         .upload-info-table th { position:sticky; top:0; z-index:1; background:#eef4ee; }
         .upload-info-table td, .upload-info-table th { padding:6px 6px; border-bottom:1px solid #e5eae5; text-align:left; vertical-align:middle; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .upload-info-table th:nth-child(1), .upload-info-table td:nth-child(1) { width:9%; }
@@ -1239,7 +1239,7 @@
 
     function setDateRangesFromFileNames(files) {
         const ranges = (files || []).map(file => {
-            const match = String(file?.name || '').match(/_za_obdobi_(\\d{2}-\\d{2}-\\d{4})_(\\d{2}-\\d{2}-\\d{4})/i);
+            const match = String(file?.name || '').match(/_za_obdobi_(\d{2}-\d{2}-\d{4})_(\d{2}-\d{2}-\d{4})/i);
             if (!match) return null;
             const parse = value => {
                 const [day, month, year] = value.split('-').map(Number);
@@ -1379,8 +1379,10 @@
         while (cursor <= lastMonth) {
             const monthStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
             const monthEnd = new Date(cursor.getFullYear(), cursor.getMonth()+1, 0);
-            const monthRanges = ranges.filter(range => range.from.getFullYear() === cursor.getFullYear() && range.from.getMonth() === cursor.getMonth());
-            if (!monthRanges.length || monthRanges.some(range => range.from > monthStart || range.to < monthEnd)) { complete = false; break; }
+            const monthRanges = ranges.filter(range => range.from <= monthEnd && range.to >= monthStart);
+            const coveredFrom = monthRanges.length ? new Date(Math.min(...monthRanges.map(range => range.from.getTime()))) : null;
+            const coveredTo = monthRanges.length ? new Date(Math.max(...monthRanges.map(range => range.to.getTime()))) : null;
+            if (!monthRanges.length || coveredFrom > monthStart || coveredTo < monthEnd) { complete = false; break; }
             cursor.setMonth(cursor.getMonth()+1);
         }
         const range = document.createElement('span');
