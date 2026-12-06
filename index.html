@@ -1529,7 +1529,7 @@
         newerButton.setAttribute('aria-label', 'Načíst následující období');
         const periodRows = allHistorySummaries.filter(item => allHistorySelectedGroups.some(group => item.filesByGroup?.[group])).slice().sort((a,b) => a.end - b.end);
         let selectedKey = allHistoryCurrentView.type === 'period' ? (allHistoryCurrentView.key || allHistorySelectedPeriodKey) : null;
-        if (!selectedKey && periodRows.length) {
+        if (allHistoryCurrentView.type !== 'year' && !selectedKey && periodRows.length) {
             const match = periodRows.find(item => item.label === `${fmt(first)} – ${fmt(last)}`);
             selectedKey = match?.key || periodRows[periodRows.length - 1].key;
             allHistoryCurrentView = { type: 'period', key: selectedKey, year: null };
