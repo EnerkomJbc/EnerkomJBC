@@ -37,3 +37,8 @@
 @media(max-width:1050px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 56px 56px}}
 @media(max-width:850px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 52px 52px}.footer-icon-btn{width:52px;height:52px;min-height:52px}}
 @media(max-width:520px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 48px 48px;gap:7px}.footer-icon-btn{width:48px;height:48px;min-height:48px}}
+
+.gdpr-footer-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.gdpr-footer-btn svg{width:24px;height:24px}
+.gdpr-footer-label{display:block;font-size:9px;line-height:1.05;font-weight:700}
+.footer-icon-btn:focus-visible,.version-toggle:focus-visible,.contact-link:focus-visible{outline:2px solid #749c75;outline-offset:2px}
