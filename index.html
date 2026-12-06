@@ -220,29 +220,15 @@
         .leaflet-overlay-pane path.energy-flow-line {
             filter: drop-shadow(1.5px 2px 2px rgba(65, 65, 65, 0.32));
         }
-        .energy-animation-control {
-            background: rgba(255,255,255,.94);
-            border: 1px solid rgba(80,90,80,.35);
-            border-radius: 5px;
-            padding: 3px;
-            box-shadow: 0 1px 5px rgba(0,0,0,.25);
-        }
-        .energy-animation-control button {
-            display: block;
-            border: 0;
-            border-radius: 3px;
-            padding: 6px 9px;
-            background: #fff;
-            color: #334155;
-            font: 600 12px/1.2 Arial, sans-serif;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .energy-animation-control button.is-on {
-            background: #e8f2e8;
-            color: #245b35;
-        }
-        .energy-animation-control button:hover { background: #dcebdc; }
+        .legend-animation-row { display:flex; align-items:center; gap:6px; padding:0 0 5px; margin:0 0 5px; border-bottom:1px solid #e5e7eb; }
+        .legend-animation-toggle { display:inline-flex; align-items:center; gap:6px; padding:3px 7px 3px 4px; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#475569; font:600 11px/1.2 Arial,sans-serif; cursor:pointer; }
+        .legend-animation-toggle:hover { background:#f0f7f1; border-color:#9bb99e; }
+        .legend-animation-toggle.is-on { background:#edf5ee; border-color:#9bb99e; color:#315d3c; }
+        .legend-animation-toggle:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+        .legend-animation-leaf { display:inline-flex; width:19px; height:21px; align-items:center; justify-content:center; }
+        .legend-animation-leaf svg { width:19px; height:21px; display:block; }
+        .legend-animation-state { min-width:19px; padding:2px 4px; border-radius:4px; background:#e5e7eb; color:#475569; text-align:center; font-size:10px; font-weight:700; }
+        .legend-animation-toggle.is-on .legend-animation-state { background:#d5e8d8; color:#245b35; }
         @keyframes energy-flow-motion {
             from { stroke-dashoffset: 0; }
             to { stroke-dashoffset: -30; }
@@ -707,6 +693,12 @@
   <text x="103" y="82" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" letter-spacing="0.5" fill="#111111">Jablonecko</text>
 </svg></div>
         <div class="map-legend" id="map-legend-box">
+            <div class="legend-animation-row">
+                <button type="button" class="legend-animation-toggle is-on" id="legend-animation-toggle" aria-pressed="true" title="Vypnout animaci toku energie">
+                    <span class="legend-animation-leaf" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="32 18 45 54"><path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/><path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg></span>
+                    <span>Animace toku</span><span class="legend-animation-state" id="legend-animation-state">ON</span>
+                </button>
+            </div>
             <div><button type="button" class="legend-pin-toggle" id="legend-source-toggle" aria-pressed="false" title="Zobrazit pouze zdroje"><span class="legend-pin" id="legend-source-pin"></span></button> <strong>FVE Zdroj (EANd)</strong></div>
             <div><button type="button" class="legend-pin-toggle" id="legend-target-toggle" aria-pressed="false" title="Zobrazit pouze odběrná místa"><span class="legend-pin" id="legend-target-pin"></span></button> <strong>Odběrné místo (EANo)</strong></div>
             <div id="legend-scale-items" style="border-top:1px solid #eee; margin-top:4px; padding-top:4px;"></div>
@@ -1264,6 +1256,14 @@
         // Legenda používá stejné SVG značky jako samotná geografická mapa.
         const sourceToggle = document.getElementById('legend-source-toggle');
         const targetToggle = document.getElementById('legend-target-toggle');
+        const animationToggle = document.getElementById('legend-animation-toggle');
+        if (animationToggle && !animationToggle.dataset.bound) {
+            animationToggle.dataset.bound = '1';
+            animationToggle.addEventListener('click', () => {
+                const checkbox = document.getElementById('animateEnergyFlow');
+                setEnergyFlowAnimation(!(checkbox && checkbox.checked));
+            });
+        }
         if (sourceToggle && !sourceToggle.dataset.bound) {
             sourceToggle.dataset.bound = '1';
             sourceToggle.addEventListener('click', () => setMapTypeFilter(activeMapTypeFilter === 'source' ? null : 'source'));
@@ -1309,12 +1309,14 @@
     function setEnergyFlowAnimation(enabled) {
         const checkbox = document.getElementById('animateEnergyFlow');
         if (checkbox) checkbox.checked = !!enabled;
-        const button = document.getElementById('energyAnimationMapToggle');
+        const button = document.getElementById('legend-animation-toggle');
+        const state = document.getElementById('legend-animation-state');
         if (button) {
-            button.textContent = enabled ? 'Tok energie: animace zapnuta' : 'Tok energie: animace vypnuta';
             button.classList.toggle('is-on', !!enabled);
             button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            button.title = enabled ? 'Vypnout animaci toku energie' : 'Zapnout animaci toku energie';
         }
+        if (state) state.textContent = enabled ? 'ON' : 'OFF';
         updateVisualizations();
     }
 
@@ -1724,20 +1726,6 @@
 
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
 
-            const energyAnimationControl = L.control({ position: 'topleft' });
-            energyAnimationControl.onAdd = function() {
-                const container = L.DomUtil.create('div', 'energy-animation-control');
-                const button = L.DomUtil.create('button', '', container);
-                button.type = 'button';
-                button.id = 'energyAnimationMapToggle';
-                button.addEventListener('click', function() {
-                    setEnergyFlowAnimation(!document.getElementById('animateEnergyFlow').checked);
-                });
-                L.DomEvent.disableClickPropagation(container);
-                L.DomEvent.disableScrollPropagation(container);
-                return container;
-            };
-            energyAnimationControl.addTo(leafletMap);
             setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
         } else {
             leafletMap.invalidateSize();
