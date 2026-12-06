@@ -3193,7 +3193,10 @@ historyStatus.textContent = 'Načítám seznam období…';
                         result.message || (result.ok ? 'Zpracování dokončeno.' : 'Zpracování se nepodařilo.'),
                         '',
                         'Zpracováno CSV: ' + (result.processed ?? 0),
-                        'Nově vloženo / aktualizováno: ' + (result.changed ?? 0),
+                        'Nově vloženo: ' + (result.newFiles ?? 0),
+                        'Aktualizováno: ' + (result.updatedFiles ?? 0),
+                        'Přejmenováno: ' + (result.renamedFiles ?? 0),
+                        'Beze změny: ' + (result.unchangedFiles ?? 0),
                         'Odstraněno ze složky Upload: ' + (result.removed ?? 0)
                     ];
                     if (Array.isArray(result.files) && result.files.length) {
