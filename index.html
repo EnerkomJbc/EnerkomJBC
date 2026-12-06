@@ -3013,16 +3013,30 @@ historyStatus.textContent = 'Načítám seznam období…';
     // Rozhoduje skutečný konec období v CSV; při shodě rozhoduje datum nahrání do Upload.
     async function uploadInfoKeepLatestMonthlyFiles(files) {
         const groups = new Map();
-        for (const file of (Array.isArray(files) ? files : [])) {
-            if (!file || file.status === 'old' || !uploadInfoMonthKey(file)) continue;
-            const key = [file.type || '', file.group || 'EnerkomJBC_01', uploadInfoMonthKey(file)].join('|');
-            if (!groups.has(key)) groups.set(key, []);
-            const range = await uploadInfoActualCsvRange(file);
-            const fallbackRange = range || uploadInfoDateRange(file);
-            const endTime = fallbackRange && fallbackRange.to ? fallbackRange.to.getTime() : 0;
-            const uploadedTime = file.uploaded_at ? new Date(file.uploaded_at).getTime() : 0;
-            groups.get(key).push({ file, endTime, uploadedTime });
+        const candidates = (Array.isArray(files) ? files : []).filter(file =>
+            file && file.status !== 'old' && uploadInfoMonthKey(file)
+        );
+
+        // Ověření skutečného období CSV probíhá souběžně v menších dávkách.
+        // Zachováváme stejná pravidla výběru, pouze odstraňujeme zbytečné čekání
+        // na dokončení každého jednotlivého síťového požadavku.
+        const batchSize = 8;
+        for (let i = 0; i < candidates.length; i += batchSize) {
+            const batch = candidates.slice(i, i + batchSize);
+            const results = await Promise.all(batch.map(async file => {
+                const key = [file.type || '', file.group || 'EnerkomJBC_01', uploadInfoMonthKey(file)].join('|');
+                const range = await uploadInfoActualCsvRange(file);
+                const fallbackRange = range || uploadInfoDateRange(file);
+                const endTime = fallbackRange && fallbackRange.to ? fallbackRange.to.getTime() : 0;
+                const uploadedTime = file.uploaded_at ? new Date(file.uploaded_at).getTime() : 0;
+                return { key, file, endTime, uploadedTime };
+            }));
+            results.forEach(item => {
+                if (!groups.has(item.key)) groups.set(item.key, []);
+                groups.get(item.key).push(item);
+            });
         }
+
         const kept = [];
         groups.forEach(items => {
             items.sort((a,b) => b.endTime - a.endTime || b.uploadedTime - a.uploadedTime ||
