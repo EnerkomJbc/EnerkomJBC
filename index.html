@@ -2822,11 +2822,13 @@ historyStatus.textContent = 'Načítám seznam období…';
 
     const uploadInfoCompareCache = new Map();
     function uploadInfoParseCompareCsv(csv) {
-        if (typeof Papa !== 'undefined' && Papa.parse) return Papa.parse(csv,{header:true,skipEmptyLines:true,delimiter:';'}).data||[];
+        // Pro kontrolní součet používáme stejný explicitní parser bez závislosti
+        // na automatické detekci oddělovače v externí knihovně Papa Parse.
         const lines=String(csv||'').replace(/^\\uFEFF/,'').split(/\\r?\\n/).filter(Boolean);
         if(!lines.length)return [];
         const split=line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++;}else if(c==='"')q=!q;else if(c===';'&&!q){out.push(v);v='';}else v+=c;}out.push(v);return out;};
-        const h=split(lines[0]);return lines.slice(1).map(line=>{const a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]||'');return o;});
+        const h=split(lines[0]).map(k=>String(k||'').replace(/^\\uFEFF/,'').trim());
+        return lines.slice(1).map(line=>{const a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o;});
     }
     function uploadInfoCompareNumber(value) {
         const n=Number(String(value??'').trim().replace(/[\\s\\u00a0]/g,'').replace(',','.').replace(/[^0-9+.-]/g,''));
@@ -2862,8 +2864,12 @@ historyStatus.textContent = 'Načítám seznam období…';
         };
         for(const month of months){
             const key=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0');
-            const edc=files.filter(f=>f.type==='edc_sdileni'&&uploadInfoMonthKey(f)===key&&f.group==='EnerkomJBC_01').slice(-1)[0];
-            const marfy=files.filter(f=>f.type==='marfy_prehled'&&uploadInfoMonthKey(f)===key&&f.group==='EnerkomJBC_01').slice(-1)[0];
+            const pickCurrent=(type)=>files
+                .filter(f=>f&&f.status!=='old'&&f.type===type&&String(f.group||'').trim()==='EnerkomJBC_01'&&
+                    (String(f.period||'').trim()===key||uploadInfoMonthKey(f)===key))
+                .sort((a,b)=>String(b.last_confirmed_at||b.uploaded_at||'').localeCompare(String(a.last_confirmed_at||a.uploaded_at||'')))[0];
+            const edc=pickCurrent('edc_sdileni');
+            const marfy=pickCurrent('marfy_prehled');
             const label=uploadInfoMonthLabel(month,true).replace(/\\b(20\\d{2})\\b/g,(_,y)=>y.slice(-2));
             if(!edc||!marfy){addStatus(label,false);continue;}
             const totals=await Promise.all([uploadInfoCompareTotal(edc,'edc_sdileni'),uploadInfoCompareTotal(marfy,'marfy_prehled')]);
