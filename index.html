@@ -289,6 +289,8 @@
 
         .map-legend { position: absolute; bottom: 24px; right: 14px; background: rgba(255,255,255,0.95); padding: 10px 14px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); z-index: 1000; font-size: 12px; line-height: 1.75; border: 1px solid #d5e2d5; }
         .legend-line { display: inline-block; width: 18px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+        .legend-pin { display: inline-flex; width: 16px; height: 21px; margin-right: 4px; align-items: center; justify-content: center; vertical-align: middle; }
+        .legend-pin svg { width: 14px !important; height: 19px !important; }
         
         .controls { text-align: center; margin: 14px 0; min-height: 28px; }
         .btn-reset { background: #64748b; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; display: none; }
@@ -701,8 +703,8 @@
   <text x="103" y="82" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" letter-spacing="0.5" fill="#111111">Jablonecko</text>
 </svg></div>
         <div class="map-legend" id="map-legend-box">
-            <div><span style="color:#DB4436; font-size:15px;">📍</span> <strong>FVE Zdroj (EANd)</strong></div>
-            <div><span style="color:#2B7CE9; font-size:15px;">📍</span> <strong>Odběrné místo (EANo)</strong></div>
+            <div><span class="legend-pin" id="legend-source-pin"></span> <strong>FVE Zdroj (EANd)</strong></div>
+            <div><span class="legend-pin" id="legend-target-pin"></span> <strong>Odběrné místo (EANo)</strong></div>
             <div id="legend-scale-items" style="border-top:1px solid #eee; margin-top:4px; padding-top:4px;"></div>
         </div>
     </div>
@@ -1255,6 +1257,11 @@
     }
 
     function updateMapLegend() {
+        // Legenda používá stejné SVG značky jako samotná geografická mapa.
+        const sourcePin = document.getElementById('legend-source-pin');
+        const targetPin = document.getElementById('legend-target-pin');
+        if (sourcePin && RED_PIN_ICON?.options?.html) sourcePin.innerHTML = RED_PIN_ICON.options.html;
+        if (targetPin && BLUE_PIN_ICON?.options?.html) targetPin.innerHTML = BLUE_PIN_ICON.options.html;
         const container = document.getElementById('legend-scale-items');
         const useHeatmap = document.getElementById('enableHeatmap').checked;
         const useAuto = document.getElementById('autoScaleHeatmap').checked;
