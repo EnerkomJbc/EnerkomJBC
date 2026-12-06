@@ -1,4 +1,4 @@
-Datum od;Čas od;Datum do;Čas do;EANd;EANo;Množství sdílené energie (kWh);Cena za sdílenou energii (Kč);Aplikovaná marže za kwh;Marže za sdílenou energii (Kč);Cena celkem (Kč)
+﻿Datum od;Čas od;Datum do;Čas do;EANd;EANo;Množství sdílené energie (kWh);Cena za sdílenou energii (Kč);Aplikovaná marže za kwh;Marže za sdílenou energii (Kč);Cena celkem (Kč)
 01.11.2026;00:00:00;30.11.2026;23:45:00;FVE Lbc, Jabloňová_306 (EANd 6289) (859182400409166289);odběr Dlouhomostecká_1147 (859182400407995423);0.37;0.30;1.00;0.37;0.67
 01.11.2026;00:00:00;30.11.2026;23:45:00;FVE Nad Školkou 4895 (859182400409088024);odběr Pulečný_137 (859182400401618885);0.50;0.40;1.00;0.50;0.90
 01.11.2026;00:00:00;30.11.2026;23:45:00;FVE Lbc, Jabloňová_306 (EANd 6289) (859182400409166289);odběr Malá_460 (859182400403274478);0.02;0.02;1.00;0.02;0.04
