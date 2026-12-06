@@ -869,7 +869,8 @@
         <ul>
           <li><strong>Historie dat:</strong> hlavní přehled používá skutečné období z obsahu CSV, nikoli pouze datum v názvu souboru.</li>
           <li><strong>Úplnost období:</strong> kompletní období se označuje zelenou fajfkou v kroužku; nekompletní období drobným oranžovým textem.</li>
-          <li><strong>InfoUPLOAD:</strong> přehled aktuálnosti čtyř typů dat a seznam aktuálních CSV souborů.</li>
+          <li><strong>InfoUPLOAD:</strong> přehled aktuálnosti čtyř typů dat a seznamu aktuálních CSV; v seznamu se zobrazuje jen jeden nejnovější soubor pro typ, skupinu a měsíc. U nových souborů je uvedeno datum a čas nahrání do Upload, u historických bez evidovaného času je pomlčka.</li>
+          <li><strong>Obnovení po úklidu:</strong> po úspěšném zápisu, synchronizaci a ověření GitHubu se stránka automaticky obnoví, aby grafy i InfoUPLOAD načetly aktuální manifest a CSV bez ručního Ctrl+F5.</li>
           <li><strong>ÚKLID DAT:</strong> průběžný stavový protokol a přehled provedených akcí jsou součástí aktuálního řešení. Před další úpravou ověř aktuální Apps Script; jeho chování nesmí být odhadováno jen z těchto pokynů.</li>
           <li><strong>Listopad 2026:</strong> nový MARFY přehled obsahuje 143 řádků a součet 281,59 kWh; v DATA_WEB/GitHubu má být jediný soubor s obdobím 01.11.2026–30.11.2026.</li>
         </ul>
@@ -2903,7 +2904,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         table.className = 'upload-info-table';
         const thead = document.createElement('thead');
         const headRow = document.createElement('tr');
-        ['Období','Zdroj','Typ souboru','Skupina','Stav období','Platnost od','Platnost do','Název souboru'].forEach(label => {
+        ['Období','Zdroj','Typ souboru','Skupina','Stav období','Platnost od','Platnost do','Název souboru','Nahráno'].forEach(label => {
             const th = document.createElement('th'); th.textContent = label; headRow.appendChild(th);
         });
         thead.appendChild(headRow);
@@ -2919,7 +2920,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             tr.className = 'upload-info-row-' + state.state;
             const values = [periodLabel, file.source || '—',
                 ({ marfy_prehled:'MARFY – přehled sdílení', marfy_sestava:'MARFY – sestava', edc_vyroba:'EDC – výroba', edc_sdileni:'EDC – sdílení' })[file.type] || file.type || 'CSV',
-                file.group || '—', state.label, uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name];
+                file.group || '—', state.label, uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name, uploadInfoUploadedAt(file.uploaded_at)];
             values.forEach((value, index) => {
                 const td = document.createElement('td');
                 const shortValue = index === 2 ? ({ marfy_prehled:'Přehled', marfy_sestava:'Sestava', edc_vyroba:'Výroba', edc_sdileni:'Sdílení' })[file.type] || value : index === 4 ? ({ complete:'Kompletní', partial:'Neúplné', unknown:'Neověřeno' })[state.state] : value;
@@ -2933,7 +2934,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         if (!sorted.length) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
-            td.colSpan = 8;
+            td.colSpan = 9;
             td.textContent = 'Vybraným filtrům neodpovídají žádné soubory.';
             tr.appendChild(td); tbody.appendChild(tr);
         }
@@ -2991,6 +2992,38 @@ historyStatus.textContent = 'Načítám seznam období…';
         filters.hidden = false;
     }
 
+    // Pro každý typ + skupinu + kalendářní měsíc zobrazíme jen nejnovější průběžný export.
+    // Rozhoduje skutečný konec období v CSV; při shodě rozhoduje datum nahrání do Upload.
+    async function uploadInfoKeepLatestMonthlyFiles(files) {
+        const groups = new Map();
+        for (const file of (Array.isArray(files) ? files : [])) {
+            if (!file || file.status === 'old' || !uploadInfoMonthKey(file)) continue;
+            const key = [file.type || '', file.group || 'EnerkomJBC_01', uploadInfoMonthKey(file)].join('|');
+            if (!groups.has(key)) groups.set(key, []);
+            const range = await uploadInfoActualCsvRange(file);
+            const endTime = range && range.to ? range.to.getTime() : 0;
+            const uploadedTime = file.uploaded_at ? new Date(file.uploaded_at).getTime() : 0;
+            groups.get(key).push({ file, endTime, uploadedTime });
+        }
+        const kept = [];
+        groups.forEach(items => {
+            items.sort((a,b) => b.endTime - a.endTime || b.uploadedTime - a.uploadedTime ||
+                String(a.file.name || '').localeCompare(String(b.file.name || ''), 'cs'));
+            if (items.length) kept.push(items[0].file);
+        });
+        return kept;
+    }
+
+    function uploadInfoUploadedAt(value) {
+        if (!value) return '—';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '—';
+        return date.toLocaleString('cs-CZ', {
+            day:'2-digit', month:'2-digit', year:'numeric',
+            hour:'2-digit', minute:'2-digit'
+        });
+    }
+
     function openUploadInfo() {
         Object.keys(uploadInfoHistoryOffsets).forEach(key => { uploadInfoHistoryOffsets[key] = 0; });
         const modal = document.getElementById('uploadInfoModal');
@@ -3029,6 +3062,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         }
         loadDataManifest(true).then(async files => {
             files = await uploadInfoRepairManifestPeriods(files);
+            files = await uploadInfoKeepLatestMonthlyFiles(files);
             await uploadInfoRenderCalendar(files);
             uploadInfoRenderCounts(files);
             uploadInfoListFiles = files.filter(file => file && file.status !== 'old' && uploadInfoMonthKey(file));
@@ -3300,7 +3334,8 @@ historyStatus.textContent = 'Načítám seznam období…';
                         'Přejmenováno: ' + (result.renamedFiles ?? 0),
                         'Beze změny: ' + (result.unchangedFiles ?? 0),
                         'Odstraněno z Upload po ověření GitHubu: ' + (result.removed ?? 0),
-                        'Ponecháno v Upload: ' + (result.retained ?? 0)
+                        'Ponecháno v Upload: ' + (result.retained ?? 0),
+                        'Odstraněné měsíční duplicity: ' + (result.deduplicated ?? 0)
                     ];
                     if (Array.isArray(result.removedFiles) && result.removedFiles.length) {
                         lines.push('', 'ODSTRANĚNO Z UPLOAD PO OVĚŘENÍ GITHUBU:');
@@ -3339,6 +3374,11 @@ historyStatus.textContent = 'Načítám seznam období…';
                         result.events.forEach(event => lines.push((event.time ? event.time + '  ' : '') + event.text));
                     }
                     resultBox.textContent = lines.join('\n');
+                    if (result.ok && ((result.changed ?? 0) > 0 || (result.removed ?? 0) > 0 || (result.deduplicated ?? 0) > 0)) {
+                        lines.push('', 'Přehled ENERKOMU se za několik sekund automaticky obnoví s novými daty.');
+                        resultBox.textContent = lines.join('\n');
+                        setTimeout(() => window.location.reload(), 5000);
+                    }
                 }
 
                 const request = document.getElementById('enerkomCleanupRequest');
