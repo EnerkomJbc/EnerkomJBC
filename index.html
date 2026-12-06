@@ -293,8 +293,20 @@
         }
         .map-watermark svg { height: 36px; width: auto; }
 
-        .map-legend { position: absolute; bottom: 24px; right: 14px; background: rgba(255,255,255,0.95); padding: 10px 14px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); z-index: 1000; font-size: 12px; line-height: 1.75; border: 1px solid #d5e2d5; }
-        .legend-line { display: inline-block; width: 18px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+        .map-legend { position:absolute; bottom:52px; right:14px; background:rgba(255,255,255,.96); padding:6px 9px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.35; border:1px solid #d5e2d5; min-width:190px; box-sizing:border-box; }
+        .map-legend:hover,.map-legend:focus-within,.map-legend.expanded { box-shadow:0 4px 14px rgba(0,0,0,.24); }
+        .legend-scale-summary { text-align:center; color:#475569; font-size:11px; line-height:1.2; margin-bottom:5px; }
+        .legend-scale-preview { display:flex; align-items:center; justify-content:center; gap:7px; min-height:11px; margin-top:5px; }
+        .legend-scale-preview span { display:block; width:24px; border-radius:3px; }
+        .legend-scale-details { display:none; padding:6px 8px; margin:0 0 6px; border:1px solid #e2e8e2; border-radius:5px; background:#fff; line-height:1.55; }
+        .map-legend:hover .legend-scale-details,.map-legend:focus-within .legend-scale-details,.map-legend.expanded .legend-scale-details { display:block; }
+        .legend-pin-row { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:3px 0 4px; border-top:1px solid #edf0ed; border-bottom:1px solid #edf0ed; white-space:nowrap; }
+        .legend-pin-row>div { display:flex; align-items:center; gap:2px; }
+        .legend-pin-row strong { font-size:10px; font-weight:600; }
+        .legend-animation-row { display:flex; justify-content:center; align-items:center; padding-top:5px; margin:0; }
+        .leaflet-control-scale { margin-bottom:8px !important; }
+        .leaflet-control-scale-line { border-color:#64748b !important; color:#334155 !important; background:rgba(255,255,255,.88) !important; font-size:10px !important; }
+        .legend-line { display:inline-block; width:18px; height:4px; margin-right:6px; vertical-align:middle; border-radius:2px; }
         .legend-pin { display: inline-flex; width: 16px; height: 21px; align-items: center; justify-content: center; vertical-align: middle; pointer-events: none; }
         .legend-pin svg { width: 14px !important; height: 19px !important; }
         .legend-pin-toggle { display:inline-flex; align-items:center; justify-content:center; width:25px; height:27px; padding:2px; margin-right:3px; border:1px solid transparent; border-radius:6px; background:transparent; cursor:pointer; vertical-align:middle; }
@@ -712,16 +724,17 @@
   <text x="102" y="46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="37" letter-spacing="1.5" fill="#749c75">ENERKOM</text>
   <text x="103" y="82" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" letter-spacing="0.5" fill="#111111">Jablonecko</text>
 </svg></div>
-        <div class="map-legend" id="map-legend-box">
-            <div class="legend-animation-row">
-                <button type="button" class="legend-animation-toggle is-on" id="legend-animation-toggle" aria-pressed="true" title="Vypnout animaci toku energie">
-                    <span class="legend-animation-leaf" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="32 18 45 54"><path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/><path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg></span>
-                    <span>Animace toku</span><span class="legend-animation-state" id="legend-animation-state">ON</span>
-                </button>
+        <div class="map-legend" id="map-legend-box" tabindex="0" aria-label="Legenda mapy – najetím nebo klepnutím zobrazíte podrobnosti">
+            <div class="legend-scale-summary"><strong>Stupňovaná škála</strong><div class="legend-scale-preview" id="legend-scale-preview" aria-hidden="true"></div></div>
+            <div class="legend-scale-details" id="legend-scale-items"></div>
+            <div class="legend-pin-row">
+                <div><button type="button" class="legend-pin-toggle" id="legend-source-toggle" aria-pressed="false" title="Zobrazit pouze zdroje"><span class="legend-pin" id="legend-source-pin"></span></button><strong>FVE zdroje</strong></div>
+                <div><button type="button" class="legend-pin-toggle" id="legend-target-toggle" aria-pressed="false" title="Zobrazit pouze odběrná místa"><span class="legend-pin" id="legend-target-pin"></span></button><strong>Odběry</strong></div>
             </div>
-            <div><button type="button" class="legend-pin-toggle" id="legend-source-toggle" aria-pressed="false" title="Zobrazit pouze zdroje"><span class="legend-pin" id="legend-source-pin"></span></button> <strong>FVE Zdroj (EANd)</strong></div>
-            <div><button type="button" class="legend-pin-toggle" id="legend-target-toggle" aria-pressed="false" title="Zobrazit pouze odběrná místa"><span class="legend-pin" id="legend-target-pin"></span></button> <strong>Odběrné místo (EANo)</strong></div>
-            <div id="legend-scale-items" style="border-top:1px solid #eee; margin-top:4px; padding-top:4px;"></div>
+            <div class="legend-animation-row"><button type="button" class="legend-animation-toggle is-on" id="legend-animation-toggle" aria-pressed="true" title="Vypnout animaci toku energie">
+                <span class="legend-animation-leaf" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="32 18 45 54"><path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/><path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span>Animace toku</span><span class="legend-animation-state" id="legend-animation-state">ON</span>
+            </button></div>
         </div>
     </div>
     
@@ -1273,56 +1286,48 @@
     }
 
     function updateMapLegend() {
-        // Legenda používá stejné SVG značky jako samotná geografická mapa.
+        const legend = document.getElementById('map-legend-box');
         const sourceToggle = document.getElementById('legend-source-toggle');
         const targetToggle = document.getElementById('legend-target-toggle');
         const animationToggle = document.getElementById('legend-animation-toggle');
-        if (animationToggle && !animationToggle.dataset.bound) {
-            animationToggle.dataset.bound = '1';
-            animationToggle.addEventListener('click', () => {
-                const checkbox = document.getElementById('animateEnergyFlow');
-                setEnergyFlowAnimation(!(checkbox && checkbox.checked));
+        if (legend && !legend.dataset.expandBound) {
+            legend.dataset.expandBound = '1';
+            legend.addEventListener('click', event => {
+                if (event.target.closest('button')) return;
+                if (window.matchMedia && window.matchMedia('(hover: none)').matches) legend.classList.toggle('expanded');
+            });
+            legend.addEventListener('keydown', event => {
+                if ((event.key === 'Enter' || event.key === ' ') && event.target === legend) { event.preventDefault(); legend.classList.toggle('expanded'); }
+                if (event.key === 'Escape') legend.classList.remove('expanded');
             });
         }
-        if (sourceToggle && !sourceToggle.dataset.bound) {
-            sourceToggle.dataset.bound = '1';
-            sourceToggle.addEventListener('click', () => setMapTypeFilter(activeMapTypeFilter === 'source' ? null : 'source'));
+        if (animationToggle && !animationToggle.dataset.bound) {
+            animationToggle.dataset.bound = '1';
+            animationToggle.addEventListener('click', () => { const checkbox=document.getElementById('animateEnergyFlow'); setEnergyFlowAnimation(!(checkbox && checkbox.checked)); });
         }
-        if (targetToggle && !targetToggle.dataset.bound) {
-            targetToggle.dataset.bound = '1';
-            targetToggle.addEventListener('click', () => setMapTypeFilter(activeMapTypeFilter === 'target' ? null : 'target'));
-        }
-        const sourcePin = document.getElementById('legend-source-pin');
-        const targetPin = document.getElementById('legend-target-pin');
-        if (sourcePin && RED_PIN_ICON?.options?.html) sourcePin.innerHTML = RED_PIN_ICON.options.html;
-        if (targetPin && BLUE_PIN_ICON?.options?.html) targetPin.innerHTML = BLUE_PIN_ICON.options.html;
-        const container = document.getElementById('legend-scale-items');
-        const useHeatmap = document.getElementById('enableHeatmap').checked;
-        const useAuto = document.getElementById('autoScaleHeatmap').checked;
-
-        if (!useHeatmap) {
-            container.innerHTML = '<div><span class="legend-line" style="background:#94a3b8;"></span>Heatmapa vypnuta</div>';
-            return;
-        }
-
-        if (useAuto && globalMaxFlow > 0) {
-            const m = globalMaxFlow;
-            container.innerHTML = `
-                <div style="font-weight:bold; margin-bottom:2px;">5stupňová škála (max ${m.toFixed(2)} kWh):</div>
-                <div><span class="legend-line" style="background:#dc2626; height:5px;"></span>${(m*0.75).toFixed(1)} – ${m.toFixed(1)} kWh (75–100 %)</div>
-                <div><span class="legend-line" style="background:#f97316; height:4px;"></span>${(m*0.50).toFixed(1)} – ${(m*0.75).toFixed(1)} kWh (50–75 %)</div>
-                <div><span class="legend-line" style="background:#2563eb; height:3px;"></span>${(m*0.25).toFixed(1)} – ${(m*0.50).toFixed(1)} kWh (25–50 %)</div>
-                <div><span class="legend-line" style="background:#16a34a; height:2px;"></span>${(m*0.10).toFixed(1)} – ${(m*0.25).toFixed(1)} kWh (10–25 %)</div>
-                <div><span class="legend-line" style="background:#86efac; height:2px;"></span>0 – ${(m*0.10).toFixed(1)} kWh (0–10 %)</div>
-            `;
-        } else {
-            const limitRed = parseFloat(document.getElementById('limitRed').value) || 50;
-            const limitBlue = parseFloat(document.getElementById('limitBlue').value) || 15;
-            container.innerHTML = `
-                <div><span class="legend-line" style="background:#dc2626;"></span>Silný tok (od ${limitRed} kWh)</div>
-                <div><span class="legend-line" style="background:#2563eb;"></span>Střední tok (od ${limitBlue} kWh)</div>
-                <div><span class="legend-line" style="background:#16a34a;"></span>Slabý tok (pod ${limitBlue} kWh)</div>
-            `;
+        if (sourceToggle && !sourceToggle.dataset.bound) { sourceToggle.dataset.bound='1'; sourceToggle.addEventListener('click',()=>setMapTypeFilter(activeMapTypeFilter==='source'?null:'source')); }
+        if (targetToggle && !targetToggle.dataset.bound) { targetToggle.dataset.bound='1'; targetToggle.addEventListener('click',()=>setMapTypeFilter(activeMapTypeFilter==='target'?null:'target')); }
+        const sourcePin=document.getElementById('legend-source-pin'), targetPin=document.getElementById('legend-target-pin');
+        if(sourcePin&&RED_PIN_ICON?.options?.html) sourcePin.innerHTML=RED_PIN_ICON.options.html;
+        if(targetPin&&BLUE_PIN_ICON?.options?.html) targetPin.innerHTML=BLUE_PIN_ICON.options.html;
+        const container=document.getElementById('legend-scale-items'), preview=document.getElementById('legend-scale-preview');
+        const useHeatmap=document.getElementById('enableHeatmap').checked, useAuto=document.getElementById('autoScaleHeatmap').checked;
+        if(!useHeatmap){preview.innerHTML='<span style="height:2px;background:#94a3b8;"></span>';container.innerHTML='<div><span class="legend-line" style="background:#94a3b8;"></span>Heatmapa vypnuta</div>';return;}
+        if(useAuto&&globalMaxFlow>0){
+            const m=globalMaxFlow;
+            preview.innerHTML='<span style="height:2px;background:#86efac;"></span><span style="height:3px;background:#16a34a;"></span><span style="height:5px;background:#2563eb;"></span><span style="height:7px;background:#f97316;"></span><span style="height:9px;background:#dc2626;"></span>';
+            container.innerHTML=`<div style="font-weight:bold;margin-bottom:3px;">5stupňová škála (max ${m.toFixed(2)} kWh):</div>
+                <div><span class="legend-line" style="background:#dc2626;height:5px;"></span>${(m*.75).toFixed(1)} – ${m.toFixed(1)} kWh (75–100 %)</div>
+                <div><span class="legend-line" style="background:#f97316;height:4px;"></span>${(m*.50).toFixed(1)} – ${(m*.75).toFixed(1)} kWh (50–75 %)</div>
+                <div><span class="legend-line" style="background:#2563eb;height:3px;"></span>${(m*.25).toFixed(1)} – ${(m*.50).toFixed(1)} kWh (25–50 %)</div>
+                <div><span class="legend-line" style="background:#16a34a;height:2px;"></span>${(m*.10).toFixed(1)} – ${(m*.25).toFixed(1)} kWh (10–25 %)</div>
+                <div><span class="legend-line" style="background:#86efac;height:2px;"></span>0 – ${(m*.10).toFixed(1)} kWh (0–10 %)</div>`;
+        }else{
+            const red=parseFloat(document.getElementById('limitRed').value)||50, blue=parseFloat(document.getElementById('limitBlue').value)||15;
+            preview.innerHTML='<span style="height:2px;background:#16a34a;"></span><span style="height:4px;background:#2563eb;"></span><span style="height:7px;background:#dc2626;"></span>';
+            container.innerHTML=`<div><span class="legend-line" style="background:#dc2626;"></span>Silný tok (od ${red} kWh)</div>
+                <div><span class="legend-line" style="background:#2563eb;"></span>Střední tok (od ${blue} kWh)</div>
+                <div><span class="legend-line" style="background:#16a34a;"></span>Slabý tok (pod ${blue} kWh)</div>`;
         }
     }
 
@@ -1809,6 +1814,7 @@
                 "Satelitní snímky": esriSat
             }, null, { collapsed: false }).addTo(leafletMap);
 
+            L.control.scale({ position:'bottomright', metric:true, imperial:false, maxWidth:120 }).addTo(leafletMap);
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
 
             setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
