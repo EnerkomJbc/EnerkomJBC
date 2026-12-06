@@ -42,3 +42,135 @@
 .gdpr-footer-btn svg{width:24px;height:24px}
 .gdpr-footer-label{display:block;font-size:9px;line-height:1.05;font-weight:700}
 .footer-icon-btn:focus-visible,.version-toggle:focus-visible,.contact-link:focus-visible{outline:2px solid #749c75;outline-offset:2px}
+
+/* Společné styly hlavičky */
+/* Firemní hlavička (Návrh 1 + Návrh 4) */
+        .brand-header {
+position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1440px, calc(100vw - 40px));
+            box-sizing: border-box;
+            z-index: 4000;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--brand-green);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: nowrap;
+            overflow: visible;
+}
+.header-logo {
+display: flex; align-items: center; flex: 0 0 auto; margin: 0;
+}
+.header-logo svg {
+height: 54px; width: auto;
+}
+.header-upload {
+display: flex; align-items: center; margin-left: auto; flex: 0 0 auto;
+}
+.file-btn {
+background: var(--brand-green); color: white; padding: 11px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.2s; box-shadow: 0 2px 4px rgba(116,156,117,0.3);
+}
+.file-btn:hover {
+background: var(--brand-green-dark);
+}
+#fileInput {
+display: none;
+}
+.header-upload {
+gap: 10px; flex-wrap: wrap;
+}
+.file-btn, .history-btn, .graph-btn {
+display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap;
+}
+.file-btn svg, .history-btn svg, .graph-btn svg {
+width:17px; height:17px; flex:0 0 auto;
+}
+.history-btn, .graph-btn {
+font-family: inherit;
+}
+.graph-btn {
+background:#5b7f5c;
+}
+.graph-btn:hover {
+background:#466947;
+}
+@media(max-width:900px){
+.brand-header {
+gap: 10px; padding: 9px 14px;
+}
+.header-logo svg {
+height: 46px;
+}
+.header-upload {
+margin-left: auto; gap: 7px;
+}
+.file-btn {
+padding: 9px 12px; font-size: 12px;
+}
+
+}
+@media(max-width:600px){
+.brand-header {
+gap: 8px;
+}
+.header-logo svg {
+height: 40px;
+}
+.header-upload {
+gap: 6px;
+}
+.file-btn {
+padding: 8px 9px; font-size: 11px;
+}
+
+}
+.header-menu-wrap {
+position:relative; display:flex; align-items:center;
+}
+.header-menu-button {
+border:1px solid #cbd9cb; background:#fff; color:#355b36; border-radius:7px; padding:8px 13px; font:inherit; font-size:12px; font-weight:700; cursor:pointer;
+}
+.header-menu-button:hover {
+background:#f1f7f1; border-color:#749c75;
+}
+.header-menu-button {
+width:42px; height:42px; padding:0; display:grid; place-items:center; font-size:23px; line-height:1;
+}
+.header-menu-popover {
+display:none; position:absolute; z-index:3000; right:0; top:calc(100% + 7px); min-width:205px; padding:6px; background:#fff; border:1px solid #d5e2d5; border-radius:9px; box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+.header-menu-popover.open {
+display:block;
+}
+.header-menu-item {
+display:flex; align-items:center; width:100%; gap:9px; padding:10px 11px; border:0; border-radius:6px; background:#fff; color:#355b36; text-align:left; font:inherit; font-size:13px; cursor:pointer;
+}
+.header-menu-links-heading {
+padding:9px 11px 3px; margin-top:4px; border-top:1px solid #e3ebe3; color:#718171; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+}
+a.header-menu-item {
+text-decoration:none;
+}
+.header-menu-item:hover {
+background:#f1f7f1;
+}
+.header-menu-item svg {
+width:17px; height:17px; flex:none;
+}
+.header-data-wrap {
+position:relative; display:flex; align-items:center;
+}
+.data-btn {
+min-height:42px;
+}
+.header-data-popover {
+min-width:245px;
+}
