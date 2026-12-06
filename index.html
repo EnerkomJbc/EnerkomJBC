@@ -54,8 +54,14 @@
         #main-title .date-range-status { display:inline-flex; align-items:center; vertical-align:middle; margin-left:7px; font-size:11px; font-weight:600; white-space:nowrap; }
         #main-title .date-range-status.complete { color:#347342; }
         #main-title .date-range-status.partial { color:#b96b20; }
+        .period-nav-arrow { display:inline-flex; align-items:center; justify-content:center; width:24px; height:25px; margin:0 2px; padding:0; border:1px solid #d5ddd6; border-radius:5px; background:#fff; color:#48694c; font-size:13px; line-height:1; cursor:pointer; vertical-align:middle; }
+        .period-nav-arrow:hover:not(:disabled) { background:#edf5ee; border-color:#9bb99e; }
+        .period-nav-arrow:disabled { opacity:.28; cursor:default; }
+        .period-year-button { display:inline-flex; align-items:center; margin-left:9px; padding:3px 9px; border:1px solid #9bb99e; border-radius:5px; background:#edf5ee; color:#315d3c; font-size:14px; font-weight:700; cursor:pointer; vertical-align:middle; }
+        .period-year-button:hover { background:#dcebdd; }
+        .period-year-button.active { background:#315d3c; color:#fff; border-color:#315d3c; }
         #main-title .date-range-status svg, .table-wrapper .date-range-status svg { width:17px; height:17px; display:block; }
-        .table-wrapper .date-range { font-size:12px; font-weight:700; white-space:nowrap; }
+        .table-wrapper .date-range { font-size:inherit; font-weight:700; white-space:nowrap; }
         .table-wrapper .date-range.complete { color:#347342; }
         .table-wrapper .date-range.partial { color:#b96b20; }
         .table-wrapper .date-range-status { display:inline-flex; align-items:center; vertical-align:middle; margin-left:5px; font-size:10px; font-weight:600; white-space:nowrap; }
@@ -1457,6 +1463,7 @@
     }
 
     function updateDateTitleDynamic(datesFrom, datesTo) {
+        currentTitleDateArgs = { datesFrom: datesFrom || [], datesTo: datesTo || [] };
         const titleEl = document.getElementById('main-title');
         titleEl.textContent = 'Interaktivní mapa sdílení energie';
         const parseDate = value => {
@@ -1476,7 +1483,9 @@
             if (!fromDates.length || !toDates.length) return;
             ranges = [{ from: new Date(Math.min(...fromDates)), to: new Date(Math.max(...toDates)) }];
         }
-        const first = new Date(Math.min(...ranges.map(range => range.from.getTime())));
+        const first = allHistoryCurrentView.type === 'year' && allHistoryCurrentView.year
+            ? new Date(allHistoryCurrentView.year, 0, 1)
+            : new Date(Math.min(...ranges.map(range => range.from.getTime())));
         const last = new Date(Math.max(...ranges.map(range => range.to.getTime())));
         const fmt = date => `${String(date.getDate()).padStart(2,'0')}.${String(date.getMonth()+1).padStart(2,'0')}.${date.getFullYear()}`;
         let complete = true;
@@ -1505,7 +1514,57 @@
             status.textContent = 'nekompletní měsíc';
             status.title = 'Nekompletní měsíc';
         }
-        titleEl.append(range, status);
+        const navigation = document.createDocumentFragment();
+        const olderButton = document.createElement('button');
+        olderButton.type = 'button';
+        olderButton.className = 'period-nav-arrow';
+        olderButton.textContent = '▼';
+        olderButton.title = 'Načíst předchozí období';
+        olderButton.setAttribute('aria-label', 'Načíst předchozí období');
+        const newerButton = document.createElement('button');
+        newerButton.type = 'button';
+        newerButton.className = 'period-nav-arrow';
+        newerButton.textContent = '▲';
+        newerButton.title = 'Načíst následující období';
+        newerButton.setAttribute('aria-label', 'Načíst následující období');
+        const periodRows = allHistorySummaries.filter(item => allHistorySelectedGroups.some(group => item.filesByGroup?.[group])).slice().sort((a,b) => a.end - b.end);
+        let selectedKey = allHistoryCurrentView.type === 'period' ? (allHistoryCurrentView.key || allHistorySelectedPeriodKey) : null;
+        if (!selectedKey && periodRows.length) {
+            const match = periodRows.find(item => item.label === `${fmt(first)} – ${fmt(last)}`);
+            selectedKey = match?.key || periodRows[periodRows.length - 1].key;
+            allHistoryCurrentView = { type: 'period', key: selectedKey, year: null };
+        }
+        const selectedIndex = periodRows.findIndex(item => item.key === selectedKey);
+        olderButton.disabled = selectedIndex <= 0 || !periodRows.length;
+        newerButton.disabled = selectedIndex < 0 || selectedIndex >= periodRows.length - 1;
+        olderButton.addEventListener('click', () => { if (selectedIndex > 0) selectSharedHistoryPeriod(periodRows[selectedIndex - 1]); });
+        newerButton.addEventListener('click', () => { if (selectedIndex >= 0 && selectedIndex < periodRows.length - 1) selectSharedHistoryPeriod(periodRows[selectedIndex + 1]); });
+        navigation.append(olderButton, newerButton, range, status);
+        if (last.getFullYear()) {
+            const yearButton = document.createElement('button');
+            yearButton.type = 'button';
+            yearButton.className = 'period-year-button' + (allHistoryCurrentView.type === 'year' ? ' active' : '');
+            yearButton.textContent = String(last.getFullYear());
+            yearButton.title = allHistoryCurrentView.type === 'year'
+                ? 'Zobrazit jednotlivé období'
+                : `Zobrazit souhrn všech dostupných dat za rok ${last.getFullYear()}`;
+            yearButton.setAttribute('aria-pressed', allHistoryCurrentView.type === 'year' ? 'true' : 'false');
+            yearButton.addEventListener('click', () => {
+                if (allHistoryCurrentView.type === 'year') {
+                    const yearRows = periodRows.filter(item => {
+                        const period = item.filesByGroup[allHistorySelectedGroups.find(group => item.filesByGroup[group])];
+                        const dates = extractPeriodFromFilename(period?.name);
+                        return dates && dates.from.getFullYear() === last.getFullYear();
+                    });
+                    const target = yearRows[yearRows.length - 1];
+                    if (target) selectSharedHistoryPeriod(target);
+                } else {
+                    loadSelectedHistoryYear(last.getFullYear());
+                }
+            });
+            navigation.append(yearButton);
+        }
+        titleEl.append(navigation);
 
         // Stejné období a barevný stav zobrazíme také u obou tabulek.
         ['#sourcesTable', '#targetsTable'].forEach(selector => {
@@ -2028,6 +2087,8 @@ initAndRenderGeoMap = function() {
     let allHistorySummaries = [];
     let allHistoryFilesByPeriod = new Map();
     let allHistorySelectedPeriodKey = null;
+    let allHistoryCurrentView = { type: 'period', key: null, year: null };
+    let currentTitleDateArgs = null;
     let allHistoryChartMode = 'total';
     let allHistorySelectedGroups = ['JANOV', 'PALACKÉHO', 'ENERKOM JBC 01'];
     document.querySelectorAll('.all-history-mode').forEach(button => button.addEventListener('click', () => {
@@ -2381,6 +2442,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                 animateKpiValue(document.getElementById('kpi-all-time-kwh'), allTimeTotal / 1000, 2);
                 animateKpiValue(document.getElementById('kpi-current-year-kwh'), currentYearTotal, 2);
                 renderAllHistoryChart();
+                if (currentTitleDateArgs) updateDateTitleDynamic(currentTitleDateArgs.datesFrom, currentTitleDateArgs.datesTo);
                 const failedCount = results.length - successful.length;
                 status.textContent = `Načteno ${successful.length} souborů ze ${files.length}; souhrn obsahuje ${allHistorySummaries.length} období ze skupin JANOV, PALACKÉHO a ENERKOM JBC 01.${failedCount ? ` Pozor: ${failedCount} souborů se nepodařilo načíst.` : ''}`;
                 completeStartupProgressTask('Historické přehledy a grafy jsou připraveny.');
@@ -2432,6 +2494,45 @@ historyStatus.textContent = 'Načítám seznam období…';
             status.textContent = `Vybráno období ${period.label}. Data mapy a tabulek odpovídají skupinám: ${groups.join(', ')}.`;
         }).catch(error => {
             status.textContent = error?.message || `Období ${period.label} se nepodařilo načíst.`;
+        });
+    }
+
+    function loadSelectedHistoryYear(year) {
+        const yearFiles = [];
+        allHistorySummaries.forEach(period => {
+            allHistorySelectedGroups.forEach(group => {
+                const file = period.filesByGroup?.[group];
+                const dates = file ? (file.actualPeriod || extractPeriodFromFilename(file.name)) : null;
+                if (file && dates && dates.from.getFullYear() === year && !yearFiles.some(item => item.id === file.id)) yearFiles.push(file);
+            });
+        });
+        if (!yearFiles.length) {
+            document.getElementById('all-history-graph-status').textContent = `Pro rok ${year} nejsou dostupná žádná data.`;
+            return;
+        }
+        const status = document.getElementById('all-history-graph-status');
+        status.textContent = `Načítám roční souhrn ${year}…`;
+        Promise.all(yearFiles.map(file => fetchHistoryCsv(file))).then(results => {
+            const failed = results.find(result => !result.ok);
+            if (failed) { status.textContent = failed.error || `Roční data ${year} se nepodařilo načíst.`; return; }
+            const valid = results.map(result => result.matrix).filter(matrix => matrix && matrix.length > 1);
+            if (!valid.length) { status.textContent = `Pro rok ${year} nejsou k dispozici datové řádky.`; return; }
+            const merged = valid[0].slice();
+            valid.slice(1).forEach(matrix => merged.push(...matrix.slice(1)));
+            allHistoryCurrentView = { type: 'year', key: null, year };
+            allHistorySelectedPeriodKey = null;
+            activeFilenameDateRanges = yearFiles.map(file => {
+                const actual = file.actualPeriod;
+                const period = actual || extractPeriodFromFilename(file.name);
+                return period ? { from: new Date(period.from), to: new Date(period.to) } : null;
+            }).filter(Boolean);
+            document.getElementById('history-compare').innerHTML = '';
+            document.getElementById('history-compare').style.display = 'none';
+            document.getElementById('file-name').textContent = `Roční souhrn: ${year} · Skupiny: ${allHistorySelectedGroups.join(', ')}`;
+            processRawMatrix(merged);
+            status.textContent = `Zobrazen roční souhrn ${year} ze ${yearFiles.length} historických souborů. Data mapy a tabulek obsahují vybrané skupiny: ${allHistorySelectedGroups.join(', ')}.`;
+        }).catch(error => {
+            status.textContent = error?.message || `Roční souhrn ${year} se nepodařilo načíst.`;
         });
     }
 
@@ -2500,6 +2601,7 @@ historyStatus.textContent = 'Načítám seznam období…';
 
     function selectSharedHistoryPeriod(period) {
         if (!period) return;
+        allHistoryCurrentView = { type: 'period', key: period.key, year: null };
         allHistorySelectedPeriodKey = period.key;
         renderAllHistoryChart();
         renderMiniHistoryChart();
