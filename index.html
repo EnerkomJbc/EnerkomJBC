@@ -2069,13 +2069,13 @@ historyStatus.textContent = 'Načítám seznam období…';
                 document.getElementById('history-compare').innerHTML = ''; document.getElementById('history-compare').style.display = 'none';
                 setDataMode('github');
                 setDateRangesFromFileNames(selected);
-                document.getElementById('file-name').textContent = `Zdroj: GitHub – sloučená období: ${selected.map(f => periodLabel(f.name)).join('; ')}`;
+                document.getElementById('file-name').textContent = `Zdroj: GitHub – sloučená období: ${selected.map(f => periodLabel(f)).join('; ')}`;
                 processRawMatrix(merged);
             } else {
                 renderHistoryComparison(results);
                 const newest = results.slice().sort((a,b) => periodEndTimestamp(b.file.name) - periodEndTimestamp(a.file.name))[0];
                 setDateRangesFromFileNames([newest.file]);
-                document.getElementById('file-name').textContent = `Porovnání ${results.length} období – mapa zobrazuje nejnovější: ${periodLabel(newest.file.name)}`;
+                document.getElementById('file-name').textContent = `Porovnání ${results.length} období – mapa zobrazuje nejnovější: ${periodLabel(newest.file)}`;
                 processRawMatrix(newest.matrix);
             }
             closeHistory();
@@ -2088,7 +2088,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     function fetchHistoryCsv(file, trackStartup = false) {
         return new Promise(resolve => {
             historyJsonp('get', { id: file.id }, data => {
-                if (!data || !data.ok || typeof data.content !== 'string') { if (trackStartup) completeStartupProgressTask('Některé historické soubory se nepodařilo načíst…'); resolve({ok:false, error:data?.error || `Soubor ${periodLabel(file.name)} se nepodařilo načíst.`}); return; }
+                if (!data || !data.ok || typeof data.content !== 'string') { if (trackStartup) completeStartupProgressTask('Některé historické soubory se nepodařilo načíst…'); resolve({ok:false, error:data?.error || `Soubor ${periodLabel(file)} se nepodařilo načíst.`}); return; }
                 Papa.parse(data.content, { skipEmptyLines:true, complete: parsed => { if (trackStartup) completeStartupProgressTask('Stahujeme a zpracováváme historické CSV soubory…'); resolve({ok:true, file, matrix:parsed.data}); } });
             });
         });
@@ -3102,7 +3102,7 @@ historyStatus.textContent = 'Načítám seznam období…';
 
     function loadHistoryFile(file, button, automatic = false) {
         if (button) { button.disabled = true; button.textContent = 'Načítám…'; }
-        if (!automatic) historyStatus.textContent = `Načítám období ${periodLabel(file.name)}…`;
+        if (!automatic) historyStatus.textContent = `Načítám období ${periodLabel(file)}…`;
         historyJsonp('get', { id: file.id }, data => {
             if (button) { button.disabled = false; button.textContent = automatic ? '' : 'Zobrazit'; }
             if (!data || !data.ok || typeof data.content !== 'string') {
