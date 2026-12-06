@@ -174,3 +174,15 @@ min-height:42px;
 .header-data-popover {
 min-width:245px;
 }
+
+/* Verze 60 – opravy společného rozložení ALOKACE */
+.header-home-btn{display:none;align-items:center;justify-content:center;flex:0 0 auto;padding:10px 14px;border:1px solid #9bb99e;border-radius:7px;background:#edf5ee;color:#315d3c;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.header-home-btn:hover{background:#dfeee0;border-color:#749c75}
+.is-alokace .header-home-btn{display:inline-flex}
+.shared-header-spacer{display:none}
+.is-alokace .shared-header-spacer{display:block;width:100%;min-height:1px}
+.is-alokace .alokace-main{margin-top:0!important;padding-top:0!important}
+.contact-footer{display:block!important;visibility:visible!important;position:relative;z-index:1;clear:both}
+.is-alokace .contact-footer{margin:24px auto 12px!important;max-width:1440px;width:calc(100% - 24px);box-sizing:border-box}
+.is-alokace .contact-bar{display:grid!important}
+@media(max-width:760px){.is-alokace .header-home-btn{padding:8px 10px;font-size:12px}}
