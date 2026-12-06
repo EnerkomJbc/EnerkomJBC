@@ -3125,7 +3125,6 @@ historyStatus.textContent = 'Načítám seznam období…';
         document.getElementById('headerCleanupData')?.addEventListener('click', () => {
             closeHeaderMenus();
             const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec';
-
             const modal = document.getElementById('cleanupModal');
             const resultBox = document.getElementById('cleanupResult');
             const button = document.getElementById('headerCleanupData');
@@ -3133,7 +3132,7 @@ historyStatus.textContent = 'Načítám seznam období…';
 
             modal.classList.add('open');
             resultBox.className = 'cleanup-result loading';
-            resultBox.textContent = 'Výsledek zpracování se zobrazí zde.';
+            resultBox.textContent = 'Připravuji průběžný protokol…';
             const progress = document.getElementById('cleanupProgress');
             const progressText = document.getElementById('cleanupProgressText');
             if (progress) { progress.hidden = false; progress.classList.remove('done'); }
@@ -3141,53 +3140,112 @@ historyStatus.textContent = 'Načítám seznam období…';
             if (button) button.disabled = true;
 
             const callbackName = 'enerkomCleanupResponse';
+            const progressCallbackName = 'enerkomCleanupProgress';
+            let pollTimer = null;
+            let polling = true;
             const oldScript = document.getElementById('enerkomCleanupRequest');
             if (oldScript) oldScript.remove();
 
+            window[progressCallbackName] = function(state) {
+                if (!state || typeof state !== 'object') return;
+                if (state.message && progressText) progressText.textContent = state.message;
+                if (state.events && state.events.length) {
+                    resultBox.className = 'cleanup-result loading';
+                    resultBox.textContent = state.events.map(event => (event.time ? event.time + '  ' : '') + event.text).join('\n');
+                    resultBox.scrollTop = resultBox.scrollHeight;
+                }
+            };
+
+            function pollCleanupProgress() {
+                if (!polling) return;
+                const previous = document.getElementById('enerkomCleanupProgressRequest');
+                if (previous) previous.remove();
+                const pollScript = document.createElement('script');
+                pollScript.id = 'enerkomCleanupProgressRequest';
+                pollScript.async = true;
+                pollScript.src = endpoint + '?action=progress&callback=' + progressCallbackName + '&_=' + Date.now();
+                pollScript.onload = () => pollScript.remove();
+                pollScript.onerror = () => pollScript.remove();
+                document.head.appendChild(pollScript);
+                pollTimer = setTimeout(pollCleanupProgress, 1200);
+            }
+            pollCleanupProgress();
+
             window[callbackName] = function(result) {
+                polling = false;
+                if (pollTimer) clearTimeout(pollTimer);
+                const pollRequest = document.getElementById('enerkomCleanupProgressRequest');
+                if (pollRequest) pollRequest.remove();
                 if (button) button.disabled = false;
-                const progress = document.getElementById('cleanupProgress');
-                const progressText = document.getElementById('cleanupProgressText');
                 if (progress) progress.classList.add('done');
-                if (progressText) progressText.textContent = result && result.ok ? 'Zpracování dokončeno. Načítám souhrn výsledků…' : 'Zpracování skončilo chybou. Zobrazuji výsledek…';
+                if (progressText) progressText.textContent = result && result.ok ? 'Zpracování dokončeno.' : 'Zpracování skončilo chybou.';
                 resultBox.className = 'cleanup-result ' + (result && result.ok ? 'success' : 'error');
 
                 if (!result || typeof result !== 'object') {
                     resultBox.textContent = 'Server vrátil neplatnou odpověď. Zkontroluj prosím stav složky Upload a protokol Apps Scriptu.';
-                } else if (result.ok) {
-                    resultBox.textContent =
-                        (result.message || 'Zpracování dokončeno.') + '\n\n' +
-                        'Zpracováno CSV: ' + (result.processed ?? 0) + '\n' +
-                        'Nově vloženo / aktualizováno: ' + (result.changed ?? 0) + '\n' +
-                        'Odstraněno ze složky Upload: ' + (result.removed ?? 0);
                 } else {
-                    resultBox.textContent =
-                        (result.message || 'Zpracování se nepodařilo.') + '\n\n' +
-                        (result.error || 'Podrobnosti nejsou k dispozici.');
+                    const lines = [
+                        result.message || (result.ok ? 'Zpracování dokončeno.' : 'Zpracování se nepodařilo.'),
+                        '',
+                        'Zpracováno CSV: ' + (result.processed ?? 0),
+                        'Nově vloženo / aktualizováno: ' + (result.changed ?? 0),
+                        'Odstraněno ze složky Upload: ' + (result.removed ?? 0)
+                    ];
+                    if (Array.isArray(result.files) && result.files.length) {
+                        const typeNames = {
+                            MARFY_PREHLED: 'MARFY – přehled',
+                            MARFY_SESTAVA: 'MARFY – sestava',
+                            EDC_VYROBA: 'EDC – výroba',
+                            EDC_SDILENI: 'EDC – sdílení'
+                        };
+                        const actionNames = {
+                            NOVY: 'NOVÝ SOUBOR',
+                            AKTUALIZACE: 'AKTUALIZOVÁNO',
+                            STEJNY: 'BEZE ZMĚNY'
+                        };
+                        lines.push('', 'PODROBNOSTI SOUBORŮ:');
+                        result.files.forEach(file => {
+                            lines.push(
+                                (actionNames[file.action] || file.action || 'ZPRACOVÁNO') +
+                                ' | ' + (typeNames[file.type] || file.type || 'CSV') +
+                                ' | ' + (file.period || 'období nezjištěno') +
+                                ' | ' + (file.name || '')
+                            );
+                        });
+                    }
+                    if (!result.ok && result.error) lines.push('', 'CHYBA:', result.error);
+                    if (Array.isArray(result.events) && result.events.length) {
+                        lines.push('', 'PROTOKOL:');
+                        result.events.forEach(event => lines.push((event.time ? event.time + '  ' : '') + event.text));
+                    }
+                    resultBox.textContent = lines.join('\n');
                 }
 
                 const request = document.getElementById('enerkomCleanupRequest');
                 if (request) request.remove();
                 try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                try { delete window[progressCallbackName]; } catch (_) { window[progressCallbackName] = undefined; }
             };
 
             const script = document.createElement('script');
             script.id = 'enerkomCleanupRequest';
             script.async = true;
             script.onerror = function() {
+                polling = false;
+                if (pollTimer) clearTimeout(pollTimer);
+                const pollRequest = document.getElementById('enerkomCleanupProgressRequest');
+                if (pollRequest) pollRequest.remove();
                 if (button) button.disabled = false;
-                const progress = document.getElementById('cleanupProgress');
-                const progressText = document.getElementById('cleanupProgressText');
                 if (progress) progress.classList.add('done');
                 if (progressText) progressText.textContent = 'Spojení se serverem se nepodařilo navázat.';
                 resultBox.className = 'cleanup-result error';
                 resultBox.textContent = 'Nepodařilo se spojit s Apps Scriptem. Ověř přihlášení ke správnému Google účtu a nasazení webové aplikace. Před dalším spuštěním zkontroluj stav složky Upload.';
                 script.remove();
                 try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                try { delete window[progressCallbackName]; } catch (_) { window[progressCallbackName] = undefined; }
             };
             script.src = endpoint + '?action=process&callback=' + callbackName + '&_=' + Date.now();
             document.head.appendChild(script);
-            if (progressText) progressText.textContent = 'Apps Script nyní kontroluje a zpracovává soubory ve složce Upload. Čekám na potvrzení dokončení…';
         });
         // Modal je v HTML až za tímto skriptem, proto používáme delegaci událostí.
         // Tím je zavírací tlačítko funkční i po načtení celé stránky.
