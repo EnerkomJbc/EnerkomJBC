@@ -23,8 +23,11 @@ if(isAlokace){
   const label=document.querySelector('label[for="fileInput"]');
   if(label) label.addEventListener('click',e=>{e.preventDefault();go('upload');});
 }
-document.addEventListener('DOMContentLoaded',()=>{
-  document.body.insertAdjacentHTML('beforeend',FOOTER);
+window.ENERKOM_RENDER_FOOTER=()=>{
+  const mount=document.getElementById('sharedFooterMount');
+  if(!mount)return;
+  mount.insertAdjacentHTML('beforebegin',FOOTER);
+  mount.remove();
   if(!isAlokace)return;
   const footerRoutes={editGuidanceOpen:'guidance',sourceDataOpen:'source',gdprOpen:'gdpr'};
   Object.entries(footerRoutes).forEach(([id,action])=>{
@@ -46,5 +49,5 @@ document.addEventListener('DOMContentLoaded',()=>{
     vision.setAttribute('aria-expanded',String(!expanded));
     visionPanel.classList.toggle('open',!expanded);
   });
-});
+};
 })();
