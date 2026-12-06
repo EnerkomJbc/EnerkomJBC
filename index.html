@@ -777,12 +777,12 @@
         <h4>4. Pravidla zpracování a aktualizace</h4>
         <p>Každý vstupní CSV se rozpozná podle zdroje, typu a skupiny. Období se ověřuje z datových řádků, nikoli pouze z názvu souboru. Před publikací se kontroluje struktura, počet záznamů, začátek a konec období a souhrnné hodnoty.</p>
         <p>Pokud nový export patří do stejného období, skupiny a typu jako existující data, jde o aktualizaci téhož datového souboru – i když má jiný konečný den v názvu nebo jiné hodnoty. Nový obsah nahradí starý a cílový název se přizpůsobí skutečnému rozsahu dat. Po úspěšném publikování se stejná změna promítne do manifestu.</p>
-        <p>Zdrojový soubor v Google Drive <strong>upload</strong> zůstává pod původním názvem; nepřejmenovává se na cílový název DATA_WEB. Při automatizaci je nutné evidovat, že už byl daný vstup zpracován, aby jeho ponechání v Upload nezpůsobovalo opakované publikování.</p>
+        <p>Zdrojový soubor v Google Drive <strong>upload</strong> zůstává pod původním názvem a nikdy se nepřejmenovává na cílový název DATA_WEB. Ze složky Upload se odstraní pouze tehdy, když byl rozpoznán, úspěšně zpracován, zapsán a ověřen v DATA_WEB, synchronizován s GitHubem a následně ověřen i na GitHubu. Teprve potom se zdrojový soubor přesune do koše.</p><p><strong>Bezpečnostní pravidlo:</strong> Neznámé nebo nepodporované soubory, chybné CSV, nevybrané starší duplicitní exporty a všechny soubory, u nichž se nepodaří dokončit zápis, synchronizaci nebo ověření, musí zůstat v Upload. Při chybě se vstupy nemažou. Úspěšné zpracování se nikdy nesmí zaměnit za pouhé načtení nebo zápis do DATA_WEB – rozhodující je až ověřené zveřejnění na GitHubu.</p>
         <h4>5. Aktuálnost dat a manifest</h4>
         <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto zjišťuje samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV. Manifest eviduje pro každý soubor typ, skupinu, období, aktuální cílový název a cestu. Datum vytvoření vstupního souboru není automaticky datem aktuálnosti dat.</p>
         <h4>6. Odkud čerpá webovka</h4>
         <p>Hlavní aplikace načítá připravené CSV z GitHub Pages podle seznamu souborů v manifestu; nespoléhá na výpis obsahu adresáře ani na složku Upload. Google Drive slouží jako pracovní vstup a datové úložiště, GitHub jako publikovaný zdroj pro rychlé načítání webem.</p>
-        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na GitHubu je zavedena. Tlačítko ÚKLID DAT spouští dávkové zpracování přes nasazenou webovou aplikaci Apps Script. Výsledek se zobrazuje v modálním okně aplikace. Každá změna musí být ověřena v CSV i v manifestu; vstupní soubor v Upload se zachovává pod svým původním názvem.</p>
+        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na GitHubu je zavedena. Tlačítko ÚKLID DAT spouští dávkové zpracování přes nasazenou webovou aplikaci Apps Script. Výsledek se zobrazuje v modálním okně aplikace. Každá změna musí být ověřena v CSV i v manifestu. Vstupní CSV se odstraní z Upload až po ověřeném zveřejnění na GitHubu; při jakémkoliv neúspěchu zůstává v Upload.</p>
       </div>
     </section>
     <ol class="version-history">
@@ -859,7 +859,8 @@
           <li>Pro identifikaci aktualizace je rozhodující kombinace zdroje, typu, skupiny a měsíce. Při novém exportu stejného měsíce se nahrazuje aktuální soubor, nikoliv vytváří další revize. Název cílového souboru se vytvoří podle skutečného období v CSV.</li>
           <li>Skutečný začátek a konec období se čtou z datových řádků CSV. Název zdrojového souboru může být zastaralý nebo obsahovat dodatek typu „(2)“; není autoritativním údajem o období.</li>
           <li>Po publikování se aktualizuje <strong>DATA_WEB/manifest.json</strong>, aby ukazoval na jediný aktuální soubor pro danou kombinaci typu, skupiny a období.</li>
-          <li>Zdrojový soubor v Google Drive Upload se nepřejmenovává; uživatel může požadovat jeho ponechání pod původním názvem. Automatický skript musí před opakovaným zpracováním kontrolovat, zda už byl tento vstup převzat, a nesmí jej bez výslovného pravidla mazat.</li>
+          <li>Zdrojový soubor v Google Drive Upload se nikdy nepřejmenovává. Smazat (přesunout do koše) jej lze výhradně po úspěšném zápisu do DATA_WEB, synchronizaci s GitHubem a ověření, že GitHub obsahuje správný CSV soubor i odpovídající manifest. Teprve pak se odstraní právě zpracovaný zdrojový soubor.</li>
+          <li>Neznámé/nepodporované soubory, chybné CSV, starší duplicitní exporty, které nebyly vybrány ke zpracování, a všechny vstupy při chybě zůstávají v Upload. Pokud synchronizace nebo ověření GitHubu selže, nesmí se odstranit žádný vstup dávky.</li>
           <li>Neuchovávat žádné OLD kopie ani archivní revize v DATA_WEB nebo na GitHubu. Původní exporty lze kdykoliv znovu stáhnout z MARFY nebo EDC.</li>
           <li>Semafor a InfoUPLOAD vyhodnocují aktuálnost podle skutečných dat v CSV, samostatně pro každý ze čtyř typů. MARFY a EDC mohou končit různými dny. Manifest obsahuje období a aktuální cestu.</li>
           <li>Při chybě publikace se nesmí hlásit úspěch; vždy ověř výsledek zápisu na GitHub a soulad manifestu s existujícím CSV.</li>
@@ -3298,8 +3299,17 @@ historyStatus.textContent = 'Načítám seznam období…';
                         'Aktualizováno: ' + (result.updatedFiles ?? 0),
                         'Přejmenováno: ' + (result.renamedFiles ?? 0),
                         'Beze změny: ' + (result.unchangedFiles ?? 0),
-                        'Ponecháno ve složce Upload: ' + (result.retained ?? 0)
+                        'Odstraněno z Upload po ověření GitHubu: ' + (result.removed ?? 0),
+                        'Ponecháno v Upload: ' + (result.retained ?? 0)
                     ];
+                    if (Array.isArray(result.removedFiles) && result.removedFiles.length) {
+                        lines.push('', 'ODSTRANĚNO Z UPLOAD PO OVĚŘENÍ GITHUBU:');
+                        result.removedFiles.forEach(name => lines.push('  ' + name));
+                    }
+                    if (Array.isArray(result.retainedFiles) && result.retainedFiles.length) {
+                        lines.push('', 'PONECHÁNO V UPLOAD:');
+                        result.retainedFiles.forEach(name => lines.push('  ' + name));
+                    }
                     if (Array.isArray(result.files) && result.files.length) {
                         const typeNames = {
                             MARFY_PREHLED: 'MARFY – přehled',
