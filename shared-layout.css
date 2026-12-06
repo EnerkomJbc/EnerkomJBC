@@ -186,3 +186,10 @@ min-width:245px;
 .is-alokace .contact-footer{margin:24px auto 12px!important;max-width:1440px;width:calc(100% - 24px);box-sizing:border-box}
 .is-alokace .contact-bar{display:grid!important}
 @media(max-width:760px){.is-alokace .header-home-btn{padding:8px 10px;font-size:12px}}
+
+/* V59 – ikonka Domů vlevo v hlavičce ALOKACE */
+.header-home-btn{display:none;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;padding:0;border:1px solid #9bb99e;border-radius:7px;background:#edf5ee;color:#315d3c;text-decoration:none}
+.header-home-btn svg{width:21px;height:21px;display:block}
+.header-home-btn:hover{background:#dfeee0;border-color:#749c75}
+.is-alokace .header-home-btn{display:inline-flex}
+@media(max-width:760px){.is-alokace .header-home-btn{width:36px;height:36px}}
