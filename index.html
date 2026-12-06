@@ -209,6 +209,20 @@
         .config-input { width: 45px; min-width: 0; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; }
         .btn-apply { background: var(--brand-green); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
         .btn-apply:hover { background: var(--brand-green-dark); }
+
+        /* Volitelná animace toku energie na geografické mapě – pouze vizuální efekt. */
+        .energy-flow-animated {
+            stroke-dasharray: 2 13;
+            stroke-linecap: round;
+            animation: energy-flow-motion 1.6s linear infinite;
+        }
+        @keyframes energy-flow-motion {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: -30; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .energy-flow-animated { animation: none; }
+        }
         
         /* Přepínač pohledů (Návrh 4 - zelený styl) */
         .map-toolbar { position: relative; z-index: 4100; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; overflow: visible; }
@@ -591,6 +605,10 @@
                     <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 8px;">
                         <input type="checkbox" id="hideZeroFlows" checked onchange="updateVisualizations()">
                         <label for="hideZeroFlows">Bez nulových (0 kWh)</label>
+                    </div>
+                    <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 8px;">
+                        <input type="checkbox" id="animateEnergyFlow" onchange="updateVisualizations()">
+                        <label for="animateEnergyFlow" title="Pouze vizuální animace propojení, bez vlivu na data a výpočty">Animace toku energie</label>
                     </div>
                 </div>
         </div>
@@ -1699,7 +1717,8 @@
             let line = L.polyline([[srcPt.lat, srcPt.lon], [lat2, lon2]], {
                 color: style.color,
                 weight: style.width,
-                opacity: 0.78
+                opacity: 0.78,
+                className: document.getElementById('animateEnergyFlow')?.checked ? 'energy-flow-animated' : ''
             }).bindTooltip(`<strong>${src}</strong> ➝ <strong>${dst}</strong><br/>Sdíleno: <strong>${totalVal.toFixed(2)} kWh</strong>`, { sticky: true });
 
             line.addTo(mapLayersGroup);
