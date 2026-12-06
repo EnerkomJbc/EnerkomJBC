@@ -2905,7 +2905,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         table.className = 'upload-info-table';
         const thead = document.createElement('thead');
         const headRow = document.createElement('tr');
-        ['Období','Zdroj','Typ souboru','Skupina','Stav období','Platnost od','Platnost do','Název souboru','Nahráno'].forEach(label => {
+        ['Období','Zdroj','Typ souboru','Skupina','Stav období','Platnost od','Platnost do','Název souboru'].forEach(label => {
             const th = document.createElement('th'); th.textContent = label; headRow.appendChild(th);
         });
         thead.appendChild(headRow);
@@ -2921,12 +2921,27 @@ historyStatus.textContent = 'Načítám seznam období…';
             tr.className = 'upload-info-row-' + state.state;
             const values = [periodLabel, file.source || '—',
                 ({ marfy_prehled:'MARFY – přehled sdílení', marfy_sestava:'MARFY – sestava', edc_vyroba:'EDC – výroba', edc_sdileni:'EDC – sdílení' })[file.type] || file.type || 'CSV',
-                file.group || '—', state.label, uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name, uploadInfoUploadedAt(file.uploaded_at)];
+                file.group || '—', state.label, uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name];
             values.forEach((value, index) => {
                 const td = document.createElement('td');
                 const shortValue = index === 2 ? ({ marfy_prehled:'Přehled', marfy_sestava:'Sestava', edc_vyroba:'Výroba', edc_sdileni:'Sdílení' })[file.type] || value : index === 4 ? ({ complete:'Kompletní', partial:'Neúplné', unknown:'Neověřeno' })[state.state] : value;
-                td.textContent = shortValue;
-                td.title = index === 7 ? file.name : String(value);
+                if (index === 7) {
+                    const confirmedAt = file.last_confirmed_at || file.uploaded_at || file.confirmed_at;
+                    const stamp = uploadInfoUploadedAt(confirmedAt);
+                    if (stamp !== '—') {
+                        const marker = document.createElement('span');
+                        marker.className = 'upload-info-confirmed-at';
+                        marker.textContent = '⇩ ' + stamp;
+                        marker.title = 'Poslední úspěšné nahrání nebo potvrzení aktuálnosti';
+                        marker.style.cssText = 'display:inline-block;margin-right:7px;color:#527b67;font-size:11px;white-space:nowrap;font-weight:600;';
+                        td.appendChild(marker);
+                    }
+                    td.appendChild(document.createTextNode(String(value)));
+                    td.title = file.name;
+                } else {
+                    td.textContent = shortValue;
+                    td.title = String(value);
+                }
                 if (index === 4) td.className = 'upload-info-state';
                 tr.appendChild(td);
             });
@@ -2935,7 +2950,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         if (!sorted.length) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
-            td.colSpan = 9;
+            td.colSpan = 8;
             td.textContent = 'Vybraným filtrům neodpovídají žádné soubory.';
             tr.appendChild(td); tbody.appendChild(tr);
         }
