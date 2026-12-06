@@ -166,6 +166,15 @@
       "status": "current"
     },
     {
+      "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_02-12-2026.csv",
+      "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_02-12-2026.csv",
+      "source": "MARFY",
+      "type": "marfy_prehled",
+      "group": "EnerkomJBC_01",
+      "period": "2026-12",
+      "status": "current"
+    },
+    {
       "name": "prehled_sdileni_skupiny_sk-Janov_za_obdobi_01-01-2026_31-01-2026.csv",
       "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-Janov_za_obdobi_01-01-2026_31-01-2026.csv",
       "source": "MARFY",
