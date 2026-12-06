@@ -655,7 +655,7 @@ function loadPeriods(){$('analysisStatus').textContent='Načítám dostupná pro
 $('analysisPeriod').addEventListener('change',loadPeriod);
 function toggleMenu(buttonId,popoverId){const b=$(buttonId),p=$(popoverId);if(!b||!p)return;b.addEventListener('click',()=>{let open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open))})}
 toggleMenu('headerDataButton','headerDataPopover');toggleMenu('headerMenuButton','headerMenuPopover');
-document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],['headerMenuButton','headerMenuPopover']].forEach(([b,p])=>{if(!e.target.closest('#'+b)&&!e.target.closest('#'+p)){$(p)?.classList.remove('visible');$(b)?.setAttribute('aria-expanded','false')}})});
+document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],['headerMenuButton','headerMenuPopover']].forEach(([b,p])=>{if(!e.target.closest('#'+b)&&!e.target.closest('#'+p)){$(p)?.classList.remove('open');$(b)?.setAttribute('aria-expanded','false')}})});
 loadPeriods();
 </script>
 </body></html>
