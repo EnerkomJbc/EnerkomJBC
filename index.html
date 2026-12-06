@@ -3046,9 +3046,6 @@ historyStatus.textContent = 'Načítám seznam období…';
             else host.appendChild(row);
         }
 
-        const compareMonths=Array.from({length:6},(_,i)=>new Date(latestWindowStart.getFullYear(),latestWindowStart.getMonth()+i,1));
-        await uploadInfoRenderEdcMarfyCheck(validFiles,compareMonths);
-
         if (!host.dataset.calendarInitialized) {
             host.innerHTML = '';
             host.dataset.calendarInitialized = 'true';
@@ -3058,6 +3055,8 @@ historyStatus.textContent = 'Načítám seznam období…';
                 if (!host.querySelector('[data-source-type="' + source.type + '"]')) await renderRow(source);
             }
         }
+        const compareMonths=Array.from({length:6},(_,i)=>new Date(latestWindowStart.getFullYear(),latestWindowStart.getMonth()+i,1));
+        await uploadInfoRenderEdcMarfyCheck(validFiles,compareMonths);
     }
 
     function uploadInfoRenderCounts(files) {
