@@ -534,7 +534,12 @@
         @media(max-width:700px) {
             .tables-section.compact .table-wrapper:nth-child(2) { max-height:var(--compact-table-height,420px); }
         }
-    </style>
+    
+        .upload-info-compare-row .upload-info-calendar-name{font-weight:800;color:#315d3c}
+        .upload-info-compare-row .upload-month-chip.complete{border-color:#9bcaa2;background:#edf8ef;color:#286437}
+        .upload-info-compare-row .upload-month-chip.partial{border-color:#e4b66e;background:#fff5e7;color:#945b12}
+        .upload-info-compare-row .upload-month-chip.unknown,.upload-info-compare-row .upload-month-chip.missing{background:#f1f3f5;color:#64748b}
+</style>
 </head>
 <body>
 <script src="shared-layout.js?v=59"></script>
@@ -2810,6 +2815,56 @@ historyStatus.textContent = 'Načítám seznam období…';
         return request;
     }
 
+
+    const uploadInfoCompareCache = new Map();
+    function uploadInfoParseCompareCsv(csv) {
+        if (typeof Papa !== 'undefined' && Papa.parse) return Papa.parse(csv,{header:true,skipEmptyLines:true,delimiter:';'}).data||[];
+        const lines=String(csv||'').replace(/^\\uFEFF/,'').split(/\\r?\\n/).filter(Boolean);
+        if(!lines.length)return [];
+        const split=line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++;}else if(c==='"')q=!q;else if(c===';'&&!q){out.push(v);v='';}else v+=c;}out.push(v);return out;};
+        const h=split(lines[0]);return lines.slice(1).map(line=>{const a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]||'');return o;});
+    }
+    function uploadInfoCompareNumber(value) {
+        const n=Number(String(value??'').trim().replace(/[\\s\\u00a0]/g,'').replace(',','.').replace(/[^0-9+\\-.]/g,''));
+        return Number.isFinite(n)?n:0;
+    }
+    async function uploadInfoCompareTotal(file,type) {
+        if(!file||!file.path)return null;
+        if(uploadInfoCompareCache.has(file.path))return uploadInfoCompareCache.get(file.path);
+        const promise=(async()=>{try{
+            const response=await fetch(HISTORY_DATA_BASE+file.path,{cache:'no-store'});
+            if(!response.ok)throw new Error('HTTP '+response.status);
+            const rows=uploadInfoParseCompareCsv(await response.text());if(!rows.length)return null;
+            const headers=Object.keys(rows[0]);
+            const columns=type==='edc_sdileni'?headers.filter(h=>/^\\d{15}-\\d{15}$/.test(String(h).trim())):headers.filter(h=>String(h).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'').includes('mnozstvisdileneenergie'));
+            if(!columns.length)return null;
+            let total=0;rows.forEach(row=>columns.forEach(col=>total+=uploadInfoCompareNumber(row[col])));
+            return total;
+        }catch(error){console.warn('Kontrolu souladu EDC/MARFY nelze provést:',file.name,error);return null;}})();
+        uploadInfoCompareCache.set(file.path,promise);return promise;
+    }
+    async function uploadInfoRenderEdcMarfyCheck(files,months) {
+        const host=document.getElementById('uploadInfoCalendar');if(!host)return;
+        const row=document.createElement('div');row.className='upload-info-calendar-row upload-info-compare-row';row.dataset.sourceType='edc-marfy-check';
+        const name=document.createElement('div');name.className='upload-info-calendar-name';name.textContent='Soulad EDC / MARFY';
+        const controls=document.createElement('div');controls.className='upload-info-calendar-controls';
+        const track=document.createElement('div');track.className='upload-info-calendar-track';row.append(name,controls,track);
+        for(const month of months){
+            const key=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0');
+            const edc=files.filter(f=>f.type==='edc_sdileni'&&uploadInfoMonthKey(f)===key&&f.group==='EnerkomJBC_01').slice(-1)[0];
+            const marfy=files.filter(f=>f.type==='marfy_prehled'&&uploadInfoMonthKey(f)===key&&f.group==='EnerkomJBC_01').slice(-1)[0];
+            const label=uploadInfoMonthLabel(month).replace(/\\b(20\\d{2})\\b/g,(_,y)=>y.slice(-2));
+            if(!edc||!marfy){track.appendChild(uploadInfoChip(label,'missing',!edc&&!marfy?'Chybí EDC i MARFY':!edc?'Chybí EDC – sdílení':'Chybí MARFY – přehled'));continue;}
+            const totals=await Promise.all([uploadInfoCompareTotal(edc,'edc_sdileni'),uploadInfoCompareTotal(marfy,'marfy_prehled')]);
+            const edcTotal=totals[0],marfyTotal=totals[1];
+            if(edcTotal===null||marfyTotal===null){track.appendChild(uploadInfoChip(label,'unknown','Součty se nepodařilo načíst nebo rozpoznat'));continue;}
+            const difference=Math.abs(edcTotal-marfyTotal),state=difference<=0.01?'complete':'partial';
+            const detail='EDC '+edcTotal.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · MARFY '+marfyTotal.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · rozdíl '+difference.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh';
+            track.appendChild(uploadInfoChip(label,state,detail,state==='complete'));
+        }
+        const old=host.querySelector('[data-source-type="edc-marfy-check"]');if(old)old.replaceWith(row);else host.appendChild(row);
+    }
+
     const uploadInfoTypes = [
         { type:'marfy_prehled', label:'MARFY – přehled' },
         { type:'marfy_sestava', label:'MARFY – sestava' },
@@ -2990,6 +3045,9 @@ historyStatus.textContent = 'Načítám seznam období…';
             if (existing) existing.replaceWith(row);
             else host.appendChild(row);
         }
+
+        const compareMonths=Array.from({length:6},(_,i)=>new Date(latestWindowStart.getFullYear(),latestWindowStart.getMonth()+i,1));
+        await uploadInfoRenderEdcMarfyCheck(validFiles,compareMonths);
 
         if (!host.dataset.calendarInitialized) {
             host.innerHTML = '';
