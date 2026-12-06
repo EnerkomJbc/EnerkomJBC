@@ -293,26 +293,30 @@
         }
         .map-watermark svg { height: 36px; width: auto; }
 
-        .map-legend { position:absolute; bottom:14px; right:14px; background:rgba(255,255,255,.96); padding:6px 9px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.35; border:1px solid #d5e2d5; min-width:190px; box-sizing:border-box; }
+        .map-legend { position:absolute; bottom:14px; right:14px; background:rgba(255,255,255,.96); padding:5px 7px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.25; border:1px solid #d5e2d5; min-width:0; width:150px; box-sizing:border-box; }
         /* Měřítko pod přepínačem: stejná šířka a dva stejné dílky. */
         .leaflet-control-layers,
         .leaflet-control-scale { width:170px !important; box-sizing:border-box !important; }
         .leaflet-control-scale { margin:0 10px 10px 0 !important; }
-        .leaflet-control-scale-line { box-sizing:border-box !important; width:100% !important; min-width:0 !important; border:1px solid #64748b !important; border-top:0 !important; color:#334155 !important; background:linear-gradient(to right,rgba(100,116,139,.22) 0 50%,rgba(255,255,255,.92) 50% 100%) !important; font-size:10px !important; text-align:center; }
+        .leaflet-control-scale-line { box-sizing:border-box !important; width:100% !important; min-width:0 !important; border:1px solid #64748b !important; border-top:0 !important; color:#334155 !important; background:linear-gradient(to right,rgba(100,116,139,.22) 0 50%,rgba(255,255,255,.92) 50% 100%) !important; font-size:12px !important; font-weight:600; text-align:center; }
         .leaflet-control-scale-line:not(:first-child) { display:none; }
         .leaflet-top.leaflet-right .leaflet-control { clear:both; }
         .map-legend:hover,.map-legend:focus-within,.map-legend.expanded { box-shadow:0 4px 14px rgba(0,0,0,.24); }
-        .legend-scale-summary { text-align:center; color:#475569; font-size:11px; line-height:1.2; margin-bottom:5px; }
+        .legend-scale-summary { text-align:center; color:#475569; font-size:10px; line-height:1.15; margin-bottom:4px; }
         .legend-scale-preview { display:flex; align-items:center; justify-content:center; gap:7px; min-height:11px; margin-top:5px; }
         .legend-scale-preview span { display:block; width:24px; border-radius:3px; }
         .legend-scale-details { display:none; padding:6px 8px; margin:0 0 6px; border:1px solid #e2e8e2; border-radius:5px; background:#fff; line-height:1.55; }
         .map-legend:hover .legend-scale-details,.map-legend:focus-within .legend-scale-details,.map-legend.expanded .legend-scale-details { display:block; }
-        .legend-pin-row { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:3px 0 4px; border-top:1px solid #edf0ed; border-bottom:1px solid #edf0ed; white-space:nowrap; }
-        .legend-pin-row>div { display:flex; align-items:center; gap:2px; }
-        .legend-pin-row strong { font-size:10px; font-weight:600; }
-        .legend-animation-row { display:flex; justify-content:center; align-items:center; padding-top:5px; margin:0; }
+        .legend-actions-row { display:flex; align-items:center; justify-content:space-around; gap:7px; padding-top:5px; margin-top:5px; border-top:1px solid #edf0ed; }
+        .legend-actions-row .legend-pin-toggle { width:34px; height:34px; margin:0; padding:2px; border:1px solid transparent; border-radius:7px; background:transparent; }
+        .legend-actions-row .legend-pin { width:25px; height:30px; }
+        .legend-actions-row .legend-pin svg { width:23px !important; height:29px !important; }
+        .legend-actions-row .legend-animation-toggle { width:48px; height:34px; justify-content:center; gap:3px; padding:2px 4px; }
+        .legend-actions-row .legend-animation-leaf { width:22px; height:26px; }
+        .legend-actions-row .legend-animation-leaf svg { width:22px; height:26px; }
+        .legend-actions-row .legend-animation-state { min-width:20px; padding:2px 3px; font-size:10px; }
         .leaflet-control-scale { margin-bottom:8px !important; }
-        .leaflet-control-scale-line { border-color:#64748b !important; color:#334155 !important; font-size:10px !important; }
+        .leaflet-control-scale-line { border-color:#64748b !important; color:#334155 !important; font-size:12px !important; font-weight:600; }
         .legend-line { display:inline-block; width:18px; height:4px; margin-right:6px; vertical-align:middle; border-radius:2px; }
         .legend-pin { display: inline-flex; width: 16px; height: 21px; align-items: center; justify-content: center; vertical-align: middle; pointer-events: none; }
         .legend-pin svg { width: 14px !important; height: 19px !important; }
@@ -734,14 +738,14 @@
         <div class="map-legend" id="map-legend-box" tabindex="0" aria-label="Legenda mapy – najetím nebo klepnutím zobrazíte podrobnosti">
             <div class="legend-scale-summary"><strong>Stupňovaná škála</strong><div class="legend-scale-preview" id="legend-scale-preview" aria-hidden="true"></div></div>
             <div class="legend-scale-details" id="legend-scale-items"></div>
-            <div class="legend-pin-row">
-                <div><button type="button" class="legend-pin-toggle" id="legend-source-toggle" aria-pressed="false" title="Zobrazit pouze zdroje"><span class="legend-pin" id="legend-source-pin"></span></button><strong>FVE zdroje</strong></div>
-                <div><button type="button" class="legend-pin-toggle" id="legend-target-toggle" aria-pressed="false" title="Zobrazit pouze odběrná místa"><span class="legend-pin" id="legend-target-pin"></span></button><strong>Odběry</strong></div>
+            <div class="legend-actions-row">
+                <button type="button" class="legend-pin-toggle" id="legend-source-toggle" aria-label="Zobrazit pouze zdroje" aria-pressed="false" title="Zobrazit pouze zdroje"><span class="legend-pin" id="legend-source-pin"></span></button>
+                <button type="button" class="legend-pin-toggle" id="legend-target-toggle" aria-label="Zobrazit pouze odběrná místa" aria-pressed="false" title="Zobrazit pouze odběrná místa"><span class="legend-pin" id="legend-target-pin"></span></button>
+                <button type="button" class="legend-animation-toggle is-on" id="legend-animation-toggle" aria-pressed="true" title="Vypnout animaci toku energie" aria-label="Animace toku ON">
+                    <span class="legend-animation-leaf" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="32 18 45 54"><path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/><path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg></span>
+                    <span class="legend-animation-state" id="legend-animation-state">ON</span>
+                </button>
             </div>
-            <div class="legend-animation-row"><button type="button" class="legend-animation-toggle is-on" id="legend-animation-toggle" aria-pressed="true" title="Vypnout animaci toku energie">
-                <span class="legend-animation-leaf" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="32 18 45 54"><path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/><path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg></span>
-                <span>Animace toku</span><span class="legend-animation-state" id="legend-animation-state">ON</span>
-            </button></div>
         </div>
     </div>
     
@@ -1349,6 +1353,7 @@
             button.title = enabled ? 'Vypnout animaci toku energie' : 'Zapnout animaci toku energie';
         }
         if (state) state.textContent = enabled ? 'ON' : 'OFF';
+        if (button) button.setAttribute('aria-label', enabled ? 'Animace toku ON' : 'Animace toku OFF');
         updateVisualizations();
     }
 
@@ -1818,10 +1823,18 @@
 
             // Přiblížení je zpět vlevo; vpravo zůstává přepínač mapy a měřítko.
             L.control.layers({
-                "Uliční přehledná mapa": esriStreets,
+                "Uliční mapa": esriStreets,
                 "Satelitní snímky": esriSat
             }, null, { collapsed: false, position: 'topright' }).addTo(leafletMap);
-            L.control.scale({ position:'topright', metric:true, imperial:false, maxWidth:170 }).addTo(leafletMap);
+            const mapScale = L.control.scale({ position:'topright', metric:true, imperial:false, maxWidth:170 }).addTo(leafletMap);
+            // Pod 10 km zobrazujeme desetinné místo; nad touto hranicí celé kilometry.
+            mapScale._updateMetric = function(maxMeters) {
+                const meters = this._getRoundNum(maxMeters);
+                const km = meters / 1000;
+                const label = meters < 1000 ? meters + ' m' : (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km';
+                this._updateScale(this._mScale, label, meters / maxMeters);
+            };
+            mapScale._update();
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
 
             setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
