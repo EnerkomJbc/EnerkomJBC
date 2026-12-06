@@ -157,24 +157,6 @@
       "status": "current"
     },
     {
-      "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_01-12-2026.csv",
-      "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_01-12-2026.csv",
-      "source": "MARFY",
-      "type": "marfy_prehled",
-      "group": "EnerkomJBC_01",
-      "period": "2026-12",
-      "status": "current"
-    },
-    {
-      "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_02-12-2026.csv",
-      "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_02-12-2026.csv",
-      "source": "MARFY",
-      "type": "marfy_prehled",
-      "group": "EnerkomJBC_01",
-      "period": "2026-12",
-      "status": "current"
-    },
-    {
       "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_05-12-2026.csv",
       "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_05-12-2026.csv",
       "source": "MARFY",
@@ -299,6 +281,8 @@
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-11-2026_18-11-2026_OLD_2026-11-18.csv",
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-11-2026_21-11-2026_OLD_2026-11-21.csv",
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-11-2026_23-11-2026_OLD_2026-11-23.csv",
-    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-11-2026_29-11-2026.csv"
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-11-2026_29-11-2026.csv",
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_01-12-2026.csv",
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_02-12-2026.csv"
   ]
 }
