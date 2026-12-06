@@ -2840,7 +2840,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             if(!response.ok)throw new Error('HTTP '+response.status);
             const rows=uploadInfoParseCompareCsv(await response.text());if(!rows.length)return null;
             const headers=Object.keys(rows[0]);
-            const columns=type==='edc_sdileni'?headers.filter(h=>/^\\d{15}-\\d{15}$/.test(String(h).trim())):headers.filter(h=>String(h).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'').includes('mnozstvisdileneenergie'));
+            const columns=type==='edc_sdileni'?headers.filter(h=>/^\\d{18}-\\d{18}$/.test(String(h).trim())):headers.filter(h=>String(h).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'').includes('mnozstvisdileneenergie'));
             if(!columns.length)return null;
             let total=0;rows.forEach(row=>columns.forEach(col=>total+=uploadInfoCompareNumber(row[col])));
             return total;
