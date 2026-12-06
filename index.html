@@ -2590,28 +2590,35 @@ historyStatus.textContent = 'Načítám seznam období…';
         return null;
     }
 
+    const uploadInfoCsvRangeCache = new Map();
+
     async function uploadInfoActualCsvRange(file) {
         if (!file || !file.path) return null;
-        try {
-            const response = await fetch(HISTORY_DATA_BASE + file.path + '?v=' + Date.now(), { cache: 'no-store' });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            const csv = await response.text();
-            const rows = typeof Papa !== 'undefined' && Papa.parse
-                ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
-                : csv.trim().split(/\r?\n/).map(line => line.split(';'));
-            let from = null, to = null;
-            for (let i = 1; i < rows.length; i++) {
-                const row = rows[i] || [];
-                const rowFrom = uploadInfoParseDate(row[0]);
-                const rowTo = file.type === 'marfy_prehled' ? uploadInfoParseDate(row[2]) : rowFrom;
-                if (rowFrom && (!from || rowFrom < from)) from = rowFrom;
-                if (rowTo && (!to || rowTo > to)) to = rowTo;
+        if (uploadInfoCsvRangeCache.has(file.path)) return uploadInfoCsvRangeCache.get(file.path);
+        const request = (async () => {
+            try {
+                const response = await fetch(HISTORY_DATA_BASE + file.path + '?v=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const csv = await response.text();
+                const rows = typeof Papa !== 'undefined' && Papa.parse
+                    ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
+                    : csv.trim().split(/\r?\n/).map(line => line.split(';'));
+                let from = null, to = null;
+                for (let i = 1; i < rows.length; i++) {
+                    const row = rows[i] || [];
+                    const rowFrom = uploadInfoParseDate(row[0]);
+                    const rowTo = file.type === 'marfy_prehled' ? uploadInfoParseDate(row[2]) : rowFrom;
+                    if (rowFrom && (!from || rowFrom < from)) from = rowFrom;
+                    if (rowTo && (!to || rowTo > to)) to = rowTo;
+                }
+                return from && to ? { from, to } : null;
+            } catch (error) {
+                console.warn('Skutečné období CSV nelze ověřit:', file.name, error);
+                return null;
             }
-            return from && to ? { from, to } : null;
-        } catch (error) {
-            console.warn('Skutečné období CSV nelze ověřit:', file.name, error);
-            return null;
-        }
+        })();
+        uploadInfoCsvRangeCache.set(file.path, request);
+        return request;
     }
 
     const uploadInfoTypes = [
@@ -2972,6 +2979,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         detailsButton.setAttribute('aria-expanded','false');
         detailsButton.textContent = 'Zobrazit seznam CSV souborů';
         summary.textContent = '';
+        uploadInfoCsvRangeCache.clear();
         status.textContent = 'Načítám seznam CSV souborů z DATA_WEB…';
         const calendarHost = document.getElementById('uploadInfoCalendar');
         if (calendarHost) {
