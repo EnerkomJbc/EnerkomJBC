@@ -273,7 +273,9 @@
       "type": "marfy_sestava",
       "group": "EnerkomJBC_01",
       "period": "2026-12",
-      "status": "current"
+      "status": "current",
+      "last_confirmed_at": "2026-12-06T18:50:29.580Z",
+      "uploaded_at": "2026-12-06T18:50:29.580Z"
     }
   ],
   "purged_paths": [
