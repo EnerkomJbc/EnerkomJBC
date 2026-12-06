@@ -233,7 +233,7 @@
             filter: drop-shadow(1.5px 2px 2px rgba(65, 65, 65, 0.32));
         }
         .legend-animation-row { display:flex; align-items:center; gap:6px; padding:0; margin:0 0 2px; border:0; }
-        .legend-animation-leaf svg { transform-origin: 50% 78%; animation: enerkom-leaf-wiggle 5s ease-in-out infinite; }
+        .legend-animation-leaf svg { transform-origin: 50% 78%; animation: enerkom-leaf-wiggle 2s ease-in-out infinite; }
         @keyframes enerkom-leaf-wiggle {
             0%, 5%, 100% { transform: rotate(0deg); }
             1.5% { transform: rotate(-13deg); }
@@ -1836,7 +1836,8 @@
                 marker.addTo(mapLayersGroup);
                 if (pt.lat > 50.5) bounds.push([pt.lat, pt.lon]);
             });
-            leafletMap.fitBounds([[50.7802744, 15.0052458], [50.6212474, 15.266823]], { padding: [45, 45], maxZoom: 12 });
+            // Výchozí pohled soustředíme na hlavní oblast sdílení kolem Jablonce; vzdálené odběry zůstanou dostupné posunem mapy.
+            leafletMap.setView([50.73, 15.16], 12.5);
             return;
         }
 
@@ -1892,7 +1893,7 @@
         });
 
         // Výchozí výřez: od zdroje Ke Karlovu po odběrné místo Smrčí.
-        leafletMap.fitBounds([[50.7802744, 15.0052458], [50.6212474, 15.266823]], { padding: [45, 45], maxZoom: 12 });
+        leafletMap.setView([50.73, 15.16], 12.5);
 
         const infoEl = document.getElementById('unmapped-info');
         if (unmapped.size > 0) {
