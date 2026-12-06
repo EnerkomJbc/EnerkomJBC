@@ -220,6 +220,29 @@
         .leaflet-overlay-pane path.energy-flow-line {
             filter: drop-shadow(1.5px 2px 2px rgba(65, 65, 65, 0.32));
         }
+        .energy-animation-control {
+            background: rgba(255,255,255,.94);
+            border: 1px solid rgba(80,90,80,.35);
+            border-radius: 5px;
+            padding: 3px;
+            box-shadow: 0 1px 5px rgba(0,0,0,.25);
+        }
+        .energy-animation-control button {
+            display: block;
+            border: 0;
+            border-radius: 3px;
+            padding: 6px 9px;
+            background: #fff;
+            color: #334155;
+            font: 600 12px/1.2 Arial, sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .energy-animation-control button.is-on {
+            background: #e8f2e8;
+            color: #245b35;
+        }
+        .energy-animation-control button:hover { background: #dcebdc; }
         @keyframes energy-flow-motion {
             from { stroke-dashoffset: 0; }
             to { stroke-dashoffset: -30; }
@@ -611,7 +634,7 @@
                         <label for="hideZeroFlows">Bez nulových (0 kWh)</label>
                     </div>
                     <div class="config-group" style="border-left: 1px solid #ddd; padding-left: 8px;">
-                        <input type="checkbox" id="animateEnergyFlow" onchange="updateVisualizations()">
+                        <input type="checkbox" id="animateEnergyFlow" checked onchange="setEnergyFlowAnimation(this.checked)">
                         <label for="animateEnergyFlow" title="Pouze vizuální animace propojení, bez vlivu na data a výpočty">Animace toku energie</label>
                     </div>
                 </div>
@@ -1262,6 +1285,18 @@
         }
     }
 
+    function setEnergyFlowAnimation(enabled) {
+        const checkbox = document.getElementById('animateEnergyFlow');
+        if (checkbox) checkbox.checked = !!enabled;
+        const button = document.getElementById('energyAnimationMapToggle');
+        if (button) {
+            button.textContent = enabled ? 'Tok energie: animace zapnuta' : 'Tok energie: animace vypnuta';
+            button.classList.toggle('is-on', !!enabled);
+            button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        }
+        updateVisualizations();
+    }
+
     function updateVisualizations() {
         rebuildEdgesOnly();
         if (currentView === 'sankey') buildSankeyChart();
@@ -1667,6 +1702,22 @@
             }, null, { collapsed: false }).addTo(leafletMap);
 
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
+
+            const energyAnimationControl = L.control({ position: 'topleft' });
+            energyAnimationControl.onAdd = function() {
+                const container = L.DomUtil.create('div', 'energy-animation-control');
+                const button = L.DomUtil.create('button', '', container);
+                button.type = 'button';
+                button.id = 'energyAnimationMapToggle';
+                button.addEventListener('click', function() {
+                    setEnergyFlowAnimation(!document.getElementById('animateEnergyFlow').checked);
+                });
+                L.DomEvent.disableClickPropagation(container);
+                L.DomEvent.disableScrollPropagation(container);
+                return container;
+            };
+            energyAnimationControl.addTo(leafletMap);
+            setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
         } else {
             leafletMap.invalidateSize();
             mapLayersGroup.clearLayers();
