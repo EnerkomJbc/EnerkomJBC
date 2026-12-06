@@ -175,7 +175,7 @@ min-height:42px;
 min-width:245px;
 }
 
-/* Verze 60 – opravy společného rozložení ALOKACE */
+/* Verze 59 – opravy společného rozložení ALOKACE */
 .header-home-btn{display:none;align-items:center;justify-content:center;flex:0 0 auto;padding:10px 14px;border:1px solid #9bb99e;border-radius:7px;background:#edf5ee;color:#315d3c;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
 .header-home-btn:hover{background:#dfeee0;border-color:#749c75}
 .is-alokace .header-home-btn{display:inline-flex}
