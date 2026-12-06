@@ -3164,10 +3164,15 @@ historyStatus.textContent = 'Načítám seznam období…';
                 pollScript.id = 'enerkomCleanupProgressRequest';
                 pollScript.async = true;
                 pollScript.src = endpoint + '?action=progress&callback=' + progressCallbackName + '&_=' + Date.now();
-                pollScript.onload = () => pollScript.remove();
-                pollScript.onerror = () => pollScript.remove();
+                pollScript.onload = () => {
+                    pollScript.remove();
+                    if (polling) pollTimer = setTimeout(pollCleanupProgress, 1200);
+                };
+                pollScript.onerror = () => {
+                    pollScript.remove();
+                    if (polling) pollTimer = setTimeout(pollCleanupProgress, 2000);
+                };
                 document.head.appendChild(pollScript);
-                pollTimer = setTimeout(pollCleanupProgress, 1200);
             }
             pollCleanupProgress();
 
