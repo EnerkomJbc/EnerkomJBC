@@ -2931,9 +2931,10 @@ historyStatus.textContent = 'Načítám seznam období…';
                     if (stamp !== '—') {
                         const marker = document.createElement('span');
                         marker.className = 'upload-info-confirmed-at';
-                        marker.textContent = '⇩ ' + stamp;
-                        marker.title = 'Poslední úspěšné nahrání nebo potvrzení aktuálnosti';
-                        marker.style.cssText = 'display:inline-block;margin-right:7px;color:#527b67;font-size:11px;white-space:nowrap;font-weight:600;';
+                        marker.textContent = '⇩';
+                        marker.title = 'Poslední úspěšné nahrání nebo potvrzení aktuálnosti: ' + stamp;
+                        marker.setAttribute('aria-label', marker.title);
+                        marker.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;margin-right:7px;color:#27834f;font-size:15px;line-height:1;font-weight:700;cursor:help;';
                         td.appendChild(marker);
                     }
                     td.appendChild(document.createTextNode(String(value)));
