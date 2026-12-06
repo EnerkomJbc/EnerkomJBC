@@ -3002,7 +3002,8 @@ historyStatus.textContent = 'Načítám seznam období…';
             const key = [file.type || '', file.group || 'EnerkomJBC_01', uploadInfoMonthKey(file)].join('|');
             if (!groups.has(key)) groups.set(key, []);
             const range = await uploadInfoActualCsvRange(file);
-            const endTime = range && range.to ? range.to.getTime() : 0;
+            const fallbackRange = range || uploadInfoDateRange(file);
+            const endTime = fallbackRange && fallbackRange.to ? fallbackRange.to.getTime() : 0;
             const uploadedTime = file.uploaded_at ? new Date(file.uploaded_at).getTime() : 0;
             groups.get(key).push({ file, endTime, uploadedTime });
         }
