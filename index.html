@@ -2825,7 +2825,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         const h=split(lines[0]);return lines.slice(1).map(line=>{const a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]||'');return o;});
     }
     function uploadInfoCompareNumber(value) {
-        const n=Number(String(value??'').trim().replace(/[\\s\\u00a0]/g,'').replace(',','.').replace(/[^0-9+\\-.]/g,''));
+        const n=Number(String(value??'').trim().replace(/[\\s\\u00a0]/g,'').replace(',','.').replace(/[^0-9+.-]/g,''));
         return Number.isFinite(n)?n:0;
     }
     async function uploadInfoCompareTotal(file,type) {
