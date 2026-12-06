@@ -54,7 +54,13 @@
         #main-title .date-range-status { display:inline-flex; align-items:center; vertical-align:middle; margin-left:7px; font-size:11px; font-weight:600; white-space:nowrap; }
         #main-title .date-range-status.complete { color:#347342; }
         #main-title .date-range-status.partial { color:#b96b20; }
-        #main-title .date-range-status svg { width:17px; height:17px; display:block; }
+        #main-title .date-range-status svg, .table-wrapper .date-range-status svg { width:17px; height:17px; display:block; }
+        .table-wrapper .date-range { font-size:12px; font-weight:700; white-space:nowrap; }
+        .table-wrapper .date-range.complete { color:#347342; }
+        .table-wrapper .date-range.partial { color:#b96b20; }
+        .table-wrapper .date-range-status { display:inline-flex; align-items:center; vertical-align:middle; margin-left:5px; font-size:10px; font-weight:600; white-space:nowrap; }
+        .table-wrapper .date-range-status.complete { color:#347342; }
+        .table-wrapper .date-range-status.partial { color:#b96b20; }
         .data-mode-banner { display:none; align-items:center; justify-content:space-between; gap:12px; margin-top:9px; padding:9px 12px; border:1px solid #d69a35; border-left:4px solid #d69a35; border-radius:7px; background:#fff8eb; color:#80551b; font-size:13px; }
         .data-mode-banner.visible { display:flex; }
         .data-mode-banner strong { display:block; }
@@ -1465,8 +1471,8 @@
         };
         let ranges = activeFilenameDateRanges;
         if (!ranges || !ranges.length) {
-            const fromDates = datesFrom.map(parseDate).filter(Boolean);
-            const toDates = datesTo.map(parseDate).filter(Boolean);
+            const fromDates = (datesFrom || []).map(parseDate).filter(Boolean);
+            const toDates = (datesTo || []).map(parseDate).filter(Boolean);
             if (!fromDates.length || !toDates.length) return;
             ranges = [{ from: new Date(Math.min(...fromDates)), to: new Date(Math.max(...toDates)) }];
         }
@@ -1485,11 +1491,10 @@
             if (!monthRanges.length || coveredFrom > monthStart || coveredTo < monthEnd) { complete = false; break; }
             cursor.setMonth(cursor.getMonth()+1);
         }
+
         const range = document.createElement('span');
         range.className = 'date-range ' + (complete ? 'complete' : 'partial');
-        range.textContent = ` (${fmt(first)} – ${fmt(last)})`;
-        titleEl.appendChild(range);
-
+        range.textContent = ` ${fmt(first)} – ${fmt(last)}`;
         const status = document.createElement('span');
         status.className = 'date-range-status ' + (complete ? 'complete' : 'partial');
         if (complete) {
@@ -1500,7 +1505,20 @@
             status.textContent = 'nekompletní měsíc';
             status.title = 'Nekompletní měsíc';
         }
-        titleEl.appendChild(status);
+        titleEl.append(range, status);
+
+        // Stejné období a barevný stav zobrazíme také u obou tabulek.
+        ['#sourcesTable', '#targetsTable'].forEach(selector => {
+            const table = document.querySelector(selector);
+            const heading = table?.closest('.table-wrapper')?.querySelector('h3');
+            if (!heading) return;
+            heading.querySelectorAll('.period-heading-date').forEach(node => node.remove());
+            const dateLabel = range.cloneNode(true);
+            dateLabel.classList.add('period-heading-date');
+            const dateStatus = status.cloneNode(true);
+            dateStatus.classList.add('period-heading-date');
+            heading.append(document.createTextNode(' '), dateLabel, dateStatus);
+        });
     }
 
     function buildNetworkAndTables() {
@@ -2408,6 +2426,8 @@ historyStatus.textContent = 'Načítám seznam období…';
             document.getElementById('history-compare').innerHTML = '';
             document.getElementById('history-compare').style.display = 'none';
             document.getElementById('file-name').textContent = `Období: ${period.label} · Skupiny: ${groups.join(', ')}`;
+            // U výběru z grafu nepřebíráme datum předchozího CSV; rozsah se určí z právě načtených řádků.
+            activeFilenameDateRanges = null;
             processRawMatrix(merged);
             status.textContent = `Vybráno období ${period.label}. Data mapy a tabulek odpovídají skupinám: ${groups.join(', ')}.`;
         }).catch(error => {
