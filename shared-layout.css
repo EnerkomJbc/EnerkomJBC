@@ -1,0 +1,39 @@
+/* ENERKOM – společné zápatí INDEX / ALOKACE */
+.contact-footer{max-width:1440px;margin:22px auto 8px;padding:0 12px}
+.contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,56px);gap:10px}
+.contact-link,.version-toggle{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid #d5e2d5;border-radius:9px;color:#355b36;text-decoration:none;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);font:inherit;text-align:left}
+.contact-link{transition:background .2s,border-color .2s}
+.contact-link:hover,.version-toggle:hover{background:#f2f7f2;border-color:#749c75}
+.contact-link svg,.version-toggle svg{width:25px;height:25px;flex:0 0 auto;stroke:currentColor}
+.contact-link span,.version-toggle span{min-width:0;overflow-wrap:anywhere}
+.contact-link strong,.version-toggle strong{display:block;margin-bottom:3px;color:#334155;font-size:13px}
+.contact-link small,.version-toggle small{display:block;color:#64748b;font-size:12px}
+.version-toggle{width:100%;cursor:pointer}
+.version-toggle .version-chevron{margin-left:auto;width:17px;height:17px;transition:transform .2s}
+.version-toggle[aria-expanded="true"] .version-chevron{transform:rotate(180deg)}
+.version-panel{scroll-margin-top:18px;display:none;margin-top:10px;padding:15px 18px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.version-panel.open{display:block}
+.version-panel .data-vision{margin:0 0 16px;border:1px solid #d5e2d5;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);overflow:hidden}
+.data-vision-toggle{display:flex;align-items:center;gap:11px;width:100%;padding:13px 16px;border:0;background:#fff;color:#355b36;text-align:left;font:inherit;cursor:pointer}
+.data-vision-toggle:hover{background:#f2f7f2}
+.data-vision-toggle strong{color:#334155;font-size:14px}
+.data-vision-toggle .vision-chevron{width:17px;height:17px;margin-left:auto;transition:transform .2s}
+.data-vision-toggle[aria-expanded="true"] .vision-chevron{transform:rotate(180deg)}
+.data-vision-panel{display:none;padding:4px 18px 16px;color:#475569;font-size:13px;line-height:1.6}
+.data-vision-panel.open{display:block}
+.data-vision-panel h4{margin:13px 0 5px;color:#334155;font-size:13px}
+.data-vision-panel ul{margin:5px 0 8px;padding-left:20px}
+.data-vision-panel p{margin:5px 0 8px}
+.data-vision-panel pre{margin:7px 0;padding:10px 12px;border-radius:6px;background:#f5f8f5;color:#334155;font:12px/1.5 Consolas,monospace;overflow-x:auto}
+.version-panel h3{margin:0 0 12px;font-size:16px}
+.version-history{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.version-history li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ed;font-size:13px}
+.version-history li:last-child{border-bottom:0}
+.version-number{color:#4d7650;font-weight:700;white-space:nowrap}
+.footer-icon-btn{display:grid;place-items:center;width:56px;height:56px;min-height:56px;padding:0;border:1px solid #d5e2d5;border-radius:9px;background:#fff;color:#355b36;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.footer-icon-btn:hover{background:#f2f7f2;border-color:#749c75}
+.footer-icon-btn svg{width:29px;height:29px}
+.footer-icon-btn img{width:32px;height:32px;object-fit:contain;display:block}
+@media(max-width:1050px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 56px 56px}}
+@media(max-width:850px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 52px 52px}.footer-icon-btn{width:52px;height:52px;min-height:52px}}
+@media(max-width:520px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 48px 48px;gap:7px}.footer-icon-btn{width:48px;height:48px;min-height:48px}}
