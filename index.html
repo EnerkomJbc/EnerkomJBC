@@ -232,7 +232,14 @@
         .leaflet-overlay-pane path.energy-flow-line {
             filter: drop-shadow(1.5px 2px 2px rgba(65, 65, 65, 0.32));
         }
-        .legend-animation-row { display:flex; align-items:center; gap:6px; padding:0 0 5px; margin:0 0 5px; border-bottom:1px solid #e5e7eb; }
+        .legend-animation-row { display:flex; align-items:center; gap:6px; padding:0; margin:0 0 2px; border:0; }
+        .legend-animation-leaf svg { transform-origin: 50% 78%; animation: enerkom-leaf-wiggle 5s ease-in-out infinite; }
+        @keyframes enerkom-leaf-wiggle {
+            0%, 5%, 100% { transform: rotate(0deg); }
+            1.5% { transform: rotate(-13deg); }
+            3% { transform: rotate(11deg); }
+            4% { transform: rotate(-6deg); }
+        }
         .legend-animation-toggle { display:inline-flex; align-items:center; gap:6px; padding:3px 7px 3px 4px; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#475569; font:600 11px/1.2 Arial,sans-serif; cursor:pointer; }
         .legend-animation-toggle:hover { background:#f0f7f1; border-color:#9bb99e; }
         .legend-animation-toggle.is-on { background:#edf5ee; border-color:#9bb99e; color:#315d3c; }
@@ -246,7 +253,8 @@
             to { stroke-dashoffset: -30; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .energy-flow-animated { animation: none; }
+            .energy-flow-animated,
+            .legend-animation-leaf svg { animation: none; }
         }
         
         /* Přepínač pohledů (Návrh 4 - zelený styl) */
@@ -1828,7 +1836,7 @@
                 marker.addTo(mapLayersGroup);
                 if (pt.lat > 50.5) bounds.push([pt.lat, pt.lon]);
             });
-            if (bounds.length > 0) leafletMap.fitBounds(bounds, { padding: [30, 30] });
+            leafletMap.fitBounds([[50.7802744, 15.0052458], [50.6212474, 15.266823]], { padding: [45, 45], maxZoom: 12 });
             return;
         }
 
@@ -1883,9 +1891,8 @@
             if (lat > 50.5) bounds.push([lat, lon]);
         });
 
-        if (bounds.length > 0) {
-            leafletMap.fitBounds(bounds, { padding: [30, 30] });
-        }
+        // Výchozí výřez: od zdroje Ke Karlovu po odběrné místo Smrčí.
+        leafletMap.fitBounds([[50.7802744, 15.0052458], [50.6212474, 15.266823]], { padding: [45, 45], maxZoom: 12 });
 
         const infoEl = document.getElementById('unmapped-info');
         if (unmapped.size > 0) {
