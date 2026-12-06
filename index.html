@@ -2832,7 +2832,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         return lines.slice(1).map(line=>{const a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o;});
     }
     function uploadInfoCompareNumber(value) {
-        const n=Number(String(value??'').trim().replace(/[\\s\\u00a0]/g,'').replace(',','.').replace(/[^0-9+.-]/g,''));
+        const n=Number(String(value??'').trim().replace(/[\s\u00a0]/g,'').replace(',','.').replace(/[^0-9+.-]/g,''));
         return Number.isFinite(n)?n:0;
     }
     async function uploadInfoCompareTotal(file,type) {
@@ -2843,7 +2843,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             if(!response.ok)throw new Error('HTTP '+response.status);
             const rows=uploadInfoParseCompareCsv(await response.text());if(!rows.length)return null;
             const headers=Object.keys(rows[0]);
-            const columns=type==='edc_sdileni'?headers.filter(h=>/^\\d{18}-\\d{18}$/.test(String(h).trim())):headers.filter(h=>String(h).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'').includes('mnozstvisdileneenergie'));
+            const columns=type==='edc_sdileni'?headers.filter(h=>/^\d{18}-\d{18}$/.test(String(h).trim())):headers.filter(h=>String(h).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').includes('mnozstvisdileneenergie'));
             if(!columns.length)return null;
             let total=0;rows.forEach(row=>columns.forEach(col=>total+=uploadInfoCompareNumber(row[col])));
             return total;
@@ -2871,7 +2871,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                 .sort((a,b)=>String(b.last_confirmed_at||b.uploaded_at||'').localeCompare(String(a.last_confirmed_at||a.uploaded_at||'')))[0];
             const edc=pickCurrent('edc_sdileni');
             const marfy=pickCurrent('marfy_prehled');
-            const label=uploadInfoMonthLabel(month,true).replace(/\\b(20\\d{2})\\b/g,(_,y)=>y.slice(-2));
+            const label=uploadInfoMonthLabel(month,true).replace(/\b(20\d{2})\b/g,(_,y)=>y.slice(-2));
             if(!edc||!marfy){addStatus(label,false);continue;}
             const totals=await Promise.all([uploadInfoCompareTotal(edc,'edc_sdileni'),uploadInfoCompareTotal(marfy,'marfy_prehled')]);
             const edcTotal=totals[0],marfyTotal=totals[1];
