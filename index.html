@@ -537,7 +537,7 @@
     </style>
 </head>
 <body>
-<script src="shared-layout.js?v=60"></script>
+<script src="shared-layout.js?v=59"></script>
 <div class="container">
     <!-- Návrh 1 + Návrh 4: Firemní hlavička s logem vlevo a tlačítkem nahrání vpravo -->
     
@@ -780,8 +780,8 @@
         <ol>
           <li>Uživatel může během jednoho pracovního cyklu výslovně určit, že zůstáváme u stejného čísla verze. V takovém případě všechny další opravy a průběžná nasazení ukládej pod tímto číslem. Pro aktuální pracovní cyklus je číslo <strong>59</strong>; další verze 60 vznikne až po ukončení tohoto cyklu a pouze na základě dohody.</li>
           <li><strong>Společná hlavička a zápatí:</strong> jejich HTML je uloženo pouze v <strong>shared-layout.js</strong> a společné styly v <strong>shared-layout.css</strong>. INDEX i ALOKACE tyto soubory načítají. Při změně nebo přidání položky v hlavičce či zápatí upravuj společný zdroj, nikoli samostatnou kopii v jedné stránce. Ovládací prvky, které patří pouze hlavní aplikaci (např. InfoUPLOAD, ÚKLID DAT nebo nahrávání CSV), se z ALOKACE předávají do INDEXU.</li>
-          <li><strong>Verze 60:</strong> tlačítko DOMŮ se zobrazuje pouze na ALOKACI; společné zápatí se vykresluje na obou stránkách a obsah ALOKACE musí začínat až pod pevnou hlavičkou.</li>
-          <li><strong>Evidence každé nové verze:</strong> číslo verze musí být uvedeno v horním tlačítku <strong>Historie</strong> (např. „Historie V60“), v zápatí u ikony <strong>Verze aplikace</strong> a po otevření této ikony musí být v seznamu historie stručný popis změn dané verze. Při každém vydání aktualizuj všechna tři místa současně a stejnou zásadu dodržuj i v těchto Pokynech pro úpravy.</li>
+          <li><strong>Verze 59:</strong> spuštění samostatné sekce ALOKACE pro přehled výrobních zdrojů a orientační výroby. Hlavička a zápatí jsou společné pro INDEX i ALOKACI a upravují se pouze v souborech <strong>shared-layout.js</strong> a <strong>shared-layout.css</strong>.</li>
+          <li><strong>Evidence každé nové verze:</strong> číslo verze musí být uvedeno v horním tlačítku <strong>Historie</strong> (např. „Historie V59“), v zápatí u ikony <strong>Verze aplikace</strong> a po otevření této ikony musí být v seznamu historie stručný popis změn dané verze. Při každém vydání aktualizuj všechna tři místa současně a stejnou zásadu dodržuj i v těchto Pokynech pro úpravy.</li>
           <li>Při každé úpravě nejprve načti aktuální <strong>index.html</strong> z GitHubu, ověř commit a upravuj přímo nejnovější obsah. Nepoužívej starší lokální kopii jako základ bez porovnání.</li>
           <li>Po změně aktualizuj podle potřeby tlačítko Historie, zápatí „Aktuální verze“, seznam Historie verzí a tyto pokyny. Číslo verze musí být všude shodné.</li>
           <li>Hlavní soubor publikuj do repozitáře <strong>EnerkomJbc/EnerkomJBC</strong> jako <strong>index.html</strong>. GitHub musí potvrdit úspěšné uložení předtím, než oznámíš, že je změna nasazena.</li>
