@@ -294,9 +294,11 @@
         .map-watermark svg { height: 36px; width: auto; }
 
         .map-legend { position:absolute; bottom:14px; right:14px; background:rgba(255,255,255,.96); padding:6px 9px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.35; border:1px solid #d5e2d5; min-width:190px; box-sizing:border-box; }
-        /* Měřítko pod přepínačem podkladové mapy, rozdělené do čtyř dílků. */
+        /* Měřítko pod přepínačem: stejná šířka a dva stejné dílky. */
+        .leaflet-control-layers,
+        .leaflet-control-scale { width:170px !important; box-sizing:border-box !important; }
         .leaflet-control-scale { margin:0 10px 10px 0 !important; }
-        .leaflet-control-scale-line { box-sizing:border-box !important; min-width:130px; border:1px solid #64748b !important; border-top:0 !important; color:#334155 !important; background:repeating-linear-gradient(to right,rgba(100,116,139,.22) 0,rgba(100,116,139,.22) 25%,rgba(255,255,255,.92) 25%,rgba(255,255,255,.92) 50%) !important; background-size:50% 100% !important; font-size:10px !important; text-align:center; }
+        .leaflet-control-scale-line { box-sizing:border-box !important; width:100% !important; min-width:0 !important; border:1px solid #64748b !important; border-top:0 !important; color:#334155 !important; background:linear-gradient(to right,rgba(100,116,139,.22) 0 50%,rgba(255,255,255,.92) 50% 100%) !important; font-size:10px !important; text-align:center; }
         .leaflet-control-scale-line:not(:first-child) { display:none; }
         .leaflet-top.leaflet-right .leaflet-control { clear:both; }
         .map-legend:hover,.map-legend:focus-within,.map-legend.expanded { box-shadow:0 4px 14px rgba(0,0,0,.24); }
@@ -310,7 +312,7 @@
         .legend-pin-row strong { font-size:10px; font-weight:600; }
         .legend-animation-row { display:flex; justify-content:center; align-items:center; padding-top:5px; margin:0; }
         .leaflet-control-scale { margin-bottom:8px !important; }
-        .leaflet-control-scale-line { border-color:#64748b !important; color:#334155 !important; background:rgba(255,255,255,.88) !important; font-size:10px !important; }
+        .leaflet-control-scale-line { border-color:#64748b !important; color:#334155 !important; font-size:10px !important; }
         .legend-line { display:inline-block; width:18px; height:4px; margin-right:6px; vertical-align:middle; border-radius:2px; }
         .legend-pin { display: inline-flex; width: 16px; height: 21px; align-items: center; justify-content: center; vertical-align: middle; pointer-events: none; }
         .legend-pin svg { width: 14px !important; height: 19px !important; }
@@ -1811,17 +1813,15 @@
             leafletMap = L.map('geomap-container', {
                 center: [50.73, 15.16],
                 zoom: 11,
-                layers: [esriStreets],
-                zoomControl: false
+                layers: [esriStreets]
             });
 
-            // Ovládání mapy sjednotíme vpravo nahoře: přiblížení, typ mapy, měřítko.
-            L.control.zoom({ position: 'topright' }).addTo(leafletMap);
+            // Přiblížení je zpět vlevo; vpravo zůstává přepínač mapy a měřítko.
             L.control.layers({
                 "Uliční přehledná mapa": esriStreets,
                 "Satelitní snímky": esriSat
             }, null, { collapsed: false, position: 'topright' }).addTo(leafletMap);
-            L.control.scale({ position:'topright', metric:true, imperial:false, maxWidth:150 }).addTo(leafletMap);
+            L.control.scale({ position:'topright', metric:true, imperial:false, maxWidth:170 }).addTo(leafletMap);
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
 
             setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
