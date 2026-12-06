@@ -3298,7 +3298,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                         'Aktualizováno: ' + (result.updatedFiles ?? 0),
                         'Přejmenováno: ' + (result.renamedFiles ?? 0),
                         'Beze změny: ' + (result.unchangedFiles ?? 0),
-                        'Odstraněno ze složky Upload: ' + (result.removed ?? 0)
+                        'Ponecháno ve složce Upload: ' + (result.retained ?? 0)
                     ];
                     if (Array.isArray(result.files) && result.files.length) {
                         const typeNames = {
