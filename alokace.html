@@ -574,6 +574,27 @@
 .alokace-summary-card span{display:block;color:#64748b;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
 .alokace-summary-card strong{display:block;color:#294b2b;font-size:21px;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.alokace-summary-grid{grid-template-columns:1fr;gap:8px}.alokace-summary-card{padding:10px}}
+
+.allocation-vision-actions{display:flex;justify-content:center;margin:22px 0 4px}
+.allocation-vision-button{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid #9bb99e;border-radius:7px;background:#f4f8f4;color:#315d3c;font:600 14px 'Segoe UI',Arial,sans-serif;cursor:pointer}
+.allocation-vision-button:hover{background:#e8f1e8;border-color:#749c75}
+.allocation-vision-button svg{width:18px;height:18px;flex:0 0 auto}
+.allocation-vision-modal{display:none;position:fixed;inset:0;z-index:7000;background:rgba(15,23,42,.58);align-items:center;justify-content:center;padding:16px}
+.allocation-vision-modal.open{display:flex}
+.allocation-vision-dialog{width:min(820px,100%);max-height:min(900px,92vh);overflow:auto;box-sizing:border-box;background:#fff;border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.3);padding:24px 28px;color:#29372d}
+.allocation-vision-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e1e9e1}
+.allocation-vision-head h2{margin:0;color:#294d2c;font-size:22px;line-height:1.25}
+.allocation-vision-close{flex:0 0 auto;border:0;border-radius:6px;padding:5px 10px;background:#eef4ee;color:#355b36;font-size:22px;cursor:pointer}
+.allocation-vision-lead{margin:0 0 13px;color:#526652;font-size:14px;line-height:1.5;font-weight:600}
+.allocation-vision-content{font-size:13px;line-height:1.48}
+.allocation-vision-content h3{margin:13px 0 4px;color:#355b36;font-size:14px}
+.allocation-vision-content p{margin:4px 0 7px}
+.allocation-vision-content ul{margin:4px 0 8px;padding-left:19px}
+.allocation-vision-content li{margin:2px 0}
+.allocation-vision-note{margin-top:12px;padding:10px 12px;border-left:3px solid #749c75;background:#f3f7f3;border-radius:4px}
+@media(max-width:600px){.allocation-vision-dialog{padding:17px 16px}.allocation-vision-head h2{font-size:19px}.allocation-vision-content{font-size:12.5px}}
+@media print{.allocation-vision-modal{position:static;display:block;background:none;padding:0}.allocation-vision-dialog{width:100%;max-height:none;box-shadow:none;padding:0}.allocation-vision-close,.allocation-vision-actions{display:none}}
+
 </style>
 </head>
 <body>
@@ -585,8 +606,37 @@
 <p class="alokace-sub">Porovnání skutečně sdílené energie z provozního CSV s procenty Skutečné sdílení z měsíční sestavy EDC. Zobrazeny jsou pouze výrobní zdroje (EANd).</p>
 <div class="alokace-toolbar"><label for="analysisPeriod"><strong>Období:</strong></label><select id="analysisPeriod"><option value="">Načítám dostupná období…</option></select><span id="analysisStatus" class="alokace-status">Připravuji seznam období…</span></div>
 <div id="analysisTables"><div class="alokace-empty">Načítám dostupná data…</div></div>
+<div class="allocation-vision-actions"><button type="button" class="allocation-vision-button" id="allocationVisionOpen" aria-haspopup="dialog" aria-controls="allocationVisionModal" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
+Vize a cíl stránky ALOKACE
+</button></div>
 </section>
 </main>
+
+<div class="allocation-vision-modal" id="allocationVisionModal" role="presentation">
+ <section class="allocation-vision-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationVisionTitle" tabindex="-1">
+  <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Vize a cíl stránky ALOKACE</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
+  <p class="allocation-vision-lead">ALOKACE má být pracovní nástroj pro pravidelnou analýzu a přípravu nového nastavení sdílení energie skupiny ENERKOM Jablonecko v portálu EDC.</p>
+  <div class="allocation-vision-content">
+   <h3>1. Proč ALOKACE vzniká</h3>
+   <p>Nastavení sdílení v EDC je potřeba pravidelně přizpůsobovat tomu, jak jednotlivé výrobní zdroje a odběrná místa skutečně fungují. Spotřeba se během roku mění – například kvůli vytápění v zimě, sezónnímu provozu nebo běžným změnám odběru. Cílem je připravit vhodnější rozdělení dostupné výroby mezi odběrná místa pro následující měsíc.</p>
+   <h3>2. Pravidelný měsíční cyklus</h3>
+   <p>V průběhu první části měsíce, přibližně po 10.–14. dni, se vyhodnotí aktuálně dostupná spotřeba a výroba. Podle těchto údajů se připraví návrh nových alokací pro další měsíc. Změny nastavení v EDC se zadávají v termínu stanoveném pravidly EDC – deset pracovních dní před koncem měsíce, tedy často přibližně kolem 16.–17. dne. Schválené nastavení pak platí od prvního dne následujícího měsíce. Přesný termín je vždy nutné ověřit podle kalendáře a pravidel EDC.</p>
+   <h3>3. Vstupní data a jejich příprava</h3>
+   <p>Pro analýzu se počítá se čtyřmi potvrzenými exporty:</p>
+   <ul><li><strong>MARFY – přehled sdílení:</strong> skutečně realizované sdílení mezi zdroji a odběry.</li><li><strong>MARFY – sestava skupiny:</strong> aktuální propojení, priority a nastavená i skutečná procenta sdílení.</li><li><strong>EDC – výroba:</strong> naměřená výroba zdrojů.</li><li><strong>EDC – sdílení:</strong> podrobná data o sdílení a spotřebě v rámci propojení.</li></ul>
+   <p>Po nahrání a potvrzení správnosti vstupů aplikace data zkontroluje a připraví z nich vlastní pracovní soubory. Ty mohou být převedeny do jednodušší podoby – například souhrnů po hodinách nebo dnech místo původních čtvrthodinových intervalů, pokud taková přesnost bude pro daný výpočet dostačující. Původní potvrzené exporty zůstanou zachované; další analýzy budou pracovat s připravenými pracovními daty.</p>
+   <h3>4. Analýza a návrh nových alokací</h3>
+   <p>U každého výrobního zdroje se zobrazí jeho aktuální nastavení, dostupná výroba, skutečné sdílení a spotřeba napojených odběrných míst. Základní návrh procent se vypočítá podle aktuálního chování skupiny v analyzovaném období. Počítá se s tím, že počet zdrojů se může postupně rozšiřovat.</p>
+   <p>U jednotlivých odběrných míst bude možné pracovat také s <strong>modelovou spotřebou</strong>. Pokud má některý odběr mimořádně vysokou spotřebu a při výpočtu by pohltil téměř všechnu dostupnou výrobu, bude možné jeho spotřebu pro účely simulace snížit. Skutečně naměřená spotřeba se tím nezmění – upraví se pouze model, podle kterého se hledá vyváženější rozdělení energie i pro menší odběry.</p>
+   <h3>5. Postupná optimalizace</h3>
+   <p>Další etapou může být porovnání celodenní spotřeby se spotřebou pouze ve vybraných <strong>solárních oknech</strong>, kdy je výroba fotovoltaických zdrojů dostupná. Podle výsledků bude možné upravovat váhu jednotlivých odběrů, priority a navržená procenta. Drobné změny, které nemají praktický přínos, nebude nutné přebírat; návrh bude možné ručně doladit podle znalosti provozu skupiny.</p>
+   <h3>6. Výstup – připravená změna pro EDC</h3>
+   <p>Výsledkem práce bude přehled navržených alokací pro každý zdroj a jeho odběrná místa. Po kontrole a ručním schválení se z návrhu vytvoří dávkový soubor ve formátu určeném pro import změn alokací do EDC. Aplikace má připravit podklady a soubor; konečné rozhodnutí o změnách a jejich odeslání do EDC zůstává na obsluze.</p>
+   <div class="allocation-vision-note"><strong>Cílový stav:</strong> z nahraných a ověřených dat rychle zjistit, jak skupina právě funguje, navrhnout přiměřené měsíční rozdělení sdílené energie, případně ho nasimulovat v různých režimech, ručně doladit a připravit bezpečný dávkový import pro následující měsíc. Tato stránka je zatím ve fázi postupného budování – popsané optimalizace a export nejsou automaticky považovány za již hotové funkce.</div>
+  </div>
+ </section>
+</div>
 <div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
 <script>
 const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
@@ -644,6 +694,12 @@ function loadPeriod(){
 }
 function loadPeriods(){$('analysisStatus').textContent='Načítám dostupná provozní CSV MARFY a exporty EDC z GitHubu…';loadFileList(list=>{if(!list.ok||!Array.isArray(list.files)){$('analysisStatus').textContent='Seznam souborů se nepodařilo načíst: '+(list.error||'neznámá chyba');$('analysisTables').innerHTML='<div class="alokace-empty">Data se nepodařilo načíst.</div>';return}let actual=list.files.map(parseActualFile).filter(Boolean).sort((a,b)=>b.end-a.end),configs=list.files.map(parseConfigFile).filter(x=>x&&x.month>=1&&x.month<=12);if(!actual.length){$('analysisStatus').textContent='V DATA_WEB nejsou dostupná provozní CSV MARFY.';$('analysisTables').innerHTML='<div class="alokace-empty">Nebylo nalezeno žádné provozní CSV pro výpočet.</div>';return}const edcFor=(type,year,month)=>list.files.find(f=>f.type===type&&f.period===year+'-'+String(month).padStart(2,'0'))||null;let latest=actual[0],periods=[{key:'current',label:'Poslední dostupné období – '+latest.file.name.replace(/^.*_za_obdobi_/,'').replace(/\.csv$/i,'').replace(/_/g,' až ')+' (ORIENTAČNÍ)',actual:latest,config:configs.find(x=>x.group===latest.group&&x.year===latest.year&&x.month===latest.month)||null,edcConsumption:edcFor('edc_vyroba',latest.year,latest.month),current:true}];let closed=actual.filter(x=>x.full&&x.file.id!==latest.file.id).map(x=>{let cfg=configs.find(c=>c.group===x.group&&c.year===x.year&&c.month===x.month);return cfg?{key:'month-'+x.year+'-'+String(x.month).padStart(2,'0'),label:new Intl.DateTimeFormat('cs-CZ',{month:'long',year:'numeric'}).format(new Date(x.year,x.month-1,1))+' – kompletní období',actual:x,config:cfg,edcConsumption:edcFor('edc_vyroba',x.year,x.month),current:false}:null}).filter(Boolean);let seen=new Set();closed=closed.filter(p=>{if(seen.has(p.key))return false;seen.add(p.key);return true}).sort((a,b)=>b.actual.end-a.actual.end);analysisPeriods=periods.concat(closed);$('analysisPeriod').innerHTML=analysisPeriods.map(p=>'<option value="'+p.key+'">'+esc(p.label)+'</option>').join('');$('analysisStatus').textContent='Dostupné: 1 orientační období a '+closed.length+' kompletních měsíců.';loadPeriod()})}
 $('analysisPeriod').addEventListener('change',loadPeriod);
+ const visionModal=$('allocationVisionModal'),visionDialog=visionModal.querySelector('.allocation-vision-dialog');
+ function closeAllocationVision(){visionModal.classList.remove('open');$('allocationVisionOpen').setAttribute('aria-expanded','false')}
+ $('allocationVisionOpen').addEventListener('click',()=>{visionModal.classList.add('open');$('allocationVisionOpen').setAttribute('aria-expanded','true');visionDialog.focus()});
+ $('allocationVisionClose').addEventListener('click',closeAllocationVision);
+ visionModal.addEventListener('click',e=>{if(e.target===visionModal)closeAllocationVision()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&visionModal.classList.contains('open'))closeAllocationVision()});
 function toggleMenu(buttonId,popoverId){const b=$(buttonId),p=$(popoverId);if(!b||!p)return;b.addEventListener('click',()=>{let open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open))})}
 toggleMenu('headerDataButton','headerDataPopover');toggleMenu('headerMenuButton','headerMenuPopover');
 document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],['headerMenuButton','headerMenuPopover']].forEach(([b,p])=>{if(!e.target.closest('#'+b)&&!e.target.closest('#'+p)){$(p)?.classList.remove('open');$(b)?.setAttribute('aria-expanded','false')}})});
