@@ -193,3 +193,5 @@ min-width:245px;
 .header-home-btn:hover{background:#dfeee0;border-color:#749c75}
 .is-alokace .header-home-btn{display:inline-flex}
 @media(max-width:760px){.is-alokace .header-home-btn{width:36px;height:36px}}
+
+.alokace-detail-row[hidden]{display:none!important}
