@@ -2822,12 +2822,13 @@ historyStatus.textContent = 'Načítám seznam období…';
 
     const uploadInfoCompareCache = new Map();
     function uploadInfoParseCompareCsv(csv) {
-        // Pro kontrolní součet používáme stejný explicitní parser bez závislosti
-        // na automatické detekci oddělovače v externí knihovně Papa Parse.
-        const lines=String(csv||'').replace(/^\\uFEFF/,'').split(/\\r?\\n/).filter(Boolean);
+        // Explicitní CSV parser: oddělovač je středník a řádky CR/LF.
+        // BOM odstraníme před rozdělením hlavičky.
+        const source=String(csv||'').replace(/^\uFEFF/,'');
+        const lines=source.split(/\r?\n/).filter(line=>line.length>0);
         if(!lines.length)return [];
         const split=line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++;}else if(c==='"')q=!q;else if(c===';'&&!q){out.push(v);v='';}else v+=c;}out.push(v);return out;};
-        const h=split(lines[0]).map(k=>String(k||'').replace(/^\\uFEFF/,'').trim());
+        const h=split(lines[0]).map(k=>String(k||'').trim());
         return lines.slice(1).map(line=>{const a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o;});
     }
     function uploadInfoCompareNumber(value) {
