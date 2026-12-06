@@ -293,7 +293,12 @@
         }
         .map-watermark svg { height: 36px; width: auto; }
 
-        .map-legend { position:absolute; bottom:52px; right:14px; background:rgba(255,255,255,.96); padding:6px 9px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.35; border:1px solid #d5e2d5; min-width:190px; box-sizing:border-box; }
+        .map-legend { position:absolute; bottom:14px; right:14px; background:rgba(255,255,255,.96); padding:6px 9px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.35; border:1px solid #d5e2d5; min-width:190px; box-sizing:border-box; }
+        /* Měřítko pod přepínačem podkladové mapy, rozdělené do čtyř dílků. */
+        .leaflet-control-scale { margin:0 10px 10px 0 !important; }
+        .leaflet-control-scale-line { box-sizing:border-box !important; min-width:130px; border:1px solid #64748b !important; border-top:0 !important; color:#334155 !important; background:repeating-linear-gradient(to right,rgba(100,116,139,.22) 0,rgba(100,116,139,.22) 25%,rgba(255,255,255,.92) 25%,rgba(255,255,255,.92) 50%) !important; background-size:50% 100% !important; font-size:10px !important; text-align:center; }
+        .leaflet-control-scale-line:not(:first-child) { display:none; }
+        .leaflet-top.leaflet-right .leaflet-control { clear:both; }
         .map-legend:hover,.map-legend:focus-within,.map-legend.expanded { box-shadow:0 4px 14px rgba(0,0,0,.24); }
         .legend-scale-summary { text-align:center; color:#475569; font-size:11px; line-height:1.2; margin-bottom:5px; }
         .legend-scale-preview { display:flex; align-items:center; justify-content:center; gap:7px; min-height:11px; margin-top:5px; }
@@ -1806,15 +1811,17 @@
             leafletMap = L.map('geomap-container', {
                 center: [50.73, 15.16],
                 zoom: 11,
-                layers: [esriStreets]
+                layers: [esriStreets],
+                zoomControl: false
             });
 
+            // Ovládání mapy sjednotíme vpravo nahoře: přiblížení, typ mapy, měřítko.
+            L.control.zoom({ position: 'topright' }).addTo(leafletMap);
             L.control.layers({
                 "Uliční přehledná mapa": esriStreets,
                 "Satelitní snímky": esriSat
-            }, null, { collapsed: false }).addTo(leafletMap);
-
-            L.control.scale({ position:'bottomright', metric:true, imperial:false, maxWidth:120 }).addTo(leafletMap);
+            }, null, { collapsed: false, position: 'topright' }).addTo(leafletMap);
+            L.control.scale({ position:'topright', metric:true, imperial:false, maxWidth:150 }).addTo(leafletMap);
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
 
             setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
