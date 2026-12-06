@@ -470,7 +470,7 @@
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 56" aria-label="Historie dat, verze aplikace 58.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 58" aria-label="Historie dat, verze aplikace 58.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
                 <span id="historyButtonLabel">Historie V58</span>
             </button>
@@ -737,7 +737,7 @@
     </a>
     <button type="button" class="version-toggle" id="versionToggle" aria-expanded="false" aria-controls="versionPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M8 2h8"/></svg>
-      <span><strong>Verze aplikace</strong><small>Aktuální verze: 56</small></span>
+      <span><strong>Verze aplikace</strong><small>Aktuální verze: 58</small></span>
       <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <button type="button" class="footer-icon-btn" id="editGuidanceOpen" title="Pokyny pro úpravy" aria-label="Pokyny pro úpravy">
@@ -757,30 +757,32 @@
         <svg class="vision-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="data-vision-panel" id="dataVisionPanel">
-        <h4>1. Kam se nahrávají nové soubory</h4>
-        <p>Na Google Disku bude hlavní adresář <strong>web_histori</strong> se dvěma složkami:</p>
-        <ul><li><strong>upload</strong> – sem ENERKOM ručně nahrává původní CSV soubory z MARFY a EDC.</li><li><strong>DATA_WEB</strong> – zde budou roztříděná, zkontrolovaná a připravená data pro webovku.</li></ul>
+        <h4>1. Vstupní složka a připravená data</h4>
+        <p>Na Google Disku je pracovní adresář <strong>web_histori</strong>. Složka <strong>upload</strong> slouží jako vstup pro původní CSV exporty z MARFY a EDC. Složka <strong>DATA_WEB</strong> obsahuje aktuální, ověřené soubory určené pro webovku. GitHub obsahuje jejich publikovanou kopii.</p>
+        <p>Zdrojový soubor v <strong>upload</strong> se nepřejmenovává. Jeho původní název zůstává zachován; cílový název v DATA_WEB a na GitHubu se vytváří samostatně podle skutečného období zjištěného z obsahu CSV.</p>
         <h4>2. Čtyři druhy zdrojových dat</h4>
         <ul><li>MARFY – přehled sdílení (<strong>marfy_prehled</strong>)</li><li>MARFY – sestava skupiny (<strong>marfy_sestava</strong>)</li><li>EDC – výroba (<strong>edc_vyroba</strong>)</li><li>EDC – sdílení (<strong>edc_sdileni</strong>)</li></ul>
-        <h4>3. Jak budou data uspořádána</h4>
-        <p>V <strong>DATA_WEB</strong> budou data rozdělena nejprve podle roku a potom podle zdroje. Uvnitř zdrojové složky budou všechny CSV přímo vedle sebe – bez podsložek pro jednotlivé měsíce či stavy. Období a verze budou rozlišeny v názvu souboru.</p>
+        <h4>3. Struktura DATA_WEB</h4>
+        <p>Data jsou rozdělena nejprve podle roku a potom podle zdroje. CSV leží přímo ve složkách <strong>data_marfy</strong> a <strong>data_edc</strong>, bez měsíčních podsložek. Pro každou kombinaci typu dat, skupiny a období je v DATA_WEB pouze jeden aktuální soubor.</p>
         <pre>DATA_WEB/
 └── 2026/
     ├── data_marfy/
-    │   ├── marfy_prehled – soubory podle období
-    │   └── marfy_sestava – soubory podle období
+    │   ├── marfy_prehled – aktuální soubor pro každé období
+    │   └── marfy_sestava – aktuální soubor pro každé období
     └── data_edc/
-        ├── edc_vyroba – soubory podle období
-        └── edc_sdileni – soubory podle období</pre>
-        <p>Stejná struktura a názvy souborů budou na Google Disku i GitHubu. Počet CSV není pevně omezen na 48; závisí na počtu období a uložených verzí.</p>
-        <h4>4. Jak bude probíhat úklid dat</h4>
-        <p>Nové soubory ENERKOM nahraje do složky <strong>upload</strong>. Úklid rozpozná zdroj a typ, určí skupinu a období podle názvu i obsahu CSV, zkontroluje data a porovná je s již uloženými soubory. Před změnami ukáže přehled nových, nahrazovaných, duplicitních a případně chybných souborů.</p>
-        <p>Po potvrzení uloží připravené soubory do příslušné složky DATA_WEB na Google Disku a do stejné cesty na GitHubu. Soubory zůstávají přímo ve složce daného roku a zdroje; jejich období je uvedeno v názvu a stav aktuálnosti eviduje manifest. Upload se vyprázdní až po ověření obou kopií a načítání webem; při chybě zůstanou původní soubory zachovány.</p>
-        <h4>5. Aktuálnost dat</h4>
-        <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto zjišťuje samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV, nikoliv pouze podle data vytvoření souboru. U EDC exportů se kontroluje také rozsah dat a typ sloupců.</p>
-        <h4>6. Odkud bude čerpat webovka</h4>
-        <p>Google Disk slouží k nahrávání a přípravě dat. GitHub obsahuje zveřejněnou kopii připravených CSV ve stejné adresářové struktuře. Webovka načítá soubory přímo z GitHub Pages podle seznamu souborů (manifestu); nespoléhá na automatický výpis obsahu adresáře.</p>
-        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na Google Disku a GitHubu je zavedena. Tlačítko ÚKLID DAT spouští dávkové zpracování složky Upload přes nasazenou webovou aplikaci Apps Script; zpracování třídí CSV, synchronizuje DATA_WEB s GitHubem a maže vstupní soubory až po úspěšném ověření. Výsledek dávkového zpracování se vrací přes JSONP a zobrazuje přímo v modálním okně aplikace; neotevírá nové okno ani nevkládá stránku Apps Scriptu do iframe. Manifest eviduje čtyři typy dat MARFY a EDC včetně období a aktuálnosti.</p>
+        ├── edc_vyroba – aktuální soubor pro každé období
+        └── edc_sdileni – aktuální soubor pro každé období</pre>
+        <p>Název cílového CSV se vždy sestavuje podle skutečného začátku a konce období v jeho obsahu. Například listopadový MARFY přehled má název končící <strong>01-11-2026_30-11-2026.csv</strong>, pokud data skutečně pokrývají celý listopad.</p>
+        <p><strong>Neuchovávají se soubory OLD ani paralelní revize.</strong> Při novém exportu stejné skupiny, typu a měsíce se stávající cílový soubor nahradí novým obsahem a případně se změní i jeho název podle skutečného období. Starší export není potřeba archivovat; lze jej znovu stáhnout z MARFY nebo EDC.</p>
+        <h4>4. Pravidla zpracování a aktualizace</h4>
+        <p>Každý vstupní CSV se rozpozná podle zdroje, typu a skupiny. Období se ověřuje z datových řádků, nikoli pouze z názvu souboru. Před publikací se kontroluje struktura, počet záznamů, začátek a konec období a souhrnné hodnoty.</p>
+        <p>Pokud nový export patří do stejného období, skupiny a typu jako existující data, jde o aktualizaci téhož datového souboru – i když má jiný konečný den v názvu nebo jiné hodnoty. Nový obsah nahradí starý a cílový název se přizpůsobí skutečnému rozsahu dat. Po úspěšném publikování se stejná změna promítne do manifestu.</p>
+        <p>Zdrojový soubor v Google Drive <strong>upload</strong> zůstává pod původním názvem; nepřejmenovává se na cílový název DATA_WEB. Při automatizaci je nutné evidovat, že už byl daný vstup zpracován, aby jeho ponechání v Upload nezpůsobovalo opakované publikování.</p>
+        <h4>5. Aktuálnost dat a manifest</h4>
+        <p>MARFY a EDC nemusí obsahovat data aktualizovaná ke stejnému dni. Aktuálnost se proto zjišťuje samostatně pro každý ze čtyř druhů souborů podle skutečného obsahu CSV. Manifest eviduje pro každý soubor typ, skupinu, období, aktuální cílový název a cestu. Datum vytvoření vstupního souboru není automaticky datem aktuálnosti dat.</p>
+        <h4>6. Odkud čerpá webovka</h4>
+        <p>Hlavní aplikace načítá připravené CSV z GitHub Pages podle seznamu souborů v manifestu; nespoléhá na výpis obsahu adresáře ani na složku Upload. Google Drive slouží jako pracovní vstup a datové úložiště, GitHub jako publikovaný zdroj pro rychlé načítání webem.</p>
+        <p><strong>Aktuální stav:</strong> Struktura DATA_WEB na GitHubu je zavedena. Tlačítko ÚKLID DAT spouští dávkové zpracování přes nasazenou webovou aplikaci Apps Script. Výsledek se zobrazuje v modálním okně aplikace. Každá změna musí být ověřena v CSV i v manifestu; vstupní soubor v Upload se zachovává pod svým původním názvem.</p>
       </div>
     </section>
     <ol class="version-history">
@@ -839,33 +841,37 @@
 
 <div class="info-modal" id="editGuidanceModal" role="dialog" aria-modal="true" aria-labelledby="editGuidanceTitle"><div class="info-dialog"><button type="button" class="info-close" data-close-info aria-label="Zavřít">×</button><h2 id="editGuidanceTitle">Pokyny pro úpravy aplikace</h2>      <div class="edit-guidance-panel" id="editGuidancePanel" style="display:block">
         <h4>Jak pokračovat při další úpravě aplikace</h4>
-        <p>Tyto pokyny jsou předáním kontextu pro další práci na aplikaci Enerkom Jablonecko. K 2. 12. 2026 je aktuální a poslední vydaná verze <strong>55</strong>; přímo navazuje na verzi 54. Nikdy se nevracej k verzi 49 ani k číslu odvozenému ze staré paměti. Před každou úpravou ověř aktuální <strong>index.html</strong> a poslední commit v repozitáři <strong>EnerkomJbc/EnerkomJBC</strong>. Pokud uživatel předá novější lokální číslovaný soubor, porovnej jej s GitHubem a použij novější skutečně vydaný základ. Verze se zvyšuje jen při nové vydávané sadě změn, ne při každé opravné iteraci téhož pracovního cyklu.</p>
+        <p>Tyto pokyny jsou předáním kontextu pro další práci na aplikaci ENERKOM Jablonecko. Aktuální hlavní aplikace je <strong>verze 58</strong> v repozitáři <strong>EnerkomJbc/EnerkomJBC</strong>, soubor <strong>index.html</strong>. Před každou úpravou načti aktuální soubor z hlavní větve GitHubu a ověř jeho obsah. Zachovávej stávající funkce a vzhled, pokud uživatel výslovně nepožádá o změnu.</p>
         <ol>
-          <li>Nejdřív načti aktuální index.html z výchozí větve GitHubu a ověř poslední commit i číslo verze v tlačítku Historie, zápatí a popisu. Zachovej dosavadní funkce a vzhled, pokud uživatel výslovně nechce změnu.</li>
-          <li>Nové číslo verze odvoď od nejvyšší skutečně vydané verze v GitHubu a potvrzených lokálních verzí. Aktuální výchozí bod je 55; nikdy se nevracej k 49 jen proto, že starší poznámka uvádí 49.</li>
-          <li>Do názvu nového souboru uveď nové číslo a krátký popis změny. Aktualizuj údaj „Aktuální verze“ i seznam Historie verzí v aplikaci; novou položku vlož na začátek.</li>
-          <li>Vytvoř nový samostatný HTML soubor ke stažení. Původní soubor uživatele nikdy nepřepisuj.</li>
-          <li>Obsah právě vytvořeného číslovaného souboru současně publikuj do repozitáře <strong>EnerkomJbc/EnerkomJBC</strong> jako <strong>index.html</strong>, přepiš dosavadní obsah a ověř, že GitHub změnu skutečně přijal.</li>
-          <li>Publikaci na GitHub proveď automaticky ještě před předáním odkazu ke stažení. Nečekej na lokální test uživatele; každou novou verzi nahraj jako index.html, i když ji uživatel teprve bude testovat. Případné chyby oprav v následující číslované verzi a znovu přepiš index.html.</li>
-          <li>Po každém vydání aktualizuj číslo verze ve všech místech: tlačítko Historie v horní liště, údaj Aktuální verze v zápatí, první položku historie verzí a popis změny v těchto pokynech. Udržuj číslo aktuální verze také v pracovním předání pro další konverzace.</li>
+          <li>Uživatel může během jednoho pracovního cyklu výslovně určit, že zůstáváme u stejného čísla verze. V takovém případě všechny další opravy a průběžná nasazení ukládej pod tímto číslem. Pro aktuální pracovní cyklus je číslo <strong>58</strong>; další verze 59 vznikne až po ukončení tohoto cyklu a pouze na základě dohody.</li>
+          <li>Při každé úpravě nejprve načti aktuální <strong>index.html</strong> z GitHubu, ověř commit a upravuj přímo nejnovější obsah. Nepoužívej starší lokální kopii jako základ bez porovnání.</li>
+          <li>Po změně aktualizuj podle potřeby tlačítko Historie, zápatí „Aktuální verze“, seznam Historie verzí a tyto pokyny. Číslo verze musí být všude shodné.</li>
+          <li>Hlavní soubor publikuj do repozitáře <strong>EnerkomJbc/EnerkomJBC</strong> jako <strong>index.html</strong>. GitHub musí potvrdit úspěšné uložení předtím, než oznámíš, že je změna nasazena.</li>
+          <li>Pokud uživatel požádá o lokální HTML kopii, poskytni ji jako běžný soubor HTML ke stažení, nikoliv jako Raw text. Zachovej číslování podle právě platného pracovního cyklu.</li>
+          <li>Nikdy nevytvářej ani neuchovávej archivní soubory CSV s příponou nebo označením <strong>OLD</strong>. V DATA_WEB a na GitHubu má zůstat pouze aktuální soubor pro daný typ, skupinu a období; starší data lze znovu získat ze zdrojového systému MARFY nebo EDC.</li>
         </ol>
         <p class="collaboration-note"><strong>Spolupráce:</strong> Aplikace Enerkom Jablonecko je připravována a průběžně upravována uživatelem ve spolupráci s ChatGPT od OpenAI. Pro navázání práce využij dostupnou historii konverzací. <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="chatgpt-link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:middle;margin-right:5px"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.1a4.4 4.4 0 0 0-4.2 3 4.4 4.4 0 0 0-3.1 7.4 4.4 4.4 0 0 0 4.1 6.4 4.4 4.4 0 0 0 6.4 0 4.4 4.4 0 0 0 4.1-6.4 4.4 4.4 0 0 0-3.1-7.4 4.4 4.4 0 0 0-4.2-3Z"/><path d="m12 3.1 0 17.8M7.8 6.1l8.4 11.8M4.7 13.5l14.6-3M5.8 17.2l12.4-7.1"/></g></svg><strong>ChatGPT – Otevřít</strong></a>. Přímý odkaz na konkrétní konverzaci lze doplnit po vytvoření sdíleného odkazu v ChatGPT.</p>
         <h4>Provozní workflow ukládání a úklidu dat</h4>
-        <p>Uživatel bude ručně nahrávat zdrojová CSV do Google Drive, do složky <strong>web_histori/upload</strong>. Zpracovaná provozní data budou ve složce <strong>web_histori/DATA_WEB</strong> a jejich kopie na GitHubu. Hlavní web má načítat připravená data z GitHubu, nikoliv z upload složky.</p>
+        <p>Vstupní CSV se dodávají do Google Drive <strong>web_histori/upload</strong>. Připravené soubory pro web patří do <strong>web_histori/DATA_WEB</strong> a jejich publikovaná kopie do odpovídající cesty v repozitáři GitHub. Webovka načítá data z GitHubu.</p>
         <ul>
-          <li>Jsou čtyři typy zdrojových CSV: MARFY přehled, MARFY sestava, EDC výroba a EDC sdílení.</li>
-          <li>Struktura DATA_WEB: nejprve rok, potom složky <strong>data_marfy</strong> a <strong>data_edc</strong>. CSV leží přímo v těchto složkách bez měsíčních podsložek. Období se určuje z názvu a skutečného obsahu CSV a eviduje v manifestu; názvy souborů neobsahují zvláštní příponu pro starší kopie.</li>
-          <li>Tlačítko <strong>ÚKLID DAT</strong> je v horní liště vedle DATA. Potvrzení spouští nasazený Apps Script endpoint; skript zpracuje CSV v Drive Upload, roztřídí je podle zdroje, typu a období, synchronizuje DATA_WEB na GitHub a zdrojové soubory odstraní až po ověření úspěšného dokončení.</li>
-          <li>Při chybě publikace se zdrojové soubory nesmí smazat. Mazání proběhne až po ověření výsledku.</li>
-          <li>Aktuálnost se musí vyhodnocovat samostatně pro každý ze čtyř typů podle skutečných dat v CSV. MARFY a EDC mohou končit různými dny. Datum vytvoření souboru není automaticky datem aktuálnosti dat.</li>
-          <li>V budoucnu lze při úklidu vytvářet i vlastní normalizované datové soubory pro web, ale jejich formát se musí odvodit z reálných potřeb současné aplikace a zachovat informaci o zdroji a aktuálnosti.</li>
+          <li>Rozpoznávají se čtyři typy CSV: MARFY přehled, MARFY sestava, EDC výroba a EDC sdílení.</li>
+          <li>Adresářová struktura: <strong>DATA_WEB/ROK/data_marfy</strong> a <strong>DATA_WEB/ROK/data_edc</strong>. V těchto složkách jsou soubory přímo, bez podsložek podle měsíců.</li>
+          <li>Pro identifikaci aktualizace je rozhodující kombinace zdroje, typu, skupiny a měsíce. Při novém exportu stejného měsíce se nahrazuje aktuální soubor, nikoliv vytváří další revize. Název cílového souboru se vytvoří podle skutečného období v CSV.</li>
+          <li>Skutečný začátek a konec období se čtou z datových řádků CSV. Název zdrojového souboru může být zastaralý nebo obsahovat dodatek typu „(2)“; není autoritativním údajem o období.</li>
+          <li>Po publikování se aktualizuje <strong>DATA_WEB/manifest.json</strong>, aby ukazoval na jediný aktuální soubor pro danou kombinaci typu, skupiny a období.</li>
+          <li>Zdrojový soubor v Google Drive Upload se nepřejmenovává; uživatel může požadovat jeho ponechání pod původním názvem. Automatický skript musí před opakovaným zpracováním kontrolovat, zda už byl tento vstup převzat, a nesmí jej bez výslovného pravidla mazat.</li>
+          <li>Neuchovávat žádné OLD kopie ani archivní revize v DATA_WEB nebo na GitHubu. Původní exporty lze kdykoliv znovu stáhnout z MARFY nebo EDC.</li>
+          <li>Semafor a InfoUPLOAD vyhodnocují aktuálnost podle skutečných dat v CSV, samostatně pro každý ze čtyř typů. MARFY a EDC mohou končit různými dny. Manifest obsahuje období a aktuální cestu.</li>
+          <li>Při chybě publikace se nesmí hlásit úspěch; vždy ověř výsledek zápisu na GitHub a soulad manifestu s existujícím CSV.</li>
         </ul>
-        <h4>Plánované změny pro verzi 56</h4>
+        <h4>Ověřený stav k verzi 58</h4>
         <ul>
-          <li><strong>ÚKLID DAT – průběh:</strong> při spuštění ihned zobrazit v okně aplikace jednoduchou animovanou indikaci (točící se kolečko) a text, že probíhá zpracování. Po dokončení nahradit indikaci skutečným výsledkem. Procenta nepoužívat, dokud aplikace neumí měřit skutečný průběh jednotlivých kroků. Během zpracování má být zřejmé, že stránka pracuje a nemá se zavírat.</li>
-          <li><strong>Semafor aktuálnosti dat:</strong> opravit vyhodnocování a zobrazení stavů včetně zeleného záření. Po posledním upgradu Apps Scriptu se zelený stav přestal zobrazovat; porovnat aktuální chování s poslední známou funkční podobou a zjistit, zda změnu způsobila úprava úklidu nebo práce s manifestem. Neodstraňovat přitom přehled aktuálnosti jednotlivých datových zdrojů.</li>
+          <li><strong>Historie dat:</strong> hlavní přehled používá skutečné období z obsahu CSV, nikoli pouze datum v názvu souboru.</li>
+          <li><strong>Úplnost období:</strong> kompletní období se označuje zelenou fajfkou v kroužku; nekompletní období drobným oranžovým textem.</li>
+          <li><strong>InfoUPLOAD:</strong> přehled aktuálnosti čtyř typů dat a seznam aktuálních CSV souborů.</li>
+          <li><strong>ÚKLID DAT:</strong> průběžný stavový protokol a přehled provedených akcí jsou součástí aktuálního řešení. Před další úpravou ověř aktuální Apps Script; jeho chování nesmí být odhadováno jen z těchto pokynů.</li>
+          <li><strong>Listopad 2026:</strong> nový MARFY přehled obsahuje 143 řádků a součet 281,59 kWh; v DATA_WEB/GitHubu má být jediný soubor s obdobím 01.11.2026–30.11.2026.</li>
         </ul>
-        <p><strong>Důležité – otevřené úkoly:</strong> Dále ověřit přístupová oprávnění endpointu a semafor EDC. InfoUPLOAD má zobrazovat pouze aktuální soubory; starší nahrazené revize se odstraňují z DATA_WEB a nezobrazují se v počtech ani seznamu. Historická období jednotlivých měsíců zůstávají zachována pro grafy a přehled vývoje. EDC období se určuje z prvního a posledního data ve sloupci Datum; hlavičky IN-…/OUT-… označují EDC sdílení, zatímco dvojice EANd-EANo označují EDC výrobu. Ověřit rozpoznání typu i období při každém novém uploadu; chybný měsíc nesmí skončit jako undefined-YYYY. Ověřit manifest pro všechny čtyři typy exportů a semafor. Všechny chyby zpracování musí ponechat zdrojové soubory v Upload.</p>
         <p><strong>Potvrzení:</strong> O nahrání na GitHub informuj jako o dokončeném pouze tehdy, když nástroj potvrdí úspěšné uložení. Pokud se publikace nepodaří, sděl to výslovně a neslibuj, že je aplikace na webu aktualizovaná.</p>
       </div>
     </div></div></div>
