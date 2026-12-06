@@ -535,10 +535,13 @@
             .tables-section.compact .table-wrapper:nth-child(2) { max-height:var(--compact-table-height,420px); }
         }
     
+        .upload-info-compare-row{align-items:flex-start;flex-wrap:wrap}
         .upload-info-compare-row .upload-info-calendar-name{font-weight:800;color:#315d3c}
-        .upload-info-compare-row .upload-month-chip.complete{border-color:#9bcaa2;background:#edf8ef;color:#286437}
-        .upload-info-compare-row .upload-month-chip.partial{border-color:#e4b66e;background:#fff5e7;color:#945b12}
-        .upload-info-compare-row .upload-month-chip.unknown,.upload-info-compare-row .upload-month-chip.missing{background:#f1f3f5;color:#64748b}
+        .upload-info-compare-row .upload-info-calendar-track{flex:1 1 260px;flex-wrap:wrap;overflow:visible;gap:4px;padding:2px 0}
+        .upload-info-compare-row .upload-month-chip{gap:5px;padding:4px 7px;box-shadow:none;font-size:11px}
+        .upload-info-compare-row .upload-month-chip.complete{border-color:#a9d2aa;background:#edf8ef;color:#286437}
+        .upload-info-compare-row .upload-month-chip:not(.complete){border-color:#e1e5e1;background:#f1f3f5;color:#7b8580}
+        .upload-info-compare-mark{font-size:15px;font-weight:900;line-height:1}
 </style>
 </head>
 <body>
@@ -2849,18 +2852,23 @@ historyStatus.textContent = 'Načítám seznam období…';
         const name=document.createElement('div');name.className='upload-info-calendar-name';name.textContent='Soulad EDC / MARFY';
         const controls=document.createElement('div');controls.className='upload-info-calendar-controls';
         const track=document.createElement('div');track.className='upload-info-calendar-track';row.append(name,controls,track);
+        const addStatus=(label,ok)=>{
+            const chip=document.createElement('span');chip.className='upload-month-chip '+(ok?'complete':'missing');
+            chip.setAttribute('aria-label',label+(ok?' – soulad':' – nesoulad nebo chybějící data'));
+            const monthName=document.createElement('span');monthName.textContent=label;
+            const mark=document.createElement('span');mark.className='upload-info-compare-mark';mark.textContent=ok?'✓':'•';
+            chip.append(monthName,mark);track.appendChild(chip);
+        };
         for(const month of months){
             const key=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0');
             const edc=files.filter(f=>f.type==='edc_sdileni'&&uploadInfoMonthKey(f)===key&&f.group==='EnerkomJBC_01').slice(-1)[0];
             const marfy=files.filter(f=>f.type==='marfy_prehled'&&uploadInfoMonthKey(f)===key&&f.group==='EnerkomJBC_01').slice(-1)[0];
-            const label=uploadInfoMonthLabel(month).replace(/\\b(20\\d{2})\\b/g,(_,y)=>y.slice(-2));
-            if(!edc||!marfy){track.appendChild(uploadInfoChip(label,'missing',!edc&&!marfy?'Chybí EDC i MARFY':!edc?'Chybí EDC – sdílení':'Chybí MARFY – přehled'));continue;}
+            const label=uploadInfoMonthLabel(month,true).replace(/\\b(20\\d{2})\\b/g,(_,y)=>y.slice(-2));
+            if(!edc||!marfy){addStatus(label,false);continue;}
             const totals=await Promise.all([uploadInfoCompareTotal(edc,'edc_sdileni'),uploadInfoCompareTotal(marfy,'marfy_prehled')]);
             const edcTotal=totals[0],marfyTotal=totals[1];
-            if(edcTotal===null||marfyTotal===null){track.appendChild(uploadInfoChip(label,'unknown','Součty se nepodařilo načíst nebo rozpoznat'));continue;}
-            const difference=Math.abs(edcTotal-marfyTotal),state=difference<=0.01?'complete':'partial';
-            const detail='EDC '+edcTotal.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · MARFY '+marfyTotal.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · rozdíl '+difference.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh';
-            track.appendChild(uploadInfoChip(label,state,detail,state==='complete'));
+            if(edcTotal===null||marfyTotal===null){addStatus(label,false);continue;}
+            addStatus(label,Math.abs(edcTotal-marfyTotal)<=0.01);
         }
         const old=host.querySelector('[data-source-type="edc-marfy-check"]');if(old)old.replaceWith(row);else host.appendChild(row);
     }
