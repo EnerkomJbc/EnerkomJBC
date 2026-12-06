@@ -189,6 +189,14 @@
         .gdpr-footer-btn { flex-direction:column; gap:1px; }
         .gdpr-footer-btn svg { width:25px; height:25px; }
         .gdpr-footer-label { font-size:9px; line-height:1; font-weight:800; letter-spacing:.45px; }
+        @media(max-width:760px) {
+            .contact-bar { grid-template-columns:repeat(2,minmax(0,1fr)) repeat(3,48px); gap:7px; }
+            .contact-bar .footer-icon-btn { width:48px; height:48px; min-height:48px; }
+        }
+        @media(max-width:430px) {
+            .contact-bar { grid-template-columns:minmax(0,1fr) repeat(3,44px); gap:6px; }
+            .contact-bar .footer-icon-btn { width:44px; height:44px; min-height:44px; }
+        }
         .footer-icon-btn[title]:hover::after { content:attr(title); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); z-index:30; background:#263b2b; color:#fff; padding:7px 10px; border-radius:5px; white-space:nowrap; font-size:12px; box-shadow:0 3px 10px rgba(0,0,0,.18); }
         .info-modal { display:none; position:fixed; inset:0; z-index:6000; background:rgba(15,23,42,.55); align-items:center; justify-content:center; padding:18px; }
         .info-dialog { width:min(900px,100%); max-height:88vh; overflow:auto; background:#fff; border-radius:13px; box-shadow:0 18px 55px rgba(0,0,0,.28); padding:24px; position:relative; }
@@ -356,7 +364,7 @@
 
         /* Trvale viditelné kontakty a rozbalovací historie verzí */
         .contact-footer { max-width:1440px; margin:22px auto 8px; }
-        .contact-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) 56px 56px; gap:10px; }
+        .contact-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,56px); gap:10px; }
         .contact-link, .version-toggle { display:flex; align-items:center; gap:11px; min-width:0; padding:13px 14px; border:1px solid #d5e2d5; border-radius:9px; color:#355b36; text-decoration:none; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05); font:inherit; text-align:left; }
         .contact-link { transition:background .2s,border-color .2s; }
         .contact-link:hover, .version-toggle:hover { background:#f2f7f2; border-color:var(--brand-green); }
@@ -1828,8 +1836,8 @@
             });
 
             leafletMap = L.map('geomap-container', {
-                center: [50.73, 15.16],
-                zoom: 11,
+                center: [50.727, 15.165],
+                zoom: 12.4,
                 layers: [esriStreets]
             });
 
@@ -1843,8 +1851,9 @@
             mapScale._updateMetric = function(maxMeters) {
                 const meters = this._getRoundNum(maxMeters);
                 const km = meters / 1000;
-                const label = meters < 1000 ? meters + ' m' : Math.round(km) + ' km';
-                this._updateScale(this._mScale, label, meters / maxMeters);
+                const displayMeters = (km >= 2.5 && km <= 3.5) ? 3000 : meters;
+                const label = displayMeters < 1000 ? displayMeters + ' m' : Math.round(displayMeters / 1000) + ' km';
+                this._updateScale(this._mScale, label, displayMeters / maxMeters);
             };
             mapScale._update();
             mapLayersGroup = L.layerGroup().addTo(leafletMap);
@@ -1875,7 +1884,7 @@
                 if (pt.lat > 50.5) bounds.push([pt.lat, pt.lon]);
             });
             // Výchozí pohled soustředíme na hlavní oblast sdílení kolem Jablonce; vzdálené odběry zůstanou dostupné posunem mapy.
-            leafletMap.setView([50.73, 15.16], 12.5);
+            leafletMap.setView([50.727, 15.165], 12.4);
             return;
         }
 
@@ -1931,7 +1940,7 @@
         });
 
         // Výchozí výřez: od zdroje Ke Karlovu po odběrné místo Smrčí.
-        leafletMap.setView([50.73, 15.16], 12.5);
+        leafletMap.setView([50.727, 15.165], 12.4);
 
         const infoEl = document.getElementById('unmapped-info');
         if (unmapped.size > 0) {
@@ -3770,29 +3779,18 @@ historyStatus.textContent = 'Načítám seznam období…';
 <div class="info-modal" id="gdprModal" role="dialog" aria-modal="true" aria-labelledby="gdprTitle">
   <div class="info-dialog">
     <button type="button" class="info-close" data-close-info aria-label="Zavřít">×</button>
-    <h2 id="gdprTitle">Ochrana osobních údajů a GDPR</h2>
-    <p><strong>Správce:</strong> ENERKOM Jablonecko, z.s.  
-    <strong>Kontakt:</strong> <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a></p>
-
-    <h3>Proč tato aplikace zpracovává data</h3>
-    <p>Aplikace slouží k přehledu sdílení elektrické energie mezi zapojenými zdroji a odběrnými místy. Zobrazuje údaje o výrobě, spotřebě a sdílení, jejich časový vývoj a související přehledy. Účelem je provozní kontrola a vyhodnocování sdílení energie v rámci ENERKOM Jablonecko.</p>
-
-    <h3>Jaké údaje se mohou v aplikaci objevit</h3>
-    <p>Podle obsahu dodaných exportů se mohou zpracovávat zejména identifikátory zdrojů a odběrných míst (například EAN), názvy skupin nebo účastníků a údaje o výrobě, spotřebě a sdílené energii. Rozsah údajů závisí na datech poskytovaných systémy EDC a MARFY. Aplikace nemá sloužit ke zveřejňování zbytečných osobních údajů.</p>
-
-    <h3>Odkud údaje pocházejí a jak se používají</h3>
-    <p>Podkladová data pocházejí zejména z exportů EDC a zpracování MARFY. ENERKOM je používá k vytvoření přehledů, mapy propojení, tabulek a historických souhrnů. Přístup k aplikaci a datům je určen především vedení ENERKOM a zapojeným členům; aplikace není zamýšlena jako plně veřejný seznam účastníků.</p>
-
-    <h3>Technické služby</h3>
-    <p>Aplikace a její datové soubory jsou publikovány prostřednictvím GitHub Pages a spravovány v prostředí GitHub. Pro ukládání a zpracování vstupních souborů se využívají služby Google Drive a Google Apps Script. Mapové podklady mohou být načítány od poskytovatele Esri a některé knihovny z externích distribučních služeb. Tito poskytovatelé mohou při technickém provozu zpracovávat nezbytné technické údaje podle vlastních podmínek ochrany soukromí.</p>
-
-    <h3>Doba uchování a zabezpečení</h3>
-    <p>Provozní datové soubory a historické přehledy se uchovávají po dobu potřebnou pro správu a vyhodnocování sdílení. Přístup k pracovním úložištím a administraci má být omezen na oprávněné osoby. Při publikaci je nutné kontrolovat, zda soubory neobsahují osobní údaje, které nemají být přístupné všem návštěvníkům internetu.</p>
-
-    <h3>Vaše práva a uplatnění požadavků</h3>
-    <p>Pokud se zpracovávané údaje vztahují k určitelné fyzické osobě, může tato osoba podle okolností uplatnit práva podle GDPR, například požádat o přístup k údajům, opravu, omezení zpracování nebo vznést námitku. Požadavky a dotazy lze zaslat správci na <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a>.</p>
-
-    <div class="source-note"><strong>Důležité upozornění:</strong> Tento text je stručná informační informace přímo k aplikaci, nikoli úplné právní posouzení ani náhrada oficiálních zásad ochrany osobních údajů spolku. Správce musí ověřit zejména právní základ zpracování, přesné příjemce, dobu uchování a případné předávání údajů podle skutečného nastavení služeb a datových exportů.</div>
+    <h2 id="gdprTitle">Souhlas se zpracováním a zveřejněním osobních údajů</h2>
+    <h3>Předmět a rozsah souhlasu</h3>
+    <p><strong>1. Zveřejňované údaje:</strong> Já, výše uvedený/á subjekt údajů, tímto uděluji Správci svobodný, konkrétní, informovaný a jednoznačný souhlas se zpracováním a zveřejněním následujících osobních údajů o mém zapojeném odběrném nebo výrobním místě:</p>
+    <ul>
+      <li>adresa odběrného / výrobního místa (ulice a číslo popisné) a zobrazení jeho polohy v mapě,</li>
+      <li>úplný identifikační kód odběrného / výrobního místa (EAN),</li>
+      <li>souhrnné měsíční údaje o množství vyrobené, odebrané a sdílené elektřiny a vazbách sdílení v rámci skupiny.</li>
+    </ul>
+    <p><strong>2. Místo a způsob zveřejnění (veřejná a členská sekce):</strong> Beru na vědomí, že výše uvedené údaje jsou zveřejňovány na webových stránkách a v aplikaci Správce (<a href="https://www.enerkom-jablonecko.org/" target="_blank" rel="noopener noreferrer">www.enerkom-jablonecko.org</a> a <a href="https://enerkomjbc.github.io/EnerkomJBC/" target="_blank" rel="noopener noreferrer">enerkomjbc.github.io/EnerkomJBC/</a>) ve dvou úrovních:</p>
+    <p><strong>Veřejná část webu:</strong> Zobrazení adresy místa, polohy v mapě, úplného kódu EAN a měsíčních souhrnných přehledů sdílení pro širokou veřejnost za účelem transparentní prezentace výsledků a propagace komunitní energetiky.</p>
+    <p><strong>Členská sekce (přístupná po přihlášení účtem registrovaným členům):</strong> Zpřístupnění rozšířených přehledů, detailnějších statistik a možnosti stažení zdrojových datových sestav (např. ve formátu CSV nebo ZIP) pro vnitřní potřeby a kontrolu sdílení v rámci komunity.</p>
+    <p><strong>3. Doba zpracování a poučení o právech:</strong> Tento souhlas uděluji dobrovolně na dobu mého zapojení do sdílení elektřiny v rámci spolku ENERKOM Jablonecko, z.s., nejdéle však do jeho odvolání. Beru na vědomí, že udělení souhlasu není podmínkou členství ve spolku ani účasti na sdílení elektřiny. Souhlas mohu kdykoliv bezplatně odvolat zasláním oznámení na e-mail <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a>; odvoláním souhlasu není dotčena zákonnost zpracování před jeho odvoláním. Dále mám právo požadovat od Správce přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz/" target="_blank" rel="noopener noreferrer">www.uoou.cz</a>).</p>
   </div>
 </div>
 
