@@ -1741,6 +1741,8 @@
             setTimeout(() => setEnergyFlowAnimation(document.getElementById('animateEnergyFlow').checked), 0);
         } else {
             leafletMap.invalidateSize();
+            // Při novém vykreslení zahodíme i vrstvy odložené předchozím filtrem.
+            mapTypeFilteredLayers = [];
             mapLayersGroup.clearLayers();
         }
 
@@ -1891,6 +1893,7 @@
 // === DOPLNĚK: FILTROVÁNÍ PO KLIKNUTÍ NA ŠPENDLÍK V MAPĚ ===
 let activeMapFilter = null;
 let activeMapTypeFilter = null;
+let mapTypeFilteredLayers = [];
 
 function setMapTypeFilter(type) {
     activeMapTypeFilter = type;
@@ -1907,15 +1910,25 @@ function setMapTypeFilter(type) {
         targetToggle.title = type === 'target' ? 'Zobrazit všechny značky' : 'Zobrazit pouze odběrná místa';
     }
     if (!mapLayersGroup) return;
-    mapLayersGroup.eachLayer(layer => {
+
+    // Nejprve vrátíme prvky skryté předchozím filtrem.
+    mapTypeFilteredLayers.forEach(layer => mapLayersGroup.addLayer(layer));
+    mapTypeFilteredLayers = [];
+
+    // Pracujeme s kopií seznamu, protože při filtrování vrstvy odebíráme.
+    const layers = [];
+    mapLayersGroup.eachLayer(layer => layers.push(layer));
+    layers.forEach(layer => {
+        let visible = true;
         if (layer instanceof L.Marker && layer.energyNodeType) {
-            const visible = !type || layer.energyNodeType === type;
-            if (visible && !mapLayersGroup.hasLayer(layer)) mapLayersGroup.addLayer(layer);
-            else if (!visible && mapLayersGroup.hasLayer(layer)) mapLayersGroup.removeLayer(layer);
+            visible = !type || layer.energyNodeType === type;
         } else if (layer instanceof L.Polyline) {
-            const visible = !type;
-            if (visible && !mapLayersGroup.hasLayer(layer)) mapLayersGroup.addLayer(layer);
-            else if (!visible && mapLayersGroup.hasLayer(layer)) mapLayersGroup.removeLayer(layer);
+            // Propojky mají smysl pouze při zobrazení obou typů bodů.
+            visible = !type;
+        }
+        if (!visible && mapLayersGroup.hasLayer(layer)) {
+            mapLayersGroup.removeLayer(layer);
+            mapTypeFilteredLayers.push(layer);
         }
     });
     if (type) resetPinFilter();
