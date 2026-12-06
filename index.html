@@ -3147,7 +3147,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             if (oldScript) oldScript.remove();
 
             window[progressCallbackName] = function(state) {
-                if (!polling || !state || typeof state !== 'object') return;
+                if (!polling || !state || typeof state !== 'object' || state.status !== 'running') return;
                 if (state.message && progressText) progressText.textContent = state.message;
                 if (state.events && state.events.length) {
                     resultBox.className = 'cleanup-result loading';
