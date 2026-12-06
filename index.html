@@ -780,7 +780,7 @@
       </div>
     </section>
     <ol class="version-history">
-      <li><span class="version-number">Verze 56</span><span>InfoUPLOAD: oprava zdvojeného kalendáře a ověřování úplnosti měsíců podle skutečných dat v CSV; oprava metadatových období EDC. ÚKLID DAT: průběžný stavový protokol, přehled akcí u každého CSV a rozlišení nových, aktualizovaných, přejmenovaných a nezměněných souborů.</span></li>
+      <li><span class="version-number">Verze 57</span><span>InfoUPLOAD a Historie dat: sjednocení zobrazovaných období podle skutečných dat v CSV; MARFY přehled i EDC ověřují skutečnou platnost od–do. Seznam historie už nezaměňuje datum v názvu za skutečný konec exportu.</span></li>
       <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Úklid se spouští přímo bez potvrzovacího dialogu; výsledek se zobrazuje ve vlastním okně aplikace přes JSONP. Zavírání výsledkového okna funguje tlačítkem Zavřít i klávesou Escape. InfoUPLOAD zobrazuje pouze aktuální soubory; nahrazené revize se do přehledu ani počtů nezahrnují.</span></li>
       <li><span class="version-number">Verze 54</span><span>Aktualizace načítání manifestu DATA_WEB; InfoUPLOAD nyní pracuje s novými EDC exporty za listopad 2026 a správně rozlišuje výrobu a sdílení.</span></li>
       <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
@@ -1917,10 +1917,14 @@ initAndRenderGeoMap = function() {
         historyModal.style.display = 'flex';
         historyList.innerHTML = '';
 historyStatus.textContent = 'Načítám seznam období…';
-        historyJsonp('list', {}, data => {
+        historyJsonp('list', {}, async data => {
             if (!data || !data.ok) { historyStatus.textContent = data?.error || 'Seznam období se nepodařilo načíst.'; return; }
-            historyFilesCache = removeContainedHistoryExports(Array.isArray(data.files) ? data.files : [])
-                .sort((a, b) => periodEndTimestamp(b.name) - periodEndTimestamp(a.name));
+            historyFilesCache = removeContainedHistoryExports(Array.isArray(data.files) ? data.files : []);
+            historyStatus.textContent = 'Ověřuji skutečná období historických CSV…';
+            await Promise.all(historyFilesCache.map(async file => {
+                file.actualPeriod = await historyFetchActualPeriod(file);
+            }));
+            historyFilesCache.sort((a, b) => periodEndTimestamp(b) - periodEndTimestamp(a));
             if (!historyFilesCache.length) { historyStatus.textContent = 'Ve složce zatím nejsou žádná období.'; return; }
 
             const groups = new Map();
@@ -2000,7 +2004,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                     checkbox.value = String(index);
                     const name = document.createElement('div');
                     name.className = 'history-file-name';
-                    name.textContent = periodLabel(file.name);
+                    name.textContent = periodLabel(file);
                     row.append(checkbox, name);
                     periods.appendChild(row);
                 });
@@ -2432,13 +2436,47 @@ historyStatus.textContent = 'Načítám seznam období…';
     }
 
     function periodLabel(filename) {
-        const period = extractPeriodFromFilename(filename);
+        const actual = filename && typeof filename === 'object' ? filename.actualPeriod : null;
+        const name = filename && typeof filename === 'object' ? filename.name : filename;
+        const period = actual || extractPeriodFromFilename(name);
         return period ? `${formatPeriodDate(period.from)} – ${formatPeriodDate(period.to)}` : 'Období nelze určit';
     }
 
     function periodEndTimestamp(filename) {
-        const period = extractPeriodFromFilename(filename);
+        const actual = filename && typeof filename === 'object' ? filename.actualPeriod : null;
+        const name = filename && typeof filename === 'object' ? filename.name : filename;
+        const period = actual || extractPeriodFromFilename(name);
         return period ? period.to.getTime() : 0;
+    }
+
+    function historyParseActualPeriod(csv) {
+        try {
+            const rows = typeof Papa !== 'undefined' && Papa.parse
+                ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
+                : String(csv).trim().split(/\\r?\\n/).map(line => line.split(';'));
+            let from = null, to = null;
+            for (let i = 1; i < rows.length; i++) {
+                const start = uploadInfoParseDate(rows[i][0]);
+                const end = uploadInfoParseDate(rows[i][2]);
+                if (start && (!from || start < from)) from = start;
+                if (end && (!to || end > to)) to = end;
+            }
+            return from && to ? { from, to } : null;
+        } catch (e) {
+            console.warn('Skutečné období historického CSV nelze ověřit:', e);
+            return null;
+        }
+    }
+
+    async function historyFetchActualPeriod(file) {
+        try {
+            const response = await fetch(HISTORY_DATA_BASE + file.id + '?v=' + Date.now(), { cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return historyParseActualPeriod(await response.text());
+        } catch (e) {
+            console.warn('Historické období nelze ověřit:', file.name, e);
+            return null;
+        }
     }
 
     function loadLatestHistoryPeriod() {
@@ -2542,6 +2580,39 @@ historyStatus.textContent = 'Načítám seznam období…';
         return date ? date.toLocaleDateString('cs-CZ') : '—';
     }
 
+    function uploadInfoParseDate(value) {
+        const text = String(value || '').trim();
+        let match = text.match(/^(\\d{1,2})[.](\\d{1,2})[.](\\d{4})/);
+        if (match) return new Date(+match[3], +match[2]-1, +match[1]);
+        match = text.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+        if (match) return new Date(+match[1], +match[2]-1, +match[3]);
+        return null;
+    }
+
+    async function uploadInfoActualCsvRange(file) {
+        if (!file || !file.path) return null;
+        try {
+            const response = await fetch(HISTORY_DATA_BASE + file.path + '?v=' + Date.now(), { cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const csv = await response.text();
+            const rows = typeof Papa !== 'undefined' && Papa.parse
+                ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
+                : csv.trim().split(/\\r?\\n/).map(line => line.split(';'));
+            let from = null, to = null;
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i] || [];
+                const rowFrom = uploadInfoParseDate(row[0]);
+                const rowTo = file.type === 'marfy_prehled' ? uploadInfoParseDate(row[2]) : rowFrom;
+                if (rowFrom && (!from || rowFrom < from)) from = rowFrom;
+                if (rowTo && (!to || rowTo > to)) to = rowTo;
+            }
+            return from && to ? { from, to } : null;
+        } catch (error) {
+            console.warn('Skutečné období CSV nelze ověřit:', file.name, error);
+            return null;
+        }
+    }
+
     const uploadInfoTypes = [
         { type:'marfy_prehled', label:'MARFY – přehled' },
         { type:'marfy_sestava', label:'MARFY – sestava' },
@@ -2566,24 +2637,8 @@ historyStatus.textContent = 'Načítám seznam období…';
     }
 
     async function uploadInfoActualCsvEnd(file) {
-        if (!file || !file.path) return null;
-        try {
-            const response = await fetch(HISTORY_DATA_BASE + file.path + '?v=' + Date.now(), { cache: 'no-store' });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            const csv = await response.text();
-            const dateColumn = file.type === 'marfy_prehled' ? 2 : 0; // MARFY přehled: Datum do; EDC: Datum
-            const rows = typeof Papa !== 'undefined' && Papa.parse
-                ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
-                : csv.trim().split(/\r?\n/).map(line => line.split(';'));
-            for (let i = rows.length - 1; i >= 1; i--) {
-                const value = String(rows[i][dateColumn] || '').replace(/^"|"$/g,'').trim();
-                const match = value.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
-                if (match) return new Date(+match[3], +match[2]-1, +match[1]);
-            }
-        } catch (error) {
-            console.warn('Aktuálnost CSV nelze ověřit:', file.name, error);
-        }
-        return null;
+        const range = await uploadInfoActualCsvRange(file);
+        return range ? range.to : null;
     }
 
     // Starší manifest mohl u EDC obsahovat chybné období. Pokud chybí platné YYYY-MM,
@@ -2767,7 +2822,7 @@ historyStatus.textContent = 'Načítám seznam období…';
     let uploadInfoSelectedTypes = new Set(uploadInfoTypes.map(item => item.type));
     let uploadInfoSelectedYear = 'all';
     let uploadInfoListFiles = [];
-    let uploadInfoListEndDates = new Map();
+    let uploadInfoListDateRanges = new Map();
 
     function uploadInfoFileState(file) {
         const key = uploadInfoMonthKey(file);
@@ -2777,7 +2832,9 @@ historyStatus.textContent = 'Načítám seznam období…';
         let endDate = null;
 
         if (file.type === 'edc_vyroba' || file.type === 'edc_sdileni') {
-            endDate = uploadInfoListEndDates.get(file.path) || null;
+            endDate = uploadInfoListDateRanges.get(file.path)?.to || null;
+        } else if (file.type === 'marfy_prehled') {
+            endDate = uploadInfoListDateRanges.get(file.path)?.to || null;
         } else {
             const range = uploadInfoDateRange(file);
             endDate = range?.to || null;
@@ -2817,7 +2874,7 @@ historyStatus.textContent = 'Načítám seznam období…';
 
         const tbody = document.createElement('tbody');
         sorted.forEach(file => {
-            const range = uploadInfoDateRange(file);
+            const range = uploadInfoListDateRanges.get(file.path) || uploadInfoDateRange(file);
             const state = uploadInfoFileState(file);
             const key = uploadInfoMonthKey(file);
             const periodLabel = key ? key.split('-').reverse().join('/') : '—';
@@ -2940,12 +2997,15 @@ historyStatus.textContent = 'Načítám seznam období…';
             uploadInfoSelectedTypes = new Set(uploadInfoTypes.map(item => item.type));
             uploadInfoSelectedYear = 'all';
 
-            // U EDC se ověřuje skutečné poslední datum v CSV; u MARFY vychází stav z období v názvu souboru.
-            uploadInfoListEndDates = new Map();
-            const edcFiles = uploadInfoListFiles.filter(file => file.type === 'edc_vyroba' || file.type === 'edc_sdileni');
-            await Promise.all(edcFiles.map(async file => {
-                const endDate = await uploadInfoActualCsvEnd(file);
-                if (endDate) uploadInfoListEndDates.set(file.path, endDate);
+            // MARFY přehled a oba typy EDC ověřujeme podle skutečných dat v CSV.
+            // MARFY sestava zůstává měsíční a období přebírá z jejího názvu.
+            uploadInfoListDateRanges = new Map();
+            const datedFiles = uploadInfoListFiles.filter(file =>
+                file.type === 'marfy_prehled' || file.type === 'edc_vyroba' || file.type === 'edc_sdileni'
+            );
+            await Promise.all(datedFiles.map(async file => {
+                const range = await uploadInfoActualCsvRange(file);
+                if (range) uploadInfoListDateRanges.set(file.path, range);
             }));
 
             uploadInfoBuildFilters(uploadInfoListFiles);
@@ -3022,7 +3082,9 @@ historyStatus.textContent = 'Načítám seznam období…';
             }
             const csvFile = new File([data.content], file.name, { type: 'text/csv;charset=utf-8' });
             if (automatic) completeStartupProgressTask('CSV soubor stažen. Zpracováváme jeho záznamy…');
-            document.getElementById('file-name').innerText = `Období: ${periodLabel(file.name)}`;
+            const actualPeriod = historyParseActualPeriod(data.content);
+            const displayFile = Object.assign({}, file, { actualPeriod: actualPeriod });
+            document.getElementById('file-name').innerText = `Období: ${periodLabel(displayFile)}`;
             handleFileSelect({ target: { files: [csvFile] } }, automatic ? (ok) => { completeStartupProgressTask(ok ? 'Aktuální data byla zpracována.' : 'CSV soubor se nepodařilo zpracovat.'); finishStartupProgressBranch(ok ? null : true); } : null, 'github');
             closeHistory();
         });
