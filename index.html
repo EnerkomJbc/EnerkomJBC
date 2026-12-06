@@ -51,6 +51,10 @@
         #main-title .date-range { font-weight:700; white-space:nowrap; }
         #main-title .date-range.complete { color:#347342; }
         #main-title .date-range.partial { color:#b96b20; }
+        #main-title .date-range-status { display:inline-flex; align-items:center; vertical-align:middle; margin-left:7px; font-size:11px; font-weight:600; white-space:nowrap; }
+        #main-title .date-range-status.complete { color:#347342; }
+        #main-title .date-range-status.partial { color:#b96b20; }
+        #main-title .date-range-status svg { width:17px; height:17px; display:block; }
         .data-mode-banner { display:none; align-items:center; justify-content:space-between; gap:12px; margin-top:9px; padding:9px 12px; border:1px solid #d69a35; border-left:4px solid #d69a35; border-radius:7px; background:#fff8eb; color:#80551b; font-size:13px; }
         .data-mode-banner.visible { display:flex; }
         .data-mode-banner strong { display:block; }
@@ -466,9 +470,9 @@
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 56" aria-label="Historie dat, verze aplikace 56.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 56" aria-label="Historie dat, verze aplikace 58.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V57</span>
+                <span id="historyButtonLabel">Historie V58</span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -780,6 +784,7 @@
       </div>
     </section>
     <ol class="version-history">
+      <li><span class="version-number">Verze 58</span><span>Oprava období po výběru z Historie: hlavní přehled nyní používá skutečná data od–do z obsahu CSV, nikoli datum v názvu souboru. Doplněno označení úplnosti vedle období: zelená fajfka v kroužku pro kompletní období a drobný oranžový text pro nekompletní měsíc.</span></li>
       <li><span class="version-number">Verze 57</span><span>InfoUPLOAD a Historie dat: sjednocení zobrazovaných období podle skutečných dat v CSV; MARFY přehled i EDC ověřují skutečnou platnost od–do. Seznam historie už nezaměňuje datum v názvu za skutečný konec exportu.</span></li>
       <li><span class="version-number">Verze 56</span><span>InfoUPLOAD: přehled po šesti měsících, oprava zdvojeného kalendáře a ověřování úplnosti měsíců podle skutečných dat v CSV; oprava metadatových období EDC. ÚKLID DAT: průběžný stavový protokol a přehled akcí u každého CSV.</span></li>
       <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Úklid se spouští přímo bez potvrzovacího dialogu; výsledek se zobrazuje ve vlastním okně aplikace přes JSONP. Zavírání výsledkového okna funguje tlačítkem Zavřít i klávesou Escape. InfoUPLOAD zobrazuje pouze aktuální soubory; nahrazené revize se do přehledu ani počtů nezahrnují.</span></li>
@@ -1240,6 +1245,11 @@
 
     function setDateRangesFromFileNames(files) {
         const ranges = (files || []).map(file => {
+            const actual = file?.actualPeriod;
+            if (actual?.from instanceof Date && actual?.to instanceof Date &&
+                !Number.isNaN(actual.from.getTime()) && !Number.isNaN(actual.to.getTime())) {
+                return { from: new Date(actual.from), to: new Date(actual.to) };
+            }
             const match = String(file?.name || '').match(/_za_obdobi_(\d{2}-\d{2}-\d{4})_(\d{2}-\d{2}-\d{4})/i);
             if (!match) return null;
             const parse = value => {
@@ -1390,6 +1400,18 @@
         range.className = 'date-range ' + (complete ? 'complete' : 'partial');
         range.textContent = ` (${fmt(first)} – ${fmt(last)})`;
         titleEl.appendChild(range);
+
+        const status = document.createElement('span');
+        status.className = 'date-range-status ' + (complete ? 'complete' : 'partial');
+        if (complete) {
+            status.innerHTML = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.8"/><path d="M5.8 10.1 8.6 12.8 14.4 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            status.title = 'Kompletní období';
+            status.setAttribute('aria-label', 'Kompletní období');
+        } else {
+            status.textContent = 'nekompletní měsíc';
+            status.title = 'Nekompletní měsíc';
+        }
+        titleEl.appendChild(status);
     }
 
     function buildNetworkAndTables() {
@@ -3092,6 +3114,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             const csvFile = new File([data.content], file.name, { type: 'text/csv;charset=utf-8' });
             if (automatic) completeStartupProgressTask('CSV soubor stažen. Zpracováváme jeho záznamy…');
             const actualPeriod = historyParseActualPeriod(data.content);
+            csvFile.actualPeriod = actualPeriod;
             const displayFile = Object.assign({}, file, { actualPeriod: actualPeriod });
             document.getElementById('file-name').innerText = `Období: ${periodLabel(displayFile)}`;
             handleFileSelect({ target: { files: [csvFile] } }, automatic ? (ok) => { completeStartupProgressTask(ok ? 'Aktuální data byla zpracována.' : 'CSV soubor se nepodařilo zpracovat.'); finishStartupProgressBranch(ok ? null : true); } : null, 'github');
