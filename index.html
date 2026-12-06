@@ -289,8 +289,12 @@
 
         .map-legend { position: absolute; bottom: 24px; right: 14px; background: rgba(255,255,255,0.95); padding: 10px 14px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); z-index: 1000; font-size: 12px; line-height: 1.75; border: 1px solid #d5e2d5; }
         .legend-line { display: inline-block; width: 18px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
-        .legend-pin { display: inline-flex; width: 16px; height: 21px; margin-right: 4px; align-items: center; justify-content: center; vertical-align: middle; }
+        .legend-pin { display: inline-flex; width: 16px; height: 21px; align-items: center; justify-content: center; vertical-align: middle; pointer-events: none; }
         .legend-pin svg { width: 14px !important; height: 19px !important; }
+        .legend-pin-toggle { display:inline-flex; align-items:center; justify-content:center; width:25px; height:27px; padding:2px; margin-right:3px; border:1px solid transparent; border-radius:6px; background:transparent; cursor:pointer; vertical-align:middle; }
+        .legend-pin-toggle:hover { background:#f1f5f9; border-color:#cbd5e1; }
+        .legend-pin-toggle.active { background:#e8f0fe; border-color:#64748b; box-shadow:0 0 0 1px rgba(100,116,139,.15); }
+        .legend-pin-toggle:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
         
         .controls { text-align: center; margin: 14px 0; min-height: 28px; }
         .btn-reset { background: #64748b; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; display: none; }
@@ -703,8 +707,8 @@
   <text x="103" y="82" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" letter-spacing="0.5" fill="#111111">Jablonecko</text>
 </svg></div>
         <div class="map-legend" id="map-legend-box">
-            <div><span class="legend-pin" id="legend-source-pin"></span> <strong>FVE Zdroj (EANd)</strong></div>
-            <div><span class="legend-pin" id="legend-target-pin"></span> <strong>Odběrné místo (EANo)</strong></div>
+            <div><button type="button" class="legend-pin-toggle" id="legend-source-toggle" aria-pressed="false" title="Zobrazit pouze zdroje"><span class="legend-pin" id="legend-source-pin"></span></button> <strong>FVE Zdroj (EANd)</strong></div>
+            <div><button type="button" class="legend-pin-toggle" id="legend-target-toggle" aria-pressed="false" title="Zobrazit pouze odběrná místa"><span class="legend-pin" id="legend-target-pin"></span></button> <strong>Odběrné místo (EANo)</strong></div>
             <div id="legend-scale-items" style="border-top:1px solid #eee; margin-top:4px; padding-top:4px;"></div>
         </div>
     </div>
@@ -1258,6 +1262,16 @@
 
     function updateMapLegend() {
         // Legenda používá stejné SVG značky jako samotná geografická mapa.
+        const sourceToggle = document.getElementById('legend-source-toggle');
+        const targetToggle = document.getElementById('legend-target-toggle');
+        if (sourceToggle && !sourceToggle.dataset.bound) {
+            sourceToggle.dataset.bound = '1';
+            sourceToggle.addEventListener('click', () => setMapTypeFilter(activeMapTypeFilter === 'source' ? null : 'source'));
+        }
+        if (targetToggle && !targetToggle.dataset.bound) {
+            targetToggle.dataset.bound = '1';
+            targetToggle.addEventListener('click', () => setMapTypeFilter(activeMapTypeFilter === 'target' ? null : 'target'));
+        }
         const sourcePin = document.getElementById('legend-source-pin');
         const targetPin = document.getElementById('legend-target-pin');
         if (sourcePin && RED_PIN_ICON?.options?.html) sourcePin.innerHTML = RED_PIN_ICON.options.html;
@@ -1743,6 +1757,7 @@
                 let marker = L.marker([pt.lat, pt.lon], {
                     icon: isSrc ? RED_PIN_ICON : BLUE_PIN_ICON
                 }).bindPopup(`<strong>${pt.name}</strong><br/>(${isSrc ? 'FVE Zdroj' : 'Odběrné místo'})`);
+                marker.energyNodeType = isSrc ? 'source' : 'target';
                 marker.addTo(mapLayersGroup);
                 if (pt.lat > 50.5) bounds.push([pt.lat, pt.lon]);
             });
@@ -1795,6 +1810,7 @@
             let marker = L.marker([lat, lon], { icon: isSrc ? RED_PIN_ICON : BLUE_PIN_ICON })
                 .bindPopup(`<strong>${nodeName}</strong><br/>Lokace: ${pt.name}<br/>Celkem: <strong>${total.toFixed(2)} kWh</strong>`);
 
+            marker.energyNodeType = isSrc ? 'source' : 'target';
             marker.addTo(mapLayersGroup);
             mapMarkersByNode[nodeName] = marker;
             if (lat > 50.5) bounds.push([lat, lon]);
@@ -1874,6 +1890,36 @@
 
 // === DOPLNĚK: FILTROVÁNÍ PO KLIKNUTÍ NA ŠPENDLÍK V MAPĚ ===
 let activeMapFilter = null;
+let activeMapTypeFilter = null;
+
+function setMapTypeFilter(type) {
+    activeMapTypeFilter = type;
+    const sourceToggle = document.getElementById('legend-source-toggle');
+    const targetToggle = document.getElementById('legend-target-toggle');
+    if (sourceToggle) {
+        sourceToggle.classList.toggle('active', type === 'source');
+        sourceToggle.setAttribute('aria-pressed', type === 'source' ? 'true' : 'false');
+        sourceToggle.title = type === 'source' ? 'Zobrazit všechny značky' : 'Zobrazit pouze zdroje';
+    }
+    if (targetToggle) {
+        targetToggle.classList.toggle('active', type === 'target');
+        targetToggle.setAttribute('aria-pressed', type === 'target' ? 'true' : 'false');
+        targetToggle.title = type === 'target' ? 'Zobrazit všechny značky' : 'Zobrazit pouze odběrná místa';
+    }
+    if (!mapLayersGroup) return;
+    mapLayersGroup.eachLayer(layer => {
+        if (layer instanceof L.Marker && layer.energyNodeType) {
+            const visible = !type || layer.energyNodeType === type;
+            if (visible && !mapLayersGroup.hasLayer(layer)) mapLayersGroup.addLayer(layer);
+            else if (!visible && mapLayersGroup.hasLayer(layer)) mapLayersGroup.removeLayer(layer);
+        } else if (layer instanceof L.Polyline) {
+            const visible = !type;
+            if (visible && !mapLayersGroup.hasLayer(layer)) mapLayersGroup.addLayer(layer);
+            else if (!visible && mapLayersGroup.hasLayer(layer)) mapLayersGroup.removeLayer(layer);
+        }
+    });
+    if (type) resetPinFilter();
+}
 
 function togglePinFilter(nodeName) {
     if (activeMapFilter === nodeName) {
@@ -1920,6 +1966,7 @@ initAndRenderGeoMap = function() {
     origInitMap();
     activeMapFilter = null;
     leafletMap.off('click', resetPinFilter).on('click', resetPinFilter);
+    setMapTypeFilter(activeMapTypeFilter);
     Object.entries(mapMarkersByNode).forEach(([name, marker]) => {
         marker.off('click').on('click', (e) => {
             L.DomEvent.stopPropagation(e);
