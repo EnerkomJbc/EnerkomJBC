@@ -216,9 +216,9 @@
             stroke-linecap: round;
             animation: energy-flow-motion 1.6s linear infinite;
         }
-        /* Jemná barevná záře pod propojovacími čarami geografické mapy. */
+        /* Jemný šedý směrový stín pod propojovacími čarami geografické mapy. */
         .leaflet-overlay-pane path.energy-flow-line {
-            filter: drop-shadow(0 0 3px var(--energy-flow-glow)) drop-shadow(0 0 5px var(--energy-flow-glow));
+            filter: drop-shadow(1.5px 2px 2px rgba(65, 65, 65, 0.32));
         }
         @keyframes energy-flow-motion {
             from { stroke-dashoffset: 0; }
@@ -1711,7 +1711,6 @@
             if (hideZero && totalVal <= 0) return;
 
             let style = getFlowStyle(totalVal);
-            const flowGlow = style.color;
             let lat2 = dstPt.lat;
             let lon2 = dstPt.lon;
             if (srcPt.lat === dstPt.lat && srcPt.lon === dstPt.lon) {
@@ -1728,8 +1727,6 @@
             }).bindTooltip(`<strong>${src}</strong> ➝ <strong>${dst}</strong><br/>Sdíleno: <strong>${totalVal.toFixed(2)} kWh</strong>`, { sticky: true });
 
             line.addTo(mapLayersGroup);
-            if (line.getElement()) line.getElement().style.setProperty('--energy-flow-glow', flowGlow);
-            else line.once('add', () => { if (line.getElement()) line.getElement().style.setProperty('--energy-flow-glow', flowGlow); });
         });
 
         activeNodes.forEach((info, nodeName) => {
