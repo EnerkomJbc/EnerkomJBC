@@ -2453,7 +2453,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         try {
             const rows = typeof Papa !== 'undefined' && Papa.parse
                 ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
-                : String(csv).trim().split(/\\r?\\n/).map(line => line.split(';'));
+                : String(csv).trim().split(/\r?\n/).map(line => line.split(';'));
             let from = null, to = null;
             for (let i = 1; i < rows.length; i++) {
                 const start = uploadInfoParseDate(rows[i][0]);
@@ -2582,9 +2582,9 @@ historyStatus.textContent = 'Načítám seznam období…';
 
     function uploadInfoParseDate(value) {
         const text = String(value || '').trim();
-        let match = text.match(/^(\\d{1,2})[.](\\d{1,2})[.](\\d{4})/);
+        let match = text.match(/^(\d{1,2})[.](\d{1,2})[.](\d{4})/);
         if (match) return new Date(+match[3], +match[2]-1, +match[1]);
-        match = text.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+        match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
         if (match) return new Date(+match[1], +match[2]-1, +match[3]);
         return null;
     }
@@ -2597,7 +2597,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             const csv = await response.text();
             const rows = typeof Papa !== 'undefined' && Papa.parse
                 ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
-                : csv.trim().split(/\\r?\\n/).map(line => line.split(';'));
+                : csv.trim().split(/\r?\n/).map(line => line.split(';'));
             let from = null, to = null;
             for (let i = 1; i < rows.length; i++) {
                 const row = rows[i] || [];
