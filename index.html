@@ -780,7 +780,7 @@
       </div>
     </section>
     <ol class="version-history">
-      <li><span class="version-number">Verze 56</span><span>InfoUPLOAD: přehled po šesti měsících s listováním do historie od ledna 2026; odstraněno slučování starších období. Při otevření se načítá aktuální manifest a CSV bez zastaralé mezipaměti; kompletní měsíce mají zelené zvýraznění.</span></li>
+      <li><span class="version-number">Verze 56</span><span>InfoUPLOAD: oprava zdvojeného kalendáře a ověřování úplnosti měsíců podle skutečných dat v CSV; náhradní určení období EDC při chybném metadatovém údaji.</span></li>
       <li><span class="version-number">Verze 55</span><span>První provozní pokus o tlačítko ÚKLID DAT v hlavičce: spuštění dávkového zpracování složky Upload přes Apps Script, bezpečné odstranění vstupů až po úspěšné synchronizaci; oprava evidence období EDC a aktualizace dokumentace. Úklid se spouští přímo bez potvrzovacího dialogu; výsledek se zobrazuje ve vlastním okně aplikace přes JSONP. Zavírání výsledkového okna funguje tlačítkem Zavřít i klávesou Escape. InfoUPLOAD zobrazuje pouze aktuální soubory; nahrazené revize se do přehledu ani počtů nezahrnují.</span></li>
       <li><span class="version-number">Verze 54</span><span>Aktualizace načítání manifestu DATA_WEB; InfoUPLOAD nyní pracuje s novými EDC exporty za listopad 2026 a správně rozlišuje výrobu a sdílení.</span></li>
       <li><span class="version-number">Verze 53</span><span>Uspořádání ovládání mapy do jednoho řádku se samostatným nastavením v hamburgerovém menu; hlavička zůstává při posouvání stránky pevně viditelná; doladění rozložení KPI karet a umístění názvu mapy.</span></li>
@@ -2568,14 +2568,15 @@ historyStatus.textContent = 'Načítám seznam období…';
     async function uploadInfoActualCsvEnd(file) {
         if (!file || !file.path) return null;
         try {
-            const response = await fetch(HISTORY_DATA_BASE + file.path);
+            const response = await fetch(HISTORY_DATA_BASE + file.path + '?v=' + Date.now(), { cache: 'no-store' });
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const csv = await response.text();
-            const lines = csv.trim().split(/\r?\n/);
             const dateColumn = file.type === 'marfy_prehled' ? 2 : 0; // MARFY přehled: Datum do; EDC: Datum
-            for (let i = lines.length - 1; i >= 1; i--) {
-                const cells = lines[i].split(';');
-                const value = String(cells[dateColumn] || '').replace(/^"|"$/g,'').trim();
+            const rows = typeof Papa !== 'undefined' && Papa.parse
+                ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
+                : csv.trim().split(/\r?\n/).map(line => line.split(';'));
+            for (let i = rows.length - 1; i >= 1; i--) {
+                const value = String(rows[i][dateColumn] || '').replace(/^"|"$/g,'').trim();
                 const match = value.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
                 if (match) return new Date(+match[3], +match[2]-1, +match[1]);
             }
@@ -2583,6 +2584,19 @@ historyStatus.textContent = 'Načítám seznam období…';
             console.warn('Aktuálnost CSV nelze ověřit:', file.name, error);
         }
         return null;
+    }
+
+    // Starší manifest mohl u EDC obsahovat chybné období. Pokud chybí platné YYYY-MM,
+    // odvodíme měsíc z posledního skutečného data v CSV, nikoli z názvu exportu.
+    async function uploadInfoRepairManifestPeriods(files) {
+        return await Promise.all((Array.isArray(files) ? files : []).map(async file => {
+            if (!file || (file.type !== 'edc_vyroba' && file.type !== 'edc_sdileni')) return file;
+            if (/^\d{4}-(0[1-9]|1[0-2])$/.test(String(file.period || ''))) return file;
+            const endDate = await uploadInfoActualCsvEnd(file);
+            if (!endDate) return file;
+            const period = endDate.getFullYear() + '-' + String(endDate.getMonth() + 1).padStart(2, '0');
+            return Object.assign({}, file, { period: period });
+        }));
     }
 
     function uploadInfoChip(label, state, detail = '', icon = false) {
@@ -2700,25 +2714,24 @@ historyStatus.textContent = 'Načítám seznam období…';
                 }
 
                 let endDate = null;
-                if (key === latestKey) {
-                    const actualDates = await Promise.all(candidates.map(file => uploadInfoActualCsvEnd(file)));
-                    actualDates.forEach(date => { if (date && (!endDate || date > endDate)) endDate = date; });
-                }
-                if (!endDate) {
+                // Úplnost ověřujeme z obsahu každého CSV v každém měsíci.
+                // Měsíční MARFY sestava nemá datový sloupec; ověřuje se její dostupnost.
+                if (source.type === 'marfy_sestava') {
                     candidates.forEach(file => {
                         const fileRange = uploadInfoDateRange(file);
                         if (fileRange && (!endDate || fileRange.to > endDate)) endDate = fileRange.to;
                     });
+                } else {
+                    const actualDates = await Promise.all(candidates.map(file => uploadInfoActualCsvEnd(file)));
+                    actualDates.forEach(date => { if (date && (!endDate || date > endDate)) endDate = date; });
                 }
-
                 if (endDate && endDate >= monthEnd) {
                     track.appendChild(uploadInfoChip(monthLabel, 'complete', '', true));
                 } else if (endDate && endDate.getFullYear() === month.getFullYear() && endDate.getMonth() === month.getMonth()) {
                     track.appendChild(uploadInfoChip(monthLabel, 'partial', 'Data do ' + endDate.toLocaleDateString('cs-CZ')));
                 } else {
-                    track.appendChild(uploadInfoChip(monthLabel, 'partial', 'Rozsah neověřen'));
+                    track.appendChild(uploadInfoChip(monthLabel, 'partial', 'Skutečné datum v CSV nelze ověřit'));
                 }
-            }
 
             const existing = host.querySelector('[data-source-type="' + source.type + '"]');
             if (existing) existing.replaceWith(row);
@@ -2904,6 +2917,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         const calendarHost = document.getElementById('uploadInfoCalendar');
         if (calendarHost) {
             calendarHost.innerHTML = '';
+            delete calendarHost.dataset.calendarInitialized;
             uploadInfoTypes.forEach(source => {
                 const row = document.createElement('div');
                 row.className = 'upload-info-calendar-row';
@@ -2918,6 +2932,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             });
         }
         loadDataManifest(true).then(async files => {
+            files = await uploadInfoRepairManifestPeriods(files);
             await uploadInfoRenderCalendar(files);
             uploadInfoRenderCounts(files);
             uploadInfoListFiles = files.filter(file => file && file.status !== 'old' && uploadInfoMonthKey(file));
