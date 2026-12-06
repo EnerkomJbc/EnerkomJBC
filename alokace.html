@@ -553,63 +553,8 @@
 </style>
 </head>
 <body>
-<header class="brand-header">
-        <div class="header-logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 95" width="380" height="95">
-  <g transform="translate(8, 5)">
-    <path d="M 32 76 A 38 38 0 1 1 78 46" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="butt"/>
-    <path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/>
-    <path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-    <g transform="translate(30, 62) rotate(42)">
-      <rect x="-11" y="-8" width="22" height="16" rx="4" fill="#749c75"/>
-      <rect x="-7" y="8" width="4" height="10" rx="1.5" fill="#999999"/>
-      <rect x="3" y="8" width="4" height="10" rx="1.5" fill="#999999"/>
-    </g>
-  </g>
-  <text x="102" y="46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="37" letter-spacing="1.5" fill="#749c75">ENERKOM</text>
-  <text x="103" y="82" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" letter-spacing="0.5" fill="#111111">Jablonecko</text>
-</svg>
-        </div>
-        <div class="header-upload">
-            <label for="fileInput" class="file-btn" title="Nahrát Excel nebo CSV soubor">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/><path d="M9 16h6"/></svg>
-                Vybrat Excel / CSV soubor
-            </label>
-            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 58" aria-label="Historie dat, verze aplikace 58.">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V58</span>
-            </button>
-            <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
-                <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
-                GRAF
-            </button>
-            <div class="header-data-wrap" id="headerDataWrap">
-                <button type="button" class="file-btn graph-btn data-btn" id="headerDataButton" aria-label="Otevřít datové nástroje" aria-expanded="false" aria-controls="headerDataPopover" title="Datové nástroje">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
-                    DATA
-                </button>
-                <div class="header-menu-popover header-data-popover" id="headerDataPopover" role="menu">
-                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/alokace.html">⚡ ALOKACE</a>
-                    <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD – aktuálnost dat</button>
-                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/test.html" target="_blank" rel="noopener noreferrer">🧪 Testovací stránka</a>
-                    <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
-                    <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
-                </div>
-            </div>
-            <button type="button" class="file-btn graph-btn" id="headerCleanupData" title="Zpracovat soubory ve složce Upload">🧹 ÚKLID DAT</button>
-            <div class="header-menu-wrap" id="headerMenuWrap">
-                <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Informace a odkazy">☰</button>
-                <div class="header-menu-popover" id="headerMenuPopover" role="menu">
-                    <button type="button" class="header-menu-item" id="headerSourceData" role="menuitem">ⓘ Zdroj dat</button>
-                    <a class="header-menu-item" role="menuitem" href="https://enerkom-jablonecko.org/" target="_blank" rel="noopener noreferrer">🌐 Web ENERKOM Jablonecko</a>
-                    <a class="header-menu-item" role="menuitem" href="mailto:info@enerkom-jablonecko.org">✉ E-mail ENERKOM</a>
-                    <button type="button" class="header-menu-item" id="headerEditGuidance" role="menuitem">▤ Pokyny pro úpravy</button>
-                </div>
-            </div>
-        </div>
-    </header>
+<script src="shared-layout.js"></script>
+
 <main class="alokace-main">
 <section class="alokace-panel">
 <h2>Orientační výroba / uzavřená období</h2>
