@@ -5,7 +5,7 @@ const FOOTER="<footer class=\"contact-footer\" aria-label=\"Kontakty a informace
 const path=location.pathname.toLowerCase();
 const isAlokace=path.endsWith('/alokace.html') || path.endsWith('alokace.html');
 const style=document.createElement('link');
-style.rel='stylesheet';style.href='shared-layout.css?v=59';
+style.rel='stylesheet';style.href='shared-layout.css?v=60';
 document.head.appendChild(style);
 if(isAlokace) document.body.classList.add('is-alokace');
 document.body.insertAdjacentHTML('afterbegin',HEADER);
