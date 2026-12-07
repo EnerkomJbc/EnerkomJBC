@@ -109,7 +109,7 @@
         .all-history-graph th, .all-history-graph td { padding:9px 10px; border-bottom:1px solid #e2e8e2; text-align:left; }
         .all-history-graph th { background:#f5f8f5; color:#475569; }
         @media(max-width:600px) { .all-history-chart { height:300px; } .all-history-graph { padding:14px; } }
-        .allocation-run-panel{margin:14px 0;padding:14px 16px;border:1px solid #cbdccb;border-radius:9px;background:#f8fbf8}.allocation-run-actions{display:flex;gap:10px;flex-wrap:wrap}.allocation-run-button{border:0;border-radius:6px;padding:11px 17px;background:#5b7f5c;color:#fff;font:700 14px inherit;cursor:pointer}.allocation-run-button:hover{background:#466947}.allocation-run-button.final{background:#315d3c}.allocation-run-status{margin-top:10px;color:#355b36;font-size:13px;font-weight:700;line-height:1.45}.allocation-run-note{margin:7px 0 0;color:#6b7280;font-size:12px;line-height:1.45}@media(max-width:600px){.allocation-run-actions{flex-direction:column}.allocation-run-button{width:100%}}\n.alokace-work-section{margin-top:28px;padding-top:22px;border-top:2px solid #e1e9e1}
+        .allocation-run-panel{margin:14px 0;padding:14px 16px;border:1px solid #cbdccb;border-radius:9px;background:#f8fbf8}.allocation-run-actions{display:flex;gap:10px;flex-wrap:wrap}.allocation-run-button{border:0;border-radius:6px;padding:11px 17px;background:#5b7f5c;color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}.allocation-run-button:hover{background:#466947}.allocation-run-button.final{background:#315d3c}.allocation-run-status{margin-top:10px;color:#355b36;font-size:13px;font-weight:700;line-height:1.45}.allocation-run-note{margin:7px 0 0;color:#6b7280;font-size:12px;line-height:1.45}@media(max-width:600px){.allocation-run-actions{flex-direction:column}.allocation-run-button{width:100%}}\n.alokace-work-section{margin-top:28px;padding-top:22px;border-top:2px solid #e1e9e1}
         .alokace-work-section h3{margin:0 0 10px;color:#294d2c;font-size:19px}
         .alokace-work-warning{padding:13px 15px;margin:12px 0;background:#fff8eb;border:1px solid #e5c98d;border-left:4px solid #d69a35;border-radius:7px;color:#73501c;font-size:13px;line-height:1.5}
         .alokace-work-warning p{margin:5px 0 0}
@@ -952,15 +952,17 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-rounded-total]').textContent=rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %';
  }
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
+ let allocationWorkingLastRun=null,allocationFinalLastRun=null;
  const runAllocationPass=(kind)=>{
-  const groups=[...$('proposalTables').querySelectorAll('[data-allocation-group]')];
-  if(!groups.length){$('allocationRunStatus').textContent='Přepočet nelze spustit: nejsou načtené žádné skupiny zdrojů.';return}
+  const groups=[...$('proposalTables').querySelectorAll('[data-allocation-group]')],status=$('allocationRunStatus');
+  if(!groups.length){status.textContent='Přepočet nelze spustit: nejsou načtené žádné skupiny zdrojů.';return}
   const missing=groups.reduce((n,g)=>n+[...g.querySelectorAll('[data-allocation-row]')].filter(r=>r.querySelector('[data-priority-value]')?.disabled).length,0);
-  if(missing){$('allocationRunStatus').textContent='Přepočet zastaven: '+missing+' odběrných míst nemá dostupnou spotřebu EDC. Doplň nebo ověř vstupní data; neúplný výsledek není označen jako hotový.';return}
+  if(missing){status.textContent='Přepočet zastaven: '+missing+' odběrných míst nemá dostupnou spotřebu EDC. Doplň nebo ověř vstupní data; neúplný výsledek není označen jako hotový.';return}
   groups.forEach(g=>recalcAllocationGroup(g,true));
-  const now=new Date().toLocaleString('cs-CZ'),target=$('allocationRunStatus');
-  if(kind==='working'){target.dataset.workingRun=now;target.textContent='Pracovní přepočet dokončen: '+now+'. Přepočítáno '+groups.length+' výrobních zdrojů. Jde o pracovní výsledek aktuální aproximace.'}
-  else{target.dataset.finalRun=now;target.textContent='Finální kontrolní přepočet dokončen: '+now+'. Přepočítáno '+groups.length+' výrobních zdrojů. Tento průchod nenahrazuje ověřenou optimalizaci EDC.'}
+  const now=new Date().toLocaleString('cs-CZ');
+  if(kind==='working'){allocationWorkingLastRun=now;status.dataset.workingRun=now}
+  else{allocationFinalLastRun=now;status.dataset.finalRun=now}
+  status.innerHTML='<span>Pracovní přepočet: '+(allocationWorkingLastRun||'zatím neproveden')+'</span><br><span>Finální kontrolní přepočet: '+(allocationFinalLastRun||'zatím neproveden')+'</span><br><span>Poslední spuštění: '+(kind==='working'?'pracovní':'finální kontrolní')+' · '+now+' · '+groups.length+' zdrojů. Výsledek používá aktuální aproximaci, nikoli ověřenou optimalizaci iterací EDC.</span>';
  };
  $('allocationWorkingRun').addEventListener('click',()=>runAllocationPass('working'));
  $('allocationFinalRun').addEventListener('click',()=>runAllocationPass('final'));
