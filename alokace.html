@@ -735,6 +735,33 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-fullwidth-actions{display:flex;justify-content:flex-end;margin:8px 0 6px}
 .allocation-fullwidth-button{font-size:15px;padding:8px 13px}
 @media(max-width:1100px){.alokace-main{width:calc(100% - 20px);padding-left:10px;padding-right:10px}.allocation-calc-table th,.allocation-calc-table td{padding:7px 3px;font-size:14px}.allocation-calc-table .allocation-edit{font-size:14px;height:32px}.allocation-calc-table td:first-child{font-size:12px}.allocation-calc-table .priority-share-inline{font-size:11px}}
+
+/* Verze 61 – poslední doladění: vyplnit buňky, jednotná velikost polí a názvy bez EANo */
+.allocation-calc-table col.col-place{width:17%!important}
+.allocation-calc-table col.col-priority{width:4%!important}
+.allocation-calc-table col.col-set{width:4%!important}
+.allocation-calc-table col.col-actual{width:4%!important}
+.allocation-calc-table col.col-consumption{width:7%!important}
+.allocation-calc-table col.col-adjusted{width:24%!important}
+.allocation-calc-table col.col-approx{width:7%!important}
+.allocation-calc-table col.col-final-kwh{width:23%!important}
+.allocation-calc-table col.col-final-pct{width:10%!important}
+.allocation-calc-table .priority-adjust-cell{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:4px 5px!important}
+.allocation-calc-table .priority-edit{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;height:36px!important;font-size:17px!important;font-family:inherit!important;padding:5px 7px!important}
+.allocation-calc-table .priority-share-inline{flex:0 0 auto!important;font-size:17px!important;line-height:1!important;font-weight:600!important}
+.allocation-calc-table .allocation-field-cell{padding:4px 5px!important}
+.allocation-calc-table .allocation-field-cell input,
+.allocation-calc-table .allocation-field-cell [data-final-kwh],
+.allocation-calc-table .allocation-field-cell [data-final-percent]{box-sizing:border-box!important;display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:36px!important;margin:0!important;font-size:17px!important;font-family:inherit!important;padding:5px 7px!important}
+.allocation-calc-table td:first-child{font-size:15px!important}
+.allocation-calc-table .num{font-size:17px!important}
+.allocation-calc-table th,.allocation-calc-table td{font-size:17px}
+.allocation-calc-table th{font-size:13px!important}
+@media(max-width:1100px){
+ .allocation-calc-table .priority-edit,.allocation-calc-table .allocation-field-cell input{height:33px!important;font-size:15px!important}
+ .allocation-calc-table .priority-share-inline,.allocation-calc-table .num{font-size:15px!important}
+ .allocation-calc-table td:first-child{font-size:14px!important}
+}
 </style>
 </head>
 <body>
@@ -890,8 +917,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const adjustedValues=links.map(x=>{const p=numVal(x.priority);return x.consumption===null?null:x.consumption*Math.pow(.9,Math.max(0,p-1))});
   const adjustedBaseTotal=adjustedValues.reduce((a,v)=>a+(v===null?0:v),0);
   const detailRows=links.map((x,index)=>{
-   const label=(x.name||'Odběrné místo')+' · EANo'+x.ean.slice(-4),adjusted=adjustedValues[index],share=adjusted===null||!adjustedBaseTotal?'':(adjusted/adjustedBaseTotal*100).toFixed(2);
-   return '<tr data-allocation-row><td title="'+esc(x.ean)+'">'+esc(label)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.consumption===null?'−':fmt(x.consumption))+'</td><td class="priority-adjust-cell"><input class="allocation-edit priority-edit" type="number" min="0" step="0.01" data-priority-value value="'+(adjusted===null?'':adjusted.toFixed(2))+'" '+(adjusted===null?'disabled':'')+' aria-label="Upravená spotřeba po prioritě v kWh pro '+esc(label)+'"><span class="priority-share-inline"><span data-priority-percent>'+share+'</span> %</span></td><td class="num"><span data-approx-percent>−</span></td><td><input class="allocation-edit final-kwh-edit" type="number" min="0" step="0.01" data-final-kwh disabled aria-label="Finální dopočet spotřeby v kWh pro '+esc(label)+'"></td><td><input class="allocation-edit final-percent-edit" type="number" min="0" max="100" step="1" data-final-percent disabled aria-label="Návrh alokace v procentech pro '+esc(label)+'"></td></tr>';
+   const label=(x.name||'Odběrné místo'),adjusted=adjustedValues[index],share=adjusted===null||!adjustedBaseTotal?'':(adjusted/adjustedBaseTotal*100).toFixed(2);
+   return '<tr data-allocation-row><td title="'+esc(x.ean)+'">'+esc(label)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.consumption===null?'−':fmt(x.consumption))+'</td><td class="priority-adjust-cell"><input class="allocation-edit priority-edit" type="number" min="0" step="0.01" data-priority-value value="'+(adjusted===null?'':adjusted.toFixed(2))+'" '+(adjusted===null?'disabled':'')+' aria-label="Upravená spotřeba po prioritě v kWh pro '+esc(label)+'"><span class="priority-share-inline"><span data-priority-percent>'+share+'</span> %</span></td><td class="num"><span data-approx-percent>−</span></td><td class="allocation-field-cell final-kwh-cell"><input class="allocation-edit final-kwh-edit" type="number" min="0" step="0.01" data-final-kwh disabled aria-label="Finální dopočet spotřeby v kWh pro '+esc(label)+'"></td><td class="allocation-field-cell final-percent-cell"><input class="allocation-edit final-percent-edit" type="number" min="0" max="100" step="1" data-final-percent disabled aria-label="Návrh alokace v procentech pro '+esc(label)+'"></td></tr>';
   }).join('');
   const missing=links.filter(x=>x.consumption===null).length;
   return '<tr class="alokace-source-row"><td>'+esc(source.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-proposal-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(source.name)+'</button></td><td class="num">'+links.length+'</td><td class="num">'+sumCell(setPctSum,' %')+'</td><td class="num">'+sumCell(actualPctSum,' %')+'</td><td class="num">'+(totalActual===null?'chybí '+missing+' spotřeb':fmt(totalActual)+' kWh')+'</td></tr><tr class="alokace-detail-row" data-proposal-detail="'+i+'" hidden><td colspan="6"><div class="alokace-detail-wrap"><div class="alokace-detail-title">Pracovní návrh pro tento zdroj · '+esc(source.name)+'</div><div class="allocation-calc-group" data-allocation-group><div class="allocation-table-wrap"><table class="alokace-detail-table allocation-calc-table"><colgroup><col class="col-place"><col class="col-priority"><col class="col-set"><col class="col-actual"><col class="col-consumption"><col class="col-adjusted"><col class="col-approx"><col class="col-final-kwh"><col class="col-final-pct"></colgroup><thead><tr><th rowspan="2">Odběrné místo</th><th colspan="4" class="fixed-data-head">Výchozí data MARFY / EDC</th><th>PRIORITA</th><th>APROXIMACE</th><th colspan="2">FINÁLNÍ NÁVRH</th></tr><tr><th class="fixed-data-head">Priorita</th><th class="fixed-data-head">Nastavené %</th><th class="fixed-data-head">Skutečné %</th><th class="fixed-data-head">Spotřeba (kWh)</th><th>Upravená spotřeba (kWh) · Podíl</th><th>Vypočtené %</th><th>Spotřeba (kWh)</th><th>Alokace (%)</th></tr></thead><tbody>'+detailRows+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="4">Součet / kontrola</td><td class="num">'+(totalActual===null?'−':fmt(totalActual))+'</td><td class="num"><span data-adjusted-total>−</span> <span class="priority-share-total" data-priority-percent-total>100,00 %</span></td><td class="num"><span data-approx-total>100,00 %</span></td><td class="num"><span data-final-total>−</span></td><td class="num"><span data-rounded-total>100 %</span></td></tr></tfoot></table></div><p class="allocation-edit-hint">V části PRIORITA můžeš upravit spotřebu v kWh; její procentní podíl se zobrazuje vedle hodnoty a součet zůstává 100 %. V posledních dvou sloupcích můžeš změnit buď finální procento, nebo kWh; druhá hodnota se přepočítá. Výchozí data MARFY / EDC jsou zeleně odlišena a nelze je měnit. Úpravy se týkají pouze tohoto pracovního návrhu.</p></div></div></td></tr>';
