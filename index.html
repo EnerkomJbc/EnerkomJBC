@@ -594,11 +594,23 @@
     <section class="map-section-heading" aria-labelledby="main-title">
         <div class="main-title-row" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
 <h1 id="main-title" style="margin:0">Interaktivní mapa sdílení energie</h1>
-<section id="allocation-deadline-alert" role="status" aria-live="polite" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #a61b2b;border-left-width:7px;border-radius:8px;background:#fff7f7;padding:8px 12px;max-width:560px;flex:1 1 420px">
-<div style="flex:1;min-width:210px"><strong style="display:block;color:#9b1c2b;font-size:13px">PŘÍPRAVA ALOKACÍ – <span id="allocationNextMonth">další období</span></strong><span style="display:block;color:#7f1d1d;font-size:12px" id="allocationDeadlineText">Návrh nových alokací zatím není potvrzen. Zkontrolujte podklady a připravte výpočet.</span></div>
+<section id="allocation-deadline-alert" role="status" aria-live="polite" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #a61b2b;border-left-width:7px;border-radius:8px;background:#fff7f7;padding:8px 12px;max-width:560px;flex:1 1 420px">
+<div style="flex:1;min-width:210px"><strong style="display:block;color:#9b1c2b;font-size:13px" id="allocationAlertTitle"></strong><span style="display:block;color:#7f1d1d;font-size:12px" id="allocationDeadlineText"></span></div>
 <a href="alokace.html" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#5b7f5c;color:#fff;text-decoration:none;border-radius:6px;padding:9px 12px;font-size:12px;font-weight:700">Otevřít ALOKACE</a>
 </section></div>
-<script>(function(){const n=new Date();const d=new Date(n.getFullYear(),n.getMonth()+1,1);const el=document.getElementById('allocationNextMonth');if(el)el.textContent=d.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});})();</script>
+<script>(function(){
+ const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+1,1);
+ const key=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
+ const verifiedDeadlines={'2027-01':'2026-12-16'};
+ const deadlineText=verifiedDeadlines[key],box=document.getElementById('allocation-deadline-alert');
+ if(!box||!deadlineText)return;
+ const deadline=new Date(deadlineText+'T23:59:59');if(now>deadline)return;
+ const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
+ const year=String(target.getFullYear()).slice(-2),date=deadline.toLocaleDateString('cs-CZ',{day:'2-digit',month:'2-digit'});
+ document.getElementById('allocationAlertTitle').textContent='Alokace '+month+'-'+year+', termín do '+date+'!';
+ document.getElementById('allocationDeadlineText').textContent='Termín ověřen v kalendáři EDC. Připravte a zkontrolujte návrh alokací.';
+ box.style.display='flex';
+})();</script>
         <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
         <div class="data-mode-banner" id="dataModeBanner" role="status" aria-live="polite">
             <div><strong>TESTOVACÍ DATA – LOKÁLNÍ NÁHLED</strong><small id="dataModeFileName">Data jsou načtena pouze v této stránce. Nejsou uložena do DATA_WEB ani na GitHub.</small></div>
