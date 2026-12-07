@@ -606,7 +606,7 @@
  if(!box||!deadlineText)return;
  const deadline=new Date(deadlineText+'T23:59:59');if(now>deadline)return;
  const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
- const year=String(target.getFullYear()).slice(-2),date=deadline.toLocaleDateString('cs-CZ',{day:'2-digit',month:'2-digit'});
+ const year=String(target.getFullYear()).slice(-2),date=String(deadline.getDate()).padStart(2,'0')+'.'+String(deadline.getMonth()+1).padStart(2,'0')+'.';
  document.getElementById('allocationAlertTitle').textContent='Alokace '+month+'-'+year+', termín do '+date+'!';
  document.getElementById('allocationDeadlineText').textContent='Termín ověřen v kalendáři EDC. Připravte a zkontrolujte návrh alokací.';
  box.style.display='flex';
