@@ -782,14 +782,14 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-rounded-total]').textContent=rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %';
  }
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
- $('proposalTables').addEventListener('input',e=>{
+ $('proposalTables').oninput=e=>{
   const t=e.target,group=t.closest('[data-allocation-group]');if(!group)return;
   if(t.matches('[data-priority-value]')){recalcAllocationGroup(group,true);return}
   if(t.matches('[data-final-percent]')){const total=numVal(t.dataset.total),row=t.closest('[data-allocation-row]');row.querySelector('[data-final-kwh]').value=(total*numVal(t.value)/100).toFixed(2);t.dataset.edited='1'}
   if(t.matches('[data-final-kwh]')){const total=numVal(t.dataset.total),row=t.closest('[data-allocation-row]');if(total>0)row.querySelector('[data-final-percent]').value=(numVal(t.value)/total*100).toFixed(0)}
   group.querySelector('[data-final-total]').textContent=allocationFmt([...group.querySelectorAll('[data-final-kwh]')].reduce((a,x)=>a+numVal(x.value),0))+' kWh';
   group.querySelector('[data-rounded-total]').textContent=[...group.querySelectorAll('[data-final-percent]')].reduce((a,x)=>a+Math.round(numVal(x.value)),0)+' %';
- });
+ };;
  $('allocationPriorityRate').addEventListener('input',e=>{
   const rate=Math.min(50,Math.max(0,numVal(e.target.value)))/100;
   $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
