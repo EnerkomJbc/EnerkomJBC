@@ -583,7 +583,7 @@
 .alokace-summary-card strong{display:block;color:#294b2b;font-size:21px;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.alokace-summary-grid{grid-template-columns:1fr;gap:8px}.alokace-summary-card{padding:10px}}
 
-.allocation-vision-actions{display:flex;justify-content:center;margin:22px 0 4px}
+.allocation-vision-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
 .allocation-vision-button{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid #9bb99e;border-radius:7px;background:#f4f8f4;color:#315d3c;font:600 14px 'Segoe UI',Arial,sans-serif;cursor:pointer}
 .allocation-vision-button:hover{background:#e8f1e8;border-color:#749c75}
 .allocation-vision-button svg{width:18px;height:18px;flex:0 0 auto}
@@ -614,17 +614,23 @@
 <p class="alokace-sub">Porovnání skutečně sdílené energie z provozního CSV s procenty Skutečné sdílení z měsíční sestavy EDC. Zobrazeny jsou pouze výrobní zdroje (EANd).</p>
 <div class="alokace-toolbar"><label for="analysisPeriod"><strong>Období:</strong></label><select id="analysisPeriod"><option value="">Načítám dostupná období…</option></select><span id="analysisStatus" class="alokace-status">Připravuji seznam období…</span></div>
 <div id="analysisTables"><div class="alokace-empty">Načítám dostupná data…</div></div>
-<div class="allocation-vision-actions"><button type="button" class="allocation-vision-button" id="allocationVisionOpen" aria-haspopup="dialog" aria-controls="allocationVisionModal" aria-expanded="false">
+<div class="allocation-vision-actions">
+<button type="button" class="allocation-vision-button" id="allocationVisionOpen" aria-haspopup="dialog" aria-controls="allocationVisionModal" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
-Vize a cíl stránky ALOKACE
-</button></div>
+Popis a princip výpočtu
+</button>
+<button type="button" class="allocation-vision-button" id="allocationExampleOpen" aria-haspopup="dialog" aria-controls="allocationExampleModal" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 3Z"/><path d="M9 21h6M9 18h6M12 7v4m-2-2h4"/></svg>
+Ukázkový komentovaný příklad
+</button>
+</div>
 <div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div>
 </section>
 </main>
 
 <div class="allocation-vision-modal" id="allocationVisionModal" role="presentation">
  <section class="allocation-vision-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationVisionTitle" tabindex="-1">
-  <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Vize a cíl stránky ALOKACE</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
+  <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Popis a princip výpočtu</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
   <p class="allocation-vision-lead">ALOKACE má být pracovní nástroj pro pravidelnou analýzu a přípravu nového nastavení sdílení energie skupiny ENERKOM Jablonecko v portálu EDC.</p>
   <div class="allocation-vision-content">
    <h3>1. Proč ALOKACE vzniká</h3>
@@ -634,7 +640,7 @@ Vize a cíl stránky ALOKACE
    <h3>3. Vstupní data a jejich příprava</h3>
    <p>Pro analýzu se počítá se čtyřmi potvrzenými exporty:</p>
    <ul><li><strong>MARFY – přehled sdílení:</strong> skutečně realizované sdílení mezi zdroji a odběry.</li><li><strong>MARFY – sestava skupiny:</strong> aktuální propojení, priority a nastavená i skutečná procenta sdílení.</li><li><strong>EDC – výroba:</strong> naměřená výroba zdrojů.</li><li><strong>EDC – sdílení:</strong> podrobná data o sdílení a spotřebě v rámci propojení.</li></ul>
-   <p>Po nahrání a potvrzení správnosti vstupů aplikace data zkontroluje a připraví pracovní soubory. Pro budoucí analýzu je důležité zachovat původní čtvrthodinovou podrobnost – zatím se záznamy neslučují do denních součtů. U každého záznamu se počítá se zachováním vazby na konkrétní EANd a EANo, časového intervalu, celé výroby zdroje, spotřeby odběru a skutečně realizovaného sdílení. Vedle původních hodnot se    <h3>4. Výchozí výpočet, priority a ruční korekce</h3>
+   <p>Po nahrání a potvrzení správnosti vstupů aplikace data zkontroluje a připraví pracovní soubory. Pro budoucí analýzu je důležité zachovat původní čtvrthodinovou podrobnost – zatím se záznamy neslučují do denních součtů. U každého záznamu se počítá se zachováním vazby na konkrétní EANd a EANo, časového intervalu, celé výroby zdroje, spotřeby odběru a skutečně realizovaného sdílení. Vedle původních hodnot se zachovávají také informace o zdroji, odběru a časové návaznosti každého intervalu.</p>\n   <h3>4. Výchozí výpočet, priority a ruční korekce</h3>
    <p>U každého výrobního zdroje se vyhodnotí jeho celá skutečná výroba, spotřeba napojených odběrných míst a skutečně realizované sdílení. Základní výpočet se provádí samostatně pro každou vazbu <strong>EANd–EANo</strong>. Nejprve se zohlední aktuální priority EDC. Dnes jsou jejich korekce v uživatelově Excelu nastavené pevně; cílem je postupně odvozovat jejich velikost z historických čtvrthodinových dat a skutečného chování opakovaného přepočítávání EDC. Historické vyhodnocení priorit bude samostatným korekčním mechanismem.</p>
    <p>Po výpočtu podle priorit následuje <strong>ruční korekce vstupních hodnot</strong>. Uživatel může konkrétnímu odběru přidat nebo ubrat modelovou spotřebu či váhu podle znalosti jeho provozu. Typickým důvodem je odběr s velmi vysokou spotřebou, kterou dostupná výroba stejně nedokáže pokrýt: jeho vstup lze záměrně snížit, aby nepohltil nepřiměřenou část alokace a neznevýhodnil ostatní odběry. Tato modelová úprava nemění naměřenou skutečnost a zůstává pod kontrolou uživatele.</p>
    <h3>5. Aproximace podle spotřebního profilu a přepočítávání EDC</h3>
@@ -648,6 +654,55 @@ Vize a cíl stránky ALOKACE
    <h3>8. Výstup – návrh alokací pro další měsíc</h3>
    <p>Výsledkem bude návrh procentuálních alokací pro každý zdroj a jeho odběrná místa. Hlavním kritériem úspěšnosti není co nejpřesnější kopírování průměrné spotřeby, ale <strong>co největší celkové skutečně sdílené množství energie</strong>. Návrh bude možné zkontrolovat, ručně upravit a schválit. Teprve poté se připraví dávkový soubor pro EDC; konečné rozhodnutí o změnách a jejich odeslání zůstává na obsluze.</p>
    <div class="allocation-vision-note"><strong>Cílový stav:</strong> z nahraných a ověřených dat rychle zjistit, jak skupina právě funguje, navrhnout přiměřené měsíční rozdělení sdílené energie, případně ho nasimulovat v různých režimech, ručně doladit a připravit bezpečný dávkový import pro následující měsíc. Tato stránka je zatím ve fázi postupného budování – popsané optimalizace a export nejsou automaticky považovány za již hotové funkce.</div>
+  </div>
+ </section>
+</div>
+<div class="allocation-vision-modal" id="allocationExampleModal" role="presentation">
+ <section class="allocation-vision-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationExampleTitle" tabindex="-1">
+  <div class="allocation-vision-head"><h2 id="allocationExampleTitle">Ukázkový komentovaný příklad – FVE Antonínov</h2><button type="button" class="allocation-vision-close" id="allocationExampleClose" aria-label="Zavřít">×</button></div>
+  <p class="allocation-vision-lead">Praktická ukázka, proč se ruční korekce velkých odběrů musí řídit dostupnou výrobou a spotřebou celé skupiny. Nejde o hotový návrh nových procent, ale o vysvětlení rozhodovací logiky na skutečných datech ENERKOM.</p>
+  <div class="allocation-vision-content">
+   <h3>1. Výchozí data konkrétního zdroje</h3>
+   <p>Jako příklad jsme vybrali <strong>FVE Antonínov (EANd 859182400409509710)</strong>. Pro ukázku jsou použity dostupné exporty za <strong>1.–5. prosince 2026</strong>: EDC výroba a spotřeba, MARFY sestava skupiny a MARFY přehled skutečného sdílení.</p>
+   <div class="allocation-vision-note"><strong>Za pět dní:</strong> EDC eviduje u zdroje výrobu 20,97 kWh. K tomuto zdroji je v prosincové sestavě připojeno 19 odběrných míst s celkovou spotřebou 3 172,46 kWh. MARFY v tomto období vykazuje mezi tímto zdrojem a jeho odběry skutečně sdílených 7,92 kWh.</div>
+   <p>To je důležitý kontext: dostupná výroba je proti součtu spotřeb malá. Neznamená to ale, že má být každý odběr automaticky omezen na stejnou část nebo že se největší odběry mají srazit na úroveň malých.</p>
+   <h3>2. Jak rozdílné jsou odběry v jedné skupině</h3>
+   <p>Následující tabulka ukazuje všech 19 odběrných míst připojených k Antonínovu. Spotřeby jsou celkové spotřeby EANo za uvedených pět dní, nikoli pouze spotřeba v okamžicích výroby této FVE. Sloupec sdílení naopak ukazuje skutečnou energii připsanou konkrétnímu propojení podle MARFY.</p>
+   <div class="alokace-table-wrap"><table class="alokace-detail-table">
+    <thead><tr><th>Odběrné místo</th><th>Priorita</th><th>Alokace</th><th>Spotřeba EDC (kWh)</th><th>Skutečné sdílení MARFY (kWh)</th></tr></thead>
+    <tbody>
+     <tr><td>Bedřichov_53</td><td>5</td><td>8 %</td><td>693,68</td><td>0,69</td></tr>
+     <tr><td>K Dubu_482</td><td>4</td><td>8 %</td><td>688,04</td><td>0,69</td></tr>
+     <tr><td>Hlavní č.e.24</td><td>4</td><td>10 %</td><td>570,92</td><td>1,01</td></tr>
+     <tr><td>Dlouhomostecká_1147</td><td>3</td><td>11 %</td><td>468,11</td><td>1,10</td></tr>
+     <tr><td>Palackého_27</td><td>3</td><td>11 %</td><td>149,27</td><td>1,10</td></tr>
+     <tr><td>Jabloňová_306</td><td>4</td><td>0,9 %</td><td>115,70</td><td>0,00</td></tr>
+     <tr><td>Družby_83</td><td>3</td><td>8 %</td><td>98,61</td><td>0,69</td></tr>
+     <tr><td>Pražského povstání 324</td><td>4</td><td>5 %</td><td>58,88</td><td>0,38</td></tr>
+     <tr><td>Jindřichov</td><td>5</td><td>5 %</td><td>53,63</td><td>0,38</td></tr>
+     <tr><td>Lučany_775</td><td>4</td><td>5 %</td><td>46,71</td><td>0,38</td></tr>
+     <tr><td>Vysoká PILAservis</td><td>5</td><td>4 %</td><td>41,33</td><td>0,23</td></tr>
+     <tr><td>Kokonínská_65</td><td>3</td><td>4 %</td><td>41,30</td><td>0,29</td></tr>
+     <tr><td>Palackého_29</td><td>2</td><td>3 %</td><td>37,41</td><td>0,12</td></tr>
+     <tr><td>Březnická_574</td><td>5</td><td>2 %</td><td>32,86</td><td>0,11</td></tr>
+     <tr><td>Maršovice_133</td><td>3</td><td>3 %</td><td>23,44</td><td>0,20</td></tr>
+     <tr><td>V.Hamry_614-Růžena</td><td>1</td><td>4 %</td><td>22,30</td><td>0,19</td></tr>
+     <tr><td>Okružní_6</td><td>2</td><td>3 %</td><td>15,56</td><td>0,19</td></tr>
+     <tr><td>V.Hamry_609-Vladimíra</td><td>1</td><td>2 %</td><td>7,82</td><td>0,08</td></tr>
+     <tr><td>Malá_460</td><td>3</td><td>3 %</td><td>6,89</td><td>0,09</td></tr>
+    </tbody>
+   </table></div>
+   <h3>3. Co z těchto čísel plyne pro ruční korekci</h3>
+   <p>Rozdíl mezi největšími a nejmenšími odběry je výrazný: Bedřichov a K Dubu mají každý téměř 700 kWh, zatímco Malá_460 má necelých 7 kWh. Kdybychom velké odběry bez ohledu na okolnosti srazili na úroveň malých nebo na pevnou hranici, mohli bychom omezit schopnost skupiny spotřebovat dostupnou výrobu.</p>
+   <p>Opačný extrém je ale také špatně. Pokud by největší odběry dostaly veškerou přednost jen podle své celkové spotřeby, malé odběry by mohly být dlouhodobě vytlačeny a nedostaly by ani přiměřenou příležitost. Proto se má ruční korekce použít jako <strong>proměnlivá regulační váha</strong>, nikoli jako pevný strop.</p>
+   <h3>4. Zimní a letní přístup</h3>
+   <ul>
+    <li><strong>Zima:</strong> když je výroby málo a spotřeby vysoké, velký odběr se může snížit jen mírně nad úroveň dalšího největšího odběru. Menší odběry tak dostanou prostor, ale velký odběr zůstane připraven využít energii, která po nich zbude.</li>
+    <li><strong>Léto:</strong> když je výroby hodně a spotřeby některých odběrů jsou nízké, velký odběr se omezuje méně nebo vůbec. Může využít přebytečnou výrobu, kterou malé odběry nedokážou spotřebovat.</li>
+   </ul>
+   <h3>5. Jaký je správný výsledek</h3>
+   <p>Nejde o rovnoměrné rozdělení procent ani o to, aby všichni dostali stejné množství kWh. Malé odběry mají dostat rozumnou příležitost pokrýt svou spotřebu; následně má zbývající výroba připadnout těm odběrům, které ji dokážou skutečně využít. Výpočet proto musí sledovat současně <strong>celkové skutečně sdílené kWh</strong>, nevyužitou výrobu a to, zda některý odběr není dlouhodobě vytlačován ostatními.</p>
+   <div class="allocation-vision-note"><strong>Omezení této ukázky:</strong> jde pouze o pět zimních dní s nízkou výrobou. Měsíční spotřeba odběrů zde není srovnatelná s výrobou v každém čtvrthodinovém intervalu. Z těchto součtů proto nelze určit konkrétní novou alokaci ani přesnou velikost ruční korekce. K tomu je nutné vyhodnotit zachovaná čtvrthodinová data EANd–EANo a souběh výroby se spotřebou.</div>
   </div>
  </section>
 </div>
@@ -728,12 +783,16 @@ function loadPeriod(){
 }
 function loadPeriods(){$('analysisStatus').textContent='Načítám dostupná provozní CSV MARFY a exporty EDC z GitHubu…';loadFileList(list=>{if(!list.ok||!Array.isArray(list.files)){$('analysisStatus').textContent='Seznam souborů se nepodařilo načíst: '+(list.error||'neznámá chyba');$('analysisTables').innerHTML='<div class="alokace-empty">Data se nepodařilo načíst.</div>';return}let actual=list.files.map(parseActualFile).filter(Boolean).sort((a,b)=>b.end-a.end),configs=list.files.map(parseConfigFile).filter(x=>x&&x.month>=1&&x.month<=12);if(!actual.length){$('analysisStatus').textContent='V DATA_WEB nejsou dostupná provozní CSV MARFY.';$('analysisTables').innerHTML='<div class="alokace-empty">Nebylo nalezeno žádné provozní CSV pro výpočet.</div>';return}const edcFor=(type,year,month)=>list.files.find(f=>f.type===type&&f.period===year+'-'+String(month).padStart(2,'0'))||null;let latest=actual[0],periods=[{key:'current',label:'Poslední dostupné období – '+latest.file.name.replace(/^.*_za_obdobi_/,'').replace(/\.csv$/i,'').replace(/_/g,' až ')+' (ORIENTAČNÍ)',actual:latest,config:configs.find(x=>x.group===latest.group&&x.year===latest.year&&x.month===latest.month)||null,edcConsumption:edcFor('edc_vyroba',latest.year,latest.month),current:true}];let closed=actual.filter(x=>x.full&&x.file.id!==latest.file.id).map(x=>{let cfg=configs.find(c=>c.group===x.group&&c.year===x.year&&c.month===x.month);return cfg?{key:'month-'+x.year+'-'+String(x.month).padStart(2,'0'),label:new Intl.DateTimeFormat('cs-CZ',{month:'long',year:'numeric'}).format(new Date(x.year,x.month-1,1))+' – kompletní období',actual:x,config:cfg,edcConsumption:edcFor('edc_vyroba',x.year,x.month),current:false}:null}).filter(Boolean);let seen=new Set();closed=closed.filter(p=>{if(seen.has(p.key))return false;seen.add(p.key);return true}).sort((a,b)=>b.actual.end-a.actual.end);analysisPeriods=periods.concat(closed);$('analysisPeriod').innerHTML=analysisPeriods.map(p=>'<option value="'+p.key+'">'+esc(p.label)+'</option>').join('');$('analysisStatus').textContent='Dostupné: 1 orientační období a '+closed.length+' kompletních měsíců.';loadPeriod()})}
 $('analysisPeriod').addEventListener('change',loadPeriod);
- const visionModal=$('allocationVisionModal'),visionDialog=visionModal.querySelector('.allocation-vision-dialog');
- function closeAllocationVision(){visionModal.classList.remove('open');$('allocationVisionOpen').setAttribute('aria-expanded','false')}
- $('allocationVisionOpen').addEventListener('click',()=>{visionModal.classList.add('open');$('allocationVisionOpen').setAttribute('aria-expanded','true');visionDialog.focus()});
- $('allocationVisionClose').addEventListener('click',closeAllocationVision);
- visionModal.addEventListener('click',e=>{if(e.target===visionModal)closeAllocationVision()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&visionModal.classList.contains('open'))closeAllocationVision()});
+ function bindAllocationHelp(openId,modalId,closeId){
+ const modal=$(modalId),dialog=modal.querySelector('.allocation-vision-dialog'),open=$(openId);
+ function close(){modal.classList.remove('open');open.setAttribute('aria-expanded','false')}
+ open.addEventListener('click',()=>{modal.classList.add('open');open.setAttribute('aria-expanded','true');dialog.focus()});
+ $(closeId).addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+}
+bindAllocationHelp('allocationVisionOpen','allocationVisionModal','allocationVisionClose');
+bindAllocationHelp('allocationExampleOpen','allocationExampleModal','allocationExampleClose');
 function toggleMenu(buttonId,popoverId){const b=$(buttonId),p=$(popoverId);if(!b||!p)return;b.addEventListener('click',()=>{let open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open))})}
 toggleMenu('headerDataButton','headerDataPopover');toggleMenu('headerMenuButton','headerMenuPopover');
 document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],['headerMenuButton','headerMenuPopover']].forEach(([b,p])=>{if(!e.target.closest('#'+b)&&!e.target.closest('#'+p)){$(p)?.classList.remove('open');$(b)?.setAttribute('aria-expanded','false')}})});
