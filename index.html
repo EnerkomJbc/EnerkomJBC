@@ -597,8 +597,8 @@
     <section class="map-section-heading" aria-labelledby="main-title">
         <div class="main-title-row" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
 <h1 id="main-title" style="margin:0">Interaktivní mapa sdílení energie</h1>
-<section id="allocation-deadline-alert" role="status" aria-live="polite" style="display:none;align-items:center;gap:8px;flex-wrap:nowrap;border:2px solid #a61b2b;border-left-width:7px;border-radius:8px;background:#fff7f7;padding:7px 10px;max-width:560px;flex:0 1 auto">
-<strong id="allocationAlertTitle" style="display:block;color:#9b1c2b;font-size:13px;white-space:nowrap"></strong>
+<section id="allocation-deadline-alert" role="status" aria-live="polite" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap;max-width:560px;flex:0 1 auto">
+<strong id="allocationAlertTitle" style="display:none;color:#9b1c2b;font-size:13px;white-space:nowrap"></strong>
 <a href="alokace.html" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#5b7f5c;color:#fff;text-decoration:none;border-radius:6px;padding:8px 11px;font-size:12px;font-weight:700">Alokace</a>
 <button type="button" id="allocationCalendarOpen" title="Otevřít kalendář InfoUPLOAD" aria-label="Otevřít kalendář InfoUPLOAD" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px solid #a9c2aa;border-radius:6px;background:#fff;color:#355b36;cursor:pointer;padding:6px">
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M7.5 13h3M13.5 13h3M7.5 17h3"/></svg>
@@ -609,11 +609,31 @@
  const key=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
  const verifiedDeadlines={'2027-01':'2026-12-16'};
  const deadlineText=verifiedDeadlines[key],box=document.getElementById('allocation-deadline-alert');
- if(!box||!deadlineText)return;
- const deadline=new Date(deadlineText+'T23:59:59');if(now>deadline)return;
+ const title=document.getElementById('allocationAlertTitle');
+ if(!box||!title)return;
+ let lastRun=null;
+ try{lastRun=JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1')||'null');}catch(error){}
+ const calculated=!!(lastRun&&lastRun.timestamp&&lastRun.targetMonth===key);
  const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
- const date=String(deadline.getDate()).padStart(2,'0')+'.'+String(deadline.getMonth()+1).padStart(2,'0');
- document.getElementById('allocationAlertTitle').textContent='Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!';
+ const date=deadlineText?String(new Date(deadlineText+'T12:00:00').getDate()).padStart(2,'0')+'.'+String(new Date(deadlineText+'T12:00:00').getMonth()+1).padStart(2,'0'):'';
+ if(!calculated&&deadlineText){
+  title.textContent='Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!';
+  title.style.display='block';
+  box.style.border='2px solid #a61b2b';
+  box.style.borderLeftWidth='7px';
+  box.style.borderRadius='8px';
+  box.style.background='#fff7f7';
+  box.style.padding='7px 10px';
+  box.title='Termín ověřen v kalendáři portálu EDC, připravte a zkontrolujte návrh alokací!';
+  box.setAttribute('aria-label',title.textContent+' Termín ověřen v kalendáři portálu EDC, připravte a zkontrolujte návrh alokací!');
+ }else{
+  title.style.display='none';
+  box.style.border='0';
+  box.style.background='transparent';
+  box.style.padding='0';
+  box.removeAttribute('title');
+  box.setAttribute('aria-label',calculated?'Návrh alokací pro '+month+' '+target.getFullYear()+' byl úspěšně přepočítán.':'Otevřít alokace nebo kalendář.');
+ }
  box.style.display='flex';
 })();</script>
         <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
