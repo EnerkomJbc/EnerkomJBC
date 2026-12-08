@@ -762,6 +762,31 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
  .allocation-calc-table .priority-share-inline,.allocation-calc-table .num{font-size:15px!important}
  .allocation-calc-table td:first-child{font-size:14px!important}
 }
+
+/* Verze 61 – viditelný sloupec sdílení a kompaktnější šířky */
+.allocation-calc-table col.col-place{width:19%!important}
+.allocation-calc-table col.col-priority{width:4%!important}
+.allocation-calc-table col.col-set{width:5%!important}
+.allocation-calc-table col.col-actual{width:5%!important}
+.allocation-calc-table col.col-shared{width:7%!important}
+.allocation-calc-table col.col-consumption{width:8%!important}
+.allocation-calc-table col.col-adjusted{width:18%!important}
+.allocation-calc-table col.col-approx{width:7%!important}
+.allocation-calc-table col.col-final-kwh{width:17%!important}
+.allocation-calc-table col.col-final-pct{width:10%!important}
+.allocation-calc-table thead th.fixed-data-head,
+.allocation-calc-table tbody td:nth-child(2),
+.allocation-calc-table tbody td:nth-child(3),
+.allocation-calc-table tbody td:nth-child(4),
+.allocation-calc-table tbody td:nth-child(5),
+.allocation-calc-table tbody td:nth-child(6){text-align:center!important}
+.allocation-calc-table .priority-adjust-cell{justify-content:center!important}
+.allocation-calc-table .priority-edit{flex:0 1 105px!important;width:105px!important;max-width:105px!important}
+.allocation-calc-table [data-final-kwh]{width:118px!important;max-width:118px!important;margin:0 auto!important}
+@media(max-width:1100px){
+ .allocation-calc-table .priority-edit{flex:0 1 82px!important;width:82px!important;max-width:82px!important}
+ .allocation-calc-table [data-final-kwh]{width:92px!important;max-width:92px!important}
+}
 </style>
 </head>
 <body>
