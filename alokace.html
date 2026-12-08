@@ -834,10 +834,28 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-calc-table thead tr:first-child th:nth-child(3){text-align:center!important}
 .allocation-calc-table .allocation-priority-cell,.allocation-calc-table .priority-adjust-cell{background:#f7faf6!important}
 .allocation-calc-table tfoot [data-adjusted-total]{white-space:nowrap}
+
+/* Verze 62 – kompaktní dvouřádková hlavička pracovní tabulky */
+.allocation-calc-table thead th{
+ box-sizing:border-box!important;
+ padding:4px 3px!important;
+ font-size:11px!important;
+ line-height:1.12!important;
+ vertical-align:middle!important;
+ white-space:normal!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ height:auto!important;
+ min-height:0!important;
+}
+.allocation-calc-table thead tr:first-child th{padding-top:4px!important;padding-bottom:4px!important;line-height:1.05!important}
+.allocation-calc-table thead tr:nth-child(2) th{padding-top:4px!important;padding-bottom:4px!important;line-height:1.1!important}
+.allocation-calc-table thead th[rowspan]{vertical-align:middle!important}
+@media(max-width:1100px){.allocation-calc-table thead th{padding:3px 2px!important;font-size:10px!important;line-height:1.08!important}}
 </style>
 </head>
 <body>
-<script src="shared-layout.js?v=61"></script>
+<script src="shared-layout.js?v=62"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -1005,7 +1023,7 @@ function dateFromDMY(s){let m=String(s).match(/^(\d{2})-(\d{2})-(\d{4})$/);retur
 function lastDay(y,m){return new Date(y,m,0).getDate()}
 function parseActualFile(file){let m=String(file.name||'').match(/^prehled_sdileni_skupiny_(sk-[A-Za-z0-9_-]+)_za_obdobi_(\d{2}-\d{2}-\d{4})_(\d{2}-\d{2}-\d{4})(?:\.csv)?$/i);if(!m)return null;let a=dateFromDMY(m[2]),b=dateFromDMY(m[3]);if(!a||!b||isNaN(a)||isNaN(b))return null;return{file,start:a,end:b,group:m[1],year:b.getFullYear(),month:b.getMonth()+1,full:a.getDate()===1&&a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()&&b.getDate()===lastDay(b.getFullYear(),b.getMonth()+1)}}
 function parseConfigFile(file){let m=String(file.name||'').match(/^sestava_skupiny_sdileni_(sk-[A-Za-z0-9_-]+)_(\d{4})-(\d{2})(?:\s*\(\d+\))?(?:\.csv)?$/i);return m?{file,group:m[1],year:+m[2],month:+m[3]}:null}
-function loadFileList(done){if(Array.isArray(DATA_FILES)){done({ok:true,files:DATA_FILES.map(file=>({...file,id:file.path||file.id}))});return}if(!dataManifestPromise)dataManifestPromise=fetch(DATA_MANIFEST_URL+'?v=61').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(m=>{if(!m||!Array.isArray(m.files))throw Error('Manifest neobsahuje seznam souborů.');DATA_FILES=m.files.filter(f=>f.status!=='old'&&f.name&&f.path).map(f=>({name:f.name,path:f.path,type:f.type,period:f.period,source:f.source}));return DATA_FILES});dataManifestPromise.then(files=>done({ok:true,files:files.map(f=>({...f,id:f.path}))})).catch(e=>done({ok:false,error:e.message}))}
+function loadFileList(done){if(Array.isArray(DATA_FILES)){done({ok:true,files:DATA_FILES.map(file=>({...file,id:file.path||file.id}))});return}if(!dataManifestPromise)dataManifestPromise=fetch(DATA_MANIFEST_URL+'?v=62').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(m=>{if(!m||!Array.isArray(m.files))throw Error('Manifest neobsahuje seznam souborů.');DATA_FILES=m.files.filter(f=>f.status!=='old'&&f.name&&f.path).map(f=>({name:f.name,path:f.path,type:f.type,period:f.period,source:f.source}));return DATA_FILES});dataManifestPromise.then(files=>done({ok:true,files:files.map(f=>({...f,id:f.path}))})).catch(e=>done({ok:false,error:e.message}))}
 function loadCSV(path,done){let f=(DATA_FILES||[]).find(x=>x.path===path);if(!f){done({ok:false,error:'Soubor není v seznamu DATA_WEB.'});return}fetch(DATA_BASE_URL+f.path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(content=>done({ok:true,content})).catch(e=>done({ok:false,error:e.message}))}
 function chooseCol(headers,test){return headers.find(test)||null}
 function buildAnalysis(actualText,configText,edcConsumptionText,period){
@@ -1119,22 +1137,31 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   return response.text();
  };
  const applyAllocationResult=(result)=>{
-  const byKey=new Map(result.values.map(v=>[v.source+'|'+v.ean,v]));
+  const keyOf=(source,ean)=>canonicalEAN(source)+'|'+canonicalEAN(ean);
+  const byKey=new Map((result.values||[]).map(v=>[keyOf(v.source,v.ean),v]));
+  let matched=0,expected=0;
   $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
-   const source=group.dataset.sourceEan||'',sourceProduction=Number(result.sourceProduction[source]||0);
+   const source=canonicalEAN(group.dataset.sourceEan||''),sourceProduction=Number(result.sourceProduction?.[source]||0);
    let totalKwh=0,totalPct=0,totalSimulated=0;
    group.querySelectorAll('[data-allocation-row]').forEach(row=>{
-    const v=byKey.get(source+'|'+(row.dataset.ean||''));if(!v)return;
+    expected++;
+    const v=byKey.get(keyOf(source,row.dataset.ean||''));
+    if(!v)return;
     const k=row.querySelector('[data-final-kwh]'),p=row.querySelector('[data-final-percent]');
+    if(!k||!p)throw Error('V tabulce chybí pole pro finální alokaci ('+String(row.dataset.ean||'').slice(-4)+').');
     k.disabled=false;p.disabled=false;k.value=Number(v.allocatedKwh).toFixed(2);p.value=Number(v.percent).toFixed(1);
     k.dataset.total=String(sourceProduction);p.dataset.total=String(sourceProduction);p.dataset.edited='';k.dataset.edited='';
     row.dataset.simulatedKwh=String(v.simulatedKwh);row.dataset.baselineSimulatedKwh=String(v.baselineSimulatedKwh);
-    totalKwh+=Number(v.allocatedKwh);totalPct+=Number(v.percent);totalSimulated+=Number(v.simulatedKwh);const sim=row.querySelector("[data-simulated-kwh]");if(sim)sim.textContent=allocationFmt(v.simulatedKwh);
+    totalKwh+=Number(v.allocatedKwh);totalPct+=Number(v.percent);totalSimulated+=Number(v.simulatedKwh);const sim=row.querySelector('[data-simulated-kwh]');if(sim)sim.textContent=allocationFmt(v.simulatedKwh);
+    matched++;
    });
    const kTotal=group.querySelector('[data-final-total]'),pTotal=group.querySelector('[data-rounded-total]');
    if(kTotal)kTotal.textContent=allocationFmt(totalKwh)+' kWh';
    if(pTotal)pTotal.textContent=allocationFmt(totalPct)+' %';const sTotal=group.querySelector('[data-simulated-total]');if(sTotal)sTotal.textContent=allocationFmt(totalSimulated)+' kWh';
   });
+  if(!expected||matched!==expected||matched!==(result.values||[]).length){
+   throw Error('Výsledek optimalizace se nepodařilo celý přiřadit do tabulky: vyplněno '+matched+' z '+expected+' řádků, výpočet vrátil '+((result.values||[]).length)+'. Finální návrh nebyl označen jako dokončený.');
+  }
   allocationOptimized=true;
  };
  const runAllocationOptimization=async()=>{
@@ -1164,7 +1191,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const validations=validationPeriods.map(p=>({period:p,config:cache['c:'+p],production:cache['p:'+p],sharing:cache['s:'+p]}));
    const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validations};
    updateAllocationProgress(18,'Spouštím ověřený model EDC','Simulace proběhne v odděleném výpočetním vlákně; stránka zůstane reagovat.');
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=61-opt-2');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=62-opt-1');
    allocationProgressWorker.onmessage=event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
