@@ -158,9 +158,15 @@ async function runOptimization(payload){
  if(!currentLinks.length)throw Error("Aktuální sestava MARFY neobsahuje žádné vazby.");
  const model=buildModel(currentLinks.map(x=>({source:x.source,consumer:x.consumer,priority:x.priority,percent:x.percent,name:x.name})));
  if(model.links.length!==currentLinks.length)throw Error("Počet platných vazeb aktuální sestavy se změnil.");
- postMessage({type:"progress",percent:18,status:"Ověřuji výpočetní model EDC",detail:"Kontrola listopadových dat proti skutečnému exportu sdílení."});
- const validation=validateModel(payload.validation.config,payload.validation.production,payload.validation.sharing,payload.validation.period);
- postMessage({type:"progress",percent:30,status:"Model EDC ověřen",detail:""+validation.pairs+" vazeb · "+validation.totalActual.toFixed(2)+" kWh · rozdíl "+validation.totalDiff.toFixed(2)+" kWh."});
+ const validationInputs=(payload.validations&&payload.validations.length)?payload.validations:[payload.validation];
+ const validationResults=[];
+ for(let vi=0;vi<validationInputs.length;vi++){
+  const v=validationInputs[vi];
+  const checked=validateModel(v.config,v.production,v.sharing,v.period);
+  validationResults.push(checked);
+  postMessage({type:"progress",percent:18+Math.round((vi+1)/validationInputs.length*12),status:"Ověřuji výpočetní model EDC",detail:checked.period+": "+checked.pairs+" vazeb · "+checked.totalActual.toFixed(2)+" kWh · rozdíl "+checked.totalDiff.toFixed(2)+" kWh."});
+ }
+ const validation=validationResults[validationResults.length-1];
  const profiles=[];
  for(let i=0;i<payload.history.length;i++){
   const item=payload.history[i];
@@ -243,7 +249,7 @@ async function runOptimization(payload){
  const sourceProduction={};model.sources.forEach((s,i)=>sourceProduction[s]=finalEval.sourceProduction[i]);
  const consumerFlags={};model.consumers.forEach((c,i)=>consumerFlags[c]=consumerBounds[i].kind);
  return {
-  targetMonth,algorithmVersion:"EDC-ITERACE-OPT-1.1",validation,
+  targetMonth,algorithmVersion:"EDC-ITERACE-OPT-1.2",validation,validations:validationResults,
   historical:weightSummary,baselineKwh:initial.score,optimizedKwh:finalEval.score,
   gainKwh:finalEval.score-initial.score,gainPercent:initial.score?((finalEval.score-initial.score)/initial.score*100):0,
   moves,evaluations,sources:model.sources.length,rows:model.links.length,values,sourceProduction,consumerFlags,
