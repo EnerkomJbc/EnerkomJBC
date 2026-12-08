@@ -466,6 +466,7 @@
         .upload-month-chip.complete { background:#e9f4e9; border-color:#a9d2aa; color:#285c31; box-shadow:0 0 0 1px rgba(61,145,75,.12),0 0 12px rgba(61,145,75,.28); }
         .upload-month-chip.partial { background:#fff4df; border-color:#f0d7a4; color:#8a5a13; }
         .upload-month-chip.missing { background:#f1f3f1; border-color:#e1e5e1; color:#788278; }
+        .upload-month-chip.allocation-due { background:#fff0f0; border-color:#d98a8a; color:#9b1c2b; box-shadow:0 0 0 1px rgba(166,27,43,.08); }
         .upload-month-chip svg { width:15px; height:15px; flex:0 0 auto; }
         .upload-month-chip .month-date { font-weight:700; }
         .upload-info-legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; color:#64748b; font-size:11px; }
@@ -619,19 +620,11 @@
  if(!calculated&&deadlineText){
   title.textContent='Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!';
   title.style.display='block';
-  box.style.border='2px solid #a61b2b';
-  box.style.borderLeftWidth='7px';
-  box.style.borderRadius='8px';
-  box.style.background='#fff7f7';
-  box.style.padding='7px 10px';
+  box.style.border='2px solid #a61b2b';box.style.borderLeftWidth='7px';box.style.borderRadius='8px';box.style.background='#fff7f7';box.style.padding='7px 10px';
   box.title='Termín ověřen v kalendáři portálu EDC, připravte a zkontrolujte návrh alokací!';
   box.setAttribute('aria-label',title.textContent+' Termín ověřen v kalendáři portálu EDC, připravte a zkontrolujte návrh alokací!');
  }else{
-  title.style.display='none';
-  box.style.border='0';
-  box.style.background='transparent';
-  box.style.padding='0';
-  box.removeAttribute('title');
+  title.style.display='none';box.style.border='0';box.style.background='transparent';box.style.padding='0';box.removeAttribute('title');
   box.setAttribute('aria-label',calculated?'Návrh alokací pro '+month+' '+target.getFullYear()+' byl úspěšně přepočítán.':'Otevřít alokace nebo kalendář.');
  }
  box.style.display='flex';
@@ -3136,32 +3129,28 @@ historyStatus.textContent = 'Načítám seznam období…';
         track.className = 'upload-info-calendar-track';
         let record = null;
         try { record = JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1') || 'null'); } catch (error) {}
-        if (!record) {
-            try {
-                const previousRuns = JSON.parse(localStorage.getItem('enerkom-alokace-runs-v61') || '[]');
-                const latest = Array.isArray(previousRuns) ? previousRuns[0] : null;
-                if (latest && latest.timestamp) {
-                    const previousDate = new Date(latest.timestamp);
-                    const inferredTarget = new Date(previousDate.getFullYear(), previousDate.getMonth() + 1, 1);
-                    record = { timestamp: latest.timestamp, targetMonth: inferredTarget.getFullYear() + '-' + String(inferredTarget.getMonth() + 1).padStart(2,'0'), period: latest.period || '' };
-                }
-            } catch (error) {}
-        }
-        if (!record || !record.timestamp || !record.targetMonth) {
-            track.appendChild(uploadInfoChip('Zatím nebyl zaznamenán úspěšný přepočet', 'missing'));
-        } else {
-            const runDate = new Date(record.timestamp);
-            const [year, month] = String(record.targetMonth).split('-').map(Number);
-            const targetStart = new Date(year, month - 1, 1);
-            const currentStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-            const expired = !Number.isFinite(runDate.getTime()) || !Number.isFinite(targetStart.getTime()) || targetStart < currentStart;
-            const state = expired ? 'partial' : 'complete';
-            const status = expired ? 'Propadlý' : 'Aktuální';
-            const when = Number.isFinite(runDate.getTime()) ? runDate.toLocaleString('cs-CZ', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : 'Neznámý čas';
-            const targetLabel = Number.isFinite(targetStart.getTime()) ? targetStart.toLocaleDateString('cs-CZ', {month:'long',year:'numeric'}) : String(record.targetMonth);
-            const chip = uploadInfoChip(status + ' · ' + when + ' · návrh pro ' + targetLabel, state, 'Poslední úspěšný přepočet alokací');
-            chip.setAttribute('aria-label', status + ', poslední úspěšný přepočet ' + when + ', cílové období ' + targetLabel);
+        const now = new Date();
+        const target = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        const targetKey = target.getFullYear() + '-' + String(target.getMonth() + 1).padStart(2,'0');
+        const verifiedDeadlines = {'2027-01':'2026-12-16'};
+        const deadlineText = verifiedDeadlines[targetKey];
+        const calculated = !!(record && record.timestamp && record.targetMonth === targetKey);
+        if (!calculated && deadlineText) {
+            const date = new Date(deadlineText + 'T12:00:00');
+            const dateLabel = String(date.getDate()).padStart(2,'0') + '.' + String(date.getMonth()+1).padStart(2,'0');
+            const monthLabel = target.toLocaleDateString('cs-CZ', {month:'long',year:'numeric'});
+            const chip = uploadInfoChip('Je potřeba dokončit · Alokace ' + monthLabel.toLocaleUpperCase('cs-CZ') + ', termín do ' + dateLabel + '!', 'allocation-due', 'Termín ověřen v kalendáři portálu EDC');
+            chip.setAttribute('aria-label', 'Je potřeba dokončit alokace pro ' + monthLabel + ', termín do ' + dateLabel);
             track.appendChild(chip);
+        } else if (calculated) {
+            const runDate = new Date(record.timestamp);
+            const when = Number.isFinite(runDate.getTime()) ? runDate.toLocaleString('cs-CZ', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : 'Neznámý čas';
+            const monthLabel = target.toLocaleDateString('cs-CZ', {month:'long',year:'numeric'});
+            const chip = uploadInfoChip('Aktuální · přepočteno ' + when + ' · návrh pro ' + monthLabel, 'complete', 'Poslední úspěšný přepočet alokací');
+            chip.setAttribute('aria-label', 'Aktuální, poslední úspěšný přepočet ' + when + ', cílové období ' + monthLabel);
+            track.appendChild(chip);
+        } else {
+            track.appendChild(uploadInfoChip('Termín alokací zatím není ověřen', 'missing'));
         }
         row.append(name, track);
         const existing = host.querySelector('[data-source-type="allocation-last-run"]');
