@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -190,8 +190,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-07T14:05:40.423Z",
-      "uploaded_at": "2026-12-07T14:05:40.423Z"
+      "last_confirmed_at": "2026-12-08T13:26:57.933Z",
+      "uploaded_at": "2026-12-08T13:26:57.933Z"
     },
     {
       "name": "prehled_sdileni_skupiny_sk-Janov_za_obdobi_01-01-2026_31-01-2026.csv",
@@ -273,6 +273,39 @@
       "group": "Palackeho",
       "period": "2026-01",
       "status": "current"
+    },
+    {
+      "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-07.csv",
+      "path": "DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-07.csv",
+      "source": "MARFY",
+      "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-07",
+      "status": "current",
+      "last_confirmed_at": "2026-12-08T13:26:57.276Z",
+      "uploaded_at": "2026-12-08T13:26:57.276Z"
+    },
+    {
+      "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-08.csv",
+      "path": "DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-08.csv",
+      "source": "MARFY",
+      "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-08",
+      "status": "current",
+      "last_confirmed_at": "2026-12-08T13:26:56.269Z",
+      "uploaded_at": "2026-12-08T13:26:56.269Z"
+    },
+    {
+      "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-09.csv",
+      "path": "DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-09.csv",
+      "source": "MARFY",
+      "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-09",
+      "status": "current",
+      "last_confirmed_at": "2026-12-08T13:26:55.221Z",
+      "uploaded_at": "2026-12-08T13:26:55.221Z"
     },
     {
       "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-10.csv",
