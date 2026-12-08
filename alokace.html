@@ -1014,9 +1014,15 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(missing){status.textContent='Přepočet zastaven: '+missing+' odběrných míst nemá dostupnou spotřebu EDC. Výsledek nebyl uložen.';return}
   groups.forEach(g=>recalcAllocationGroup(g,true));
   const rows=groups.flatMap(g=>[...g.querySelectorAll('[data-allocation-row]')].map(r=>({source:g.dataset.sourceEan||'',ean:r.dataset.ean||'',priority:numVal(r.querySelector('[data-priority-override]').value),approx:r.querySelector('[data-approx-percent]').textContent,kwh:numVal(r.querySelector('[data-final-kwh]').value),percent:numVal(r.querySelector('[data-final-percent]').value)})));
-  const now=new Date(),record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:$('analysisPeriod')?.value||'',sources:groups.length,rows:rows.length,values:rows};
-  try{const history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');history.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(history.slice(0,40)));status.textContent='Přepočet dokončen a uložen do historie: '+record.when+'. Zpracováno '+groups.length+' zdrojů a '+rows.length+' odběrných míst. Předchozí běhy zůstaly zachovány.';}
-  catch(e){status.textContent='Přepočet proběhl, ale historii se nepodařilo uložit v tomto prohlížeči: '+e.message;}
+  const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+1,1),targetMonth=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
+  const selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
+  const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:($('analysisPeriod')?.value||''),targetMonth,sources:groups.length,rows:rows.length,values:rows};
+  try{
+   const history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');history.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(history.slice(0,40)));
+   localStorage.setItem('enerkom-alokace-last-success-v1',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows}));
+   status.textContent='Přepočet dokončen a uložen do historie: '+record.when+'. Zpracováno '+groups.length+' zdrojů a '+rows.length+' odběrných míst. Předchozí běhy zůstaly zachovány.';
+  }
+  catch(e){status.textContent='Přepočet proběhl, ale uložení historie nebo posledního přepočtu se nezdařilo: '+e.message;}
   renderAllocationHistory();
  };
  $('allocationRecalculate')?.addEventListener('click',runAllocationPass);
