@@ -876,7 +876,7 @@ Ukázkový komentovaný příklad
 <script>
 const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
 const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
-let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[];
+let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
 function $(id){return document.getElementById(id)}
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');let lines=text.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];let delim=lines[0].includes(';')?';':',';function split(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(v);v=''}else v+=c}a.push(v);return a}let rawH=split(lines.shift()).map(x=>x.trim().replace(/^\uFEFF/,''));let seen={};let h=rawH.map(k=>{let n=seen[k]||0;seen[k]=n+1;return n?k+'.'+n:k});return lines.map(line=>{let a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -972,7 +972,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   catch(e){status.textContent='Přepočet proběhl, ale historii se nepodařilo uložit v tomto prohlížeči: '+e.message;}
   renderAllocationHistory();
  };
- $('allocationRecalculate').addEventListener('click',runAllocationPass);
+ $('allocationRecalculate')?.addEventListener('click',runAllocationPass);
  renderAllocationHistory();
  $('proposalTables').addEventListener('click',e=>{const btn=e.target.closest('#allocationFullWidth');if(!btn)return;const wide=document.body.classList.toggle('allocation-page-wide');btn.setAttribute('aria-pressed',String(wide));btn.textContent=wide?'↙ Vrátit běžnou šířku':'⛶ Roztáhnout tabulku na celou šířku stránky'});
  $('proposalTables').oninput=e=>{
@@ -983,10 +983,10 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-final-total]').textContent=allocationFmt([...group.querySelectorAll('[data-final-kwh]')].reduce((a,x)=>a+numVal(x.value),0))+' kWh';
   group.querySelector('[data-rounded-total]').textContent=[...group.querySelectorAll('[data-final-percent]')].reduce((a,x)=>a+Math.round(numVal(x.value)),0)+' %';
  };
- $('allocationPriorityRate').addEventListener('input',e=>{
+ $('allocationPriorityRate')?.addEventListener('input',e=>{
   const rate=Math.min(50,Math.max(0,numVal(e.target.value)))/100;
   $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
-   group.querySelectorAll('[data-allocation-row]').forEach(row=>{const priority=numVal(row.children[1].textContent),base=numVal(row.children[4].textContent),field=row.querySelector('[data-priority-value]');if(!field.disabled){field.value=(base*Math.pow(1-rate,Math.max(0,priority-1))).toFixed(2)}});
+   group.querySelectorAll('[data-allocation-row]').forEach(row=>{const priority=numVal(row.children[1].textContent),base=numVal(row.children[5].textContent),field=row.querySelector('[data-priority-value]');if(!field.disabled){field.value=(base*Math.pow(1-rate,Math.max(0,priority-1))).toFixed(2)}});
    recalcAllocationGroup(group,true);
   });
  });
@@ -997,16 +997,17 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
 
 }
 function loadPeriod(){
+ const requestId=++periodLoadSequence;
  let p=analysisPeriods.find(x=>x.key===$('analysisPeriod').value)||analysisPeriods[0];if(!p)return;
  $('analysisStatus').textContent='Načítám data MARFY a EDC pro vybrané období…';$('proposalTables').innerHTML='<div class="alokace-empty">Načítám výchozí data a pracovní návrh…</div>';
  if(!p.config){$('analysisStatus').textContent='Pro toto období není dostupná odpovídající měsíční sestava MARFY.';$('proposalTables').innerHTML='<div class="alokace-empty">Chybí měsíční sestava MARFY.</div>';return}
  let a=null,c=null,e=null,failed=false,edcDone=false;
- const done=()=>{if(failed||a===null||c===null||!edcDone)return;try{buildAnalysis(a,c,e,p)}catch(err){$('analysisStatus').textContent='Chyba zpracování: '+err.message;$('proposalTables').innerHTML='<div class="alokace-empty">'+esc(err.message)+'</div>'}};
- loadCSV(p.actual.file.id,d=>{if(!d.ok){failed=true;$('analysisStatus').textContent='Provozní CSV MARFY se nepodařilo načíst: '+d.error;return}a=d.content;done()});
- loadCSV(p.config.file.id,d=>{if(!d.ok){failed=true;$('analysisStatus').textContent='Sestavu MARFY se nepodařilo načíst: '+d.error;return}c=d.content;done()});
- if(p.edcConsumption){loadCSV(p.edcConsumption.path,d=>{if(!d.ok){edcDone=true;$('analysisStatus').textContent='EDC spotřeba není dostupná; v detailu bude uvedeno −.';done();return}e=d.content;edcDone=true;done()})}else{edcDone=true;done()}
+ const done=()=>{if(requestId!==periodLoadSequence||failed||a===null||c===null||!edcDone)return;try{buildAnalysis(a,c,e,p)}catch(err){$('analysisStatus').textContent='Chyba zpracování: '+err.message;$('proposalTables').innerHTML='<div class="alokace-empty">'+esc(err.message)+'</div>'}};
+ loadCSV(p.actual.file.id,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='Provozní CSV MARFY se nepodařilo načíst: '+d.error;return}a=d.content;done()});
+ loadCSV(p.config.file.id,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='Sestavu MARFY se nepodařilo načíst: '+d.error;return}c=d.content;done()});
+ if(p.edcConsumption){loadCSV(p.edcConsumption.path,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){edcDone=true;$('analysisStatus').textContent='EDC spotřeba není dostupná; v detailu bude uvedeno −.';done();return}e=d.content;edcDone=true;done()})}else{edcDone=true;done()}
 }
-function loadPeriods(){$('analysisStatus').textContent='Načítám dostupná provozní CSV MARFY a exporty EDC z GitHubu…';loadFileList(list=>{if(!list.ok||!Array.isArray(list.files)){$('analysisStatus').textContent='Seznam souborů se nepodařilo načíst: '+(list.error||'neznámá chyba');$('proposalTables').innerHTML='<div class="alokace-empty">Data se nepodařilo načíst.</div>';return}let actual=list.files.map(parseActualFile).filter(Boolean).sort((a,b)=>b.end-a.end),configs=list.files.map(parseConfigFile).filter(x=>x&&x.month>=1&&x.month<=12);if(!actual.length){$('analysisStatus').textContent='V DATA_WEB nejsou dostupná provozní CSV MARFY.';$('proposalTables').innerHTML='<div class="alokace-empty">Nebylo nalezeno žádné provozní CSV pro výpočet.</div>';return}const edcFor=(type,year,month)=>list.files.find(f=>f.type===type&&f.period===year+'-'+String(month).padStart(2,'0'))||null;let latest=actual.find(x=>!x.full)||actual[0],hasIncomplete=!latest.full,periods=[{key:'current',label:(hasIncomplete?'Poslední dostupné neukončené období – ':'Poslední dostupné uzavřené období – ')+latest.file.name.replace(/^.*_za_obdobi_/,'').replace(/\.csv$/i,'').replace(/_/g,' až ')+(hasIncomplete?' (PRŮBĚŽNÉ)':' (UZAVŘENÉ)'),actual:latest,config:configs.find(x=>x.group===latest.group&&x.year===latest.year&&x.month===latest.month)||null,edcConsumption:edcFor('edc_vyroba',latest.year,latest.month),current:hasIncomplete}];let closed=actual.filter(x=>x.full&&(!hasIncomplete?x.file.id!==latest.file.id:true)).map(x=>{let cfg=configs.find(c=>c.group===x.group&&c.year===x.year&&c.month===x.month);return cfg?{key:'month-'+x.year+'-'+String(x.month).padStart(2,'0'),label:new Intl.DateTimeFormat('cs-CZ',{month:'long',year:'numeric'}).format(new Date(x.year,x.month-1,1))+' – kompletní období',actual:x,config:cfg,edcConsumption:edcFor('edc_vyroba',x.year,x.month),current:false}:null}).filter(Boolean);let seen=new Set();closed=closed.filter(p=>{if(seen.has(p.key))return false;seen.add(p.key);return true}).sort((a,b)=>b.actual.end-a.actual.end);analysisPeriods=periods.concat(closed);$('analysisPeriod').innerHTML=analysisPeriods.map(p=>'<option value="'+p.key+'">'+esc(p.label)+'</option>').join('');$('analysisStatus').textContent='Dostupná období: '+(hasIncomplete?'1 neukončené a ':'žádné neukončené; ')+closed.length+' uzavřených.';loadPeriod()})}
+function loadPeriods(){$('analysisStatus').textContent='Načítám dostupná provozní CSV MARFY a exporty EDC z GitHubu…';loadFileList(list=>{if(!list.ok||!Array.isArray(list.files)){$('analysisStatus').textContent='Seznam souborů se nepodařilo načíst: '+(list.error||'neznámá chyba');$('proposalTables').innerHTML='<div class="alokace-empty">Data se nepodařilo načíst.</div>';return}let actual=list.files.map(parseActualFile).filter(Boolean).sort((a,b)=>b.end-a.end),configs=list.files.map(parseConfigFile).filter(x=>x&&x.month>=1&&x.month<=12);if(!actual.length){$('analysisStatus').textContent='V DATA_WEB nejsou dostupná provozní CSV MARFY.';$('proposalTables').innerHTML='<div class="alokace-empty">Nebylo nalezeno žádné provozní CSV pro výpočet.</div>';return}const edcFor=(type,year,month)=>list.files.find(f=>f.type===type&&f.period===year+'-'+String(month).padStart(2,'0'))||null;let latest=actual.find(x=>!x.full)||actual[0],hasIncomplete=!latest.full,periods=[{key:'current',label:(hasIncomplete?'Poslední dostupné neukončené období – ':'Poslední dostupné uzavřené období – ')+latest.file.name.replace(/^.*_za_obdobi_/,'').replace(/\.csv$/i,'').replace(/_/g,' až ')+(hasIncomplete?' (PRŮBĚŽNÉ)':' (UZAVŘENÉ)'),actual:latest,config:configs.find(x=>x.group===latest.group&&x.year===latest.year&&x.month===latest.month)||null,edcConsumption:edcFor('edc_vyroba',latest.year,latest.month),current:hasIncomplete}];let closed=actual.filter(x=>x.full&&(!hasIncomplete?x.file.id!==latest.file.id:true)).map(x=>{let cfg=configs.find(c=>c.group===x.group&&c.year===x.year&&c.month===x.month);return cfg?{key:'month-'+x.year+'-'+String(x.month).padStart(2,'0'),label:new Intl.DateTimeFormat('cs-CZ',{month:'long',year:'numeric'}).format(new Date(x.year,x.month-1,1))+' – kompletní období',actual:x,config:cfg,edcConsumption:edcFor('edc_vyroba',x.year,x.month),current:false}:null}).filter(Boolean);let seen=new Set();closed=closed.filter(p=>{if(seen.has(p.key))return false;seen.add(p.key);return true}).sort((a,b)=>b.actual.end-a.actual.end);analysisPeriods=periods.concat(closed);$('analysisPeriod').innerHTML=analysisPeriods.map(p=>'<option value="'+p.key+'">'+esc(p.label)+'</option>').join('');$('analysisPeriod').value=analysisPeriods[0].key;$('analysisStatus').textContent='Dostupná období: '+(hasIncomplete?'1 neukončené a ':'žádné neukončené; ')+closed.length+' uzavřených.';loadPeriod()})}
 $('analysisPeriod').addEventListener('change',loadPeriod);
  function bindAllocationHelp(openId,modalId,closeId){
  const modal=$(modalId),dialog=modal.querySelector('.allocation-vision-dialog'),open=$(openId);
