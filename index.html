@@ -613,7 +613,7 @@
  const title=document.getElementById('allocationAlertTitle');
  if(!box||!title)return;
  let lastRun=null;
- try{lastRun=JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1')||'null');}catch(error){}
+ try{lastRun=JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v2')||'null');}catch(error){}
  const calculated=!!(lastRun&&lastRun.timestamp&&lastRun.targetMonth===key);
  const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
  const date=deadlineText?String(new Date(deadlineText+'T12:00:00').getDate()).padStart(2,'0')+'.'+String(new Date(deadlineText+'T12:00:00').getMonth()+1).padStart(2,'0'):'';
@@ -3130,7 +3130,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         const track = document.createElement('div');
         track.className = 'upload-info-calendar-track';
         let record = null;
-        try { record = JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1') || 'null'); } catch (error) {}
+        try { record = JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v2') || 'null'); } catch (error) {}
         const now = new Date();
         const target = new Date(now.getFullYear(), now.getMonth() + 1, 1);
         const targetKey = target.getFullYear() + '-' + String(target.getMonth() + 1).padStart(2,'0');
