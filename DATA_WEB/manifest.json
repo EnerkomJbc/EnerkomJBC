@@ -226,7 +226,9 @@
       "type": "marfy_prehled",
       "group": "EnerkomJBC_01",
       "period": "2026-10",
-      "status": "current"
+      "status": "current",
+      "last_confirmed_at": "2026-12-08T13:58:49.248Z",
+      "uploaded_at": "2026-12-08T13:58:49.248Z"
     },
     {
       "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-11-2026_30-11-2026.csv",
