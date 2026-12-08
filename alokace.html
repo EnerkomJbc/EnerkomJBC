@@ -117,7 +117,32 @@
         .alokace-work-section .alokace-table th,.alokace-work-section .alokace-table td{font-size:12px}
         .alokace-work-section .alokace-table td:nth-child(1),.alokace-work-section .alokace-table td:nth-child(2){min-width:150px}
         @media(max-width:700px){.alokace-work-section{margin-top:22px;padding-top:17px}.alokace-work-section h3{font-size:17px}}
-        .cleanup-modal { display:none; position:fixed; inset:0; z-index:6000; background:rgba(15,23,42,.58); align-items:center; justify-content:center; padding:16px; }
+        
+/* Samostatné okno skutečné optimalizace alokací */
+.allocation-progress-modal{display:none;position:fixed;inset:0;z-index:7000;background:rgba(15,23,42,.62);align-items:center;justify-content:center;padding:18px}
+.allocation-progress-modal.open{display:flex}
+.allocation-progress-dialog{width:min(590px,100%);background:#fff;border-radius:13px;box-shadow:0 20px 60px rgba(0,0,0,.32);overflow:hidden}
+.allocation-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px;background:#f2f7f2;border-bottom:1px solid #dce8dc;color:#294d2c;font-weight:800}
+.allocation-progress-head button{border:0;border-radius:6px;padding:5px 10px;background:#e1ebe1;color:#294d2c;font-size:19px;cursor:pointer}
+.allocation-progress-body{padding:22px}
+.allocation-progress-state{display:flex;align-items:center;gap:13px;min-height:44px;margin-bottom:17px}
+.allocation-progress-spinner{width:30px;height:30px;flex:0 0 30px;border:4px solid #dce9dc;border-top-color:#4f8a55;border-right-color:#4f8a55;border-radius:50%;animation:allocation-spin .8s linear infinite}
+@keyframes allocation-spin{to{transform:rotate(360deg)}}
+.allocation-progress-check{display:none;width:31px;height:31px;flex:0 0 31px;border-radius:50%;background:#e5f4e7;color:#28753a;font-size:22px;font-weight:900;line-height:31px;text-align:center}
+.allocation-progress-error{display:none;width:31px;height:31px;flex:0 0 31px;border-radius:50%;background:#fff0f0;color:#a32626;font-size:21px;font-weight:900;line-height:31px;text-align:center}
+.allocation-progress-status{font-size:15px;font-weight:800;color:#294d2c}
+.allocation-progress-detail{margin-top:3px;color:#64748b;font-size:12px;line-height:1.45}
+.allocation-progress-track{height:11px;overflow:hidden;border-radius:99px;background:#e8efe8}
+.allocation-progress-fill{height:100%;width:0;background:#5b9b61;border-radius:99px;transition:width .18s ease}
+.allocation-progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:#64748b;font-size:12px}
+.allocation-progress-percent{font-weight:800;color:#355b36;font-variant-numeric:tabular-nums}
+.allocation-progress-result{margin-top:17px;padding:12px 14px;border:1px solid #e0e9e0;border-radius:8px;background:#fafcfa;color:#425344;font-size:13px;line-height:1.55;display:none}
+.allocation-progress-result strong{color:#294d2c}
+.allocation-progress-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.allocation-progress-actions button{border:0;border-radius:6px;padding:9px 16px;background:#5b7f5c;color:#fff;font-weight:700;cursor:pointer}
+.allocation-progress-actions button:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){.allocation-progress-body{padding:17px}.allocation-progress-head{padding:13px 15px}}
+.cleanup-modal { display:none; position:fixed; inset:0; z-index:6000; background:rgba(15,23,42,.58); align-items:center; justify-content:center; padding:16px; }
         .cleanup-modal.open { display:flex; }
         .cleanup-dialog { width:min(760px,100%); height:min(680px,90vh); background:#fff; border-radius:12px; box-shadow:0 18px 55px rgba(0,0,0,.3); display:flex; flex-direction:column; overflow:hidden; }
         .cleanup-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; background:#f4f8f4; color:#294d2c; font-weight:700; }
@@ -832,6 +857,18 @@ Ukázkový komentovaný příklad
 </section>
 </main>
 
+<div class="allocation-progress-modal" id="allocationProgressModal" role="presentation" aria-hidden="true">
+ <section class="allocation-progress-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationProgressTitle">
+  <div class="allocation-progress-head"><span id="allocationProgressTitle">Optimalizace nových alokací</span><button type="button" id="allocationProgressX" aria-label="Zavřít" disabled>×</button></div>
+  <div class="allocation-progress-body">
+   <div class="allocation-progress-state"><span class="allocation-progress-spinner" id="allocationProgressSpinner"></span><span class="allocation-progress-check" id="allocationProgressCheck">✓</span><span class="allocation-progress-error" id="allocationProgressErrorIcon">!</span><div><div class="allocation-progress-status" id="allocationProgressStatus">Připravuji výpočet…</div><div class="allocation-progress-detail" id="allocationProgressDetail">Kontroluji dostupná data.</div></div></div>
+   <div class="allocation-progress-track"><div class="allocation-progress-fill" id="allocationProgressFill"></div></div>
+   <div class="allocation-progress-meta"><span>Průběh výpočtu</span><strong class="allocation-progress-percent" id="allocationProgressPercent">0 %</strong></div>
+   <div class="allocation-progress-result" id="allocationProgressResult"></div>
+   <div class="allocation-progress-actions"><button type="button" id="allocationProgressClose" disabled>Zavřít</button></div>
+  </div>
+ </section>
+</div>
 <div class="allocation-vision-modal" id="allocationVisionModal" role="presentation">
  <section class="allocation-vision-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationVisionTitle" tabindex="-1">
   <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Popis a princip výpočtu</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
@@ -939,6 +976,7 @@ Ukázkový komentovaný příklad
 const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
 const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
 let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
+let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
 function $(id){return document.getElementById(id)}
 function renderAllocationDeadlineAlert(){
  const box=$('allocationPageDeadlineAlert');if(!box)return;
@@ -971,6 +1009,7 @@ function loadFileList(done){if(Array.isArray(DATA_FILES)){done({ok:true,files:DA
 function loadCSV(path,done){let f=(DATA_FILES||[]).find(x=>x.path===path);if(!f){done({ok:false,error:'Soubor není v seznamu DATA_WEB.'});return}fetch(DATA_BASE_URL+f.path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(content=>done({ok:true,content})).catch(e=>done({ok:false,error:e.message}))}
 function chooseCol(headers,test){return headers.find(test)||null}
 function buildAnalysis(actualText,configText,edcConsumptionText,period){
+ allocationCurrentConfig=[];allocationCurrentPeriod='';allocationOptimized=false;
  const actualRows=parseCSV(actualText),cfgRows=parseCSV(configText),edcRows=parseCSV(edcConsumptionText||'');
  if(!actualRows.length||!cfgRows.length)throw Error('Některý z MARFY CSV souborů neobsahuje data.');
  const ah=Object.keys(actualRows[0]),sourceCol=chooseCol(ah,h=>normHeader(h)==='eand'),consumerCol=chooseCol(ah,h=>normHeader(h)==='eano'),energyCol=chooseCol(ah,h=>normHeader(h).includes('mnozstvisdileneenergie')||/kwh/.test(normHeader(h)));
@@ -978,7 +1017,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const sharedPair=new Map(),sourceNames=new Map(),consumerNames=new Map();
  actualRows.forEach(r=>{const se=canonicalEAN(r[sourceCol]),ce=canonicalEAN(r[consumerCol]),k=numVal(r[energyCol]);if(se&&ce){const key=se+'|'+ce;sharedPair.set(key,(sharedPair.get(key)||0)+k);if(!sourceNames.has(se))sourceNames.set(se,String(r[sourceCol]||'').replace(/\s*\([^)]*EANd[^)]*\)/i,'').trim());if(!consumerNames.has(ce))consumerNames.set(ce,String(r[consumerCol]||'').replace(/\s*\([^)]*\d{18}[^)]*\)/,'').trim())}});
  const ch=Object.keys(cfgRows[0]),consumerEAN=chooseCol(ch,h=>normHeader(h)==='ean'),eanSource=chooseCol(ch,h=>normHeader(h)==='ean1'),consumerAlias=chooseCol(ch,h=>normHeader(h)==='alias'),sourceAlias=chooseCol(ch,h=>normHeader(h)==='alias1'),priority=chooseCol(ch,h=>normHeader(h)==='priorita'),setPct=chooseCol(ch,h=>normHeader(h)==='procentosdileni'),actualPct=chooseCol(ch,h=>normHeader(h)==='skutecnesdileni');
- if(!consumerEAN||!eanSource||!actualPct)throw Error('V sestavě MARFY chybí EAN odběru, EAN zdroje nebo Skutečné sdílení.');
+ if(!consumerEAN||!eanSource||!actualPct||!setPct||!priority)throw Error('V sestavě MARFY chybí EAN odběru, EAN zdroje, priorita, Procento sdílení nebo Skutečné sdílení.');
+ if(period.current){allocationCurrentPeriod=period.actual.year+'-'+String(period.actual.month).padStart(2,'0');allocationCurrentConfig=cfgRows.map(r=>({consumer:canonicalEAN(r[consumerEAN]),source:canonicalEAN(r[eanSource]),priority:Math.max(1,Math.min(5,Math.round(numVal(r[priority])))),percent:Math.max(0,numVal(r[setPct])),name:String((consumerAlias&&r[consumerAlias])||'')})).filter(x=>x.consumer&&x.source)}
  const consumption=new Map();
  if(edcRows.length){const headers=Object.keys(edcRows[0]);headers.forEach(h=>{const m=h.match(/^IN-(\d{18})-O$/i);if(!m)return;let total=0;edcRows.forEach(r=>total+=Math.abs(numVal(r[h])));consumption.set(m[1],total)})}
  const bySource=new Map();
@@ -1009,12 +1049,12 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const adjustedBaseTotal=adjustedValues.reduce((a,v)=>a+(v===null?0:v),0);
   const detailRows=links.map((x,index)=>{
    const label=(x.name||'Odběrné místo'),adjusted=adjustedValues[index],share=adjusted===null||!adjustedBaseTotal?'':(adjusted/adjustedBaseTotal*100).toFixed(2);
-   return '<tr data-allocation-row data-ean="'+esc(x.ean)+'"><td title="'+esc(x.ean)+'">'+esc(label)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.shared===null?'−':fmt(x.shared))+'</td><td class="num">'+(x.consumption===null?'−':fmt(x.consumption))+'</td><td class="allocation-priority-cell"><input class="allocation-edit allocation-priority-override" type="number" min="1" max="5" step="1" data-priority-override value="'+(Number.isFinite(numVal(x.priority))?Math.max(1,Math.round(numVal(x.priority))):1)+'" '+(x.consumption===null?'disabled':'')+' aria-label="Priorita použitá v návrhu pro '+esc(label)+'"></td><td class="priority-adjust-cell"><input class="allocation-edit priority-edit" type="number" min="0" step="0.01" data-priority-value value="'+(adjusted===null?'':adjusted.toFixed(2))+'" '+(adjusted===null?'disabled':'')+' aria-label="Upravená spotřeba po prioritě v kWh pro '+esc(label)+'"><span class="priority-share-inline"><span data-priority-percent>'+share+'</span> %</span></td><td class="num"><span data-approx-percent>−</span></td><td class="allocation-field-cell final-kwh-cell"><input class="allocation-edit final-kwh-edit" type="number" min="0" step="0.01" data-final-kwh disabled aria-label="Finální dopočet spotřeby v kWh pro '+esc(label)+'"></td><td class="allocation-field-cell final-percent-cell"><input class="allocation-edit final-percent-edit" type="number" min="0" max="100" step="1" data-final-percent disabled aria-label="Návrh alokace v procentech pro '+esc(label)+'"></td></tr>';
+   return '<tr data-allocation-row data-ean="'+esc(x.ean)+'"><td title="'+esc(x.ean)+'">'+esc(label)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.shared===null?'−':fmt(x.shared))+'</td><td class="num">'+(x.consumption===null?'−':fmt(x.consumption))+'</td><td class="allocation-priority-cell"><input class="allocation-edit allocation-priority-override" type="number" min="1" max="5" step="1" data-priority-override value="'+(Number.isFinite(numVal(x.priority))?Math.max(1,Math.round(numVal(x.priority))):1)+'" '+(x.consumption===null?'disabled':'')+' aria-label="Priorita použitá v návrhu pro '+esc(label)+'"></td><td class="priority-adjust-cell"><input class="allocation-edit priority-edit" type="number" min="0" step="0.01" data-priority-value value="'+(adjusted===null?'':adjusted.toFixed(2))+'" '+(adjusted===null?'disabled':'')+' aria-label="Upravená spotřeba po prioritě v kWh pro '+esc(label)+'"><span class="priority-share-inline"><span data-priority-percent>'+share+'</span> %</span></td><td class="num"><span data-approx-percent>−</span></td><td class="allocation-field-cell final-kwh-cell"><input class="allocation-edit final-kwh-edit" type="number" min="0" step="0.01" data-final-kwh disabled aria-label="Alokovaná výroba v kWh pro '+esc(label)+'"></td><td class="allocation-field-cell final-percent-cell"><input class="allocation-edit final-percent-edit" type="number" min="0.01" max="100" step="0.1" data-final-percent disabled aria-label="Návrh alokace v procentech pro '+esc(label)+'"></td></tr>';
   }).join('');
   const missing=links.filter(x=>x.consumption===null).length;
-  return '<tr class="alokace-source-row"><td>'+esc(source.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-proposal-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(source.name)+'</button></td><td class="num">'+links.length+'</td><td class="num">'+sumCell(setPctSum,' %')+'</td><td class="num">'+sumCell(actualPctSum,' %')+'</td><td class="num">'+(totalActual===null?'chybí '+missing+' spotřeb':fmt(totalActual)+' kWh')+'</td></tr><tr class="alokace-detail-row" data-proposal-detail="'+i+'" hidden><td colspan="6"><div class="alokace-detail-wrap"><div class="alokace-detail-title">Pracovní návrh pro tento zdroj · '+esc(source.name)+'</div><div class="allocation-calc-group" data-allocation-group data-source-ean="'+esc(source.ean)+'"><div class="allocation-table-wrap"><table class="alokace-detail-table allocation-calc-table"><colgroup><col class="col-place"><col class="col-priority"><col class="col-set"><col class="col-actual"><col class="col-shared"><col class="col-consumption"><col class="col-priority-edit"><col class="col-adjusted"><col class="col-approx"><col class="col-final-kwh"><col class="col-final-pct"></colgroup><thead><tr><th rowspan="2">Odběrné místo</th><th colspan="5" class="fixed-data-head">Výchozí data MARFY / EDC</th><th colspan="2">PRIORITA</th><th>APROXIMACE</th><th colspan="2">FINÁLNÍ NÁVRH</th></tr><tr><th class="fixed-data-head">Priorita</th><th class="fixed-data-head">Nastavené %</th><th class="fixed-data-head">Skutečné %</th><th class="fixed-data-head">Sdíleno (kWh)</th><th class="fixed-data-head">Spotřeba (kWh)</th><th>Priorita návrhu</th><th>Upravená spotřeba (kWh) · Podíl</th><th>Vypočtené %</th><th>Spotřeba (kWh)</th><th>Alokace (%)</th></tr></thead><tbody>'+detailRows+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="4">Součet / kontrola</td><td class="num">'+sumCell(sharedSum)+'</td><td class="num">'+(totalActual===null?'−':fmt(totalActual))+'</td><td class="num"></td><td class="num"><span data-adjusted-total>−</span></td><td class="num"><span data-approx-total>100,00 %</span></td><td class="num"><span data-final-total>−</span></td><td class="num"><span data-rounded-total>100 %</span></td></tr></tfoot></table></div><p class="allocation-edit-hint">V oddílu PRIORITA můžeš změnit prioritu návrhu (1 až 5); výchozí hodnota se přebírá z MARFY. Vedle ní můžeš upravit spotřebu v kWh. Změna priority přepočítá upravenou spotřebu podle nastavené korekce. Upravenou spotřebu lze dále ručně doladit; její podíl se zobrazuje vedle hodnoty a součet zůstává 100 %. V posledních dvou sloupcích můžeš změnit finální procento nebo kWh; druhá hodnota se přepočítá. Výchozí data MARFY / EDC jsou zeleně odlišena a nelze je měnit. Úpravy se týkají pouze tohoto pracovního návrhu.</p></div></div></td></tr>';
+  return '<tr class="alokace-source-row"><td>'+esc(source.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-proposal-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(source.name)+'</button></td><td class="num">'+links.length+'</td><td class="num">'+sumCell(setPctSum,' %')+'</td><td class="num">'+sumCell(actualPctSum,' %')+'</td><td class="num">'+(totalActual===null?'chybí '+missing+' spotřeb':fmt(totalActual)+' kWh')+'</td></tr><tr class="alokace-detail-row" data-proposal-detail="'+i+'" hidden><td colspan="6"><div class="alokace-detail-wrap"><div class="alokace-detail-title">Pracovní návrh pro tento zdroj · '+esc(source.name)+'</div><div class="allocation-calc-group" data-allocation-group data-source-ean="'+esc(source.ean)+'"><div class="allocation-table-wrap"><table class="alokace-detail-table allocation-calc-table"><colgroup><col class="col-place"><col class="col-priority"><col class="col-set"><col class="col-actual"><col class="col-shared"><col class="col-consumption"><col class="col-priority-edit"><col class="col-adjusted"><col class="col-approx"><col class="col-final-kwh"><col class="col-final-pct"></colgroup><thead><tr><th rowspan="2">Odběrné místo</th><th colspan="5" class="fixed-data-head">Výchozí data MARFY / EDC</th><th colspan="2">PRIORITA</th><th>APROXIMACE</th><th colspan="2">FINÁLNÍ NÁVRH</th></tr><tr><th class="fixed-data-head">Priorita</th><th class="fixed-data-head">Nastavené %</th><th class="fixed-data-head">Skutečné %</th><th class="fixed-data-head">Sdíleno (kWh)</th><th class="fixed-data-head">Spotřeba (kWh)</th><th>Priorita návrhu</th><th>Upravená spotřeba (kWh) · Podíl</th><th>Vypočtené %</th><th>Alokovaná výroba (kWh)</th><th>Alokace (%)</th></tr></thead><tbody>'+detailRows+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="4">Součet / kontrola</td><td class="num">'+sumCell(sharedSum)+'</td><td class="num">'+(totalActual===null?'−':fmt(totalActual))+'</td><td class="num"></td><td class="num"><span data-adjusted-total>−</span></td><td class="num"><span data-approx-total>100,00 %</span></td><td class="num"><span data-final-total>−</span></td><td class="num"><span data-rounded-total>100 %</span></td></tr></tfoot></table></div><p class="allocation-edit-hint">Oddíl PRIORITA a sloupec APROXIMACE zobrazují původní orientační výpočet. Skutečný optimalizátor používá priority EDC přímo ze sestavy MARFY a simuluje je v čtvrthodinových intervalech. V posledních dvou sloupcích můžeš ručně upravit navrženou alokaci nebo odpovídající alokovanou výrobu; ruční úprava už není znovu simulovaným výsledkem. Výchozí data MARFY / EDC jsou zeleně odlišena a nelze je měnit. Úpravy se týkají pouze tohoto pracovního návrhu.</p></div></div></td></tr>';
  }).join('');
- let proposalHtml='<section class="alokace-work-section"><h3>Pracovní výpočet – zdroj po zdroji</h3><p class="alokace-note">Odběrná místa jsou zkráceně označena názvem a posledními čtyřmi číslicemi EANo. Skutečná spotřeba se načítá z posledního odpovídajícího exportu EDC, priority a aktuální procenta ze sestavy MARFY. Každý zdroj se počítá samostatně, protože jedna spotřeba může být propojena s více výrobními zdroji.</p><div class="alokace-work-warning"><strong>Pracovní návrh – EDC se tímto nemění.</strong><p>Výsledky jsou podkladem ke kontrole a ručnímu odsouhlasení. Teprve schválené hodnoty může obsluha samostatně přepsat do EDC. Neúplný aktuální měsíc je pouze doplňující podklad; nesmí sám určovat alokace pro celý další měsíc.</p></div><div class="allocation-run-panel"><div class="allocation-run-actions"><button type="button" class="allocation-run-button" id="allocationRecalculate">↻ Přepočítat návrh alokací</button><span id="allocationPageDeadlineAlert" class="allocation-page-deadline-alert" role="status" aria-live="polite"></span></div><div id="allocationRunStatus" class="allocation-run-status" aria-live="polite">Návrh je připraven k přepočtu. Každé spuštění vytvoří samostatný záznam, předchozí běhy zůstanou v historii.</div><div id="allocationRunHistory" class="allocation-run-history" aria-live="polite"></div><p class="allocation-run-note">Přepočet používá aktuálně načtené období, spotřebu EDC, priority a současná procenta z MARFY. Historické čtvrthodinové profily a úplná simulace iterací EDC zatím nejsou součástí ověřeného optimalizátoru. Výsledek je průběžný návrh, nikoli schválené nastavení EDC.</p></div><div class="allocation-mode-row"><span>Analytické okno:</span><button type="button" disabled title="Zatím neaktivní">☀️ Celá spotřeba</button><button type="button" disabled title="Zatím neaktivní">🌤️ Solární okno</button><button type="button" disabled title="Zatím neaktivní">⚡ Provoz FVE</button><span class="allocation-mode-note">Zatím se počítá celá spotřeba.</span></div><div class="allocation-priority-setting"><label for="allocationPriorityRate">Korekce za každý další stupeň priority:</label><input id="allocationPriorityRate" type="number" min="0" max="50" step="1" value="10"> <strong>%</strong><span>Výchozí návrh 10 %; upravená spotřeba v každém řádku zůstává ručně editovatelná.</span></div><div class="allocation-fullwidth-actions"><button type="button" id="allocationFullWidth" class="allocation-fullwidth-button" aria-pressed="false">⛶ Roztáhnout tabulku na celou šířku stránky</button></div><div class="alokace-table-wrap"><table class="alokace-table"><thead><tr><th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th></tr></thead><tbody>'+proposalSources+'</tbody></table></div></section>';
+ let proposalHtml='<section class="alokace-work-section"><h3>Pracovní výpočet – zdroj po zdroji</h3><p class="alokace-note">Odběrná místa jsou zkráceně označena názvem a posledními čtyřmi číslicemi EANo. Skutečná spotřeba se načítá z posledního odpovídajícího exportu EDC, priority a aktuální procenta ze sestavy MARFY. Každý zdroj se počítá samostatně, protože jedna spotřeba může být propojena s více výrobními zdroji.</p><div class="alokace-work-warning"><strong>Pracovní návrh – EDC se tímto nemění.</strong><p>Výsledky jsou podkladem ke kontrole a ručnímu odsouhlasení. Teprve schválené hodnoty může obsluha samostatně přepsat do EDC. Neúplný aktuální měsíc je pouze doplňující podklad; nesmí sám určovat alokace pro celý další měsíc.</p></div><div class="allocation-run-panel"><div class="allocation-run-actions"><button type="button" class="allocation-run-button" id="allocationRecalculate">↻ Přepočítat návrh alokací</button><span id="allocationPageDeadlineAlert" class="allocation-page-deadline-alert" role="status" aria-live="polite"></span></div><div id="allocationRunStatus" class="allocation-run-status" aria-live="polite">Návrh je připraven k přepočtu. Každé spuštění vytvoří samostatný záznam, předchozí běhy zůstanou v historii.</div><div id="allocationRunHistory" class="allocation-run-history" aria-live="polite"></div><p class="allocation-run-note">Přepočet nejprve ověří model proti skutečnému exportu EDC, potom simuluje historická čtvrthodinová data, priority a až pět iteračních kol. Hledá lepší pevná procenta při zachování součtů na zdrojích a dohodnutých ochranných limitů. Výsledek je pracovní návrh; do EDC se nic nezapisuje.</p></div><div class="allocation-mode-row"><span>Analytické okno:</span><button type="button" disabled title="Zatím neaktivní">☀️ Celá spotřeba</button><button type="button" disabled title="Zatím neaktivní">🌤️ Solární okno</button><button type="button" disabled title="Zatím neaktivní">⚡ Provoz FVE</button><span class="allocation-mode-note">Zatím se počítá celá spotřeba.</span></div><div class="allocation-priority-setting"><label for="allocationPriorityRate">Korekce za každý další stupeň priority:</label><input id="allocationPriorityRate" type="number" min="0" max="50" step="1" value="10"> <strong>%</strong><span>Výchozí návrh 10 %; upravená spotřeba v každém řádku zůstává ručně editovatelná.</span></div><div class="allocation-fullwidth-actions"><button type="button" id="allocationFullWidth" class="allocation-fullwidth-button" aria-pressed="false">⛶ Roztáhnout tabulku na celou šířku stránky</button></div><div class="alokace-table-wrap"><table class="alokace-table"><thead><tr><th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th></tr></thead><tbody>'+proposalSources+'</tbody></table></div></section>';
  if(!period.current){const start=proposalHtml.indexOf('<div class="alokace-table-wrap">');const end=proposalHtml.lastIndexOf('</section>');proposalHtml='<section class="alokace-work-section"><h3>Výchozí data – uzavřené období</h3><p class="alokace-note">Uzavřené období je pouze pro zpětné čtení. Alokace zde nelze upravovat ani přepočítávat.</p>'+proposalHtml.slice(start,end)+'</section>';proposalHtml=proposalHtml.replace('<th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th>','<th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Sdíleno MARFY (kWh)</th><th>Skutečné % MARFY</th><th>Spotřeba EDC (kWh)');}
  $('proposalTables').innerHTML=proposalHtml;renderAllocationDeadlineAlert();$('analysisStatus').textContent=(period.current?'Poslední neukončené období – pracovní návrh. ':'Uzavřené období – pouze historická výchozí data. ')+'MARFY: '+period.actual.file.name+' · sestava: '+period.config.file.name;
  function allocationFmt(v){return Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -1026,7 +1066,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(low.length>1&&lowSum>0){high.forEach(i=>result[i]=g[i]-g[i]*g[i]/highSum);low.forEach(i=>result[i]=g[i]+(1-g[i]/lowSum)*take/(low.length-1))}
   const exact=result.map(v=>v*100),whole=exact.map(v=>Math.floor(v)),left=100-whole.reduce((a,b)=>a+b,0);
   exact.map((v,i)=>({i,frac:v-whole[i]})).sort((a,b)=>b.frac-a.frac).slice(0,Math.max(0,left)).forEach(x=>whole[x.i]++);
-  rows.forEach((row,i)=>{const ap=row.querySelector('[data-approx-percent]'),priorityPct=row.querySelector('[data-priority-percent]'),k=row.querySelector('[data-final-kwh]'),pct=row.querySelector('[data-final-percent]');ap.textContent=allocationFmt(exact[i])+' %';priorityPct.textContent=allocationFmt(values[i]/total*100);if(resetFinal){pct.value=whole[i];pct.dataset.edited='';k.value=(total*whole[i]/100).toFixed(2)}k.disabled=false;pct.disabled=false;k.dataset.total=String(total);pct.dataset.total=String(total)});
+  rows.forEach((row,i)=>{const ap=row.querySelector('[data-approx-percent]'),priorityPct=row.querySelector('[data-priority-percent]'),k=row.querySelector('[data-final-kwh]'),pct=row.querySelector('[data-final-percent]');ap.textContent=allocationFmt(exact[i])+' %';priorityPct.textContent=allocationFmt(values[i]/total*100);if(resetFinal){pct.value=whole[i];pct.dataset.edited='';k.value=(total*whole[i]/100).toFixed(2)}k.disabled=false;pct.disabled=false;if(!allocationOptimized){k.dataset.total=String(total);pct.dataset.total=String(total)}});
   group.querySelector('[data-adjusted-total]').textContent=allocationFmt(total)+' kWh';
   /* součet podílu priority se nezobrazuje */
   group.querySelector('[data-approx-total]').textContent=allocationFmt(exact.reduce((a,b)=>a+b,0))+' %';
@@ -1038,36 +1078,136 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const renderAllocationHistory=()=>{
   const host=$('allocationRunHistory');if(!host)return;
   let history=[];try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){}
-  host.innerHTML=history.length?'<strong>Historie přepočtů v tomto prohlížeči</strong>'+history.slice(0,8).map((x,i)=>'<details><summary>'+esc(x.when)+' · období '+esc(x.period||'neuvedeno')+' · '+x.sources+' zdrojů · '+x.rows+' odběrných míst</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>Výrobní zdroj EANd</th><th>Odběr EANo</th><th>Aproximace</th><th>Návrh %</th><th>Návrh kWh</th></tr></thead><tbody>'+x.values.map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.approx)+'</td><td>'+Number(v.percent).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.kwh).toLocaleString('cs-CZ')+' kWh</td></tr>').join('')+'</tbody></table></div></details>').join(''):'<span>Zatím nebyl uložen žádný přepočet.</span>';
+  host.innerHTML=history.length?'<strong>Historie přepočtů v tomto prohlížeči</strong>'+history.slice(0,8).map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+(Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2}))+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+x.values.map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join('')+'</tbody></table><p>Ověření EDC: '+esc(x.validation?.pairs??'—')+' vazeb · rozdíl '+Number(x.validation?.totalDiff??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím nebyl uložen žádný přepočet.</span>';
  };
- const runAllocationPass=()=>{
-  const groups=[...$('proposalTables').querySelectorAll('[data-allocation-group]')],status=$('allocationRunStatus');
-  if(!groups.length){status.textContent='Přepočet nelze spustit: nejsou načtené žádné skupiny zdrojů.';return}
-  const missing=groups.reduce((n,g)=>n+[...g.querySelectorAll('[data-allocation-row]')].filter(r=>r.querySelector('[data-priority-value]')?.disabled).length,0);
-  if(missing){status.textContent='Přepočet zastaven: '+missing+' odběrných míst nemá dostupnou spotřebu EDC. Výsledek nebyl uložen.';return}
-  groups.forEach(g=>recalcAllocationGroup(g,true));
-  const rows=groups.flatMap(g=>[...g.querySelectorAll('[data-allocation-row]')].map(r=>({source:g.dataset.sourceEan||'',ean:r.dataset.ean||'',priority:numVal(r.querySelector('[data-priority-override]').value),approx:r.querySelector('[data-approx-percent]').textContent,kwh:numVal(r.querySelector('[data-final-kwh]').value),percent:numVal(r.querySelector('[data-final-percent]').value)})));
-  const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+1,1),targetMonth=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
-  const selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
-  const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:($('analysisPeriod')?.value||''),targetMonth,sources:groups.length,rows:rows.length,values:rows};
+
+ const updateAllocationProgress=(percent,status,detail)=>{
+  const p=Math.max(0,Math.min(100,Math.round(percent)));
+  $('allocationProgressFill').style.width=p+'%';$('allocationProgressPercent').textContent=p+'%';
+  $('allocationProgressStatus').textContent=status||'';$('allocationProgressDetail').textContent=detail||'';
+ };
+ const openAllocationProgress=()=>{
+  const modal=$('allocationProgressModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  $('allocationProgressSpinner').style.display='block';$('allocationProgressCheck').style.display='none';$('allocationProgressErrorIcon').style.display='none';
+  $('allocationProgressResult').style.display='none';$('allocationProgressClose').disabled=true;$('allocationProgressX').disabled=true;
+  updateAllocationProgress(0,'Připravuji výpočet…','Kontroluji dostupná data.');
+ };
+ const closeAllocationProgress=()=>{
+  if(allocationProgressWorker)return;
+  if(allocationProgressTimer){clearTimeout(allocationProgressTimer);allocationProgressTimer=null}
+  const modal=$('allocationProgressModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+ };
+ const finishAllocationProgress=(result)=>{
+  $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
+  updateAllocationProgress(100,'Přepočet úspěšně dokončen','Model EDC ověřen na '+result.validation.pairs+' vazbách. Výsledek byl uložen do historie variant.');
+  const gain=(result.gainKwh>=0?'+':'')+Number(result.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Současné nastavení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Nový návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · otestované varianty: '+result.evaluations+'<br>Historická období: '+result.historical.map(x=>x.period+' ('+Math.round(x.weight*100)+' %)').join(', ');
+  $('allocationProgressResult').style.display='block';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
+  allocationProgressTimer=setTimeout(closeAllocationProgress,10000);
+ };
+ const failAllocationProgress=(message)=>{
+  $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='none';$('allocationProgressErrorIcon').style.display='block';
+  $('allocationProgressStatus').textContent='Přepočet nebyl dokončen';$('allocationProgressDetail').textContent=message;
+  $('allocationProgressResult').style.display='none';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
+ };
+ const findAllocationFile=(type,period)=>DATA_FILES.find(x=>x.type===type&&x.period===period)||null;
+ const fetchAllocationFile=async(file)=>{
+  if(!file)throw Error('Požadovaný soubor EDC/MARFY nebyl nalezen v DATA_WEB.');
+  const response=await fetch(DATA_BASE_URL+file.path+'?v=61');
+  if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
+  return response.text();
+ };
+ const applyAllocationResult=(result)=>{
+  const byKey=new Map(result.values.map(v=>[v.source+'|'+v.ean,v]));
+  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
+   const source=group.dataset.sourceEan||'',sourceProduction=Number(result.sourceProduction[source]||0);
+   let totalKwh=0,totalPct=0;
+   group.querySelectorAll('[data-allocation-row]').forEach(row=>{
+    const v=byKey.get(source+'|'+(row.dataset.ean||''));if(!v)return;
+    const k=row.querySelector('[data-final-kwh]'),p=row.querySelector('[data-final-percent]');
+    k.disabled=false;p.disabled=false;k.value=Number(v.allocatedKwh).toFixed(2);p.value=Number(v.percent).toFixed(1);
+    k.dataset.total=String(sourceProduction);p.dataset.total=String(sourceProduction);p.dataset.edited='';k.dataset.edited='';
+    row.dataset.simulatedKwh=String(v.simulatedKwh);row.dataset.baselineSimulatedKwh=String(v.baselineSimulatedKwh);
+    totalKwh+=Number(v.allocatedKwh);totalPct+=Number(v.percent);
+   });
+   const kTotal=group.querySelector('[data-final-total]'),pTotal=group.querySelector('[data-rounded-total]');
+   if(kTotal)kTotal.textContent=allocationFmt(totalKwh)+' kWh';
+   if(pTotal)pTotal.textContent=allocationFmt(totalPct)+' %';
+  });
+  allocationOptimized=true;
+ };
+ const runAllocationOptimization=async()=>{
+  const button=$('allocationRecalculate');if(!button||button.disabled)return;
+  if(!Array.isArray(DATA_FILES)||!allocationCurrentConfig.length||!allocationCurrentPeriod){$('allocationRunStatus').textContent='Přepočet nelze spustit: chybí aktuální sestava MARFY.';return}
+  button.disabled=true;button.textContent='⏳ Probíhá optimalizace…';openAllocationProgress();
   try{
-   const history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');history.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(history.slice(0,40)));
-   localStorage.setItem('enerkom-alokace-last-success-v1',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows}));
-   renderAllocationDeadlineAlert();
-   status.textContent='Přepočet dokončen a uložen do historie: '+record.when+'. Zpracováno '+groups.length+' zdrojů a '+rows.length+' odběrných míst. Předchozí běhy zůstaly zachovány.';
+   const [year,month]=allocationCurrentPeriod.split('-').map(Number),targetDate=new Date(year,month,1),targetMonth=targetDate.getFullYear()+'-'+String(targetDate.getMonth()+1).padStart(2,'0');
+   const periods=[...new Set(DATA_FILES.filter(f=>f.type==='edc_vyroba'&&f.period&&f.period<=allocationCurrentPeriod).map(f=>f.period))]
+    .filter(p=>findAllocationFile('edc_sdileni',p)).sort().slice(-3);
+   if(periods.length<2)throw Error('V DATA_WEB nejsou dostupná alespoň dvě historická období s EDC výrobou i sdílením.');
+   const validationPeriod=periods.slice().reverse().find(p=>p<allocationCurrentPeriod&&findAllocationFile('marfy_sestava',p));
+   if(!validationPeriod)throw Error('Chybí historická sestava MARFY pro ověření modelu EDC.');
+   updateAllocationProgress(4,'Kontrola vstupních dat','Cílový měsíc '+targetMonth+' · '+allocationCurrentConfig.length+' vazeb.');
+   const required=[];
+   periods.forEach(p=>{required.push({key:'p:'+p,file:findAllocationFile('edc_vyroba',p)});required.push({key:'s:'+p,file:findAllocationFile('edc_sdileni',p)})});
+   required.push({key:'c:'+validationPeriod,file:findAllocationFile('marfy_sestava',validationPeriod)});
+   const cache={};let loaded=0;
+   for(const item of required){
+    if(!item.file)throw Error('V DATA_WEB chybí soubor pro období '+item.key.slice(2)+'.');
+   }
+   await Promise.all(required.map(async item=>{
+    cache[item.key]=await fetchAllocationFile(item.file);loaded++;
+    updateAllocationProgress(5+Math.round(loaded/required.length*12),'Načítám čtvrthodinové exporty EDC','Načteno '+loaded+' / '+required.length+' souborů · '+item.file.name);
+   }));
+   const history=periods.map(p=>({period:p,production:cache['p:'+p],sharing:cache['s:'+p]}));
+   const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validation:{period:validationPeriod,config:cache['c:'+validationPeriod],production:cache['p:'+validationPeriod],sharing:cache['s:'+validationPeriod]}};
+   updateAllocationProgress(18,'Spouštím ověřený model EDC','Simulace proběhne v odděleném výpočetním vlákně; stránka zůstane reagovat.');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=61-opt-1');
+   allocationProgressWorker.onmessage=event=>{
+    const message=event.data||{};
+    if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
+    if(message.type==='error'){
+     const err=message.message||'Neznámá chyba optimalizace.';allocationProgressWorker.terminate();allocationProgressWorker=null;
+     failAllocationProgress(err);$('allocationRunStatus').textContent=err;button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';return;
+    }
+    if(message.type==='done'){
+     allocationProgressWorker.terminate();allocationProgressWorker=null;
+     try{
+      const result=message.result;applyAllocationResult(result);
+      const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
+      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,historical:result.historical,values:result.values};
+      const previous=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');previous.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(previous.slice(0,40)));
+      localStorage.setItem('enerkom-alokace-last-success-v1',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
+      renderAllocationDeadlineAlert();renderAllocationHistory();
+      $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Uloženo '+record.when+'.';
+      finishAllocationProgress(result);
+     }catch(error){failAllocationProgress('Výpočet proběhl, ale zápis výsledku do historie se nezdařil: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl uložen: '+error.message}
+     button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
+    }
+   };
+   allocationProgressWorker.onerror=event=>{
+    const err=event.message||'Chyba výpočetního vlákna.';if(allocationProgressWorker){allocationProgressWorker.terminate();allocationProgressWorker=null}
+    failAllocationProgress(err);$('allocationRunStatus').textContent=err;button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
+   };
+   allocationProgressWorker.postMessage({type:'run',payload});
+  }catch(error){
+   if(allocationProgressWorker){allocationProgressWorker.terminate();allocationProgressWorker=null}
+   failAllocationProgress(error.message||String(error));$('allocationRunStatus').textContent=error.message||String(error);
+   button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
   }
-  catch(e){status.textContent='Přepočet proběhl, ale uložení historie nebo posledního přepočtu se nezdařilo: '+e.message;}
-  renderAllocationHistory();
  };
- $('allocationRecalculate')?.addEventListener('click',runAllocationPass);
+ $('allocationRecalculate')?.addEventListener('click',runAllocationOptimization);
+ $('allocationProgressClose')?.addEventListener('click',closeAllocationProgress);
+ $('allocationProgressX')?.addEventListener('click',closeAllocationProgress);
  renderAllocationHistory();
  $('proposalTables').addEventListener('click',e=>{const btn=e.target.closest('#allocationFullWidth');if(!btn)return;const wide=document.body.classList.toggle('allocation-page-wide');btn.setAttribute('aria-pressed',String(wide));btn.textContent=wide?'↙ Vrátit běžnou šířku':'⛶ Roztáhnout tabulku na celou šířku stránky'});
  $('proposalTables').oninput=e=>{
   const t=e.target,group=t.closest('[data-allocation-group]');if(!group)return;
-  if(t.matches('[data-priority-override]')){const entered=Math.round(numVal(t.value));t.value=String(Math.min(5,Math.max(1,entered||1)));const rate=Math.min(50,Math.max(0,numVal($('allocationPriorityRate')?.value??10)))/100;const base=numVal(t.closest('[data-allocation-row]').children[5].textContent);const adjusted=t.closest('[data-allocation-row]').querySelector('[data-priority-value]');if(!adjusted.disabled)adjusted.value=(base*Math.pow(1-rate,Math.max(0,Math.round(numVal(t.value))-1))).toFixed(2);recalcAllocationGroup(group,true);return}
-  if(t.matches('[data-priority-value]')){recalcAllocationGroup(group,true);return}
+  if(t.matches('[data-priority-override]')){const entered=Math.round(numVal(t.value));t.value=String(Math.min(5,Math.max(1,entered||1)));const rate=Math.min(50,Math.max(0,numVal($('allocationPriorityRate')?.value??10)))/100;const base=numVal(t.closest('[data-allocation-row]').children[5].textContent);const adjusted=t.closest('[data-allocation-row]').querySelector('[data-priority-value]');if(!adjusted.disabled)adjusted.value=(base*Math.pow(1-rate,Math.max(0,Math.round(numVal(t.value))-1))).toFixed(2);recalcAllocationGroup(group,!allocationOptimized);return}
+  if(t.matches('[data-priority-value]')){recalcAllocationGroup(group,!allocationOptimized);return}
   if(t.matches('[data-final-percent]')){const total=numVal(t.dataset.total),row=t.closest('[data-allocation-row]');row.querySelector('[data-final-kwh]').value=(total*numVal(t.value)/100).toFixed(2);t.dataset.edited='1'}
-  if(t.matches('[data-final-kwh]')){const total=numVal(t.dataset.total),row=t.closest('[data-allocation-row]');if(total>0)row.querySelector('[data-final-percent]').value=(numVal(t.value)/total*100).toFixed(0)}
+  if(t.matches('[data-final-kwh]')){const total=numVal(t.dataset.total),row=t.closest('[data-allocation-row]');if(total>0)row.querySelector('[data-final-percent]').value=(Math.round(numVal(t.value)/total*1000)/10).toFixed(1)}
+  if(t.matches('[data-final-percent],[data-final-kwh]')){$('allocationRunStatus').textContent='Návrh byl ručně upraven. Simulované kWh odpovídají poslednímu automatickému přepočtu, nikoli této ruční změně.'}
   group.querySelector('[data-final-total]').textContent=allocationFmt([...group.querySelectorAll('[data-final-kwh]')].reduce((a,x)=>a+numVal(x.value),0))+' kWh';
   group.querySelector('[data-rounded-total]').textContent=[...group.querySelectorAll('[data-final-percent]')].reduce((a,x)=>a+Math.round(numVal(x.value)),0)+' %';
  };
@@ -1075,7 +1215,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const rate=Math.min(50,Math.max(0,numVal(e.target.value)))/100;
   $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
    group.querySelectorAll('[data-allocation-row]').forEach(row=>{const priority=numVal(row.querySelector('[data-priority-override]')?.value??row.children[1].textContent),base=numVal(row.children[5].textContent),field=row.querySelector('[data-priority-value]');if(!field.disabled){field.value=(base*Math.pow(1-rate,Math.max(0,Math.round(priority)-1))).toFixed(2)}});
-   recalcAllocationGroup(group,true);
+   recalcAllocationGroup(group,!allocationOptimized);
   });
  });
 
