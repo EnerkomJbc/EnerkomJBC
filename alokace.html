@@ -1078,7 +1078,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const renderAllocationHistory=()=>{
   const host=$('allocationRunHistory');if(!host)return;
   let history=[];try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){}
-  host.innerHTML=history.length?'<strong>Historie přepočtů v tomto prohlížeči</strong>'+history.slice(0,8).map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+(Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2}))+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+x.values.map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join('')+'</tbody></table><p>Ověření EDC: '+esc(x.validation?.pairs??'—')+' vazeb · rozdíl '+Number(x.validation?.totalDiff??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím nebyl uložen žádný přepočet.</span>';
+  host.innerHTML=history.length?'<strong>Historie přepočtů v tomto prohlížeči</strong>'+history.slice(0,8).map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+(Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2}))+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+x.values.map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join('')+'</tbody></table><p>Ověření EDC: '+esc((function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím nebyl uložen žádný přepočet.</span>';
  };
 
  const updateAllocationProgress=(percent,status,detail)=>{
@@ -1099,9 +1099,10 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  };
  const finishAllocationProgress=(result)=>{
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
-  updateAllocationProgress(100,'Přepočet úspěšně dokončen','Model EDC ověřen na '+result.validation.pairs+' vazbách. Výsledek byl uložen do historie variant.');
+  const checks=result.validations||[result.validation];
+  updateAllocationProgress(100,'Přepočet úspěšně dokončen','Model EDC ověřen: '+checks.map(v=>v.period+' – '+v.pairs+' vazeb, '+v.totalActual.toFixed(2)+' kWh, rozdíl '+v.totalDiff.toFixed(2)+' kWh').join('; ')+'. Výsledek byl uložen do historie variant.');
   const gain=(result.gainKwh>=0?'+':'')+Number(result.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
-  $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Současné nastavení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Nový návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · otestované varianty: '+result.evaluations+'<br>Historická období: '+result.historical.map(x=>x.period+' ('+Math.round(x.weight*100)+' %)').join(', ')+'<br><em>'+esc((result.warnings||[]).join(' '))+'</em>';
+  $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Současné nastavení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Nový návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · otestované varianty: '+result.evaluations+'<br>Ověření EDC: '+checks.map(v=>v.period+' – '+v.pairs+' vazeb / '+v.totalActual.toFixed(2)+' kWh').join('; ')+'<br>Historická období: '+result.historical.map(x=>x.period+' ('+Math.round(x.weight*100)+' %)').join(', ')+'<br><em>'+esc((result.warnings||[]).join(' '))+'</em>';
   $('allocationProgressResult').style.display='block';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
   allocationProgressTimer=setTimeout(closeAllocationProgress,10000);
  };
@@ -1145,12 +1146,12 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const periods=[...new Set(DATA_FILES.filter(f=>f.type==='edc_vyroba'&&f.period&&f.period<=allocationCurrentPeriod).map(f=>f.period))]
     .filter(p=>findAllocationFile('edc_sdileni',p)).sort().slice(-3);
    if(periods.length<2)throw Error('V DATA_WEB nejsou dostupná alespoň dvě historická období s EDC výrobou i sdílením.');
-   const validationPeriod=periods.slice().reverse().find(p=>p<allocationCurrentPeriod&&findAllocationFile('marfy_sestava',p));
-   if(!validationPeriod)throw Error('Chybí historická sestava MARFY pro ověření modelu EDC.');
+   const validationPeriods=periods.filter(p=>p<allocationCurrentPeriod&&findAllocationFile('marfy_sestava',p));
+   if(!validationPeriods.length)throw Error('Chybí historická sestava MARFY pro ověření modelu EDC.');
    updateAllocationProgress(4,'Kontrola vstupních dat','Cílový měsíc '+targetMonth+' · '+allocationCurrentConfig.length+' vazeb.');
    const required=[];
    periods.forEach(p=>{required.push({key:'p:'+p,file:findAllocationFile('edc_vyroba',p)});required.push({key:'s:'+p,file:findAllocationFile('edc_sdileni',p)})});
-   required.push({key:'c:'+validationPeriod,file:findAllocationFile('marfy_sestava',validationPeriod)});
+   validationPeriods.forEach(p=>required.push({key:'c:'+p,file:findAllocationFile('marfy_sestava',p)}));
    const cache={};let loaded=0;
    for(const item of required){
     if(!item.file)throw Error('V DATA_WEB chybí soubor pro období '+item.key.slice(2)+'.');
@@ -1160,7 +1161,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     updateAllocationProgress(5+Math.round(loaded/required.length*12),'Načítám čtvrthodinové exporty EDC','Načteno '+loaded+' / '+required.length+' souborů · '+item.file.name);
    }));
    const history=periods.map(p=>({period:p,production:cache['p:'+p],sharing:cache['s:'+p]}));
-   const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validation:{period:validationPeriod,config:cache['c:'+validationPeriod],production:cache['p:'+validationPeriod],sharing:cache['s:'+validationPeriod]}};
+   const validations=validationPeriods.map(p=>({period:p,config:cache['c:'+p],production:cache['p:'+p],sharing:cache['s:'+p]}));
+   const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validations};
    updateAllocationProgress(18,'Spouštím ověřený model EDC','Simulace proběhne v odděleném výpočetním vlákně; stránka zůstane reagovat.');
    allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=61-opt-1');
    allocationProgressWorker.onmessage=event=>{
@@ -1175,7 +1177,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
      try{
       const result=message.result;applyAllocationResult(result);
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
-      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,historical:result.historical,values:result.values};
+      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,validations:result.validations,historical:result.historical,values:result.values};
       const previous=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');previous.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(previous.slice(0,40)));
       localStorage.setItem('enerkom-alokace-last-success-v1',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
       renderAllocationDeadlineAlert();renderAllocationHistory();
