@@ -51,13 +51,17 @@ To ověřuje simulátor; samo o sobě to ještě neověřuje kvalitu optimaliza�
 
 ## 4. Historické vážení
 
-Každé historické období se přepočítá na srovnatelnou délku cílového měsíce. Váha období zohledňuje sezónní podobnost s cílovým měsícem a úplnost dat. Výchozí testovací varianta zachovává dosavadní princip:
+Každé historické období se přepočítá na srovnatelnou délku cílového měsíce. Váha musí zohlednit sezónní podobnost s cílovým měsícem, úplnost dat a také to, jak dobře se dané období osvědčí při zpětném testování.
 
-`rawWeight = 1 / (1 + circularMonthDistance) × coverage²`
+Dosavadní vzorec `1 / (1 + circularMonthDistance) × coverage²` je pouze jedna z testovaných variant, nikoli předem schválené pravidlo. Musí se porovnat alespoň:
+- lineární sezónní pokles `1 / (1 + d)`;
+- silnější pokles `1 / (1 + d)²`;
+- exponenciální pokles `exp(-d / τ)` pro několik hodnot τ;
+- různé způsoby zohlednění úplnosti období (coverage, coverage² a mírnější průběh).
 
-Váhy se následně normalizují na součet 1. Zvlášť se musí vyhodnotit citlivost na neúplný aktuální měsíc; krátký prosincový úsek nesmí převážit nad úplnými měsíci.
+Váhy se normalizují na součet 1. Krátký aktuální měsíc nesmí převážit nad úplnými obdobími, ale nesmí být ani automaticky ignorován. Sezónní vážení se vybere podle zpětných testů, ne podle toho, která varianta dává nejvyšší výsledek na datech, na kterých se optimalizuje.
 
-Pro cílový leden 2027 vychází při současném vážení dostupných profilů: červenec 13,15 %, srpen 15,34 %, září 17,24 %, říjen 23,02 %, listopad 28,74 % a prosinec 2,51 %. Jde o výchozí testovací váhy, nikoli o neměnné pravidlo.
+Pro leden 2027 budou k dispozici profily červenec až prosinec 2026. Červencová a srpnová data postrádají část EAN, které v tehdejší síti ještě nebyly aktivní; tyto případy se musí ověřit proti tehdejší MARFY sestavě. U EAN, který tehdy aktivní byl, se chybějící sloupec považuje za chybu, nikoli za nulu.
 
 ## 5. Optimalizační omezení
 
