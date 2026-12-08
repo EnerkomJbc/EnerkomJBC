@@ -984,7 +984,7 @@ function renderAllocationDeadlineAlert(){
  const key=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
  const deadlines={'2027-01':'2026-12-16'};
  const deadlineText=deadlines[key];
- let record=null;try{record=JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1')||'null')}catch(error){}
+ let record=null;try{record=JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v2')||'null')}catch(error){}
  const calculated=!!(record&&record.timestamp&&record.targetMonth===key);
  if(!calculated&&deadlineText){
   const d=new Date(deadlineText+'T12:00:00');
@@ -1074,7 +1074,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-rounded-total]').textContent=allocationOptimized?rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %':'−';
  }
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
- const allocationHistoryKey='enerkom-alokace-runs-v61';
+ const allocationHistoryKey='enerkom-alokace-runs-v61-opt';
  const renderAllocationHistory=()=>{
   const host=$('allocationRunHistory');if(!host)return;
   let history=[];try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){}
@@ -1179,7 +1179,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
       const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,validations:result.validations,historical:result.historical,values:result.values};
       const previous=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');previous.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(previous.slice(0,40)));
-      localStorage.setItem('enerkom-alokace-last-success-v1',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
+      localStorage.setItem('enerkom-alokace-last-success-v2',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
       renderAllocationDeadlineAlert();renderAllocationHistory();
       $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Uloženo '+record.when+'.';
       finishAllocationProgress(result);
