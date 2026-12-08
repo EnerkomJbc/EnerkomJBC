@@ -1164,7 +1164,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const validations=validationPeriods.map(p=>({period:p,config:cache['c:'+p],production:cache['p:'+p],sharing:cache['s:'+p]}));
    const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validations};
    updateAllocationProgress(18,'Spouštím ověřený model EDC','Simulace proběhne v odděleném výpočetním vlákně; stránka zůstane reagovat.');
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=61-opt-1');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=61-opt-2');
    allocationProgressWorker.onmessage=event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
