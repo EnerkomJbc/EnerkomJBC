@@ -1190,6 +1190,46 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   allocationOptimized=true;
   groups.forEach(group=>recalcAllocationGroup(group,false));
  };
+ const restoreLatestAllocationResult=()=>{
+  if($('analysisPeriod')?.value!=='current'||!allocationCurrentPeriod)return false;
+  const [year,month]=allocationCurrentPeriod.split('-').map(Number);
+  const targetDate=new Date(year,month,1);
+  const expectedTarget=targetDate.getFullYear()+'-'+String(targetDate.getMonth()+1).padStart(2,'0');
+  let history=[];
+  try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){return false}
+  const record=history.find(x=>x&&x.targetMonth===expectedTarget&&Array.isArray(x.values)&&x.values.length);
+  if(!record)return false;
+  const expectedPairs=new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)+'|'+canonicalEAN(x.consumer)));
+  const savedPairs=new Set(record.values.map(v=>canonicalEAN(v.source||v.eand||'')+'|'+canonicalEAN(v.ean||v.consumer||v.eano||'')));
+  if(!expectedPairs.size||record.values.length!==expectedPairs.size||savedPairs.size!==expectedPairs.size||[...expectedPairs].some(k=>!savedPairs.has(k)))return false;
+  let sourceProduction=record.sourceProduction&&typeof record.sourceProduction==='object'?{...record.sourceProduction}:{};
+  if(!Object.keys(sourceProduction).length){
+   const estimates=new Map();
+   record.values.forEach(v=>{
+    const pct=Number(v.percent),allocated=Number(v.allocatedKwh);
+    if(!Number.isFinite(pct)||pct<=0||!Number.isFinite(allocated))return;
+    const source=canonicalEAN(v.source||v.eand||'');
+    if(!source)return;
+    const estimate=allocated/(pct/100);
+    if(!estimates.has(source))estimates.set(source,[]);
+    estimates.get(source).push(estimate);
+   });
+   estimates.forEach((items,source)=>{
+    if(items.length)sourceProduction[source]=items.reduce((a,b)=>a+b,0)/items.length;
+   });
+  }
+  const requiredSources=[...new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)))];
+  if(requiredSources.some(source=>!Object.keys(sourceProduction).some(key=>canonicalEAN(key)===source&&Number.isFinite(Number(sourceProduction[key])))))return false;
+  try{
+   applyAllocationResult({...record,sourceProduction});
+   $('allocationRunStatus').textContent='Obnoven poslední úspěšný návrh pro '+expectedTarget+' z '+(record.when||record.timestamp||'dřívějšího přepočtu')+'. Nebyl spuštěn nový výpočet.';
+   return true;
+  }catch(error){
+   allocationOptimized=false;
+   $('allocationRunStatus').textContent='Uložený návrh pro '+expectedTarget+' nebylo možné bezpečně obnovit: '+error.message;
+   return false;
+  }
+ };
  const runAllocationOptimization=async()=>{
   const button=$('allocationRecalculate');if(!button||button.disabled)return;
   if(!Array.isArray(DATA_FILES)||!allocationCurrentConfig.length||!allocationCurrentPeriod){$('allocationRunStatus').textContent='Přepočet nelze spustit: chybí aktuální sestava MARFY.';return}
@@ -1230,7 +1270,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
      try{
       const result=message.result;applyAllocationResult(result);
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
-      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,validations:result.validations,historical:result.historical,values:result.values};
+      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,validations:result.validations,historical:result.historical,values:result.values,sourceProduction:result.sourceProduction,consumerFlags:result.consumerFlags,warnings:result.warnings||[]};
       const previous=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');previous.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(previous.slice(0,40)));
       localStorage.setItem('enerkom-alokace-last-success-v2',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
       renderAllocationDeadlineAlert();renderAllocationHistory();
@@ -1276,7 +1316,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
 
  
  $('proposalTables').querySelectorAll('[data-proposal-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.proposalToggle,row=$('proposalTables').querySelector('[data-proposal-detail="'+id+'"]'),open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));row.hidden=open;btn.querySelector('.alokace-chevron').textContent=open?'›':'⌄'}));
-
+ restoreLatestAllocationResult();
 
 }
 function loadPeriod(){
