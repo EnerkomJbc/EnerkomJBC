@@ -188,7 +188,7 @@ async function runOptimization(payload){
   consumerBounds.push({min,max,kind,consumption:cons,baseline});
  }
  let percentages=current.slice(),consumerTotals=consumerBase.slice(),currentEval=initial,moves=0,evaluations=0;
- const steps=[1.0,0.5,0.1];
+ const steps=[2.0,1.0];
  const candidatesPerSource=4;
  let totalCandidates=0;
  for(let pass=0;pass<steps.length;pass++)totalCandidates+=model.sources.length*candidatesPerSource;
