@@ -153,7 +153,7 @@ function evaluate(model,profiles,percentages,targetDays,collectPairs){
  }
  return {score,pairTotals,sourceProduction,consumerConsumption};
 }
-function runOptimization(payload){
+async function runOptimization(payload){
  const currentLinks=payload.currentConfig||[];
  if(!currentLinks.length)throw Error("Aktuální sestava MARFY neobsahuje žádné vazby.");
  const model=buildModel(currentLinks.map(x=>({source:x.source,consumer:x.consumer,priority:x.priority,percent:x.percent,name:x.name})));
@@ -225,6 +225,7 @@ function runOptimization(payload){
   if(best){percentages=best.percentages;consumerTotals=best.consumerTotals;currentEval=evaluate(model,profiles,percentages,targetDays,true);moves++}
  }
  const finalEval=evaluate(model,profiles,percentages,targetDays,true);
+ for(let s=0;s<model.sources.length;s++){let sum=0;for(const i of model.bySource[s])sum+=percentages[i];if(Math.abs(sum-sourceTotals[s])>0.0001)throw Error("Optimalizace změnila součet alokací zdroje "+model.sources[s].slice(-4)+".");}
  const weightSummary=profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight,coverage:p.days/p.monthDays}));
  const values=model.links.map((l,i)=>({
   source:l.source,ean:l.consumer,name:l.name,priority:l.priority,
@@ -252,7 +253,7 @@ self.onmessage=async function(event){
  if(msg.type!=="run")return;
  try{
   postMessage({type:"progress",percent:8,status:"Kontrola vstupních dat",detail:"Kontroluji sestavu MARFY a dostupné exporty EDC."});
-  const result=runOptimization(msg.payload);
+  const result=await runOptimization(msg.payload);
   postMessage({type:"progress",percent:91,status:"Závěrečná kontrola výsledků",detail:"Ověřuji součty procent, ochranné limity a simulované kWh."});
   const sourceSums={};result.values.forEach(v=>sourceSums[v.source]=(sourceSums[v.source]||0)+v.percent);
   for(const s of Object.keys(sourceSums))if(sourceSums[s]>100.0001)throw Error("Výsledný součet zdroje "+s.slice(-4)+" překračuje 100 %.");
