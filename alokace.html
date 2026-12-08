@@ -1223,8 +1223,11 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const restoreLatestAllocationResult=async()=>{
   await allocationRepositoryLoadPromise;
   if(!allocationRepositoryReady){$('allocationRunStatus').textContent='Centrální výsledek se nepodařilo načíst z GitHubu: '+allocationRepositoryError;return false}
+  const record=allocationRemoteCurrent;
+  if(record){const runDate=new Date(record.timestamp||'');const when=Number.isFinite(runDate.getTime())?runDate.toLocaleString('cs-CZ'):(record.when||'čas neuveden');$('allocationRunStatus').textContent='Na GitHubu je uložen poslední úspěšný přepočet pro '+(record.targetMonth||'neurčené období')+' ('+when+').'}
+  else $('allocationRunStatus').textContent='Na GitHubu zatím není uložen žádný přepočet alokací.';
   if($('analysisPeriod')?.value!=='current'||!allocationCurrentPeriod)return false;
-  const expectedTarget=getAllocationTargetMonth(),record=allocationRemoteCurrent;
+  const expectedTarget=getAllocationTargetMonth();
   if(!record||record.targetMonth!==expectedTarget||!Array.isArray(record.values)||!record.values.length)return false;
   const expectedPairs=new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)+'|'+canonicalEAN(x.consumer))),savedPairs=new Set(record.values.map(v=>canonicalEAN(v.source||v.eand||'')+'|'+canonicalEAN(v.ean||v.consumer||v.eano||'')));
   if(!expectedPairs.size||record.values.length!==expectedPairs.size||savedPairs.size!==expectedPairs.size||[...expectedPairs].some(k=>!savedPairs.has(k)))return false;
