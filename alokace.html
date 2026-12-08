@@ -1092,7 +1092,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-rounded-total]').textContent=allocationOptimized?rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %':'−';
  }
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
- const allocationHistoryKey='enerkom-alokace-runs-v61-opt';
+ const allocationHistoryKey='enerkom-alokace-runs-v62-opt';
  const renderAllocationHistory=()=>{
   const host=$('allocationRunHistory');if(!host)return;
   let history=[];try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){}
@@ -1132,37 +1132,63 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const findAllocationFile=(type,period)=>DATA_FILES.find(x=>x.type===type&&x.period===period)||null;
  const fetchAllocationFile=async(file)=>{
   if(!file)throw Error('Požadovaný soubor EDC/MARFY nebyl nalezen v DATA_WEB.');
-  const response=await fetch(DATA_BASE_URL+file.path+'?v=61');
+  const response=await fetch(DATA_BASE_URL+file.path+'?v=62');
   if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
   return response.text();
  };
  const applyAllocationResult=(result)=>{
-  const keyOf=(source,ean)=>canonicalEAN(source)+'|'+canonicalEAN(ean);
-  const byKey=new Map((result.values||[]).map(v=>[keyOf(v.source,v.ean),v]));
-  let matched=0,expected=0;
-  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
-   const source=canonicalEAN(group.dataset.sourceEan||''),sourceProduction=Number(result.sourceProduction?.[source]||0);
+  const values=Array.isArray(result.values)?result.values:[];
+  const canonical=canonicalEAN;
+  const byPair=new Map(),byConsumer=new Map();
+  values.forEach(v=>{
+   const source=canonical(v.source||v.eand||''),ean=canonical(v.ean||v.consumer||v.eano||'');
+   if(!source||!ean)return;
+   const key=source+'|'+ean;
+   if(!byPair.has(key))byPair.set(key,v);
+   if(!byConsumer.has(ean))byConsumer.set(ean,[]);
+   byConsumer.get(ean).push(v);
+  });
+  const groups=[...$('proposalTables').querySelectorAll('[data-allocation-group]')];
+  let expected=0,matched=0,unmatched=[];
+  groups.forEach(group=>{
+   const source=canonical(group.dataset.sourceEan||'');
+   const productionEntry=Object.entries(result.sourceProduction||{}).find(([key])=>canonical(key)===source);
+   const sourceProduction=Number(productionEntry?productionEntry[1]:0);
    let totalKwh=0,totalPct=0,totalSimulated=0;
    group.querySelectorAll('[data-allocation-row]').forEach(row=>{
     expected++;
-    const v=byKey.get(keyOf(source,row.dataset.ean||''));
-    if(!v)return;
+    const ean=canonical(row.dataset.ean||'');
+    let v=byPair.get(source+'|'+ean);
+    if(!v){
+     const candidates=byConsumer.get(ean)||[];
+     if(candidates.length===1)v=candidates[0];
+    }
+    if(!v){unmatched.push((row.dataset.ean||'').slice(-6)+' / zdroj '+source.slice(-6));return}
     const k=row.querySelector('[data-final-kwh]'),p=row.querySelector('[data-final-percent]');
-    if(!k||!p)throw Error('V tabulce chybí pole pro finální alokaci ('+String(row.dataset.ean||'').slice(-4)+').');
-    k.disabled=false;p.disabled=false;k.value=Number(v.allocatedKwh).toFixed(2);p.value=Number(v.percent).toFixed(1);
-    k.dataset.total=String(sourceProduction);p.dataset.total=String(sourceProduction);p.dataset.edited='';k.dataset.edited='';
-    row.dataset.simulatedKwh=String(v.simulatedKwh);row.dataset.baselineSimulatedKwh=String(v.baselineSimulatedKwh);
-    totalKwh+=Number(v.allocatedKwh);totalPct+=Number(v.percent);totalSimulated+=Number(v.simulatedKwh);const sim=row.querySelector('[data-simulated-kwh]');if(sim)sim.textContent=allocationFmt(v.simulatedKwh);
-    matched++;
+    if(!k||!p)throw Error('V tabulce chybí finální pole pro odběr '+ean.slice(-6)+'.');
+    const pct=Number(v.percent);
+    const allocated=Number.isFinite(Number(v.allocatedKwh))?Number(v.allocatedKwh):(sourceProduction*pct/100);
+    k.value=allocated.toFixed(2);p.value=pct.toFixed(1);
+    k.disabled=false;p.disabled=false;
+    k.dataset.total=String(sourceProduction);p.dataset.total=String(sourceProduction);
+    k.dataset.edited='';p.dataset.edited='';
+    row.dataset.simulatedKwh=String(Number(v.simulatedKwh)||0);
+    row.dataset.baselineSimulatedKwh=String(Number(v.baselineSimulatedKwh)||0);
+    const sim=row.querySelector('[data-simulated-kwh]');
+    if(sim)sim.textContent=allocationFmt(v.simulatedKwh);
+    totalKwh+=allocated;totalPct+=pct;totalSimulated+=Number(v.simulatedKwh)||0;matched++;
    });
    const kTotal=group.querySelector('[data-final-total]'),pTotal=group.querySelector('[data-rounded-total]');
    if(kTotal)kTotal.textContent=allocationFmt(totalKwh)+' kWh';
-   if(pTotal)pTotal.textContent=allocationFmt(totalPct)+' %';const sTotal=group.querySelector('[data-simulated-total]');if(sTotal)sTotal.textContent=allocationFmt(totalSimulated)+' kWh';
+   if(pTotal)pTotal.textContent=allocationFmt(totalPct)+' %';
+   const sTotal=group.querySelector('[data-simulated-total]');
+   if(sTotal)sTotal.textContent=allocationFmt(totalSimulated)+' kWh';
   });
-  if(!expected||matched!==expected||matched!==(result.values||[]).length){
-   throw Error('Výsledek optimalizace se nepodařilo celý přiřadit do tabulky: vyplněno '+matched+' z '+expected+' řádků, výpočet vrátil '+((result.values||[]).length)+'. Finální návrh nebyl označen jako dokončený.');
+  if(!expected||matched!==expected){
+   throw Error('Finální výsledek nebylo možné celý propsat do tabulky: vyplněno '+matched+' z '+expected+' řádků. Nepřiřazené EAN: '+unmatched.slice(0,8).join(', ')+'.');
   }
   allocationOptimized=true;
+  groups.forEach(group=>recalcAllocationGroup(group,false));
  };
  const runAllocationOptimization=async()=>{
   const button=$('allocationRecalculate');if(!button||button.disabled)return;
