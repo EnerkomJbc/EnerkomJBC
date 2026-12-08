@@ -1020,14 +1020,13 @@ let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequen
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
 const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
 const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
-let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationLegacyHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null;
+let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null;
 function $(id){return document.getElementById(id)}
 async function loadAllocationJson(path,fallback){const r=await fetch(ALLOCATION_RAW_BASE+path+'?v='+Date.now(),{cache:'no-store'});if(r.status===404)return fallback;if(!r.ok)throw Error('Centrální soubor '+path+' se nepodařilo načíst (HTTP '+r.status+').');return r.json()}
 async function loadAllocationRepository(){
  const [current,history]=await Promise.all([loadAllocationJson(ALLOCATION_CURRENT_PATH,null),loadAllocationJson(ALLOCATION_HISTORY_PATH,[])]);
  allocationRemoteCurrent=current&&typeof current==='object'?current:null;
  allocationRemoteHistory=Array.isArray(history)?history:[];
- try{const legacy=JSON.parse(localStorage.getItem('enerkom-alokace-runs-v62-opt')||'[]');allocationLegacyHistory=Array.isArray(legacy)?legacy:[]}catch(e){allocationLegacyHistory=[]}
  allocationRepositoryReady=true;allocationRepositoryError='';return true
 }
 function allocationGithubHeaders(){if(!allocationGithubToken){const t=window.prompt('Pro uložení výsledku na GitHub vlož přístupový token s oprávněním Contents: Read and write. Token zůstane pouze v paměti této otevřené stránky a nebude se ukládat do prohlížeče.');if(!t||!t.trim())throw Error('Ukládání na GitHub nebylo potvrzeno – výsledek nebyl centrálně uložen.');allocationGithubToken=t.trim()}return{'Accept':'application/vnd.github+json','Authorization':'Bearer '+allocationGithubToken,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}
@@ -1133,26 +1132,9 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const host=$('allocationRunHistory');if(!host)return;
   if(!allocationRepositoryReady){host.innerHTML='<span>'+(allocationRepositoryError?'Centrální historii se nepodařilo načíst: '+esc(allocationRepositoryError):'Načítám centrální historii z GitHubu…')+'</span>';return}
   const history=allocationRemoteHistory;
-  const legacyNotice=allocationLegacyHistory.length?'<div style="margin:8px 0;padding:10px;border:1px solid #d6c99c;border-radius:7px;background:#fffaf0"><strong>Na tomto počítači je nalezena starší místní historie ('+allocationLegacyHistory.length+' výpočtů).</strong><br><span>Jednorázově ji můžeš přenést do centrální historie GitHubu; po úspěšném přenosu se staré místní záznamy smažou.</span><br><button type="button" id="allocationImportLegacy" style="margin-top:7px;padding:7px 10px;border:0;border-radius:5px;background:#5b7f5c;color:#fff;font-weight:700;cursor:pointer">Přenést starší historii na GitHub</button></div>':'';
-  host.innerHTML=legacyNotice+(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+history.map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+((x.values||[]).map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join(''))+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím není uložen žádný centrální přepočet.</span>');
+host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+history.map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+((x.values||[]).map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join(''))+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím není uložen žádný centrální přepočet.</span>');
  };
- const importLegacyButton=host.querySelector('#allocationImportLegacy');
- if(importLegacyButton)importLegacyButton.addEventListener('click',async()=>{
-  try{
-   allocationGithubHeaders();
-   const merged=[],seen=new Set();
-   [...allocationRemoteHistory,...allocationLegacyHistory].sort((a,b)=>new Date(b.timestamp||0)-new Date(a.timestamp||0)).forEach(item=>{const key=item.timestamp||((item.targetMonth||'')+'|'+(item.when||''));if(!seen.has(key)){seen.add(key);merged.push(item)}});
-   const current=merged[0]||allocationRemoteCurrent;
-   if(!current)throw Error('Ve starší historii není žádný úplný výsledek k přenosu.');
-   await saveAllocationRepository(current,merged);
-   localStorage.removeItem('enerkom-alokace-runs-v62-opt');
-   localStorage.removeItem('enerkom-alokace-last-success-v2');
-   allocationLegacyHistory=[];
-   $('allocationRunStatus').textContent='Starší historie byla úspěšně přenesena na GitHub ('+merged.length+' variant).';
-   renderAllocationHistory();renderAllocationDeadlineAlert();
-  }catch(error){$('allocationRunStatus').textContent='Přenos starší historie se nezdařil: '+error.message}
- });
- const updateAllocationProgress=(percent,status,detail)=>{
+  const updateAllocationProgress=(percent,status,detail)=>{
   const p=Math.max(0,Math.min(100,Math.round(percent)));
   $('allocationProgressFill').style.width=p+'%';$('allocationProgressPercent').textContent=p+'%';
   $('allocationProgressStatus').textContent=status||'';$('allocationProgressDetail').textContent=detail||'';
