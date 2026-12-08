@@ -885,16 +885,17 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 }
 
 
-/* V64 – kompaktní výška řádků pracovní tabulky */
+/* V64 – maximálně zkompaktněné řádky při zachování čitelnosti */
 .allocation-calc-table tbody tr[data-allocation-row]{
- height:26px!important;
+ height:19px!important;
 }
 .allocation-calc-table tbody tr[data-allocation-row]>td{
  box-sizing:border-box!important;
- height:26px!important;
- padding:2px 3px!important;
- line-height:1.1!important;
+ height:19px!important;
+ padding:0 3px!important;
+ line-height:1!important;
  vertical-align:middle!important;
+ font-size:15.5px!important;
 }
 .allocation-calc-table tbody tr[data-allocation-row] .allocation-edit,
 .allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
@@ -902,38 +903,40 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-calc-table tbody tr[data-allocation-row] [data-final-kwh],
 .allocation-calc-table tbody tr[data-allocation-row] [data-final-percent]{
  box-sizing:border-box!important;
- height:21px!important;
- min-height:21px!important;
- max-height:21px!important;
- margin-top:0!important;
- margin-bottom:0!important;
- padding:1px 3px!important;
+ height:17px!important;
+ min-height:17px!important;
+ max-height:17px!important;
+ margin:0!important;
+ padding:0 2px!important;
  line-height:1!important;
- font-size:13px!important;
+ font-size:15px!important;
 }
 .allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell{
- padding:2px 3px!important;
- line-height:1.1!important;
+ padding:0 2px!important;
+ line-height:1!important;
 }
 .allocation-calc-table tbody tr[data-allocation-row] .priority-share-inline,
 .allocation-calc-table tbody tr[data-allocation-row] .num{
- line-height:1.1!important;
+ line-height:1!important;
+ font-size:15.5px!important;
 }
 .allocation-calc-table tfoot tr.alokace-detail-total{
- height:20px!important;
+ height:16px!important;
 }
 .allocation-calc-table tfoot tr.alokace-detail-total>td{
  box-sizing:border-box!important;
- height:20px!important;
+ height:16px!important;
  min-height:0!important;
- padding:1px 3px!important;
- line-height:1.05!important;
+ padding:0 2px!important;
+ line-height:1!important;
  vertical-align:middle!important;
- font-size:12px!important;
+ font-size:15px!important;
 }
 .allocation-calc-table tfoot tr.alokace-detail-total span{
- line-height:1.05!important;
+ line-height:1!important;
+ font-size:15px!important;
 }
+
 
 </style>
 </head>
