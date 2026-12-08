@@ -1020,7 +1020,7 @@ let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequen
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
 const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
 const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
-const ALLOCATION_GITHUB_TOKEN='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';
+const ALLOCATION_GITHUB_TOKEN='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';
 let allocationGithubToken=ALLOCATION_GITHUB_TOKEN,allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null;
 function $(id){return document.getElementById(id)}
 async function loadAllocationJson(path,fallback){const r=await fetch(ALLOCATION_RAW_BASE+path+'?v='+Date.now(),{cache:'no-store'});if(r.status===404)return fallback;if(!r.ok)throw Error('Centrální soubor '+path+' se nepodařilo načíst (HTTP '+r.status+').');return r.json()}
