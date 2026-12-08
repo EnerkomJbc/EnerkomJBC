@@ -457,6 +457,9 @@
         .upload-info-calendar-arrow:hover:not(:disabled) { background:#edf6ed; }
         .upload-info-calendar-arrow:disabled { opacity:.28; cursor:default; }
         .upload-info-calendar-row { display:flex; align-items:center; gap:9px; min-width:0; }
+        .upload-info-allocation-row { margin-top:5px; padding-top:9px; border-top:1px solid #dce8dc; }
+        .upload-info-allocation-row .upload-info-calendar-name { color:#355b36; }
+        .upload-info-allocation-row .upload-info-calendar-track { overflow-x:auto; }
         .upload-info-calendar-name { flex:0 0 150px; color:#334155; font-size:13px; font-weight:700; }
         .upload-info-calendar-track { display:flex; align-items:center; flex-wrap:nowrap; gap:5px; min-width:0; overflow-x:auto; padding:2px 2px 7px; }
         .upload-month-chip { display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; padding:7px 9px; border:1px solid transparent; border-radius:7px; white-space:nowrap; font-size:11px; font-weight:650; }
@@ -594,9 +597,12 @@
     <section class="map-section-heading" aria-labelledby="main-title">
         <div class="main-title-row" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
 <h1 id="main-title" style="margin:0">Interaktivní mapa sdílení energie</h1>
-<section id="allocation-deadline-alert" role="status" aria-live="polite" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #a61b2b;border-left-width:7px;border-radius:8px;background:#fff7f7;padding:8px 12px;max-width:560px;flex:1 1 420px">
-<div style="flex:1;min-width:210px"><strong style="display:block;color:#9b1c2b;font-size:13px" id="allocationAlertTitle"></strong><span style="display:block;color:#7f1d1d;font-size:12px" id="allocationDeadlineText"></span></div>
-<a href="alokace.html" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#5b7f5c;color:#fff;text-decoration:none;border-radius:6px;padding:9px 12px;font-size:12px;font-weight:700">Otevřít ALOKACE</a>
+<section id="allocation-deadline-alert" role="status" aria-live="polite" style="display:none;align-items:center;gap:8px;flex-wrap:nowrap;border:2px solid #a61b2b;border-left-width:7px;border-radius:8px;background:#fff7f7;padding:7px 10px;max-width:560px;flex:0 1 auto">
+<strong id="allocationAlertTitle" style="display:block;color:#9b1c2b;font-size:13px;white-space:nowrap"></strong>
+<a href="alokace.html" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#5b7f5c;color:#fff;text-decoration:none;border-radius:6px;padding:8px 11px;font-size:12px;font-weight:700">ALOKACE</a>
+<button type="button" id="allocationCalendarOpen" title="Otevřít kalendář InfoUPLOAD" aria-label="Otevřít kalendář InfoUPLOAD" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px solid #a9c2aa;border-radius:6px;background:#fff;color:#355b36;cursor:pointer;padding:6px">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M7.5 13h3M13.5 13h3M7.5 17h3"/></svg>
+</button>
 </section></div>
 <script>(function(){
  const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+1,1);
@@ -607,8 +613,7 @@
  const deadline=new Date(deadlineText+'T23:59:59');if(now>deadline)return;
  const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
  const year=String(target.getFullYear()).slice(-2),date=String(deadline.getDate()).padStart(2,'0')+'.'+String(deadline.getMonth()+1).padStart(2,'0')+'.';
- document.getElementById('allocationAlertTitle').textContent='Alokace '+month+'-'+year+', termín do '+date+'!';
- document.getElementById('allocationDeadlineText').textContent='Termín ověřen v kalendáři EDC. Připravte a zkontrolujte návrh alokací.';
+ document.getElementById('allocationAlertTitle').textContent='Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!';
  box.style.display='flex';
 })();</script>
         <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
@@ -3094,6 +3099,46 @@ historyStatus.textContent = 'Načítám seznam období…';
         }
         const compareMonths=Array.from({length:6},(_,i)=>new Date(latestWindowStart.getFullYear(),latestWindowStart.getMonth()+i,1));
         await uploadInfoRenderEdcMarfyCheck(validFiles,compareMonths);
+        uploadInfoRenderAllocationLastRun();
+    }
+
+    function uploadInfoRenderAllocationLastRun() {
+        const host = document.getElementById('uploadInfoCalendar');
+        if (!host) return;
+        const row = document.createElement('div');
+        row.className = 'upload-info-calendar-row upload-info-allocation-row';
+        row.dataset.sourceType = 'allocation-last-run';
+        const name = document.createElement('div');
+        name.className = 'upload-info-calendar-name';
+        name.textContent = 'Přepočet alokací';
+        const track = document.createElement('div');
+        track.className = 'upload-info-calendar-track';
+        let record = null;
+        try { record = JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1') || 'null'); } catch (error) {}
+        if (!record || !record.timestamp || !record.targetMonth) {
+            track.appendChild(uploadInfoChip('Zatím nebyl zaznamenán úspěšný přepočet', 'missing'));
+        } else {
+            const runDate = new Date(record.timestamp);
+            const [year, month] = String(record.targetMonth).split('-').map(Number);
+            const targetStart = new Date(year, month - 1, 1);
+            const currentStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+            const expired = !Number.isFinite(runDate.getTime()) || !Number.isFinite(targetStart.getTime()) || targetStart < currentStart;
+            const state = expired ? 'partial' : 'complete';
+            const status = expired ? 'Propadlý' : 'Aktuální';
+            const when = Number.isFinite(runDate.getTime()) ? runDate.toLocaleString('cs-CZ', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : 'Neznámý čas';
+            const targetLabel = Number.isFinite(targetStart.getTime()) ? targetStart.toLocaleDateString('cs-CZ', {month:'long',year:'numeric'}) : String(record.targetMonth);
+            const chip = uploadInfoChip(status + ' · ' + when + ' · návrh pro ' + targetLabel, state, 'Poslední úspěšný přepočet alokací');
+            chip.setAttribute('aria-label', status + ', poslední úspěšný přepočet ' + when + ', cílové období ' + targetLabel);
+            track.appendChild(chip);
+        }
+        row.append(name, track);
+        const existing = host.querySelector('[data-source-type="allocation-last-run"]');
+        if (existing) existing.replaceWith(row);
+        else {
+            const compare = host.querySelector('[data-source-type="edc-marfy-check"]');
+            if (compare) compare.insertAdjacentElement('afterend', row);
+            else host.appendChild(row);
+        }
     }
 
     function uploadInfoRenderCounts(files) {
@@ -3542,6 +3587,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
         document.getElementById('headerSourceData')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('sourceDataOpen')?.click(); });
         document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeHeaderMenus(); openUploadInfo(); });
+        document.getElementById('allocationCalendarOpen')?.addEventListener('click', () => { openUploadInfo(); });
         document.getElementById('headerCleanupData')?.addEventListener('click', () => {
             closeHeaderMenus();
             const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec';
