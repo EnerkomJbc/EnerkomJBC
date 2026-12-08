@@ -852,6 +852,29 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-calc-table thead tr:nth-child(2) th{padding-top:4px!important;padding-bottom:4px!important;line-height:1.1!important}
 .allocation-calc-table thead th[rowspan]{vertical-align:middle!important}
 @media(max-width:1100px){.allocation-calc-table thead th{padding:3px 2px!important;font-size:10px!important;line-height:1.08!important}}
+
+/* Oprava verze 62: buňka PRIORITA musí zachovat tabulkové zobrazení */
+.allocation-calc-table td.priority-adjust-cell{
+ display:table-cell!important;
+ vertical-align:middle!important;
+ text-align:center!important;
+ white-space:normal!important;
+}
+.allocation-calc-table td.priority-adjust-cell .priority-edit{
+ display:inline-block!important;
+ box-sizing:border-box!important;
+ width:68%!important;
+ max-width:110px!important;
+ min-width:0!important;
+ vertical-align:middle!important;
+ margin:0 2px 0 0!important;
+}
+.allocation-calc-table td.priority-adjust-cell .priority-share-inline{
+ display:inline-block!important;
+ vertical-align:middle!important;
+ white-space:nowrap!important;
+}
+
 </style>
 </head>
 <body>
