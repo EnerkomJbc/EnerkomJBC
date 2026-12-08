@@ -225,7 +225,9 @@ async function runOptimization(payload){
   if(best){percentages=best.percentages;consumerTotals=best.consumerTotals;currentEval=evaluate(model,profiles,percentages,targetDays,true);moves++}
  }
  const finalEval=evaluate(model,profiles,percentages,targetDays,true);
+ const finalConsumerTotals=new Float64Array(model.consumers.length);for(let i=0;i<model.links.length;i++)finalConsumerTotals[model.links[i].ci]+=percentages[i];
  for(let s=0;s<model.sources.length;s++){let sum=0;for(const i of model.bySource[s])sum+=percentages[i];if(Math.abs(sum-sourceTotals[s])>0.0001)throw Error("Optimalizace změnila součet alokací zdroje "+model.sources[s].slice(-4)+".");}
+ for(let c=0;c<model.consumers.length;c++){if(finalConsumerTotals[c]<consumerBounds[c].min-0.0001||finalConsumerTotals[c]>consumerBounds[c].max+0.0001)throw Error("Optimalizace porušila ochranný limit odběru "+model.consumers[c].slice(-4)+".");}
  const weightSummary=profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight,coverage:p.days/p.monthDays}));
  const values=model.links.map((l,i)=>({
   source:l.source,ean:l.consumer,name:l.name,priority:l.priority,
@@ -241,11 +243,11 @@ async function runOptimization(payload){
  const sourceProduction={};model.sources.forEach((s,i)=>sourceProduction[s]=finalEval.sourceProduction[i]);
  const consumerFlags={};model.consumers.forEach((c,i)=>consumerFlags[c]=consumerBounds[i].kind);
  return {
-  targetMonth,algorithmVersion:"EDC-ITERACE-OPT-1.0",validation,
+  targetMonth,algorithmVersion:"EDC-ITERACE-OPT-1.1",validation,
   historical:weightSummary,baselineKwh:initial.score,optimizedKwh:finalEval.score,
   gainKwh:finalEval.score-initial.score,gainPercent:initial.score?((finalEval.score-initial.score)/initial.score*100):0,
   moves,evaluations,sources:model.sources.length,rows:model.links.length,values,sourceProduction,consumerFlags,
-  warnings:["Sezónní odhad vychází z dostupných období "+profiles.map(p=>p.period).join(", ")+". Přímý historický analog cílového měsíce není k dispozici; prosincová MTD data mají kvůli neúplnosti pouze doplňkovou váhu."]
+  warnings:(function(){const w=["Sezónní odhad vychází z dostupných období "+profiles.map(p=>p.period).join(", ")+". Přímý historický analog cílového měsíce není k dispozici; prosincová MTD data mají kvůli neúplnosti pouze doplňkovou váhu."];const n=consumerBounds.filter(x=>x.kind.indexOf("bez historických dat")===0).length;if(n)w.push(n+" odběrů bez historických dat bylo ponecháno na současné alokaci.");return w})()
  };
 }
 self.onmessage=async function(event){
