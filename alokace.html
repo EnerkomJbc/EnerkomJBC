@@ -1123,14 +1123,13 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-rounded-total]').textContent=allocationOptimized?rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %':'−';
  }
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
- const allocationHistoryKey='enerkom-alokace-runs-v62-opt';
  const renderAllocationHistory=()=>{
   const host=$('allocationRunHistory');if(!host)return;
-  let history=[];try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){}
-  host.innerHTML=history.length?'<strong>Historie přepočtů (zatím v tomto prohlížeči)</strong>'+history.slice(0,8).map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+(Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2}))+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+x.values.map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join('')+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím nebyl uložen žádný přepočet.</span>';
+  if(!allocationRepositoryReady){host.innerHTML='<span>'+(allocationRepositoryError?'Centrální historii se nepodařilo načíst: '+esc(allocationRepositoryError):'Načítám centrální historii z GitHubu…')+'</span>';return}
+  const history=allocationRemoteHistory;
+  host.innerHTML=history.length?'<strong>Historie přepočtů (GitHub)</strong>'+history.slice(0,8).map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+((x.values||[]).map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join(''))+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím není uložen žádný centrální přepočet.</span>';
  };
-
- const updateAllocationProgress=(percent,status,detail)=>{
+ const updateAllocationProgress= const updateAllocationProgress=(percent,status,detail)=>{
   const p=Math.max(0,Math.min(100,Math.round(percent)));
   $('allocationProgressFill').style.width=p+'%';$('allocationProgressPercent').textContent=p+'%';
   $('allocationProgressStatus').textContent=status||'';$('allocationProgressDetail').textContent=detail||'';
@@ -1221,47 +1220,22 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   allocationOptimized=true;
   groups.forEach(group=>recalcAllocationGroup(group,false));
  };
- const restoreLatestAllocationResult=()=>{
+ const restoreLatestAllocationResult=async()=>{
+  await allocationRepositoryLoadPromise;
+  if(!allocationRepositoryReady){$('allocationRunStatus').textContent='Centrální výsledek se nepodařilo načíst z GitHubu: '+allocationRepositoryError;return false}
   if($('analysisPeriod')?.value!=='current'||!allocationCurrentPeriod)return false;
-  const [year,month]=allocationCurrentPeriod.split('-').map(Number);
-  const targetDate=new Date(year,month,1);
-  const expectedTarget=targetDate.getFullYear()+'-'+String(targetDate.getMonth()+1).padStart(2,'0');
-  let history=[];
-  try{history=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]')}catch(e){return false}
-  const record=history.find(x=>x&&x.targetMonth===expectedTarget&&Array.isArray(x.values)&&x.values.length);
-  if(!record)return false;
-  const expectedPairs=new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)+'|'+canonicalEAN(x.consumer)));
-  const savedPairs=new Set(record.values.map(v=>canonicalEAN(v.source||v.eand||'')+'|'+canonicalEAN(v.ean||v.consumer||v.eano||'')));
+  const [year,month]=allocationCurrentPeriod.split('-').map(Number),targetDate=new Date(year,month,1),expectedTarget=targetDate.getFullYear()+'-'+String(targetDate.getMonth()+1).padStart(2,'0'),record=allocationRemoteCurrent;
+  if(!record||record.targetMonth!==expectedTarget||!Array.isArray(record.values)||!record.values.length)return false;
+  const expectedPairs=new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)+'|'+canonicalEAN(x.consumer))),savedPairs=new Set(record.values.map(v=>canonicalEAN(v.source||v.eand||'')+'|'+canonicalEAN(v.ean||v.consumer||v.eano||'')));
   if(!expectedPairs.size||record.values.length!==expectedPairs.size||savedPairs.size!==expectedPairs.size||[...expectedPairs].some(k=>!savedPairs.has(k)))return false;
   let sourceProduction=record.sourceProduction&&typeof record.sourceProduction==='object'?{...record.sourceProduction}:{};
-  if(!Object.keys(sourceProduction).length){
-   const estimates=new Map();
-   record.values.forEach(v=>{
-    const pct=Number(v.percent),allocated=Number(v.allocatedKwh);
-    if(!Number.isFinite(pct)||pct<=0||!Number.isFinite(allocated))return;
-    const source=canonicalEAN(v.source||v.eand||'');
-    if(!source)return;
-    const estimate=allocated/(pct/100);
-    if(!estimates.has(source))estimates.set(source,[]);
-    estimates.get(source).push(estimate);
-   });
-   estimates.forEach((items,source)=>{
-    if(items.length)sourceProduction[source]=items.reduce((a,b)=>a+b,0)/items.length;
-   });
-  }
+  if(!Object.keys(sourceProduction).length){const estimates=new Map();record.values.forEach(v=>{const pct=Number(v.percent),allocated=Number(v.allocatedKwh);if(!Number.isFinite(pct)||pct<=0||!Number.isFinite(allocated))return;const source=canonicalEAN(v.source||v.eand||'');if(!source)return;const estimate=allocated/(pct/100);if(!estimates.has(source))estimates.set(source,[]);estimates.get(source).push(estimate)});estimates.forEach((items,source)=>{if(items.length)sourceProduction[source]=items.reduce((a,b)=>a+b,0)/items.length})}
   const requiredSources=[...new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)))];
   if(requiredSources.some(source=>!Object.keys(sourceProduction).some(key=>canonicalEAN(key)===source&&Number.isFinite(Number(sourceProduction[key])))))return false;
-  try{
-   applyAllocationResult({...record,sourceProduction});
-   $('allocationRunStatus').textContent='Obnoven poslední úspěšný návrh pro '+expectedTarget+' z '+(record.when||record.timestamp||'dřívějšího přepočtu')+'. Nebyl spuštěn nový výpočet.';
-   return true;
-  }catch(error){
-   allocationOptimized=false;
-   $('allocationRunStatus').textContent='Uložený návrh pro '+expectedTarget+' nebylo možné bezpečně obnovit: '+error.message;
-   return false;
-  }
+  try{applyAllocationResult({...record,sourceProduction});$('allocationRunStatus').textContent='Obnoven poslední centrálně uložený návrh pro '+expectedTarget+' z '+(record.when||record.timestamp||'dřívějšího přepočtu')+'. Nebyl spuštěn nový výpočet.';return true}
+  catch(error){allocationOptimized=false;$('allocationRunStatus').textContent='Centrálně uložený návrh pro '+expectedTarget+' nebylo možné bezpečně obnovit: '+error.message;return false}
  };
- const runAllocationOptimization=async()=>{
+ const runAllocationOptimization=async()=>{ const runAllocationOptimization=async()=>{
   const button=$('allocationRecalculate');if(!button||button.disabled)return;
   if(!Array.isArray(DATA_FILES)||!allocationCurrentConfig.length||!allocationCurrentPeriod){$('allocationRunStatus').textContent='Přepočet nelze spustit: chybí aktuální sestava MARFY.';return}
   button.disabled=true;button.textContent='⏳ Probíhá optimalizace…';openAllocationProgress();
