@@ -194,41 +194,35 @@ async function runOptimization(payload){
   consumerBounds.push({min,max,kind,consumption:cons,baseline});
  }
  let percentages=current.slice(),consumerTotals=consumerBase.slice(),currentEval=initial,moves=0,evaluations=0;
- const steps=[2.0,1.0];
- const candidatesPerSource=4;
- let totalCandidates=0;
- for(let pass=0;pass<steps.length;pass++)totalCandidates+=model.sources.length*candidatesPerSource;
- let done=0;
+ const steps=[2.0,1.0,0.5,0.1];
+ const maxMovesPerStep=8;
  for(let pass=0;pass<steps.length;pass++){
-  const step=steps[pass],eff=currentEval.pairTotals.map((v,i)=>v/Math.max(percentages[i],0.1));
-  let best=null,bestScore=currentEval.score;
-  for(let si=0;si<model.sources.length;si++){
-   const indices=model.bySource[si].slice();
-   const donors=indices.filter(i=>percentages[i]>=step+0.009&&consumerTotals[model.links[i].ci]-step>=consumerBounds[model.links[i].ci].min-1e-7).sort((a,b)=>eff[a]-eff[b]);
-   const recipients=indices.filter(i=>consumerTotals[model.links[i].ci]+step<=consumerBounds[model.links[i].ci].max+1e-7&&percentages[i]+step<=100.0001).sort((a,b)=>eff[b]-eff[a]);
-   const pairs=[];
-   if(donors.length&&recipients.length){
-    pairs.push([donors[0],recipients[0]]);
-    if(donors[1])pairs.push([donors[1],recipients[0]]);
-    if(recipients[1])pairs.push([donors[0],recipients[1]]);
-    if(donors[1]&&recipients[1])pairs.push([donors[1],recipients[1]]);
-   }
-   for(const pair of pairs){
-    const from=pair[0],to=pair[1],lf=model.links[from],lt=model.links[to];
-    done++;
-    if(from===to){postMessage({type:"progress",percent:42+Math.round(done/totalCandidates*40),status:"Testuji varianty procent",detail:"Varianta "+done+" / "+totalCandidates});continue}
+  const step=steps[pass];
+  for(let move=0;move<maxMovesPerStep;move++){
+   const eff=currentEval.pairTotals.map((v,i)=>v/Math.max(percentages[i],0.1));
+   let best=null,bestScore=currentEval.score;
+   for(let si=0;si<model.sources.length;si++){
+    const indices=model.bySource[si].slice();
+    const donors=indices.filter(i=>percentages[i]>=step+0.009&&consumerTotals[model.links[i].ci]-step>=consumerBounds[model.links[i].ci].min-1e-7).sort((a,b)=>eff[a]-eff[b]);
+    const recipients=indices.filter(i=>consumerTotals[model.links[i].ci]+step<=consumerBounds[model.links[i].ci].max+1e-7&&percentages[i]+step<=100.0001).sort((a,b)=>eff[b]-eff[a]);
+    if(!donors.length||!recipients.length)continue;
+    const from=donors[0],to=recipients[0],lf=model.links[from],lt=model.links[to];
+    if(from===to)continue;
     const next=percentages.slice();next[from]=Math.round((next[from]-step)*10)/10;next[to]=Math.round((next[to]+step)*10)/10;
-    if(next[from]<0.009||next[to]>100.0001){postMessage({type:"progress",percent:42+Math.round(done/totalCandidates*40),status:"Testuji varianty procent",detail:"Varianta "+done+" / "+totalCandidates});continue}
+    if(next[from]<0.009||next[to]>100.0001)continue;
     const nextTotals=consumerTotals.slice();
     if(lf.ci!==lt.ci){nextTotals[lf.ci]-=step;nextTotals[lt.ci]+=step}
-    if(nextTotals[lf.ci]<consumerBounds[lf.ci].min-1e-7||nextTotals[lt.ci]>consumerBounds[lt.ci].max+1e-7){postMessage({type:"progress",percent:42+Math.round(done/totalCandidates*40),status:"Testuji varianty procent",detail:"Varianta "+done+" / "+totalCandidates});continue}
+    if(nextTotals[lf.ci]<consumerBounds[lf.ci].min-1e-7||nextTotals[lt.ci]>consumerBounds[lt.ci].max+1e-7)continue;
     const result=evaluate(model,profiles,next,targetDays,false);evaluations++;
-    if(result.score>bestScore+0.0001){best={percentages:next,consumerTotals:nextTotals,from,to,score:result.score};bestScore=result.score}
-    postMessage({type:"progress",percent:42+Math.round(done/totalCandidates*40),status:"Testuji varianty procent",detail:"Varianta "+done+" / "+totalCandidates+" · nejlepší zatím "+bestScore.toFixed(2)+" kWh"});
-    await new Promise(resolve=>setTimeout(resolve,0));
+    if(result.score>bestScore+0.0001){best={percentages:next,consumerTotals:nextTotals,score:result.score};bestScore=result.score}
    }
+   if(!best)break;
+   percentages=best.percentages;consumerTotals=best.consumerTotals;
+   currentEval=evaluate(model,profiles,percentages,targetDays,true);moves++;
+   const progress=42+Math.round(((pass+(move+1)/maxMovesPerStep)/steps.length)*40);
+   postMessage({type:"progress",percent:progress,status:"Postupně zlepšuji návrh",detail:"Přijato "+moves+" změn · krok "+step.toFixed(1)+" procentního bodu · "+currentEval.score.toFixed(2)+" kWh."});
+   await new Promise(resolve=>setTimeout(resolve,0));
   }
-  if(best){percentages=best.percentages;consumerTotals=best.consumerTotals;currentEval=evaluate(model,profiles,percentages,targetDays,true);moves++}
  }
  const finalEval=evaluate(model,profiles,percentages,targetDays,true);
  const finalConsumerTotals=new Float64Array(model.consumers.length);for(let i=0;i<model.links.length;i++)finalConsumerTotals[model.links[i].ci]+=percentages[i];
@@ -249,11 +243,11 @@ async function runOptimization(payload){
  const sourceProduction={};model.sources.forEach((s,i)=>sourceProduction[s]=finalEval.sourceProduction[i]);
  const consumerFlags={};model.consumers.forEach((c,i)=>consumerFlags[c]=consumerBounds[i].kind);
  return {
-  targetMonth,algorithmVersion:"EDC-ITERACE-OPT-1.2",validation,validations:validationResults,
+  targetMonth,algorithmVersion:"EDC-ITERACE-OPT-1.3",validation,validations:validationResults,
   historical:weightSummary,baselineKwh:initial.score,optimizedKwh:finalEval.score,
   gainKwh:finalEval.score-initial.score,gainPercent:initial.score?((finalEval.score-initial.score)/initial.score*100):0,
-  moves,evaluations,sources:model.sources.length,rows:model.links.length,values,sourceProduction,consumerFlags,
-  warnings:(function(){const w=["Sezónní odhad vychází z dostupných období "+profiles.map(p=>p.period).join(", ")+". Přímý historický analog cílového měsíce není k dispozici; prosincová MTD data mají kvůli neúplnosti pouze doplňkovou váhu."];const n=consumerBounds.filter(x=>x.kind.indexOf("bez historických dat")===0).length;if(n)w.push(n+" odběrů bez historických dat bylo ponecháno na současné alokaci.");return w})()
+  moves,evaluations,search:{method:"greedy-best-transfer",stepSizes:[2.0,1.0,0.5,0.1],maxMovesPerStep:8,candidatePolicy:"one best donor/recipient pair per source; candidate ranking is recalculated after every accepted move"},sources:model.sources.length,rows:model.links.length,values,sourceProduction,consumerFlags,
+  warnings:(function(){const w=["Sezónní odhad vychází z dostupných období "+profiles.map(p=>p.period).join(", ")+". Přímý historický analog cílového měsíce není k dispozici; prosincová MTD data mají kvůli neúplnosti pouze doplňkovou váhu.","Optimalizace používá iterativní lokální hledání nejlepších přesunů; výsledek není důkazem globálního matematického optima."];const n=consumerBounds.filter(x=>x.kind.indexOf("bez historických dat")===0).length;if(n)w.push(n+" odběrů bez historických dat bylo ponecháno na současné alokaci.");return w})()
  };
 }
 self.onmessage=async function(event){
