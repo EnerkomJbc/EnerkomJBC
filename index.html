@@ -612,7 +612,7 @@
  if(!box||!deadlineText)return;
  const deadline=new Date(deadlineText+'T23:59:59');if(now>deadline)return;
  const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
- const year=String(target.getFullYear()).slice(-2),date=String(deadline.getDate()).padStart(2,'0')+'.'+String(deadline.getMonth()+1).padStart(2,'0')+'.';
+ const date=String(deadline.getDate()).padStart(2,'0')+'.'+String(deadline.getMonth()+1).padStart(2,'0');
  document.getElementById('allocationAlertTitle').textContent='Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!';
  box.style.display='flex';
 })();</script>
@@ -2989,6 +2989,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                 row.append(name, track);
                 host.appendChild(row);
             });
+            uploadInfoRenderAllocationLastRun();
             return;
         }
 
