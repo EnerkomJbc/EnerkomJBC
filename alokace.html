@@ -1274,7 +1274,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
       const previous=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');previous.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(previous.slice(0,40)));
       localStorage.setItem('enerkom-alokace-last-success-v2',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
       renderAllocationDeadlineAlert();renderAllocationHistory();
-      $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Uloženo '+record.when+'.';
+      $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Zapsáno do místní historie '+record.when+'.';
       finishAllocationProgress(result);
      }catch(error){failAllocationProgress('Výpočet proběhl, ale zápis výsledku do historie se nezdařil: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl uložen: '+error.message}
      button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
