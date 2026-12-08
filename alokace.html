@@ -938,7 +938,7 @@ Ukázkový komentovaný příklad
    <p><strong>Bezpečnostní a provozní pravidla:</strong> přepočet nikdy sám nezapisuje změny do EDC. „Finální přepočet“ znamená pouze aktuálně nejlepší pracovní návrh, nikoli schválené nebo uzamčené nastavení. Změny do EDC zadává obsluha ručně až po kontrole. Přesný termín se ověřuje v aktuálním kalendáři EDC.</p>
    <p><strong>Ověření modelu:</strong> Simulace byla ověřena proti EDC exportům za říjen i listopad 2026. Říjen: 142 vazeb, 960,10 kWh; listopad: 2 880 čtvrthodin, 143 vazeb, 281,59 kWh. V obou měsících je rozdíl 0,00 kWh v každé porovnávané vazbě. Tím je ověřen model iterací EDC; samostatně se stále vyhodnocuje kvalita optimalizačního hledání.</p>
    <h3>0.4 Stav implementace</h3>
-   <p>Optimalizátor 1.3 běží v samostatném výpočetním vlákně a používá ověřenou simulaci EDC. Počínaje současnými procenty postupně hledá nejvýhodnější přesun mezi dvěma vazbami stejného výrobního zdroje. Přínos každé dvojice EANd–EANo průběžně přepočítává ze simulovaných kWh na jeden procentní bod; po každé přijaté změně znovu vyhodnotí kandidáty. Používá kroky 2,0 / 1,0 / 0,5 / 0,1 procentního bodu a nejvýše 8 přijatých změn v každém kroku. Zachovává součet procent každého zdroje, priority EDC a pracovní limity odběrů. Jde o heuristické lokální hledání, nikoli důkaz globálního matematického optima. Ověřovací běh pro leden 2027 nad daty dostupnými k 7. 12. 2026: 143 vazeb, 10 zdrojů a 34 odběrů; baseline 575,44 kWh, nalezený návrh 582,75 kWh, zlepšení +7,31 kWh (+1,27 %), 26 přijatých změn a 270 vyhodnocených kandidátů. Model EDC prošel kontrolou na říjnu (142 vazeb, 960,10 kWh) i listopadu (143 vazeb, 281,59 kWh), s rozdílem 0,00 kWh v obou měsících. Historická váha: říjen 41,92 %, listopad 55,90 %, prosincová MTD 2,18 %. Přímý lednový historický analog není k dispozici; odběr bez historie zůstává na současné alokaci a je označen jako nejistý. Historie přepočtů je zatím uložena pouze v prohlížeči; centrální GitHub úložiště a oprávnění k přepočtu budou navazující samostatná etapa.</p>
+   <p>Optimalizátor 1.3 běží v samostatném výpočetním vlákně a používá ověřenou simulaci EDC. Počínaje současnými procenty postupně hledá nejvýhodnější přesun mezi dvěma vazbami stejného výrobního zdroje. Přínos každé dvojice EANd–EANo průběžně přepočítává ze simulovaných kWh na jeden procentní bod; po každé přijaté změně znovu vyhodnotí kandidáty. Používá kroky 2,0 / 1,0 / 0,5 / 0,1 procentního bodu a nejvýše 8 přijatých změn v každém kroku. Zachovává součet procent každého zdroje, priority EDC a pracovní limity odběrů. Jde o heuristické lokální hledání, nikoli důkaz globálního matematického optima. Ověřovací běh pro leden 2027 nad daty dostupnými k 7. 12. 2026: 143 vazeb, 10 zdrojů a 34 odběrů; baseline 575,44 kWh, nalezený návrh 582,75 kWh, zlepšení +7,31 kWh (+1,27 %), 26 přijatých změn a 270 vyhodnocených kandidátů. Model EDC prošel kontrolou na říjnu (142 vazeb, 960,10 kWh) i listopadu (143 vazeb, 281,59 kWh), s rozdílem 0,00 kWh v obou měsících. Historická váha: říjen 41,92 %, listopad 55,90 %, prosincová MTD 2,18 %. Přímý lednový historický analog není k dispozici; odběr bez historie zůstává na současné alokaci a je označen jako nejistý. <strong>Verze 63:</strong> poslední úspěšný přepočet se načítá z GitHubu <code>ALOKACE/aktualni.json</code>; všechny předchozí varianty jsou v <code>ALOKACE/historie.json</code>. Aplikace nepoužívá místní úložiště pro výsledky. Každý nový výpočet uloží oba soubory v jednom GitHub commitu. Tlačítko přepočtu zůstává viditelné, ale po termínu EDC se funkce nespustí; historie zůstává dostupná. Výpočetní okno se řídí pravidlem deseti pracovních dní před koncem běžícího měsíce, s českými státními svátky a známým termínem 16. 12. 2026 pro leden 2027. Algoritmus 1.3 ani výpočetní worker nebyly změněny.</p>
    <h3>1. Proč ALOKACE vzniká</h3>
    <p>Nastavení sdílení v EDC je potřeba pravidelně přizpůsobovat tomu, jak jednotlivé výrobní zdroje a odběrná místa skutečně fungují. Spotřeba se během roku mění – například kvůli vytápění v zimě, sezónnímu provozu nebo běžným změnám odběru. Cílem je připravit vhodnější rozdělení dostupné výroby mezi odběrná místa pro následující měsíc.</p>
    <h3>2. Pravidelný měsíční cyklus</h3>
@@ -959,7 +959,7 @@ Ukázkový komentovaný příklad
    <p>Optimalizátor v61 provádí změny v celých procentních bodech (kroky 2,0 a 1,0). Případná desetinná část, například stávající rezerva 0,1 procentního bodu, zůstává zachována. Součet procent každého zdroje se po přepočtu přesně zachová podle výchozí sestavy MARFY; optimalizátor jej svévolně nezaokrouhluje na 100 % ani nesnižuje na 99,9 %, protože by tím změnil dohodnutý výchozí součet. Konečné ruční úpravy před zadáním do EDC zůstávají na obsluze.</p>
    <h3>8. Výstup – návrh alokací pro další měsíc</h3>
    <p>Výsledkem bude návrh procentuálních alokací pro každý zdroj a jeho odběrná místa. Hlavním kritériem úspěšnosti není co nejpřesnější kopírování průměrné spotřeby, ale <strong>co největší celkové skutečně sdílené množství energie</strong>. Návrh bude možné zkontrolovat, ručně upravit a schválit. Teprve poté se připraví dávkový soubor pro EDC; konečné rozhodnutí o změnách a jejich odeslání zůstává na obsluze.</p>
-   <div class="allocation-vision-note"><strong>Cílový stav:</strong> z nahraných a ověřených dat rychle zjistit, jak skupina právě funguje, navrhnout přiměřené měsíční rozdělení sdílené energie, případně ho nasimulovat v různých režimech, ručně doladit a připravit bezpečný dávkový import pro následující měsíc. Čtvrthodinová simulace EDC a první lokální optimalizace jsou již funkční. Dalšími kroky zůstávají širší sezónní historie, odhad nových odběrů podle podobných profilů, analytická okna a bezpečná příprava dávkového exportu pro EDC.</div>
+   <div class="allocation-vision-note"><strong>Cílový stav:</strong> z nahraných a ověřených dat rychle zjistit, jak skupina právě funguje, navrhnout přiměřené měsíční rozdělení sdílené energie, případně ho nasimulovat v různých režimech, ručně doladit a připravit bezpečný dávkový import pro následující měsíc. Čtvrthodinová simulace EDC a optimalizátor 1.3 jsou funkční. Verze 63 centrálně ukládá aktuální výsledek i historii přepočtů na GitHub.</div>
   </div>
  </section>
 </div>
@@ -1148,7 +1148,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const finishAllocationProgress=(result)=>{
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
   const checks=result.validations||[result.validation];
-  updateAllocationProgress(100,'Přepočet úspěšně dokončen','Model EDC ověřen: '+checks.map(v=>v.period+' – '+v.pairs+' vazeb, '+v.totalActual.toFixed(2)+' kWh, rozdíl '+v.totalDiff.toFixed(2)+' kWh').join('; ')+'. Výsledek byl uložen do místní historie variant.');
+  updateAllocationProgress(100,'Přepočet úspěšně dokončen','Model EDC ověřen: '+checks.map(v=>v.period+' – '+v.pairs+' vazeb, '+v.totalActual.toFixed(2)+' kWh, rozdíl '+v.totalDiff.toFixed(2)+' kWh').join('; ')+'. Výsledek a historie byly uloženy na GitHub.');
   const gain=(result.gainKwh>=0?'+':'')+Number(result.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
   $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Současné nastavení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Nový návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · otestované varianty: '+result.evaluations+'<br>Ověření EDC: '+checks.map(v=>v.period+' – '+v.pairs+' vazeb / '+v.totalActual.toFixed(2)+' kWh').join('; ')+'<br>Historická období: '+result.historical.map(x=>x.period+' ('+Math.round(x.weight*100)+' %)').join(', ')+'<br><em>'+esc((result.warnings||[]).join(' '))+'</em>';
   $('allocationProgressResult').style.display='block';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
@@ -1235,12 +1235,16 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   try{applyAllocationResult({...record,sourceProduction});$('allocationRunStatus').textContent='Obnoven poslední centrálně uložený návrh pro '+expectedTarget+' z '+(record.when||record.timestamp||'dřívějšího přepočtu')+'. Nebyl spuštěn nový výpočet.';return true}
   catch(error){allocationOptimized=false;$('allocationRunStatus').textContent='Centrálně uložený návrh pro '+expectedTarget+' nebylo možné bezpečně obnovit: '+error.message;return false}
  };
- const runAllocationOptimization=async()=>{ const runAllocationOptimization=async()=>{
+ const runAllocationOptimization=async()=>{
   const button=$('allocationRecalculate');if(!button||button.disabled)return;
+  const targetForRun=getAllocationTargetMonth(),windowState=getAllocationWindowState(targetForRun);
+  if(!windowState.open){$('allocationRunStatus').textContent=windowState.message;renderAllocationDeadlineAlert();return}
+  await allocationRepositoryLoadPromise;
+  if(!allocationRepositoryReady){$('allocationRunStatus').textContent='Přepočet nelze spustit: centrální úložiště GitHub se nepodařilo načíst. '+allocationRepositoryError;return}
   if(!Array.isArray(DATA_FILES)||!allocationCurrentConfig.length||!allocationCurrentPeriod){$('allocationRunStatus').textContent='Přepočet nelze spustit: chybí aktuální sestava MARFY.';return}
   button.disabled=true;button.textContent='⏳ Probíhá optimalizace…';openAllocationProgress();
   try{
-   const [year,month]=allocationCurrentPeriod.split('-').map(Number),targetDate=new Date(year,month,1),targetMonth=targetDate.getFullYear()+'-'+String(targetDate.getMonth()+1).padStart(2,'0');
+   const targetMonth=getAllocationTargetMonth();
    const periods=[...new Set(DATA_FILES.filter(f=>f.type==='edc_vyroba'&&f.period&&f.period<=allocationCurrentPeriod).map(f=>f.period))]
     .filter(p=>findAllocationFile('edc_sdileni',p)).sort().slice(-3);
    if(periods.length<2)throw Error('V DATA_WEB nejsou dostupná alespoň dvě historická období s EDC výrobou i sdílením.');
@@ -1263,7 +1267,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validations};
    updateAllocationProgress(18,'Spouštím ověřený model EDC','Simulace proběhne v odděleném výpočetním vlákně; stránka zůstane reagovat.');
    allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=63-opt-2');
-   allocationProgressWorker.onmessage=event=>{
+   allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
     if(message.type==='error'){
@@ -1276,10 +1280,11 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
       const result=message.result;applyAllocationResult(result);
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
       const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,validations:result.validations,historical:result.historical,values:result.values,sourceProduction:result.sourceProduction,consumerFlags:result.consumerFlags,search:result.search||null,warnings:result.warnings||[]};
-      const previous=JSON.parse(localStorage.getItem(allocationHistoryKey)||'[]');previous.unshift(record);localStorage.setItem(allocationHistoryKey,JSON.stringify(previous.slice(0,40)));
-      localStorage.setItem('enerkom-alokace-last-success-v2',JSON.stringify({timestamp:record.timestamp,targetMonth:record.targetMonth,period:record.period,sources:record.sources,rows:record.rows,optimizedKwh:record.optimizedKwh,gainKwh:record.gainKwh,algorithmVersion:record.algorithmVersion}));
+      const nextHistory=[record,...allocationRemoteHistory];
+      $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám aktuální výsledek a historii na GitHub…';
+      await saveAllocationRepository(record,nextHistory);
       renderAllocationDeadlineAlert();renderAllocationHistory();
-      $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Zapsáno do místní historie '+record.when+'.';
+      $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Centrální historie aktualizována '+record.when+'.';
       finishAllocationProgress(result);
      }catch(error){failAllocationProgress('Výpočet proběhl, ale zápis výsledku do historie se nezdařil: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl uložen: '+error.message}
      button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
@@ -1300,6 +1305,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  $('allocationProgressClose')?.addEventListener('click',closeAllocationProgress);
  $('allocationProgressX')?.addEventListener('click',closeAllocationProgress);
  renderAllocationHistory();
+ allocationRepositoryLoadPromise.then(()=>{renderAllocationHistory();renderAllocationDeadlineAlert();restoreLatestAllocationResult()});
  $('proposalTables').addEventListener('click',e=>{const btn=e.target.closest('#allocationFullWidth');if(!btn)return;const wide=document.body.classList.toggle('allocation-page-wide');btn.setAttribute('aria-pressed',String(wide));btn.textContent=wide?'↙ Vrátit běžnou šířku':'⛶ Roztáhnout tabulku na celou šířku stránky'});
  $('proposalTables').oninput=e=>{
   const t=e.target,group=t.closest('[data-allocation-group]');if(!group)return;
@@ -1322,8 +1328,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  
  $('proposalTables').querySelectorAll('[data-proposal-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.proposalToggle,row=$('proposalTables').querySelector('[data-proposal-detail="'+id+'"]'),open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));row.hidden=open;btn.querySelector('.alokace-chevron').textContent=open?'›':'⌄'}));
   const firstProposalToggle=$('proposalTables').querySelector('[data-proposal-toggle]');if(firstProposalToggle){const firstProposalId=firstProposalToggle.dataset.proposalToggle,firstProposalDetail=$('proposalTables').querySelector('[data-proposal-detail="'+firstProposalId+'"]');firstProposalToggle.setAttribute('aria-expanded','true');if(firstProposalDetail)firstProposalDetail.hidden=false;const firstProposalChevron=firstProposalToggle.querySelector('.alokace-chevron');if(firstProposalChevron)firstProposalChevron.textContent='⌄';}
- restoreLatestAllocationResult();
-
+ 
 }
 function loadPeriod(){
  const requestId=++periodLoadSequence;
