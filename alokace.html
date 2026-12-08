@@ -878,7 +878,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 </style>
 </head>
 <body>
-<script src="shared-layout.js?v=62"></script>
+<script src="shared-layout.js?v=63"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -1018,26 +1018,34 @@ const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
 const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
 let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
+const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
+const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
+let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null;
 function $(id){return document.getElementById(id)}
-function renderAllocationDeadlineAlert(){
- const box=$('allocationPageDeadlineAlert');if(!box)return;
- const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+1,1);
- const key=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
- const deadlines={'2027-01':'2026-12-16'};
- const deadlineText=deadlines[key];
- let record=null;try{record=JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v2')||'null')}catch(error){}
- const calculated=!!(record&&record.timestamp&&record.targetMonth===key);
- if(!calculated&&deadlineText){
-  const d=new Date(deadlineText+'T12:00:00');
-  const date=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
-  const month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ');
-  box.textContent='Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!';
-  box.title='Termín ověřen v kalendáři portálu EDC, připravte a zkontrolujte návrh alokací!';
-  box.style.display='inline-flex';
- }else{box.textContent='';box.title='';box.style.display='none'}
+async function loadAllocationJson(path,fallback){const r=await fetch(ALLOCATION_RAW_BASE+path+'?v='+Date.now(),{cache:'no-store'});if(r.status===404)return fallback;if(!r.ok)throw Error('Centrální soubor '+path+' se nepodařilo načíst (HTTP '+r.status+').');return r.json()}
+async function loadAllocationRepository(){const [current,history]=await Promise.all([loadAllocationJson(ALLOCATION_CURRENT_PATH,null),loadAllocationJson(ALLOCATION_HISTORY_PATH,[])]);allocationRemoteCurrent=current&&typeof current==='object'?current:null;allocationRemoteHistory=Array.isArray(history)?history:[];allocationRepositoryReady=true;allocationRepositoryError='';return true}
+function allocationGithubHeaders(){if(!allocationGithubToken){const t=window.prompt('Pro uložení výsledku na GitHub vlož přístupový token s oprávněním Contents: Read and write. Token zůstane pouze v paměti této otevřené stránky a nebude se ukládat do prohlížeče.');if(!t||!t.trim())throw Error('Ukládání na GitHub nebylo potvrzeno – výsledek nebyl centrálně uložen.');allocationGithubToken=t.trim()}return{'Accept':'application/vnd.github+json','Authorization':'Bearer '+allocationGithubToken,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}
+async function allocationGithubRequest(path,method='GET',body=null){const r=await fetch('https://api.github.com/repos/'+ALLOCATION_REPO+path,{method,headers:allocationGithubHeaders(),body:body===null?undefined:JSON.stringify(body)});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(e){data={message:raw||'Neznámá odpověď GitHub API.'}}if(!r.ok){if(r.status===401||r.status===403)allocationGithubToken='';throw Error('GitHub API ('+r.status+'): '+(data.message||r.statusText))}return data}
+function allocationUtf8Base64(value){const bytes=new TextEncoder().encode(value);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary)}
+async function saveAllocationRepository(currentRecord,historyRecords){
+ const ref=await allocationGithubRequest('/git/ref/heads/main'),headSha=ref.object.sha,headCommit=await allocationGithubRequest('/git/commits/'+headSha);
+ const currentText=JSON.stringify(currentRecord,null,2)+'\n',historyText=JSON.stringify(historyRecords,null,2)+'\n';
+ const [currentBlob,historyBlob]=await Promise.all([allocationGithubRequest('/git/blobs','POST',{content:allocationUtf8Base64(currentText),encoding:'base64'}),allocationGithubRequest('/git/blobs','POST',{content:allocationUtf8Base64(historyText),encoding:'base64'})]);
+ const tree=await allocationGithubRequest('/git/trees','POST',{base_tree:headCommit.tree.sha,tree:[{path:ALLOCATION_CURRENT_PATH,mode:'100644',type:'blob',sha:currentBlob.sha},{path:ALLOCATION_HISTORY_PATH,mode:'100644',type:'blob',sha:historyBlob.sha}]});
+ const commit=await allocationGithubRequest('/git/commits','POST',{message:'ALOKACE v63: uložen nový výpočet a historie',tree:tree.sha,parents:[headSha]});
+ await allocationGithubRequest('/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
+ allocationRemoteCurrent=currentRecord;allocationRemoteHistory=historyRecords;allocationRepositoryReady=true;allocationRepositoryError='';return commit.sha
 }
+function easterSunday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,month-1,day)}
+function czechHolidayKeys(y){const keys=new Set([y+'-01-01',y+'-05-01',y+'-05-08',y+'-07-05',y+'-07-06',y+'-09-28',y+'-10-28',y+'-11-17',y+'-12-24',y+'-12-25',y+'-12-26']);const e=easterSunday(y);[-2,1].forEach(o=>{const d=new Date(e);d.setDate(d.getDate()+o);keys.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))});return keys}
+function edcDeadlineForTargetMonth(target){const overrides={'2027-01':'2026-12-16'};if(overrides[target])return new Date(overrides[target]+'T12:00:00');const m=String(target||'').match(/^(\d{4})-(\d{2})$/);if(!m)return null;const y=+m[1],mo=+m[2],d=new Date(y,mo-1,0),holidays=czechHolidayKeys(d.getFullYear());let n=10;while(n>0){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(d.getDay()!==0&&d.getDay()!==6&&!holidays.has(k))n--;if(n>0)d.setDate(d.getDate()-1)}return d}
+function getAllocationTargetMonth(){if(allocationCurrentPeriod){const p=allocationCurrentPeriod.split('-').map(Number);if(p.length===2&&p.every(Number.isFinite)){const d=new Date(p[0],p[1],1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}}const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+1,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function getAllocationWindowState(target){const deadline=edcDeadlineForTargetMonth(target);if(!deadline)return{open:false,deadline:null,message:'Termín EDC pro cílový měsíc '+target+' není dostupný.'};const p=String(target).split('-').map(Number),start=new Date(p[0],p[1]-2,1),now=new Date(),end=new Date(deadline.getFullYear(),deadline.getMonth(),deadline.getDate(),23,59,59,999);if(now<start)return{open:false,deadline,message:'Výpočetní okno pro '+target+' se otevře '+start.toLocaleDateString('cs-CZ')+'.'};if(now>end){const next=new Date(p[0],p[1]-1,1);return{open:false,deadline,message:'Období pro změnu alokací pro '+target+' je uzavřeno. Nový přepočet bude možné spustit v dalším období od '+next.toLocaleDateString('cs-CZ')+'.'}}return{open:true,deadline,message:'Přepočet pro '+target+' lze spustit do '+deadline.toLocaleDateString('cs-CZ')+'.'}}
+allocationRepositoryLoadPromise=loadAllocationRepository().catch(e=>{allocationRepositoryReady=false;allocationRepositoryError=e.message||String(e);return false});
+function renderAllocationDeadlineAlert(){const box=$('allocationPageDeadlineAlert');if(!box)return;const target=getAllocationTargetMonth(),state=getAllocationWindowState(target),month=new Date(+target.slice(0,4),+target.slice(5,7)-1,1).toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});if(!state.open){box.textContent=state.message;box.title='Po uzávěrce EDC zůstává historie dostupná, nový přepočet je uzavřen.'}else if(allocationRemoteCurrent&&allocationRemoteCurrent.targetMonth===target){box.textContent='Poslední centrální přepočet pro '+month+' uložen '+(allocationRemoteCurrent.when||allocationRemoteCurrent.timestamp||'')+'.';box.title='Výsledek a historie jsou uloženy na GitHubu.'}else{box.textContent='Otevřené období pro alokace '+month+' – termín EDC do '+state.deadline.toLocaleDateString('cs-CZ')+'.';box.title='Přepočet vytvoří nový centrální záznam na GitHubu.'}box.style.display='inline-flex'}
 renderAllocationDeadlineAlert();
-function parseCSV(text){text=text.replace(/^\uFEFF/,'');let lines=text.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];let delim=lines[0].includes(';')?';':',';function split(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(v);v=''}else v+=c}a.push(v);return a}let rawH=split(lines.shift()).map(x=>x.trim().replace(/^\uFEFF/,''));let seen={};let h=rawH.map(k=>{let n=seen[k]||0;seen[k]=n+1;return n?k+'.'+n:k});return lines.map(line=>{let a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o})}
+
+function parseCSV(text)function parseCSV(text){text=text.replace(/^\uFEFF/,'');let lines=text.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];let delim=lines[0].includes(';')?';':',';function split(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(v);v=''}else v+=c}a.push(v);return a}let rawH=split(lines.shift()).map(x=>x.trim().replace(/^\uFEFF/,''));let seen={};let h=rawH.map(k=>{let n=seen[k]||0;seen[k]=n+1;return n?k+'.'+n:k});return lines.map(line=>{let a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function normHeader(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
 function numVal(v){let s=String(v??'').trim().replace(/[\s\u00a0]/g,'').replace(',','.').replace(/[^0-9+\-.]/g,'');let n=Number(s);return Number.isFinite(n)?n:0}
@@ -1046,7 +1054,7 @@ function dateFromDMY(s){let m=String(s).match(/^(\d{2})-(\d{2})-(\d{4})$/);retur
 function lastDay(y,m){return new Date(y,m,0).getDate()}
 function parseActualFile(file){let m=String(file.name||'').match(/^prehled_sdileni_skupiny_(sk-[A-Za-z0-9_-]+)_za_obdobi_(\d{2}-\d{2}-\d{4})_(\d{2}-\d{2}-\d{4})(?:\.csv)?$/i);if(!m)return null;let a=dateFromDMY(m[2]),b=dateFromDMY(m[3]);if(!a||!b||isNaN(a)||isNaN(b))return null;return{file,start:a,end:b,group:m[1],year:b.getFullYear(),month:b.getMonth()+1,full:a.getDate()===1&&a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()&&b.getDate()===lastDay(b.getFullYear(),b.getMonth()+1)}}
 function parseConfigFile(file){let m=String(file.name||'').match(/^sestava_skupiny_sdileni_(sk-[A-Za-z0-9_-]+)_(\d{4})-(\d{2})(?:\s*\(\d+\))?(?:\.csv)?$/i);return m?{file,group:m[1],year:+m[2],month:+m[3]}:null}
-function loadFileList(done){if(Array.isArray(DATA_FILES)){done({ok:true,files:DATA_FILES.map(file=>({...file,id:file.path||file.id}))});return}if(!dataManifestPromise)dataManifestPromise=fetch(DATA_MANIFEST_URL+'?v=62').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(m=>{if(!m||!Array.isArray(m.files))throw Error('Manifest neobsahuje seznam souborů.');DATA_FILES=m.files.filter(f=>f.status!=='old'&&f.name&&f.path).map(f=>({name:f.name,path:f.path,type:f.type,period:f.period,source:f.source}));return DATA_FILES});dataManifestPromise.then(files=>done({ok:true,files:files.map(f=>({...f,id:f.path}))})).catch(e=>done({ok:false,error:e.message}))}
+function loadFileList(done){if(Array.isArray(DATA_FILES)){done({ok:true,files:DATA_FILES.map(file=>({...file,id:file.path||file.id}))});return}if(!dataManifestPromise)dataManifestPromise=fetch(DATA_MANIFEST_URL+'?v=63').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(m=>{if(!m||!Array.isArray(m.files))throw Error('Manifest neobsahuje seznam souborů.');DATA_FILES=m.files.filter(f=>f.status!=='old'&&f.name&&f.path).map(f=>({name:f.name,path:f.path,type:f.type,period:f.period,source:f.source}));return DATA_FILES});dataManifestPromise.then(files=>done({ok:true,files:files.map(f=>({...f,id:f.path}))})).catch(e=>done({ok:false,error:e.message}))}
 function loadCSV(path,done){let f=(DATA_FILES||[]).find(x=>x.path===path);if(!f){done({ok:false,error:'Soubor není v seznamu DATA_WEB.'});return}fetch(DATA_BASE_URL+f.path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(content=>done({ok:true,content})).catch(e=>done({ok:false,error:e.message}))}
 function chooseCol(headers,test){return headers.find(test)||null}
 function buildAnalysis(actualText,configText,edcConsumptionText,period){
@@ -1155,7 +1163,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  const findAllocationFile=(type,period)=>DATA_FILES.find(x=>x.type===type&&x.period===period)||null;
  const fetchAllocationFile=async(file)=>{
   if(!file)throw Error('Požadovaný soubor EDC/MARFY nebyl nalezen v DATA_WEB.');
-  const response=await fetch(DATA_BASE_URL+file.path+'?v=62');
+  const response=await fetch(DATA_BASE_URL+file.path+'?v=63');
   if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
   return response.text();
  };
@@ -1280,7 +1288,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const validations=validationPeriods.map(p=>({period:p,config:cache['c:'+p],production:cache['p:'+p],sharing:cache['s:'+p]}));
    const payload={currentConfig:allocationCurrentConfig,targetMonth,history,validations};
    updateAllocationProgress(18,'Spouštím ověřený model EDC','Simulace proběhne v odděleném výpočetním vlákně; stránka zůstane reagovat.');
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=62-opt-2');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker.js?v=63-opt-2');
    allocationProgressWorker.onmessage=event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
