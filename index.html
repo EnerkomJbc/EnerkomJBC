@@ -3116,6 +3116,17 @@ historyStatus.textContent = 'Načítám seznam období…';
         track.className = 'upload-info-calendar-track';
         let record = null;
         try { record = JSON.parse(localStorage.getItem('enerkom-alokace-last-success-v1') || 'null'); } catch (error) {}
+        if (!record) {
+            try {
+                const previousRuns = JSON.parse(localStorage.getItem('enerkom-alokace-runs-v61') || '[]');
+                const latest = Array.isArray(previousRuns) ? previousRuns[0] : null;
+                if (latest && latest.timestamp) {
+                    const previousDate = new Date(latest.timestamp);
+                    const inferredTarget = new Date(previousDate.getFullYear(), previousDate.getMonth() + 1, 1);
+                    record = { timestamp: latest.timestamp, targetMonth: inferredTarget.getFullYear() + '-' + String(inferredTarget.getMonth() + 1).padStart(2,'0'), period: latest.period || '' };
+                }
+            } catch (error) {}
+        }
         if (!record || !record.timestamp || !record.targetMonth) {
             track.appendChild(uploadInfoChip('Zatím nebyl zaznamenán úspěšný přepočet', 'missing'));
         } else {
