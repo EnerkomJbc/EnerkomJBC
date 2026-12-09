@@ -1605,7 +1605,7 @@ function renderHourlyYearGraph(){
  const compare=$('hourlyComparePeriods')?.checked===true;
  const all=hourlyMonthlyTotals('all',variation),sun=hourlyMonthlyTotals('sun',variation),fve=hourlyMonthlyTotals('fve',variation);
  const selected=hourlyMode==='all'?all:hourlyMode==='sun'?sun:fve;
- const periods=selected.filter(x=>x.count>0);
+ const periods=all.filter(x=>x.count>0);
  const periodSets={all,sun,fve};
  const max=Math.max(1,...HOURLY_MONTHS.flatMap((month)=>['production','sharing','consumption'].flatMap(key=>compare?['all','sun','fve'].map(mode=>periodSets[mode].find(x=>x.month===month)?.[key]||0):[periodSets[hourlyMode].find(x=>x.month===month)?.[key]||0])));
  const w=Math.max(620,periods.length*155+90),height=360,left=68,right=18,top=22,bottom=58,plotH=height-top-bottom,plotW=w-left-right,step=plotW/Math.max(1,periods.length),barW=Math.min(25,step/5);
@@ -1634,7 +1634,7 @@ function renderHourlyYearGraph(){
  });
  svg+='<text x="15" y="'+(top+plotH/2)+'" transform="rotate(-90 15 '+(top+plotH/2)+')" text-anchor="middle" fill="#718071" font-size="11">kWh</text></svg>';
  host.innerHTML=svg;
- const total=mode=>keys.reduce((acc,key)=>acc+periodSets[mode].reduce((s,p)=>s+p[key],0),0);
+ const total=(mode,key)=>periodSets[mode].reduce((s,p)=>s+p[key],0);
  const note=$('hourlyCompareNote');if(note){note.hidden=!compare}
  const modeLabel=hourlyMode==='all'?'Vše':hourlyMode==='sun'?'Slunce':'FVE';
  const status=compare?'Porovnání všech režimů · ':modeLabel+' · ';
