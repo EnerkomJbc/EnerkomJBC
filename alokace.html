@@ -947,7 +947,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-year-head p{margin:0;color:#64748b;font-size:13px}
 .hourly-year-controls{display:flex;gap:7px;flex-wrap:wrap}
 .hourly-mode{border:1px solid #cbd5cb;border-radius:6px;padding:8px 15px;background:#f7faf7;color:#355b36;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.hourly-mode.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
+.hourly-mode.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}.hourly-mode:disabled{opacity:.55;cursor:not-allowed}
 .hourly-sun-setting{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0 5px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8;color:#425344;font-size:13px}
 .hourly-sun-setting.visible{display:flex}
 .hourly-sun-setting input{width:72px;padding:6px 7px;border:1px solid #cbd5cb;border-radius:5px;font:inherit}
@@ -1648,7 +1648,7 @@ function initHourlyYearGraph(){
   if(hourlyLoaded)renderHourlyYearGraph();
  }));
  $('hourlyComparePeriods')?.addEventListener('change',()=>{const compare=$('hourlyComparePeriods').checked;document.querySelectorAll('[data-hourly-mode]').forEach(b=>{b.disabled=compare;b.setAttribute('aria-disabled',String(compare))});if(hourlyLoaded)renderHourlyYearGraph()});
- $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&hourlyMode==='sun')renderHourlyYearGraph()});
+ $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyMode==='sun'||$('hourlyComparePeriods')?.checked))renderHourlyYearGraph()});
  loadHourlyYearData().then(()=>renderHourlyYearGraph()).catch(error=>{
   $('hourlyYearChart').innerHTML='<div class="hourly-year-loading">Hodinová data se nepodařilo načíst.</div>';
   $('hourlyYearStatus').textContent='Chyba: '+error.message;
