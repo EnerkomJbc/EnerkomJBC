@@ -108,26 +108,26 @@
       "uploaded_at": "2026-12-08T13:54:34.255Z"
     },
     {
-      "name": "Export-dat-2026-12-08-02-55-report-08_12_2026_14_55.csv",
-      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-08-02-55-report-08_12_2026_14_55.csv",
+      "name": "Export-dat-2026-12-09-08-24-report-09_12_2026_20_24.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-09-08-24-report-09_12_2026_20_24.csv",
       "source": "EDC",
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-08T13:56:44.994Z",
-      "uploaded_at": "2026-12-08T13:56:44.994Z"
+      "last_confirmed_at": "2026-12-09T19:35:54.933Z",
+      "uploaded_at": "2026-12-09T19:35:54.933Z"
     },
     {
-      "name": "Export-dat-2026-12-08-02-56-report-08_12_2026_14_56.csv",
-      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-08-02-56-report-08_12_2026_14_56.csv",
+      "name": "Export-dat-2026-12-09-08-25-report-09_12_2026_20_25.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-09-08-25-report-09_12_2026_20_25.csv",
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-08T18:41:13.548Z",
-      "uploaded_at": "2026-12-08T18:41:13.548Z"
+      "last_confirmed_at": "2026-12-09T19:35:53.766Z",
+      "uploaded_at": "2026-12-09T19:35:53.766Z"
     },
     {
       "name": "edc_sdileni_sk-EnerkomJBC_01_2026-10.csv",
@@ -410,6 +410,8 @@
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-08-02-37-report-08_12_2026_14_37.csv",
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-07-12-27-report-07_12_2026_00_27.csv",
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-07-12-39-report-07_12_2026_00_39.csv",
-    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_06-12-2026.csv"
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_06-12-2026.csv",
+    "DATA_WEB/2026/data_edc/Export-dat-2026-12-08-02-56-report-08_12_2026_14_56.csv",
+    "DATA_WEB/2026/data_edc/Export-dat-2026-12-08-02-55-report-08_12_2026_14_55.csv"
   ]
 }
