@@ -1702,7 +1702,7 @@ function initHourlyYearGraph(){
  $('hourlyComparePeriods')?.addEventListener('click',()=>{hourlyCompare=!hourlyCompare;const b=$('hourlyComparePeriods');b.classList.toggle('active',hourlyCompare);b.setAttribute('aria-pressed',String(hourlyCompare));if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlySourceFilter')?.addEventListener('change',e=>{hourlySourceFilter=e.target.value;if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlyConsumerFilter')?.addEventListener('change',e=>{hourlyConsumerFilter=e.target.value;if(hourlyLoaded)renderHourlyYearGraph()});
- $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyMode==='sun'||$('hourlyComparePeriods')?.checked))renderHourlyYearGraph()});
+ $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyMode==='sun'||hourlyCompare))renderHourlyYearGraph()});
  loadHourlyYearData().then(()=>{
   $('hourlySourceFilter').innerHTML='<option value="all">Všechny zdroje</option>'+hourlySourceIds.sort().map(id=>'<option value="'+id+'">'+id+'</option>').join('');
   $('hourlyConsumerFilter').innerHTML='<option value="all">Všechna odběrná místa</option>'+hourlyConsumerIds.sort().map(id=>'<option value="'+id+'">'+id+'</option>').join('');
