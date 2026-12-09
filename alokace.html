@@ -946,7 +946,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-year-head h2{margin:0 0 5px;color:var(--brand-dark);font-size:20px}
 .hourly-year-head p{margin:0;color:#64748b;font-size:13px}
 .hourly-year-controls{display:flex;gap:7px;flex-wrap:wrap}
-.hourly-mode{border:1px solid #cbd5cb;border-radius:6px;padding:8px 15px;background:#f7faf7;color:#355b36;font:600 13px inherit;cursor:pointer}
+.hourly-mode{border:1px solid #cbd5cb;border-radius:6px;padding:8px 15px;background:#f7faf7;color:#355b36;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .hourly-mode.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
 .hourly-sun-setting{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0 5px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8;color:#425344;font-size:13px}
 .hourly-sun-setting.visible{display:flex}
@@ -989,7 +989,7 @@ Ukázkový komentovaný příklad
 <div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div>
 <div class="hourly-year-graph" id="hourlyYearGraph">
  <div class="hourly-year-head">
-  <div><h2>Výroba a sdílení v čase</h2><p>Součty z hodinových CSV EDC · dostupná data 2026</p></div>
+  <div><h2>Výroba a sdílení v čase</h2><p>Součty z hodinových CSV EDC · výroba = OUT výrobních EANd, sdílení = součet vazeb EANd → EANo</p></div>
   <div class="hourly-year-controls" role="group" aria-label="Analytické okno">
    <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true">Vše</button>
    <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Slunce</button>
@@ -1589,21 +1589,25 @@ function renderHourlyYearGraph(){
   }
   if(include){const item=monthly.find(x=>x.month===row.month);item.production+=row.production;item.sharing+=row.sharing;item.count++}
  });
- const max=Math.max(1,...monthly.flatMap(x=>[x.production,x.sharing])),w=900,h=330,left=65,right=20,top=20,bottom=48,plotH=h-top-bottom,plotW=w-left-right,step=plotW/monthly.length,barW=24;
+ const displayMonths=Array.from({length:12},(_,i)=>i+1).map(month=>({month,production:0,sharing:0,count:0}));
+ monthly.forEach(item=>{const target=displayMonths[item.month-1];if(target){target.production=item.production;target.sharing=item.sharing;target.count=item.count}});
+ const max=Math.max(1,...displayMonths.flatMap(x=>[x.production,x.sharing])),w=1080,h=330,left=65,right=20,top=20,bottom=48,plotH=h-top-bottom,plotW=w-left-right,step=plotW/displayMonths.length,barW=21;
  let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Měsíční výroba zdrojů a sdílení v kilowatthodinách">';
  for(let t=0;t<=4;t++){const val=max*t/4,y=top+plotH-(plotH*t/4);svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7" stroke-width="1"/><text x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="11">'+hourlyFormat(val)+'</text>'}
- monthly.forEach((item,i)=>{
+ displayMonths.forEach((item,i)=>{
   const cx=left+step*(i+.5),pH=plotH*item.production/max,sH=plotH*item.sharing/max;
-  const px=cx-barW-3, sx=cx+3, py=top+plotH-pH, sy=top+plotH-sH;
-  svg+='<rect x="'+px+'" y="'+py+'" width="'+barW+'" height="'+Math.max(0,pH)+'" rx="3" fill="#5b7f5c"><title>'+item.month+'. 2026 – výroba zdrojů: '+hourlyFormat(item.production)+' kWh</title></rect>';
-  svg+='<rect x="'+sx+'" y="'+sy+'" width="'+barW+'" height="'+Math.max(0,sH)+'" rx="3" fill="#7b9fca"><title>'+item.month+'. 2026 – sdílení: '+hourlyFormat(item.sharing)+' kWh</title></rect>';
-  svg+='<text x="'+cx+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="12">'+['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'][item.month]+'</text>';
+  const px=cx-barW-3,sx=cx+3,py=top+plotH-pH,sy=top+plotH-sH;
+  if(item.count){
+   svg+='<rect x="'+px+'" y="'+py+'" width="'+barW+'" height="'+Math.max(0,pH)+'" rx="3" fill="#5b7f5c"><title>'+item.month+'. 2026 – výroba zdrojů: '+hourlyFormat(item.production)+' kWh</title></rect>';
+   svg+='<rect x="'+sx+'" y="'+sy+'" width="'+barW+'" height="'+Math.max(0,sH)+'" rx="3" fill="#7b9fca"><title>'+item.month+'. 2026 – sdílení: '+hourlyFormat(item.sharing)+' kWh</title></rect>';
+  }else{svg+='<text x="'+cx+'" y="'+(top+plotH-7)+'" text-anchor="middle" fill="#a0aaa0" font-size="10">bez dat</text>'}
+  svg+='<text x="'+cx+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="11">'+['','led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'][item.month]+'</text>';
  });
  svg+='<text x="15" y="'+(top+plotH/2)+'" transform="rotate(-90 15 '+(top+plotH/2)+')" text-anchor="middle" fill="#718071" font-size="11">kWh</text></svg>';
  host.innerHTML=svg;
  const totalP=monthly.reduce((s,x)=>s+x.production,0),totalS=monthly.reduce((s,x)=>s+x.sharing,0);
  const modeLabel=hourlyMode==='all'?'Vše':hourlyMode==='sun'?'Slunce':'FVE';
- $('hourlyYearStatus').textContent=modeLabel+' · výroba '+hourlyFormat(totalP)+' kWh · sdílení '+hourlyFormat(totalS)+' kWh · započtené hodinové záznamy: '+monthly.reduce((s,x)=>s+x.count,0)+'. Prosinec je neúplný.';
+ $('hourlyYearStatus').textContent=modeLabel+' · výroba '+hourlyFormat(totalP)+' kWh · sdílení '+hourlyFormat(totalS)+' kWh · započtené hodinové záznamy: '+monthly.reduce((s,x)=>s+x.count,0)+'. Leden–červen: hodinová data nejsou dostupná; prosinec je neúplný.';
 }
 function initHourlyYearGraph(){
  document.querySelectorAll('[data-hourly-mode]').forEach(button=>button.addEventListener('click',()=>{
