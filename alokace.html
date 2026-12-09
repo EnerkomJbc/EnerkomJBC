@@ -995,7 +995,7 @@ Ukázkový komentovaný příklad
 <div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div>
 <div class="hourly-year-graph" id="hourlyYearGraph">
  <div class="hourly-year-head">
-  <div><h2>Výroba a sdílení v čase</h2><p>Součty z hodinových CSV EDC · výroba = OUT výrobních EANd, sdílení = součet vazeb EANd → EANo</p></div>
+  <div><h2>Spotřeba, výroba a sdílení v čase</h2><p>Měsíční součty z hodinových CSV EDC · při porovnání je Vše plnou výplní a Slunce/FVE obrysem.</p></div>
   <div class="hourly-year-controls" role="group" aria-label="Analytické okno">
    <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true">Vše</button>
    <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Slunce</button>
@@ -1647,7 +1647,7 @@ function initHourlyYearGraph(){
   $('hourlySunSetting').classList.toggle('visible',hourlyMode==='sun');
   if(hourlyLoaded)renderHourlyYearGraph();
  }));
- $('hourlyComparePeriods')?.addEventListener('change',()=>{if(hourlyLoaded)renderHourlyYearGraph()});
+ $('hourlyComparePeriods')?.addEventListener('change',()=>{const compare=$('hourlyComparePeriods').checked;document.querySelectorAll('[data-hourly-mode]').forEach(b=>{b.disabled=compare;b.setAttribute('aria-disabled',String(compare))});if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&hourlyMode==='sun')renderHourlyYearGraph()});
  loadHourlyYearData().then(()=>renderHourlyYearGraph()).catch(error=>{
   $('hourlyYearChart').innerHTML='<div class="hourly-year-loading">Hodinová data se nepodařilo načíst.</div>';
