@@ -952,9 +952,14 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-sun-setting.visible{display:flex}
 .hourly-sun-setting input{width:72px;padding:6px 7px;border:1px solid #cbd5cb;border-radius:5px;font:inherit}
 .hourly-sun-setting small{flex-basis:100%;color:#718071;font-size:11px}
-.hourly-year-legend{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0 4px;color:#526052;font-size:12px}
-.hourly-year-legend span{display:inline-flex;align-items:center;gap:7px}
+.hourly-year-legend{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 4px}
+.hourly-metric-toggle{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #d5ded5;border-radius:6px;background:#f8faf8;color:#526052;font:inherit;font-size:12px;cursor:pointer;opacity:.48}
+.hourly-metric-toggle.active{opacity:1;background:#fff;border-color:#9caf9c}
 .hourly-year-legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.hourly-drill-head{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:#425344;font-size:13px}
+.hourly-drill-head button{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 10px;color:#355b36;cursor:pointer}
+.hourly-year-chart svg [data-drill]{cursor:pointer}
+.hourly-year-chart svg [data-drill]:hover{opacity:.72}
 .hourly-legend-production{background:#5b7f5c}.hourly-legend-sharing{background:#7b9fca}
 .hourly-legend-consumption{background:#e2a24d}
 .hourly-compare-toggle{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;color:#425344;font-size:13px;cursor:pointer}
@@ -1003,7 +1008,12 @@ Ukázkový komentovaný příklad
   </div>
  </div>
  <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">Rozšíření solárního okna na obě strany</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5"><span>hod.</span><small>Počítáno od astronomického východu do západu Slunce; referenční poloha Jablonec nad Nisou.</small></div>
- <div class="hourly-year-legend"><span><i class="hourly-legend-production"></i>Výroba zdrojů</span><span><i class="hourly-legend-sharing"></i>Sdílení</span><span><i class="hourly-legend-consumption"></i>Evidovaná spotřeba</span></div>
+ <div class="hourly-year-legend" id="hourlyMetricLegend">
+ <button type="button" class="hourly-metric-toggle active" data-metric="production" aria-pressed="true"><i class="hourly-legend-production"></i>Výroba zdrojů</button>
+ <button type="button" class="hourly-metric-toggle active" data-metric="sharing" aria-pressed="true"><i class="hourly-legend-sharing"></i>Sdílení</button>
+ <button type="button" class="hourly-metric-toggle active" data-metric="consumption" aria-pressed="true"><i class="hourly-legend-consumption"></i>Evidovaná spotřeba</button>
+ </div>
+ <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><strong id="hourlyDrillTitle">Měsíční přehled</strong></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
  <label class="hourly-compare-toggle"><input type="checkbox" id="hourlyComparePeriods"> Porovnat Vše / Slunce / FVE v jednom grafu</label>
  <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Vše · plný obrys = Slunce · čárkovaný obrys = FVE.</div>
@@ -1599,48 +1609,76 @@ function hourlyMonthlyTotals(mode,variation){
  });
  return monthly;
 }
+let hourlyDrill={level:'month',month:null,day:null};
+let hourlyMetricVisible={production:true,sharing:true,consumption:true};
+function hourlyInclude(row,mode,variation){
+ if(mode==='fve')return row.anyFve;
+ if(mode==='sun'){
+  const win=hourlySolarWindow(row.parts,variation);if(!win)return false;
+  const t=new Date(row.parts.y,row.parts.m-1,row.parts.d,row.hour).getTime();
+  return t+3600000>win.start&&t<win.end;
+ }
+ return true;
+}
+function hourlyRowsFor(mode,variation){
+ return hourlyRows.filter(r=>hourlyInclude(r,mode,variation)&&
+  (hourlyDrill.level==='month'||r.month===hourlyDrill.month)&&
+  (hourlyDrill.level!=='hour'||r.parts.d===hourlyDrill.day));
+}
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
  const compare=$('hourlyComparePeriods')?.checked===true;
- const all=hourlyMonthlyTotals('all',variation),sun=hourlyMonthlyTotals('sun',variation),fve=hourlyMonthlyTotals('fve',variation);
- const selected=hourlyMode==='all'?all:hourlyMode==='sun'?sun:fve;
- const periods=all.filter(x=>x.count>0);
- const periodSets={all,sun,fve};
- const max=Math.max(1,...HOURLY_MONTHS.flatMap((month)=>['production','sharing','consumption'].flatMap(key=>compare?['all','sun','fve'].map(mode=>periodSets[mode].find(x=>x.month===month)?.[key]||0):[periodSets[hourlyMode].find(x=>x.month===month)?.[key]||0])));
- const w=Math.max(620,periods.length*155+90),height=360,left=68,right=18,top=22,bottom=58,plotH=height-top-bottom,plotW=w-left-right,step=plotW/Math.max(1,periods.length),barW=Math.min(25,step/5);
- let svg='<svg viewBox="0 0 '+w+' '+height+'" role="img" aria-label="Měsíční výroba, sdílení a evidovaná spotřeba; při zapnutém porovnání jsou překryté režimy Vše, Slunce a FVE">';
- for(let t=0;t<=4;t++){const val=max*t/4,y=top+plotH-(plotH*t/4);svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7" stroke-width="1"/><text x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="11">'+hourlyFormat(val)+'</text>'}
+ const modes=compare?['all','sun','fve']:[hourlyMode];
+ const names={all:'Vše',sun:'Slunce',fve:'FVE'};
  const monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
- const keys=['production','sharing','consumption'],colors=['#5b7f5c','#7b9fca','#e2a24d'],labels=['výroba','sdílení','evidovaná spotřeba'];
- periods.forEach((item,i)=>{
-  const cx=left+step*(i+.5);
+ const keys=['production','sharing','consumption'].filter(k=>hourlyMetricVisible[k]);
+ const labels={production:'Výroba zdrojů',sharing:'Sdílení',consumption:'Evidovaná spotřeba'};
+ const colors={production:'#5b7f5c',sharing:'#7b9fca',consumption:'#e2a24d'};
+ if(!keys.length){host.innerHTML='<div class="hourly-year-loading">Zapni alespoň jednu veličinu v legendě.</div>';return}
+ const binsMap=new Map();
+ hourlyRows.forEach(row=>{
+  if(hourlyDrill.level!=='month'&&row.month!==hourlyDrill.month)return;
+  if(hourlyDrill.level==='hour'&&row.parts.d!==hourlyDrill.day)return;
+  const key=hourlyDrill.level==='month'?String(row.month):hourlyDrill.level==='day'?String(row.parts.d):String(row.hour);
+  if(!binsMap.has(key))binsMap.set(key,{key,label:key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}});
+  const bin=binsMap.get(key);
+  ['all','sun','fve'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=row.production;bin.sets[mode].sharing+=row.sharing;bin.sets[mode].consumption+=row.consumption}});
+ });
+ let bins=[...binsMap.values()].sort((a,b)=>+a.key- +b.key);
+ if(hourlyDrill.level==='month')bins=bins.filter(b=>hourlyRows.some(r=>r.month===+b.key));
+ const values=bins.flatMap(b=>modes.flatMap(mode=>keys.map(k=>b.sets[mode][k])));
+ const max=Math.max(1,...values),w=Math.max(650,bins.length* (hourlyDrill.level==='hour'?95:hourlyDrill.level==='day'?82:145)+100),height=380,left=72,right=18,top=24,bottom=62,plotH=height-top-bottom,plotW=w-left-right,step=plotW/Math.max(1,bins.length);
+ const metricW=Math.min(24,step/(keys.length*4.8)),modeGap=3,groupW=keys.length*(modes.length*metricW+(modes.length-1)*modeGap+8),barGap=3;
+ let svg='<svg viewBox="0 0 '+w+' '+height+'" role="img" aria-label="Graf výroby, sdílení a spotřeby s přiblížením po měsících, dnech a hodinách">';
+ for(let t=0;t<=4;t++){const val=max*t/4,y=top+plotH-plotH*t/4;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="11">'+hourlyFormat(val)+'</text>'}
+ bins.forEach((bin,i)=>{
+  const cx=left+step*(i+.5),startX=cx-groupW/2;
   keys.forEach((key,j)=>{
-   const x=cx+(j-1)*(barW+8)-barW/2;
-   const val=(periodSets[hourlyMode].find(p=>p.month===item.month)||{})[key]||0;
-   const bh=plotH*val/max,y=top+plotH-bh;
-   if(compare){
-    const base=(all.find(p=>p.month===item.month)||{})[key]||0,baseH=plotH*base/max,baseY=top+plotH-baseH;
-    svg+='<rect x="'+x+'" y="'+baseY+'" width="'+barW+'" height="'+Math.max(0,baseH)+'" rx="2" fill="'+colors[j]+'" opacity=".78"><title>'+monthNames[item.month]+' 2026 – Vše · '+labels[j]+': '+hourlyFormat(base)+' kWh</title></rect>';
-    const sv=(sun.find(p=>p.month===item.month)||{})[key]||0,sh=plotH*sv/max,sy=top+plotH-sh;
-    svg+='<rect x="'+x+'" y="'+sy+'" width="'+barW+'" height="'+Math.max(0,sh)+'" rx="2" fill="none" stroke="'+colors[j]+'" stroke-width="2.2"><title>'+monthNames[item.month]+' 2026 – Slunce · '+labels[j]+': '+hourlyFormat(sv)+' kWh</title></rect>';
-    const fv=(fve.find(p=>p.month===item.month)||{})[key]||0,fh=plotH*fv/max,fy=top+plotH-fh;
-    svg+='<rect x="'+x+'" y="'+fy+'" width="'+barW+'" height="'+Math.max(0,fh)+'" rx="2" fill="none" stroke="'+colors[j]+'" stroke-width="2.2" stroke-dasharray="4 2"><title>'+monthNames[item.month]+' 2026 – FVE · '+labels[j]+': '+hourlyFormat(fv)+' kWh</title></rect>';
-   }else{
-    svg+='<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+Math.max(0,bh)+'" rx="3" fill="'+colors[j]+'"><title>'+monthNames[item.month]+' 2026 – '+labels[j]+': '+hourlyFormat(val)+' kWh</title></rect>';
-   }
+   const gx=startX+j*(modes.length*(metricW+modeGap)+barGap);
+   modes.forEach((mode,k)=>{
+    const val=bin.sets[mode][key],bh=plotH*val/max,x=gx+k*(metricW+modeGap),y=top+plotH-bh;
+    const fill=mode==='all'?colors[key]:'#fff',stroke=colors[key],dash=mode==='fve'?' stroke-dasharray="4 2"':'';
+    const title=(hourlyDrill.level==='month'?monthNames[+bin.key]:hourlyDrill.level==='day'?'den '+bin.key:bin.key+':00')+' · '+names[mode]+' · '+labels[key]+': '+hourlyFormat(val)+' kWh';
+    svg+='<rect '+(hourlyDrill.level==='month'?'data-drill="month" data-month="'+bin.key+'"':'')+(hourlyDrill.level==='day'?'data-drill="day" data-day="'+bin.key+'"':'')+' x="'+x+'" y="'+y+'" width="'+metricW+'" height="'+Math.max(0,bh)+'" rx="2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(mode==='all'?'.8':'2')+'"'+dash+'><title>'+title+'</title></rect>';
+   });
   });
-  svg+='<text x="'+cx+'" y="'+(height-22)+'" text-anchor="middle" fill="#526052" font-size="12">'+monthNames[item.month]+'</text>';
+  const label=hourlyDrill.level==='month'?monthNames[+bin.key]:hourlyDrill.level==='day'?bin.key+'.':' '+String(bin.key).padStart(2,'0')+':00';
+  svg+='<text x="'+cx+'" y="'+(height-24)+'" text-anchor="middle" fill="#526052" font-size="11">'+label+'</text>';
  });
  svg+='<text x="15" y="'+(top+plotH/2)+'" transform="rotate(-90 15 '+(top+plotH/2)+')" text-anchor="middle" fill="#718071" font-size="11">kWh</text></svg>';
  host.innerHTML=svg;
- const total=(mode,key)=>periodSets[mode].reduce((s,p)=>s+p[key],0);
- const note=$('hourlyCompareNote');if(note){note.hidden=!compare}
- const modeLabel=hourlyMode==='all'?'Vše':hourlyMode==='sun'?'Slunce':'FVE';
- const status=compare?'Porovnání všech režimů · ':modeLabel+' · ';
- $('hourlyYearStatus').textContent=status+'Vše: výroba '+hourlyFormat(total('all','production'))+' kWh, sdílení '+hourlyFormat(total('all','sharing'))+' kWh, spotřeba '+hourlyFormat(total('all','consumption'))+' kWh. '+(compare?'Slunce: '+hourlyFormat(total('sun','consumption'))+' kWh spotřeba · FVE: '+hourlyFormat(total('fve','consumption'))+' kWh spotřeba. ':'')+periods.length+' dostupných měsíců.';
+ const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack');
+ if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true}
+ else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false}
+ else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false}
+ const note=$('hourlyCompareNote');if(note)note.hidden=!compare;
+ $('hourlyYearStatus').textContent=(compare?'Porovnání Vše / Slunce / FVE · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
 function initHourlyYearGraph(){
+ $('hourlyMetricLegend')?.addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(!b)return;const k=b.dataset.metric;hourlyMetricVisible[k]=!hourlyMetricVisible[k];b.classList.toggle('active',hourlyMetricVisible[k]);b.setAttribute('aria-pressed',String(hourlyMetricVisible[k]));if(hourlyLoaded)renderHourlyYearGraph()});
+ $('hourlyYearChart')?.addEventListener('click',e=>{const mark=e.target.closest('[data-drill]');if(!mark)return;if(mark.dataset.drill==='month'){hourlyDrill={level:'day',month:+mark.dataset.month,day:null}}else if(mark.dataset.drill==='day'){hourlyDrill={level:'hour',month:hourlyDrill.month,day:+mark.dataset.day}}renderHourlyYearGraph()});
+ $('hourlyDrillBack')?.addEventListener('click',()=>{hourlyDrill=hourlyDrill.level==='hour'?{level:'day',month:hourlyDrill.month,day:null}:{level:'month',month:null,day:null};renderHourlyYearGraph()});
  document.querySelectorAll('[data-hourly-mode]').forEach(button=>button.addEventListener('click',()=>{
   hourlyMode=button.dataset.hourlyMode;
   document.querySelectorAll('[data-hourly-mode]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
