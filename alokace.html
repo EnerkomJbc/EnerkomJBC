@@ -960,7 +960,12 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-metric-toggle.active{opacity:1;background:#e4eee4;border-color:#9caf9c;color:#304d34}
 .hourly-compare-button{border:1px solid #9caf9c;border-radius:6px;padding:8px 13px;background:#fff;color:#355b36;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .hourly-compare-button.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
-.hourly-filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0 4px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8}
+.hourly-filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 4px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8}
+.hourly-filter-bar select[multiple]{min-width:240px;min-height:100px;padding:5px;border:1px solid #cbd5cb;border-radius:5px;background:#fff;color:#334155;font:inherit;font-weight:400}
+.hourly-filter-bar small{align-self:center;color:#718071;font-size:11px}
+.hourly-period-nav{border:1px solid #cbd5cb;border-radius:6px;padding:6px 12px;background:#f7faf7;color:#355b36;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.hourly-period-nav:disabled{opacity:.3;cursor:default}
+.hourly-drill-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .hourly-filter-bar label{display:flex;align-items:center;gap:7px;color:#425344;font-size:12px;font-weight:600}
 .hourly-filter-bar select{max-width:min(310px,65vw);padding:7px 9px;border:1px solid #cbd5cb;border-radius:5px;background:#fff;color:#334155;font:inherit;font-weight:400}
 .hourly-year-legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
@@ -1022,8 +1027,8 @@ Ukázkový komentovaný příklad
  <button type="button" class="hourly-metric-toggle active" data-metric="sharing" aria-pressed="true"><i class="hourly-legend-sharing"></i>Sdílení</button>
  <button type="button" class="hourly-metric-toggle active" data-metric="consumption" aria-pressed="true"><i class="hourly-legend-consumption"></i>Evidovaná spotřeba</button>
  </div>
- <div class="hourly-filter-bar"><label>Výrobní zdroj <select id="hourlySourceFilter"><option value="all">Všechny zdroje</option></select></label><label>Odběrné místo <select id="hourlyConsumerFilter"><option value="all">Všechna odběrná místa</option></select></label></div>
- <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><strong id="hourlyDrillTitle">Měsíční přehled</strong></div>
+ <div class="hourly-filter-bar"><label>Výrobní zdroje <select id="hourlySourceFilter" multiple size="4" aria-label="Výběr výrobních zdrojů"></select></label><label>Odběrná místa <select id="hourlyConsumerFilter" multiple size="4" aria-label="Výběr odběrných míst"></select></label><small>Více položek vybereš pomocí Ctrl nebo Shift. Prázdný výběr znamená všechny.</small></div>
+ <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Měsíční přehled</strong><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
  <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Vše · plný obrys = Slunce · čárkovaný obrys = FVE.</div>
@@ -1573,7 +1578,7 @@ function hourlyParseFile(text){
 async function loadHourlyYearData(){
  if(hourlyLoadPromise)return hourlyLoadPromise;
  hourlyLoadPromise=(async()=>{
-  const results=await Promise.all(HOURLY_MONTHS.map(async month=>{
+  const [nameMapRes,...results]=await Promise.all([fetch(DATA_BASE_URL+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv').then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
    const mm=String(month).padStart(2,'0'),base=HOURLY_BASE;
    const [prodRes,shareRes]=await Promise.all([
     fetch(base+'edc_vyroba_2026-'+mm+'.csv').then(r=>{if(!r.ok)throw Error('výroba HTTP '+r.status);return r.text()}),
@@ -1596,7 +1601,10 @@ async function loadHourlyYearData(){
     const key=String(r.Datum||'')+'|'+String(r.Hodina??'');const sharingByPair=shareMap.get(key)||{};
     return{month,parts,hour:Math.max(0,Math.min(23,Math.floor(hourlyNum(r.Hodina)))),production,consumption,sharing:Object.values(sharingByPair).reduce((a,b)=>a+b,0),productionBySource,consumptionByConsumer,sharingByPair,anyFve};
    }).filter(Boolean);
-  }));
+  })]);
+  const lines=nameMapRes.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
+  const splitLine=line=>{const out=[];let v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='\"'&&line[i+1]==='\"'&&q){v+='\"';i++}else if(c==='\"')q=!q;else if(c===';'&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
+  lines.slice(1).forEach(line=>{const c=splitLine(line);if(c[0]&&c[3])hourlyConsumerNames[c[0]]=c[3];if(c[4]&&c[7])hourlySourceNames[c[4]]=c[7]});
   hourlyRows=results.flat();hourlyLoaded=true;return hourlyRows;
  })();
  return hourlyLoadPromise;
@@ -1620,7 +1628,7 @@ function hourlyMonthlyTotals(mode,variation){
  return monthly;
 }
 let hourlyDrill={level:'month',month:null,day:null};
-let hourlyCompare=false,hourlySourceFilter='all',hourlyConsumerFilter='all',hourlySourceIds=[],hourlyConsumerIds=[];
+let hourlyCompare=false,hourlySourceFilter=[],hourlyConsumerFilter=[],hourlySourceIds=[],hourlyConsumerIds=[],hourlySourceNames={},hourlyConsumerNames={};
 let hourlyMetricVisible={production:true,sharing:true,consumption:true};
 function hourlyInclude(row,mode,variation){
  if(mode==='fve')return row.anyFve;
@@ -1636,6 +1644,7 @@ function hourlyRowsFor(mode,variation){
   (hourlyDrill.level==='month'||r.month===hourlyDrill.month)&&
   (hourlyDrill.level!=='hour'||r.parts.d===hourlyDrill.day));
 }
+function hourlyShiftPeriod(direction){const months=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b);if(hourlyDrill.level==='day'){const i=months.indexOf(hourlyDrill.month),m=months[i+direction];if(m){hourlyDrill={level:'day',month:m,day:null};renderHourlyYearGraph()}return}if(hourlyDrill.level==='hour'){const days=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),i=days.indexOf(hourlyDrill.day),d=days[i+direction];if(d){hourlyDrill={level:'hour',month:hourlyDrill.month,day:d};renderHourlyYearGraph();return}const mi=months.indexOf(hourlyDrill.month),m=months[mi+direction];if(m){const ds=[...new Set(hourlyRows.filter(r=>r.month===m).map(r=>r.parts.d))].sort((a,b)=>a-b);if(ds.length){hourlyDrill={level:'hour',month:m,day:direction>0?ds[0]:ds[ds.length-1]};renderHourlyYearGraph()}}}}
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
@@ -1654,9 +1663,11 @@ function renderHourlyYearGraph(){
   const key=hourlyDrill.level==='month'?String(row.month):hourlyDrill.level==='day'?String(row.parts.d):String(row.hour);
   if(!binsMap.has(key))binsMap.set(key,{key,label:key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}});
   const bin=binsMap.get(key);
-  const production=hourlySourceFilter==='all'?row.production:(row.productionBySource[hourlySourceFilter]||0);
-  const consumption=hourlyConsumerFilter==='all'?row.consumption:(row.consumptionByConsumer[hourlyConsumerFilter]||0);
-  let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if((hourlySourceFilter==='all'||ids[0]===hourlySourceFilter)&&(hourlyConsumerFilter==='all'||ids[1]===hourlyConsumerFilter))sharing+=val});
+  const selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds;
+  const selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyConsumerIds;
+  const production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0);
+  const consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
+  let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
   ['all','sun','fve'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=production;bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
  });
  let bins=[...binsMap.values()].sort((a,b)=>+a.key- +b.key);
@@ -1682,10 +1693,10 @@ function renderHourlyYearGraph(){
  });
  svg+='<text x="15" y="'+(top+plotH/2)+'" transform="rotate(-90 15 '+(top+plotH/2)+')" text-anchor="middle" fill="#718071" font-size="14">kWh</text></svg>';
  host.innerHTML=svg;
- const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack');
- if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true}
- else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false}
- else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false}
+ const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
+ if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true;prev.hidden=true;next.hidden=true}
+ else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
+ else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ds=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),di=ds.indexOf(hourlyDrill.day),ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),mi=ms.indexOf(hourlyDrill.month);prev.disabled=di>0?false:mi<=0;next.disabled=di>=0&&di<ds.length-1?false:mi<0||mi>=ms.length-1}
  const note=$('hourlyCompareNote');if(note)note.hidden=!compare;
  $('hourlyYearStatus').textContent=(compare?'Porovnání Vše / Slunce / FVE · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
@@ -1693,6 +1704,8 @@ function initHourlyYearGraph(){
  $('hourlyMetricLegend')?.addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(!b)return;const k=b.dataset.metric;hourlyMetricVisible[k]=!hourlyMetricVisible[k];b.classList.toggle('active',hourlyMetricVisible[k]);b.setAttribute('aria-pressed',String(hourlyMetricVisible[k]));if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlyYearChart')?.addEventListener('click',e=>{const mark=e.target.closest('[data-drill]');if(!mark)return;if(mark.dataset.drill==='month'){hourlyDrill={level:'day',month:+mark.dataset.month,day:null}}else if(mark.dataset.drill==='day'){hourlyDrill={level:'hour',month:hourlyDrill.month,day:+mark.dataset.day}}renderHourlyYearGraph()});
  $('hourlyDrillBack')?.addEventListener('click',()=>{hourlyDrill=hourlyDrill.level==='hour'?{level:'day',month:hourlyDrill.month,day:null}:{level:'month',month:null,day:null};renderHourlyYearGraph()});
+ $('hourlyPeriodPrev')?.addEventListener('click',()=>hourlyShiftPeriod(-1));
+ $('hourlyPeriodNext')?.addEventListener('click',()=>hourlyShiftPeriod(1));
  document.querySelectorAll('[data-hourly-mode]').forEach(button=>button.addEventListener('click',()=>{
   hourlyMode=button.dataset.hourlyMode;
   document.querySelectorAll('[data-hourly-mode]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
@@ -1700,12 +1713,12 @@ function initHourlyYearGraph(){
   if(hourlyLoaded)renderHourlyYearGraph();
  }));
  $('hourlyComparePeriods')?.addEventListener('click',()=>{hourlyCompare=!hourlyCompare;const b=$('hourlyComparePeriods');b.classList.toggle('active',hourlyCompare);b.setAttribute('aria-pressed',String(hourlyCompare));if(hourlyLoaded)renderHourlyYearGraph()});
- $('hourlySourceFilter')?.addEventListener('change',e=>{hourlySourceFilter=e.target.value;if(hourlyLoaded)renderHourlyYearGraph()});
- $('hourlyConsumerFilter')?.addEventListener('change',e=>{hourlyConsumerFilter=e.target.value;if(hourlyLoaded)renderHourlyYearGraph()});
+ $('hourlySourceFilter')?.addEventListener('change',e=>{hourlySourceFilter=[...e.target.selectedOptions].map(o=>o.value);if(hourlyLoaded)renderHourlyYearGraph()});
+ $('hourlyConsumerFilter')?.addEventListener('change',e=>{hourlyConsumerFilter=[...e.target.selectedOptions].map(o=>o.value);if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyMode==='sun'||hourlyCompare))renderHourlyYearGraph()});
  loadHourlyYearData().then(()=>{
-  $('hourlySourceFilter').innerHTML='<option value="all">Všechny zdroje</option>'+hourlySourceIds.sort().map(id=>'<option value="'+id+'">'+id+'</option>').join('');
-  $('hourlyConsumerFilter').innerHTML='<option value="all">Všechna odběrná místa</option>'+hourlyConsumerIds.sort().map(id=>'<option value="'+id+'">'+id+'</option>').join('');
+  $('hourlySourceFilter').innerHTML=hourlySourceIds.sort((a,b)=>(hourlySourceNames[a]||a).localeCompare(hourlySourceNames[b]||b,'cs')).map(id=>'<option value="'+id+'">'+(hourlySourceNames[id]||'Neznámý zdroj')+'</option>').join('');
+  $('hourlyConsumerFilter').innerHTML=hourlyConsumerIds.sort((a,b)=>(hourlyConsumerNames[a]||a).localeCompare(hourlyConsumerNames[b]||b,'cs')).map(id=>'<option value="'+id+'">'+(hourlyConsumerNames[id]||'Neznámé odběrné místo')+'</option>').join('');
   renderHourlyYearGraph();
  }).catch(error=>{
   $('hourlyYearChart').innerHTML='<div class="hourly-year-loading">Hodinová data se nepodařilo načíst.</div>';
