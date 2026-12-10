@@ -1491,6 +1491,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
      failAllocationProgress(err);$('allocationRunStatus').textContent=err;button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';return;
     }
     if(message.type==='done'){
+     stopAllocationElapsed();
      allocationProgressWorker.terminate();allocationProgressWorker=null;
      try{
       const result=message.result;applyAllocationResult(result);
