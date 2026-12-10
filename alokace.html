@@ -952,6 +952,16 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-year-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .hourly-mode{border:1px solid #cbd5cb;border-radius:6px;padding:8px 15px;background:#f7faf7;color:#355b36;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .hourly-mode.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}.hourly-mode:disabled{opacity:.55;cursor:not-allowed}
+.hourly-help-modal{display:none;position:fixed;inset:0;z-index:7600;background:rgba(15,23,42,.58);align-items:center;justify-content:center;padding:18px}
+.hourly-help-modal.open{display:flex}
+.hourly-help-dialog{width:min(650px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.3);padding:22px}
+.hourly-help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#294d2c}
+.hourly-help-head h3{margin:0;font-size:19px}
+.hourly-help-close{border:0;border-radius:6px;padding:6px 11px;background:#eef4ee;color:#355b36;font-size:20px;cursor:pointer}
+.hourly-help-dialog p,.hourly-help-dialog li{font-size:14px;line-height:1.55;color:#425344}
+.hourly-help-dialog ul{padding-left:22px}
+.hourly-help-note{padding:10px 12px;border-left:4px solid #d69a35;background:#fff8eb;color:#73501c;font-size:13px;line-height:1.5;border-radius:5px}
+
 .hourly-sun-setting{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0 5px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8;color:#425344;font-size:13px}
 .hourly-sun-setting.visible{display:flex}
 .hourly-sun-setting input{width:72px;padding:6px 7px;border:1px solid #cbd5cb;border-radius:5px;font:inherit}
@@ -1019,12 +1029,12 @@ Historie algoritmu
   <div><h2>Spotřeba, výroba a sdílení v čase</h2><p>Měsíční součty z hodinových CSV EDC · při porovnání je Celá spotřeba plnou výplní a Solární okno/Provoz FVE obrysem.</p></div>
   <div class="hourly-year-controls" role="group" aria-label="Analytické okno">
    <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true">Celá spotřeba</button>
-   <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Solární okno</button>
-   <button type="button" class="hourly-mode" data-hourly-mode="fve" aria-pressed="false">Provoz FVE</button>
+   <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Solární okno · jak se počítá?</button>
+   <button type="button" class="hourly-mode" data-hourly-mode="fve" aria-pressed="false">Provoz FVE · jak se počítá?</button>
    <button type="button" class="hourly-compare-button" id="hourlyComparePeriods" aria-pressed="false">Porovnat</button>
   </div>
  </div>
- <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">Rozšíření solárního okna na obě strany</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5"><span>hod.</span><small>Počítáno od astronomického východu do západu Slunce; referenční poloha Jablonec nad Nisou.</small></div>
+ <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">Rozšíření solárního okna na obě strany</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5"><span>hod.</span><small>Výchozí nastavení +0,5 hod. před východem a +0,5 hod. po západu Slunce. Krok nastavení je 0,5 hod.; výpočet používá astronomické časy pro Jablonec nad Nisou.</small></div>
  <div class="hourly-year-legend" id="hourlyMetricLegend">
  <button type="button" class="hourly-metric-toggle active" data-metric="production" aria-pressed="true"><i class="hourly-legend-production"></i>Výroba zdrojů</button>
  <button type="button" class="hourly-metric-toggle active" data-metric="sharing" aria-pressed="true"><i class="hourly-legend-sharing"></i>Sdílení</button>
@@ -1036,6 +1046,12 @@ Historie algoritmu
 
  <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Celá spotřeba · plný obrys = Solární okno · čárkovaný obrys = Provoz FVE.</div>
  <div class="hourly-year-status" id="hourlyYearStatus" aria-live="polite">Načítám hodinové soubory za rok 2026.</div>
+</div>
+<div class="hourly-help-modal" id="hourlyHelpModal" role="presentation" aria-hidden="true">
+ <section class="hourly-help-dialog" role="dialog" aria-modal="true" aria-labelledby="hourlyHelpTitle">
+  <div class="hourly-help-head"><h3 id="hourlyHelpTitle">Analytické okno</h3><button type="button" class="hourly-help-close" id="hourlyHelpClose" aria-label="Zavřít">×</button></div>
+  <div id="hourlyHelpContent"></div>
+ </section>
 </div>
 </section>
 </main>
@@ -1762,8 +1778,11 @@ function hourlyMonthlyTotals(mode,variation){
 let hourlyDrill={level:'month',month:null,day:null};
 let hourlyCompare=false,hourlySourceFilter=[],hourlyConsumerFilter=[],hourlySourceIds=[],hourlyConsumerIds=[],hourlySourceNames={},hourlyConsumerNames={};
 let hourlyMetricVisible={production:true,sharing:true,consumption:true};
+function hourlyActiveSourceIds(row,sourceIds){
+ return sourceIds.filter(id=>(row.productionBySource[id]||0)>=0.08);
+}
 function hourlyInclude(row,mode,variation){
- if(mode==='fve')return row.anyFve;
+ if(mode==='fve')return hourlyActiveSourceIds(row,hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds).length>0;
  if(mode==='sun'){
   const win=hourlySolarWindow(row.parts,variation);if(!win)return false;
   const t=new Date(row.parts.y,row.parts.m-1,row.parts.d,row.hour).getTime();
@@ -1800,7 +1819,13 @@ function renderHourlyYearGraph(){
   const production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0);
   const consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
   let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
-  ['all','sun','fve'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=production;bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
+  ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=production;bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
+  const activeSources=hourlyActiveSourceIds(row,selectedSources);
+  activeSources.forEach(sourceId=>{
+   bin.sets.fve.production+=(row.productionBySource[sourceId]||0);
+   bin.sets.fve.consumption+=consumption;
+   Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===sourceId&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val});
+  });
  });
  let bins=[...binsMap.values()].sort((a,b)=>+a.key- +b.key);
  if(hourlyDrill.level==='month')bins=bins.filter(b=>hourlyRows.some(r=>r.month===+b.key));
@@ -1832,16 +1857,32 @@ function renderHourlyYearGraph(){
  const note=$('hourlyCompareNote');if(note)note.hidden=!compare;
  $('hourlyYearStatus').textContent=(compare?'Porovnání Vše / Slunce / FVE · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
+function showHourlyHelp(mode){
+ const modal=$('hourlyHelpModal'),title=$('hourlyHelpTitle'),content=$('hourlyHelpContent');if(!modal||!title||!content)return;
+ if(mode==='fve'){
+  title.textContent='Provoz FVE – individuální výrobní okna';
+  content.innerHTML='<p>Každá výrobna se vyhodnocuje samostatně podle svého výrobního EANd. Nejde o jedno společné okno pro celý ENERKOM.</p><ul><li>U každého výrobního EANd se v každé hodině kontroluje jeho vlastní hodnota výroby.</li><li>Za aktivní se považuje hodina, ve které daný zdroj vyrobil alespoň 0,08 kWh. Jde o hodinový práh odpovídající průměrně 80 W.</li><li>Výroba, sdílení a spotřeba se započítají v okně každého aktivního zdroje zvlášť.</li><li>Výsledný graf je součtem jednotlivých výrobních oken. Pokud se okna dvou zdrojů překrývají, společná hodina se započítá v okně každého z nich.</li></ul><div class="hourly-help-note">Důležité: tento graf načítá hodinové CSV EDC. Hodinový součet neumí přesně určit, ve které čtvrthodině zdroj vyráběl. Pro přesné vyhodnocení po 15 minutách je nutné mít čtvrthodinový export pro příslušný měsíc; aktuálně je v datech aplikace doložen samostatný čtvrthodinový export pro říjen 2026.</div>';
+ }else{
+  title.textContent='Solární okno – astronomický výpočet';
+  content.innerHTML='<p>Solární okno se určuje podle astronomického východu a západu Slunce pro referenční polohu Jablonec nad Nisou (50,72° N; 15,17° E).</p><ul><li>Pro každý kalendářní den se vypočítá místní východ a západ Slunce.</li><li>Za solární okno se považuje interval od východu do západu Slunce.</li><li>Nastavení rozšiřuje okno o zvolený čas před východem i po západu.</li><li>Výchozí rozšíření je +0,5 hodiny na každou stranu; krok nastavení je 0,5 hodiny.</li><li>Graf započítává hodinové intervaly, které se s rozšířeným oknem překrývají.</li></ul><p>Solární okno je stejné časové pravidlo pro všechny zdroje. Nevyjadřuje skutečnou výrobu konkrétní FVE.</p>';
+ }
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+}
+function closeHourlyHelp(){const modal=$('hourlyHelpModal');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}}
 function initHourlyYearGraph(){
  $('hourlyMetricLegend')?.addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(!b)return;const k=b.dataset.metric;hourlyMetricVisible[k]=!hourlyMetricVisible[k];b.classList.toggle('active',hourlyMetricVisible[k]);b.setAttribute('aria-pressed',String(hourlyMetricVisible[k]));if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlyYearChart')?.addEventListener('click',e=>{const mark=e.target.closest('[data-drill]');if(!mark)return;if(mark.dataset.drill==='month'){hourlyDrill={level:'day',month:+mark.dataset.month,day:null}}else if(mark.dataset.drill==='day'){hourlyDrill={level:'hour',month:hourlyDrill.month,day:+mark.dataset.day}}renderHourlyYearGraph()});
  $('hourlyDrillBack')?.addEventListener('click',()=>{hourlyDrill=hourlyDrill.level==='hour'?{level:'day',month:hourlyDrill.month,day:null}:{level:'month',month:null,day:null};renderHourlyYearGraph()});
  $('hourlyPeriodPrev')?.addEventListener('click',()=>hourlyShiftPeriod(-1));
  $('hourlyPeriodNext')?.addEventListener('click',()=>hourlyShiftPeriod(1));
+ $('hourlyHelpClose')?.addEventListener('click',closeHourlyHelp);
+ $('hourlyHelpModal')?.addEventListener('click',e=>{if(e.target===$('hourlyHelpModal'))closeHourlyHelp()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHourlyHelp()});
  document.querySelectorAll('[data-hourly-mode]').forEach(button=>button.addEventListener('click',()=>{
   hourlyMode=button.dataset.hourlyMode;
   document.querySelectorAll('[data-hourly-mode]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
   $('hourlySunSetting').classList.toggle('visible',hourlyMode==='sun');
+  if(hourlyMode==='sun'||hourlyMode==='fve')showHourlyHelp(hourlyMode);
   if(hourlyLoaded)renderHourlyYearGraph();
  }));
  $('hourlyComparePeriods')?.addEventListener('click',()=>{hourlyCompare=!hourlyCompare;const b=$('hourlyComparePeriods');b.classList.toggle('active',hourlyCompare);b.setAttribute('aria-pressed',String(hourlyCompare));if(hourlyLoaded)renderHourlyYearGraph()});
