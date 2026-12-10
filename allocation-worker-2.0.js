@@ -105,38 +105,42 @@ async function run(payload){
  const sizeFactor=consumerSize.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
  const EPS=0.000001,stepSizes=[5,2,1];
- for(const step of stepSizes){
-  while(true){
-   const candidates=[];
-   for(let s=0;s<model.sources.length;s++){
-    const ids=model.bySource[s];
-    if(ids.length<2)continue;
-    const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[model.links[i].ci],h:coefficient[i]}));
-    const donors=efficiency.filter(x=>current[x.i]>=step);
-    const recipients=efficiency.filter(x=>current[x.i]+step<=100);
-    for(const d of donors)for(const r of recipients){
-     if(d.i===r.i)continue;
-     candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
+ let sweepImproved=true;
+ while(sweepImproved){
+  sweepImproved=false;
+  for(const step of stepSizes){
+   while(true){
+    const candidates=[];
+    for(let s=0;s<model.sources.length;s++){
+     const ids=model.bySource[s];
+     if(ids.length<2)continue;
+     const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[model.links[i].ci],h:coefficient[i]}));
+     const donors=efficiency.filter(x=>current[x.i]>=step);
+     const recipients=efficiency.filter(x=>current[x.i]+step<=100);
+     for(const d of donors)for(const r of recipients){
+      if(d.i===r.i)continue;
+      candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
+     }
     }
-   }
-   candidates.sort((a,b)=>b.gap-a.gap||b.hGap-a.hGap||a.from-b.from||a.to-b.to);
-   let accepted=null;
-   for(const candidate of candidates){
-    const next=current.slice();
-    next[candidate.from]-=step;next[candidate.to]+=step;
-    const test=evaluate(model,profiles,next,periodDays(payload.targetMonth),false);evaluations++;
-    if(test.score>currentEval.score+EPS){accepted={percent:next};break}
-    if(evaluations%10===0){
-     postMessage({type:"progress",percent:Math.min(88,45+Math.round(40*(1-Math.exp(-evaluations/120)))),status:"Prověřuji další možnosti optimalizace",detail:"Krok "+step+" procentních bodů · prověřeno "+evaluations+" variant · přijato "+moves+" zlepšujících přesunů."});
-     await new Promise(resolve=>setTimeout(resolve,0));
+    candidates.sort((a,b)=>b.gap-a.gap||b.hGap-a.hGap||a.from-b.from||a.to-b.to);
+    let accepted=null;
+    for(const candidate of candidates){
+     const next=current.slice();
+     next[candidate.from]-=step;next[candidate.to]+=step;
+     const test=evaluate(model,profiles,next,periodDays(payload.targetMonth),false);evaluations++;
+     if(test.score>currentEval.score+EPS){accepted={percent:next};break}
+     if(evaluations%10===0){
+      postMessage({type:"progress",percent:Math.min(88,45+Math.round(40*(1-Math.exp(-evaluations/120)))),status:"Prověřuji další možnosti optimalizace",detail:"Krok "+step+" procentních bodů · prověřeno "+evaluations+" variant · přijato "+moves+" zlepšujících přesunů."});
+      await new Promise(resolve=>setTimeout(resolve,0));
+     }
     }
+    if(!accepted)break;
+    current=accepted.percent;
+    currentEval=evaluate(model,profiles,current,periodDays(payload.targetMonth),true);
+    moves++;rounds++;sweepImproved=true;
+    postMessage({type:"progress",percent:Math.min(88,45+Math.round(40*(1-Math.exp(-evaluations/120)))),status:"Optimalizuji celé propojení ENERKOM",detail:"Přijat zlepšující přesun č. "+moves+" · krok "+step+" procentních bodů · prověřeno "+evaluations+" variant."});
+    await new Promise(resolve=>setTimeout(resolve,0));
    }
-   if(!accepted)break;
-   current=accepted.percent;
-   currentEval=evaluate(model,profiles,current,periodDays(payload.targetMonth),true);
-   moves++;rounds++;
-   postMessage({type:"progress",percent:Math.min(88,45+Math.round(40*(1-Math.exp(-evaluations/120)))),status:"Optimalizuji celé propojení ENERKOM",detail:"Přijat zlepšující přesun č. "+moves+" · krok "+step+" procentních bodů · prověřeno "+evaluations+" variant."});
-   await new Promise(resolve=>setTimeout(resolve,0));
   }
  }
  const final=evaluate(model,profiles,current,periodDays(payload.targetMonth),true),values=model.links.map((l,i)=>({
