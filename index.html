@@ -1034,6 +1034,15 @@
         });
     }
 
+    // Verze 66 – vizuální maskování posledních pěti číslic úplných 18místných EAN.
+    const EAN_MASKING_ENABLED = true; // Vypnutí: změnit na false. Původní EAN v datech zůstává beze změny.
+    function eanDisplay(value) {
+        const safe = esc(String(value ?? ''));
+        if (!EAN_MASKING_ENABLED) return safe;
+        return safe.replace(/(^|[^\d])(\d{13})(\d{5})(?!\d)/g,
+            '$1$2<span class="ean-blur" aria-label="posledních pět číslic skryto">$3</span>');
+    }
+
     const RED_PIN_ICON = createPinIcon('#DB4436');
     const BLUE_PIN_ICON = createPinIcon('#2B7CE9');
 
@@ -1817,15 +1826,6 @@
         } else {
             infoEl.innerText = '';
         }
-    }
-
-    // Verze 66 – vizuální maskování posledních pěti číslic úplných 18místných EAN.
-    const EAN_MASKING_ENABLED = true; // Vypnutí: změnit na false. Původní EAN v datech zůstává beze změny.
-    function eanDisplay(value) {
-        const safe = esc(String(value ?? ''));
-        if (!EAN_MASKING_ENABLED) return safe;
-        return safe.replace(/(^|[^\\d])(\\d{13})(\\d{5})(?!\\d)/g,
-            '$1$2<span class="ean-blur" aria-label="posledních pět číslic skryto">$3</span>');
     }
 
     function renderTable(type, dataList) {
