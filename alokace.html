@@ -1441,7 +1441,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   body.innerHTML='<p class="allocation-analysis-lead">'+esc(record.targetMonth||'Cílové období')+reportNo+' · '+esc(record.when||'')+' · '+esc(record.algorithmVersion||'OPT-2.0')+'</p><div class="allocation-analysis-kpis"><div><span>Výchozí sdílení</span><strong>'+fmt(record.baselineKwh)+' kWh</strong></div><div><span>Konečný návrh</span><strong>'+fmt(record.optimizedKwh)+' kWh</strong></div><div><span>Zlepšení</span><strong>'+(Number(record.gainKwh)>=0?'+':'')+fmt(record.gainKwh)+' kWh</strong><small>'+(Number(record.gainPercent)>=0?'+':'')+fmt(record.gainPercent)+' %</small></div></div><h3>Co přepočet dosáhl</h3><p>Simulované sdílení celé skupiny se zvýšilo z <strong>'+fmt(record.baselineKwh)+' kWh</strong> na <strong>'+fmt(record.optimizedKwh)+' kWh</strong>. Přínos činí <strong>'+(Number(record.gainKwh)>=0?'+':'')+fmt(record.gainKwh)+' kWh ('+(Number(record.gainPercent)>=0?'+':'')+fmt(record.gainPercent)+' %)</strong>. Přijato bylo '+Number(record.moves||0)+' přesunů alokačních procent a prověřeno '+Number(record.evaluations||0).toLocaleString('cs-CZ')+' variant; výpočet zahrnul '+Number(record.sources||0)+' výrobních zdrojů a '+Number(record.rows||0)+' vazeb.</p><h3>Přínos jednotlivých kol</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Kolo</th><th>Před</th><th>Po</th><th>Přínos</th><th>Přesuny</th><th>Prověřené varianty</th></tr></thead><tbody>'+rounds+'</tbody></table></div><h3>Nejvýznamnější přesuny</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Výrobní zdroj</th><th>Odběr – odebrání</th><th>Odběr – přidání</th><th>Odebráno</th><th>Přidáno</th><th>Přínos kroku</th></tr></thead><tbody>'+(topMoves||'<tr><td colspan="6">Přepočet neobsahuje zaznamenané přesuny.</td></tr>')+'</tbody></table></div><h3>Vstupní období a doporučení</h3><p>Hodinová data použitá při výpočtu: '+esc(periods.join(', ')||'údaj není uložen')+'.</p><p>Výsledek ber jako pracovní návrh k odborné kontrole, nikoli jako automaticky schválené nastavení EDC. Před případným zadáním doporučuji zkontrolovat největší přesuny a jejich soulad s očekávaným provozem odběrů.</p>'+(warnings?'<h3>Upozornění a omezení</h3><ul>'+warnings+'</ul>':'');
   modal.classList.add('open');
  };
- const finishAllocationProgress= const finishAllocationProgress=(result)=>{
+ const finishAllocationProgress=(result)=>{
   stopAllocationElapsed();
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
   const checks=result.historical||[];
@@ -1585,7 +1585,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
    updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
    startAllocationElapsed();
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=66-opt-rounds3');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=66-opt203-history');
    allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
