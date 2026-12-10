@@ -1410,7 +1410,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   else $('allocationRunStatus').textContent='Na GitHubu zatím není uložen žádný přepočet alokací.';
   if($('analysisPeriod')?.value!=='current'||!allocationCurrentPeriod)return false;
   const expectedTarget=getAllocationTargetMonth();
-  if(!record||record.targetMonth!==expectedTarget||!Array.isArray(record.values)||!record.values.length)return false;
+  if(!record||record.targetMonth!==expectedTarget||record.algorithmVersion!=='EDC-HOURLY-OPT-2.0'||!Array.isArray(record.values)||!record.values.length)return false;
   const expectedPairs=new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)+'|'+canonicalEAN(x.consumer))),savedPairs=new Set(record.values.map(v=>canonicalEAN(v.source||v.eand||'')+'|'+canonicalEAN(v.ean||v.consumer||v.eano||'')));
   if(!expectedPairs.size||record.values.length!==expectedPairs.size||savedPairs.size!==expectedPairs.size||[...expectedPairs].some(k=>!savedPairs.has(k)))return false;
   let sourceProduction=record.sourceProduction&&typeof record.sourceProduction==='object'?{...record.sourceProduction}:{};
