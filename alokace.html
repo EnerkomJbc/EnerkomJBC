@@ -1179,7 +1179,7 @@ Historie algoritmu
    <p>Hledání probíhá ve třech průchodech celé struktury. V každém průchodu algoritmus postupně zpracuje všechny výrobní zdroje a u každého přijme nejvýše tři zlepšující přesuny mezi jeho odběrnými místy. Při hledání zkouší přesuny po 5, 2 a 1 procentním bodu. Každý kandidát se přepočítá na celé skupině ENERKOM a přijme se pouze tehdy, pokud zvýší celkové skutečně sdílené kWh. Proto se změna u jednoho zdroje může projevit i na odběru propojeném s jiným zdrojem. Tento zrychlený postup je omezené heuristické hledání; nezaručuje matematické globální optimum.</p>
    <h3>4. Výstup optimalizace a auditní CSV report</h3>
    <p>Po dokončení zůstane okno výsledku otevřené. Zobrazí výchozí sdílení, konečný návrh, přínos jednotlivých kol a tabulkový protokol všech přijatých přesunů. Tlačítko „Stáhnout report CSV“ uloží soubor s výchozím a konečným stavem, souhrny kol, každým přesunem (EANd, EANo, původní a nové procento, krok a dopad na celkové kWh) a konečnými hodnotami všech vazeb. CSV lze později znovu načíst a společně analyzovat.</p>
-   <p><strong>Ukládání a číslování exportu:</strong> Při každém stažení aplikace načte aktuální seznam souborů ve veřejné složce GitHubu <code>GPT-data</code> a vyhledá nejvyšší pořadové číslo reportu OPT-2.03 pro právě počítaný cílový měsíc. Další export pojmenuje například <code>ENERKOM_ALOKACE_OPT-2.03_2027-01_report-001.csv</code>, poté <code>...report-002.csv</code> atd. Číslo má nejméně tři číslice; po 999 pokračuje 1000, 1001… Starší reporty OPT-2.0 zůstávají nedotčené. Samotný CSV soubor se stáhne do výchozí složky Stažené soubory v prohlížeči; aplikace jej automaticky nenahrává do GitHubu. Do číslování se proto promítnou jen reporty, které už ve složce GPT-data na GitHubu existují. Pokud GitHub seznam nelze načíst, export se zastaví a číslo se nepoužije odhadem.</p>
+   <p><strong>Ukládání a číslování exportu:</strong> Aplikace používá jednu globální nepřerušenou řadu pro všechny cílové měsíce a roky. Čítač je uložen v souboru <code>GPT-data/report-counter.json</code> na GitHubu (položka <code>lastReportNumber</code>) a aktualizuje se přes zapisovací bránu ještě před stažením CSV. Názvy proto mohou pokračovat například <code>ENERKOM_ALOKACE_OPT-2.03_2027-01_report-001.csv</code>, <code>ENERKOM_ALOKACE_OPT-2.03_2027-01_report-002.csv</code>, <code>ENERKOM_ALOKACE_OPT-2.03_2027-02_report-003.csv</code>. Číslo se při změně měsíce ani roku neresetuje; má nejméně tři číslice a po 999 pokračuje 1000, 1001… Samotný CSV soubor se stáhne do výchozí složky Stažené soubory v prohlížeči; aplikace jej automaticky nenahrává do GitHubu. Pokud čítač nelze načíst nebo bezpečně uložit, export se zastaví a číslo nepoužije odhadem.</p>
    <p><strong>Vizuální anonymizace EAN:</strong> Na této stránce lze zapnout nebo vypnout rozmazání posledních pěti číslic úplných 18místných EAN. Aktuálně je zapnuté; vypne se změnou nastavení <code>EAN_MASKING_ENABLED</code> na <code>false</code>. Původní EAN zůstává v datech a používá se pro výpočty.</p>
    <p>Algoritmus má lépe využít náhodné odběrové špičky menších odběrů a současně umožnit velkým odběrům spotřebovat zbývající dostupnou výrobu. Nejde o mechanické přidávání malým a ubírání velkým, ale o hledání nejlepší kombinace procent, která maximalizuje skutečné sdílení v celé skupině ENERKOM.</p>
    <p>Výstupem je návrh nových procent pro všechny vazby. Ta se nakonec zaokrouhlí na celá čísla; tato finální procenta obsluha zadá do EDC pro následující období. Aplikace sama změny do EDC nezapisuje.</p>
@@ -1219,6 +1219,20 @@ async function saveAllocationRepository(currentRecord,historyRecords){
  let data={};try{data=raw?JSON.parse(raw):{}}catch(e){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
  if(!response.ok||!data.ok)throw Error(data.error||('Zapisovací brána HTTP '+response.status));
  allocationRemoteCurrent=currentRecord;allocationRemoteHistory=historyRecords;allocationRepositoryReady=true;allocationRepositoryError='';
+ return data.commit||'uloženo';
+}
+async function saveAllocationReportCounter(lastReportNumber){
+ if(!allocationRepositoryReady)await loadAllocationRepository();
+ if(!allocationRemoteCurrent)throw Error('Centrální aktuální záznam není načten. Čítač reportu nebyl změněn.');
+ const response=await fetch(ALLOCATION_WRITE_URL,{
+  method:'POST',
+  headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify({currentRecord:allocationRemoteCurrent,historyRecords:allocationRemoteHistory,reportCounter:{lastReportNumber}})
+ });
+ const raw=await response.text();
+ let data={};try{data=raw?JSON.parse(raw):{}}catch(e){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
+ if(!response.ok||!data.ok)throw Error(data.error||('Zapisovací brána HTTP '+response.status));
+ if(data.reportCounterSaved!==true)throw Error('Zapisovací brána zatím nepodporuje ukládání čítače reportů. Aktualizuj nejprve její verzi v Apps Scriptu.');
  return data.commit||'uloženo';
 }
 function easterSunday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,month-1,day)}
@@ -1361,13 +1375,12 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   return '\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
  };
  const nextAllocationReportNumber=async targetMonth=>{
-  const url='https://api.github.com/repos/EnerkomJbc/EnerkomJBC/contents/GPT-data?ref=main&v='+Date.now();
-  const response=await fetch(url,{cache:'no-store'});
-  if(!response.ok)throw Error('Číslování reportu nelze ověřit na GitHubu (HTTP '+response.status+'). Export nebyl stažen, aby nevzniklo duplicitní číslo.');
-  const files=await response.json();if(!Array.isArray(files))throw Error('GitHub nevrátil seznam souborů GPT-data. Export nebyl stažen.');
-  const prefix='ENERKOM_ALOKACE_OPT-2.03_'+targetMonth+'_report-';
-  let highest=0;files.forEach(file=>{const name=String(file.name||'');if(!name.startsWith(prefix))return;const match=name.slice(prefix.length).match(/^(\d+)\.csv$/i);if(match)highest=Math.max(highest,Number(match[1])||0)});
-  return highest+1;
+  const counter=await loadAllocationJson('GPT-data/report-counter.json',{lastReportNumber:0});
+  const last=Number(counter&&counter.lastReportNumber);
+  if(!Number.isSafeInteger(last)||last<0)throw Error('Soubor report-counter.json obsahuje neplatné pořadové číslo. Export nebyl stažen.');
+  const next=last+1;
+  await saveAllocationReportCounter(next);
+  return next;
  };
  const downloadAllocationReport=async result=>{
   const reportNumber=await nextAllocationReportNumber(result.targetMonth);
