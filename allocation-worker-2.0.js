@@ -31,7 +31,7 @@ function parseProfile(item,model,adjustments){
  return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,actualConsumer,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length,keys};
 }
 function buildModel(config){
- const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),name:x.name||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
+ const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),name:x.name||"",sourceName:x.sourceName||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
  const sources=[...new Set(links.map(x=>x.source))].sort(),consumers=[...new Set(links.map(x=>x.consumer))].sort(),si=new Map(sources.map((x,i)=>[x,i])),ci=new Map(consumers.map((x,i)=>[x,i]));
  links.forEach(l=>{l.si=si.get(l.source);l.ci=ci.get(l.consumer)});
  const bySource=sources.map(()=>[]),byConsumer=consumers.map(()=>[]);links.forEach((l,i)=>{bySource[l.si].push(i);byConsumer[l.ci].push(i)});
@@ -130,7 +130,7 @@ async function run(payload){
    if(test.score>currentEval.score+EPS){
     const before=currentEval.score,from=model.links[candidate.from],to=model.links[candidate.to],fromBefore=current[candidate.from],toBefore=current[candidate.to];
     current=next;currentEval=evaluate(model,profiles,current,periodDays(payload.targetMonth),true);moves++;
-    moveHistory.push({round:rounds,move:moves,source:from.source,fromConsumer:from.consumer,toConsumer:to.consumer,fromName:from.name||"",toName:to.name||"",step,fromBefore,fromAfter:current[candidate.from],toBefore,toAfter:current[candidate.to],beforeKwh:before,afterKwh:currentEval.score,gainKwh:currentEval.score-before});
+    moveHistory.push({round:rounds,move:moves,source:from.source,sourceName:from.sourceName,fromConsumer:from.consumer,toConsumer:to.consumer,fromName:from.name||"",toName:to.name||"",step,fromBefore,fromAfter:current[candidate.from],toBefore,toAfter:current[candidate.to],beforeKwh:before,afterKwh:currentEval.score,gainKwh:currentEval.score-before});
     return true;
    }
    if(evaluations%20===0){
@@ -155,7 +155,7 @@ async function run(payload){
   roundHistory.push({round,beforeKwh:roundStart,afterKwh:currentEval.score,gainKwh:currentEval.score-roundStart,moves:moves-roundMovesStart,totalMoves:moves,evaluations});
  }
  const final=evaluate(model,profiles,current,periodDays(payload.targetMonth),true),values=model.links.map((l,i)=>({
-  source:l.source,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],percent:current[i],
+  source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],percent:current[i],
   simulatedKwh:final.pairTotals[i],baselineSimulatedKwh:initial.pairTotals[i],deltaKwh:final.pairTotals[i]-initial.pairTotals[i],
   allocatedKwh:final.sourceProduction[l.si]*current[i]/100,historicalCoefficient:coefficient[i],historicalCoefficientEstimated:coefficientEstimated[i]
  }));
