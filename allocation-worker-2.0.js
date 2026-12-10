@@ -36,7 +36,20 @@ function buildModel(config){
  links.forEach(l=>{l.si=si.get(l.source);l.ci=ci.get(l.consumer)});
  const bySource=sources.map(()=>[]),byConsumer=consumers.map(()=>[]);links.forEach((l,i)=>{bySource[l.si].push(i);byConsumer[l.ci].push(i)});
  byConsumer.forEach(a=>a.sort((i,j)=>links[i].priority-links[j].priority||links[i].si-links[j].si));
- return {links,sources,consumers,bySource,byConsumer};
+ return prepareSimulationIndex({links,sources,consumers,bySource,byConsumer});
+}
+function prepareSimulationIndex(model){
+ const L=model.links.length,C=model.consumers.length;
+ model.linkSource=new Int32Array(L);
+ model.consumerOffsets=new Int32Array(C+1);
+ model.consumerLinks=new Int32Array(L);
+ let cursor=0;
+ for(let c=0;c<C;c++){
+  model.consumerOffsets[c]=cursor;
+  for(const li of model.byConsumer[c]){model.consumerLinks[cursor++]=li;model.linkSource[li]=model.links[li].si}
+ }
+ model.consumerOffsets[C]=cursor;
+ return model;
 }
 function roundSourcePercents(model){
  const p=new Array(model.links.length).fill(0);
@@ -58,9 +71,12 @@ function simulate(model,profile,pct,collect){
   for(let c=0;c<C;c++)rc[c]=profile.C[t*C+c];
   for(let round=0;round<5;round++){
    used.fill(0);let shared=0;
-   for(let c=0;c<C;c++)for(const li of model.byConsumer[c]){
-    const l=model.links[li],raw=Math.min(rc[c],rp[l.si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
-    if(v>0){rc[c]-=v;used[l.si]+=v;shared+=v;if(pt)pt[li]+=v}
+   for(let c=0;c<C;c++){
+    const start=model.consumerOffsets[c],end=model.consumerOffsets[c+1];
+    for(let pos=start;pos<end;pos++){
+     const li=model.consumerLinks[pos],si=model.linkSource[li],raw=Math.min(rc[c],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
+     if(v>0){rc[c]-=v;used[si]+=v;shared+=v;if(pt)pt[li]+=v}
+    }
    }
    for(let s=0;s<S;s++)rp[s]=Math.max(0,rp[s]-used[s]);
    total+=shared;if(shared<0.005)break;
@@ -84,7 +100,7 @@ function buildIndependentComponents(model,profiles){
   const bySource=sourceIds.map(()=>[]),byConsumer=consumerIds.map(()=>[]);
   links.forEach((l,i)=>{bySource[l.si].push(i);byConsumer[l.ci].push(i)});
   byConsumer.forEach(a=>a.sort((i,j)=>links[i].priority-links[j].priority||links[i].si-links[j].si));
-  const subModel={links,sources:sourceIds.map(i=>model.sources[i]),consumers:consumerIds.map(i=>model.consumers[i]),bySource,byConsumer};
+  const subModel=prepareSimulationIndex({links,sources:sourceIds.map(i=>model.sources[i]),consumers:consumerIds.map(i=>model.consumers[i]),bySource,byConsumer});
   const subProfiles=profiles.map(p=>{
    const P=new Float64Array(p.rows*sourceIds.length),CC=new Float64Array(p.rows*consumerIds.length);
    for(let t=0;t<p.rows;t++){sourceIds.forEach((g,j)=>P[t*sourceIds.length+j]=p.P[t*S+g]);consumerIds.forEach((g,j)=>CC[t*consumerIds.length+j]=p.C[t*Cn+g])}
