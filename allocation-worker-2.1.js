@@ -68,7 +68,7 @@ function simulate(model,profile,pct,collect,windowed=false){
    for(let c=0;c<C;c++){
     const start=model.consumerOffsets[c],end=model.consumerOffsets[c+1];
     for(let pos=start;pos<end;pos++){
-     const li=model.consumerLinks[pos],si=model.linkSource[li];if(windowed&&rp[si]<0.08)continue;const raw=Math.min(rc[c],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
+     const li=model.consumerLinks[pos],si=model.linkSource[li];if(windowed&&profile.P[t*S+si]<0.08)continue;const raw=Math.min(rc[c],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
      if(v>0){rc[c]-=v;used[si]+=v;shared+=v;if(pt)pt[li]+=v}
     }
    }
