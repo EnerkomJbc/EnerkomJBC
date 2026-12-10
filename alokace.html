@@ -1897,7 +1897,6 @@ function showHourlyHelp(mode){
 function closeHourlyHelp(){const modal=$('hourlyHelpModal');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}}
 function initHourlyYearGraph(){
  document.addEventListener('click',e=>{const b=e.target.closest('[data-allocation-help]');if(b)showHourlyHelp(b.dataset.allocationHelp)});
- $('proposalTables')?.addEventListener('click',e=>{const b=e.target.closest('[data-allocation-help]');if(b)showHourlyHelp(b.dataset.allocationHelp)});
  $('hourlyMetricLegend')?.addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(!b)return;const k=b.dataset.metric;hourlyMetricVisible[k]=!hourlyMetricVisible[k];b.classList.toggle('active',hourlyMetricVisible[k]);b.setAttribute('aria-pressed',String(hourlyMetricVisible[k]));if(hourlyLoaded)renderHourlyYearGraph()});
  $('hourlyYearChart')?.addEventListener('click',e=>{const mark=e.target.closest('[data-drill]');if(!mark)return;if(mark.dataset.drill==='month'){hourlyDrill={level:'day',month:+mark.dataset.month,day:null}}else if(mark.dataset.drill==='day'){hourlyDrill={level:'hour',month:hourlyDrill.month,day:+mark.dataset.day}}renderHourlyYearGraph()});
  $('hourlyDrillBack')?.addEventListener('click',()=>{hourlyDrill=hourlyDrill.level==='hour'?{level:'day',month:hourlyDrill.month,day:null}:{level:'month',month:null,day:null};renderHourlyYearGraph()});
