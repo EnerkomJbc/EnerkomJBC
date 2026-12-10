@@ -940,7 +940,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 
 .allocation-vision-actions-new{margin-top:8px;margin-bottom:12px}
 
-/* Verze 65 – analytický graf z hodinových CSV EDC */
+/* Verze 66 – analytický graf z hodinových CSV EDC */
 .hourly-year-graph{margin:22px 0 8px;padding:19px 21px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.055)}
 .hourly-year-graph:has(#hourlyDrillBack:not([hidden])){padding:24px}
 .hourly-year-graph:has(#hourlyDrillBack:not([hidden])) .hourly-year-chart{min-height:520px}
@@ -986,11 +986,11 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-year-status{margin-top:7px;color:#718071;font-size:11px;line-height:1.45}
 @media(max-width:650px){.hourly-year-graph{padding:14px}.hourly-year-head{display:block}.hourly-year-controls{margin-top:12px}.hourly-mode{flex:1;padding:8px 9px}.hourly-year-chart{min-height:250px}}
 
-/* Verze 65 – doplnění vysvětlení změny záměru a cílového principu OPT-2.0 */
+/* Verze 66 – OPT-2.0: hodinová data, upravené vstupy a ruční priority */
 </style>
 </head>
 <body>
-<script src="shared-layout.js?v=65"></script>
+<script src="shared-layout.js?v=66"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -998,26 +998,23 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 <div class="allocation-vision-actions">
 <button type="button" class="allocation-vision-button" id="allocationVisionOpen" aria-haspopup="dialog" aria-controls="allocationVisionModal" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
-Popis a princip výpočtu
+Historie algoritmu
 </button>
-<button type="button" class="allocation-vision-button" id="allocationExampleOpen" aria-haspopup="dialog" aria-controls="allocationExampleModal" aria-expanded="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 3Z"/><path d="M9 21h6M9 18h6M12 7v4m-2-2h4"/></svg>
-Ukázkový komentovaný příklad
-</button>
-<button type="button" class="allocation-vision-button" id="allocationExcelOpen" aria-haspopup="dialog" aria-controls="allocationExcelModal" aria-expanded="false">Vzorec aproximace – původní Excel</button>
+
+
 </div>
 <div class="allocation-vision-actions allocation-vision-actions-new">
-<button type="button" class="allocation-vision-button" id="allocationChangeOpen" aria-haspopup="dialog" aria-controls="allocationChangeModal" aria-expanded="false">Rozdíly ve změně záměru</button>
-<button type="button" class="allocation-vision-button" id="allocationOpt20Open" aria-haspopup="dialog" aria-controls="allocationOpt20Modal" aria-expanded="false">POPIS A PRINCIP výpočtu 2.0</button>
+
+<button type="button" class="allocation-vision-button" id="allocationOpt20Open" aria-haspopup="dialog" aria-controls="allocationOpt20Modal" aria-expanded="false">Princip výpočtu OPT-2.0</button>
 </div>
 <div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div>
 <div class="hourly-year-graph" id="hourlyYearGraph">
  <div class="hourly-year-head">
-  <div><h2>Spotřeba, výroba a sdílení v čase</h2><p>Měsíční součty z hodinových CSV EDC · při porovnání je Vše plnou výplní a Slunce/FVE obrysem.</p></div>
+  <div><h2>Spotřeba, výroba a sdílení v čase</h2><p>Měsíční součty z hodinových CSV EDC · při porovnání je Celá spotřeba plnou výplní a Solární okno/Provoz FVE obrysem.</p></div>
   <div class="hourly-year-controls" role="group" aria-label="Analytické okno">
-   <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true">Vše</button>
-   <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Slunce</button>
-   <button type="button" class="hourly-mode" data-hourly-mode="fve" aria-pressed="false">FVE</button>
+   <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true">Celá spotřeba</button>
+   <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Solární okno</button>
+   <button type="button" class="hourly-mode" data-hourly-mode="fve" aria-pressed="false">Provoz FVE</button>
    <button type="button" class="hourly-compare-button" id="hourlyComparePeriods" aria-pressed="false">Porovnat</button>
   </div>
  </div>
@@ -1031,7 +1028,7 @@ Ukázkový komentovaný příklad
  <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Měsíční přehled</strong><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
- <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Vše · plný obrys = Slunce · čárkovaný obrys = FVE.</div>
+ <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Celá spotřeba · plný obrys = Solární okno · čárkovaný obrys = Provoz FVE.</div>
  <div class="hourly-year-status" id="hourlyYearStatus" aria-live="polite">Načítám hodinové soubory za rok 2026.</div>
 </div>
 </section>
@@ -1051,8 +1048,8 @@ Ukázkový komentovaný příklad
 </div>
 <div class="allocation-vision-modal" id="allocationVisionModal" role="presentation">
  <section class="allocation-vision-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationVisionTitle" tabindex="-1">
-  <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Popis a princip výpočtu</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
-  <p class="allocation-vision-lead">ALOKACE má být pracovní nástroj pro pravidelnou analýzu a přípravu nového nastavení sdílení energie skupiny ENERKOM Jablonecko v portálu EDC.</p>
+  <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Historie algoritmu</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
+  <p class="allocation-vision-lead">Tato část uchovává historický vývoj původního algoritmu OPT-1.3. Pro aktuální pravidla a výpočet slouží samostatný dokument „Princip výpočtu OPT-2.0“.</p>
   <div class="allocation-vision-content">
    <h3>0. Měsíční výpočet nových alokací – dohodnutý princip</h3>
    <p>Výstupem nejsou čtvrthodinově proměnlivá nastavení. Program má navrhnout jedno pevné procento pro každou dvojici výrobní zdroj EANd → odběrné místo EANo, platné po celý následující kalendářní měsíc. Čtvrthodinová data jsou historickým testovacím podkladem pro simulaci.</p>
@@ -1173,14 +1170,14 @@ Ukázkový komentovaný příklad
    <h3>1. Aktuální vstupní data</h3>
    <p>Vstupem jsou spotřeby odběrných míst z poslední části právě probíhajícího měsíce. Ty lépe vystihují současný provoz a očekávanou spotřebu v následujícím měsíci než celoroční průměry. Vychází se z dat EDC/MARFY a zachovává se jejich relativní rozložení mezi odběry.</p>
    <h3>2. Příprava a ruční úpravy</h3>
-   <p>Nejprve se uplatní korekce podle priority. Poté může obsluha ručně upravit modelovou spotřebu konkrétního odběru v pracovní tabulce. Smyslem je omezit nepřiměřený vliv extrémně vysoké spotřeby – například lze SteelForm nastavit přibližně na 110 % druhého největšího odběru. Ostatní vstupy přitom mohou zůstat beze změny. Jde o záměrnou modelovou úpravu, nikoli o změnu naměřené skutečnosti. Proto se pracuje s účelově upravenými přibližnými hodnotami, ne s přesností na mnoho desetinných míst.</p>
+   <p>Nejprve se uplatní priorita EDC; ručně změněná priorita v pracovní tabulce se použije přímo při simulaci. Poté může obsluha ručně upravit modelovou spotřebu konkrétního odběru v pracovní tabulce. Smyslem je omezit nepřiměřený vliv extrémně vysoké spotřeby – například lze SteelForm nastavit přibližně na 110 % druhého největšího odběru. Ostatní vstupy přitom mohou zůstat beze změny. Jde o záměrnou modelovou úpravu, nikoli o změnu naměřené skutečnosti. Proto se pracuje s účelově upravenými přibližnými hodnotami, ne s přesností na mnoho desetinných míst.</p>
    <h3>3. Optimalizace celé skupiny ENERKOM</h3>
    <p>Algoritmus převezme takto připravená data a dále optimalizuje procenta všech vazeb EANd → EANo společně – napříč všemi výrobními zdroji i odběrnými místy. Výsledkem zůstává jedno pevné procento pro každou vazbu na celý následující měsíc; procenta se nemění po jednotlivých hodinách.</p>
-   <p>Pro historické vyhodnocení a simulaci se používají výhradně hodinová data, zejména průběhy z předchozích šesti měsíců. Čtvrthodinová data se pro OPT-2.0 nepoužívají. Algoritmus zohledňuje chování jednotlivých vazeb a simuluje pět prioritních iterací EDC. Kandidátní rozdělení posuzuje podle celkového skutečně sdíleného množství energie za celou skupinu, nikoli izolovaně podle jednotlivých zdrojů nebo odběrů.</p>
+   <p>Pro historické vyhodnocení a simulaci se používají výhradně hodinová data, zejména průběhy z předchozích šesti měsíců. Čtvrthodinová data se pro OPT-2.0 nepoužívají. Ruční změny priority a upravené modelové spotřeby jsou součástí vstupu každého přepočtu. Algoritmus zohledňuje chování jednotlivých vazeb a simuluje pět prioritních iterací EDC. Kandidátní rozdělení posuzuje podle celkového skutečně sdíleného množství energie za celou skupinu, nikoli izolovaně podle jednotlivých zdrojů nebo odběrů.</p>
    <h3>4. Cíl a výsledné zadání</h3>
    <p>Algoritmus má lépe využít náhodné odběrové špičky menších odběrů a současně umožnit velkým odběrům spotřebovat zbývající dostupnou výrobu. Nejde o mechanické přidávání malým a ubírání velkým, ale o hledání nejlepší kombinace procent, která maximalizuje skutečné sdílení v celé skupině ENERKOM.</p>
    <p>Výstupem je návrh nových procent pro všechny vazby. Ta se nakonec zaokrouhlí na celá čísla; tato finální procenta obsluha zadá do EDC pro následující období. Aplikace sama změny do EDC nezapisuje.</p>
-   <div class="allocation-vision-note"><strong>Stav:</strong> tento text popisuje dohodnutý cílový princip OPT-2.0. Aktuálně nasazený výpočetní algoritmus v aplikaci zůstává OPT-1.3; samotné doplnění nápověd neznamená, že je OPT-2.0 již implementován.</div>
+   <div class="allocation-vision-note"><strong>Verze 66:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM, pracuje s ručně upravenými spotřebami a prioritami a hledá zlepšující přesuny v krocích 5, 2 a 1 procentního bodu, dokud další přesun nezvýší skutečně sdílenou energii. Výpočet nic automaticky nezapisuje do EDC.</div>
   </div>
  </section>
 </div><div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
@@ -1284,7 +1281,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const missing=links.filter(x=>x.consumption===null).length;
   return '<tr class="alokace-source-row"><td>'+esc(source.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-proposal-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(source.name)+'</button></td><td class="num">'+links.length+'</td><td class="num">'+sumCell(setPctSum,' %')+'</td><td class="num">'+sumCell(actualPctSum,' %')+'</td><td class="num">'+(totalActual===null?'chybí '+missing+' spotřeb':fmt(totalActual)+' kWh')+'</td></tr><tr class="alokace-detail-row" data-proposal-detail="'+i+'" hidden><td colspan="6"><div class="alokace-detail-wrap"><div class="alokace-detail-title">Pracovní návrh pro tento zdroj · '+esc(source.name)+'</div><div class="allocation-calc-group" data-allocation-group data-source-ean="'+esc(source.ean)+'"><div class="allocation-table-wrap"><table class="alokace-detail-table allocation-calc-table"><colgroup><col class="col-place"><col class="col-priority"><col class="col-set"><col class="col-actual"><col class="col-shared"><col class="col-consumption"><col class="col-priority-edit"><col class="col-adjusted"><col class="col-approx"><col class="col-final-kwh"><col class="col-final-pct"><col class="col-simulated"></colgroup><thead><tr><th rowspan="2">Odběrné místo</th><th colspan="5" class="fixed-data-head">Výchozí data MARFY / EDC</th><th colspan="2">PRIORITA</th><th>APROXIMACE</th><th colspan="3">FINÁLNÍ NÁVRH</th></tr><tr><th class="fixed-data-head">Priorita</th><th class="fixed-data-head">Nastavené %</th><th class="fixed-data-head">Skutečné %</th><th class="fixed-data-head">Sdíleno (kWh)</th><th class="fixed-data-head">Spotřeba (kWh)</th><th>Priorita návrhu</th><th>Upravená spotřeba / podíl</th><th>Aproximace (%)</th><th>Alokace (kWh)</th><th>Alokace (%)</th><th>Simulace (kWh)</th></tr></thead><tbody>'+detailRows+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="4">Součet / kontrola</td><td class="num">'+sumCell(sharedSum)+'</td><td class="num">'+(totalActual===null?'−':fmt(totalActual))+'</td><td class="num" colspan="2"><span data-adjusted-total>−</span><span class="priority-total-separator"> · </span><span data-adjusted-percent-total>−</span></td><td class="num"><span data-approx-total>100,00 %</span></td><td class="num"><span data-final-total>−</span></td><td class="num"><span data-rounded-total>100 %</span></td><td class="num"><span data-simulated-total>−</span></td></tr></tfoot></table></div><p class="allocation-edit-hint">Oddíl PRIORITA a sloupec APROXIMACE zobrazují orientační výpočet upravené spotřeby. Finální pole se po úspěšném automatickém přepočtu musí vyplnit výsledkem vlastního optimalizátoru pro každou dvojici EANd–EANo; zároveň se aktualizují součty finálních kWh a procent i simulované sdílení. Pokud se některý řádek nepodaří jednoznačně přiřadit, aplikace zobrazí chybu a nesmí ponechat prázdný finální návrh jako údajně dokončený. Potom můžeš ručně upravit navrženou alokaci nebo odpovídající alokovanou výrobu; simulované sdílení zůstane výsledkem posledního automatického běhu. Výchozí data MARFY / EDC jsou zeleně odlišena a nelze je měnit. Úpravy se týkají pouze tohoto pracovního návrhu.</p></div></div></td></tr>';
  }).join('');
- let proposalHtml='<section class="alokace-work-section"><h3>Pracovní výpočet – zdroj po zdroji</h3><p class="alokace-note">Odběrná místa jsou zkráceně označena názvem a posledními čtyřmi číslicemi EANo. Skutečná spotřeba se načítá z posledního odpovídajícího exportu EDC, priority a aktuální procenta ze sestavy MARFY. Každý zdroj se počítá samostatně, protože jedna spotřeba může být propojena s více výrobními zdroji.</p><div class="alokace-work-warning"><strong>Pracovní návrh – EDC se tímto nemění.</strong><p>Výsledky jsou podkladem ke kontrole a ručnímu odsouhlasení. Teprve schválené hodnoty může obsluha samostatně přepsat do EDC. Neúplný aktuální měsíc je pouze doplňující podklad; nesmí sám určovat alokace pro celý další měsíc.</p></div><div class="allocation-run-panel"><div class="allocation-run-actions"><button type="button" class="allocation-run-button" id="allocationRecalculate">↻ Přepočítat návrh alokací</button><span id="allocationPageDeadlineAlert" class="allocation-page-deadline-alert" role="status" aria-live="polite"></span></div><div id="allocationRunStatus" class="allocation-run-status" aria-live="polite">Návrh je připraven k přepočtu. Každé spuštění vytvoří samostatný záznam, předchozí běhy zůstanou v historii.</div><div id="allocationRunHistory" class="allocation-run-history" aria-live="polite"></div><p class="allocation-run-note">Přepočet nejprve ověří model proti skutečnému exportu EDC, potom simuluje historická čtvrthodinová data, priority a až pět iteračních kol. Hledá lepší pevná procenta při zachování součtů na zdrojích a dohodnutých ochranných limitů. Výsledek je pracovní návrh; do EDC se nic nezapisuje.</p></div><div class="allocation-mode-row"><span>Analytické okno:</span><button type="button" disabled title="Zatím neaktivní">☀️ Celá spotřeba</button><button type="button" disabled title="Zatím neaktivní">🌤️ Solární okno</button><button type="button" disabled title="Zatím neaktivní">⚡ Provoz FVE</button><span class="allocation-mode-note">Zatím se počítá celá spotřeba.</span></div><div class="allocation-priority-setting"><label for="allocationPriorityRate">Korekce za každý další stupeň priority:</label><input id="allocationPriorityRate" type="number" min="0" max="50" step="1" value="10"> <strong>%</strong><span>Výchozí návrh 10 %; upravená spotřeba v každém řádku zůstává ručně editovatelná.</span></div><div class="allocation-fullwidth-actions"><button type="button" id="allocationFullWidth" class="allocation-fullwidth-button" aria-pressed="false">⛶ Roztáhnout tabulku na celou šířku stránky</button></div><div class="alokace-table-wrap"><table class="alokace-table"><thead><tr><th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th></tr></thead><tbody>'+proposalSources+'</tbody></table></div></section>';
+ let proposalHtml='<section class="alokace-work-section"><h3>Pracovní výpočet – zdroj po zdroji</h3><p class="alokace-note">Odběrná místa jsou zkráceně označena názvem a posledními čtyřmi číslicemi EANo. Skutečná spotřeba se načítá z posledního odpovídajícího exportu EDC, priority a aktuální procenta ze sestavy MARFY. Každý zdroj se počítá samostatně, protože jedna spotřeba může být propojena s více výrobními zdroji.</p><div class="alokace-work-warning"><strong>Pracovní návrh – EDC se tímto nemění.</strong><p>Výsledky jsou podkladem ke kontrole a ručnímu odsouhlasení. Teprve schválené hodnoty může obsluha samostatně přepsat do EDC. Neúplný aktuální měsíc je pouze doplňující podklad; nesmí sám určovat alokace pro celý další měsíc.</p></div><div class="allocation-run-panel"><div class="allocation-run-actions"><button type="button" class="allocation-run-button" id="allocationRecalculate">↻ Přepočítat návrh alokací</button><span id="allocationPageDeadlineAlert" class="allocation-page-deadline-alert" role="status" aria-live="polite"></span></div><div id="allocationRunStatus" class="allocation-run-status" aria-live="polite">Návrh je připraven k přepočtu. Každé spuštění vytvoří samostatný záznam, předchozí běhy zůstanou v historii.</div><div id="allocationRunHistory" class="allocation-run-history" aria-live="polite"></div><p class="allocation-run-note">OPT-2.0 načte šest posledních hodinových období, simuluje pět prioritních iterací EDC a optimalizuje pevná celá procenta všech vazeb společně. Nemá pevný limit počtu přijatých změn ani časový cíl; cílem je maximální skutečně sdílená energie. Výsledek je pracovní návrh; do EDC se nic nezapisuje.</p></div><div class="allocation-mode-row"><span>Analytické okno:</span><button type="button" disabled title="Zatím neaktivní">☀️ Celá spotřeba</button><button type="button" disabled title="Zatím neaktivní">🌤️ Solární okno</button><button type="button" disabled title="Zatím neaktivní">⚡ Provoz FVE</button><span class="allocation-mode-note">Zatím se počítá celá spotřeba.</span></div><div class="allocation-priority-setting"><label for="allocationPriorityRate">Korekce za každý další stupeň priority:</label><input id="allocationPriorityRate" type="number" min="0" max="50" step="1" value="10"> <strong>%</strong><span>Výchozí návrh 10 %; upravená spotřeba v každém řádku zůstává ručně editovatelná.</span></div><div class="allocation-fullwidth-actions"><button type="button" id="allocationFullWidth" class="allocation-fullwidth-button" aria-pressed="false">⛶ Roztáhnout tabulku na celou šířku stránky</button></div><div class="alokace-table-wrap"><table class="alokace-table"><thead><tr><th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th></tr></thead><tbody>'+proposalSources+'</tbody></table></div></section>';
  if(!period.current){const start=proposalHtml.indexOf('<div class="alokace-table-wrap">');const end=proposalHtml.lastIndexOf('</section>');proposalHtml='<section class="alokace-work-section"><h3>Výchozí data – uzavřené období</h3><p class="alokace-note">Uzavřené období je pouze pro zpětné čtení. Alokace zde nelze upravovat ani přepočítávat.</p>'+proposalHtml.slice(start,end)+'</section>';proposalHtml=proposalHtml.replace('<th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th>','<th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Sdíleno MARFY (kWh)</th><th>Skutečné % MARFY</th><th>Spotřeba EDC (kWh)');}
  $('proposalTables').innerHTML=proposalHtml;renderAllocationDeadlineAlert();$('analysisStatus').textContent=(period.current?'Poslední neukončené období – pracovní návrh. ':'Uzavřené období – pouze historická výchozí data. ')+'MARFY: '+period.actual.file.name+' · sestava: '+period.config.file.name;
  function allocationFmt(v){return Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -1539,15 +1536,12 @@ $('analysisPeriod').addEventListener('change',loadPeriod);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 }
 bindAllocationHelp('allocationVisionOpen','allocationVisionModal','allocationVisionClose');
-bindAllocationHelp('allocationExampleOpen','allocationExampleModal','allocationExampleClose');
-bindAllocationHelp('allocationExcelOpen','allocationExcelModal','allocationExcelClose');
-bindAllocationHelp('allocationChangeOpen','allocationChangeModal','allocationChangeClose');
 bindAllocationHelp('allocationOpt20Open','allocationOpt20Modal','allocationOpt20Close');
 function toggleMenu(buttonId,popoverId){const b=$(buttonId),p=$(popoverId);if(!b||!p)return;b.addEventListener('click',()=>{let open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open))})}
 toggleMenu('headerDataButton','headerDataPopover');toggleMenu('headerMenuButton','headerMenuPopover');
 document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],['headerMenuButton','headerMenuPopover']].forEach(([b,p])=>{if(!e.target.closest('#'+b)&&!e.target.closest('#'+p)){$(p)?.classList.remove('open');$(b)?.setAttribute('aria-expanded','false')}})});
 
-/* Verze 65 – graf výroby a sdílení z hodinových CSV */
+/* Verze 66 – graf výroby a sdílení z hodinových CSV */
 const HOURLY_YEAR=2026,HOURLY_MONTHS=[7,8,9,10,11,12];
 const HOURLY_BASE=DATA_BASE_URL+'DATA_WEB/HOURLY/2026/';
 const HOURLY_LAT=50.72,HOURLY_LON=15.17;
@@ -1650,7 +1644,7 @@ function renderHourlyYearGraph(){
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
  const compare=hourlyCompare;
  const modes=compare?['all','sun','fve']:[hourlyMode];
- const names={all:'Vše',sun:'Slunce',fve:'FVE'};
+ const names={all:'Celá spotřeba',sun:'Solární okno',fve:'Provoz FVE'};
  const monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
  const keys=['production','sharing','consumption'].filter(k=>hourlyMetricVisible[k]);
  const labels={production:'Výroba zdrojů',sharing:'Sdílení',consumption:'Evidovaná spotřeba'};
