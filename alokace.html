@@ -1186,7 +1186,8 @@ Ukázkový komentovaný příklad
 </div><div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
 <script>
 const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
-const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
+const ALLOCATION_DEV_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/alokace-opt-2-0-vyvoj/';
+const DATA_MANIFEST_URL=ALLOCATION_DEV_RAW_BASE+'DATA_WEB/manifest.json';
 let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
 const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
@@ -1236,7 +1237,7 @@ function lastDay(y,m){return new Date(y,m,0).getDate()}
 function parseActualFile(file){let m=String(file.name||'').match(/^prehled_sdileni_skupiny_(sk-[A-Za-z0-9_-]+)_za_obdobi_(\d{2}-\d{2}-\d{4})_(\d{2}-\d{2}-\d{4})(?:\.csv)?$/i);if(!m)return null;let a=dateFromDMY(m[2]),b=dateFromDMY(m[3]);if(!a||!b||isNaN(a)||isNaN(b))return null;return{file,start:a,end:b,group:m[1],year:b.getFullYear(),month:b.getMonth()+1,full:a.getDate()===1&&a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()&&b.getDate()===lastDay(b.getFullYear(),b.getMonth()+1)}}
 function parseConfigFile(file){let m=String(file.name||'').match(/^sestava_skupiny_sdileni_(sk-[A-Za-z0-9_-]+)_(\d{4})-(\d{2})(?:\s*\(\d+\))?(?:\.csv)?$/i);return m?{file,group:m[1],year:+m[2],month:+m[3]}:null}
 function loadFileList(done){if(Array.isArray(DATA_FILES)){done({ok:true,files:DATA_FILES.map(file=>({...file,id:file.path||file.id}))});return}if(!dataManifestPromise)dataManifestPromise=fetch(DATA_MANIFEST_URL+'?v=63').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(m=>{if(!m||!Array.isArray(m.files))throw Error('Manifest neobsahuje seznam souborů.');DATA_FILES=m.files.filter(f=>f.status!=='old'&&f.name&&f.path).map(f=>({name:f.name,path:f.path,type:f.type,period:f.period,source:f.source}));return DATA_FILES});dataManifestPromise.then(files=>done({ok:true,files:files.map(f=>({...f,id:f.path}))})).catch(e=>done({ok:false,error:e.message}))}
-function loadCSV(path,done){let f=(DATA_FILES||[]).find(x=>x.path===path);if(!f){done({ok:false,error:'Soubor není v seznamu DATA_WEB.'});return}fetch(DATA_BASE_URL+f.path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(content=>done({ok:true,content})).catch(e=>done({ok:false,error:e.message}))}
+function loadCSV(path,done){let f=(DATA_FILES||[]).find(x=>x.path===path);if(!f){done({ok:false,error:'Soubor není v seznamu DATA_WEB.'});return}fetch(ALLOCATION_DEV_RAW_BASE+f.path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(content=>done({ok:true,content})).catch(e=>done({ok:false,error:e.message}))}
 function chooseCol(headers,test){return headers.find(test)||null}
 function buildAnalysis(actualText,configText,edcConsumptionText,period){
  allocationCurrentConfig=[];allocationCurrentPeriod='';allocationOptimized=false;
@@ -1344,7 +1345,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
  const findAllocationFile=(type,period)=>DATA_FILES.find(x=>x.type===type&&x.period===period)||null;
  const fetchAllocationFile=async(file)=>{
   if(!file)throw Error('Požadovaný soubor EDC/MARFY nebyl nalezen v DATA_WEB.');
-  const response=await fetch(DATA_BASE_URL+file.path+'?v=63');
+  const response=await fetch(ALLOCATION_DEV_RAW_BASE+file.path+'?v=63');
   if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
   return response.text();
  };
@@ -1437,7 +1438,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
     updateAllocationProgress(4,'Kontrola hodinových dat','Cílový měsíc '+targetMonth+' · aktuální sestava '+allocationCurrentConfig.length+' vazeb · šest posledních období.');
     const history=[];let loaded=0;
     for(const p of periods){
-     const y=p.slice(0,4),base=DATA_BASE_URL+'DATA_WEB/HOURLY/'+y+'/';
+     const y=p.slice(0,4),base=ALLOCATION_DEV_RAW_BASE+'DATA_WEB/HOURLY/'+y+'/';
      const fetchHourly=async(type)=>{const url=base+'edc_'+type+'_'+p+'.csv';const response=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Chybí hodinový soubor '+url+' (HTTP '+response.status+').');return response.text()};
      const [production,sharing]=await Promise.all([fetchHourly('vyroba'),fetchHourly('sdileni')]);
      history.push({period:p,production,sharing});loaded+=2;
@@ -1464,7 +1465,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
     factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
     const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
     updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
-    allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=1');
+    allocationProgressWorker=new Worker(ALLOCATION_DEV_RAW_BASE+'allocation-worker-2.0.js?v=1');
 allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
@@ -1560,7 +1561,7 @@ document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],
 
 /* Verze 65 – graf výroby a sdílení z hodinových CSV */
 const HOURLY_YEAR=2026,HOURLY_MONTHS=[7,8,9,10,11,12];
-const HOURLY_BASE=DATA_BASE_URL+'DATA_WEB/HOURLY/2026/';
+const HOURLY_BASE=ALLOCATION_DEV_RAW_BASE+'DATA_WEB/HOURLY/2026/';
 const HOURLY_LAT=50.72,HOURLY_LON=15.17;
 let hourlyMode='all',hourlyRows=[],hourlyLoaded=false,hourlyLoadPromise=null;
 function hourlyNum(v){const n=Number(String(v??'').trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0}
@@ -1589,7 +1590,7 @@ function hourlyParseFile(text){
 async function loadHourlyYearData(){
  if(hourlyLoadPromise)return hourlyLoadPromise;
  hourlyLoadPromise=(async()=>{
-  const [nameMapRes,...results]=await Promise.all([fetch(DATA_BASE_URL+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv').then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
+  const [nameMapRes,...results]=await Promise.all([fetch(ALLOCATION_DEV_RAW_BASE+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv').then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
    const mm=String(month).padStart(2,'0'),base=HOURLY_BASE;
    const [prodRes,shareRes]=await Promise.all([
     fetch(base+'edc_vyroba_2026-'+mm+'.csv').then(r=>{if(!r.ok)throw Error('výroba HTTP '+r.status);return r.text()}),
