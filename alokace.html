@@ -990,7 +990,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 </style>
 </head>
 <body>
-<script src="shared-layout.js?v=66-opt-rounds3"></script>
+<script src="shared-layout.js?v=66-opt203"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -1036,7 +1036,7 @@ Historie algoritmu
 
 <div class="allocation-progress-modal" id="allocationProgressModal" role="presentation" aria-hidden="true">
  <section class="allocation-progress-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationProgressTitle">
-  <div class="allocation-progress-head"><span id="allocationProgressTitle">Optimalizace nových alokací</span><button type="button" id="allocationProgressX" aria-label="Zavřít" disabled>×</button></div>
+  <div class="allocation-progress-head"><span id="allocationProgressTitle">Optimalizace nových alokací OPT-2.03</span><button type="button" id="allocationProgressX" aria-label="Zavřít" disabled>×</button></div>
   <div class="allocation-progress-body">
    <div class="allocation-progress-state"><span class="allocation-progress-spinner" id="allocationProgressSpinner"></span><span class="allocation-progress-check" id="allocationProgressCheck">✓</span><span class="allocation-progress-error" id="allocationProgressErrorIcon">!</span><div><div class="allocation-progress-status" id="allocationProgressStatus">Připravuji výpočet…</div><div class="allocation-progress-detail" id="allocationProgressDetail">Kontroluji dostupná data.</div></div></div>
    <div class="allocation-progress-track"><div class="allocation-progress-fill" id="allocationProgressFill"></div></div>
@@ -1171,6 +1171,7 @@ Historie algoritmu
    <p>Vstupem jsou spotřeby odběrných míst z poslední části právě probíhajícího měsíce. Ty lépe vystihují současný provoz a očekávanou spotřebu v následujícím měsíci než celoroční průměry. Vychází se z dat EDC/MARFY a zachovává se jejich relativní rozložení mezi odběry.</p>
    <h3>2. Příprava a ruční úpravy</h3>
    <p>Nejprve se uplatní priorita EDC; ručně změněná priorita v pracovní tabulce se použije přímo při simulaci. Poté může obsluha ručně upravit modelovou spotřebu konkrétního odběru v pracovní tabulce. Smyslem je omezit nepřiměřený vliv extrémně vysoké spotřeby – například lze SteelForm nastavit přibližně na 110 % druhého největšího odběru. Ostatní vstupy přitom mohou zůstat beze změny. Jde o záměrnou modelovou úpravu, nikoli o změnu naměřené skutečnosti. Proto se pracuje s účelově upravenými přibližnými hodnotami, ne s přesností na mnoho desetinných míst.</p>
+   <p><strong>Označení varianty algoritmu:</strong> Okno výpočtu vždy zobrazuje přesné označení právě nasazené varianty. Nyní je to <strong>OPT-2.03</strong>. Poslední dvě číslice označují konkrétní změnu optimalizačního postupu; při další změně se zvýší na OPT-2.04, následně OPT-2.05 atd. Toto označení varianty je oddělené od hlavní verze aplikace 66 a od základního názvu algoritmu OPT-2.0.</p>
    <h3>3. Optimalizace celé skupiny ENERKOM</h3>
    <p>Algoritmus převezme takto připravená data a dále optimalizuje procenta všech vazeb EANd → EANo společně – napříč všemi výrobními zdroji i odběrnými místy. Výsledkem zůstává jedno pevné procento pro každou vazbu na celý následující měsíc; procenta se nemění po jednotlivých hodinách.</p>
    <p>Pro historické vyhodnocení a simulaci se používají výhradně hodinová data, zejména průběhy z předchozích šesti měsíců. Čtvrthodinová data se pro OPT-2.0 nepoužívají. Ruční změny priority a upravené modelové spotřeby jsou součástí vstupu každého přepočtu. Algoritmus zohledňuje chování jednotlivých vazeb a simuluje pět prioritních iterací EDC. Kandidátní rozdělení posuzuje podle celkového skutečně sdíleného množství energie za celou skupinu, nikoli izolovaně podle jednotlivých zdrojů nebo odběrů.</p>
@@ -1179,7 +1180,7 @@ Historie algoritmu
    <p>Po dokončení zůstane okno výsledku otevřené. Zobrazí výchozí sdílení, konečný návrh, přínos jednotlivých kol a tabulkový protokol všech přijatých přesunů. Tlačítko „Stáhnout report CSV“ uloží soubor s výchozím a konečným stavem, souhrny kol, každým přesunem (EANd, EANo, původní a nové procento, krok a dopad na celkové kWh) a konečnými hodnotami všech vazeb. CSV lze později znovu načíst a společně analyzovat.</p>
    <p>Algoritmus má lépe využít náhodné odběrové špičky menších odběrů a současně umožnit velkým odběrům spotřebovat zbývající dostupnou výrobu. Nejde o mechanické přidávání malým a ubírání velkým, ale o hledání nejlepší kombinace procent, která maximalizuje skutečné sdílení v celé skupině ENERKOM.</p>
    <p>Výstupem je návrh nových procent pro všechny vazby. Ta se nakonec zaokrouhlí na celá čísla; tato finální procenta obsluha zadá do EDC pro následující období. Aplikace sama změny do EDC nezapisuje.</p>
-   <div class="allocation-vision-note"><strong>Verze 66:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM ve třech průchodech; na každý zdroj připouští nejvýše tři zlepšující přesuny v jednom kole. Kandidáty ověřuje proti celkovému sdílení skupiny a zkouší kroky 5, 2 a 1 procentního bodu. Výsledek zůstane otevřený, zobrazí tabulku kol a změn a nabídne stažení auditního CSV reportu. Výpočet nic automaticky nezapisuje do EDC.</div>
+   <div class="allocation-vision-note"><strong>Verze 66 · varianta OPT-2.03:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM ve třech průchodech; na každý zdroj připouští nejvýše tři zlepšující přesuny v jednom kole. Kandidáty ověřuje proti celkovému sdílení skupiny a zkouší kroky 5, 2 a 1 procentního bodu. Výsledek zůstane otevřený, zobrazí tabulku kol a změn a nabídne stažení auditního CSV reportu. Výpočet nic automaticky nezapisuje do EDC.</div>
   </div>
  </section>
 </div><div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
