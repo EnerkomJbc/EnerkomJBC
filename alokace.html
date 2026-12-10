@@ -1465,7 +1465,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
     factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
     const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
     updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
-    allocationProgressWorker=new Worker(ALLOCATION_DEV_RAW_BASE+'allocation-worker-2.0.js?v=1');
+    allocationProgressWorker=new Worker('allocation-worker-2.0.js?v=1');
 allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
