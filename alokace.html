@@ -942,7 +942,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-vision-actions-new{margin-top:8px;margin-bottom:12px}
 .ean-blur{display:inline-block;filter:blur(4px);user-select:none;-webkit-user-select:none;transition:filter .15s ease}.ean-blur:hover{filter:blur(4px)}
 
-/* Verze 66 – analytický graf z hodinových CSV EDC */
+/* Verze 67 – analytický graf z hodinových CSV EDC */
 .hourly-year-graph{margin:22px 0 8px;padding:19px 21px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.055)}
 .hourly-year-graph:has(#hourlyDrillBack:not([hidden])){padding:24px}
 .hourly-year-graph:has(#hourlyDrillBack:not([hidden])) .hourly-year-chart{min-height:520px}
@@ -998,9 +998,9 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-year-status{margin-top:7px;color:#718071;font-size:11px;line-height:1.45}
 @media(max-width:650px){.hourly-year-graph{padding:14px}.hourly-year-head{display:block}.hourly-year-controls{margin-top:12px}.hourly-mode{flex:1;padding:8px 9px}.hourly-year-chart{min-height:250px}}
 
-/* Verze 66 – OPT-2.0: hodinová data, upravené vstupy a ruční priority */
+/* Verze 67 – OPT-2.0: hodinová data, upravené vstupy a ruční priority */
 
-/* Verze 66 – historie přepočtů a analytické okno */
+/* Verze 67 – historie přepočtů a analytické okno */
 .allocation-history-entry{display:flex;align-items:flex-start;gap:8px;margin-top:7px;padding:7px;border:1px solid #dce8dc;border-radius:7px;background:#fff}.allocation-history-entry details{flex:1;min-width:0;margin:0;padding:0;border:0;background:transparent}.allocation-history-entry summary{cursor:pointer;font-weight:600;line-height:1.45}.allocation-history-entry-actions{display:flex;flex:0 0 auto;gap:5px}.allocation-history-entry-actions button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;padding:5px;border:1px solid #cbd5e1;border-radius:6px;background:#f8faf8;color:#355b36;cursor:pointer}.allocation-history-entry-actions button:hover{background:#e8f1e8;border-color:#9bb99e}.allocation-history-entry-actions svg{width:17px;height:17px}
 .allocation-analysis-modal{display:none;position:fixed;inset:0;z-index:8500;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.58)}.allocation-analysis-modal.open{display:flex}.allocation-analysis-dialog{box-sizing:border-box;width:min(900px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border-radius:13px;background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.3)}.allocation-analysis-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#f2f7f2;border-bottom:1px solid #dce8dc}.allocation-analysis-head h2{margin:0;color:#294d2c;font-size:21px}.allocation-analysis-head button{border:0;border-radius:6px;padding:5px 10px;background:#e1ebe1;color:#294d2c;font-size:21px;cursor:pointer}.allocation-analysis-body{min-height:0;overflow:auto;padding:20px 22px;color:#29372d;font-size:13px;line-height:1.55}.allocation-analysis-lead{margin:0 0 12px;color:#64748b;font-weight:700}.allocation-analysis-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 17px}.allocation-analysis-kpis>div{padding:11px 12px;border:1px solid #dce8dc;border-radius:8px;background:#f8fbf8}.allocation-analysis-kpis span,.allocation-analysis-kpis small{display:block;color:#64748b;font-size:11px}.allocation-analysis-kpis strong{display:block;margin-top:3px;color:#294d2c;font-size:18px;font-variant-numeric:tabular-nums}.allocation-analysis-body h3{margin:16px 0 6px;color:#355b36;font-size:14px}.allocation-analysis-body p{margin:5px 0 9px}.allocation-analysis-body ul{margin:5px 0;padding-left:20px}.allocation-analysis-body .allocation-history-table-wrap{max-height:260px}
 @media(max-width:600px){.allocation-history-entry{align-items:flex-start}.allocation-history-entry-actions{gap:3px}.allocation-history-entry-actions button{width:31px;height:30px}.allocation-analysis-modal{padding:10px}.allocation-analysis-body{padding:15px}.allocation-analysis-kpis{grid-template-columns:1fr}.allocation-analysis-kpis strong{font-size:16px}}
@@ -1235,7 +1235,7 @@ Historie algoritmu
    <p><strong>Vizuální anonymizace EAN:</strong> Na této stránce lze zapnout nebo vypnout rozmazání posledních pěti číslic úplných 18místných EAN. Aktuálně je zapnuté; vypne se změnou nastavení <code>EAN_MASKING_ENABLED</code> na <code>false</code>. Původní EAN zůstává v datech a používá se pro výpočty.</p>
    <p>Algoritmus má lépe využít náhodné odběrové špičky menších odběrů a současně umožnit velkým odběrům spotřebovat zbývající dostupnou výrobu. Nejde o mechanické přidávání malým a ubírání velkým, ale o hledání nejlepší kombinace procent, která maximalizuje skutečné sdílení v celé skupině ENERKOM.</p>
    <p>Výstupem je návrh nových procent pro všechny vazby. Ta se nakonec zaokrouhlí na celá čísla; tato finální procenta obsluha zadá do EDC pro následující období. Aplikace sama změny do EDC nezapisuje.</p>
-   <div class="allocation-vision-note"><strong>Verze 66 · varianta OPT-2.03:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM ve třech průchodech; na každý zdroj připouští nejvýše tři zlepšující přesuny v jednom kole. Kandidáty ověřuje proti celkovému sdílení skupiny a zkouší kroky 5, 2 a 1 procentního bodu. Výsledek zůstane otevřený, zobrazí tabulku kol a změn a nabídne stažení auditního CSV reportu. Výpočet nic automaticky nezapisuje do EDC.</div>
+   <div class="allocation-vision-note"><strong>Verze 67 · varianta OPT-2.03:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM ve třech průchodech; na každý zdroj připouští nejvýše tři zlepšující přesuny v jednom kole. Kandidáty ověřuje proti celkovému sdílení skupiny a zkouší kroky 5, 2 a 1 procentního bodu. Výsledek zůstane otevřený, zobrazí tabulku kol a změn a nabídne stažení auditního CSV reportu. Výpočet nic automaticky nezapisuje do EDC.</div>
   </div>
  </section>
 </div><div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
@@ -1752,7 +1752,7 @@ function toggleMenu(buttonId,popoverId){const b=$(buttonId),p=$(popoverId);if(!b
 toggleMenu('headerDataButton','headerDataPopover');toggleMenu('headerMenuButton','headerMenuPopover');
 document.addEventListener('click',e=>{[['headerDataButton','headerDataPopover'],['headerMenuButton','headerMenuPopover']].forEach(([b,p])=>{if(!e.target.closest('#'+b)&&!e.target.closest('#'+p)){$(p)?.classList.remove('open');$(b)?.setAttribute('aria-expanded','false')}})});
 
-/* Verze 66 – graf výroby a sdílení z hodinových CSV */
+/* Verze 67 – graf výroby a sdílení z hodinových CSV */
 const HOURLY_YEAR=2026,HOURLY_MONTHS=[7,8,9,10,11,12];
 const HOURLY_BASE=DATA_BASE_URL+'DATA_WEB/HOURLY/2026/';
 const HOURLY_LAT=50.72,HOURLY_LON=15.17;
