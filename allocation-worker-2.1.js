@@ -134,7 +134,7 @@ async function runSingle(payload,windowed=false){
     return true;
    }
    if(evaluations%20===0){
-    postMessage({type:"progress",percent:windowed?50+Math.round(40*(rounds/maxRounds)):35+Math.round(45*(rounds/maxRounds)),status:"Optimalizuji celé propojení ENERKOM",detail:"Kolo "+rounds+"/"+maxRounds+" · zdroj "+(sourceIndex+1)+"/"+model.sources.length+" · prověřeno "+evaluations+" variant · přijato "+moves+" přesunů."});
+    postMessage({type:"progress",percent:windowed?82+Math.round(8*(rounds/maxRounds)):35+Math.round(45*(rounds/maxRounds)),status:"Optimalizuji celé propojení ENERKOM",detail:"Kolo "+rounds+"/"+maxRounds+" · zdroj "+(sourceIndex+1)+"/"+model.sources.length+" · prověřeno "+evaluations+" variant · přijato "+moves+" přesunů."});
     await new Promise(resolve=>setTimeout(resolve,0));
    }
   }
@@ -149,7 +149,7 @@ async function runSingle(payload,windowed=false){
     for(const step of stepSizes){if(await tryBestMoveForSource(sourceIndex,step)){accepted=true;acceptedForSource++;break}}
     if(!accepted)break;
    }
-   postMessage({type:"progress",percent:windowed?50+Math.round(40*((round-1)+(sourceIndex+1)/Math.max(1,model.sources.length))/maxRounds):35+Math.round(45*((round-1)+(sourceIndex+1)/Math.max(1,model.sources.length))/maxRounds),status:"Optimalizuji celé propojení ENERKOM",detail:"Kolo "+round+"/"+maxRounds+" · dokončen zdroj "+(sourceIndex+1)+"/"+model.sources.length+" · přesunů v tomto kole "+(moves-roundMovesStart)+" · celkem "+moves+"."});
+   postMessage({type:"progress",percent:windowed?82+Math.round(8*((round-1)+(sourceIndex+1)/Math.max(1,model.sources.length))/maxRounds):35+Math.round(45*((round-1)+(sourceIndex+1)/Math.max(1,model.sources.length))/maxRounds),status:"Optimalizuji celé propojení ENERKOM",detail:"Kolo "+round+"/"+maxRounds+" · dokončen zdroj "+(sourceIndex+1)+"/"+model.sources.length+" · přesunů v tomto kole "+(moves-roundMovesStart)+" · celkem "+moves+"."});
    await new Promise(resolve=>setTimeout(resolve,0));
   }
   roundHistory.push({round,beforeKwh:roundStart,afterKwh:currentEval.score,gainKwh:currentEval.score-roundStart,moves:moves-roundMovesStart,totalMoves:moves,evaluations});
