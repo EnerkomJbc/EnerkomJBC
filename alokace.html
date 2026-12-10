@@ -1576,9 +1576,10 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
      const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){el.textContent=value;el.hidden=!show}};
      put('[data-window-consumption]',allocationFmt(raw),!Number.isFinite(base)||Math.abs(raw-base)>=0.005);
      put('[data-window-adjusted]',allocationFmt(adjusted)+' kWh',Math.abs(adjusted-blackCurrent)>=0.005);
-     put('[data-window-final-kwh]',allocationFmt(v.allocatedKwh)+' kWh');
-     put('[data-window-final-percent]',Number(v.percent||0).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' %');
-     put('[data-window-simulated-kwh]',allocationFmt(v.simulatedKwh)+' kWh');
+     const blackKwh=Number(row.querySelector('[data-final-kwh]')?.value),blackPct=Number(row.querySelector('[data-final-percent]')?.value),blackSim=Number(row.querySelector('[data-simulated-kwh]')?.textContent?.replace(',','.').replace(/[^0-9.]/g,''));
+     put('[data-window-final-kwh]',allocationFmt(v.allocatedKwh)+' kWh',!Number.isFinite(blackKwh)||Math.abs(Number(v.allocatedKwh)-blackKwh)>=0.005);
+     put('[data-window-final-percent]',Number(v.percent||0).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' %',!Number.isFinite(blackPct)||Math.abs(Number(v.percent)-blackPct)>=0.05);
+     put('[data-window-simulated-kwh]',allocationFmt(v.simulatedKwh)+' kWh',!Number.isFinite(blackSim)||Math.abs(Number(v.simulatedKwh)-blackSim)>=0.005);
      windowAdjusted.push({row,adjusted});
     });
     const total=windowAdjusted.reduce((a,x)=>a+x.adjusted,0),shares=windowAdjusted.map(x=>total>0?x.adjusted/total:0),mean=shares.length?1/shares.length:0,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
