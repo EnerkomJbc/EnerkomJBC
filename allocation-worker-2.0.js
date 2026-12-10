@@ -82,7 +82,7 @@ function evaluate(model,profiles,pct,targetDays,collect){
  }
  return {score,pairTotals:all,sourceProduction:production};
 }
-function run(payload){
+async function run(payload){
  const model=buildModel(payload.currentConfig||[]);if(!model.links.length)throw Error("Aktuální sestava neobsahuje platné vazby.");
  const adjustments=payload.consumerAdjustments||{};
  const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
@@ -92,29 +92,27 @@ function run(payload){
  profiles.forEach(p=>{for(let i=0;i<model.links.length;i++){if(p.actualPairs[i]>0){historicalPair[i]+=p.weight*p.actualPairs[i];historicalWeight[i]+=p.weight}}});
  const coefficient=model.links.map((l,i)=>historicalWeight[i]>0?historicalPair[i]/historicalWeight[i]:0);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
- const EPS=0.000001;
- while(true){
-  let best=null,bestScore=currentEval.score;
-  for(let s=0;s<model.sources.length;s++){
-   const ids=model.bySource[s];if(ids.length<2)continue;
-   const donors=ids.filter(i=>current[i]>0).sort((a,b)=>{
-    const ea=currentEval.pairTotals[a]/Math.max(1,current[a]),eb=currentEval.pairTotals[b]/Math.max(1,current[b]);
-    return ea-eb||coefficient[a]-coefficient[b]||a-b;
-   });
-   const recipients=ids.filter(i=>current[i]<100).sort((a,b)=>{
-    const ea=currentEval.pairTotals[a]/Math.max(1,current[a]),eb=currentEval.pairTotals[b]/Math.max(1,current[b]);
-    return eb-ea||coefficient[b]-coefficient[a]||a-b;
-   });
-   const from=donors[0],to=recipients[0];
-   if(from===undefined||to===undefined||from===to||current[from]<1||current[to]>=100)continue;
-   const next=current.slice();next[from]--;next[to]++;
-   const result=evaluate(model,profiles,next,periodDays(payload.targetMonth),false);evaluations++;
-   if(result.score>bestScore+EPS){best={pct:next,score:result.score};bestScore=result.score}
+ const EPS=0.000001,stepSizes=[5,2,1];
+ for(const step of stepSizes){
+  while(true){
+   let candidate=null,bestGap=0;
+   for(let s=0;s<model.sources.length;s++){
+    const ids=model.bySource[s];if(ids.length<2)continue;
+    const efficiency=ids.map(i=>({i,e:currentEval.pairTotals[i]/Math.max(1,current[i]),h:coefficient[i]}));
+    const donors=efficiency.filter(x=>current[x.i]>=step).sort((a,b)=>a.e-b.e||a.h-b.h);
+    const recipients=efficiency.filter(x=>current[x.i]+step<=100).sort((a,b)=>b.e-a.e||b.h-a.h);
+    let pair=null;
+    for(const d of donors){const r=recipients.find(x=>x.i!==d.i);if(r){pair={from:d.i,to:r.i,gap:r.e-d.e};break}}
+    if(pair&&pair.gap>bestGap){bestGap=pair.gap;candidate=pair}
+   }
+   if(!candidate||bestGap<=0)break;
+   const next=current.slice();next[candidate.from]-=step;next[candidate.to]+=step;
+   const test=evaluate(model,profiles,next,periodDays(payload.targetMonth),false);evaluations++;
+   if(test.score<=currentEval.score+EPS)break;
+   current=next;currentEval=evaluate(model,profiles,current,periodDays(payload.targetMonth),true);moves++;rounds++;
+   if(rounds%5===0)postMessage({type:"progress",percent:Math.min(88,45+Math.round(40*(1-Math.exp(-rounds/30)))),status:"Optimalizuji celé propojení ENERKOM",detail:"Přijato "+moves+" zlepšujících přesunů; krok "+step+" procentních bodů; "+evaluations+" simulací."});
+   if(rounds%5===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
-  if(!best)break;
-  current=best.pct;currentEval=evaluate(model,profiles,current,periodDays(payload.targetMonth),true);moves++;rounds++;
-  if(rounds%5===0)postMessage({type:"progress",percent:Math.min(88,45+Math.round(40*(1-Math.exp(-rounds/30)))),status:"Optimalizuji celé propojení ENERKOM",detail:"Přijato "+moves+" zlepšujících přesunů po jednom procentním bodu; "+evaluations+" simulací."});
-  if(rounds%2===0){} 
  }
  const final=evaluate(model,profiles,current,periodDays(payload.targetMonth),true),values=model.links.map((l,i)=>({
   source:l.source,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],percent:current[i],
@@ -124,4 +122,4 @@ function run(payload){
  const sourceProduction={};model.sources.forEach((s,i)=>sourceProduction[s]=final.sourceProduction[i]);
  return {targetMonth:payload.targetMonth,algorithmVersion:"EDC-HOURLY-OPT-2.0",baselineKwh:initial.score,optimizedKwh:final.score,gainKwh:final.score-initial.score,gainPercent:initial.score?100*(final.score-initial.score)/initial.score:0,moves,evaluations,rounds,search:{method:"globální greedy přesuny po 1 procentním bodu; pokračuje do vyčerpání zlepšujících tahů",stepPercent:1,moveLimit:null},sources:model.sources.length,rows:model.links.length,values,sourceProduction,historical:profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight})),warnings:["Individuální historický koeficient vazby je vážený podíl jejího skutečného sdílení na spotřebě daného odběrného místa; vazby bez historického sdílení mají koeficient 0.","Historicky chybějící výrobní nebo odběrové sloupce se považují za nedostupná data daného období, nikoli za důkaz trvalé nulové výroby či spotřeby.","Výsledek je lokální optimum dosažené přesuny po 1 procentním bodu, nikoli matematický důkaz globálního optima."]};
 }
-self.onmessage=e=>{if(!e.data||e.data.type!=="run")return;try{postMessage({type:"progress",percent:8,status:"Načítám hodinový model OPT-2.0",detail:"Zpracovávám šest období, aktuální sestavu a ručně upravené spotřeby."});const r=run(e.data.payload);postMessage({type:"progress",percent:92,status:"Kontroluji výsledné alokace",detail:"Ověřuji součty procent na všech zdrojích."});const sums={};r.values.forEach(v=>sums[v.source]=(sums[v.source]||0)+v.percent);for(const s in sums)if(sums[s]>100)throw Error("Součet alokací zdroje "+s.slice(-4)+" překročil 100 %.");postMessage({type:"done",result:r})}catch(err){postMessage({type:"error",message:err&&err.message||String(err)})}};
+self.onmessage=e=>{if(!e.data||e.data.type!=="run")return;try{postMessage({type:"progress",percent:8,status:"Načítám hodinový model OPT-2.0",detail:"Zpracovávám šest období, aktuální sestavu a ručně upravené spotřeby."});const r=await run(e.data.payload);postMessage({type:"progress",percent:92,status:"Kontroluji výsledné alokace",detail:"Ověřuji součty procent na všech zdrojích."});const sums={};r.values.forEach(v=>sums[v.source]=(sums[v.source]||0)+v.percent);for(const s in sums)if(sums[s]>100)throw Error("Součet alokací zdroje "+s.slice(-4)+" překročil 100 %.");postMessage({type:"done",result:r})}catch(err){postMessage({type:"error",message:err&&err.message||String(err)})}};
