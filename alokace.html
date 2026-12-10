@@ -1325,7 +1325,10 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
  };
  const updateAllocationProgress=(percent,status,detail)=>{
   const p=Math.max(0,Math.min(100,Math.round(percent)));
-  $('allocationProgressFill').style.width=p+'%';$('allocationProgressPercent').textContent=p+'%';
+  const searching=p===72;
+  $('allocationProgressFill').parentElement.style.display=searching?'none':'block';
+  $('allocationProgressPercent').textContent=searching?'probíhá':p+'%';
+  if(!searching)$('allocationProgressFill').style.width=p+'%';
   $('allocationProgressStatus').textContent=status||'';$('allocationProgressDetail').textContent=detail||'';
  };
  const openAllocationProgress=()=>{
