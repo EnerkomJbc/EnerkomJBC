@@ -988,6 +988,11 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 @media(max-width:650px){.hourly-year-graph{padding:14px}.hourly-year-head{display:block}.hourly-year-controls{margin-top:12px}.hourly-mode{flex:1;padding:8px 9px}.hourly-year-chart{min-height:250px}}
 
 /* Verze 66 – OPT-2.0: hodinová data, upravené vstupy a ruční priority */
+
+/* Verze 66 – historie přepočtů a analytické okno */
+.allocation-history-entry{display:flex;align-items:flex-start;gap:8px;margin-top:7px;padding:7px;border:1px solid #dce8dc;border-radius:7px;background:#fff}.allocation-history-entry details{flex:1;min-width:0;margin:0;padding:0;border:0;background:transparent}.allocation-history-entry summary{cursor:pointer;font-weight:600;line-height:1.45}.allocation-history-entry-actions{display:flex;flex:0 0 auto;gap:5px}.allocation-history-entry-actions button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;padding:5px;border:1px solid #cbd5e1;border-radius:6px;background:#f8faf8;color:#355b36;cursor:pointer}.allocation-history-entry-actions button:hover{background:#e8f1e8;border-color:#9bb99e}.allocation-history-entry-actions svg{width:17px;height:17px}
+.allocation-analysis-modal{display:none;position:fixed;inset:0;z-index:8500;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.58)}.allocation-analysis-modal.open{display:flex}.allocation-analysis-dialog{box-sizing:border-box;width:min(900px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border-radius:13px;background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.3)}.allocation-analysis-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#f2f7f2;border-bottom:1px solid #dce8dc}.allocation-analysis-head h2{margin:0;color:#294d2c;font-size:21px}.allocation-analysis-head button{border:0;border-radius:6px;padding:5px 10px;background:#e1ebe1;color:#294d2c;font-size:21px;cursor:pointer}.allocation-analysis-body{min-height:0;overflow:auto;padding:20px 22px;color:#29372d;font-size:13px;line-height:1.55}.allocation-analysis-lead{margin:0 0 12px;color:#64748b;font-weight:700}.allocation-analysis-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 17px}.allocation-analysis-kpis>div{padding:11px 12px;border:1px solid #dce8dc;border-radius:8px;background:#f8fbf8}.allocation-analysis-kpis span,.allocation-analysis-kpis small{display:block;color:#64748b;font-size:11px}.allocation-analysis-kpis strong{display:block;margin-top:3px;color:#294d2c;font-size:18px;font-variant-numeric:tabular-nums}.allocation-analysis-body h3{margin:16px 0 6px;color:#355b36;font-size:14px}.allocation-analysis-body p{margin:5px 0 9px}.allocation-analysis-body ul{margin:5px 0;padding-left:20px}.allocation-analysis-body .allocation-history-table-wrap{max-height:260px}
+@media(max-width:600px){.allocation-history-entry{align-items:flex-start}.allocation-history-entry-actions{gap:3px}.allocation-history-entry-actions button{width:31px;height:30px}.allocation-analysis-modal{padding:10px}.allocation-analysis-body{padding:15px}.allocation-analysis-kpis{grid-template-columns:1fr}.allocation-analysis-kpis strong{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1045,6 +1050,12 @@ Historie algoritmu
    <div class="allocation-progress-result" id="allocationProgressResult"></div>
    <div class="allocation-progress-actions"><button type="button" id="allocationProgressDownload" class="allocation-progress-download" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Stáhnout report CSV</button><button type="button" id="allocationProgressClose" disabled>Zavřít</button></div>
   </div>
+ </section>
+</div>
+<div class="allocation-analysis-modal" id="allocationAnalysisModal" role="presentation" aria-hidden="true">
+ <section class="allocation-analysis-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationAnalysisTitle">
+  <div class="allocation-analysis-head"><h2 id="allocationAnalysisTitle">Analýza přepočtu</h2><button type="button" id="allocationAnalysisClose" aria-label="Zavřít">×</button></div>
+  <div class="allocation-analysis-body" id="allocationAnalysisBody"></div>
  </section>
 </div>
 <div class="allocation-vision-modal" id="allocationVisionModal" role="presentation">
@@ -1179,7 +1190,10 @@ Historie algoritmu
    <p>Hledání probíhá ve třech průchodech celé struktury. V každém průchodu algoritmus postupně zpracuje všechny výrobní zdroje a u každého přijme nejvýše tři zlepšující přesuny mezi jeho odběrnými místy. Při hledání zkouší přesuny po 5, 2 a 1 procentním bodu. Každý kandidát se přepočítá na celé skupině ENERKOM a přijme se pouze tehdy, pokud zvýší celkové skutečně sdílené kWh. Proto se změna u jednoho zdroje může projevit i na odběru propojeném s jiným zdrojem. Tento zrychlený postup je omezené heuristické hledání; nezaručuje matematické globální optimum.</p>
    <h3>4. Výstup optimalizace a auditní CSV report</h3>
    <p>Po dokončení zůstane okno výsledku otevřené. Zobrazí výchozí sdílení, konečný návrh, přínos jednotlivých kol a tabulkový protokol všech přijatých přesunů. Tlačítko „Stáhnout report CSV“ uloží soubor s výchozím a konečným stavem, souhrny kol, každým přesunem (EANd, EANo, původní a nové procento, krok a dopad na celkové kWh) a konečnými hodnotami všech vazeb. CSV lze později znovu načíst a společně analyzovat.</p>
-   <p><strong>Ukládání a číslování exportu:</strong> Aplikace používá jednu globální nepřerušenou řadu pro všechny cílové měsíce a roky. Čítač je uložen v souboru <code>GPT-data/report-counter.json</code> na GitHubu (položka <code>lastReportNumber</code>) a aktualizuje se přes zapisovací bránu ještě před stažením CSV. Názvy proto mohou pokračovat například <code>ENERKOM_ALOKACE_OPT-2.03_2027-01_report-001.csv</code>, <code>ENERKOM_ALOKACE_OPT-2.03_2027-01_report-002.csv</code>, <code>ENERKOM_ALOKACE_OPT-2.03_2027-02_report-003.csv</code>. Číslo se při změně měsíce ani roku neresetuje; má nejméně tři číslice a po 999 pokračuje 1000, 1001… Samotný CSV soubor se stáhne do výchozí složky Stažené soubory v prohlížeči; aplikace jej automaticky nenahrává do GitHubu. Pokud čítač nelze načíst nebo bezpečně uložit, export se zastaví a číslo nepoužije odhadem.</p>
+   <p><strong>Číslování přepočtů a CSV reportů:</strong> Aplikace používá jednu globální nepřerušenou číselnou řadu pro všechny cílové měsíce a roky. Při spuštění se pouze zobrazí předběžná informace „Připravuje se přepočet č. 003“. Číslo se definitivně přidělí a zapíše do <code>GPT-data/report-counter.json</code> až po úspěšném dokončení výpočtu a současném uložení výsledku do historie na GitHubu. Pokud se výpočet přeruší, karta se zavře nebo se nepodaří výsledek uložit, číslo se nespotřebuje. Číslo se přidělí i tehdy, když uživatel CSV nestáhne. Pozdější stažení z historie použije stejné již přidělené číslo a čítač znovu nezvyšuje. Řada se při změně měsíce ani roku neresetuje; číslo má nejméně tři číslice a po 999 pokračuje 1000, 1001… CSV se generuje ze uloženého výsledku a stáhne se do výchozí složky Stažené soubory; aplikace ho automaticky nenahrává do GitHubu.</p>
+   <h3>5. Historie přepočtů (GitHub) a analytické okno</h3>
+   <p>Každý úspěšně dokončený a na GitHub uložený přepočet se objeví v centrální historii, i když se CSV při dokončení nestáhne. Jednotlivé záznamy lze nadále rozbalit a zobrazit tabulku vazeb. V hlavičce každého záznamu jsou navíc dvě ikony: stažení auditního CSV a otevření analýzy konkrétního přepočtu. Stažený CSV report obsahuje souhrn, výsledky jednotlivých kol, přijaté přesuny a konečné hodnoty všech vazeb. U starších záznamů, které ještě nemají přidělené pořadové číslo, se CSV stáhne s archivním názvem; nové záznamy používají své původní číslo.</p>
+   <p>Analytické okno shrnuje výchozí a konečné sdílení, dosažené zlepšení v kWh a procentech, počet přesunů a prověřených variant, přínos jednotlivých kol, nejvýznamnější přesuny mezi odběrnými místy, použitá vstupní období a upozornění či doporučení. Zobrazuje data uložená u právě vybraného historického přepočtu, nikoli automaticky poslední výsledek. Okno má stejný maximální rozměr jako okno „Zdroj dat“ na hlavní stránce. Analýza rozlišuje doložené výsledky od doporučení a omezení algoritmu.</p>
    <p><strong>Vizuální anonymizace EAN:</strong> Na této stránce lze zapnout nebo vypnout rozmazání posledních pěti číslic úplných 18místných EAN. Aktuálně je zapnuté; vypne se změnou nastavení <code>EAN_MASKING_ENABLED</code> na <code>false</code>. Původní EAN zůstává v datech a používá se pro výpočty.</p>
    <p>Algoritmus má lépe využít náhodné odběrové špičky menších odběrů a současně umožnit velkým odběrům spotřebovat zbývající dostupnou výrobu. Nejde o mechanické přidávání malým a ubírání velkým, ale o hledání nejlepší kombinace procent, která maximalizuje skutečné sdílení v celé skupině ENERKOM.</p>
    <p>Výstupem je návrh nových procent pro všechny vazby. Ta se nakonec zaokrouhlí na celá čísla; tato finální procenta obsluha zadá do EDC pro následující období. Aplikace sama změny do EDC nezapisuje.</p>
@@ -1197,7 +1211,7 @@ const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/a
 const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
 const ALLOCATION_GITHUB_TOKEN='';
 const ALLOCATION_WRITE_URL='https://script.google.com/macros/s/AKfycbyGO3gI00lIzlGjqXuvokGIJoQtIpfp2NH8Tbp_MBgcOzU6E5oHh18tbtO5lDhayQkt/exec';
-let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null;
+let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null,allocationSourceNames={};
 function $(id){return document.getElementById(id)}
 async function loadAllocationJson(path,fallback){const r=await fetch(ALLOCATION_RAW_BASE+path+'?v='+Date.now(),{cache:'no-store'});if(r.status===404)return fallback;if(!r.ok)throw Error('Centrální soubor '+path+' se nepodařilo načíst (HTTP '+r.status+').');return r.json()}
 async function loadAllocationRepository(){
@@ -1209,17 +1223,13 @@ async function loadAllocationRepository(){
 function allocationGithubHeaders(){return{}}
 async function allocationGithubRequest(path,method='GET',body=null){const r=await fetch('https://api.github.com/repos/'+ALLOCATION_REPO+path,{method,headers:allocationGithubHeaders(),body:body===null?undefined:JSON.stringify(body)});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(e){data={message:raw||'Neznámá odpověď GitHub API.'}}if(!r.ok){if(r.status===401||r.status===403)allocationGithubToken='';throw Error('GitHub API ('+r.status+'): '+(data.message||r.statusText))}return data}
 function allocationUtf8Base64(value){const bytes=new TextEncoder().encode(value);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary)}
-async function saveAllocationRepository(currentRecord,historyRecords){
- const response=await fetch(ALLOCATION_WRITE_URL,{
-  method:'POST',
-  headers:{'Content-Type':'text/plain;charset=utf-8'},
-  body:JSON.stringify({currentRecord,historyRecords})
- });
- const raw=await response.text();
- let data={};try{data=raw?JSON.parse(raw):{}}catch(e){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
+async function saveAllocationRepository(currentRecord,historyRecords,reportCounter=null){
+ const payload={currentRecord,historyRecords};if(reportCounter)payload.reportCounter=reportCounter;
+ const response=await fetch(ALLOCATION_WRITE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+ const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(e){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
  if(!response.ok||!data.ok)throw Error(data.error||('Zapisovací brána HTTP '+response.status));
- allocationRemoteCurrent=currentRecord;allocationRemoteHistory=historyRecords;allocationRepositoryReady=true;allocationRepositoryError='';
- return data.commit||'uloženo';
+ if(reportCounter&&data.reportCounterSaved!==true)throw Error('Zapisovací brána nepotvrdila současné uložení čítače reportů. Přepočet nebyl potvrzen jako dokončený.');
+ allocationRemoteCurrent=currentRecord;allocationRemoteHistory=historyRecords;allocationRepositoryReady=true;allocationRepositoryError='';return data.commit||'uloženo';
 }
 async function saveAllocationReportCounter(lastReportNumber){
  if(!allocationRepositoryReady)await loadAllocationRepository();
@@ -1268,11 +1278,12 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  actualRows.forEach(r=>{const se=canonicalEAN(r[sourceCol]),ce=canonicalEAN(r[consumerCol]),k=numVal(r[energyCol]);if(se&&ce){const key=se+'|'+ce;sharedPair.set(key,(sharedPair.get(key)||0)+k);if(!sourceNames.has(se))sourceNames.set(se,String(r[sourceCol]||'').replace(/\s*\([^)]*EANd[^)]*\)/i,'').trim());if(!consumerNames.has(ce))consumerNames.set(ce,String(r[consumerCol]||'').replace(/\s*\([^)]*\d{18}[^)]*\)/,'').trim())}});
  const ch=Object.keys(cfgRows[0]),consumerEAN=chooseCol(ch,h=>normHeader(h)==='ean'),eanSource=chooseCol(ch,h=>normHeader(h)==='ean1'),consumerAlias=chooseCol(ch,h=>normHeader(h)==='alias'),sourceAlias=chooseCol(ch,h=>normHeader(h)==='alias1'),priority=chooseCol(ch,h=>normHeader(h)==='priorita'),setPct=chooseCol(ch,h=>normHeader(h)==='procentosdileni'),actualPct=chooseCol(ch,h=>normHeader(h)==='skutecnesdileni');
  if(!consumerEAN||!eanSource||!actualPct||!setPct||!priority)throw Error('V sestavě MARFY chybí EAN odběru, EAN zdroje, priorita, Procento sdílení nebo Skutečné sdílení.');
- if(period.current){allocationCurrentPeriod=period.actual.year+'-'+String(period.actual.month).padStart(2,'0');allocationCurrentConfig=cfgRows.map(r=>({consumer:canonicalEAN(r[consumerEAN]),source:canonicalEAN(r[eanSource]),priority:Math.max(1,Math.min(5,Math.round(numVal(r[priority])))),percent:Math.max(0,numVal(r[setPct])),name:String((consumerAlias&&r[consumerAlias])||'')})).filter(x=>x.consumer&&x.source)}
+ if(period.current){allocationCurrentPeriod=period.actual.year+'-'+String(period.actual.month).padStart(2,'0');allocationCurrentConfig=cfgRows.map(r=>({consumer:canonicalEAN(r[consumerEAN]),source:canonicalEAN(r[eanSource]),priority:Math.max(1,Math.min(5,Math.round(numVal(r[priority])))),percent:Math.max(0,numVal(r[setPct])),name:String((consumerAlias&&r[consumerAlias])||''),sourceName:String((sourceAlias&&r[sourceAlias])||sourceNames.get(canonicalEAN(r[eanSource]))||'')})).filter(x=>x.consumer&&x.source)}
  const consumption=new Map();
  if(edcRows.length){const headers=Object.keys(edcRows[0]);headers.forEach(h=>{const m=h.match(/^IN-(\d{18})-O$/i);if(!m)return;let total=0;edcRows.forEach(r=>total+=Math.abs(numVal(r[h])));consumption.set(m[1],total)})}
  const bySource=new Map();
  cfgRows.forEach(r=>{const se=canonicalEAN(r[eanSource]),ce=canonicalEAN(r[consumerEAN]);if(!se||!ce)return;if(!bySource.has(se))bySource.set(se,[]);bySource.get(se).push({ean:ce,name:String((consumerAlias&&r[consumerAlias])||consumerNames.get(ce)||'—'),priority:priority?r[priority]:'—',setPct:setPct?r[setPct]:'—',actualPct:r[actualPct]||'—',shared:sharedPair.has(se+'|'+ce)?sharedPair.get(se+'|'+ce):null,consumption:consumption.has(ce)?consumption.get(ce):null});if(sourceAlias&&r[sourceAlias])sourceNames.set(se,String(r[sourceAlias]))});
+ allocationSourceNames=Object.fromEntries(sourceNames);
  const fmt=n=>Number(n||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2}),keys=new Set([...sharedPair.keys()].map(k=>k.split('|')[0]).concat([...bySource.keys()]));
  const src=[...keys].map(ean=>{const links=bySource.get(ean)||[],sharedValues=links.filter(x=>x.shared!==null),shared=sharedValues.length?sharedValues.reduce((n,x)=>n+x.shared,0):null,pct=links.reduce((n,x)=>n+numVal(x.actualPct),0),prod=pct>0?shared/(pct/100):null;return{ean,name:sourceNames.get(ean)||'—',shared,pct:fmt(pct)+' %',links,production:prod===null?'−':fmt(prod)}}).sort((a,b)=>a.name.localeCompare(b.name,'cs'));
  const totalShared=[...sharedPair.values()].reduce((n,v)=>n+v,0);
@@ -1325,12 +1336,35 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   group.querySelector('[data-rounded-total]').textContent=allocationOptimized?rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %':'−';
  }
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
+ const historyFmt=value=>Number(value||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
  const renderAllocationHistory=()=>{
   const host=$('allocationRunHistory');if(!host)return;
   if(!allocationRepositoryReady){host.innerHTML='<span>'+(allocationRepositoryError?'Centrální historii se nepodařilo načíst: '+esc(allocationRepositoryError):'Načítám centrální historii z GitHubu…')+'</span>';return}
   const history=allocationRemoteHistory;
-host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+history.map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+((x.values||[]).map(v=>'<tr><td>'+eanDisplay(v.source)+'</td><td>'+eanDisplay(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join(''))+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím není uložen žádný centrální přepočet.</span>');
+  if(host.dataset.actionsBound!=='1'){
+   host.dataset.actionsBound='1';
+   host.addEventListener('click',event=>{
+    const action=event.target.closest('[data-history-action]');if(!action)return;
+    const record=allocationRemoteHistory[Number(action.dataset.historyIndex)];if(!record)return;
+    if(action.dataset.historyAction==='download'){try{downloadAllocationHistoryRecord(record)}catch(error){$('allocationRunStatus').textContent='CSV report se nepodařilo připravit: '+(error.message||String(error))}}
+    if(action.dataset.historyAction==='analysis')openAllocationAnalysis(record);
+   });
+  }
+  const modal=$('allocationAnalysisModal');
+  if(modal&&modal.dataset.closeBound!=='1'){
+   modal.dataset.closeBound='1';
+   $('allocationAnalysisClose')?.addEventListener('click',()=>modal.classList.remove('open'));
+   modal.addEventListener('click',event=>{if(event.target===modal)modal.classList.remove('open')});
+   document.addEventListener('keydown',event=>{if(event.key==='Escape')modal.classList.remove('open')});
+  }
+  host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+history.map((x,index)=>{
+   const reportLabel=Number.isSafeInteger(Number(x.reportNumber))&&Number(x.reportNumber)>0?' · přepočet č. '+String(x.reportNumber).padStart(3,'0'):'';
+   const sourceCell=v=>esc(v.sourceName||(x.sourceNames&&x.sourceNames[v.source])||allocationSourceNames[v.source]||'—');
+   const consumerCell=v=>esc(v.name||'—');
+   return '<div class="allocation-history-entry"><details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+reportLabel+' · '+historyFmt(x.optimizedKwh)+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+historyFmt(x.gainKwh)+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>Výrobní zdroj</th><th>Odběrné místo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+((x.values||[]).map(v=>'<tr><td>'+sourceCell(v)+'</td><td>'+consumerCell(v)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+historyFmt(v.simulatedKwh??v.kwh??0)+'</td><td>'+historyFmt(v.deltaKwh??0)+'</td></tr>').join(''))+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+historyFmt(v.totalActual)+' kWh / rozdíl '+historyFmt(v.totalDiff)+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details><div class="allocation-history-entry-actions"><button type="button" data-history-action="download" data-history-index="'+index+'" title="Stáhnout CSV report" aria-label="Stáhnout CSV report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></button><button type="button" data-history-action="analysis" data-history-index="'+index+'" title="Analýza přepočtu" aria-label="Analýza přepočtu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/><path d="M15 9h4v4"/></svg></button></div></div>';
+  }).join(''):'<span>Zatím není uložen žádný centrální přepočet.</span>');
  };
+
   const formatAllocationElapsed=()=>{
   const seconds=Math.max(0,Math.floor((Date.now()-allocationStartedAt)/1000));
   const hh=Math.floor(seconds/3600),mm=Math.floor((seconds%3600)/60),ss=seconds%60;
@@ -1374,31 +1408,50 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   (result.values||[]).forEach(v=>rows.push(['KONEČNÁ VAZBA','', '',result.targetMonth,v.source,v.ean,v.name,'','','','','','','','','','','','',csvNumber(v.currentPercent),csvNumber(v.percent),csvNumber(v.simulatedKwh),csvNumber(v.deltaKwh),'Výsledné pevné měsíční nastavení']));
   return '\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
  };
- const nextAllocationReportNumber=async targetMonth=>{
+ const nextAllocationReportNumber=async()=>{
   const counter=await loadAllocationJson('GPT-data/report-counter.json',{lastReportNumber:0});
   const last=Number(counter&&counter.lastReportNumber);
-  if(!Number.isSafeInteger(last)||last<0)throw Error('Soubor report-counter.json obsahuje neplatné pořadové číslo. Export nebyl stažen.');
-  const next=last+1;
-  await saveAllocationReportCounter(next);
-  return next;
+  if(!Number.isSafeInteger(last)||last<0)throw Error('Soubor report-counter.json obsahuje neplatné pořadové číslo.');
+  return last+1;
  };
- const downloadAllocationReport=async result=>{
-  const reportNumber=await nextAllocationReportNumber(result.targetMonth);
-  const blob=new Blob([buildAllocationReportCsv(result)],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ENERKOM_ALOKACE_OPT-2.03_'+result.targetMonth+'_report-'+String(reportNumber).padStart(3,'0')+'.csv';
+ const triggerAllocationCsvDownload=(csv,fileName)=>{
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- const finishAllocationProgress=(result)=>{
+ const downloadAllocationReport=result=>{
+  const reportNumber=Number(result.reportNumber);
+  if(!Number.isSafeInteger(reportNumber)||reportNumber<1)throw Error('Tento přepočet nemá přidělené pořadové číslo reportu.');
+  triggerAllocationCsvDownload(buildAllocationReportCsv(result),'ENERKOM_ALOKACE_OPT-2.03_'+result.targetMonth+'_report-'+String(reportNumber).padStart(3,'0')+'.csv');
+ };
+ const downloadAllocationHistoryRecord=record=>{
+  const reportNumber=Number(record.reportNumber),stamp=String(record.timestamp||record.when||Date.now()).replace(/[^0-9]/g,'').slice(0,14)||String(Date.now());
+  const fileName=Number.isSafeInteger(reportNumber)&&reportNumber>0?'ENERKOM_ALOKACE_OPT-2.03_'+record.targetMonth+'_report-'+String(reportNumber).padStart(3,'0')+'.csv':'ENERKOM_ALOKACE_'+(record.targetMonth||'archiv')+'_report-archiv-'+stamp+'.csv';
+  triggerAllocationCsvDownload(buildAllocationReportCsv(record),fileName);
+ };
+ const openAllocationAnalysis=record=>{
+  const modal=$('allocationAnalysisModal'),body=$('allocationAnalysisBody');if(!modal||!body)return;
+  const fmt=historyFmt,periods=(record.historical||[]).map(x=>x.period).filter(Boolean);
+  const rounds=(record.roundHistory||[]).map(r=>'<tr><td>'+r.round+'. kolo</td><td>'+fmt(r.beforeKwh)+' kWh</td><td>'+fmt(r.afterKwh)+' kWh</td><td>'+(r.gainKwh>=0?'+':'')+fmt(r.gainKwh)+' kWh</td><td>'+Number(r.moves||0)+'</td><td>'+Number(r.evaluations||0)+'</td></tr>').join('');
+  const topMoves=(record.moveHistory||[]).slice().sort((a,b)=>Number(b.gainKwh||0)-Number(a.gainKwh||0)).slice(0,5).map(m=>{
+   const sourceName=m.sourceName||(record.sourceNames&&record.sourceNames[m.source])||allocationSourceNames[m.source]||'Výrobní zdroj';
+   return '<tr><td>'+esc(sourceName)+'</td><td>'+esc(m.fromName||m.fromConsumer||'—')+'</td><td>'+esc(m.toName||m.toConsumer||'—')+'</td><td>'+m.fromBefore+' → '+m.fromAfter+' %</td><td>'+m.toBefore+' → '+m.toAfter+' %</td><td>+'+fmt(m.gainKwh)+' kWh</td></tr>';
+  }).join('');
+  const warnings=(record.warnings||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  const reportNo=Number.isSafeInteger(Number(record.reportNumber))&&Number(record.reportNumber)>0?' · přepočet č. '+String(record.reportNumber).padStart(3,'0'):'';
+  body.innerHTML='<p class="allocation-analysis-lead">'+esc(record.targetMonth||'Cílové období')+reportNo+' · '+esc(record.when||'')+' · '+esc(record.algorithmVersion||'OPT-2.0')+'</p><div class="allocation-analysis-kpis"><div><span>Výchozí sdílení</span><strong>'+fmt(record.baselineKwh)+' kWh</strong></div><div><span>Konečný návrh</span><strong>'+fmt(record.optimizedKwh)+' kWh</strong></div><div><span>Zlepšení</span><strong>'+(Number(record.gainKwh)>=0?'+':'')+fmt(record.gainKwh)+' kWh</strong><small>'+(Number(record.gainPercent)>=0?'+':'')+fmt(record.gainPercent)+' %</small></div></div><h3>Co přepočet dosáhl</h3><p>Simulované sdílení celé skupiny se zvýšilo z <strong>'+fmt(record.baselineKwh)+' kWh</strong> na <strong>'+fmt(record.optimizedKwh)+' kWh</strong>. Přínos činí <strong>'+(Number(record.gainKwh)>=0?'+':'')+fmt(record.gainKwh)+' kWh ('+(Number(record.gainPercent)>=0?'+':'')+fmt(record.gainPercent)+' %)</strong>. Přijato bylo '+Number(record.moves||0)+' přesunů alokačních procent a prověřeno '+Number(record.evaluations||0).toLocaleString('cs-CZ')+' variant; výpočet zahrnul '+Number(record.sources||0)+' výrobních zdrojů a '+Number(record.rows||0)+' vazeb.</p><h3>Přínos jednotlivých kol</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Kolo</th><th>Před</th><th>Po</th><th>Přínos</th><th>Přesuny</th><th>Prověřené varianty</th></tr></thead><tbody>'+rounds+'</tbody></table></div><h3>Nejvýznamnější přesuny</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Výrobní zdroj</th><th>Odběr – odebrání</th><th>Odběr – přidání</th><th>Odebráno</th><th>Přidáno</th><th>Přínos kroku</th></tr></thead><tbody>'+(topMoves||'<tr><td colspan="6">Přepočet neobsahuje zaznamenané přesuny.</td></tr>')+'</tbody></table></div><h3>Vstupní období a doporučení</h3><p>Hodinová data použitá při výpočtu: '+esc(periods.join(', ')||'údaj není uložen')+'.</p><p>Výsledek ber jako pracovní návrh k odborné kontrole, nikoli jako automaticky schválené nastavení EDC. Před případným zadáním doporučuji zkontrolovat největší přesuny a jejich soulad s očekávaným provozem odběrů.</p>'+(warnings?'<h3>Upozornění a omezení</h3><ul>'+warnings+'</ul>':'');
+  modal.classList.add('open');
+ };
+ const finishAllocationProgress= const finishAllocationProgress=(result)=>{
   stopAllocationElapsed();
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
   const checks=result.historical||[];
-  updateAllocationProgress(100,'OPT-2.0 úspěšně dokončen','Zpracováno šest hodinových období: '+checks.map(v=>v.period+' – '+v.rows+' hodinových záznamů').join('; ')+'. Výsledek a historie byly uloženy na GitHub.');
+  updateAllocationProgress(100,'OPT-2.0 úspěšně dokončen','Přepočet č. '+String(result.reportNumber||'—').padStart(3,'0')+' uložen do historie. Zpracováno šest hodinových období: '+checks.map(v=>v.period+' – '+v.rows+' hodinových záznamů').join('; ')+'.');
   const gain=(result.gainKwh>=0?'+':'')+Number(result.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
   const roundRows=(result.roundHistory||[]).map(r=>'<tr><td>'+r.round+'. kolo</td><td>'+Number(r.beforeKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>'+Number(r.afterKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>+'+Number(r.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>'+r.moves+'</td><td>'+r.evaluations+'</td></tr>').join('');
   const moveRows=(result.moveHistory||[]).map(m=>'<tr><td>'+m.round+'.</td><td>'+esc(m.source)+'</td><td>'+esc(m.fromConsumer)+'<br>'+esc(m.fromName)+'</td><td>'+m.fromBefore+' → '+m.fromAfter+' %</td><td>'+esc(m.toConsumer)+'<br>'+esc(m.toName)+'</td><td>'+m.toBefore+' → '+m.toAfter+' %</td><td>+'+Number(m.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>').join('');
   $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Výchozí sdílení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Konečný návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · prověřené varianty: '+result.evaluations+'<br><h3>Souhrn jednotlivých kol</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Kolo</th><th>Výchozí kWh</th><th>Výsledné kWh</th><th>Zlepšení</th><th>Přesuny</th><th>Varianty celkem</th></tr></thead><tbody>'+roundRows+'</tbody></table></div><h3>Protokol přijatých změn</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Kolo</th><th>EANd</th><th>Odběr – odebrání</th><th>Procenta</th><th>Odběr – přidání</th><th>Procenta</th><th>Zlepšení skupiny kWh</th></tr></thead><tbody>'+moveRows+'</tbody></table></div><p>Hodinová období: '+checks.map(x=>x.period+' ('+x.rows+' záznamů, '+Math.round(x.weight*100)+' % váhy)').join('; ')+'</p><em>'+esc((result.warnings||[]).join(' '))+'</em>';
   $('allocationProgressResult').style.display='block';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
-  $('allocationProgressDownload').disabled=false;$('allocationProgressDownload').classList.add('visible');$('allocationProgressDownload').onclick=async()=>{const button=$('allocationProgressDownload');button.disabled=true;try{await downloadAllocationReport(result)}catch(error){$('allocationProgressDetail').textContent=error.message||String(error)}finally{button.disabled=false}};
+  $('allocationProgressDownload').disabled=false;$('allocationProgressDownload').classList.add('visible');$('allocationProgressDownload').onclick=()=>{const button=$('allocationProgressDownload');button.disabled=true;try{downloadAllocationReport(result)}catch(error){$('allocationProgressDetail').textContent=error.message||String(error)}finally{button.disabled=false}};
  };
  const failAllocationProgress=(message)=>{
   stopAllocationElapsed();
@@ -1497,6 +1550,8 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   button.disabled=true;button.textContent='⏳ Probíhá optimalizace…';openAllocationProgress();
   try{
    const targetMonth=getAllocationTargetMonth();
+   const pendingReportNumber=await nextAllocationReportNumber();
+   updateAllocationProgress(2,'Připravuje se přepočet č. '+String(pendingReportNumber).padStart(3,'0'),'Pořadové číslo se uloží až po úspěšném dokončení výpočtu a zápisu historie. Při nedokončeném běhu se nespotřebuje.');
    const [year,month]=allocationCurrentPeriod.split('-').map(Number);
    const periods=Array.from({length:6},(_,i)=>{const d=new Date(year,month-1-(5-i),1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});
    updateAllocationProgress(4,'Kontrola hodinových dat','Cílový měsíc '+targetMonth+' · aktuální sestava '+allocationCurrentConfig.length+' vazeb · šest posledních období.');
@@ -1543,13 +1598,15 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
      allocationProgressWorker.terminate();allocationProgressWorker=null;
      try{
       const result=message.result;applyAllocationResult(result);
+      const reportNumber=await nextAllocationReportNumber();
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
-      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,roundHistory:result.roundHistory,moveHistory:result.moveHistory,historical:result.historical,values:result.values,sourceProduction:result.sourceProduction,search:result.search||null,warnings:result.warnings||[]};
+      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,reportNumber,reportFileName:'ENERKOM_ALOKACE_OPT-2.03_'+result.targetMonth+'_report-'+String(reportNumber).padStart(3,'0')+'.csv',sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,roundHistory:result.roundHistory,moveHistory:result.moveHistory,historical:result.historical,values:result.values,sourceNames:allocationSourceNames,sourceProduction:result.sourceProduction,search:result.search||null,warnings:result.warnings||[]};
       const nextHistory=[record,...allocationRemoteHistory];
-      $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám aktuální výsledek a historii na GitHub…';
-      await saveAllocationRepository(record,nextHistory);
+      $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám přepočet č. '+String(reportNumber).padStart(3,'0')+', historii a čítač na GitHub…';
+      await saveAllocationRepository(record,nextHistory,{lastReportNumber:reportNumber});
+      result.reportNumber=reportNumber;
       renderAllocationDeadlineAlert();renderAllocationHistory();
-      $('allocationRunStatus').textContent='OPT-2.0 přepočet dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Centrální historie aktualizována '+record.when+'.';
+      $('allocationRunStatus').textContent='OPT-2.0 přepočet č. '+String(reportNumber).padStart(3,'0')+' dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Centrální historie aktualizována '+record.when+'.';
       finishAllocationProgress(result);
      }catch(error){failAllocationProgress('Výpočet proběhl, ale zápis výsledku do historie se nezdařil: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl uložen: '+error.message}
      button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
