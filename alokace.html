@@ -1040,7 +1040,7 @@ Historie algoritmu
   <div class="allocation-progress-body">
    <div class="allocation-progress-state"><span class="allocation-progress-spinner" id="allocationProgressSpinner"></span><span class="allocation-progress-check" id="allocationProgressCheck">✓</span><span class="allocation-progress-error" id="allocationProgressErrorIcon">!</span><div><div class="allocation-progress-status" id="allocationProgressStatus">Připravuji výpočet…</div><div class="allocation-progress-detail" id="allocationProgressDetail">Kontroluji dostupná data.</div></div></div>
    <div class="allocation-progress-track"><div class="allocation-progress-fill" id="allocationProgressFill"></div></div>
-   <div class="allocation-progress-meta"><span>Průběh výpočtu</span><strong class="allocation-progress-percent" id="allocationProgressPercent">0 %</strong></div>
+   <div class="allocation-progress-meta"><span>Průběh výpočtu</span><span>Uplynulý čas: <strong id="allocationProgressElapsed">00:00</strong></span><strong class="allocation-progress-percent" id="allocationProgressPercent">0 %</strong></div>
    <div class="allocation-progress-result" id="allocationProgressResult"></div>
    <div class="allocation-progress-actions"><button type="button" id="allocationProgressClose" disabled>Zavřít</button></div>
   </div>
@@ -1186,6 +1186,7 @@ const DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
 const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
 let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
+let allocationElapsedTimer=null,allocationStartedAt=0;
 const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
 const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
 const ALLOCATION_GITHUB_TOKEN='';
@@ -1308,7 +1309,21 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const history=allocationRemoteHistory;
 host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+history.map(x=>'<details><summary>'+esc(x.when)+' · '+esc(x.targetMonth||x.period||'období')+' · '+Number(x.optimizedKwh||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh'+(x.gainKwh!==undefined?' · '+(x.gainKwh>=0?'+':'')+Number(x.gainKwh).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh':'')+'</summary><div class="allocation-history-table-wrap"><table><thead><tr><th>EANd</th><th>EANo</th><th>Priorita</th><th>Současné %</th><th>Návrh %</th><th>Simulované kWh</th><th>Rozdíl kWh</th></tr></thead><tbody>'+((x.values||[]).map(v=>'<tr><td>'+esc(v.source)+'</td><td>'+esc(v.ean)+'</td><td>'+esc(v.priority??'')+'</td><td>'+Number(v.currentPercent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.percent??0).toLocaleString('cs-CZ')+' %</td><td>'+Number(v.simulatedKwh??v.kwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td><td>'+Number(v.deltaKwh??0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+'</td></tr>').join(''))+'</tbody></table><p>Ověření EDC: '+(function(){const checks=x.validations||[x.validation].filter(Boolean);return checks.map(v=>esc(v.period)+': '+v.pairs+' vazeb / '+Number(v.totalActual).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh / rozdíl '+Number(v.totalDiff).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' kWh').join('; ')})()+'. Vstupy: '+esc((x.historical||[]).map(h=>h.period).join(', '))+'</p></div></details>').join(''):'<span>Zatím není uložen žádný centrální přepočet.</span>');
  };
-  const updateAllocationProgress=(percent,status,detail)=>{
+  const formatAllocationElapsed=()=>{
+  const seconds=Math.max(0,Math.floor((Date.now()-allocationStartedAt)/1000));
+  const hh=Math.floor(seconds/3600),mm=Math.floor((seconds%3600)/60),ss=seconds%60;
+  $('allocationProgressElapsed').textContent=hh?String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'):String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ };
+ const startAllocationElapsed=()=>{
+  if(allocationElapsedTimer)clearInterval(allocationElapsedTimer);
+  allocationStartedAt=Date.now();formatAllocationElapsed();
+  allocationElapsedTimer=setInterval(formatAllocationElapsed,1000);
+ };
+ const stopAllocationElapsed=()=>{
+  if(allocationElapsedTimer){clearInterval(allocationElapsedTimer);allocationElapsedTimer=null}
+  if(allocationStartedAt)formatAllocationElapsed();
+ };
+ const updateAllocationProgress=(percent,status,detail)=>{
   const p=Math.max(0,Math.min(100,Math.round(percent)));
   $('allocationProgressFill').style.width=p+'%';$('allocationProgressPercent').textContent=p+'%';
   $('allocationProgressStatus').textContent=status||'';$('allocationProgressDetail').textContent=detail||'';
@@ -1325,6 +1340,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   const modal=$('allocationProgressModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
  };
  const finishAllocationProgress=(result)=>{
+  stopAllocationElapsed();
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
   const checks=result.historical||[];
   updateAllocationProgress(100,'OPT-2.0 úspěšně dokončen','Zpracováno šest hodinových období: '+checks.map(v=>v.period+' – '+v.rows+' hodinových záznamů').join('; ')+'. Výsledek a historie byly uloženy na GitHub.');
@@ -1334,6 +1350,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   allocationProgressTimer=setTimeout(closeAllocationProgress,10000);
  };
  const failAllocationProgress=(message)=>{
+  stopAllocationElapsed();
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='none';$('allocationProgressErrorIcon').style.display='block';
   $('allocationProgressStatus').textContent='Přepočet nebyl dokončen';$('allocationProgressDetail').textContent=message;
   $('allocationProgressResult').style.display='none';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
@@ -1461,7 +1478,8 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
    factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
    const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
    updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=66');
+   startAllocationElapsed();
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=66-opt');
    allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
