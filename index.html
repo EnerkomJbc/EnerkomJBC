@@ -3490,10 +3490,19 @@ historyStatus.textContent = 'Načítám seznam období…';
         }
         const file = (HISTORY_FILES || []).find(item => item.path === params.id);
         if (!file) { onResult({ ok: false, error: 'Požadovaný CSV soubor není v seznamu DATA_WEB.' }); return; }
-        fetch(HISTORY_DATA_BASE + file.path)
+        // Ochrana proti nekonečnému čekání na jediný historický CSV požadavek.
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 30000);
+        fetch(HISTORY_DATA_BASE + file.path + '?v=' + Date.now(), { cache: 'no-store', signal: controller.signal })
             .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.text(); })
             .then(content => onResult({ ok: true, content }))
-            .catch(error => onResult({ ok: false, error: 'CSV z GitHubu se nepodařilo načíst: ' + error.message }));
+            .catch(error => onResult({
+                ok: false,
+                error: error?.name === 'AbortError'
+                    ? 'Načítání CSV z GitHubu překročilo limit 30 sekund: ' + file.name
+                    : 'CSV z GitHubu se nepodařilo načíst: ' + error.message
+            }))
+            .finally(() => window.clearTimeout(timeoutId));
     }
 
     function loadHistoryFile(file, button, automatic = false) {
