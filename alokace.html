@@ -1026,7 +1026,7 @@ Historie algoritmu
 <div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div>
 <div class="hourly-year-graph" id="hourlyYearGraph">
  <div class="hourly-year-head">
-  <div><h2>Spotřeba, výroba a sdílení v čase</h2><p>Měsíční součty z hodinových CSV EDC · při porovnání je Celá spotřeba plnou výplní a Solární okno/Provoz FVE obrysem.</p></div>
+  <div><h2>Spotřeba, výroba a sdílení v čase</h2><p>Měsíční součty z hodinových CSV EDC · Provoz FVE vyhodnocuje každý výrobní EANd zvlášť a sčítá jeho individuální okna.</p></div>
   <div class="hourly-year-controls" role="group" aria-label="Analytické okno">
    <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true">Celá spotřeba</button>
    <button type="button" class="hourly-mode" data-hourly-mode="sun" aria-pressed="false">Solární okno · jak se počítá?</button>
@@ -1044,7 +1044,7 @@ Historie algoritmu
  <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Měsíční přehled</strong><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
- <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Celá spotřeba · plný obrys = Solární okno · čárkovaný obrys = Provoz FVE.</div>
+ <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Plná výplň = Celá spotřeba · plný obrys = Solární okno · čárkovaný obrys = součet individuálních oken jednotlivých FVE.</div>
  <div class="hourly-year-status" id="hourlyYearStatus" aria-live="polite">Načítám hodinové soubory za rok 2026.</div>
 </div>
 <div class="hourly-help-modal" id="hourlyHelpModal" role="presentation" aria-hidden="true">
