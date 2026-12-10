@@ -12,7 +12,7 @@ function csv(text){
 function header(rows,pred){return rows.length?Object.keys(rows[0]).find(pred)||null:null}
 function canonical(v){const m=String(v||"").match(/\d{18}/);return m?m[0]:String(v||"").replace(/\D/g,"")}
 function periodDays(p){const [y,m]=p.split("-").map(Number);return new Date(y,m,0).getDate()}
-function parseProfile(item,model,adjustments,baseCurrent){
+function parseProfile(item,model,adjustments){
  const rows=csv(item.production),shares=csv(item.sharing);if(!rows.length||!shares.length)throw Error("Hodinová data "+item.period+" jsou prázdná.");
  const keys=rows.map(r=>[r[header(rows,x=>norm(x)==="datum")],r[header(rows,x=>norm(x)==="hodina")],r[header(rows,x=>norm(x)==="poradi")]].join("|"));
  const skeys=shares.map(r=>[r[header(shares,x=>norm(x)==="datum")],r[header(shares,x=>norm(x)==="hodina")],r[header(shares,x=>norm(x)==="poradi")]].join("|"));
@@ -20,7 +20,7 @@ function parseProfile(item,model,adjustments,baseCurrent){
  const ph=Object.keys(rows[0]),prodCols=model.sources.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-D")||null),consCols=model.consumers.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-O")||null);
  const sh=Object.keys(shares[0]),shareCols=model.links.map(l=>sh.find(h=>h.toUpperCase()===l.source+"-"+l.consumer)||null);
  const P=new Float64Array(rows.length*model.sources.length),C=new Float64Array(rows.length*model.consumers.length),actualPairs=new Float64Array(model.links.length),actualConsumer=new Float64Array(model.consumers.length);
- const scale=model.consumers.map((e,i)=>{const base=baseCurrent[e]||0,adjusted=adjustments[e]===undefined?base:adjustments[e];return base>0?Math.max(0,adjusted)/base:1});
+ const scale=model.consumers.map(e=>adjustments[e]===undefined?1:Math.max(0,Number(adjustments[e])||0));
  for(let t=0;t<rows.length;t++){
   for(let s=0;s<model.sources.length;s++)P[t*model.sources.length+s]=prodCols[s]?Math.max(0,num(rows[t][prodCols[s]])):0;
   for(let c=0;c<model.consumers.length;c++)C[t*model.consumers.length+c]=consCols[c]?Math.max(0,-num(rows[t][consCols[c]]))*scale[c]:0;
@@ -84,8 +84,8 @@ function evaluate(model,profiles,pct,targetDays,collect){
 }
 function run(payload){
  const model=buildModel(payload.currentConfig||[]);if(!model.links.length)throw Error("Aktuální sestava neobsahuje platné vazby.");
- const baseCurrent=payload.currentConsumption||{},adjustments=payload.consumerAdjustments||{};
- const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments,baseCurrent));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
+ const adjustments=payload.consumerAdjustments||{};
+ const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
  const pct=roundSourcePercents(model),initial=evaluate(model,profiles,pct,periodDays(payload.targetMonth),true);
  const historicalPair=new Float64Array(model.links.length),historicalWeight=new Float64Array(model.links.length);
@@ -123,6 +123,6 @@ function run(payload){
   allocatedKwh:final.sourceProduction[l.si]*current[i]/100,historicalCoefficient:coefficient[i]
  }));
  const sourceProduction={};model.sources.forEach((s,i)=>sourceProduction[s]=final.sourceProduction[i]);
- return {targetMonth:payload.targetMonth,algorithmVersion:"EDC-HOURLY-OPT-2.0",baselineKwh:initial.score,optimizedKwh:final.score,gainKwh:final.score-initial.score,gainPercent:initial.score?100*(final.score-initial.score)/initial.score:0,moves,evaluations,rounds,search:{method:"globální greedy přesuny po 1 procentním bodu; pokračuje do vyčerpání zlepšujících tahů",stepPercent:1,moveLimit:null},sources:model.sources.length,rows:model.links.length,values,sourceProduction,historical:profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight})),warnings:["Historický koeficient je počítán samostatně pro každou vazbu z dostupných skutečně sdílených hodinových kWh; vazby bez historického sdílení mají koeficient 0.","Historicky chybějící výrobní nebo odběrové sloupce se považují za nedostupná data daného období, nikoli za důkaz trvalé nulové výroby či spotřeby.","Výsledek je lokální optimum dosažené přesuny po 1 procentním bodu, nikoli matematický důkaz globálního optima."]};
+ return {targetMonth:payload.targetMonth,algorithmVersion:"EDC-HOURLY-OPT-2.0",baselineKwh:initial.score,optimizedKwh:final.score,gainKwh:final.score-initial.score,gainPercent:initial.score?100*(final.score-initial.score)/initial.score:0,moves,evaluations,rounds,search:{method:"globální greedy přesuny po 1 procentním bodu; pokračuje do vyčerpání zlepšujících tahů",stepPercent:1,moveLimit:null},sources:model.sources.length,rows:model.links.length,values,sourceProduction,historical:profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight})),warnings:["Individuální historický koeficient vazby je vážený podíl jejího skutečného sdílení na spotřebě daného odběrného místa; vazby bez historického sdílení mají koeficient 0.","Historicky chybějící výrobní nebo odběrové sloupce se považují za nedostupná data daného období, nikoli za důkaz trvalé nulové výroby či spotřeby.","Výsledek je lokální optimum dosažené přesuny po 1 procentním bodu, nikoli matematický důkaz globálního optima."]};
 }
-self.onmessage=e=>{if(!e.data||e.data.type!=="run")return;try{postMessage({type:"progress",percent:8,status:"Načítám hodinový model OPT-2.0",detail:"Zpracovávám šest období, aktuální sestavu a ručně upravené spotřeby."});const r=run(e.data.payload);postMessage({type:"progress",percent:92,status:"Kontroluji výsledné alokace",detail:"Ověřuji součty procent na všech zdrojích."});for(const s of r.values.reduce((o,v)=>(o[v.source]=(o[v.source]||0)+v.percent,o),{})){}const sums={};r.values.forEach(v=>sums[v.source]=(sums[v.source]||0)+v.percent);for(const s in sums)if(sums[s]>100)throw Error("Součet alokací zdroje "+s.slice(-4)+" překročil 100 %.");postMessage({type:"done",result:r})}catch(err){postMessage({type:"error",message:err&&err.message||String(err)})}};
+self.onmessage=e=>{if(!e.data||e.data.type!=="run")return;try{postMessage({type:"progress",percent:8,status:"Načítám hodinový model OPT-2.0",detail:"Zpracovávám šest období, aktuální sestavu a ručně upravené spotřeby."});const r=run(e.data.payload);postMessage({type:"progress",percent:92,status:"Kontroluji výsledné alokace",detail:"Ověřuji součty procent na všech zdrojích."});const sums={};r.values.forEach(v=>sums[v.source]=(sums[v.source]||0)+v.percent);for(const s in sums)if(sums[s]>100)throw Error("Součet alokací zdroje "+s.slice(-4)+" překročil 100 %.");postMessage({type:"done",result:r})}catch(err){postMessage({type:"error",message:err&&err.message||String(err)})}};
