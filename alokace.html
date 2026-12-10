@@ -1658,7 +1658,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
    updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
    startAllocationElapsed();
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.1.js?v=66-opt210-window-compare');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.1.js?v=67-opt210-window-compare');
    allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
