@@ -531,7 +531,7 @@
         .cleanup-progress-text { font-size:14px; line-height:1.45; font-weight:600; }
         .cleanup-progress-note { display:block; margin-top:3px; color:#64748b; font-size:12px; font-weight:400; }
         .cleanup-progress.done .cleanup-spinner { animation:none; border-color:#4b8a54; position:relative; }
-        .cleanup-progress.done .cleanup-spinner::after { content:'✓'; position:absolute; inset:0; display:grid; place-items:center; color:#347342; font-size:22px; font-weight:800; }
+        .cleanup-progress.done .cleanup-spinner::after { content:'✓'; position:absolute; inset:0; display:grid; place-items:center; color:#347342; font-size:22px; font-weight:800; }\n        .ean-blur { display:inline-block; filter:blur(4px); user-select:none; -webkit-user-select:none; }
         @keyframes cleanup-spin { to { transform:rotate(360deg); } }
         @media(prefers-reduced-motion:reduce) { .cleanup-spinner { animation-duration:2.5s; } }
 
@@ -807,7 +807,7 @@
 <div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
 <div class="info-modal" id="editGuidanceModal" role="dialog" aria-modal="true" aria-labelledby="editGuidanceTitle"><div class="info-dialog"><button type="button" class="info-close" data-close-info aria-label="Zavřít">×</button><h2 id="editGuidanceTitle">Pokyny pro úpravy aplikace</h2>      <div class="edit-guidance-panel" id="editGuidancePanel" style="display:block">
         <h4>Jak pokračovat při další úpravě aplikace</h4>
-        <p>Tyto pokyny jsou předáním kontextu pro další práci na aplikaci ENERKOM Jablonecko. Aktuální pracovní verze ALOKACE je <strong>verze 65</strong> v repozitáři <strong>EnerkomJbc/EnerkomJBC</strong>, soubor <strong>index.html</strong>. Před každou úpravou načti aktuální soubor z hlavní větve GitHubu a ověř jeho obsah. Zachovávej stávající funkce a vzhled, pokud uživatel výslovně nepožádá o změnu.</p>
+        <p>Tyto pokyny jsou předáním kontextu pro další práci na aplikaci ENERKOM Jablonecko. Aktuální pracovní verze ALOKACE je <strong>verze 66</strong> v repozitáři <strong>EnerkomJbc/EnerkomJBC</strong>, soubor <strong>index.html</strong>. Před každou úpravou načti aktuální soubor z hlavní větve GitHubu a ověř jeho obsah. Zachovávej stávající funkce a vzhled, pokud uživatel výslovně nepožádá o změnu.</p>
         <ol>
           <li>Uživatel může během jednoho pracovního cyklu výslovně určit, že zůstáváme u stejného čísla verze. V takovém případě všechny další opravy a průběžná nasazení ukládej pod tímto číslem. Pro aktuální pracovní cyklus ALOKACE je číslo <strong>64</strong>; průběžné úpravy a kontrolní nasazení zůstávají pod číslem 64, dokud uživatel neurčí jinak.</li>
           <li><strong>Společná hlavička a zápatí:</strong> jejich HTML je uloženo pouze v <strong>shared-layout.js</strong> a společné styly v <strong>shared-layout.css</strong>. INDEX i ALOKACE tyto soubory načítají. Při změně nebo přidání položky v hlavičce či zápatí upravuj společný zdroj, nikoli samostatnou kopii v jedné stránce. Ovládací prvky, které patří pouze hlavní aplikaci (např. InfoUPLOAD, ÚKLID DAT nebo nahrávání CSV), se z ALOKACE předávají do INDEXU.</li>
@@ -1660,7 +1660,7 @@
                         return `<strong>${s}</strong><br/>➝ <strong>${t}</strong><br/>Sdíleno: <strong>${params.data.value.toFixed(2)} kWh</strong>`;
                     } else {
                         let cleanName = params.name.replace(/^(Zdroj: |Odběr: )/, '');
-                        return `<strong>${cleanName}</strong><br/>Celkem: <strong>${params.value.toFixed(2)} kWh</strong>`;
+                        return `<strong>${eanDisplay(cleanName)}</strong><br/>Celkem: <strong>${params.value.toFixed(2)} kWh</strong>`;
                     }
                 }
             },
@@ -1684,7 +1684,7 @@
                         formatter: function(params) {
                             let cleanName = params.name.replace(/^(Zdroj: |Odběr: )/, '');
                             let sum = nodeTotals[params.name] || 0;
-                            return `${cleanName} (${sum.toFixed(2)} kWh)`;
+                            return `${eanDisplay(cleanName)} (${sum.toFixed(2)} kWh)`;
                         }
                     },
                     lineStyle: { curveness: 0.5 }
@@ -1747,7 +1747,7 @@
                 let isSrc = pt.type === 'src';
                 let marker = L.marker([pt.lat, pt.lon], {
                     icon: isSrc ? RED_PIN_ICON : BLUE_PIN_ICON
-                }).bindPopup(`<strong>${pt.name}</strong><br/>(${isSrc ? 'FVE Zdroj' : 'Odběrné místo'})`);
+                }).bindPopup(`<strong>${eanDisplay(pt.name)}</strong><br/>(${isSrc ? 'FVE Zdroj' : 'Odběrné místo'})`);
                 marker.energyNodeType = isSrc ? 'source' : 'target';
                 marker.addTo(mapLayersGroup);
                 if (pt.lat > 50.5) bounds.push([pt.lat, pt.lon]);
@@ -1800,7 +1800,7 @@
             let lon = pt.lon + (isSrc ? 0 : 0.00015);
 
             let marker = L.marker([lat, lon], { icon: isSrc ? RED_PIN_ICON : BLUE_PIN_ICON })
-                .bindPopup(`<strong>${nodeName}</strong><br/>Lokace: ${pt.name}<br/>Celkem: <strong>${total.toFixed(2)} kWh</strong>`);
+                .bindPopup(`<strong>${eanDisplay(nodeName)}</strong><br/>Lokace: ${eanDisplay(pt.name)}<br/>Celkem: <strong>${total.toFixed(2)} kWh</strong>`);
 
             marker.energyNodeType = isSrc ? 'source' : 'target';
             marker.addTo(mapLayersGroup);
@@ -1817,6 +1817,15 @@
         } else {
             infoEl.innerText = '';
         }
+    }
+
+    // Verze 66 – vizuální maskování posledních pěti číslic úplných 18místných EAN.
+    const EAN_MASKING_ENABLED = true; // Vypnutí: změnit na false. Původní EAN v datech zůstává beze změny.
+    function eanDisplay(value) {
+        const safe = esc(String(value ?? ''));
+        if (!EAN_MASKING_ENABLED) return safe;
+        return safe.replace(/(^|[^\\d])(\\d{13})(\\d{5})(?!\\d)/g,
+            '$1$2<span class="ean-blur" aria-label="posledních pět číslic skryto">$3</span>');
     }
 
     function renderTable(type, dataList) {
@@ -1842,7 +1851,7 @@
                     m.openPopup();
                 }
             };
-            tr.innerHTML = `<td><strong>${item.name}</strong></td><td>${item.count}</td><td>${item.sum.toFixed(2)}</td>`;
+            tr.innerHTML = `<td><strong>${eanDisplay(item.name)}</strong></td><td>${item.count}</td><td>${item.sum.toFixed(2)}</td>`;
             tbody.appendChild(tr);
         });
 
