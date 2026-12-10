@@ -1679,7 +1679,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
       await saveAllocationRepository(record,nextHistory,{lastReportNumber:reportNumber});
       result.reportNumber=reportNumber;
       renderAllocationDeadlineAlert();renderAllocationHistory();
-      $('allocationRunStatus').textContent='OPT-2.03 přepočet č. '+String(reportNumber).padStart(3,'0')+' dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh (černá) · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Centrální historie aktualizována '+record.when+'.';
+      $('allocationRunStatus').textContent='OPT-2.03 přepočet č. '+String(reportNumber).padStart(3,'0')+' dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh (černá) · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh'+(result.comparison&&result.comparison.windowed?' · modrá varianta '+result.comparison.windowed.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh':'')+'. Centrální historie aktualizována '+record.when+'.';
       finishAllocationProgress(result);
      }catch(error){failAllocationProgress('Výpočet proběhl, ale zápis výsledku do historie se nezdařil: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl uložen: '+error.message}
      button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
