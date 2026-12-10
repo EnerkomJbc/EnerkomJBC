@@ -121,10 +121,10 @@
 /* Samostatné okno skutečné optimalizace alokací */
 .allocation-progress-modal{display:none;position:fixed;inset:0;z-index:7000;background:rgba(15,23,42,.62);align-items:center;justify-content:center;padding:18px}
 .allocation-progress-modal.open{display:flex}
-.allocation-progress-dialog{width:min(590px,100%);background:#fff;border-radius:13px;box-shadow:0 20px 60px rgba(0,0,0,.32);overflow:hidden}
+.allocation-progress-dialog{width:min(1040px,100%);max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:13px;box-shadow:0 20px 60px rgba(0,0,0,.32);overflow:hidden}
 .allocation-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px;background:#f2f7f2;border-bottom:1px solid #dce8dc;color:#294d2c;font-weight:800}
 .allocation-progress-head button{border:0;border-radius:6px;padding:5px 10px;background:#e1ebe1;color:#294d2c;font-size:19px;cursor:pointer}
-.allocation-progress-body{padding:22px}
+.allocation-progress-body{padding:22px;overflow:auto;min-height:0}
 .allocation-progress-state{display:flex;align-items:center;gap:13px;min-height:44px;margin-bottom:17px}
 .allocation-progress-spinner{width:30px;height:30px;flex:0 0 30px;border:4px solid #dce9dc;border-top-color:#4f8a55;border-right-color:#4f8a55;border-radius:50%;animation:allocation-spin .8s linear infinite}
 @keyframes allocation-spin{to{transform:rotate(360deg)}}
@@ -136,11 +136,11 @@
 .allocation-progress-fill{height:100%;width:0;background:#5b9b61;border-radius:99px;transition:width .18s ease}
 .allocation-progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:#64748b;font-size:12px}
 .allocation-progress-percent{font-weight:800;color:#355b36;font-variant-numeric:tabular-nums}
-.allocation-progress-result{margin-top:17px;padding:12px 14px;border:1px solid #e0e9e0;border-radius:8px;background:#fafcfa;color:#425344;font-size:13px;line-height:1.55;display:none}
+.allocation-progress-result{margin-top:17px;max-height:48vh;overflow:auto;padding:12px 14px;border:1px solid #e0e9e0;border-radius:8px;background:#fafcfa;color:#425344;font-size:13px;line-height:1.55;display:none}
 .allocation-progress-result strong{color:#294d2c}
-.allocation-progress-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.allocation-progress-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .allocation-progress-actions button{border:0;border-radius:6px;padding:9px 16px;background:#5b7f5c;color:#fff;font-weight:700;cursor:pointer}
-.allocation-progress-actions button:disabled{opacity:.45;cursor:default}
+.allocation-progress-actions button:disabled{opacity:.45;cursor:default}.allocation-progress-download{display:none!important;align-items:center;gap:8px}.allocation-progress-download.visible{display:inline-flex!important}.allocation-progress-download svg{width:17px;height:17px}
 @media(max-width:600px){.allocation-progress-body{padding:17px}.allocation-progress-head{padding:13px 15px}}
 .cleanup-modal { display:none; position:fixed; inset:0; z-index:6000; background:rgba(15,23,42,.58); align-items:center; justify-content:center; padding:16px; }
         .cleanup-modal.open { display:flex; }
@@ -1042,14 +1042,14 @@ Historie algoritmu
    <div class="allocation-progress-track"><div class="allocation-progress-fill" id="allocationProgressFill"></div></div>
    <div class="allocation-progress-meta"><span>Průběh výpočtu</span><span>Uplynulý čas: <strong id="allocationProgressElapsed">00:00</strong></span><strong class="allocation-progress-percent" id="allocationProgressPercent">0 %</strong></div>
    <div class="allocation-progress-result" id="allocationProgressResult"></div>
-   <div class="allocation-progress-actions"><button type="button" id="allocationProgressClose" disabled>Zavřít</button></div>
+   <div class="allocation-progress-actions"><button type="button" id="allocationProgressDownload" class="allocation-progress-download" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Stáhnout report CSV</button><button type="button" id="allocationProgressClose" disabled>Zavřít</button></div>
   </div>
  </section>
 </div>
 <div class="allocation-vision-modal" id="allocationVisionModal" role="presentation">
  <section class="allocation-vision-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationVisionTitle" tabindex="-1">
   <div class="allocation-vision-head"><h2 id="allocationVisionTitle">Historie algoritmu</h2><button type="button" class="allocation-vision-close" id="allocationVisionClose" aria-label="Zavřít">×</button></div>
-  <p class="allocation-vision-lead">Tato část uchovává historický vývoj původního algoritmu OPT-1.3. Pro aktuální pravidla a výpočet slouží samostatný dokument „Princip výpočtu OPT-2.0“.</p>
+  <p class="allocation-vision-lead">Tato část uchovává historický vývoj původního algoritmu OPT-1.3. Aktuální OPT-2.0 používá tři průchody celé struktury, nejvýše tři přijaté přesuny na zdroj v každém kole a ukládá podrobný protokol změn do CSV reportu. Podrobná pravidla jsou v dokumentu „Princip výpočtu OPT-2.0“.</p>
   <div class="allocation-vision-content">
    <h3>0. Měsíční výpočet nových alokací – dohodnutý princip</h3>
    <p>Výstupem nejsou čtvrthodinově proměnlivá nastavení. Program má navrhnout jedno pevné procento pro každou dvojici výrobní zdroj EANd → odběrné místo EANo, platné po celý následující kalendářní měsíc. Čtvrthodinová data jsou historickým testovacím podkladem pro simulaci.</p>
@@ -1157,8 +1157,8 @@ Historie algoritmu
    <p><strong>Časová data:</strong> původní popis pracoval s čtvrthodinovými historickými profily. Nově se veškeré historické výpočty a simulace provádějí výhradně na hodinové bázi.</p>
    <p><strong>Rozsah optimalizace:</strong> cílem není samostatně vylepšovat každý zdroj. Algoritmus má posuzovat všechny výrobní zdroje, všechna odběrná místa a jejich vazby společně jako jednu skupinu ENERKOM.</p>
    <p><strong>Příprava vstupů:</strong> základem jsou aktuální spotřeby z poslední části právě probíhajícího měsíce, nikoli celoroční průměry. Nejprve se zohlední priorita a ty následně ručně upravíš modelovou spotřebu podle znalosti provozu – například omezíš nepřiměřený vliv extrémně velkého odběru, jako je SteelForm.</p>
-   <p><strong>Vlastní optimalizace:</strong> až nad takto připravenými hodnotami algoritmus hledá nová pevná měsíční procenta. Simuluje pět prioritních iterací EDC a maximalizuje skutečně sdílenou energii za celou skupinu. Nejde o jednoduché pravidlo „malým přidat, velkým ubrat“.</p>
-   <p><strong>Výsledek:</strong> procenta pro jednotlivé vazby EANd → EANo se zaokrouhlí na celá čísla a obsluha je zadá do EDC pro další období.</p>
+   <p><strong>Vlastní optimalizace:</strong> OPT-2.0 provede tři průchody celé struktury. U každého zdroje prověří možné přesuny mezi jeho odběry a přijme nejvýše tři zlepšující přesuny v jednom kole. Každý přesun ověří proti aktuálnímu celkovému sdílení celé skupiny, protože odběr může být propojen s více zdroji. V každém kroku se zkouší změny po 5, 2 a 1 procentním bodu.</p>
+   <p><strong>Výsledek a kontrola:</strong> okno po dokončení zůstane otevřené. Zobrazí souhrn výchozího stavu a všech tří kol i tabulku přijatých přesunů. Tlačítkem s ikonou stažení lze uložit CSV report s jednotlivými změnami, jejich procenty a dopadem na celkové sdílení.</p>
   </div>
  </section>
 </div>
@@ -1174,10 +1174,12 @@ Historie algoritmu
    <h3>3. Optimalizace celé skupiny ENERKOM</h3>
    <p>Algoritmus převezme takto připravená data a dále optimalizuje procenta všech vazeb EANd → EANo společně – napříč všemi výrobními zdroji i odběrnými místy. Výsledkem zůstává jedno pevné procento pro každou vazbu na celý následující měsíc; procenta se nemění po jednotlivých hodinách.</p>
    <p>Pro historické vyhodnocení a simulaci se používají výhradně hodinová data, zejména průběhy z předchozích šesti měsíců. Čtvrthodinová data se pro OPT-2.0 nepoužívají. Ruční změny priority a upravené modelové spotřeby jsou součástí vstupu každého přepočtu. Algoritmus zohledňuje chování jednotlivých vazeb a simuluje pět prioritních iterací EDC. Kandidátní rozdělení posuzuje podle celkového skutečně sdíleného množství energie za celou skupinu, nikoli izolovaně podle jednotlivých zdrojů nebo odběrů.</p>
-   <h3>4. Cíl a výsledné zadání</h3>
+   <p>Hledání probíhá ve třech průchodech celé struktury. V každém průchodu algoritmus postupně zpracuje všechny výrobní zdroje a u každého přijme nejvýše tři zlepšující přesuny mezi jeho odběrnými místy. Při hledání zkouší přesuny po 5, 2 a 1 procentním bodu. Každý kandidát se přepočítá na celé skupině ENERKOM a přijme se pouze tehdy, pokud zvýší celkové skutečně sdílené kWh. Proto se změna u jednoho zdroje může projevit i na odběru propojeném s jiným zdrojem. Tento zrychlený postup je omezené heuristické hledání; nezaručuje matematické globální optimum.</p>
+   <h3>4. Výstup optimalizace a auditní CSV report</h3>
+   <p>Po dokončení zůstane okno výsledku otevřené. Zobrazí výchozí sdílení, konečný návrh, přínos jednotlivých kol a tabulkový protokol všech přijatých přesunů. Tlačítko „Stáhnout report CSV“ uloží soubor s výchozím a konečným stavem, souhrny kol, každým přesunem (EANd, EANo, původní a nové procento, krok a dopad na celkové kWh) a konečnými hodnotami všech vazeb. CSV lze později znovu načíst a společně analyzovat.</p>
    <p>Algoritmus má lépe využít náhodné odběrové špičky menších odběrů a současně umožnit velkým odběrům spotřebovat zbývající dostupnou výrobu. Nejde o mechanické přidávání malým a ubírání velkým, ale o hledání nejlepší kombinace procent, která maximalizuje skutečné sdílení v celé skupině ENERKOM.</p>
    <p>Výstupem je návrh nových procent pro všechny vazby. Ta se nakonec zaokrouhlí na celá čísla; tato finální procenta obsluha zadá do EDC pro následující období. Aplikace sama změny do EDC nezapisuje.</p>
-   <div class="allocation-vision-note"><strong>Verze 66:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM, pracuje s ručně upravenými spotřebami a prioritami a hledá zlepšující přesuny v krocích 5, 2 a 1 procentního bodu, dokud další přesun nezvýší skutečně sdílenou energii. Výpočet nic automaticky nezapisuje do EDC.</div>
+   <div class="allocation-vision-note"><strong>Verze 66:</strong> OPT-2.0 používá výhradně hodinová data z posledních šesti dostupných období. Optimalizuje celou skupinu ENERKOM ve třech průchodech; na každý zdroj připouští nejvýše tři zlepšující přesuny v jednom kole. Kandidáty ověřuje proti celkovému sdílení skupiny a zkouší kroky 5, 2 a 1 procentního bodu. Výsledek zůstane otevřený, zobrazí tabulku kol a změn a nabídne stažení auditního CSV reportu. Výpočet nic automaticky nezapisuje do EDC.</div>
   </div>
  </section>
 </div><div id="sharedFooterMount"></div><script>window.ENERKOM_RENDER_FOOTER();</script>
@@ -1334,7 +1336,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
  const openAllocationProgress=()=>{
   const modal=$('allocationProgressModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');
   $('allocationProgressSpinner').style.display='block';$('allocationProgressCheck').style.display='none';$('allocationProgressErrorIcon').style.display='none';
-  $('allocationProgressResult').style.display='none';$('allocationProgressClose').disabled=true;$('allocationProgressX').disabled=true;
+  $('allocationProgressResult').style.display='none';$('allocationProgressClose').disabled=true;$('allocationProgressX').disabled=true;$('allocationProgressDownload').disabled=true;$('allocationProgressDownload').classList.remove('visible');
   updateAllocationProgress(0,'Připravuji výpočet…','Kontroluji dostupná data.');
  };
  const closeAllocationProgress=()=>{
@@ -1342,15 +1344,32 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
   if(allocationProgressTimer){clearTimeout(allocationProgressTimer);allocationProgressTimer=null}
   const modal=$('allocationProgressModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
  };
+ const csvCell=value=>{const s=String(value??'');return '"'+s.replace(/"/g,'""')+'"';};
+ const csvNumber=value=>Number(value||0).toFixed(2).replace('.',',');
+ const buildAllocationReportCsv=result=>{
+  const headers=['Typ záznamu','Kolo','Pořadí přesunu','Cílový měsíc','EANd zdroj','EANo odebrání','Název odběru odebrání','Procento před odebráním','Procento po odebrání','EANo přidání','Název odběru přidání','Procento před přidáním','Procento po přidání','Krok v procentních bodech','Sdílení skupiny před (kWh)','Sdílení skupiny po (kWh)','Zlepšení (kWh)','Počet přesunů v kole','Prověřené varianty celkem','Poznámka'];
+  const rows=[headers,['SOUHRN','','',result.targetMonth,'','','','','','','','','','',csvNumber(result.baselineKwh),csvNumber(result.optimizedKwh),csvNumber(result.gainKwh),'',result.evaluations,'Výchozí a konečný stav celé skupiny ENERKOM']];
+  (result.roundHistory||[]).forEach(r=>rows.push(['KOLO',r.round,'',result.targetMonth,'','','','','','','','','','',csvNumber(r.beforeKwh),csvNumber(r.afterKwh),csvNumber(r.gainKwh),r.moves,r.evaluations,'Souhrn kola']));
+  (result.moveHistory||[]).forEach(m=>rows.push(['PŘESUN',m.round,m.move,result.targetMonth,m.source,m.fromConsumer,m.fromName,csvNumber(m.fromBefore),csvNumber(m.fromAfter),m.toConsumer,m.toName,csvNumber(m.toBefore),csvNumber(m.toAfter),m.step,csvNumber(m.beforeKwh),csvNumber(m.afterKwh),csvNumber(m.gainKwh),'','', 'Přijatý zlepšující přesun']));
+  (result.values||[]).forEach(v=>rows.push(['KONEČNÁ VAZBA','', '',result.targetMonth,v.source,v.ean,v.name,'',csvNumber(v.percent),'','','','','', '',csvNumber(v.simulatedKwh),csvNumber(v.deltaKwh),'','', 'Výsledné pevné měsíční nastavení']));
+  return '\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
+ };
+ const downloadAllocationReport=result=>{
+  const blob=new Blob([buildAllocationReportCsv(result)],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ENERKOM_ALOKACE_OPT-2.0_'+result.targetMonth+'_report.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
  const finishAllocationProgress=(result)=>{
   stopAllocationElapsed();
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
   const checks=result.historical||[];
   updateAllocationProgress(100,'OPT-2.0 úspěšně dokončen','Zpracováno šest hodinových období: '+checks.map(v=>v.period+' – '+v.rows+' hodinových záznamů').join('; ')+'. Výsledek a historie byly uloženy na GitHub.');
   const gain=(result.gainKwh>=0?'+':'')+Number(result.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
-  $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Současné nastavení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Nový návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · otestované varianty: '+result.evaluations+'<br>Hodinová období: '+checks.map(x=>x.period+' ('+x.rows+' záznamů, '+Math.round(x.weight*100)+' % váhy)').join('; ')+'<br><em>'+esc((result.warnings||[]).join(' '))+'</em>';
+  const roundRows=(result.roundHistory||[]).map(r=>'<tr><td>'+r.round+'. kolo</td><td>'+Number(r.beforeKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>'+Number(r.afterKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>+'+Number(r.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>'+r.moves+'</td><td>'+r.evaluations+'</td></tr>').join('');
+  const moveRows=(result.moveHistory||[]).map(m=>'<tr><td>'+m.round+'.</td><td>'+esc(m.source)+'</td><td>'+esc(m.fromConsumer)+'<br>'+esc(m.fromName)+'</td><td>'+m.fromBefore+' → '+m.fromAfter+' %</td><td>'+esc(m.toConsumer)+'<br>'+esc(m.toName)+'</td><td>'+m.toBefore+' → '+m.toAfter+' %</td><td>+'+Number(m.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>').join('');
+  $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Výchozí sdílení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Konečný návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · prověřené varianty: '+result.evaluations+'<br><h3>Souhrn jednotlivých kol</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Kolo</th><th>Výchozí kWh</th><th>Výsledné kWh</th><th>Zlepšení</th><th>Přesuny</th><th>Varianty celkem</th></tr></thead><tbody>'+roundRows+'</tbody></table></div><h3>Protokol přijatých změn</h3><div class="allocation-history-table-wrap"><table><thead><tr><th>Kolo</th><th>EANd</th><th>Odběr – odebrání</th><th>Procenta</th><th>Odběr – přidání</th><th>Procenta</th><th>Zlepšení skupiny kWh</th></tr></thead><tbody>'+moveRows+'</tbody></table></div><p>Hodinová období: '+checks.map(x=>x.period+' ('+x.rows+' záznamů, '+Math.round(x.weight*100)+' % váhy)').join('; ')+'</p><em>'+esc((result.warnings||[]).join(' '))+'</em>';
   $('allocationProgressResult').style.display='block';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
-  allocationProgressTimer=setTimeout(closeAllocationProgress,10000);
+  $('allocationProgressDownload').disabled=false;$('allocationProgressDownload').classList.add('visible');$('allocationProgressDownload').onclick=()=>downloadAllocationReport(result);
  };
  const failAllocationProgress=(message)=>{
   stopAllocationElapsed();
@@ -1482,7 +1501,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
    const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
    updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
    startAllocationElapsed();
-   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=66-opt');
+   allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=66-opt-rounds3');
    allocationProgressWorker.onmessage=async event=>{
     const message=event.data||{};
     if(message.type==='progress'){updateAllocationProgress(message.percent,message.status,message.detail);return}
@@ -1496,7 +1515,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
      try{
       const result=message.result;applyAllocationResult(result);
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
-      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,historical:result.historical,values:result.values,sourceProduction:result.sourceProduction,search:result.search||null,warnings:result.warnings||[]};
+      const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,roundHistory:result.roundHistory,moveHistory:result.moveHistory,historical:result.historical,values:result.values,sourceProduction:result.sourceProduction,search:result.search||null,warnings:result.warnings||[]};
       const nextHistory=[record,...allocationRemoteHistory];
       $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám aktuální výsledek a historii na GitHub…';
       await saveAllocationRepository(record,nextHistory);
