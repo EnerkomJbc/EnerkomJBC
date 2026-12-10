@@ -1445,6 +1445,13 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
     }
     const consumerAdjustments={};
     const manualRows=[...$('proposalTables').querySelectorAll('[data-allocation-row]')];
+    const priorityByPair=new Map();
+    manualRows.forEach(row=>{
+     const group=row.closest('[data-allocation-group]'),field=row.querySelector('[data-priority-override]');
+     if(!group||!field)return;
+     priorityByPair.set(canonicalEAN(group.dataset.sourceEan)+'|'+canonicalEAN(row.dataset.ean),Math.max(1,Math.min(5,Math.round(numVal(field.value)))));
+    });
+    const runConfig=allocationCurrentConfig.map(link=>({...link,priority:priorityByPair.get(canonicalEAN(link.source)+'|'+canonicalEAN(link.consumer))||link.priority}));
     const factorByConsumer=new Map();
     manualRows.forEach(row=>{
      const field=row.querySelector('[data-priority-value]');if(!field||field.disabled||field.dataset.manualEdited!=='1')return;
@@ -1455,7 +1462,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
      factorByConsumer.set(ean,factor);
     });
     factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
-    const payload={currentConfig:allocationCurrentConfig,targetMonth,history,consumerAdjustments};
+    const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
     updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · optimalizace celé skupiny · pevná celá procenta.');
     allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.0.js?v=1');
 allocationProgressWorker.onmessage=async event=>{
