@@ -531,7 +531,8 @@
         .cleanup-progress-text { font-size:14px; line-height:1.45; font-weight:600; }
         .cleanup-progress-note { display:block; margin-top:3px; color:#64748b; font-size:12px; font-weight:400; }
         .cleanup-progress.done .cleanup-spinner { animation:none; border-color:#4b8a54; position:relative; }
-        .cleanup-progress.done .cleanup-spinner::after { content:'✓'; position:absolute; inset:0; display:grid; place-items:center; color:#347342; font-size:22px; font-weight:800; }\n        .ean-blur { display:inline-block; filter:blur(4px); user-select:none; -webkit-user-select:none; }
+        .cleanup-progress.done .cleanup-spinner::after { content:'✓'; position:absolute; inset:0; display:grid; place-items:center; color:#347342; font-size:22px; font-weight:800; }
+        .ean-blur { display:inline-block; filter:blur(4px); user-select:none; -webkit-user-select:none; }
         @keyframes cleanup-spin { to { transform:rotate(360deg); } }
         @media(prefers-reduced-motion:reduce) { .cleanup-spinner { animation-duration:2.5s; } }
 
