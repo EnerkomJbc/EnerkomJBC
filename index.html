@@ -1037,7 +1037,9 @@
     // Verze 66 – vizuální maskování posledních pěti číslic úplných 18místných EAN.
     const EAN_MASKING_ENABLED = true; // Vypnutí: změnit na false. Původní EAN v datech zůstává beze změny.
     function eanDisplay(value) {
-        const safe = esc(String(value ?? ''));
+        const safe = String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
         if (!EAN_MASKING_ENABLED) return safe;
         return safe.replace(/(^|[^\d])(\d{13})(\d{5})(?!\d)/g,
             '$1$2<span class="ean-blur" aria-label="posledních pět číslic skryto">$3</span>');
