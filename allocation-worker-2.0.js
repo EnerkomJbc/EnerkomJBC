@@ -88,9 +88,15 @@ async function run(payload){
  const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
  const pct=roundSourcePercents(model),initial=evaluate(model,profiles,pct,periodDays(payload.targetMonth),true);
- const historicalPair=new Float64Array(model.links.length),historicalWeight=new Float64Array(model.links.length);
- profiles.forEach(p=>{for(let i=0;i<model.links.length;i++){if(p.actualPairs[i]>0){historicalPair[i]+=p.weight*p.actualPairs[i];historicalWeight[i]+=p.weight}}});
- const coefficient=model.links.map((l,i)=>historicalWeight[i]>0?historicalPair[i]/historicalWeight[i]:0);
+ const coefficient=new Float64Array(model.links.length),consumerSize=new Float64Array(model.consumers.length);
+ profiles.forEach(p=>{
+  const sourceTotals=new Float64Array(model.sources.length),consumerTotals=new Float64Array(model.consumers.length);
+  for(let t=0;t<p.rows;t++){for(let s=0;s<model.sources.length;s++)sourceTotals[s]+=p.P[t*model.sources.length+s];for(let c=0;c<model.consumers.length;c++)consumerTotals[c]+=p.C[t*model.consumers.length+c]}
+  for(let i=0;i<model.links.length;i++){const l=model.links[i],production=sourceTotals[l.si];if(production>0)coefficient[i]+=p.weight*(p.actualPairs[i]/production)}
+  for(let c=0;c<model.consumers.length;c++)consumerSize[c]+=p.weight*consumerTotals[c]/Math.max(1,p.days)*periodDays(payload.targetMonth);
+ });
+ const sortedSizes=Array.from(consumerSize).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
+ const sizeFactor=consumerSize.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
  const EPS=0.000001,stepSizes=[5,2,1];
  for(const step of stepSizes){
