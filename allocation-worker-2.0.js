@@ -105,12 +105,11 @@ function run(payload){
     const ea=currentEval.pairTotals[a]/Math.max(1,current[a]),eb=currentEval.pairTotals[b]/Math.max(1,current[b]);
     return eb-ea||coefficient[b]-coefficient[a]||a-b;
    });
-   for(const from of donors.slice(0,Math.min(4,donors.length)))for(const to of recipients.slice(0,Math.min(4,recipients.length))){
-    if(from===to||current[from]<1||current[to]>=100)continue;
-    const next=current.slice();next[from]--;next[to]++;
-    const result=evaluate(model,profiles,next,periodDays(payload.targetMonth),false);evaluations++;
-    if(result.score>bestScore+EPS){best={pct:next,score:result.score};bestScore=result.score}
-   }
+   const from=donors[0],to=recipients[0];
+   if(from===undefined||to===undefined||from===to||current[from]<1||current[to]>=100)continue;
+   const next=current.slice();next[from]--;next[to]++;
+   const result=evaluate(model,profiles,next,periodDays(payload.targetMonth),false);evaluations++;
+   if(result.score>bestScore+EPS){best={pct:next,score:result.score};bestScore=result.score}
   }
   if(!best)break;
   current=best.pct;currentEval=evaluate(model,profiles,current,periodDays(payload.targetMonth),true);moves++;rounds++;
