@@ -99,10 +99,14 @@ async function runSingle(payload,windowed=false){
  const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
  const pct=roundSourcePercents(model),initial=evaluate(model,profiles,pct,periodDays(payload.targetMonth),true,windowed);
- const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),consumerSize=new Float64Array(model.consumers.length);
+ const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),consumerSize=new Float64Array(model.consumers.length),linkConsumerSize=new Float64Array(model.links.length);
  profiles.forEach(p=>{
   const sourceTotals=new Float64Array(model.sources.length),consumerTotals=new Float64Array(model.consumers.length);
-  for(let t=0;t<p.rows;t++){for(let s=0;s<model.sources.length;s++)sourceTotals[s]+=p.P[t*model.sources.length+s];for(let c=0;c<model.consumers.length;c++)consumerTotals[c]+=p.C[t*model.consumers.length+c]}
+  for(let t=0;t<p.rows;t++){
+   for(let si=0;si<model.sources.length;si++){const production=p.P[t*model.sources.length+si];if(!windowed||production>=0.08)sourceTotals[si]+=production}
+   for(let c=0;c<model.consumers.length;c++)consumerTotals[c]+=p.C[t*model.consumers.length+c];
+   if(windowed)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)linkConsumerSize[i]+=p.weight*p.C[t*model.consumers.length+l.ci]/Math.max(1,p.days)*periodDays(payload.targetMonth)}
+  }
   for(let i=0;i<model.links.length;i++)if(p.shareAvailable[i]){const l=model.links[i],production=sourceTotals[l.si];if(production>0){coefficient[i]+=p.weight*(p.actualPairs[i]/production);coefficientWeight[i]+=p.weight}}
   for(let c=0;c<model.consumers.length;c++)consumerSize[c]+=p.weight*consumerTotals[c]/Math.max(1,p.days)*periodDays(payload.targetMonth);
  });
@@ -112,14 +116,14 @@ async function runSingle(payload,windowed=false){
   if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
   else{const sameSource=model.bySource[model.links[i].si].filter(j=>coefficientWeight[j]>0).map(j=>coefficient[j]).sort((a,b)=>a-b);coefficient[i]=sameSource.length?sameSource[Math.floor(sameSource.length/2)]:globalMedian;coefficientEstimated[i]=true}
  }
- const sortedSizes=Array.from(consumerSize).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
- const sizeFactor=consumerSize.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
+ const sizeBase=windowed?linkConsumerSize:consumerSize,sortedSizes=Array.from(sizeBase).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
+ const sizeFactor=sizeBase.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
  const EPS=0.000001,stepSizes=[5,2,1],maxRounds=3,maxMovesPerSource=3;
  const moveHistory=[],roundHistory=[];
  const tryBestMoveForSource=async(sourceIndex,step)=>{
   const ids=model.bySource[sourceIndex];if(ids.length<2)return false;
-  const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[model.links[i].ci],h:coefficient[i]}));
+  const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[windowed?i:model.links[i].ci],h:coefficient[i]}));
   const donors=efficiency.filter(x=>current[x.i]>=step),recipients=efficiency.filter(x=>current[x.i]+step<=100);
   const candidates=[];
   for(const d of donors)for(const r of recipients)if(d.i!==r.i)candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
