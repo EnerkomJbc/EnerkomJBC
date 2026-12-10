@@ -1191,7 +1191,7 @@ const DATA_MANIFEST_URL=ALLOCATION_DEV_RAW_BASE+'DATA_WEB/manifest.json';
 let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
 const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
-const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
+const ALLOCATION_RAW_BASE=ALLOCATION_DEV_RAW_BASE;
 const ALLOCATION_GITHUB_TOKEN='';
 const ALLOCATION_WRITE_URL='https://script.google.com/macros/s/AKfycbyGO3gI00lIzlGjqXuvokGIJoQtIpfp2NH8Tbp_MBgcOzU6E5oHh18tbtO5lDhayQkt/exec';
 let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null;
@@ -1331,7 +1331,7 @@ host.innerHTML=(history.length?'<strong>Historie přepočtů (GitHub)</strong>'+
  const finishAllocationProgress=(result)=>{
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='block';$('allocationProgressErrorIcon').style.display='none';
   const checks=result.historical||[];
-  updateAllocationProgress(100,'Přepočet OPT-2.0 úspěšně dokončen','Zpracováno šest hodinových období: '+checks.map(v=>v.period+' – '+v.rows+' hodinových záznamů').join('; ')+'. Výsledek a historie byly uloženy na GitHub.');
+  updateAllocationProgress(100,'Přepočet OPT-2.0 úspěšně dokončen','Zpracováno šest hodinových období: '+checks.map(v=>v.period+' – '+v.rows+' hodinových záznamů').join('; ')+'. Výsledek zůstává v této testovací relaci; centrální ukládání je zatím vypnuté.');
   const gain=(result.gainKwh>=0?'+':'')+Number(result.gainKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
   $('allocationProgressResult').innerHTML='<strong>Výsledek pro '+esc(result.targetMonth)+'</strong><br>Současné nastavení: '+Number(result.baselineKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Nový návrh: '+Number(result.optimizedKwh).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh<br>Zlepšení: <strong>'+gain+' kWh ('+Number(result.gainPercent).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' %)</strong><br>Provedené změny: '+result.moves+' · otestované varianty: '+result.evaluations+'<br>Hodinová období: '+checks.map(x=>x.period+' ('+x.rows+' záznamů, '+Math.round(x.weight*100)+' % váhy)').join('; ')+'<br><em>'+esc((result.warnings||[]).join(' '))+'</em>';
   $('allocationProgressResult').style.display='block';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
@@ -1479,13 +1479,9 @@ allocationProgressWorker.onmessage=async event=>{
       const result=message.result;applyAllocationResult(result);
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
       const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,validation:result.validation,validations:result.validations,historical:result.historical,values:result.values,sourceProduction:result.sourceProduction,consumerFlags:result.consumerFlags,search:result.search||null,warnings:result.warnings||[]};
-      const nextHistory=[record,...allocationRemoteHistory];
-      $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám aktuální výsledek a historii na GitHub…';
-      await saveAllocationRepository(record,nextHistory);
-      renderAllocationDeadlineAlert();renderAllocationHistory();
-      $('allocationRunStatus').textContent='Ověřený optimalizační přepočet dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Centrální historie aktualizována '+record.when+'.';
+      $('allocationRunStatus').textContent='Testovací přepočet OPT-2.0 dokončen: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh. Výsledek nebyl zapsán do centrální historie ani do EDC.';
       finishAllocationProgress(result);
-     }catch(error){failAllocationProgress('Výpočet proběhl, ale zápis výsledku do historie se nezdařil: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl uložen: '+error.message}
+     }catch(error){failAllocationProgress('Výpočet nebo propsání výsledku do tabulky se nezdařilo: '+error.message);$('allocationRunStatus').textContent='Výsledek nebyl použit: '+error.message}
      button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';
     }
    };
