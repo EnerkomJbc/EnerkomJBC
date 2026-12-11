@@ -2223,7 +2223,9 @@ loadPeriods();
  const root=document.getElementById('proposalTables');
  if(!root||root.dataset.outlierReviewBound==='1')return;
  root.dataset.outlierReviewBound='1';
- const LIMIT=3.78,REPLACEMENT=1.20;
+ const LIMIT=3.78,REPLACEMENT=1.20,STEP_DOWN=0.90;
+ const replacementHistory=new Map();
+ const candidateKey=item=>[item.source,item.ean,item.variant].join('|');
  const num=value=>{const parsed=Number(String(value??'').trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(parsed)?parsed:0};
  const fmt=value=>Number(value||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -2260,7 +2262,7 @@ loadPeriods();
       group,source:group.dataset.sourceEan||'',sourceName:getSourceName(group),
       ean:item.ean,consumer:item.consumer,variant,variantLabel:variant==='black'?'Černá':'Modrá',
       value:item.value,mean,multiple:item.value/mean,rank,
-      suggestion:reference.value*REPLACEMENT,referenceValue:reference.value,
+      suggestion:(replacementHistory.has([group.dataset.sourceEan||'',item.ean,variant].join('|'))?replacementHistory.get([group.dataset.sourceEan||'',item.ean,variant].join('|'))*STEP_DOWN:reference.value*REPLACEMENT),referenceValue:reference.value,
       input:item.input
      });
     });
@@ -2276,7 +2278,7 @@ loadPeriods();
   const section=document.createElement('section');
   section.className='allocation-outlier-summary';
   section.dataset.outlierSummary='1';
-  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. Návrh náhrady = 120 % nejbližší nižší upravené spotřeby v téže skupině. Obě hranice jsou pracovní a lze je později ladit.';
+  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = 120 % nejbližší nižší upravené spotřeby. Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Po každé změně se kandidáti i návrhy znovu přepočítají.';
   let html='<h3>Kontrola vybočujících upravených spotřeb</h3><p class="outlier-intro">'+intro+'</p>';
   if(!candidates.length){
    html+='<div class="allocation-outlier-empty">Aktuálně nebyl nalezen žádný vybočující odběr.</div>';
@@ -2303,6 +2305,14 @@ loadPeriods();
   }));
  }
  root.addEventListener('input',event=>{
+  if(event.target.matches('[data-priority-value],[data-window-adjusted]')){
+   if(event.target.dataset.outlierReplacement!=='1'){
+    const row=event.target.closest('[data-allocation-row]');
+    const group=event.target.closest('[data-allocation-group]');
+    if(row&&group){const variant=event.target.matches('[data-window-adjusted]')?'blue':'black';replacementHistory.delete([group.dataset.sourceEan||'',row.dataset.ean||'',variant].join('|'));}
+   }
+   delete event.target.dataset.outlierReplacement;
+  }
   if(event.target.matches('[data-priority-value],[data-window-adjusted],[data-priority-override]'))queueRefresh();
  });
  document.getElementById('allocationPriorityRate')?.addEventListener('input',()=>queueRefresh());
@@ -2316,8 +2326,11 @@ loadPeriods();
   const row=group?[...group.querySelectorAll('[data-allocation-row]')].find(candidate=>(candidate.dataset.ean||'')===item.ean):null;
   const input=row?.querySelector(item.variant==='black'?'[data-priority-value]':'[data-window-adjusted]');
   if(!input||input.disabled)return;
+  const key=candidateKey(item);
+  replacementHistory.set(key,item.suggestion);
   input.value=item.suggestion.toFixed(2);
   input.dataset.manualEdited='1';
+  input.dataset.outlierReplacement='1';
   input.dispatchEvent(new Event('input',{bubbles:true}));
   queueRefresh();
  });
