@@ -1231,8 +1231,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  function allocationFmt(v){return Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})}
  function recalcAllocationGroup(group,resetFinal=true){
   const rows=[...group.querySelectorAll('[data-allocation-row]')],values=rows.map(row=>{const el=row.querySelector('[data-priority-value]');return el&&!el.disabled?Math.max(0,numVal(el.value)):null});
-  if(values.some(v=>v===null)){rows.forEach(row=>{row.querySelector('[data-approx-percent]').textContent='−';row.querySelector('[data-priority-percent]').textContent='−';if(!allocationOptimized){row.querySelector('[data-final-kwh]').disabled=true;row.querySelector('[data-final-percent]').disabled=true}});group.querySelector('[data-adjusted-total]').textContent='−';group.querySelector('[data-adjusted-percent-total]').textContent='−';if(!allocationOptimized){group.querySelector('[data-final-total]').textContent='−';group.querySelector('[data-rounded-total]').textContent='−'}/* součet podílu priority se nezobrazuje */return}
-  const total=values.reduce((a,b)=>a+b,0);if(total<=0){rows.forEach(row=>{row.querySelector('[data-approx-percent]').textContent='0,00 %';row.querySelector('[data-priority-percent]').disabled=true;if(!allocationOptimized){row.querySelector('[data-final-kwh]').disabled=true;row.querySelector('[data-final-percent]').disabled=true}});group.querySelector('[data-adjusted-total]').textContent=allocationFmt(total)+' kWh';group.querySelector('[data-adjusted-percent-total]').textContent='−';if(!allocationOptimized){group.querySelector('[data-final-total]').textContent='−';group.querySelector('[data-rounded-total]').textContent='−'}/* součet podílu priority se nezobrazuje */return}
+  if(values.some(v=>v===null)){rows.forEach(row=>{delete row.dataset.approxPercent;row.querySelector('[data-approx-percent]').textContent='−';row.querySelector('[data-priority-percent]').textContent='−';if(!allocationOptimized){row.querySelector('[data-final-kwh]').disabled=true;row.querySelector('[data-final-percent]').disabled=true}});group.querySelector('[data-adjusted-total]').textContent='−';group.querySelector('[data-adjusted-percent-total]').textContent='−';if(!allocationOptimized){group.querySelector('[data-final-total]').textContent='−';group.querySelector('[data-rounded-total]').textContent='−'}/* součet podílu priority se nezobrazuje */return}
+  const total=values.reduce((a,b)=>a+b,0);if(total<=0){rows.forEach(row=>{row.dataset.approxPercent='0';row.querySelector('[data-approx-percent]').textContent='0,00 %';row.querySelector('[data-priority-percent]').disabled=true;if(!allocationOptimized){row.querySelector('[data-final-kwh]').disabled=true;row.querySelector('[data-final-percent]').disabled=true}});group.querySelector('[data-adjusted-total]').textContent=allocationFmt(total)+' kWh';group.querySelector('[data-adjusted-percent-total]').textContent='−';if(!allocationOptimized){group.querySelector('[data-final-total]').textContent='−';group.querySelector('[data-rounded-total]').textContent='−'}/* součet podílu priority se nezobrazuje */return}
   const g=values.map(v=>v/total),mean=1/g.length,high=g.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=g.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+g[i],0),lowSum=low.reduce((a,i)=>a+g[i],0),take=highSum?high.reduce((a,i)=>a+g[i]*g[i]/highSum,0):0,result=g.slice();
   if(low.length>1&&lowSum>0){high.forEach(i=>result[i]=g[i]-g[i]*g[i]/highSum);low.forEach(i=>result[i]=g[i]+(1-g[i]/lowSum)*take/(low.length-1))}
   const exact=result.map(v=>v*100),whole=exact.map(v=>Math.floor(v)),left=100-whole.reduce((a,b)=>a+b,0);
@@ -1884,6 +1884,7 @@ function updateAllocationWindowPreview(){
  monthWeights.forEach(x=>x.weight=x.raw/weightTotal);
  document.querySelectorAll('[data-allocation-group]').forEach(group=>{
   const source=canonicalEAN(group.dataset.sourceEan||''),rows=[...group.querySelectorAll('[data-allocation-row]')],adjustedValues=[];
+  rows.forEach(row=>{delete row.dataset.windowApproxPercent});
   rows.forEach(row=>{
    const ean=canonicalEAN(row.dataset.ean||''),input=row.querySelector('[data-priority-value]'),blackDefault=Number(input?.dataset.priorityDefault),blackCurrent=Number(input?.value),factor=blackDefault>0?blackCurrent/blackDefault:1;
    let raw=0;
@@ -1899,7 +1900,7 @@ function updateAllocationWindowPreview(){
    put('[data-window-adjusted]',fmtPreview(adjusted)+' kWh',true);
   });
   const total=adjustedValues.reduce((a,b)=>a+b,0);
-  if(total<=0)return;
+  if(total<=0){rows.forEach(row=>{row.dataset.windowApproxPercent='0';const el=row.querySelector('[data-window-approx]');if(el){el.textContent='0,00 %';el.hidden=false}});return}
   const shares=adjustedValues.map(v=>v/total),mean=1/shares.length,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
   if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
   rows.forEach((row,i)=>{row.dataset.windowApproxPercent=String(approx[i]*100);const el=row.querySelector('[data-window-approx]');if(el){el.textContent=fmtPreview(approx[i]*100)+' %';el.hidden=false}});
