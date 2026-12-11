@@ -2017,15 +2017,23 @@ loadPeriods();
   text-align:center!important;
   white-space:normal!important;
 }
+/* V67 – natvrdo poloviční výška odběrného řádku.
+   Rozměry inputů a písma se nemění. Obsah přesahuje do prostoru pod řádkem. */
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]{
-  height:35.4px!important;
+  height:17.7px!important;
 }
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td{
-  height:35.4px!important;
-  min-height:35.4px!important;
+  box-sizing:border-box!important;
+  height:17.7px!important;
+  min-height:17.7px!important;
+  max-height:17.7px!important;
   padding:0 1px!important;
   line-height:1!important;
   font-size:14.3px!important;
+  overflow:visible!important;
+}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell,
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell{
   overflow:visible!important;
 }
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td:first-child{
