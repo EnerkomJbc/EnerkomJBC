@@ -1954,11 +1954,12 @@ loadPeriods();
   const rows=[...group.querySelectorAll('[data-allocation-row]')],fields=rows.map(r=>r.querySelector('[data-window-adjusted]'));
   const vals=fields.map(x=>x&&!x.disabled?Math.max(0,n(x.value)):null);
   if(vals.some(x=>x===null))return;
-  const total=vals.reduce((a,b)=>a+b,0);
-  rows.forEach((row,i)=>{const el=row.querySelector('[data-window-adjusted-percent]');if(el){el.textContent=(total>0?fmt(vals[i]/total*100):'0,00')+' %';el.hidden=false}});
-  const blackTotal=group.querySelector('[data-adjusted-total]'),blueTotal=group.querySelector('[data-window-adjusted-total]');
+  const total=vals.reduce((a,b)=>a+b,0),shares=vals.map(v=>total>0?v/total:0),mean=shares.length?1/shares.length:0,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((s,i)=>s+shares[i],0),lowSum=low.reduce((s,i)=>s+shares[i],0),take=highSum?high.reduce((s,i)=>s+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
+  if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
+  rows.forEach((row,i)=>{const el=row.querySelector('[data-window-adjusted-percent]');if(el){el.textContent=(total>0?fmt(shares[i]*100):'0,00')+' %';el.hidden=false}row.dataset.windowApproxPercent=String(approx[i]*100);const ap=row.querySelector('[data-window-approx]');if(ap){ap.textContent=fmt(approx[i]*100)+' %';ap.hidden=false}});
+  const blueTotal=group.querySelector('[data-window-adjusted-total]');
   if(blueTotal)blueTotal.textContent=fmt(total)+' kWh';
-  const bluePct=group.querySelector('[data-window-adjusted-percent-total]');if(bluePct)bluePct.textContent=total>0?fmt(vals.reduce((s,v)=>s+v/total*100,0))+' %':'−';
+  const bluePct=group.querySelector('[data-window-adjusted-percent-total]');if(bluePct)bluePct.textContent=total>0?fmt(shares.reduce((s,v)=>s+v*100,0))+' %':'−';
  }
  function updateBlueFinal(group,edited){
   const rows=[...group.querySelectorAll('[data-allocation-row]')];
