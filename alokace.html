@@ -1423,7 +1423,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     const pct=Number(v.percent);
     const allocated=Number.isFinite(Number(v.allocatedKwh))?Number(v.allocatedKwh):(sourceProduction*pct/100);
     k.value=allocated.toFixed(2);p.value=Math.abs(pct-1.9)<1e-6?'1.9':String(Math.round(pct));
-    p.title='Původní výpočet před optimalizací: '+Number(v.originalPercent??v.currentPercent??0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' % · Minimum: 1,9 % · Finální návrh: '+p.value+' %';
+    const baseline=Number(v.currentPercent??v.originalPercent??0),configured=Number(v.originalPercent??baseline),configuredNote=Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'';p.title='Výchozí výpočet před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+configuredNote+' · Minimum: 1,9 % · Finální návrh: '+p.value+' %';
     k.disabled=false;p.disabled=false;
     k.dataset.total=String(sourceProduction);p.dataset.total=String(sourceProduction);
     k.dataset.edited='';p.dataset.edited='';
