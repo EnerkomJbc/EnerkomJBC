@@ -139,7 +139,7 @@ function evaluate(model,profiles,pct,targetDays,collect,windowed=false){
 async function runSingle(payload,windowed=false){
  const model=buildModel((windowed&&payload.windowedConfig)||payload.currentConfig||[]);if(!model.links.length)throw Error("Aktuální sestava neobsahuje platné vazby.");
  const adjustments=payload.consumerAdjustments||{};
- const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
+ const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.04 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
  const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,periodDays(payload.targetMonth),true,windowed);
  const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),consumerSize=new Float64Array(model.consumers.length),linkConsumerSize=new Float64Array(model.links.length);
