@@ -2021,4 +2021,103 @@ loadPeriods();
   else if(t.matches('[data-window-final-kwh],[data-window-final-percent]')){t.dataset.edited='1';updateBlueFinal(group,t);const status=document.getElementById('allocationRunStatus');if(status)status.textContent='Modrá varianta byla ručně upravena. Simulované kWh zůstávají výsledkem posledního automatického přepočtu.'}
  });
 })();
-</script></body></html>
+</script>
+<style id="allocation-version67-visual-cleanup">
+/* v67: jednotné dvouřádkové zobrazení černé a modré varianty */
+.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell{
+  display:grid!important;
+  grid-template-columns:max-content max-content!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  justify-content:start!important;
+  column-gap:4px!important;
+  row-gap:2px!important;
+  white-space:nowrap!important;
+  line-height:1.15!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.priority-edit:not(.allocation-blue-adjusted){
+  grid-column:1!important;grid-row:1!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.priority-share-inline{
+  grid-column:2!important;grid-row:1!important;
+  display:inline-block!important;
+  margin:0!important;padding:0!important;border:0!important;
+  color:#1f2937!important;
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.allocation-blue-adjusted{
+  grid-column:1!important;grid-row:2!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.allocation-blue-share{
+  grid-column:2!important;grid-row:2!important;
+  display:inline-block!important;
+  margin:0!important;padding:0!important;border:0!important;
+  color:#2563eb!important;
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted{
+  box-sizing:border-box!important;
+  width:7ch!important;min-width:0!important;max-width:7ch!important;
+  height:24px!important;min-height:24px!important;
+  margin:0!important;padding:2px 3px!important;
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted{
+  color:#2563eb!important;
+  background:#eff6ff!important;border-color:#93c5fd!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell{
+  display:table-cell!important;
+  vertical-align:middle!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:7ch!important;min-width:0!important;max-width:7ch!important;
+  height:24px!important;min-height:24px!important;
+  margin:0 auto 2px!important;padding:2px 3px!important;
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input:last-child{margin-bottom:0!important}
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell .allocation-blue-final-kwh,
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell .allocation-blue-final-percent{
+  color:#2563eb!important;
+  background:#eff6ff!important;border-color:#93c5fd!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue{
+  display:block!important;
+  width:auto!important;max-width:none!important;
+  height:auto!important;min-height:0!important;
+  margin:2px 0 0!important;padding:0!important;
+  border:0!important;background:transparent!important;
+  color:#2563eb!important;
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+  text-align:inherit!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-black,
+.allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-compare-blue[hidden],
+.allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-share[hidden]{display:none!important}
+@media(max-width:1100px){
+  .allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
+  .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted,
+  .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
+    width:6.5ch!important;max-width:6.5ch!important;font-size:13px!important;
+  }
+  .allocation-calc-table tbody tr[data-allocation-row] .priority-share-inline,
+  .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-share,
+  .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue,
+  .allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
+    font-size:13px!important;
+  }
+}
+</style>
+
+</body></html>
