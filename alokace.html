@@ -1447,12 +1447,12 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
      const ean=canonical(row.dataset.ean||''),v=windowByPair.get(source+'|'+ean);if(!v)return;
      const raw=Number(v.windowConsumptionKwh)||0,base=Number(row.dataset.baseConsumption),input=row.querySelector('[data-priority-value]'),blackDefault=Number(input?.dataset.priorityDefault),blackCurrent=Number(input?.value),factor=blackDefault>0?blackCurrent/blackDefault:1,adjusted=raw*factor;
      const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){el.textContent=value;el.hidden=!show}};
-     put('[data-window-consumption]',allocationFmt(raw),!Number.isFinite(base)||Math.abs(raw-base)>=0.005);
-     put('[data-window-adjusted]',allocationFmt(adjusted)+' kWh',Math.abs(adjusted-blackCurrent)>=0.005);
+     put('[data-window-consumption]',allocationFmt(raw),true);
+     put('[data-window-adjusted]',allocationFmt(adjusted)+' kWh',true);
      const blackKwh=Number(row.querySelector('[data-final-kwh]')?.value),blackPct=Number(row.querySelector('[data-final-percent]')?.value),blackSim=Number(row.dataset.simulatedKwh);
-     put('[data-window-final-kwh]',allocationFmt(v.allocatedKwh)+' kWh',!Number.isFinite(blackKwh)||Math.abs(Number(v.allocatedKwh)-blackKwh)>=0.005);
-     put('[data-window-final-percent]',(Math.abs(Number(v.percent||0)-1.9)<1e-6?'1,9':String(Math.round(Number(v.percent||0))))+' %',!Number.isFinite(blackPct)||Math.abs(Number(v.percent)-blackPct)>=0.05);
-     put('[data-window-simulated-kwh]',allocationFmt(v.simulatedKwh)+' kWh',!Number.isFinite(blackSim)||Math.abs(Number(v.simulatedKwh)-blackSim)>=0.005);
+     put('[data-window-final-kwh]',allocationFmt(v.allocatedKwh)+' kWh',true);
+     put('[data-window-final-percent]',(Math.abs(Number(v.percent||0)-1.9)<1e-6?'1,9':String(Math.round(Number(v.percent||0))))+' %',true);
+     put('[data-window-simulated-kwh]',allocationFmt(v.simulatedKwh)+' kWh',true);
      windowAdjusted.push({row,adjusted});
     });
     const total=windowAdjusted.reduce((a,x)=>a+x.adjusted,0),shares=windowAdjusted.map(x=>total>0?x.adjusted/total:0),mean=shares.length?1/shares.length:0,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
