@@ -2295,7 +2295,12 @@ loadPeriods();
  function queueRefresh(){
   if(refreshQueued)return;
   refreshQueued=true;
-  requestAnimationFrame(()=>{refreshQueued=false;renderSummary()});
+  // Nejdřív nech doběhnout ostatní posluchače inputu (zejména přepočet modré varianty),
+  // potom znovu načti aktuální hodnoty a z nich sestav kandidáty i návrhy.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   refreshQueued=false;
+   renderSummary();
+  }));
  }
  root.addEventListener('input',event=>{
   if(event.target.matches('[data-priority-value],[data-window-adjusted],[data-priority-override]'))queueRefresh();
