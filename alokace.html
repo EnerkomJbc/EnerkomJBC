@@ -2039,7 +2039,7 @@ loadPeriods();
 #proposalTables .allocation-calc-table .priority-adjust-stack{
   display:grid!important;
   grid-template-columns:max-content max-content!important;
-  grid-template-rows:16.5px 16.5px!important;
+  grid-template-rows:19.5px 19.5px!important;
   align-items:center!important;
   justify-content:center!important;
   column-gap:5px!important;
@@ -2061,11 +2061,11 @@ loadPeriods();
   width:7.2ch!important;
   min-width:0!important;
   max-width:7.2ch!important;
-  height:16.5px!important;
-  min-height:16.5px!important;
-  max-height:16.5px!important;
+  height:19.5px!important;
+  min-height:19.5px!important;
+  max-height:19.5px!important;
   margin:0 auto!important;
-  padding:2px 3px!important;
+  padding:0 3px!important;
   border-radius:4px!important;
   font:600 14.3px/1 'Segoe UI',Arial,sans-serif!important;
   font-variant-numeric:tabular-nums!important;
@@ -2126,7 +2126,7 @@ loadPeriods();
 }
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-black,
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
-  font:600 15.4px/1.05 'Segoe UI',Arial,sans-serif!important;
+  font:600 14.3px/1.12 'Segoe UI',Arial,sans-serif!important;
 }
 #proposalTables .allocation-calc-table [hidden]{display:none!important}
 
@@ -2156,9 +2156,7 @@ loadPeriods();
 #proposalTables .allocation-calc-table tfoot .allocation-total-center{text-align:center!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-cell{vertical-align:middle!important}
 #proposalTables .allocation-calc-table tfoot .allocation-compare-blue[hidden]{display:none!important}
-#proposalTables .allocation-calc-table tfoot [data-window-adjusted-percent-total],
-#proposalTables .allocation-calc-table tfoot [data-window-approx-total],
-#proposalTables .allocation-calc-table tfoot [data-window-final-percent-total]{display:block!important;white-space:nowrap!important}
+/* Viditelnost modrých součtů řídí JavaScript přes hidden; CSS ji nesmí přepisovat. */
 </style>
 
 </body></html>
