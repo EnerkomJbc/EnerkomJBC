@@ -1464,6 +1464,11 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     const total=windowAdjusted.reduce((a,x)=>a+x.adjusted,0),shares=windowAdjusted.map(x=>total>0?x.adjusted/total:0),mean=shares.length?1/shares.length:0,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
     if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
     windowAdjusted.forEach((x,i)=>{const pct=approx[i]*100,black=numVal(x.row.querySelector('[data-approx-percent]')?.textContent);const el=x.row.querySelector('[data-window-approx]');el.textContent=allocationFmt(pct)+' %';el.hidden=Math.abs(pct-black)<0.005});
+    const blueFinalKwhTotal=rows.reduce((s,row)=>s+numVal(row.querySelector('[data-window-final-kwh]')?.value),0),blueFinalPercentTotal=rows.reduce((s,row)=>s+numVal(row.querySelector('[data-window-final-percent]')?.value),0);
+    const blueKwhTotalEl=group.querySelector('[data-window-final-total]'),bluePercentTotalEl=group.querySelector('[data-window-final-percent-total]');
+    if(blueKwhTotalEl){blueKwhTotalEl.textContent=allocationFmt(blueFinalKwhTotal)+' kWh';blueKwhTotalEl.hidden=false}
+    if(bluePercentTotalEl){bluePercentTotalEl.textContent=allocationFmt(blueFinalPercentTotal)+' %';bluePercentTotalEl.hidden=false}
+
    });
   }
   if(!expected||matched!==expected){
