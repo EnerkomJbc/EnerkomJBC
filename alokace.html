@@ -1547,7 +1547,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    });
    factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
    const payload={currentConfig:runConfig,windowedConfig,targetMonth,history,consumerAdjustments};
-   updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · samostatný výpočet černé a modré varianty · minimum vazby 1,9 %.');
+   updateAllocationProgress(18,'Spouštím hodinový model OPT-2.04','Pět prioritních iterací EDC · samostatný výpočet černé a modré varianty · minimum vazby 1,9 %.');
    startAllocationElapsed();
    allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.1.js?v=66-opt204');
    allocationProgressWorker.onmessage=async event=>{
