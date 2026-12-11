@@ -1666,6 +1666,7 @@ async function loadHourlyYearData(){
    const prod=hourlyParseFile(prodRes),share=hourlyParseFile(shareRes);
    const pHeaders=Object.keys(prod[0]),sHeaders=Object.keys(share[0]);
    const sourceOut=pHeaders.filter(h=>/^OUT-\d{18}-D$/i.test(h));
+   const sourceAllocationIn=pHeaders.filter(h=>/^IN-\d{18}-D$/i.test(h));
    const consumerIn=pHeaders.filter(h=>/^IN-\d{18}-O$/i.test(h));
    sourceOut.forEach(h=>{const id=h.match(/^OUT-(\d{18})-D$/i)[1];if(!hourlySourceIds.includes(id))hourlySourceIds.push(id)});
    consumerIn.forEach(h=>{const id=h.match(/^IN-(\d{18})-O$/i)[1];if(!hourlyConsumerIds.includes(id))hourlyConsumerIds.push(id)});
@@ -1675,10 +1676,10 @@ async function loadHourlyYearData(){
    share.forEach(r=>{const key=String(r.Datum||'')+'|'+String(r.Hodina??'');const byPair={};pairs.forEach(col=>byPair[col]=hourlyNum(r[col]));shareMap.set(key,byPair)});
    return prod.map(r=>{
     const parts=hourlyDateParts(r.Datum);if(!parts)return null;
-    const productionBySource={},consumptionByConsumer={};sourceOut.forEach(col=>{const id=col.match(/^OUT-(\d{18})-D$/i)[1];productionBySource[id]=hourlyNum(r[col])});consumerIn.forEach(col=>{const id=col.match(/^IN-(\d{18})-O$/i)[1];consumptionByConsumer[id]=Math.abs(hourlyNum(r[col]))});
+    const productionBySource={},productionForAllocation={},consumptionByConsumer={},allocationConsumptionByConsumer={};sourceOut.forEach(col=>{const id=col.match(/^OUT-(\d{18})-D$/i)[1];productionBySource[id]=hourlyNum(r[col])});sourceAllocationIn.forEach(col=>{const id=col.match(/^IN-(\d{18})-D$/i)[1];productionForAllocation[id]=Math.max(0,hourlyNum(r[col]))});consumerIn.forEach(col=>{const id=col.match(/^IN-(\d{18})-O$/i)[1],value=hourlyNum(r[col]);consumptionByConsumer[id]=Math.abs(value);allocationConsumptionByConsumer[id]=Math.max(0,-value)});
     const sourceValues=Object.values(productionBySource),production=sourceValues.reduce((a,b)=>a+b,0),consumption=Object.values(consumptionByConsumer).reduce((a,b)=>a+b,0),anyFve=sourceValues.some(v=>v>0.05);
     const key=String(r.Datum||'')+'|'+String(r.Hodina??'');const sharingByPair=shareMap.get(key)||{};
-    return{month,parts,hour:Math.max(0,Math.min(23,Math.floor(hourlyNum(r.Hodina)))),production,consumption,sharing:Object.values(sharingByPair).reduce((a,b)=>a+b,0),productionBySource,consumptionByConsumer,sharingByPair,anyFve};
+    return{month,parts,hour:Math.max(0,Math.min(23,Math.floor(hourlyNum(r.Hodina)))),production,consumption,sharing:Object.values(sharingByPair).reduce((a,b)=>a+b,0),productionBySource,productionForAllocation,consumptionByConsumer,allocationConsumptionByConsumer,sharingByPair,anyFve};
    }).filter(Boolean);
   })]);
   const lines=nameMapRes.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
@@ -1872,7 +1873,7 @@ function updateAllocationWindowPreview(){
    let raw=0;
    monthWeights.forEach(period=>{
     let total=0;
-    period.rows.forEach(hour=>{if((hour.productionBySource[source]||0)>=0.08)total+=hour.consumptionByConsumer[ean]||0});
+    period.rows.forEach(hour=>{const production=hour.productionForAllocation?.[source]??hour.productionBySource[source]??0,consumption=hour.allocationConsumptionByConsumer?.[ean]??hour.consumptionByConsumer[ean]??0;if(production>=0.08)total+=consumption});
     raw+=period.weight*targetDays/Math.max(1,period.days)*total;
    });
    const adjusted=raw*factor;row.dataset.windowConsumptionRaw=String(raw);adjustedValues.push(adjusted);
