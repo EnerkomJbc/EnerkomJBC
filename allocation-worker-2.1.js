@@ -31,7 +31,7 @@ function parseProfile(item,model,adjustments){
  return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,actualConsumer,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length,keys};
 }
 function buildModel(config){
- const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),name:x.name||"",sourceName:x.sourceName||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
+ const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),originalPercent:Math.max(0,num(x.originalPercent??x.percent)),name:x.name||"",sourceName:x.sourceName||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
  const sources=[...new Set(links.map(x=>x.source))].sort(),consumers=[...new Set(links.map(x=>x.consumer))].sort(),si=new Map(sources.map((x,i)=>[x,i])),ci=new Map(consumers.map((x,i)=>[x,i]));
  links.forEach(l=>{l.si=si.get(l.source);l.ci=ci.get(l.consumer)});
  const bySource=sources.map(()=>[]),byConsumer=consumers.map(()=>[]);links.forEach((l,i)=>{bySource[l.si].push(i);byConsumer[l.ci].push(i)});
@@ -137,7 +137,7 @@ function evaluate(model,profiles,pct,targetDays,collect,windowed=false){
  return {score,pairTotals:all,sourceProduction:production};
 }
 async function runSingle(payload,windowed=false){
- const model=buildModel(payload.currentConfig||[]);if(!model.links.length)throw Error("Aktuální sestava neobsahuje platné vazby.");
+ const model=buildModel((windowed&&payload.windowedConfig)||payload.currentConfig||[]);if(!model.links.length)throw Error("Aktuální sestava neobsahuje platné vazby.");
  const adjustments=payload.consumerAdjustments||{};
  const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.0 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
@@ -203,7 +203,7 @@ async function runSingle(payload,windowed=false){
   roundHistory.push({round,beforeKwh:roundStart,afterKwh:currentEval.score,gainKwh:currentEval.score-roundStart,moves:moves-roundMovesStart,totalMoves:moves,evaluations});
  }
  const finalPercents=roundFinalPercents(model,current),final=evaluate(model,profiles,finalPercents,periodDays(payload.targetMonth),true,windowed),windowConsumption=new Float64Array(model.links.length);if(windowed){for(const p of profiles){const factor=p.weight*periodDays(payload.targetMonth)/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)windowConsumption[i]+=p.C[t*model.consumers.length+l.ci]*factor}}}const values=model.links.map((l,i)=>({
-  source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],originalPercent:l.percent,continuousPercent:current[i],percent:finalPercents[i],
+  source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],initialPercent:l.percent,originalPercent:l.originalPercent,continuousPercent:current[i],percent:finalPercents[i],
   simulatedKwh:final.pairTotals[i],windowConsumptionKwh:windowed?windowConsumption[i]:null,baselineSimulatedKwh:initial.pairTotals[i],deltaKwh:final.pairTotals[i]-initial.pairTotals[i],
   allocatedKwh:final.sourceProduction[l.si]*finalPercents[i]/100,historicalCoefficient:coefficient[i],historicalCoefficientEstimated:coefficientEstimated[i]
  }));
