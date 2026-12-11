@@ -1965,11 +1965,11 @@ loadPeriods();
   if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
   rows.forEach((row,i)=>{const el=row.querySelector('[data-window-adjusted-percent]');if(el){el.textContent=(total>0?fmt(shares[i]*100):'0,00')+' %';el.hidden=false}row.dataset.windowApproxPercent=String(approx[i]*100);const ap=row.querySelector('[data-window-approx]');if(ap){ap.textContent=fmt(approx[i]*100)+' %';ap.hidden=false}});
   const blueTotal=group.querySelector('[data-window-adjusted-total]');
-  if(blueTotal)blueTotal.textContent=fmt(total)+' kWh';
+  if(blueTotal){blueTotal.textContent=fmt(total)+' kWh';blueTotal.hidden=false}
   const blueConsumptionTotal=group.querySelector('[data-window-consumption-total]');
   if(blueConsumptionTotal){const rawTotal=rows.reduce((sum,row)=>sum+n(row.querySelector('[data-window-consumption]')?.textContent),0);blueConsumptionTotal.textContent=fmt(rawTotal)+' kWh';blueConsumptionTotal.hidden=false}
   const approxTotal=group.querySelector('[data-window-approx-total]');if(approxTotal){approxTotal.textContent=fmt(approx.reduce((s,v)=>s+v*100,0))+' %';approxTotal.hidden=false}
-  const bluePct=group.querySelector('[data-window-adjusted-percent-total]');if(bluePct)bluePct.textContent=total>0?fmt(shares.reduce((s,v)=>s+v*100,0))+' %':'−';
+  const bluePct=group.querySelector('[data-window-adjusted-percent-total]');if(bluePct){bluePct.textContent=total>0?fmt(shares.reduce((s,v)=>s+v*100,0))+' %':'−';bluePct.hidden=false}
  }
  function updateBlueFinal(group,edited){
   const rows=[...group.querySelectorAll('[data-allocation-row]')];
@@ -2133,7 +2133,10 @@ loadPeriods();
 #proposalTables .allocation-calc-table tfoot .allocation-total-black{color:#1f2937!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-blue{color:#2563eb!important;margin-top:2px!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-center{text-align:center!important}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td:nth-child(10),
+#proposalTables .allocation-calc-table thead tr:nth-child(2)>th:nth-child(9),
 #proposalTables .allocation-calc-table tfoot td:nth-child(10){text-align:center!important}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td:nth-child(10) input{text-align:center!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-cell{vertical-align:middle!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-blue .priority-total-separator{color:#2563eb!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-blue .allocation-compare-blue{
