@@ -1390,6 +1390,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
   return response.text();
  };
+ const updateFinalPercentTitle=field=>{const baseline=Number(field.dataset.originalPercent||0),configured=Number(field.dataset.configuredPercent||baseline),note=Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'';field.title='Výchozí výpočet před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+note+' · Minimum: 1,9 % · Finální návrh: '+field.value+' %'};
  const applyAllocationResult=(result,windowedResult=null)=>{
   const values=Array.isArray(result.values)?result.values:[];
   const canonical=canonicalEAN;
@@ -1577,7 +1578,6 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  $('proposalTables').addEventListener('click',e=>{const btn=e.target.closest('#allocationFullWidth');if(!btn)return;const wide=document.body.classList.toggle('allocation-page-wide');btn.setAttribute('aria-pressed',String(wide));btn.textContent=wide?'↙ Vrátit běžnou šířku':'⛶ Roztáhnout tabulku na celou šířku stránky'});
  $('proposalTables').oninput=e=>{
   const t=e.target,group=t.closest('[data-allocation-group]');if(!group)return;
-  const updateFinalPercentTitle=field=>{const baseline=Number(field.dataset.originalPercent||0),configured=Number(field.dataset.configuredPercent||baseline),note=Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'';field.title='Výchozí výpočet před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+note+' · Minimum: 1,9 % · Finální návrh: '+field.value+' %'};
   if(t.matches('[data-priority-override]')){const entered=Math.round(numVal(t.value));t.value=String(Math.min(5,Math.max(1,entered||1)));const rate=Math.min(50,Math.max(0,numVal($('allocationPriorityRate')?.value??10)))/100;const base=numVal(t.closest('[data-allocation-row]').children[5].textContent);const adjusted=t.closest('[data-allocation-row]').querySelector('[data-priority-value]');if(!adjusted.disabled){adjusted.value=(base*Math.pow(1-rate,Math.max(0,Math.round(numVal(t.value))-1))).toFixed(2);adjusted.dataset.priorityDefault=adjusted.value;adjusted.dataset.manualEdited='';}recalcAllocationGroup(group,!allocationOptimized);updateAllocationWindowPreview();return}
   if(t.matches('[data-priority-value]')){t.dataset.manualEdited='1';recalcAllocationGroup(group,!allocationOptimized);return}
   if(t.matches('[data-final-percent]')){const total=numVal(t.dataset.total),row=t.closest('[data-allocation-row]'),raw=numVal(t.value),pct=Math.abs(raw-1.9)<1e-6?1.9:Math.max(2,Math.round(raw));t.value=String(pct);row.querySelector('[data-final-kwh]').value=(total*pct/100).toFixed(2);updateFinalPercentTitle(t);t.dataset.edited='1'}
