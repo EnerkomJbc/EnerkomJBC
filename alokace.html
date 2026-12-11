@@ -1453,6 +1453,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
      const blackKwh=Number(row.querySelector('[data-final-kwh]')?.value),blackPct=Number(row.querySelector('[data-final-percent]')?.value),blackSim=Number(row.dataset.simulatedKwh);
      put('[data-window-final-kwh]',allocationFmt(v.allocatedKwh)+' kWh',true);
      put('[data-window-final-percent]',(Math.abs(Number(v.percent||0)-1.9)<1e-6?'1,9':String(Math.round(Number(v.percent||0))))+' %',true);
+     const bluePct=row.querySelector('[data-window-final-percent]');if(bluePct)bluePct.title='Modrá varianta – výchozí aproximace: '+Number(v.initialPercent??v.currentPercent??0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' % · Minimum: 1,9 % · Finální návrh: '+(Math.abs(Number(v.percent||0)-1.9)<1e-6?'1,9':String(Math.round(Number(v.percent||0))))+' %';
      put('[data-window-simulated-kwh]',allocationFmt(v.simulatedKwh)+' kWh',true);
      windowAdjusted.push({row,adjusted});
     });
