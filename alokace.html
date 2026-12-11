@@ -1390,7 +1390,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
   return response.text();
  };
- const updateFinalPercentTitle=field=>{const baseline=Number(field.dataset.originalPercent||0),configured=Number(field.dataset.configuredPercent||baseline),note=Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'';field.title='Výchozí výpočet před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+note+' · Minimum: 1,9 % · Finální návrh: '+field.value+' %'};
+ const updateFinalPercentTitle=field=>{const baseline=Number(field.dataset.originalPercent||0),adjustedStart=Number(field.dataset.adjustedStartPercent??baseline),configured=Number(field.dataset.configuredPercent??baseline),notes=(Math.abs(adjustedStart-baseline)>0.0001?' · Po uplatnění minima a limitu: '+adjustedStart.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'')+(Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'');field.title='Výchozí aproximace před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+notes+' · Minimum: 1,9 % · Finální návrh: '+field.value+' %'};
  const applyAllocationResult=(result,windowedResult=null)=>{
   const values=Array.isArray(result.values)?result.values:[];
   const canonical=canonicalEAN;
@@ -1424,7 +1424,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     const pct=Number(v.percent);
     const allocated=Number.isFinite(Number(v.allocatedKwh))?Number(v.allocatedKwh):(sourceProduction*pct/100);
     k.value=allocated.toFixed(2);p.value=Math.abs(pct-1.9)<1e-6?'1.9':String(Math.round(pct));
-    const baseline=Number(v.currentPercent??v.originalPercent??0),configured=Number(v.originalPercent??baseline);p.dataset.originalPercent=String(baseline);p.dataset.configuredPercent=String(configured);updateFinalPercentTitle(p);
+    const baseline=Number(v.initialPercent??v.currentPercent??v.originalPercent??0),adjustedStart=Number(v.currentPercent??baseline),configured=Number(v.originalPercent??baseline);p.dataset.originalPercent=String(baseline);p.dataset.configuredPercent=String(configured);p.dataset.adjustedStartPercent=String(adjustedStart);updateFinalPercentTitle(p);
     k.disabled=false;p.disabled=false;
     k.dataset.total=String(sourceProduction);p.dataset.total=String(sourceProduction);
     k.dataset.edited='';p.dataset.edited='';
@@ -1497,6 +1497,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   button.disabled=true;button.textContent='⏳ Probíhá optimalizace…';openAllocationProgress();
   try{
    const targetMonth=getAllocationTargetMonth();
+   await loadHourlyYearData();updateAllocationWindowPreview();
    const pendingReportNumber=await nextAllocationReportNumber();
    updateAllocationProgress(2,'Připravuje se přepočet č. '+String(pendingReportNumber).padStart(3,'0'),'Pořadové číslo se uloží až po úspěšném dokončení výpočtu a zápisu historie. Při nedokončeném běhu se nespotřebuje.');
    const [year,month]=allocationCurrentPeriod.split('-').map(Number);
