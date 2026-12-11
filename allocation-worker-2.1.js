@@ -203,7 +203,7 @@ async function runSingle(payload,windowed=false){
   roundHistory.push({round,beforeKwh:roundStart,afterKwh:currentEval.score,gainKwh:currentEval.score-roundStart,moves:moves-roundMovesStart,totalMoves:moves,evaluations});
  }
  const finalPercents=roundFinalPercents(model,current),final=evaluate(model,profiles,finalPercents,periodDays(payload.targetMonth),true,windowed),windowConsumption=new Float64Array(model.links.length);if(windowed){for(const p of profiles){const factor=p.weight*periodDays(payload.targetMonth)/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)windowConsumption[i]+=p.C[t*model.consumers.length+l.ci]*factor}}}const values=model.links.map((l,i)=>({
-  source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:l.percent,originalPercent:l.percent,continuousPercent:current[i],percent:finalPercents[i],
+  source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],originalPercent:l.percent,continuousPercent:current[i],percent:finalPercents[i],
   simulatedKwh:final.pairTotals[i],windowConsumptionKwh:windowed?windowConsumption[i]:null,baselineSimulatedKwh:initial.pairTotals[i],deltaKwh:final.pairTotals[i]-initial.pairTotals[i],
   allocatedKwh:final.sourceProduction[l.si]*finalPercents[i]/100,historicalCoefficient:coefficient[i],historicalCoefficientEstimated:coefficientEstimated[i]
  }));
