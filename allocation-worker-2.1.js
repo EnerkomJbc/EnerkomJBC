@@ -63,12 +63,16 @@ function prepareInitialPercents(model){
  return p;
 }
 function fitSourceLimit(ids,pct,preferredIndex=-1){
- let excess=ids.reduce((a,i)=>a+pct[i],0)-sourceMaxSum(ids,pct);
- if(excess<=1e-8)return true;
- const order=ids.filter(i=>i!==preferredIndex&&pct[i]>MIN_LINK_PERCENT+1e-8).sort((a,b)=>(pct[b]-MIN_LINK_PERCENT)-(pct[a]-MIN_LINK_PERCENT));
- if(preferredIndex>=0&&pct[preferredIndex]>MIN_LINK_PERCENT+1e-8)order.unshift(preferredIndex);
- for(const i of order){const take=Math.min(excess,pct[i]-MIN_LINK_PERCENT);pct[i]-=take;excess-=take;if(excess<=1e-8)return true}
- return false;
+ let guard=0;
+ while(guard++<ids.length+2){
+  const excess=ids.reduce((a,i)=>a+pct[i],0)-sourceMaxSum(ids,pct);
+  if(excess<=1e-8)return true;
+  const order=ids.filter(i=>pct[i]>MIN_LINK_PERCENT+1e-8).sort((a,b)=>(pct[b]-MIN_LINK_PERCENT)-(pct[a]-MIN_LINK_PERCENT));
+  if(preferredIndex>=0&&pct[preferredIndex]>MIN_LINK_PERCENT+1e-8){const at=order.indexOf(preferredIndex);if(at>=0)order.splice(at,1);order.unshift(preferredIndex)}
+  if(!order.length)return false;
+  const i=order[0],take=Math.min(excess,pct[i]-MIN_LINK_PERCENT);pct[i]-=take;
+ }
+ return ids.reduce((a,i)=>a+pct[i],0)<=sourceMaxSum(ids,pct)+1e-7;
 }
 function validSourceAllocation(ids,pct){
  return ids.every(i=>pct[i]>=MIN_LINK_PERCENT-1e-8)&&ids.reduce((a,i)=>a+pct[i],0)<=sourceMaxSum(ids,pct)+1e-7;
