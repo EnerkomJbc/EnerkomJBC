@@ -1451,7 +1451,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     rows.forEach(row=>{
      const ean=canonical(row.dataset.ean||''),v=windowByPair.get(source+'|'+ean);if(!v)return;
      const adjusted=Number(v.windowConsumptionKwh)||0,base=Number(row.dataset.baseConsumption),input=row.querySelector('[data-priority-value]'),blackDefault=Number(input?.dataset.priorityDefault),blackCurrent=Number(input?.value),factor=blackDefault>0?blackCurrent/blackDefault:1,previewRaw=Number(row.dataset.windowConsumptionRaw),raw=Number.isFinite(previewRaw)?previewRaw:(factor>0?adjusted/factor:adjusted);
-     const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){if(el.tagName==='INPUT'){el.value=String(value).replace(/\s*kWh$/,'').replace(',','.');el.disabled=!show}else el.textContent=value;el.hidden=!show}};
+     const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){if(el.tagName==='INPUT'){el.value=String(value).replace(/\s*(?:kWh|%)$/,'').replace(',','.');el.disabled=!show}else el.textContent=value;el.hidden=!show}};
      put('[data-window-consumption]',allocationFmt(raw),true);
      put('[data-window-adjusted]',allocationFmt(adjusted)+' kWh',true);
      const blackKwh=Number(row.querySelector('[data-final-kwh]')?.value),blackPct=Number(row.querySelector('[data-final-percent]')?.value),blackSim=Number(row.dataset.simulatedKwh);
@@ -1899,7 +1899,7 @@ function updateAllocationWindowPreview(){
     raw+=period.weight*targetDays/Math.max(1,period.days)*total;
    });
    const adjusted=raw*factor;row.dataset.windowConsumptionRaw=String(raw);adjustedValues.push(adjusted);
-   const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){if(el.tagName==='INPUT'){el.value=String(value).replace(/\s*kWh$/,'').replace(',','.');el.disabled=!show}else el.textContent=value;el.hidden=!show}};
+   const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){if(el.tagName==='INPUT'){el.value=String(value).replace(/\s*(?:kWh|%)$/,'').replace(',','.');el.disabled=!show}else el.textContent=value;el.hidden=!show}};
    const base=Number(row.dataset.baseConsumption);
    put('[data-window-consumption]',fmtPreview(raw),true);
    put('[data-window-adjusted]',fmtPreview(adjusted)+' kWh',true);
@@ -1909,6 +1909,7 @@ function updateAllocationWindowPreview(){
   const shares=adjustedValues.map(v=>v/total),mean=1/shares.length,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
   if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
   rows.forEach((row,i)=>{row.dataset.windowApproxPercent=String(approx[i]*100);const el=row.querySelector('[data-window-approx]');if(el){el.textContent=fmtPreview(approx[i]*100)+' %';el.hidden=false}});
+  rows[0]?.querySelector('[data-window-adjusted]')?.dispatchEvent(new Event('input',{bubbles:true}));
  });
 }
 function initHourlyYearGraph(){
