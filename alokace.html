@@ -1571,7 +1571,6 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
      failAllocationProgress(err);$('allocationRunStatus').textContent=err;button.disabled=false;button.textContent='↻ Přepočítat návrh alokací';return;
     }
     if(message.type==='done'){
-     stopAllocationElapsed();
      allocationProgressWorker.terminate();allocationProgressWorker=null;
      try{
       const result=message.result;applyAllocationResult(result,result.comparison&&result.comparison.windowed);
@@ -1581,6 +1580,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
       const nextHistory=[record,...allocationRemoteHistory];
       $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám přepočet č. '+String(reportNumber).padStart(3,'0')+', historii a čítač na GitHub…';
       await saveAllocationRepository(record,nextHistory,{lastReportNumber:reportNumber});
+      stopAllocationElapsed();
       result.reportNumber=reportNumber;
       renderAllocationDeadlineAlert();renderAllocationHistory();
       $('allocationRunStatus').textContent='OPT-2.04 přepočet č. '+String(reportNumber).padStart(3,'0')+' dokončen a uložen na GitHub: '+result.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh (černá) · změna '+(result.gainKwh>=0?'+':'')+result.gainKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh'+(result.comparison&&result.comparison.windowed?' · modrá varianta '+result.comparison.windowed.optimizedKwh.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' kWh':'')+'. Centrální historie aktualizována '+record.when+'.';
@@ -2041,7 +2041,7 @@ loadPeriods();
 #proposalTables .allocation-calc-table .priority-adjust-stack{
   display:grid!important;
   grid-template-columns:max-content max-content!important;
-  grid-template-rows:19.5px 19.5px!important;
+  grid-template-rows:14.6px 14.6px!important;
   align-items:center!important;
   justify-content:center!important;
   column-gap:5px!important;
@@ -2063,11 +2063,11 @@ loadPeriods();
   width:7.2ch!important;
   min-width:0!important;
   max-width:7.2ch!important;
-  height:19.5px!important;
-  min-height:19.5px!important;
-  max-height:19.5px!important;
+  height:14.6px!important;
+  min-height:14.6px!important;
+  max-height:14.6px!important;
   margin:0 auto!important;
-  padding:0 3px!important;
+  padding:0 2px!important;
   border-radius:4px!important;
   font:600 14.3px/1 'Segoe UI',Arial,sans-serif!important;
   font-variant-numeric:tabular-nums!important;
@@ -2152,11 +2152,18 @@ loadPeriods();
 #proposalTables .allocation-calc-table tfoot .allocation-total-cell>span,
 #proposalTables .allocation-calc-table tfoot .allocation-total-black,
 #proposalTables .allocation-calc-table tfoot .allocation-total-blue{
-  display:block!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  width:100%!important;
   min-height:0!important;
   line-height:1.12!important;
   white-space:nowrap!important;
 }
+#proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-black,
+#proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-blue{justify-content:space-between!important}
+#proposalTables .allocation-calc-table tfoot .allocation-total-cell>span{box-sizing:border-box!important;width:100%!important;text-align:center!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-black{color:#1f2937!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-blue{color:#2563eb!important;margin-top:1px!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-center{text-align:center!important}
