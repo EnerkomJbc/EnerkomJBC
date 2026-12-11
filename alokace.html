@@ -1124,6 +1124,7 @@ const ALLOCATION_GITHUB_TOKEN='';
 const ALLOCATION_WRITE_URL='https://script.google.com/macros/s/AKfycbyGO3gI00lIzlGjqXuvokGIJoQtIpfp2NH8Tbp_MBgcOzU6E5oHh18tbtO5lDhayQkt/exec';
 let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null,allocationSourceNames={};
 function $(id){return document.getElementById(id)}
+function fmtPercent(v){return Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:2})}
 async function loadAllocationJson(path,fallback){const r=await fetch(ALLOCATION_RAW_BASE+path+'?v='+Date.now(),{cache:'no-store'});if(r.status===404)return fallback;if(!r.ok)throw Error('Centrální soubor '+path+' se nepodařilo načíst (HTTP '+r.status+').');return r.json()}
 async function loadAllocationRepository(){
  const [current,history]=await Promise.all([loadAllocationJson(ALLOCATION_CURRENT_PATH,null),loadAllocationJson(ALLOCATION_HISTORY_PATH,[])]);
@@ -1470,7 +1471,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     const blueFinalKwhTotal=rows.reduce((s,row)=>s+numVal(row.querySelector('[data-window-final-kwh]')?.value),0),blueFinalPercentTotal=rows.reduce((s,row)=>s+numVal(row.querySelector('[data-window-final-percent]')?.value),0);
     const blueKwhTotalEl=group.querySelector('[data-window-final-total]'),bluePercentTotalEl=group.querySelector('[data-window-final-percent-total]');
     if(blueKwhTotalEl){blueKwhTotalEl.textContent=allocationFmt(blueFinalKwhTotal)+' kWh';blueKwhTotalEl.hidden=false}
-    if(bluePercentTotalEl){bluePercentTotalEl.textContent=fmtPercent(blueFinalPercentTotal)+' %';bluePercentTotalEl.hidden=false;bluePercentTotalEl.style.display='block'}
+    if(bluePercentTotalEl){bluePercentTotalEl.textContent=fmtPercent(blueFinalPercentTotal)+' %';bluePercentTotalEl.hidden=false}
 
    });
   }
@@ -1959,6 +1960,7 @@ loadPeriods();
  const root=document.getElementById('proposalTables');if(!root||root.dataset.blueEditBound==='1')return;root.dataset.blueEditBound='1';
  const n=v=>{const x=Number(String(v??'').trim().replace(',','.'));return Number.isFinite(x)?x:0};
  const fmt=v=>Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const fmtPercent=v=>Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:2});
  function updateBlueAdjusted(group){
   const rows=[...group.querySelectorAll('[data-allocation-row]')],fields=rows.map(r=>r.querySelector('[data-window-adjusted]'));
   const vals=fields.map(x=>x&&!x.disabled?Math.max(0,n(x.value)):null);
@@ -1970,8 +1972,8 @@ loadPeriods();
   if(blueTotal){blueTotal.textContent=fmt(total)+' kWh';blueTotal.hidden=false}
   const blueConsumptionTotal=group.querySelector('[data-window-consumption-total]');
   if(blueConsumptionTotal){const rawTotal=rows.reduce((sum,row)=>sum+n(row.querySelector('[data-window-consumption]')?.textContent),0);blueConsumptionTotal.textContent=fmt(rawTotal)+' kWh';blueConsumptionTotal.hidden=false}
-  const approxTotal=group.querySelector('[data-window-approx-total]');if(approxTotal){const approxSum=approx.reduce((s,v)=>s+v*100,0);approxTotal.textContent=fmtPercent(approxSum)+' %';approxTotal.hidden=false;approxTotal.style.display='block'}
-  const bluePct=group.querySelector('[data-window-adjusted-percent-total]');if(bluePct){bluePct.textContent=total>0?fmtPercent(shares.reduce((s,v)=>s+v*100,0))+' %':'−';bluePct.hidden=false;bluePct.style.display='block'}
+  const approxTotal=group.querySelector('[data-window-approx-total]');if(approxTotal){const approxSum=approx.reduce((s,v)=>s+v*100,0);approxTotal.textContent=fmtPercent(approxSum)+' %';approxTotal.hidden=false}
+  const bluePct=group.querySelector('[data-window-adjusted-percent-total]');if(bluePct){bluePct.textContent=total>0?fmtPercent(shares.reduce((s,v)=>s+v*100,0))+' %':'−';bluePct.hidden=false}
  }
  function updateBlueFinal(group,edited){
   const rows=[...group.querySelectorAll('[data-allocation-row]')];
@@ -1985,7 +1987,7 @@ loadPeriods();
   const totalKwh=rows.reduce((s,r)=>s+n(r.querySelector('[data-window-final-kwh]')?.value),0);
   const totalPct=rows.reduce((s,r)=>s+n(r.querySelector('[data-window-final-percent]')?.value),0);
   const ksum=group.querySelector('[data-window-final-total]'),psum=group.querySelector('[data-window-final-percent-total]');
-  if(ksum)ksum.textContent=fmt(totalKwh)+' kWh';if(psum){psum.textContent=fmt(totalPct)+' %';psum.hidden=false;psum.style.display='block'}
+  if(ksum)ksum.textContent=fmt(totalKwh)+' kWh';if(psum){psum.textContent=fmt(totalPct)+' %';psum.hidden=false}
  }
  root.addEventListener('input',e=>{
   const t=e.target,group=t.closest('[data-allocation-group]');if(!group)return;
@@ -2100,7 +2102,9 @@ loadPeriods();
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input+input{margin-top:0!important}
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td:nth-child(10),
 #proposalTables .allocation-calc-table thead tr:nth-child(2)>th:nth-child(9),
-#proposalTables .allocation-calc-table tfoot td:nth-child(10){text-align:center!important}
+#proposalTables .allocation-calc-table tfoot td:nth-child(9),
+#proposalTables .allocation-calc-table tfoot td:nth-child(10),
+#proposalTables .allocation-calc-table tfoot td:nth-child(11){text-align:center!important}
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td:nth-child(10) input{
   margin-left:auto!important;margin-right:auto!important;text-align:center!important;
 }
@@ -2128,7 +2132,9 @@ loadPeriods();
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
   font:600 14.3px/1.12 'Segoe UI',Arial,sans-serif!important;
 }
-#proposalTables .allocation-calc-table [hidden]{display:none!important}
+#proposalTables .allocation-calc-table [hidden],
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue[hidden],
+#proposalTables .allocation-calc-table tfoot .allocation-total-cell>span[hidden]{display:none!important}
 
 /* Součtový řádek – samostatné řádky pro černou a modrou variantu. */
 #proposalTables .allocation-calc-table tfoot tr.alokace-detail-total{height:auto!important}
