@@ -1848,6 +1848,7 @@ function showHourlyHelp(mode){
 function closeHourlyHelp(){const modal=$('hourlyHelpModal');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}}
 function updateAllocationWindowPreview(){
  if(!hourlyLoaded||!hourlyRows.length)return;
+ const fmtPreview=v=>Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
  const target=typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'2027-01';
  const [ty,tm]=String(target).split('-').map(Number),targetDays=new Date(ty,tm,0).getDate();
  const byMonth=new Map();
@@ -1875,14 +1876,14 @@ function updateAllocationWindowPreview(){
    const adjusted=raw*factor;adjustedValues.push(adjusted);
    const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){el.textContent=value;el.hidden=!show}};
    const base=Number(row.dataset.baseConsumption);
-   put('[data-window-consumption]',allocationFmt(raw),!Number.isFinite(base)||Math.abs(raw-base)>=0.005);
-   put('[data-window-adjusted]',allocationFmt(adjusted)+' kWh',Math.abs(adjusted-blackCurrent)>=0.005);
+   put('[data-window-consumption]',fmtPreview(raw),true);
+   put('[data-window-adjusted]',fmtPreview(adjusted)+' kWh',true);
   });
   const total=adjustedValues.reduce((a,b)=>a+b,0);
   if(total<=0)return;
   const shares=adjustedValues.map(v=>v/total),mean=1/shares.length,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
   if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
-  rows.forEach((row,i)=>{const el=row.querySelector('[data-window-approx]');if(el){el.textContent=allocationFmt(approx[i]*100)+' %';el.hidden=false}});
+  rows.forEach((row,i)=>{const el=row.querySelector('[data-window-approx]');if(el){el.textContent=fmtPreview(approx[i]*100)+' %';el.hidden=false}});
  });
 }
 function initHourlyYearGraph(){
