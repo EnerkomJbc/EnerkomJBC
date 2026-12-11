@@ -1027,36 +1027,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 
 </style>
 <style id="allocation-compact-editable-fix">.allocation-calc-table th,.allocation-calc-table td{padding:2px 3px!important;line-height:1.05!important}.allocation-calc-table td:first-child{line-height:1.08!important}.allocation-calc-table .allocation-edit{padding:2px 3px!important;min-height:22px!important;height:22px!important;font-size:12px!important}.allocation-calc-table .allocation-compare-blue{display:block;box-sizing:border-box;width:100%;margin-top:2px;padding:2px 3px!important;min-height:22px!important;height:22px!important;font-size:12px!important}.allocation-calc-table .allocation-blue-share{height:auto!important;min-height:0!important;border:0!important;background:transparent!important;color:#2563eb;text-align:right;font-weight:700}.allocation-calc-table .priority-adjust-cell{display:block!important}.allocation-calc-table .priority-adjust-cell>.priority-edit{display:inline-block;width:calc(100% - 1px)}.allocation-calc-table .priority-share-inline{display:block;text-align:right;font-size:11px}.allocation-calc-table .allocation-blue-adjusted{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}.allocation-calc-table .allocation-blue-final-kwh,.allocation-calc-table .allocation-blue-final-percent{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}@media(max-width:900px){.allocation-calc-table th,.allocation-calc-table td{padding:2px!important}.allocation-calc-table .allocation-edit{font-size:11px!important;min-height:20px!important;height:20px!important}}
-/* Verze 67 – sjednocení černé a modré priority, úzká editovatelná pole */
-.allocation-calc-table .priority-edit{box-sizing:border-box!important;flex:0 0 68px!important;width:68px!important;max-width:68px!important;min-width:0!important;height:32px!important;padding:3px 4px!important;font:600 16px/1.1 'Segoe UI',Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}
-.allocation-calc-table .priority-adjust-cell{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;white-space:nowrap!important}
-.allocation-calc-table .priority-share-inline,.allocation-calc-table .allocation-blue-share{display:inline!important;flex:0 0 auto!important;margin:0!important;padding:0!important;border:0!important;font:600 15px/1.1 'Segoe UI',Arial,sans-serif!important;white-space:nowrap!important}
-.allocation-calc-table .allocation-blue-share{color:#2563eb!important}
-.allocation-calc-table .allocation-compare-blue{font:600 16px/1.1 'Segoe UI',Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}
-.allocation-calc-table .allocation-blue-adjusted{display:block!important;flex:0 0 68px!important;width:68px!important;max-width:68px!important;min-width:0!important;height:32px!important;padding:3px 4px!important;color:#2563eb!important}
-.allocation-calc-table [data-window-approx-total]{display:inline!important;margin-left:5px!important;padding:0!important;border:0!important;font-size:15px!important;white-space:nowrap!important}
-@media(max-width:1100px){
- .allocation-calc-table .priority-edit,.allocation-calc-table .allocation-blue-adjusted{flex-basis:60px!important;width:60px!important;max-width:60px!important;font-size:14px!important}
- .allocation-calc-table .priority-share-inline,.allocation-calc-table .allocation-blue-share{font-size:13px!important}
-}
-
-/* Verze 67 – finální kompaktní zobrazení obou variant v jedné řádce */
-.allocation-calc-table .priority-adjust-cell{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;white-space:nowrap!important}
-.allocation-calc-table .priority-edit,.allocation-calc-table .allocation-blue-adjusted{box-sizing:border-box!important;flex:0 0 54px!important;width:54px!important;max-width:54px!important;min-width:0!important;height:32px!important;padding:3px 3px!important;font:600 18px/1.1 'Segoe UI',Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}
-.allocation-calc-table .priority-share-inline,.allocation-calc-table .allocation-blue-share{display:inline!important;flex:0 0 auto!important;margin:0 3px 0 0!important;padding:0!important;border:0!important;background:transparent!important;font:600 17px/1.1 'Segoe UI',Arial,sans-serif!important;white-space:nowrap!important;vertical-align:middle!important}
-.allocation-calc-table .allocation-blue-share{color:#2563eb!important}
-.allocation-calc-table .allocation-compare-blue{display:inline!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0 0 0 5px!important;padding:0!important;border:0!important;border-top:0!important;background:transparent!important;font:600 17px/1.1 'Segoe UI',Arial,sans-serif!important;vertical-align:baseline!important;white-space:nowrap!important}
-.allocation-calc-table td.num .allocation-compare-blue{margin-left:5px!important}
-.allocation-calc-table .allocation-compare-blue[hidden],.allocation-calc-table .allocation-blue-share[hidden]{display:none!important}
-.allocation-calc-table .allocation-field-cell input{width:54px!important;max-width:54px!important;min-width:0!important;font-size:18px!important}
-.allocation-calc-table .final-kwh-edit,.allocation-calc-table .allocation-blue-final-kwh{width:54px!important;max-width:54px!important}
-.allocation-calc-table .final-percent-edit,.allocation-calc-table .allocation-blue-final-percent{width:46px!important;max-width:46px!important}
-.allocation-calc-table .num,.allocation-calc-table td>span:not(.allocation-compare-blue){font-size:18px!important;font-variant-numeric:tabular-nums!important}
-.allocation-calc-table tfoot .num,.allocation-calc-table tfoot span{font-size:17px!important}
-@media(max-width:1100px){
- .allocation-calc-table .priority-edit,.allocation-calc-table .allocation-blue-adjusted,.allocation-calc-table .allocation-field-cell input{flex-basis:48px!important;width:48px!important;max-width:48px!important;font-size:16px!important}
- .allocation-calc-table .priority-share-inline,.allocation-calc-table .allocation-blue-share,.allocation-calc-table .allocation-compare-blue,.allocation-calc-table .num{font-size:15px!important}
-}
 </style></head>
 <body>
 <script src="shared-layout.js?v=67-opt204-r1"></script>
@@ -1251,10 +1221,10 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   const adjustedBaseTotal=adjustedValues.reduce((a,v)=>a+(v===null?0:v),0);
   const detailRows=links.map((x,index)=>{
    const label=(x.name||'Odběrné místo'),adjusted=adjustedValues[index],share=adjusted===null||!adjustedBaseTotal?'':(adjusted/adjustedBaseTotal*100).toFixed(2);
-   return '<tr data-allocation-row data-ean="'+esc(x.ean)+'" data-base-consumption="'+(x.consumption===null?'':x.consumption)+'"><td >'+esc(label)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.shared===null?'−':fmt(x.shared))+'</td><td class="num"><span class="allocation-compare-black">'+(x.consumption===null?'−':fmt(x.consumption))+'</span><span class="allocation-compare-blue" data-window-consumption hidden></span></td><td class="allocation-priority-cell"><input class="allocation-edit allocation-priority-override" type="number" min="1" max="5" step="1" data-priority-override value="'+(Number.isFinite(numVal(x.priority))?Math.max(1,Math.round(numVal(x.priority))):1)+'" '+(x.consumption===null?'disabled':'')+' aria-label="Priorita použitá v návrhu pro '+esc(label)+'"></td><td class="priority-adjust-cell"><input class="allocation-edit priority-edit" type="number" min="0" step="0.01" data-priority-value data-priority-default="'+(adjusted===null?'':adjusted.toFixed(2))+'" value="'+(adjusted===null?'':adjusted.toFixed(2))+'" '+(adjusted===null?'disabled':'')+' aria-label="Upravená spotřeba po prioritě v kWh pro '+esc(label)+'"><span class="priority-share-inline"><span data-priority-percent>'+share+'</span> %</span><input class="allocation-edit priority-edit allocation-compare-blue allocation-blue-adjusted" type="number" min="0" step="0.01" data-window-adjusted disabled aria-label="Modrá upravená spotřeba v kWh"><span class="allocation-compare-blue allocation-blue-share" data-window-adjusted-percent hidden></span></td><td class="num"><span data-approx-percent>−</span><span class="allocation-compare-blue" data-window-approx hidden></span></td><td class="allocation-field-cell final-kwh-cell"><input class="allocation-edit final-kwh-edit" type="number" min="0" step="0.01" data-final-kwh disabled aria-label="Alokovaná výroba v kWh pro '+esc(label)+'"><input class="allocation-edit final-kwh-edit allocation-compare-blue allocation-blue-final-kwh" type="number" min="0" step="0.01" data-window-final-kwh disabled aria-label="Modrá alokovaná výroba v kWh"></td><td class="allocation-field-cell final-percent-cell"><input class="allocation-edit final-percent-edit" type="number" min="1.9" max="100" step="0.1" data-final-percent disabled aria-label="Návrh alokace v procentech pro '+esc(label)+'"><input class="allocation-edit final-percent-edit allocation-compare-blue allocation-blue-final-percent" type="number" min="1.9" max="100" step="1" data-window-final-percent disabled aria-label="Modrý návrh alokace v procentech"></td><td class="num"><span data-simulated-kwh>−</span><span class="allocation-compare-blue" data-window-simulated-kwh hidden></span></td></tr>';
+   return '<tr data-allocation-row data-ean="'+esc(x.ean)+'" data-base-consumption="'+(x.consumption===null?'':x.consumption)+'"><td >'+esc(label)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.shared===null?'−':fmt(x.shared))+'</td><td class="num"><span class="allocation-compare-black">'+(x.consumption===null?'−':fmt(x.consumption))+'</span><span class="allocation-compare-blue" data-window-consumption hidden></span></td><td class="allocation-priority-cell"><input class="allocation-edit allocation-priority-override" type="number" min="1" max="5" step="1" data-priority-override value="'+(Number.isFinite(numVal(x.priority))?Math.max(1,Math.round(numVal(x.priority))):1)+'" '+(x.consumption===null?'disabled':'')+' aria-label="Priorita použitá v návrhu pro '+esc(label)+'"></td><td class="priority-adjust-cell"><div class="priority-adjust-stack"><input class="allocation-edit priority-edit" type="number" min="0" step="0.01" data-priority-value data-priority-default="'+(adjusted===null?'':adjusted.toFixed(2))+'" value="'+(adjusted===null?'':adjusted.toFixed(2))+'" '+(adjusted===null?'disabled':'')+' aria-label="Upravená spotřeba po prioritě v kWh pro '+esc(label)+'"><span class="priority-share-inline"><span data-priority-percent>'+share+'</span> %</span><input class="allocation-edit priority-edit allocation-compare-blue allocation-blue-adjusted" type="number" min="0" step="0.01" data-window-adjusted disabled aria-label="Modrá upravená spotřeba v kWh"><span class="allocation-compare-blue allocation-blue-share" data-window-adjusted-percent hidden></span></div></td><td class="num"><span data-approx-percent>−</span><span class="allocation-compare-blue" data-window-approx hidden></span></td><td class="allocation-field-cell final-kwh-cell"><input class="allocation-edit final-kwh-edit" type="number" min="0" step="0.01" data-final-kwh disabled aria-label="Alokovaná výroba v kWh pro '+esc(label)+'"><input class="allocation-edit final-kwh-edit allocation-compare-blue allocation-blue-final-kwh" type="number" min="0" step="0.01" data-window-final-kwh disabled aria-label="Modrá alokovaná výroba v kWh"></td><td class="allocation-field-cell final-percent-cell"><input class="allocation-edit final-percent-edit" type="number" min="1.9" max="100" step="0.1" data-final-percent disabled aria-label="Návrh alokace v procentech pro '+esc(label)+'"><input class="allocation-edit final-percent-edit allocation-compare-blue allocation-blue-final-percent" type="number" min="1.9" max="100" step="1" data-window-final-percent disabled aria-label="Modrý návrh alokace v procentech"></td><td class="num"><span data-simulated-kwh>−</span><span class="allocation-compare-blue" data-window-simulated-kwh hidden></span></td></tr>';
   }).join('');
   const missing=links.filter(x=>x.consumption===null).length;
-  return '<tr class="alokace-source-row"><td>'+eanDisplay(source.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-proposal-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(source.name)+'</button></td><td class="num">'+links.length+'</td><td class="num">'+sumCell(setPctSum,' %')+'</td><td class="num">'+sumCell(actualPctSum,' %')+'</td><td class="num">'+(totalActual===null?'chybí '+missing+' spotřeb':fmt(totalActual)+' kWh')+'</td></tr><tr class="alokace-detail-row" data-proposal-detail="'+i+'" hidden><td colspan="6"><div class="alokace-detail-wrap"><div class="alokace-detail-title">Pracovní návrh pro tento zdroj · '+esc(source.name)+'</div><div class="allocation-calc-group" data-allocation-group data-source-ean="'+esc(source.ean)+'"><div class="allocation-table-wrap"><table class="alokace-detail-table allocation-calc-table"><colgroup><col class="col-place"><col class="col-priority"><col class="col-set"><col class="col-actual"><col class="col-shared"><col class="col-consumption"><col class="col-priority-edit"><col class="col-adjusted"><col class="col-approx"><col class="col-final-kwh"><col class="col-final-pct"><col class="col-simulated"></colgroup><thead><tr><th rowspan="2">Odběrné místo</th><th colspan="5" class="fixed-data-head">Výchozí data MARFY / EDC</th><th colspan="2">PRIORITA</th><th>APROXIMACE</th><th colspan="3">FINÁLNÍ NÁVRH</th></tr><tr><th class="fixed-data-head">Priorita</th><th class="fixed-data-head">Nastavené %</th><th class="fixed-data-head">Skutečné %</th><th class="fixed-data-head">Sdíleno (kWh)</th><th class="fixed-data-head">Spotřeba (kWh)</th><th>Priorita návrhu</th><th>Upravená spotřeba / podíl</th><th>Aproximace (%)</th><th>Alokace (kWh)</th><th>Alokace (%)</th><th>Simulace (kWh)</th></tr></thead><tbody>'+detailRows+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="4">Součet / kontrola</td><td class="num">'+sumCell(sharedSum)+'</td><td class="num">'+(totalActual===null?'−':fmt(totalActual))+'</td><td class="num" colspan="2"><span data-adjusted-total>−</span><span class="priority-total-separator"> · </span><span data-adjusted-percent-total>−</span><span class="allocation-compare-blue" data-window-adjusted-total hidden></span><span class="allocation-compare-blue" data-window-adjusted-percent-total hidden></span></td><td class="num"><span data-approx-total>100,00 %</span><span class="allocation-compare-blue" data-window-approx-total hidden></span></td><td class="num"><span data-final-total>−</span><span class="allocation-compare-blue" data-window-final-total hidden></span></td><td class="num"><span data-rounded-total>100 %</span><span class="allocation-compare-blue" data-window-final-percent-total hidden></span></td><td class="num"><span data-simulated-total>−</span></td></tr></tfoot></table></div><p class="allocation-edit-hint">Priorita návrhu je společná pro černou i modrou variantu. Upravenou spotřebu v kWh můžeš měnit samostatně v obou variantách; podíl v procentech a jeho součet se vždy přepočítají. Sloupec APROXIMACE ukazuje výchozí rozdělení podílů. Po automatickém přepočtu se vyplní finální návrh obou variant v kWh i procentech. Také obě finální varianty můžeš ručně upravit; jejich součty se průběžně aktualizují. Simulované sdílení zůstává výsledkem posledního automatického běhu a po ruční změně alokace se samo nepřepočítá. Výchozí data MARFY / EDC jsou zeleně odlišena a nelze je měnit. Úpravy se týkají pouze tohoto pracovního návrhu.</p></div></div></td></tr>';
+  return '<tr class="alokace-source-row"><td>'+eanDisplay(source.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-proposal-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(source.name)+'</button></td><td class="num">'+links.length+'</td><td class="num">'+sumCell(setPctSum,' %')+'</td><td class="num">'+sumCell(actualPctSum,' %')+'</td><td class="num">'+(totalActual===null?'chybí '+missing+' spotřeb':fmt(totalActual)+' kWh')+'</td></tr><tr class="alokace-detail-row" data-proposal-detail="'+i+'" hidden><td colspan="6"><div class="alokace-detail-wrap"><div class="alokace-detail-title">Pracovní návrh pro tento zdroj · '+esc(source.name)+'</div><div class="allocation-calc-group" data-allocation-group data-source-ean="'+esc(source.ean)+'"><div class="allocation-table-wrap"><table class="alokace-detail-table allocation-calc-table"><colgroup><col class="col-place"><col class="col-priority"><col class="col-set"><col class="col-actual"><col class="col-shared"><col class="col-consumption"><col class="col-priority-edit"><col class="col-adjusted"><col class="col-approx"><col class="col-final-kwh"><col class="col-final-pct"><col class="col-simulated"></colgroup><thead><tr><th rowspan="2">Odběrné místo</th><th colspan="5" class="fixed-data-head">Výchozí data MARFY / EDC</th><th colspan="2">PRIORITA</th><th>APROXIMACE</th><th colspan="3">FINÁLNÍ NÁVRH</th></tr><tr><th class="fixed-data-head">Priorita</th><th class="fixed-data-head">Nastavené %</th><th class="fixed-data-head">Skutečné %</th><th class="fixed-data-head">Sdíleno (kWh)</th><th class="fixed-data-head">Spotřeba (kWh)</th><th>Priorita návrhu</th><th>Upravená spotřeba / podíl</th><th>Aproximace (%)</th><th>Alokace (kWh)</th><th>Alokace (%)</th><th>Simulace (kWh)</th></tr></thead><tbody>'+detailRows+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="4">Součet / kontrola</td><td class="num">'+sumCell(sharedSum)+'</td><td class="num">'+(totalActual===null?'−':fmt(totalActual))+'</td><td class="allocation-total-cell" colspan="2"><div class="allocation-total-black"><span data-adjusted-total>−</span><span class="priority-total-separator"> · </span><span data-adjusted-percent-total>−</span></div><div class="allocation-total-blue"><span class="allocation-compare-blue" data-window-adjusted-total hidden></span><span class="allocation-compare-blue" data-window-adjusted-percent-total hidden></span></div></td><td class="num allocation-total-cell"><span data-approx-total>100,00 %</span><span class="allocation-compare-blue" data-window-approx-total hidden></span></td><td class="num allocation-total-cell"><span data-final-total>−</span><span class="allocation-compare-blue" data-window-final-total hidden></span></td><td class="num allocation-total-cell"><span data-rounded-total>100 %</span><span class="allocation-compare-blue" data-window-final-percent-total hidden></span></td><td class="num"><span data-simulated-total>−</span></td></tr></tfoot></table></div><p class="allocation-edit-hint">Priorita návrhu je společná pro černou i modrou variantu. Upravenou spotřebu v kWh můžeš měnit samostatně v obou variantách; podíl v procentech a jeho součet se vždy přepočítají. Sloupec APROXIMACE ukazuje výchozí rozdělení podílů. Po automatickém přepočtu se vyplní finální návrh obou variant v kWh i procentech. Také obě finální varianty můžeš ručně upravit; jejich součty se průběžně aktualizují. Simulované sdílení zůstává výsledkem posledního automatického běhu a po ruční změně alokace se samo nepřepočítá. Výchozí data MARFY / EDC jsou zeleně odlišena a nelze je měnit. Úpravy se týkají pouze tohoto pracovního návrhu.</p></div></div></td></tr>';
  }).join('');
  let proposalHtml='<section class="alokace-work-section"><h3>Pracovní výpočet – zdroj po zdroji</h3><p class="alokace-note">Odběrná místa jsou zkráceně označena názvem a posledními čtyřmi číslicemi EANo. Skutečná spotřeba se načítá z posledního odpovídajícího exportu EDC, priority a aktuální procenta ze sestavy MARFY. Každý zdroj se počítá samostatně, protože jedna spotřeba může být propojena s více výrobními zdroji.</p><div class="alokace-work-warning"><strong>Pracovní návrh – EDC se tímto nemění.</strong><p>Výsledky jsou podkladem ke kontrole a ručnímu odsouhlasení. Teprve schválené hodnoty může obsluha samostatně přepsat do EDC. Neúplný aktuální měsíc je pouze doplňující podklad; nesmí sám určovat alokace pro celý další měsíc.</p></div><div class="allocation-run-panel"><div class="allocation-run-actions"><button type="button" class="allocation-run-button" id="allocationRecalculate">↻ Přepočítat návrh alokací</button><button type="button" class="allocation-history-toggle" id="allocationHistoryToggle" aria-expanded="false" aria-controls="allocationRunHistory" hidden title="Zobrazit všechny přepočty">▾</button><span id="allocationPageDeadlineAlert" class="allocation-page-deadline-alert" role="status" aria-live="polite"></span></div><div id="allocationRunStatus" class="allocation-run-status" aria-live="polite">Návrh je připraven k přepočtu. Každé spuštění vytvoří samostatný záznam, předchozí běhy zůstanou v historii.</div><div id="allocationRunHistory" class="allocation-run-history" aria-live="polite"></div><p class="allocation-run-note">OPT-2.04 provede dva samostatné výpočty nad stejnými šesti hodinovými obdobími: černý s celou spotřebou a modrý s individuálními okny FVE (výroba konkrétního zdroje alespoň 0,08 kWh/h). Obě varianty samostatně projdou prioritami a třemi optimalizačními koly. Výsledek je pracovní návrh; do EDC se nic nezapisuje.</p></div><div class="allocation-mode-row"><strong>Analytické okno:</strong><button type="button" data-allocation-help="all"><span aria-hidden="true">∑</span> Celá spotřeba</button><button type="button" data-allocation-help="sun"><span class="sun-symbol" aria-hidden="true">☀</span> Solární okno</button><button type="button" data-allocation-help="fve"><span class="fve-panel-icon" aria-hidden="true"></span> Provoz FVE</button><span class="allocation-mode-note">Vyber režim a zobraz jeho vysvětlení a podklady.</span></div><div class="allocation-priority-setting"><label for="allocationPriorityRate">Korekce za každý další stupeň priority:</label><input id="allocationPriorityRate" type="number" min="0" max="50" step="1" value="10"> <strong>%</strong><span>Výchozí návrh 10 %; upravená spotřeba v každém řádku zůstává ručně editovatelná.</span></div><div class="allocation-fullwidth-actions"><button type="button" id="allocationFullWidth" class="allocation-fullwidth-button" aria-pressed="false">⛶ Roztáhnout tabulku na celou šířku stránky</button></div><div class="alokace-table-wrap"><table class="alokace-table"><thead><tr><th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th></tr></thead><tbody>'+proposalSources+'</tbody></table></div></section>';
  if(!period.current){const start=proposalHtml.indexOf('<div class="alokace-table-wrap">');const end=proposalHtml.lastIndexOf('</section>');proposalHtml='<section class="alokace-work-section"><h3>Výchozí data – uzavřené období</h3><p class="alokace-note">Uzavřené období je pouze pro zpětné čtení. Alokace zde nelze upravovat ani přepočítávat.</p>'+proposalHtml.slice(start,end)+'</section>';proposalHtml=proposalHtml.replace('<th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Nastavené % MARFY</th><th>Skutečné % MARFY</th><th>Součet spotřeb EDC</th>','<th>EANd</th><th>Výrobní zdroj – rozbalit</th><th>Počet odběrů</th><th>Sdíleno MARFY (kWh)</th><th>Skutečné % MARFY</th><th>Spotřeba EDC (kWh)');}
@@ -2022,101 +1992,166 @@ loadPeriods();
  });
 })();
 </script>
-<style id="allocation-version67-visual-cleanup">
-/* v67: jednotné dvouřádkové zobrazení černé a modré varianty */
-.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell{
+<style id="allocation-table-v67-unified">
+/* Verze 67 – jednotný vzhled pracovní tabulky ALOKACE.
+   Struktura buněk je řešena vnitřními obaly, nikoli změnou display tabulkových buněk. */
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row]{
+  height:auto!important;
+}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td{
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:3px 4px!important;
+  vertical-align:middle!important;
+  line-height:1.15!important;
+  font-family:'Segoe UI',Arial,sans-serif!important;
+  font-size:14px!important;
+  font-variant-numeric:tabular-nums!important;
+  overflow:visible!important;
+}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell{
+  display:table-cell!important;
+  width:auto!important;
+  min-width:0!important;
+  padding:3px 4px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  vertical-align:middle!important;
+}
+#proposalTables .allocation-calc-table .priority-adjust-stack{
   display:grid!important;
   grid-template-columns:max-content max-content!important;
   grid-template-rows:auto auto!important;
   align-items:center!important;
-  justify-content:start!important;
-  column-gap:4px!important;
+  justify-content:center!important;
+  column-gap:5px!important;
   row-gap:2px!important;
-  white-space:nowrap!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto!important;
   line-height:1.15!important;
 }
-.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.priority-edit:not(.allocation-blue-adjusted){
-  grid-column:1!important;grid-row:1!important;
-}
-.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.priority-share-inline{
-  grid-column:2!important;grid-row:1!important;
-  display:inline-block!important;
-  margin:0!important;padding:0!important;border:0!important;
-  color:#1f2937!important;
-  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
-}
-.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.allocation-blue-adjusted{
-  grid-column:1!important;grid-row:2!important;
-}
-.allocation-calc-table tbody tr[data-allocation-row] .priority-adjust-cell>.allocation-blue-share{
-  grid-column:2!important;grid-row:2!important;
-  display:inline-block!important;
-  margin:0!important;padding:0!important;border:0!important;
-  color:#2563eb!important;
-  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
-}
-.allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted{
+#proposalTables .allocation-calc-table .priority-adjust-stack>.priority-edit:not(.allocation-blue-adjusted){grid-column:1!important;grid-row:1!important}
+#proposalTables .allocation-calc-table .priority-adjust-stack>.priority-share-inline{grid-column:2!important;grid-row:1!important}
+#proposalTables .allocation-calc-table .priority-adjust-stack>.allocation-blue-adjusted{grid-column:1!important;grid-row:2!important}
+#proposalTables .allocation-calc-table .priority-adjust-stack>.allocation-blue-share{grid-column:2!important;grid-row:2!important}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted,
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
+  display:block!important;
   box-sizing:border-box!important;
-  width:7ch!important;min-width:0!important;max-width:7ch!important;
-  height:24px!important;min-height:24px!important;
-  margin:0!important;padding:2px 3px!important;
+  width:7ch!important;
+  min-width:0!important;
+  max-width:7ch!important;
+  height:24px!important;
+  min-height:24px!important;
+  max-height:24px!important;
+  margin:0!important;
+  padding:2px 3px!important;
+  border-radius:4px!important;
   font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
   font-variant-numeric:tabular-nums!important;
+  text-align:right!important;
 }
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted{
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted,
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-final-kwh,
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-final-percent{
   color:#2563eb!important;
-  background:#eff6ff!important;border-color:#93c5fd!important;
+  background:#eff6ff!important;
+  border-color:#93c5fd!important;
 }
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell{
+#proposalTables .allocation-calc-table .priority-share-inline,
+#proposalTables .allocation-calc-table .allocation-blue-share{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+}
+#proposalTables .allocation-calc-table .priority-share-inline{color:#1f2937!important}
+#proposalTables .allocation-calc-table .allocation-blue-share{color:#2563eb!important}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell{
   display:table-cell!important;
   vertical-align:middle!important;
+  text-align:center!important;
+  padding:3px 4px!important;
 }
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input+input{margin-top:2px!important}
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue{
   display:block!important;
-  box-sizing:border-box!important;
-  width:7ch!important;min-width:0!important;max-width:7ch!important;
-  height:24px!important;min-height:24px!important;
-  margin:0 auto 2px!important;padding:2px 3px!important;
-  font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
-  font-variant-numeric:tabular-nums!important;
-}
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input:last-child{margin-bottom:0!important}
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell .allocation-blue-final-kwh,
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell .allocation-blue-final-percent{
-  color:#2563eb!important;
-  background:#eff6ff!important;border-color:#93c5fd!important;
-}
-.allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue{
-  display:block!important;
-  width:auto!important;max-width:none!important;
-  height:auto!important;min-height:0!important;
-  margin:2px 0 0!important;padding:0!important;
-  border:0!important;background:transparent!important;
+  width:auto!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:2px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
   color:#2563eb!important;
   font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
   font-variant-numeric:tabular-nums!important;
   text-align:inherit!important;
+  white-space:nowrap!important;
 }
-.allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-black,
-.allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-black,
+#proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
   font:600 14px/1.15 'Segoe UI',Arial,sans-serif!important;
   font-variant-numeric:tabular-nums!important;
 }
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-compare-blue[hidden],
-.allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-share[hidden]{display:none!important}
+#proposalTables .allocation-calc-table .allocation-compare-blue[hidden],
+#proposalTables .allocation-calc-table .allocation-blue-share[hidden]{display:none!important}
+
+/* Součtový řádek: stejná logika černá nahoře, modrá pod ní. */
+#proposalTables .allocation-calc-table tfoot tr.alokace-detail-total{
+  height:auto!important;
+}
+#proposalTables .allocation-calc-table tfoot tr.alokace-detail-total>td{
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:5px 4px!important;
+  vertical-align:middle!important;
+  line-height:1.2!important;
+  font:600 13px/1.2 'Segoe UI',Arial,sans-serif!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+#proposalTables .allocation-calc-table tfoot .allocation-total-cell>span,
+#proposalTables .allocation-calc-table tfoot .allocation-total-black,
+#proposalTables .allocation-calc-table tfoot .allocation-total-blue{
+  display:block!important;
+  min-height:15px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+#proposalTables .allocation-calc-table tfoot .allocation-total-black{color:#1f2937!important}
+#proposalTables .allocation-calc-table tfoot .allocation-total-blue{color:#2563eb!important;margin-top:2px!important}
+#proposalTables .allocation-calc-table tfoot .allocation-total-blue .allocation-compare-blue{
+  display:inline-block!important;
+  margin:0 5px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#2563eb!important;
+  font:600 13px/1.2 'Segoe UI',Arial,sans-serif!important;
+}
+#proposalTables .allocation-calc-table tfoot .priority-total-separator{display:inline!important;margin:0 3px!important}
+#proposalTables .allocation-calc-table tfoot .allocation-compare-blue[hidden]{display:none!important}
 @media(max-width:1100px){
-  .allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
-  .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted,
-  .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
-    width:6.5ch!important;max-width:6.5ch!important;font-size:13px!important;
+  #proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td{font-size:13px!important}
+  #proposalTables .allocation-calc-table tbody tr[data-allocation-row] .priority-edit,
+  #proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-adjusted,
+  #proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
+    width:6.5ch!important;max-width:6.5ch!important;height:23px!important;min-height:23px!important;max-height:23px!important;font-size:13px!important;
   }
-  .allocation-calc-table tbody tr[data-allocation-row] .priority-share-inline,
-  .allocation-calc-table tbody tr[data-allocation-row] .allocation-blue-share,
-  .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue,
-  .allocation-calc-table tbody tr[data-allocation-row] td.num>span:not(.allocation-compare-blue){
-    font-size:13px!important;
-  }
+  #proposalTables .allocation-calc-table .priority-share-inline,
+  #proposalTables .allocation-calc-table .allocation-blue-share,
+  #proposalTables .allocation-calc-table tbody tr[data-allocation-row] td.num>.allocation-compare-blue{font-size:13px!important}
+  #proposalTables .allocation-calc-table tfoot tr.alokace-detail-total>td{font-size:12px!important}
 }
 </style>
 
