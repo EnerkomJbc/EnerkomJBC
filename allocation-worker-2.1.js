@@ -59,6 +59,7 @@ function prepareInitialPercents(model){
    if(!donors.length)throw Error("U zdroje "+model.links[ids[0]].source.slice(-4)+" nelze dodržet minimum 1,9 % a limit součtu.");
    const i=donors[0],take=Math.min(excess,p[i]-MIN_LINK_PERCENT);p[i]-=take;
   }
+  if(!validSourceAllocation(ids,p))throw Error("Výchozí aproximace zdroje "+model.links[ids[0]].source.slice(-4)+" nesplňuje minimum 1,9 % nebo limit součtu.");
  }
  return p;
 }
