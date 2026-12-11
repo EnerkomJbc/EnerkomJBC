@@ -51,11 +51,13 @@ function sourceMaxSum(ids,pct){return 100-0.1*sourceMinimumCount(ids,pct)}
 function prepareInitialPercents(model){
  const p=model.links.map(l=>Math.max(MIN_LINK_PERCENT,l.percent));
  for(const ids of model.bySource){
-  let excess=ids.reduce((a,i)=>a+p[i],0)-sourceMaxSum(ids,p);
-  if(excess>1e-8){
+  let guard=0;
+  while(guard++<ids.length+2){
+   const excess=ids.reduce((a,i)=>a+p[i],0)-sourceMaxSum(ids,p);
+   if(excess<=1e-8)break;
    const donors=ids.filter(i=>p[i]>MIN_LINK_PERCENT+1e-8).sort((a,b)=>p[b]-p[a]);
-   for(const i of donors){const take=Math.min(excess,p[i]-MIN_LINK_PERCENT);p[i]-=take;excess-=take;if(excess<=1e-8)break}
-   if(excess>1e-7)throw Error("U zdroje "+model.links[ids[0]].source.slice(-4)+" nelze dodržet minimum 1,9 % a limit součtu.");
+   if(!donors.length)throw Error("U zdroje "+model.links[ids[0]].source.slice(-4)+" nelze dodržet minimum 1,9 % a limit součtu.");
+   const i=donors[0],take=Math.min(excess,p[i]-MIN_LINK_PERCENT);p[i]-=take;
   }
  }
  return p;
