@@ -2018,12 +2018,12 @@ loadPeriods();
   white-space:normal!important;
 }
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]{
-  height:32.2px!important;
+  height:35.4px!important;
 }
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]>td{
-  height:32.2px!important;
-  min-height:32.2px!important;
-  padding:0 2px!important;
+  height:35.4px!important;
+  min-height:35.4px!important;
+  padding:0 1px!important;
   line-height:1!important;
   font-size:14.3px!important;
   overflow:visible!important;
@@ -2041,7 +2041,7 @@ loadPeriods();
 #proposalTables .allocation-calc-table .priority-adjust-stack{
   display:grid!important;
   grid-template-columns:max-content max-content!important;
-  grid-template-rows:16.1px 16.1px!important;
+  grid-template-rows:17.7px 17.7px!important;
   align-items:center!important;
   justify-content:center!important;
   column-gap:5px!important;
@@ -2060,12 +2060,12 @@ loadPeriods();
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row] .allocation-field-cell input{
   display:block!important;
   box-sizing:border-box!important;
-  width:7.9ch!important;
+  width:8.7ch!important;
   min-width:0!important;
-  max-width:7.9ch!important;
-  height:16.1px!important;
-  min-height:16.1px!important;
-  max-height:16.1px!important;
+  max-width:8.7ch!important;
+  height:17.7px!important;
+  min-height:17.7px!important;
+  max-height:17.7px!important;
   margin:0 auto!important;
   padding:0 2px!important;
   border-radius:4px!important;
@@ -2163,9 +2163,24 @@ loadPeriods();
 }
 #proposalTables .allocation-calc-table tfoot .allocation-total-cell>span{box-sizing:border-box!important;width:100%!important;text-align:center!important}
 #proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-black,
-#proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-blue{justify-content:center!important;text-align:center!important}
+#proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-blue{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
 #proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-black>span,
-#proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-blue>span{width:auto!important;flex:0 0 auto!important}
+#proposalTables .allocation-calc-table tfoot td:nth-child(8) .allocation-total-blue>span{
+  display:inline-block!important;
+  width:auto!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  text-align:center!important;
+}
 #proposalTables .allocation-calc-table tfoot .allocation-total-black{color:#1f2937!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-blue{color:#2563eb!important;margin-top:1px!important}
 #proposalTables .allocation-calc-table tfoot .allocation-total-center{text-align:center!important}
