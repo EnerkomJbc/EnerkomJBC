@@ -1237,7 +1237,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(low.length>1&&lowSum>0){high.forEach(i=>result[i]=g[i]-g[i]*g[i]/highSum);low.forEach(i=>result[i]=g[i]+(1-g[i]/lowSum)*take/(low.length-1))}
   const exact=result.map(v=>v*100),whole=exact.map(v=>Math.floor(v)),left=100-whole.reduce((a,b)=>a+b,0);
   exact.map((v,i)=>({i,frac:v-whole[i]})).sort((a,b)=>b.frac-a.frac).slice(0,Math.max(0,left)).forEach(x=>whole[x.i]++);
-  rows.forEach((row,i)=>{const ap=row.querySelector('[data-approx-percent]'),priorityPct=row.querySelector('[data-priority-percent]'),k=row.querySelector('[data-final-kwh]'),pct=row.querySelector('[data-final-percent]');ap.textContent=allocationFmt(exact[i])+' %';priorityPct.textContent=allocationFmt(values[i]/total*100);if(allocationOptimized){if(resetFinal){pct.value=whole[i];pct.dataset.edited='';k.value=(total*whole[i]/100).toFixed(2)}k.disabled=false;pct.disabled=false}else{if(resetFinal){pct.value='';k.value=''}k.disabled=true;pct.disabled=true;k.dataset.total=String(total);pct.dataset.total=String(total)}});
+  rows.forEach((row,i)=>{const ap=row.querySelector('[data-approx-percent]'),priorityPct=row.querySelector('[data-priority-percent]'),k=row.querySelector('[data-final-kwh]'),pct=row.querySelector('[data-final-percent]');row.dataset.approxPercent=String(exact[i]);ap.textContent=allocationFmt(exact[i])+' %';priorityPct.textContent=allocationFmt(values[i]/total*100);if(allocationOptimized){if(resetFinal){pct.value=whole[i];pct.dataset.edited='';k.value=(total*whole[i]/100).toFixed(2)}k.disabled=false;pct.disabled=false}else{if(resetFinal){pct.value='';k.value=''}k.disabled=true;pct.disabled=true;k.dataset.total=String(total);pct.dataset.total=String(total)}});
   group.querySelector('[data-adjusted-total]').textContent=allocationFmt(total)+' kWh';
   group.querySelector('[data-adjusted-percent-total]').textContent=allocationFmt(values.reduce((sum,v)=>sum+v/total*100,0))+' %';
   /* součet podílu priority se nezobrazuje */
@@ -1518,7 +1518,22 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     if(!group||!field)return;
     priorityByPair.set(canonicalEAN(group.dataset.sourceEan)+'|'+canonicalEAN(row.dataset.ean),Math.max(1,Math.min(5,Math.round(numVal(field.value)))));
    });
-   const runConfig=allocationCurrentConfig.map(link=>({...link,priority:priorityByPair.get(canonicalEAN(link.source)+'|'+canonicalEAN(link.consumer))||link.priority}));
+   const approximateByPair=new Map(),windowApproximateByPair=new Map();
+   manualRows.forEach(row=>{
+    const group=row.closest('[data-allocation-group]');if(!group)return;
+    const key=canonicalEAN(group.dataset.sourceEan)+'|'+canonicalEAN(row.dataset.ean);
+    const black=Number(row.dataset.approxPercent),blue=Number(row.dataset.windowApproxPercent);
+    if(Number.isFinite(black))approximateByPair.set(key,black);
+    if(Number.isFinite(blue))windowApproximateByPair.set(key,blue);
+   });
+   const runConfig=allocationCurrentConfig.map(link=>{
+    const key=canonicalEAN(link.source)+'|'+canonicalEAN(link.consumer);
+    return {...link,priority:priorityByPair.get(key)||link.priority,percent:approximateByPair.get(key)??link.percent,originalPercent:link.percent};
+   });
+   const windowedConfig=allocationCurrentConfig.map(link=>{
+    const key=canonicalEAN(link.source)+'|'+canonicalEAN(link.consumer);
+    return {...link,priority:priorityByPair.get(key)||link.priority,percent:windowApproximateByPair.get(key)??approximateByPair.get(key)??link.percent,originalPercent:link.percent};
+   });
    const factorByConsumer=new Map();
    manualRows.forEach(row=>{
     const field=row.querySelector('[data-priority-value]');if(!field||field.disabled||field.dataset.manualEdited!=='1')return;
@@ -1529,7 +1544,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
     factorByConsumer.set(ean,factor);
    });
    factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
-   const payload={currentConfig:runConfig,targetMonth,history,consumerAdjustments};
+   const payload={currentConfig:runConfig,windowedConfig,targetMonth,history,consumerAdjustments};
    updateAllocationProgress(18,'Spouštím hodinový model OPT-2.0','Pět prioritních iterací EDC · samostatný výpočet černé a modré varianty · minimum vazby 1,9 %.');
    startAllocationElapsed();
    allocationProgressWorker=new Worker(DATA_BASE_URL+'allocation-worker-2.1.js?v=66-opt204');
@@ -1886,7 +1901,7 @@ function updateAllocationWindowPreview(){
   if(total<=0)return;
   const shares=adjustedValues.map(v=>v/total),mean=1/shares.length,high=shares.map((v,i)=>v>mean?i:-1).filter(i=>i>=0),low=shares.map((v,i)=>v<=mean?i:-1).filter(i=>i>=0),highSum=high.reduce((a,i)=>a+shares[i],0),lowSum=low.reduce((a,i)=>a+shares[i],0),take=highSum?high.reduce((a,i)=>a+shares[i]*shares[i]/highSum,0):0,approx=shares.slice();
   if(low.length>1&&lowSum>0){high.forEach(i=>approx[i]=shares[i]-shares[i]*shares[i]/highSum);low.forEach(i=>approx[i]=shares[i]+(1-shares[i]/lowSum)*take/(low.length-1))}
-  rows.forEach((row,i)=>{const el=row.querySelector('[data-window-approx]');if(el){el.textContent=fmtPreview(approx[i]*100)+' %';el.hidden=false}});
+  rows.forEach((row,i)=>{row.dataset.windowApproxPercent=String(approx[i]*100);const el=row.querySelector('[data-window-approx]');if(el){el.textContent=fmtPreview(approx[i]*100)+' %';el.hidden=false}});
  });
 }
 function initHourlyYearGraph(){
