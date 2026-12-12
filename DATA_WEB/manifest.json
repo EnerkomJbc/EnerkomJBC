@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -148,6 +148,61 @@
       "group": "EnerkomJBC_01",
       "period": "2026-10",
       "status": "current"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-03.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-03.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-03",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:18:59.611Z",
+      "uploaded_at": "2026-12-12T23:18:59.611Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-04.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-04.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-04",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:18:59.611Z",
+      "uploaded_at": "2026-12-12T23:18:59.611Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-05.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-05.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-05",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:18:58.473Z",
+      "uploaded_at": "2026-12-12T23:18:58.473Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-06.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-06.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-06",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:18:58.473Z",
+      "uploaded_at": "2026-12-12T23:18:58.473Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-07.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-07.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-07",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:18:57.370Z",
+      "uploaded_at": "2026-12-12T23:18:57.370Z"
     },
     {
       "name": "edc_vyroba_sk-EnerkomJBC_01_2026-10.csv",
