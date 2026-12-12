@@ -2210,6 +2210,7 @@ loadPeriods();
 #proposalTables .allocation-outlier-table th,#proposalTables .allocation-outlier-table td{padding:7px 8px;border-bottom:1px solid #e5ebe5;text-align:left;white-space:nowrap;vertical-align:middle}
 #proposalTables .allocation-outlier-table th{background:#f4f8f4;color:#475569;font-weight:700}
 #proposalTables .allocation-outlier-table td.outlier-value{text-align:right;font-variant-numeric:tabular-nums}
+#proposalTables .allocation-outlier-table .outlier-gap-percent{display:inline-block;margin-top:2px;color:#64748b;font-size:11px;font-weight:600}
 #proposalTables .allocation-outlier-rank{display:inline-block;min-width:9px;margin-right:5px;font-weight:800}
 #proposalTables .allocation-outlier-rank.first{color:#dc2626}
 #proposalTables .allocation-outlier-rank.second{color:#ea580c}
@@ -2264,7 +2265,7 @@ loadPeriods();
       ean:item.ean,consumer:item.consumer,variant,variantLabel:variant==='black'?'Černá':'Modrá',
       value:item.value,mean,multiple:item.value/mean,rank,
       suggestion:(replacementHistory.has([group.dataset.sourceEan||'',item.ean,variant].join('|'))?replacementHistory.get([group.dataset.sourceEan||'',item.ean,variant].join('|'))*STEP_DOWN:reference.value*replacementRate()),
-      leadGap:Math.max(0,sorted[0].value-sorted[1].value),referenceValue:reference.value,
+      leadGap:Math.max(0,sorted[0].value-sorted[1].value),leadGapPercent:sorted[1].value>0?Math.max(0,(sorted[0].value-sorted[1].value)/sorted[1].value*100):null,referenceValue:reference.value,
       input:item.input
      });
     });
@@ -2281,19 +2282,21 @@ loadPeriods();
   section.className='allocation-outlier-summary';
   section.dataset.outlierSummary='1';
   const replacementPercent=Math.round(replacementRate()*100);
-  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = '+replacementPercent+' % nejbližší nižší upravené spotřeby (nastavitelné výše). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Sloupec rozdílu porovnává nejvyšší a druhou nejvyšší upravenou spotřebu v dané skupině. Po každé změně se kandidáti i návrhy znovu přepočítají.';
+  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = '+replacementPercent+' % nejbližší nižší upravené spotřeby (nastavitelné výše). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Sloupec rozdílu porovnává nejvyšší a druhou nejvyšší upravenou spotřebu v dané skupině; procento vyjadřuje rozdíl vůči druhé nejvyšší hodnotě. Po každé změně se kandidáti i návrhy znovu přepočítají.';
   let html='<h3>Kontrola vybočujících upravených spotřeb</h3><p class="outlier-intro">'+intro+'</p>';
   if(!candidates.length){
    html+='<div class="allocation-outlier-empty">Aktuálně nebyl nalezen žádný vybočující odběr.</div>';
   }else{
-   html+='<div class="allocation-outlier-table-wrap"><table class="allocation-outlier-table"><thead><tr><th>Zdroj</th><th>Odběr</th><th>Varianta</th><th>Aktuální upravená spotřeba</th><th>Rozdíl 1. a 2. největší</th><th>Odchylka od průměru</th><th>Návrh nové spotřeby</th><th>Akce</th></tr></thead><tbody>';
+   html+='<div class="allocation-outlier-table-wrap"><table class="allocation-outlier-table"><thead><tr><th>Zdroj</th><th>Odběr</th><th>Varianta</th><th>Aktuální upravená spotřeba</th><th>Rozdíl 1. a 2. největší (kWh / %)</th><th>Odchylka od průměru</th><th>Návrh nové spotřeby</th><th>Akce</th></tr></thead><tbody>';
    candidates.forEach((item,index)=>{
-    html+='<tr><td>'+esc(item.sourceName)+'</td><td>'+esc(item.consumer)+'</td><td><span class="allocation-outlier-rank '+(item.rank===0?'first':'second')+'">'+(item.rank===0?'●':'●')+'</span>'+item.variantLabel+'</td><td class="outlier-value">'+fmt(item.value)+' kWh</td><td class="outlier-value" title="Rozdíl mezi nejvyšší a druhou nejvyšší upravenou spotřebou ve skupině">'+fmt(item.leadGap)+' kWh</td><td class="outlier-value">'+fmt(item.multiple)+'× průměr</td><td class="outlier-value">'+fmt(item.suggestion)+' kWh</td><td><button type="button" class="allocation-outlier-replace" data-outlier-replace="'+index+'">Nahradit</button></td></tr>';
+    html+='<tr><td>'+esc(item.sourceName)+'</td><td>'+esc(item.consumer)+'</td><td><span class="allocation-outlier-rank '+(item.rank===0?'first':'second')+'">'+(item.rank===0?'●':'●')+'</span>'+item.variantLabel+'</td><td class="outlier-value">'+fmt(item.value)+' kWh</td><td class="outlier-value" title="Rozdíl mezi nejvyšší a druhou nejvyšší upravenou spotřebou; procento je vztaženo ke druhé nejvyšší hodnotě"><strong>'+fmt(item.leadGap)+' kWh</strong><br><span class="outlier-gap-percent">'+(item.leadGapPercent===null?'—':fmt(item.leadGapPercent)+' %')+'</span></td><td class="outlier-value">'+fmt(item.multiple)+'× průměr</td><td class="outlier-value">'+fmt(item.suggestion)+' kWh</td><td><button type="button" class="allocation-outlier-replace" data-outlier-replace="'+index+'">Nahradit</button></td></tr>';
    });
    html+='</tbody></table></div>';
   }
   section.innerHTML=html;
   section._outlierCandidates=candidates;
+  const settings=root.querySelector('.allocation-priority-setting');
+  if(settings)root.insertBefore(settings,section);
   root.appendChild(section);
  }
  let refreshQueued=false;
