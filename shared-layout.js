@@ -100,11 +100,72 @@ const requestVisitorCounter=(params,callbackName,button)=>{
   script.src=VISITOR_COUNTER_URL+'?'+query.toString();
   document.head.appendChild(script);
 };
+const loadVisitorTotal=(done)=>{
+  const callbackName='ENERKOM_VISITOR_STATS';
+  const script=document.createElement('script');
+  const cleanup=()=>{
+    try{delete window[callbackName];}catch(_){window[callbackName]=undefined;}
+    script.remove();
+  };
+  window[callbackName]=(data)=>{cleanup();done(data||null);};
+  script.onerror=()=>{cleanup();done(null);};
+  const query=new URLSearchParams({action:'count',callback:callbackName,_:String(Date.now())});
+  script.src=VISITOR_COUNTER_URL+'?'+query.toString();
+  document.head.appendChild(script);
+};
+const openVisitorStats=()=>{
+  let modal=document.getElementById('visitorStatsModal');
+  if(!modal){
+    const style=document.createElement('style');
+    style.id='visitor-stats-style-v69';
+    style.textContent='.visitor-stats-modal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.58)}.visitor-stats-modal.open{display:flex}.visitor-stats-dialog{box-sizing:border-box;width:min(520px,100%);max-height:86vh;overflow:auto;padding:24px;border-radius:14px;background:#fff;color:#26352a;box-shadow:0 20px 60px rgba(0,0,0,.32);font-family:Arial,sans-serif}.visitor-stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e3e9e3;padding-bottom:12px}.visitor-stats-head h2{margin:0;color:#315d37;font-size:21px}.visitor-stats-close{border:0;border-radius:7px;background:#eef4ee;color:#315d37;font-size:24px;line-height:1;padding:5px 10px;cursor:pointer}.visitor-stats-total{margin:22px 0 8px;text-align:center;color:#315d37;font-size:48px;font-weight:800;font-variant-numeric:tabular-nums}.visitor-stats-caption{text-align:center;color:#5d6b60;font-size:13px}.visitor-stats-note{margin:20px 0 0;padding:13px 15px;border-radius:8px;background:#f3f6f3;color:#4d5b50;font-size:13px;line-height:1.55}.visitor-stats-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#778178;font-size:11px}.visitor-stats-refresh{border:1px solid #9caf9d;border-radius:7px;background:#fff;color:#315d37;padding:8px 12px;font-weight:700;cursor:pointer}.visitor-stats-refresh:disabled{opacity:.55;cursor:wait}@media(max-width:520px){.visitor-stats-dialog{padding:18px}.visitor-stats-total{font-size:40px}}';
+    document.head.appendChild(style);
+    modal=document.createElement('div');
+    modal.id='visitorStatsModal';
+    modal.className='visitor-stats-modal';
+    modal.innerHTML='<section class="visitor-stats-dialog" role="dialog" aria-modal="true" aria-labelledby="visitorStatsTitle"><div class="visitor-stats-head"><h2 id="visitorStatsTitle">Přehled návštěvnosti</h2><button type="button" class="visitor-stats-close" id="visitorStatsClose" aria-label="Zavřít">×</button></div><div class="visitor-stats-total" id="visitorStatsTotal">…</div><div class="visitor-stats-caption">celkem zaznamenaných zobrazení stránek</div><div class="visitor-stats-note">Počítá se každé načtení stránky INDEX nebo ALOKACE, včetně obnovení stránky. Číslo proto vyjadřuje počet zobrazení, nikoli počet unikátních osob nebo zařízení. Podrobnější denní a stránkové rozdělení zatím počítadlo neposkytuje.</div><div class="visitor-stats-foot"><span id="visitorStatsUpdated">Načítám údaje…</span><button type="button" class="visitor-stats-refresh" id="visitorStatsRefresh">Obnovit</button></div></section>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click',event=>{if(event.target===modal)closeVisitorStats();});
+    modal.querySelector('#visitorStatsClose').addEventListener('click',closeVisitorStats);
+    modal.querySelector('#visitorStatsRefresh').addEventListener('click',refreshVisitorStats);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))closeVisitorStats();});
+  }
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  refreshVisitorStats();
+};
+const closeVisitorStats=()=>{
+  const modal=document.getElementById('visitorStatsModal');
+  if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+};
+const refreshVisitorStats=()=>{
+  const total=document.getElementById('visitorStatsTotal');
+  const updated=document.getElementById('visitorStatsUpdated');
+  const refresh=document.getElementById('visitorStatsRefresh');
+  if(!total||!updated)return;
+  total.textContent='…';updated.textContent='Načítám údaje…';
+  if(refresh)refresh.disabled=true;
+  loadVisitorTotal(data=>{
+    if(refresh)refresh.disabled=false;
+    const count=Number(data&&data.total);
+    if(data&&data.status==='OK'&&Number.isFinite(count)){
+      total.textContent=count.toLocaleString('cs-CZ');
+      updated.textContent='Aktualizováno '+new Date().toLocaleString('cs-CZ');
+    }else{
+      total.textContent='—';
+      updated.textContent='Údaje se nepodařilo načíst. Zkuste Obnovit.';
+    }
+  });
+};
 const initializeVisitorCounter=()=>{
   const button=document.getElementById('visitorCountPreview');
-  if(!button||button.dataset.counterInitialized==='true')return;
+  if(!button)return;
+  if(button.dataset.counterInitialized==='true')return;
   button.dataset.counterInitialized='true';
   button.textContent='…';
+  button.title='Kliknutím otevřete přehled návštěvnosti';
+  button.setAttribute('aria-label','Otevřít přehled návštěvnosti');
+  button.addEventListener('click',openVisitorStats);
   const page=/alokace(?:\.html)?\/?$/i.test(location.pathname)?'ALOKACE':'INDEX';
   fetch('https://api.ipify.org?format=json',{cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('IP service unavailable');return response.json();})
