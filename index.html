@@ -458,6 +458,9 @@
         .kpi-energy-descriptions { display:flex; justify-content:space-around; gap:8px; margin-top:4px; color:#64748b; font-size:10px; line-height:1.25; white-space:nowrap; }
         .upload-info-currentness, .upload-info-storage { margin:15px 0 18px; padding:14px; border:1px solid #dce8dc; border-radius:9px; background:#fbfdfb; }
         .upload-info-currentness h3, .upload-info-storage h3 { margin:0 0 12px; font-size:16px; }
+        .upload-info-currentness-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+        .upload-info-currentness-header h3 { margin:0; }
+        .upload-info-currentness-header .cleanup-report-download { flex:0 0 44px; width:44px; height:36px; }
         .upload-info-calendar { display:flex; flex-direction:column; gap:10px; }
         .upload-info-calendar-controls { flex:0 0 auto; display:flex; align-items:center; gap:3px; }
         .upload-info-calendar-arrow { width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #cbd9cb; border-radius:6px; background:#fff; color:#315d37; font-size:21px; line-height:1; cursor:pointer; }
@@ -877,14 +880,14 @@
     <h2 id="uploadInfoTitle">InfoUPLOAD – aktuálnost a obsah dat</h2>
     <p class="upload-info-help">Každý řádek sleduje samostatný druh CSV. Zelená fajfka označuje kompletní měsíc; oranžová políčka ukazují neúplné období a datum posledních dostupných dat.</p>
     <section class="upload-info-currentness">
-      <h3>Aktuálnost dat – přehled po šesti měsících</h3>
+      <div class="upload-info-currentness-header"><h3>Aktuálnost dat – přehled po šesti měsících</h3><button type="button" id="cleanupReportDownload" class="cleanup-report-download" title="Stáhnout report posledního úklidu dat" aria-label="Stáhnout report posledního úklidu dat" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div id="uploadInfoCalendar" class="upload-info-calendar"></div>
       <div class="upload-info-legend"><span><i class="legend-dot complete"></i> Kompletní měsíc</span><span><i class="legend-dot partial"></i> Neúplné období</span><span><i class="legend-dot missing"></i> Data nejsou k dispozici</span></div>
     </section>
     <section class="upload-info-storage">
       <h3>Obsah datového úložiště</h3>
       <div id="uploadInfoCounts" class="upload-info-counts"></div>
-      <div class="upload-info-status-row"><div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div><button type="button" id="cleanupReportDownload" class="cleanup-report-download" title="Stáhnout report posledního úklidu dat" aria-label="Stáhnout report posledního úklidu dat" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="upload-info-status-row"><div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div></div>
       <button type="button" class="upload-info-details-toggle" id="uploadInfoDetailsToggle" aria-expanded="false">Zobrazit seznam CSV souborů</button>
       <div class="upload-info-filters" id="uploadInfoFilters" hidden>
         <div class="upload-info-filter-types" id="uploadInfoTypeFilters"></div>
