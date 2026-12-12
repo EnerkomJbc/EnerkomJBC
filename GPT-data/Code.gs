@@ -12,7 +12,7 @@
  * Starší měsíční revize se odstraňují až po ověření jejich odstranění z GitHubu.
  * Čas posledního úspěšného nahrání nebo potvrzení aktuálnosti se ukládá do popisu souboru a manifestu.
  * Po ověřené synchronizaci původního EDC CSV vzniká hodinový soubor přímo na GitHubu v DATA_WEB/HOURLY/YYYY/.
- * Hodinové soubory se neukládají na Google Drive a nejsou součástí manifestu čtyř hlavních exportů.
+ * Hodinové soubory se neukládají na Google Drive a nejsou součástí manifestu pěti hlavních typů exportů.
  * Určeno jako úplná náhrada kódu stávajícího projektu Apps Script.
  */
 
@@ -1075,11 +1075,8 @@ function nahratDataNaGitHub() {
     }
   });
 
-  if (pripraveno.length !== 4) {
-    throw new Error(
-      'Očekávány přesně 4 soubory, nalezeno: ' +
-      pripraveno.length + '. Nahrávání zastaveno.'
-    );
+  if (pripraveno.length === 0) {
+    throw new Error('V cílových složkách DATA_WEB nejsou žádné soubory k synchronizaci.');
   }
 
   Logger.log('------------------------------------');
@@ -1444,6 +1441,7 @@ function porovnatUploadSDataWeb() {
       }
 
       const obdobi = urciObdobiDavky_(typ, nazev, novyData);
+      const identita = mesicKlicDavky_(obdobi, typ);
       const novyHash = hashSouborDavky_(novyBlob);
       const cilovaSlozka = slozky[typ];
       const existujici = cilovaSlozka.getFiles();
@@ -1477,7 +1475,7 @@ function porovnatUploadSDataWeb() {
             staryData
           );
 
-          if (stareObdobi === obdobi) {
+          if (mesicKlicDavky_(stareObdobi, staryTyp) === identita) {
             shody.push({
               soubor: stary,
               hash: hashSouborDavky_(staryBlob),
