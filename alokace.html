@@ -2363,15 +2363,17 @@ loadPeriods();
 </script>
 
 
-<style id="allocation-semaphore-v67">
+<style id="allocation-semaphore-v68">
 #proposalTables .allocation-semaphore-label{vertical-align:middle}
 #proposalTables .allocation-semaphore-help{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:7px;width:19px;height:19px;border:1px solid #8da98f;border-radius:50%;background:#f2f7f2;color:#315d37;font:700 12px/1 Arial,sans-serif;cursor:pointer}
 #proposalTables .allocation-semaphore-help:hover{background:#dcebdd}
-#proposalTables .priority-adjust-cell{position:relative;padding-right:24px!important;border-radius:4px;transition:background-color .15s ease}
-#proposalTables .priority-adjust-cell.semaphore-changed{background:#c9e2c5!important}
-#proposalTables .priority-adjust-cell.semaphore-outlier{background:#f08080!important}
-#proposalTables .priority-adjust-cell.semaphore-pulse{animation:allocationSemaphorePulse 2s linear infinite}
-@keyframes allocationSemaphorePulse{0%,49.999%{background:#c9e2c5!important}50%,100%{background:#f08080!important}}
+#proposalTables .priority-adjust-cell{position:relative;padding-right:24px!important;border-radius:4px;isolation:isolate}
+#proposalTables .priority-adjust-cell::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:4px;background:transparent}
+#proposalTables .priority-adjust-cell.semaphore-changed::before{background:#c9e2c5}
+#proposalTables .priority-adjust-cell.semaphore-outlier::before{background:#f08080}
+#proposalTables .priority-adjust-cell.semaphore-pulse::before{animation:allocationSemaphorePulse 2s steps(1,end) infinite}
+#proposalTables .priority-adjust-stack{position:relative;z-index:1}
+@keyframes allocationSemaphorePulse{0%,49.999%{background-color:#c9e2c5}50%,100%{background-color:#f08080}}
 #proposalTables .allocation-undo-change{position:absolute;right:1px;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:21px;height:21px;padding:0;border:1px solid #829782;border-radius:5px;background:#fff;color:#355b36;font-size:16px;line-height:1;cursor:pointer;z-index:2}
 #proposalTables .priority-adjust-cell.semaphore-changed .allocation-undo-change,#proposalTables .priority-adjust-cell.semaphore-outlier .allocation-undo-change,#proposalTables .priority-adjust-cell.semaphore-pulse .allocation-undo-change{display:inline-flex}
 #proposalTables .allocation-final-stale{background:#ffe3a3!important;box-shadow:inset 0 0 0 1px #e6a23c!important}
@@ -2396,7 +2398,7 @@ loadPeriods();
  <section class="allocation-semaphore-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationSemaphoreTitle">
   <div class="allocation-semaphore-head"><h2 id="allocationSemaphoreTitle">Barevný semafor – vysvětlení</h2><button type="button" class="allocation-semaphore-close" id="allocationSemaphoreClose" aria-label="Zavřít">×</button></div>
   <div class="allocation-semaphore-body">
-   <p>Semafor společně vyhodnocuje černou i modrou variantu upravené spotřeby. Barva se vztahuje k celému řádku odběrného místa v rámci dané výrobny.</p>
+   <p>Černá a modrá varianta upravené spotřeby se vyhodnocují každá samostatně, ale barva se zobrazuje společně v jednom editovacím okně odběrného místa pro danou výrobnu.</p>
    <div class="allocation-semaphore-key"><span class="allocation-semaphore-swatch green"></span><div><strong>Zelená – změněno</strong><br>Priorita nebo černá či modrá upravená spotřeba se liší od původního vstupu. Šipkou lze vrátit původní prioritu a spotřeby.</div></div>
    <div class="allocation-semaphore-key"><span class="allocation-semaphore-swatch red"></span><div><strong>Červená – dostupný návrh Nahradit</strong><br>Alespoň černá nebo modrá varianta je vyhodnocena jako vybočující a má nabídku náhrady.</div></div>
    <div class="allocation-semaphore-key"><span class="allocation-semaphore-swatch pulse"></span><div><strong>Střídání zelené a červené – změna i návrh náhrady</strong><br>Současně existuje uživatelská změna a dostupný návrh náhrady. Barvy se střídají po jedné sekundě.</div></div>
@@ -2406,7 +2408,7 @@ loadPeriods();
   </div>
  </section>
 </div>
-<script id="allocation-semaphore-controller-v67">
+<script id="allocation-semaphore-controller-v68">
 (function(){
  const root=document.getElementById('proposalTables');
  if(!root||root.dataset.semaphoreBound==='1')return;
@@ -2497,7 +2499,7 @@ loadPeriods();
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal?.classList.contains('open'))closeHelp()});
  const status=document.getElementById('allocationRunStatus');
  if(status)new MutationObserver(()=>{
-  if(/^OPT-2\.04 přepočet č\. .* dokončen a uložen/.test(status.textContent.trim()))clearPending();
+  if(/^OPT-2\.05 přepočet č\. .* dokončen a uložen/.test(status.textContent.trim()))clearPending();
  }).observe(status,{childList:true,characterData:true,subtree:true});
  const originalPreview=window.updateAllocationWindowPreview;
  if(typeof originalPreview==='function'){
