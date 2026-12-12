@@ -2290,10 +2290,16 @@ function zpracovatUpload() {
         Logger.log((renameOnly ? 'PŘEJMENOVÁNO A OVĚŘENO: ' : 'AKTUALIZOVÁNO A OVĚŘENO: ') + p.target.getName());
         ulozitPrubehUklidu_('running', renameOnly ? 'Sjednocuji názvy souborů v DATA_WEB…' : 'Aktualizuji soubory v DATA_WEB…', (renameOnly ? 'PŘEJMENOVÁNO A OVĚŘENO: ' : 'AKTUALIZOVÁNO A OVĚŘENO: ') + p.target.getName());
       } else {
-        const createdFile = p.item.file.makeCopy(p.item.name, p.folder);
+        // Vytvoříme nový soubor přesně z připraveného obsahu.
+        // U EDC_SESTAVA jde o měsíční výřez podle DatumOd, nikoli o kopii celého zdroje.
+        const createdFile = p.folder.createFile(
+          p.item.name,
+          p.item.content,
+          MimeType.CSV
+        );
         p.target = createdFile;
         createdFile.setDescription(popisSNahranimDavky_('', p.item.confirmedAt));
-        // Kopii zaevidujeme hned po vytvoření, ještě před ověřením.
+        // Nový soubor zaevidujeme hned po vytvoření, ještě před ověřením.
         provedene.push(p);
 
         if (hashSouborDavky_(createdFile.getBlob()) !== p.item.hash) {
