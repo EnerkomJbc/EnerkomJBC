@@ -1854,6 +1854,14 @@ function popisSNahranimDavky_(description, confirmedAt) {
 // Najde duplicitní měsíční revize napříč DATA_WEB. Nic nemaže.
 // Výstup se publikuje jedním GitHub commitem; Drive kopie se odstraní
 // až po ověření, že GitHub staré cesty skutečně neobsahuje.
+// Původní export EDC je archivní zdrojový soubor, který může obsahovat
+// více měsíců DatumOd. Nesmí se porovnávat jako jediný měsíční soubor ani
+// použít jako cíl přepsání; jeho řádky se zpracovávají do kanonických měsíčních CSV.
+function jeArchivniExportEdcSestavy_(type, name) {
+  return type === 'EDC_SESTAVA' &&
+    /^Export-odberovych-EAN-\\d{4}-\\d{2}-\\d{2}(?:\\s*\\(\\d+\\))?\\.csv$/i.test(String(name || '').trim());
+}
+
 function zjistitMesicniDuplicityDataWeb_() {
   const root = DriveApp.getFolderById(DATA_WEB_FOLDER_ID);
   const foldersByYear = {};
@@ -1881,6 +1889,13 @@ function zjistitMesicniDuplicityDataWeb_() {
           const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
           const type = urciTypCSV_(file.getName(), rows[0], rows);
           if (!type) continue;
+          if (jeArchivniExportEdcSestavy_(type, file.getName())) {
+            // Víceměsíční zdrojový export ponecháme jako archiv. Jeho
+            // měsíční části se evidují samostatnými kanonickými soubory.
+            rozdelitEdcSestavuPoMesicich_(rows);
+            Logger.log('ARCHIVNÍ EDC EXPORT – ponecháno bez kontroly duplicit: ' + file.getName());
+            continue;
+          }
           const period = urciObdobiDavky_(type, file.getName(), rows);
           const monthKey = mesicKlicDavky_(period, type);
           const group = skupinaDavky_(type, file.getName());
@@ -2161,6 +2176,14 @@ function zpracovatUpload() {
         );
         const oldType = urciTypCSV_(oldFile.getName(), oldRows[0], oldRows);
         if (oldType !== item.type) continue;
+        if (jeArchivniExportEdcSestavy_(oldType, oldFile.getName())) {
+          // Původní export může obsahovat více měsíců DatumOd. Nejprve
+          // ověříme, že jej lze rozdělit, ale nikdy jej nepoužijeme jako
+          // měsíční cíl – ten tvoří samostatná edc_sestava_YYYY-MM.csv.
+          rozdelitEdcSestavuPoMesicich_(oldRows);
+          Logger.log('ARCHIVNÍ EDC EXPORT – vynechán z měsíčního porovnání: ' + oldFile.getName());
+          continue;
+        }
 
         const oldPeriod = urciObdobiDavky_(
           oldType, oldFile.getName(), oldRows
