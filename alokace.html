@@ -2295,9 +2295,9 @@ loadPeriods();
   }
   section.innerHTML=html;
   section._outlierCandidates=candidates;
+  root.appendChild(section);
   const settings=root.querySelector('.allocation-priority-setting');
   if(settings)root.insertBefore(settings,section);
-  root.appendChild(section);
  }
  let refreshQueued=false;
  function queueRefresh(){
