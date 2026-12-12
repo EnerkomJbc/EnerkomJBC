@@ -37,11 +37,12 @@ if(isAlokace){
 }
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
 const APP_VERSION=70;
-const APP_VERSION_BUILD_START=734;
+const APP_VERSION_BUILD_START=775;
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
   const footerBuild=document.getElementById('appBuildInfo');
-  const historyRange=document.getElementById('version69BuildRange');
+  const historyRange=document.getElementById('version70BuildRange');
+  const previousHistoryRange=document.getElementById('version69BuildRange');
   const apply=(run)=>{
     const build=String(run.run_number);
     const deployedAt=new Date(run.updated_at||run.created_at);
@@ -49,6 +50,7 @@ const updatePagesBuildInfo=async()=>{
     if(headerBuild) headerBuild.textContent=build;
     if(footerBuild) footerBuild.textContent='V'+APP_VERSION+' | build '+build+(stamp?' | '+stamp:'');
     if(historyRange) historyRange.textContent='Build '+APP_VERSION_BUILD_START+'-'+build;
+    if(previousHistoryRange) previousHistoryRange.textContent='Build 734-770';
   };
   try{
     const cacheKey='enerkom-pages-build-cache-v2';
