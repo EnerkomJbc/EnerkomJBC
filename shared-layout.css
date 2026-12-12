@@ -1,6 +1,6 @@
 /* ENERKOM – společné zápatí INDEX / ALOKACE */
 .contact-footer{max-width:1440px;margin:22px auto 8px;padding:0 12px}
-.contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,56px);gap:10px}
+.contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(4,56px);gap:10px}
 .contact-link,.version-toggle{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid #d5e2d5;border-radius:9px;color:#355b36;text-decoration:none;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);font:inherit;text-align:left}
 .contact-link{transition:background .2s,border-color .2s}
 .contact-link:hover,.version-toggle:hover{background:#f2f7f2;border-color:#749c75}
@@ -34,9 +34,9 @@
 .footer-icon-btn:hover{background:#f2f7f2;border-color:#749c75}
 .footer-icon-btn svg{width:29px;height:29px}
 .footer-icon-btn img{width:32px;height:32px;object-fit:contain;display:block}
-@media(max-width:1050px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 56px 56px}}
-@media(max-width:850px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 52px 52px}.footer-icon-btn{width:52px;height:52px;min-height:52px}}
-@media(max-width:520px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) 48px 48px;gap:7px}.footer-icon-btn{width:48px;height:48px;min-height:48px}}
+@media(max-width:1050px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(4,56px)}}
+@media(max-width:850px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(4,52px)}.footer-icon-btn{width:52px;height:52px;min-height:52px}}
+@media(max-width:520px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(4,48px);gap:7px}.footer-icon-btn{width:48px;height:48px;min-height:48px}}
 
 .gdpr-footer-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .gdpr-footer-btn svg{width:24px;height:24px}
@@ -195,3 +195,6 @@ min-width:245px;
 @media(max-width:760px){.is-alokace .header-home-btn{width:36px;height:36px}}
 
 .alokace-detail-row[hidden]{display:none!important}
+
+/* Statická ukázka počítadla návštěvnosti – bez sběru dat. */
+.visitor-count-preview{font-size:18px;font-weight:700;line-height:1;color:#355b36;}
