@@ -3121,7 +3121,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                 // EDC sestava je měsíční snapshot. Její dostupnost se ověřuje podle
                 // nahraného a publikovaného souboru, nikoli podle DatumOd/DatumDo v CSV.
                 if (source.type === 'edc_sestava') {
-                    track.appendChild(uploadInfoChip(monthLabel, 'complete', 'EDC sestava nahrána a synchronizována', true));
+                    track.appendChild(uploadInfoChip(monthLabel, 'complete', '', true));
                     continue;
                 }
 
