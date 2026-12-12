@@ -2964,6 +2964,12 @@ historyStatus.textContent = 'Načítám seznam období…';
     ];
 
     function uploadInfoMonthKey(file) {
+        // EDC sestava je snapshot exportu: její měsíc určuje datum stažení v názvu souboru,
+        // nikoli DatumOd uvnitř CSV (to slouží pouze k rozdělení řádků v DATA_WEB).
+        if (file && file.type === 'edc_sestava') {
+            const snapshot = String(file.name || '').match(/Export-odberovych-EAN-(\d{4})-(\d{2})-(\d{2})/i);
+            if (snapshot) return snapshot[1] + '-' + snapshot[2];
+        }
         const period = String(file.period || '').match(/^(\d{4})-(\d{2})$/);
         if (period) return period[1] + '-' + period[2];
         const range = uploadInfoDateRange(file);
@@ -3109,6 +3115,13 @@ historyStatus.textContent = 'Načítám seznam období…';
                 const monthLabel = uploadInfoMonthLabel(month).replace(/\\b(20\d{2})\\b/g, (_, year) => year.slice(-2));
                 if (!candidates.length) {
                     track.appendChild(uploadInfoChip(monthLabel, 'missing', 'Bez dat'));
+                    continue;
+                }
+
+                // EDC sestava je měsíční snapshot. Její dostupnost se ověřuje podle
+                // nahraného a publikovaného souboru, nikoli podle DatumOd/DatumDo v CSV.
+                if (source.type === 'edc_sestava') {
+                    track.appendChild(uploadInfoChip(monthLabel, 'complete', 'EDC sestava nahrána a synchronizována', true));
                     continue;
                 }
 
