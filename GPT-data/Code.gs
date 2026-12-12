@@ -55,6 +55,7 @@ function isAllowedCsvFile(name) {
 // ======================================================
 
 const CLEANUP_PROGRESS_PROPERTY_ = 'ENERKOM_CLEANUP_PROGRESS';
+const CLEANUP_REPORT_PROPERTY_ = 'ENERKOM_CLEANUP_LAST_REPORT';
 
 function ulozitPrubehUklidu_(status, message, event) {
   const properties = PropertiesService.getScriptProperties();
@@ -75,6 +76,52 @@ function ulozitPrubehUklidu_(status, message, event) {
   properties.setProperty(CLEANUP_PROGRESS_PROPERTY_, JSON.stringify(state));
   if (event) Logger.log('[ÚKLID] ' + event);
   return state;
+}
+
+
+function ulozitReportUklidu_(result) {
+  const state = nacistPrubehUklidu_();
+  const lines = [
+    'ENERKOM – REPORT POSLEDNÍHO ÚKLIDU DAT',
+    'Datum a čas: ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd.MM.yyyy HH:mm:ss'),
+    'Výsledek: ' + (result && result.ok ? 'DOKONČENO' : 'CHYBA'),
+    '',
+    result && result.message ? result.message : 'Bez souhrnné zprávy.',
+    '',
+    'Zpracováno CSV: ' + ((result && result.processed) ?? 0),
+    'Nově vloženo: ' + ((result && result.newFiles) ?? 0),
+    'Aktualizováno: ' + ((result && result.updatedFiles) ?? 0),
+    'Přejmenováno: ' + ((result && result.renamedFiles) ?? 0),
+    'Beze změny: ' + ((result && result.unchangedFiles) ?? 0),
+    'Odstraněno z Upload po ověření GitHubu: ' + ((result && result.removed) ?? 0),
+    'Ponecháno v Upload: ' + ((result && result.retained) ?? 0),
+    'Odstraněné měsíční duplicity: ' + ((result && result.deduplicated) ?? 0)
+  ];
+  if (result && result.error) lines.push('', 'CHYBA:', result.error);
+  ['removedFiles','retainedFiles'].forEach(key => {
+    if (result && Array.isArray(result[key]) && result[key].length) {
+      lines.push('', key === 'removedFiles' ? 'ODSTRANĚNO Z UPLOAD:' : 'PONECHÁNO V UPLOAD:');
+      result[key].forEach(name => lines.push('  ' + name));
+    }
+  });
+  if (result && Array.isArray(result.files) && result.files.length) {
+    lines.push('', 'PODROBNOSTI SOUBORŮ:');
+    result.files.forEach(file => lines.push(
+      (file.action || 'ZPRACOVÁNO') + ' | ' + (file.type || 'CSV') + ' | ' +
+      (file.period || 'období nezjištěno') + ' | ' + (file.name || '')
+    ));
+  }
+  if (Array.isArray(state.events) && state.events.length) {
+    lines.push('', 'PRŮBĚŽNÝ PROTOKOL:');
+    state.events.forEach(event => lines.push((event.time ? event.time + '  ' : '') + event.text));
+  }
+  let reportText = lines.join('\\n');
+  // Script Properties mají limit velikosti jedné hodnoty; zachováme začátek i závěrečný protokol.
+  if (reportText.length > 8000) reportText = reportText.slice(0, 7600) + '\\n\\n[Report byl zkrácen kvůli limitu úložiště.]\\n';
+  PropertiesService.getScriptProperties().setProperty(CLEANUP_REPORT_PROPERTY_, JSON.stringify({
+    updated: new Date().toISOString(),
+    reportText: reportText
+  }));
 }
 
 function nacistPrubehUklidu_() {
@@ -136,7 +183,22 @@ function doGet(e) {
       };
     }
 
+    ulozitReportUklidu_(result);
     return vytvorJsonpOdpoved_(callback, result);
+  }
+
+  if (action === 'report') {
+    if (!callbackValid) {
+      return ContentService.createTextOutput('Invalid callback')
+        .setMimeType(ContentService.MimeType.TEXT);
+    }
+    let report = null;
+    try {
+      report = JSON.parse(PropertiesService.getScriptProperties().getProperty(CLEANUP_REPORT_PROPERTY_) || 'null');
+    } catch (e) {}
+    return vytvorJsonpOdpoved_(callback, report
+      ? { status: 'OK', updated: report.updated, reportText: report.reportText }
+      : { status: 'EMPTY' });
   }
 
   if (action === 'progress') {
