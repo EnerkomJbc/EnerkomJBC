@@ -2952,7 +2952,8 @@ historyStatus.textContent = 'Načítám seznam období…';
         { type:'marfy_prehled', label:'MARFY – přehled' },
         { type:'marfy_sestava', label:'MARFY – sestava' },
         { type:'edc_sdileni', label:'EDC – sdílení' },
-        { type:'edc_vyroba', label:'EDC – výroba' }
+        { type:'edc_vyroba', label:'EDC – výroba' },
+        { type:'edc_sestava', label:'EDC – sestava' }
     ];
 
     function uploadInfoMonthKey(file) {
@@ -3269,11 +3270,11 @@ historyStatus.textContent = 'Načítám seznam období…';
             const tr = document.createElement('tr');
             tr.className = 'upload-info-row-' + state.state;
             const values = [periodLabel, file.source || '—',
-                ({ marfy_prehled:'MARFY – přehled sdílení', marfy_sestava:'MARFY – sestava', edc_vyroba:'EDC – výroba', edc_sdileni:'EDC – sdílení' })[file.type] || file.type || 'CSV',
+                ({ marfy_prehled:'MARFY – přehled sdílení', marfy_sestava:'MARFY – sestava', edc_vyroba:'EDC – výroba', edc_sestava:'EDC – sestava', edc_sdileni:'EDC – sdílení' })[file.type] || file.type || 'CSV',
                 file.group || '—', state.label, uploadInfoDate(range?.from), uploadInfoDate(range?.to), file.name];
             values.forEach((value, index) => {
                 const td = document.createElement('td');
-                const shortValue = index === 2 ? ({ marfy_prehled:'Přehled', marfy_sestava:'Sestava', edc_vyroba:'Výroba', edc_sdileni:'Sdílení' })[file.type] || value : index === 4 ? ({ complete:'Kompletní', partial:'Neúplné', unknown:'Neověřeno' })[state.state] : value;
+                const shortValue = index === 2 ? ({ marfy_prehled:'Přehled', marfy_sestava:'Sestava', edc_vyroba:'Výroba', edc_sestava:'Sestava EDC', edc_sdileni:'Sdílení' })[file.type] || value : index === 4 ? ({ complete:'Kompletní', partial:'Neúplné', unknown:'Neověřeno' })[state.state] : value;
                 if (index === 7) {
                     const confirmedAt = file.last_confirmed_at || file.uploaded_at || file.confirmed_at;
                     const stamp = uploadInfoUploadedAt(confirmedAt);
@@ -3741,6 +3742,7 @@ historyStatus.textContent = 'Načítám seznam období…';
                             MARFY_PREHLED: 'MARFY – přehled',
                             MARFY_SESTAVA: 'MARFY – sestava',
                             EDC_VYROBA: 'EDC – výroba',
+                            EDC_SESTAVA: 'EDC – sestava',
                             EDC_SDILENI: 'EDC – sdílení'
                         };
                         const actionNames = {
