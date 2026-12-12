@@ -598,7 +598,7 @@ function urciTypCSV_(name, header, rows) {
       return row && row.some(function(value) { return String(value || '').trim() !== ''; });
     });
     const isDate = function(value) {
-      return /^(?:[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2})$/.test(String(value || '').trim());
+      return /^(?:[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2})$/.test(String(value || '').trim());
     };
     const validRows = dataRows.length > 0 && dataRows.every(function(row) {
       if (!/^[0-9]{18}$/.test(String(row[edcHeaderIndex.eano] || '').trim())) return false;
