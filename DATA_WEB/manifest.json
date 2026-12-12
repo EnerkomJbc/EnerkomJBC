@@ -205,6 +205,50 @@
       "uploaded_at": "2026-12-12T23:18:57.370Z"
     },
     {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-08.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-08.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-08",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
+      "uploaded_at": "2026-12-12T23:23:04.267Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-09.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-09.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-09",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
+      "uploaded_at": "2026-12-12T23:23:04.267Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-10.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-10.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-10",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
+      "uploaded_at": "2026-12-12T23:23:04.267Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2026-11.csv",
+      "path": "DATA_WEB/2026/data_edc/edc_sestava_sk-EnerkomJBC_01_2026-11.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-11",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
+      "uploaded_at": "2026-12-12T23:23:04.267Z"
+    },
+    {
       "name": "edc_vyroba_sk-EnerkomJBC_01_2026-10.csv",
       "path": "DATA_WEB/2026/data_edc/edc_vyroba_sk-EnerkomJBC_01_2026-10.csv",
       "source": "EDC",
@@ -458,6 +502,17 @@
       "status": "current",
       "last_confirmed_at": "2026-12-06T18:50:29.580Z",
       "uploaded_at": "2026-12-06T18:50:29.580Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2027-01.csv",
+      "path": "DATA_WEB/2027/data_edc/edc_sestava_sk-EnerkomJBC_01_2027-01.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2027-01",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
+      "uploaded_at": "2026-12-12T23:23:04.267Z"
     }
   ],
   "purged_paths": [
