@@ -2,7 +2,7 @@
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
  * NAPOSLEDY UPRAVENO VE VERZI WEBU: 69
- * DATUM ÚPRAVY: 12. 12. 2026
+ * DATUM ÚPRAVY: 13. 12. 2026
  * Poznámka: číslo verze označuje poslední verzi webové aplikace, ve které byl tento Apps Script upraven.
  * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
  * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
