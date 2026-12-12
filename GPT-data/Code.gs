@@ -1283,11 +1283,11 @@ function diagnostikaDavkyUpload() {
 
 
 function urciObdobiDavky_(typ, nazev, data) {
-  // EDC sestava je stavový export. Její měsíc určujeme z data stažení
-  // v názvu souboru, nikoli z DatumOd/DatumDo (to je platnost vazby).
+  // EDC sestava je stavový export. Používáme přesné datum stažení
+  // z názvu souboru, nikoli DatumOd/DatumDo (to je platnost vazby).
   if (typ === 'EDC_SESTAVA') {
     const snapshot = String(nazev).match(/([0-9]{4})-([0-9]{2})-([0-9]{2})/);
-    return snapshot ? snapshot[2] + '/' + snapshot[1] : 'NEZJIŠTĚNO';
+    return snapshot ? snapshot[3] + '.' + snapshot[2] + '.' + snapshot[1] : 'NEZJIŠTĚNO';
   }
 
   // MARFY sestava má období uvedené v názvu souboru.
