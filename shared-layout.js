@@ -58,10 +58,21 @@ const updatePagesBuildInfo=async()=>{
     const response=await fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/actions/runs?per_page=30',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
     if(!response.ok) throw new Error('GitHub API '+response.status);
     const data=await response.json();
-    const run=(data.workflow_runs||[]).find(item=>item.path==='dynamic/pages/pages-build-deployment'&&item.status==='completed'&&item.conclusion==='success');
+    const successful=(data.workflow_runs||[]).filter(item=>item.path==='dynamic/pages/pages-build-deployment'&&item.status==='completed'&&item.conclusion==='success');
+    const run=successful[0];
     if(!run) throw new Error('Úspěšné Pages nasazení nebylo nalezeno');
     apply(run);
-    try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),run}));}catch(_){}
+    if(historyRange){
+      const numbers=successful.map(item=>Number(item.run_number)).filter(n=>Number.isFinite(n)&&n>=APP_VERSION_BUILD_START).sort((a,b)=>a-b);
+      const ranges=[];
+      for(const number of numbers){
+        const last=ranges[ranges.length-1];
+        if(last&&number===last[1]+1) last[1]=number;
+        else ranges.push([number,number]);
+      }
+      historyRange.textContent='Buildy '+ranges.map(([from,to])=>from===to?String(from):from+'-'+to).join(', ');
+    }
+    try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),run,successfulBuilds:successful.map(item=>item.run_number)}));}catch(_){}
   }catch(error){
     if(headerBuild) headerBuild.textContent='?';
     if(footerBuild) footerBuild.textContent='V'+APP_VERSION+' | build se nepodařilo načíst';
