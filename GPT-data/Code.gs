@@ -666,7 +666,8 @@ function urciTypCSV_(name, header, rows) {
     };
     const validRows = dataRows.length > 0 && dataRows.every(function(row) {
       if (!/^[0-9]{18}$/.test(String(row[edcHeaderIndex.eano] || '').trim())) return false;
-      if (!isDate(row[edcHeaderIndex.datumod]) || !isDate(row[edcHeaderIndex.datumdo])) return false;
+      // DatumOd určuje měsíc zařazení. DatumDo se záměrně neověřuje ani nepoužívá.
+      if (!isDate(row[edcHeaderIndex.datumod])) return false;
       let hasSource = false;
       for (let i = 1; i <= 5; i++) {
         const eanIndex = edcHeaderIndex['eand' + i];
