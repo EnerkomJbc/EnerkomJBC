@@ -307,15 +307,15 @@
         .map-legend { position:absolute; bottom:14px; right:14px; background:rgba(255,255,255,.96); padding:5px 7px; border-radius:7px; box-shadow:0 2px 7px rgba(0,0,0,.18); z-index:1000; font-size:11px; line-height:1.25; border:1px solid #d5e2d5; min-width:0; width:150px; box-sizing:border-box; }
         /* Měřítko pod přepínačem: stejná šířka a dva stejné dílky. */
         .leaflet-control-scale { width:170px !important; box-sizing:border-box !important; margin:0 10px 10px 0 !important; }
-        .map-base-switcher { display:flex; gap:5px; padding:6px; background:rgba(255,255,255,.96); border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
-        .map-base-switcher button { display:flex; align-items:center; gap:6px; border:1px solid #9bb99e; border-radius:6px; background:#fff; color:#315d3c; padding:7px 10px; font:600 12px Arial,sans-serif; cursor:pointer; white-space:nowrap; }
+        .map-base-switcher { display:flex; width:170px; box-sizing:border-box; gap:4px; padding:5px; background:rgba(255,255,255,.96); border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+        .map-base-switcher button { display:flex; flex:1 1 0; min-width:0; height:32px; align-items:center; justify-content:center; border:1px solid #9bb99e; border-radius:6px; background:#fff; color:#315d3c; padding:5px; cursor:pointer; }
         .map-base-switcher button.active { background:var(--brand-green); border-color:var(--brand-green); color:#fff; }
         .map-base-switcher button:focus-visible,.map-fullscreen-control button:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
-        .map-base-switcher svg { width:16px; height:16px; flex:0 0 16px; }
+        .map-base-switcher svg { width:19px; height:19px; flex:0 0 19px; }
         .map-fullscreen-control button { display:block; width:30px; height:30px; border:0; border-radius:4px; background:#fff; color:#222; font-size:18px; font-weight:700; cursor:pointer; box-shadow:0 1px 5px rgba(0,0,0,.45); }
         #geomap-container:fullscreen { width:100vw !important; height:100vh !important; border:0; border-radius:0; }
         #geomap-container:fullscreen .map-watermark { bottom:18px; }
-        @media(max-width:600px) { .map-base-switcher { gap:3px; padding:4px; } .map-base-switcher button { padding:7px 6px; font-size:10px; gap:3px; } .map-base-switcher svg { width:14px; height:14px; } }
+        @media(max-width:600px) { .map-base-switcher { width:170px; gap:4px; padding:5px; } .map-base-switcher button { height:32px; padding:5px; } .map-base-switcher svg { width:18px; height:18px; } }
         .leaflet-control-scale-line { box-sizing:border-box !important; width:100% !important; min-width:0 !important; border:1px solid #64748b !important; border-top:0 !important; color:#334155 !important; background:linear-gradient(to right,rgba(100,116,139,.22) 0 50%,rgba(255,255,255,.92) 50% 100%) !important; font-size:12px !important; font-weight:600; text-align:center; }
         .leaflet-control-scale-line:not(:first-child) { display:none; }
         .leaflet-top.leaflet-right .leaflet-control { clear:both; }
@@ -1705,7 +1705,7 @@
             const baseSwitcher = L.control({ position:'topright' });
             baseSwitcher.onAdd = function() {
                 const wrap = L.DomUtil.create('div', 'map-base-switcher');
-                wrap.innerHTML = '<button type="button" data-map-base="streets" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg>Uliční</button><button type="button" data-map-base="satellite" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5 5l4 4m6 6 4 4M19 5l-4 4m-6 6-4 4M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Satelitní</button><button type="button" data-map-base="none" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h16"/></svg>Bez mapy</button>';
+                wrap.innerHTML = '<button type="button" data-map-base="streets" class="active" aria-pressed="true" title="Uliční mapa" aria-label="Uliční mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg></button><button type="button" data-map-base="satellite" aria-pressed="false" title="Satelitní mapa" aria-label="Satelitní mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5 5l4 4m6 6 4 4M19 5l-4 4m-6 6-4 4M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button><button type="button" data-map-base="none" aria-pressed="false" title="Bez mapového podkladu" aria-label="Bez mapového podkladu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>';
                 L.DomEvent.disableClickPropagation(wrap);
                 L.DomEvent.on(wrap, 'click', function(event) {
                     const button = event.target.closest('button[data-map-base]');
