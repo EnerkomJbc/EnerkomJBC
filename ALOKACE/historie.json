@@ -1,11 +1,11 @@
 [
   {
-    "when": "12. 12. 2026 15:05:07",
-    "timestamp": "2026-12-12T14:05:07.173Z",
+    "when": "12. 12. 2026 15:09:10",
+    "timestamp": "2026-12-12T14:09:10.695Z",
     "period": "Poslední dostupné neukončené období – 01-12-2026 až 08-12-2026 (PRŮBĚŽNÉ)",
     "targetMonth": "2027-01",
-    "reportNumber": 10,
-    "reportFileName": "ENERKOM_ALOKACE_OPT-2.04_2027-01_report-010.csv",
+    "reportNumber": 11,
+    "reportFileName": "ENERKOM_ALOKACE_OPT-2.04_2027-01_report-011.csv",
     "sources": 10,
     "rows": 143,
     "algorithmVersion": "EDC-HOURLY-OPT-2.04",
