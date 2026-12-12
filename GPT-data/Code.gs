@@ -2,13 +2,15 @@
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
  * NAPOSLEDY UPRAVENO VE VERZI WEBU: 69
- * DATUM ÚPRAVY: 12. 12. 2026
+ * DATUM ÚPRAVY: 13. 12. 2026
  * Poznámka: číslo verze označuje poslední verzi webové aplikace, ve které byl tento Apps Script upraven.
  * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
  * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
  * chybné, nevybrané a neúspěšně synchronizované soubory zůstávají v Upload.
  * MARFY přehled se rozpoznává podle hlavičky a datových řádků, ne názvu.
  * Jeden aktuální soubor se udržuje pro typ + skupinu + kalendářní měsíc.
+ * EDC SESTAVA se rozděluje podle měsíce DatumOd; DatumDo se ignoruje.
+ * Datum v názvu vstupního EDC exportu slouží pouze k identifikaci staženého snapshotu.
  * Starší měsíční revize se odstraňují až po ověření jejich odstranění z GitHubu.
  * Čas posledního úspěšného nahrání nebo potvrzení aktuálnosti se ukládá do popisu souboru a manifestu.
  * Po ověřené synchronizaci původního EDC CSV vzniká hodinový soubor přímo na GitHubu v DATA_WEB/HOURLY/YYYY/.
@@ -1345,11 +1347,24 @@ function diagnostikaDavkyUpload() {
 
 
 function urciObdobiDavky_(typ, nazev, data) {
-  // EDC sestava je stavový export. Používáme přesné datum stažení
-  // z názvu souboru, nikoli DatumOd/DatumDo (to je platnost vazby).
+  // EDC SESTAVA: období určuje výhradně DatumOd v jednotlivých řádcích.
+  // DatumDo se záměrně ignoruje. Každý měsíční výřez má vlastní soubor.
   if (typ === 'EDC_SESTAVA') {
-    const snapshot = String(nazev).match(/([0-9]{4})-([0-9]{2})-([0-9]{2})/);
-    return snapshot ? snapshot[3] + '.' + snapshot[2] + '.' + snapshot[1] : 'NEZJIŠTĚNO';
+    const index = (data[0] || []).map(function(v) {
+      return String(v || '').trim().toLowerCase();
+    }).indexOf('datumod');
+    if (index < 0) return 'NEZJIŠTĚNO';
+    const months = {};
+    (data || []).slice(1).forEach(function(row) {
+      const m = String(row[index] || '').trim().match(/^(?:(\d{1,2})\.(\d{1,2})\.(\d{4})|(\d{4})-(\d{2})-(\d{2}))$/);
+      if (!m) return;
+      const year = m[3] ? m[3] : m[4];
+      const month = m[2] ? m[2] : m[5];
+      months[year + '-' + String(Number(month)).padStart(2, '0')] = true;
+    });
+    const keys = Object.keys(months).sort();
+    if (keys.length !== 1) return keys.length ? 'VÍCE OBDOBÍ' : 'NEZJIŠTĚNO';
+    return keys[0].slice(5, 7) + '/' + keys[0].slice(0, 4);
   }
 
   // MARFY sestava má období uvedené v názvu souboru.
@@ -1718,10 +1733,10 @@ function opravitManifestDataWeb2026() {
 
 
 // Měsíční identita exportu: jeden soubor pro typ + skupinu + kalendářní měsíc.
-// U MARFY přehledu ignorujeme rozdílný konec průběžného exportu (1., 2., 5. den…).
+ // U MARFY přehledu ignorujeme rozdílný konec průběžného exportu (1., 2., 5. den…).
+ // U EDC SESTAVA je měsíc určen sloupcem DatumOd, nikoli názvem exportu.
 function mesicKlicDavky_(period, type) {
-  // EDC SESTAVA je jediný aktuální snapshot, ne měsíční datová řada.
-  if (type === 'EDC_SESTAVA') return 'AKTUALNI';
+  // EDC SESTAVA se eviduje po měsících podle DatumOd stejně jako ostatní data.
   const value = String(period || '').trim();
   let m = value.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
   if (m) return m[3] + '-' + String(Number(m[2])).padStart(2, '0');
@@ -1730,6 +1745,65 @@ function mesicKlicDavky_(period, type) {
   m = value.match(/(\d{4})-(0[1-9]|1[0-2])/);
   if (m) return m[1] + '-' + m[2];
   throw new Error('Nelze určit kalendářní měsíc období: ' + value);
+}
+
+
+// Rozdělí EDC_SESTAVA podle měsíce DatumOd. DatumDo se nikdy nepoužívá.
+// Jeden původní export může vytvořit více samostatných měsíčních souborů.
+function rozdelitEdcSestavuPoMesicich_(rows) {
+  if (!Array.isArray(rows) || rows.length < 2) {
+    throw new Error('EDC SESTAVA neobsahuje datové řádky.');
+  }
+  const header = rows[0] || [];
+  const normalized = header.map(function(v) {
+    return String(v || '').trim().toLowerCase();
+  });
+  const dateIndex = normalized.indexOf('datumod');
+  if (dateIndex < 0) throw new Error('V EDC SESTAVA chybí sloupec DatumOd.');
+
+  const groups = {};
+  rows.slice(1).forEach(function(row, rowIndex) {
+    if (!row || !row.some(function(v) { return String(v == null ? '' : v).trim() !== ''; })) return;
+    const raw = String(row[dateIndex] || '').trim();
+    let match = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    let year, month, day;
+    if (match) {
+      day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
+    } else {
+      match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (match) { year = Number(match[1]); month = Number(match[2]); day = Number(match[3]); }
+    }
+    if (!match || month < 1 || month > 12 || day < 1 || day > 31) {
+      throw new Error('Neplatné DatumOd v řádku ' + (rowIndex + 2) + ': ' + raw);
+    }
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+      throw new Error('Neplatné kalendářní DatumOd v řádku ' + (rowIndex + 2) + ': ' + raw);
+    }
+    const key = year + '-' + String(month).padStart(2, '0');
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(row);
+  });
+
+  return Object.keys(groups).sort().map(function(key) {
+    const monthRows = [header].concat(groups[key]);
+    const content = monthRows.map(function(row) {
+      return row.map(function(value) {
+        const cell = String(value == null ? '' : value);
+        return /[;"\r\n]/.test(cell) ? '"' + cell.replace(/"/g, '""') + '"' : cell;
+      }).join(';');
+    }).join('\r\n') + '\r\n';
+    const year = key.slice(0, 4);
+    const month = key.slice(5, 7);
+    return {
+      monthKey: key,
+      period: month + '/' + year,
+      year: Number(year),
+      name: 'edc_sestava_sk-EnerkomJBC_01_' + key + '.csv',
+      content: content,
+      rowCount: groups[key].length
+    };
+  });
 }
 
 function skupinaDavky_(type, name) {
@@ -1908,42 +1982,64 @@ function zpracovatUpload() {
         throw new Error('Nepodařilo se rozpoznat typ CSV.');
       }
 
-      const period = urciObdobiDavky_(type, name, rows);
-      if (!period || period === 'NEZJIŠTĚNO') {
-        throw new Error('Nepodařilo se určit období.');
-      }
-      const targetName = nazevPodleSkutecnehoObdobiDavky_(type, name, rows);
-
-      const hash = hashSouborDavky_(file.getBlob());
       const created = file.getDateCreated().getTime();
-      const year = rokZObdobiDavky_(type, name, period);
+      const uploadedAt = new Date(created).toISOString();
+      const confirmedAt = new Date().toISOString();
 
-      davka.push({
-        file: file,
-        name: targetName,
-        content: rawContent,
-        type: type,
-        period: period,
-        monthKey: mesicKlicDavky_(period, type),
-        group: skupinaDavky_(type, targetName),
-        endDate: konecObdobiDavky_(period),
-        year: year,
-        hash: hash,
-        created: created,
-        uploadedAt: new Date(created).toISOString(),
-        confirmedAt: new Date().toISOString()
-      });
-
-      Logger.log(
-        'ROZPOZNÁNO: ' + name +
-        ' | ' + type +
-        ' | ' + period +
-        ' | ' + rows.length + ' řádků' +
-        (targetName !== name ? ' | CÍLOVÝ NÁZEV: ' + targetName : '')
-      );
-      ulozitPrubehUklidu_('running', 'Načítám a kontroluji CSV v Upload…',
-        'Rozpoznán soubor: ' + name + ' | ' + type + ' | ' + period +
-        (targetName !== name ? ' | název v DATA_WEB bude opraven na ' + targetName : ''));
+      if (type === 'EDC_SESTAVA') {
+        // Každý řádek patří do měsíce podle DatumOd; DatumDo ignorujeme.
+        const monthlyParts = rozdelitEdcSestavuPoMesicich_(rows);
+        if (!monthlyParts.length) throw new Error('EDC SESTAVA neobsahuje platné řádky.');
+        monthlyParts.forEach(function(part) {
+          const blob = Utilities.newBlob(part.content, 'text/csv');
+          davka.push({
+            file: file,
+            name: part.name,
+            content: part.content,
+            type: type,
+            period: part.period,
+            monthKey: part.monthKey,
+            group: 'EnerkomJBC_01',
+            endDate: konecObdobiDavky_(part.period),
+            year: part.year,
+            hash: hashSouborDavky_(blob),
+            created: created,
+            uploadedAt: uploadedAt,
+            confirmedAt: confirmedAt,
+            sourceName: name,
+            sourceMonthRows: part.rowCount
+          });
+          Logger.log('EDC SESTAVA ROZDĚLENA: ' + name + ' → ' + part.name +
+            ' | ' + part.period + ' | ' + part.rowCount + ' odběrů');
+          ulozitPrubehUklidu_('running', 'Rozděluji EDC sestavu podle DatumOd…',
+            'EDC SESTAVA: ' + part.period + ' | ' + part.rowCount + ' odběrů');
+        });
+      } else {
+        const period = urciObdobiDavky_(type, name, rows);
+        if (!period || period === 'NEZJIŠTĚNO') {
+          throw new Error('Nepodařilo se určit období.');
+        }
+        const targetName = nazevPodleSkutecnehoObdobiDavky_(type, name, rows);
+        davka.push({
+          file: file,
+          name: targetName,
+          content: rawContent,
+          type: type,
+          period: period,
+          monthKey: mesicKlicDavky_(period, type),
+          group: skupinaDavky_(type, targetName),
+          endDate: konecObdobiDavky_(period),
+          year: rokZObdobiDavky_(type, name, period),
+          hash: hashSouborDavky_(file.getBlob()),
+          created: created,
+          uploadedAt: uploadedAt,
+          confirmedAt: confirmedAt
+        });
+        Logger.log('ROZPOZNÁNO: ' + name + ' | ' + type + ' | ' + period +
+          ' | ' + rows.length + ' řádků');
+        ulozitPrubehUklidu_('running', 'Načítám a kontroluji CSV v Upload…',
+          'Rozpoznán soubor: ' + name + ' | ' + type + ' | ' + period);
+      }
     } catch (e) {
       chyby.push(name + ': ' + e.message);
       Logger.log('CHYBA: ' + name + ' – ' + e.message);
@@ -2331,8 +2427,12 @@ function zpracovatUpload() {
   const retainedNames = [];
   const removedIds = [];
   const retainedIds = [];
+  const sourceFilesToRemove = {};
   vybrane.forEach(function(item) {
-    const sourceFile = item.file;
+    sourceFilesToRemove[item.file.getId()] = item.file;
+  });
+  Object.keys(sourceFilesToRemove).forEach(function(sourceId) {
+    const sourceFile = sourceFilesToRemove[sourceId];
     let deleteErrorText = '';
     try {
       sourceFile.setTrashed(true);
@@ -2347,7 +2447,7 @@ function zpracovatUpload() {
       removed++;
       removedIds.push(sourceFile.getId());
       removedNames.push(sourceFile.getName());
-      Logger.log('ODSTRANĚNO Z UPLOAD PO OVĚŘENÍ GITHUBU: ' + sourceFile.getName());
+      Logger.log('ODSTRANĚNO Z UPLOAD PO OVĚŘENÍ VŠECH MĚSÍČNÍCH ČÁSTÍ: ' + sourceFile.getName());
       ulozitPrubehUklidu_('running', 'Odstraňuji úspěšně publikované vstupy z Upload…',
         'Odstraněno po ověření GitHubu: ' + sourceFile.getName());
     } else {
