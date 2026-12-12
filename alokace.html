@@ -2368,7 +2368,7 @@ loadPeriods();
 #proposalTables .priority-adjust-cell{position:relative;padding-right:24px!important;border-radius:4px;transition:background-color .15s ease}
 #proposalTables .priority-adjust-cell.semaphore-changed{background:#c9e2c5!important}
 #proposalTables .priority-adjust-cell.semaphore-outlier{background:#f08080!important}
-#proposalTables .priority-adjust-cell.semaphore-pulse{animation:allocationSemaphorePulse 2s steps(1,end) infinite}
+#proposalTables .priority-adjust-cell.semaphore-pulse{animation:allocationSemaphorePulse 2s linear infinite}
 @keyframes allocationSemaphorePulse{0%,49.999%{background:#c9e2c5!important}50%,100%{background:#f08080!important}}
 #proposalTables .allocation-undo-change{position:absolute;right:1px;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:21px;height:21px;padding:0;border:1px solid #829782;border-radius:5px;background:#fff;color:#355b36;font-size:16px;line-height:1;cursor:pointer;z-index:2}
 #proposalTables .priority-adjust-cell.semaphore-changed .allocation-undo-change,#proposalTables .priority-adjust-cell.semaphore-outlier .allocation-undo-change,#proposalTables .priority-adjust-cell.semaphore-pulse .allocation-undo-change{display:inline-flex}
@@ -2449,6 +2449,7 @@ loadPeriods();
    undo.hidden=!changed;
   });
   if(groupDirty)markPending(group);
+  else if(group.dataset.manualFinalPending!=='1'){delete group.dataset.optPending;group.querySelectorAll('.allocation-final-stale').forEach(el=>el.classList.remove('allocation-final-stale'))}
  };
  const markPending=group=>{
   group.dataset.optPending='1';
@@ -2459,7 +2460,7 @@ loadPeriods();
  };
  const clearPending=()=>{
   root.querySelectorAll('[data-allocation-group]').forEach(group=>{
-   delete group.dataset.optPending;
+   delete group.dataset.optPending;delete group.dataset.manualFinalPending;
    group.querySelectorAll('.allocation-final-stale').forEach(el=>el.classList.remove('allocation-final-stale'));
   });
  };
@@ -2470,6 +2471,7 @@ loadPeriods();
   if(!input.matches('[data-priority-override],[data-priority-value],[data-window-adjusted],[data-final-kwh],[data-final-percent],[data-window-final-kwh],[data-window-final-percent]'))return;
   const group=input.closest('[data-allocation-group]');
   if(!group)return;
+  if(input.matches('[data-final-kwh],[data-final-percent],[data-window-final-kwh],[data-window-final-percent]'))group.dataset.manualFinalPending='1';
   markPending(group);
   scheduleRefresh();
  });
