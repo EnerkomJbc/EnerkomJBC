@@ -27,7 +27,7 @@
 .data-vision-panel pre{margin:7px 0;padding:10px 12px;border-radius:6px;background:#f5f8f5;color:#334155;font:12px/1.5 Consolas,monospace;overflow-x:auto}
 .version-panel h3{margin:0 0 12px;font-size:16px}
 .version-history{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
-.version-history li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ed;font-size:13px}
+.version-history li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #edf1ed;font-size:13px}.version-meta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.version-description{min-width:0}
 .version-history li:last-child{border-bottom:0}
 .version-number{color:#4d7650;font-weight:700;white-space:nowrap}
 .footer-icon-btn{display:grid;place-items:center;width:56px;height:56px;min-height:56px;padding:0;border:1px solid #d5e2d5;border-radius:9px;background:#fff;color:#355b36;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
@@ -201,5 +201,5 @@ min-width:245px;
 
 /* Verze a build: popis buildu v patičce zůstává na jednom řádku. */
 .version-toggle small{white-space:nowrap;font-size:11px;letter-spacing:-.12px}
-.version-build-range{display:block;margin:2px 0 5px;color:#64748b;font-size:11px;font-weight:600;line-height:1.25}
+.version-build-range{display:block;margin:0;color:#64748b;font-size:11px;font-weight:600;line-height:1.25}
 .versioning-rules{margin:8px 0 14px;padding:10px 12px;border-left:3px solid #749c75;background:#f5f8f5;color:#475569;font-size:13px;line-height:1.55}
