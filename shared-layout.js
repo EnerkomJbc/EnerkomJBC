@@ -45,7 +45,7 @@ const updatePagesBuildInfo=async()=>{
   const apply=(run)=>{
     const build=String(run.run_number);
     const deployedAt=new Date(run.updated_at||run.created_at);
-    const stamp=Number.isNaN(deployedAt.getTime())?'':deployedAt.toLocaleString('cs-CZ',{dateStyle:'short',timeStyle:'short'});
+    const stamp=Number.isNaN(deployedAt.getTime())?'':[String(deployedAt.getDate()).padStart(2,'0'),String(deployedAt.getMonth()+1).padStart(2,'0'),String(deployedAt.getFullYear()).slice(-2)].join('.')+' '+String(deployedAt.getHours()).padStart(2,'0')+':'+String(deployedAt.getMinutes()).padStart(2,'0');
     if(headerBuild) headerBuild.textContent=build;
     if(footerBuild) footerBuild.textContent='V'+APP_VERSION+' | build '+build+(stamp?' | '+stamp:'');
     if(historyRange) historyRange.textContent='Buildy '+APP_VERSION_BUILD_START+'-'+build;
