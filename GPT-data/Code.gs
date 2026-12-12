@@ -115,9 +115,9 @@ function ulozitReportUklidu_(result) {
     lines.push('', 'PRŮBĚŽNÝ PROTOKOL:');
     state.events.forEach(event => lines.push((event.time ? event.time + '  ' : '') + event.text));
   }
-  let reportText = lines.join('\\n');
+  let reportText = lines.join('\n');
   // Script Properties mají limit velikosti jedné hodnoty; zachováme začátek i závěrečný protokol.
-  if (reportText.length > 8000) reportText = reportText.slice(0, 7600) + '\\n\\n[Report byl zkrácen kvůli limitu úložiště.]\\n';
+  if (reportText.length > 8000) reportText = reportText.slice(0, 7600) + '\n\n[Report byl zkrácen kvůli limitu úložiště.]\n';
   PropertiesService.getScriptProperties().setProperty(CLEANUP_REPORT_PROPERTY_, JSON.stringify({
     updated: new Date().toISOString(),
     reportText: reportText
