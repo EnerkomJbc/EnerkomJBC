@@ -100,16 +100,19 @@ const requestVisitorCounter=(params,callbackName,button)=>{
   script.src=VISITOR_COUNTER_URL+'?'+query.toString();
   document.head.appendChild(script);
 };
-const loadVisitorTotal=(done)=>{
-  const callbackName='ENERKOM_VISITOR_STATS';
+const loadVisitorRecords=(done)=>{
+  const callbackName='ENERKOM_VISITOR_LIST';
   const script=document.createElement('script');
+  let finished=false;
   const cleanup=()=>{
+    if(finished)return;
+    finished=true;
     try{delete window[callbackName];}catch(_){window[callbackName]=undefined;}
     script.remove();
   };
   window[callbackName]=(data)=>{cleanup();done(data||null);};
   script.onerror=()=>{cleanup();done(null);};
-  const query=new URLSearchParams({action:'count',callback:callbackName,_:String(Date.now())});
+  const query=new URLSearchParams({action:'list',callback:callbackName,_:String(Date.now())});
   script.src=VISITOR_COUNTER_URL+'?'+query.toString();
   document.head.appendChild(script);
 };
@@ -118,16 +121,17 @@ const openVisitorStats=()=>{
   if(!modal){
     const style=document.createElement('style');
     style.id='visitor-stats-style-v69';
-    style.textContent='.visitor-stats-modal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.58)}.visitor-stats-modal.open{display:flex}.visitor-stats-dialog{box-sizing:border-box;width:min(520px,100%);max-height:86vh;overflow:auto;padding:24px;border-radius:14px;background:#fff;color:#26352a;box-shadow:0 20px 60px rgba(0,0,0,.32);font-family:Arial,sans-serif}.visitor-stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e3e9e3;padding-bottom:12px}.visitor-stats-head h2{margin:0;color:#315d37;font-size:21px}.visitor-stats-close{border:0;border-radius:7px;background:#eef4ee;color:#315d37;font-size:24px;line-height:1;padding:5px 10px;cursor:pointer}.visitor-stats-total{margin:22px 0 8px;text-align:center;color:#315d37;font-size:48px;font-weight:800;font-variant-numeric:tabular-nums}.visitor-stats-caption{text-align:center;color:#5d6b60;font-size:13px}.visitor-stats-note{margin:20px 0 0;padding:13px 15px;border-radius:8px;background:#f3f6f3;color:#4d5b50;font-size:13px;line-height:1.55}.visitor-stats-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#778178;font-size:11px}.visitor-stats-refresh{border:1px solid #9caf9d;border-radius:7px;background:#fff;color:#315d37;padding:8px 12px;font-weight:700;cursor:pointer}.visitor-stats-refresh:disabled{opacity:.55;cursor:wait}@media(max-width:520px){.visitor-stats-dialog{padding:18px}.visitor-stats-total{font-size:40px}}';
+    style.textContent='.visitor-stats-modal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.62)}.visitor-stats-modal.open{display:flex}.visitor-stats-dialog{box-sizing:border-box;width:min(1120px,100%);max-height:90vh;overflow:hidden;padding:22px;border-radius:14px;background:#fff;color:#26352a;box-shadow:0 20px 60px rgba(0,0,0,.32);font-family:Arial,sans-serif;display:flex;flex-direction:column}.visitor-stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e3e9e3;padding-bottom:12px;flex-shrink:0}.visitor-stats-head h2{margin:0;color:#315d37;font-size:21px}.visitor-stats-close{border:0;border-radius:7px;background:#eef4ee;color:#315d37;font-size:24px;line-height:1;padding:5px 10px;cursor:pointer}.visitor-stats-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0}.visitor-stats-total{color:#315d37;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.visitor-stats-caption{color:#5d6b60;font-size:12px}.visitor-stats-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.visitor-stats-filter{max-width:100%;border:1px solid #b9c9ba;border-radius:7px;background:#fff;color:#26352a;padding:9px 32px 9px 11px;font-size:13px}.visitor-stats-table-wrap{overflow:auto;min-height:120px;max-height:calc(90vh - 230px);border:1px solid #e1e8e1;border-radius:8px}.visitor-stats-table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.visitor-stats-table th{position:sticky;top:0;background:#edf3ed;color:#315d37;text-align:left;font-weight:700;z-index:1}.visitor-stats-table th,.visitor-stats-table td{padding:10px 12px;border-bottom:1px solid #e8ede8}.visitor-stats-table td:first-child,.visitor-stats-table th:first-child{text-align:right;font-variant-numeric:tabular-nums}.visitor-stats-table tbody tr:nth-child(even){background:#f8faf8}.visitor-stats-table .visitor-ip{font-family:Consolas,monospace}.visitor-stats-empty{text-align:center!important;color:#778178;padding:24px!important}.visitor-stats-note{margin:12px 0 0;color:#657166;font-size:11px;line-height:1.45;flex-shrink:0}.visitor-stats-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#778178;font-size:11px;flex-shrink:0}.visitor-stats-refresh{border:1px solid #9caf9d;border-radius:7px;background:#fff;color:#315d37;padding:8px 12px;font-weight:700;cursor:pointer}.visitor-stats-refresh:disabled{opacity:.55;cursor:wait}@media(max-width:650px){.visitor-stats-dialog{padding:14px}.visitor-stats-summary{align-items:flex-start}.visitor-stats-total{font-size:25px}.visitor-stats-table{font-size:12px}.visitor-stats-table th,.visitor-stats-table td{padding:8px}.visitor-stats-table-wrap{max-height:calc(90vh - 250px)}}';
     document.head.appendChild(style);
     modal=document.createElement('div');
     modal.id='visitorStatsModal';
     modal.className='visitor-stats-modal';
-    modal.innerHTML='<section class="visitor-stats-dialog" role="dialog" aria-modal="true" aria-labelledby="visitorStatsTitle"><div class="visitor-stats-head"><h2 id="visitorStatsTitle">Přehled návštěvnosti</h2><button type="button" class="visitor-stats-close" id="visitorStatsClose" aria-label="Zavřít">×</button></div><div class="visitor-stats-total" id="visitorStatsTotal">…</div><div class="visitor-stats-caption">celkem zaznamenaných zobrazení stránek</div><div class="visitor-stats-note">Počítá se každé načtení stránky INDEX nebo ALOKACE, včetně obnovení stránky. Číslo proto vyjadřuje počet zobrazení, nikoli počet unikátních osob nebo zařízení. Podrobnější denní a stránkové rozdělení zatím počítadlo neposkytuje.</div><div class="visitor-stats-foot"><span id="visitorStatsUpdated">Načítám údaje…</span><button type="button" class="visitor-stats-refresh" id="visitorStatsRefresh">Obnovit</button></div></section>';
+    modal.innerHTML='<section class="visitor-stats-dialog" role="dialog" aria-modal="true" aria-labelledby="visitorStatsTitle"><div class="visitor-stats-head"><h2 id="visitorStatsTitle">Přehled návštěvnosti</h2><button type="button" class="visitor-stats-close" id="visitorStatsClose" aria-label="Zavřít">×</button></div><div class="visitor-stats-summary"><div><div class="visitor-stats-total" id="visitorStatsTotal">…</div><div class="visitor-stats-caption">celkem zaznamenaných přístupů</div></div><div class="visitor-stats-controls"><label for="visitorStatsFilter">Zobrazení:</label><select class="visitor-stats-filter" id="visitorStatsFilter"><option value="all">Všechny přístupy</option><option value="unique">Unikátní IP</option></select></div></div><div class="visitor-stats-table-wrap"><table class="visitor-stats-table"><thead><tr><th>Číslo přístupu</th><th>Datum a čas</th><th>IP adresa</th><th>Stránka</th><th>Klasifikace</th></tr></thead><tbody id="visitorStatsRows"><tr><td class="visitor-stats-empty" colspan="5">Načítám přístupy…</td></tr></tbody></table></div><div class="visitor-stats-note">Zobrazeno je posledních 10 záznamů. Při výběru „Unikátní IP“ zůstane pro každou plnou IP adresa pouze její nejnovější přístup. Číslo přístupu odpovídá původnímu pořadí v evidenci a filtrováním se nemění. Každé načtení stránky se počítá samostatně.</div><div class="visitor-stats-foot"><span id="visitorStatsUpdated">Načítám údaje…</span><button type="button" class="visitor-stats-refresh" id="visitorStatsRefresh">Obnovit</button></div></section>';
     document.body.appendChild(modal);
     modal.addEventListener('click',event=>{if(event.target===modal)closeVisitorStats();});
     modal.querySelector('#visitorStatsClose').addEventListener('click',closeVisitorStats);
     modal.querySelector('#visitorStatsRefresh').addEventListener('click',refreshVisitorStats);
+    modal.querySelector('#visitorStatsFilter').addEventListener('change',renderVisitorStatsRows);
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))closeVisitorStats();});
   }
   modal.classList.add('open');
@@ -138,21 +142,65 @@ const closeVisitorStats=()=>{
   const modal=document.getElementById('visitorStatsModal');
   if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
 };
+let visitorStatsRecords=[];
+const renderVisitorStatsRows=()=>{
+  const body=document.getElementById('visitorStatsRows');
+  const filter=document.getElementById('visitorStatsFilter');
+  if(!body||!filter)return;
+  let records=visitorStatsRecords.slice();
+  if(filter.value==='unique'){
+    const seen=new Set();
+    records=records.filter(record=>{
+      const ip=String(record.ip||'').trim();
+      if(!ip||seen.has(ip))return false;
+      seen.add(ip);
+      return true;
+    });
+  }
+  records=records.slice(0,10);
+  body.replaceChildren();
+  if(!records.length){
+    const row=document.createElement('tr');
+    const cell=document.createElement('td');
+    cell.colSpan=5;
+    cell.className='visitor-stats-empty';
+    cell.textContent='Zatím nejsou zaznamenány žádné přístupy.';
+    row.appendChild(cell);
+    body.appendChild(row);
+    return;
+  }
+  records.forEach(record=>{
+    const row=document.createElement('tr');
+    [record.number,record.datetime,record.ip,record.page,record.classification].forEach((value,index)=>{
+      const cell=document.createElement('td');
+      cell.textContent=String(value==null?'':value);
+      if(index===2)cell.className='visitor-ip';
+      row.appendChild(cell);
+    });
+    body.appendChild(row);
+  });
+};
 const refreshVisitorStats=()=>{
   const total=document.getElementById('visitorStatsTotal');
   const updated=document.getElementById('visitorStatsUpdated');
   const refresh=document.getElementById('visitorStatsRefresh');
+  const body=document.getElementById('visitorStatsRows');
   if(!total||!updated)return;
-  total.textContent='…';updated.textContent='Načítám údaje…';
+  total.textContent='…';
+  updated.textContent='Načítám údaje…';
+  if(body)body.innerHTML='<tr><td class="visitor-stats-empty" colspan="5">Načítám přístupy…</td></tr>';
   if(refresh)refresh.disabled=true;
-  loadVisitorTotal(data=>{
+  loadVisitorRecords(data=>{
     if(refresh)refresh.disabled=false;
-    const count=Number(data&&data.total);
-    if(data&&data.status==='OK'&&Number.isFinite(count)){
-      total.textContent=count.toLocaleString('cs-CZ');
+    if(data&&data.status==='OK'&&Array.isArray(data.records)){
+      visitorStatsRecords=data.records;
+      total.textContent=Number(data.total||0).toLocaleString('cs-CZ');
+      renderVisitorStatsRows();
       updated.textContent='Aktualizováno '+new Date().toLocaleString('cs-CZ');
     }else{
+      visitorStatsRecords=[];
       total.textContent='—';
+      if(body)body.innerHTML='<tr><td class="visitor-stats-empty" colspan="5">Přehled přístupů se nepodařilo načíst.</td></tr>';
       updated.textContent='Údaje se nepodařilo načíst. Zkuste Obnovit.';
     }
   });
