@@ -2345,8 +2345,22 @@ loadPeriods();
   input.value=item.suggestion.toFixed(2);
   input.dataset.manualEdited='1';
   input.dataset.outlierReplacement='1';
+  const rerunOptimization=allocationOptimized;
   input.dispatchEvent(new Event('input',{bubbles:true}));
   queueRefresh();
+  if(rerunOptimization){
+   const recalculate=document.getElementById('allocationRecalculate');
+   const status=document.getElementById('allocationRunStatus');
+   if(recalculate&&!recalculate.disabled){
+    if(status)status.textContent='Upravená spotřeba byla nahrazena. Spouštím nový úplný přepočet OPT-2.04, aby se aktualizovala finální spotřeba i alokace v obou variantách.';
+    recalculate.click();
+   }else if(status){
+    status.textContent='Upravená spotřeba byla nahrazena. Automatický přepočet OPT-2.04 nyní nelze spustit (přepočet již běží); po jeho dokončení bude nutné spustit nový přepočet.';
+   }
+  }else{
+   const status=document.getElementById('allocationRunStatus');
+   if(status)status.textContent='Náhrada upravené spotřeby je připravena. Finální spotřeba a alokace se vypočítají při následujícím spuštění OPT-2.04.';
+  }
  });
  const observer=new MutationObserver(()=>{
   if(!root.querySelector('[data-outlier-summary]'))queueRefresh();
