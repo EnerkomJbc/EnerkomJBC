@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -128,6 +128,17 @@
       "status": "current",
       "last_confirmed_at": "2026-12-09T19:35:53.766Z",
       "uploaded_at": "2026-12-09T19:35:53.766Z"
+    },
+    {
+      "name": "Export-odberovych-EAN-2026-12-12.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-odberovych-EAN-2026-12-12.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2026-12",
+      "status": "current",
+      "last_confirmed_at": "2026-12-12T22:15:41.158Z",
+      "uploaded_at": "2026-12-12T22:15:41.158Z"
     },
     {
       "name": "edc_sdileni_sk-EnerkomJBC_01_2026-10.csv",
