@@ -1859,7 +1859,7 @@ function popisSNahranimDavky_(description, confirmedAt) {
 // použít jako cíl přepsání; jeho řádky se zpracovávají do kanonických měsíčních CSV.
 function jeArchivniExportEdcSestavy_(type, name) {
   return type === 'EDC_SESTAVA' &&
-    /^Export-odberovych-EAN-\\d{4}-\\d{2}-\\d{2}(?:\\s*\\(\\d+\\))?\\.csv$/i.test(String(name || '').trim());
+    /^Export-odberovych-EAN-\d{4}-\d{2}-\d{2}(?:\s*\(\d+\))?\.csv$/i.test(String(name || '').trim());
 }
 
 function zjistitMesicniDuplicityDataWeb_() {
