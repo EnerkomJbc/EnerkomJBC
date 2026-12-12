@@ -2999,6 +2999,18 @@ function synchronizovatRokyNaGitHubu_(foldersByYear, preserveAllPaths, additiona
           zjistiOddelovacCSV_(content.split(/\r?\n/)[0])
         );
         const type = urciTypCSV_(file.getName(), rows[0], rows);
+
+        // Původní stažený EDC export může obsahovat více měsíců DatumOd.
+        // Je pouze archivním snapshotem; do manifestu vstupují jeho rozdělené měsíční soubory.
+        if (jeArchivniExportEdcSestavy_(type, file.getName())) {
+          const archiveParts = rozdelitEdcSestavuPoMesicich_(rows);
+          if (!archiveParts || !archiveParts.length) {
+            throw new Error('Archivní EDC export neobsahuje ověřitelné měsíční části: ' + file.getName());
+          }
+          Logger.log('GITHUB MANIFEST: archivní víceměsíční EDC export ověřen a vynechán z manifestu: ' + file.getName());
+          return;
+        }
+
         const periodRaw = urciObdobiDavky_(type, file.getName(), rows);
         let period = String(periodRaw || '').trim();
         const monthYear = period.match(/(0?[1-9]|1[0-2])\/(\d{4})/);
