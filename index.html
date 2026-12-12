@@ -480,8 +480,15 @@
         .upload-info-legend span { display:inline-flex; align-items:center; gap:5px; }
         .legend-dot { display:inline-block; width:8px; height:8px; border-radius:50%; }
         .legend-dot.complete { background:#3d914b; } .legend-dot.partial { background:#d99a2b; } .legend-dot.missing { background:#aeb8ae; }
-        .upload-info-counts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+        .upload-info-counts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
         .upload-info-count { padding:9px 10px; border:1px solid #e1e9e1; border-radius:7px; background:#fff; }
+        .upload-info-status-row { display:flex; align-items:stretch; gap:8px; margin-bottom:8px; }
+        .upload-info-status-row .history-status { flex:1 1 auto; min-width:0; }
+        .cleanup-report-download { flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #b9cbb9; border-radius:7px; background:#fff; color:#315d37; cursor:pointer; }
+        .cleanup-report-download svg { width:21px; height:21px; }
+        .cleanup-report-download:disabled { opacity:.4; cursor:not-allowed; }
+        @media(max-width:760px) { .upload-info-counts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(min-width:761px) and (max-width:980px) { .upload-info-counts { grid-template-columns:repeat(3,minmax(0,1fr)); } }
         .upload-info-count strong { display:block; font-size:12px; color:#334155; }
         .upload-info-count span { display:block; margin-top:3px; color:#64748b; font-size:11px; }
         .upload-info-details-toggle { margin:10px 0 0; padding:8px 12px; border:1px solid #cbd9cb; border-radius:6px; background:#fff; color:#355b36; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
@@ -877,7 +884,7 @@
     <section class="upload-info-storage">
       <h3>Obsah datového úložiště</h3>
       <div id="uploadInfoCounts" class="upload-info-counts"></div>
-      <div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div>
+      <div class="upload-info-status-row"><div id="uploadInfoStatus" class="history-status">Načítám seznam CSV souborů…</div><button type="button" id="cleanupReportDownload" class="cleanup-report-download" title="Stáhnout report posledního úklidu dat" aria-label="Stáhnout report posledního úklidu dat" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <button type="button" class="upload-info-details-toggle" id="uploadInfoDetailsToggle" aria-expanded="false">Zobrazit seznam CSV souborů</button>
       <div class="upload-info-filters" id="uploadInfoFilters" hidden>
         <div class="upload-info-filter-types" id="uploadInfoTypeFilters"></div>
@@ -3649,6 +3656,62 @@ historyStatus.textContent = 'Načítám seznam období…';
         });
         document.getElementById('headerSourceData')?.addEventListener('click', () => { closeHeaderMenus(); document.getElementById('sourceDataOpen')?.click(); });
         document.getElementById('headerInfoUpload')?.addEventListener('click', () => { closeHeaderMenus(); openUploadInfo(); });
+        // Stažení posledního reportu úklidu uloženého trvale v Apps Scriptu.
+        document.getElementById('cleanupReportDownload')?.addEventListener('click', () => {
+            const endpoint = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec';
+            const button = document.getElementById('cleanupReportDownload');
+            if (!button || button.disabled) return;
+            button.disabled = true;
+            const callbackName = 'enerkomCleanupReportResponse';
+            const old = document.getElementById('enerkomCleanupReportRequest');
+            if (old) old.remove();
+            window[callbackName] = data => {
+                const script = document.getElementById('enerkomCleanupReportRequest');
+                if (script) script.remove();
+                try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                button.disabled = false;
+                if (!data || data.status !== 'OK' || !data.reportText) {
+                    button.title = 'Report posledního úklidu zatím není k dispozici';
+                    return;
+                }
+                const blob = new Blob([data.reportText], {type:'text/plain;charset=utf-8'});
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'ENERKOM_report_posledniho_uklidu_' + (data.updated || new Date().toISOString()).replace(/[:.]/g,'-') + '.txt';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            };
+            const script = document.createElement('script');
+            script.id = 'enerkomCleanupReportRequest';
+            script.src = endpoint + '?action=report&callback=' + callbackName + '&_=' + Date.now();
+            script.onerror = () => {
+                script.remove();
+                try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                button.disabled = false;
+                button.title = 'Report se nepodařilo načíst';
+            };
+            document.head.appendChild(script);
+        });
+        // Při otevření InfoUPLOAD ověříme, zda už existuje uložený report.
+        const reportButton = document.getElementById('cleanupReportDownload');
+        if (reportButton) {
+            const callbackName = 'enerkomCleanupReportAvailability';
+            window[callbackName] = data => {
+                reportButton.disabled = !(data && data.status === 'OK' && data.reportText);
+                reportButton.title = reportButton.disabled ? 'Report posledního úklidu zatím není k dispozici' : 'Stáhnout report posledního úklidu dat';
+                try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                const request = document.getElementById('enerkomCleanupReportAvailabilityRequest');
+                if (request) request.remove();
+            };
+            const request = document.createElement('script');
+            request.id = 'enerkomCleanupReportAvailabilityRequest';
+            request.src = 'https://script.google.com/macros/s/AKfycbyIYLMvyK1SsOxZG3jmvXJmIgoOzsoEjQoIjyZ5ykkOBfId1EDJkDOnwC91IONx8lPx/exec?action=report&callback=' + callbackName + '&_=' + Date.now();
+            request.onerror = () => { request.remove(); try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; } };
+            document.head.appendChild(request);
+        }
         document.getElementById('allocationCalendarOpen')?.addEventListener('click', () => { openUploadInfo(); });
         document.getElementById('headerCleanupData')?.addEventListener('click', () => {
             closeHeaderMenus();
