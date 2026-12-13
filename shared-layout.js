@@ -5,7 +5,7 @@ const FOOTER="<footer class=\"contact-footer\" aria-label=\"Kontakty a informace
 const path=location.pathname.toLowerCase();
 const isAlokace=path.endsWith('/alokace.html') || path.endsWith('alokace.html');
 const style=document.createElement('link');
-style.rel='stylesheet';style.href='shared-layout.css?v=73-edc-export-layout';
+style.rel='stylesheet';style.href='https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=73-retention3-header-footer';
 document.head.appendChild(style);
 if(isAlokace) document.body.classList.add('is-alokace');
 if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);
