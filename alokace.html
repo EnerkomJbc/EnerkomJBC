@@ -2818,16 +2818,19 @@ loadPeriods();
    await allocationRepositoryLoadPromise;
    if(!allocationRepositoryReady)throw new Error('Archiv historie se nepodařilo načíst: '+allocationRepositoryError);
    const root=rowsRoot();allocationOptimized=false;
-   root.querySelectorAll('[data-allocation-group]').forEach(group=>{
-    group.querySelectorAll('[data-final-kwh],[data-final-percent],[data-window-final-kwh],[data-window-final-percent]').forEach(field=>{if(field.matches('input')){field.value='';field.disabled=true}else field.textContent='−'});
-    recalcAllocationGroup(group,true);
-   });
-   updateAllocationWindowPreview();
-   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   root.querySelectorAll('[data-allocation-group]').forEach(group=>group.querySelectorAll('[data-final-kwh],[data-final-percent],[data-window-final-kwh],[data-window-final-percent]').forEach(field=>{if(field.matches('input')){field.value='';field.disabled=true}else field.textContent='−'}));
    const fingerprint=await digest(payload);
-   state={schemaVersion:2,calculationVersion:'fresh-session-v2',generationId:makeGeneration(),sourceFingerprint:fingerprint,sourcePeriod:window.allocationSourcePeriod||'',targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',priorityRate:numberOf(document.getElementById('allocationPriorityRate')?.value)??10,phase:'approximation-ready',rows:collectRows(),auditLog:[],createdAt:timestamp(),updatedAt:timestamp()};
-   await writeSnapshot(state);window.ENERKOM_WORKSTATE_OK=true;initDone=true;
-   if(status())status().textContent='Nový pracovní sklad vytvořen z aktuálních EDC/MARFY dat. Priority a aproximace jsou připravené; finální oranžová data čekají na ruční spuštění OPT.';
+   const rawRows=[...root.querySelectorAll('[data-allocation-row]')].map(row=>({source:row.dataset.sourceEan||'',consumer:row.dataset.consumerEan||row.dataset.ean||'',baseConsumption:numberOf(row.dataset.baseConsumption),originalPriority:numberOf(row.dataset.originalPriority)}));
+   state={schemaVersion:2,calculationVersion:'fresh-session-v2',generationId:makeGeneration(),sourceFingerprint:fingerprint,sourcePeriod:window.allocationSourcePeriod||'',targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',phase:'source-ready',sourceRows:rawRows,rows:collectRows(),auditLog:[],createdAt:timestamp(),updatedAt:timestamp()};
+   await writeSnapshot(state);
+   state.phase='priority-ready';state.priorityRate=numberOf(document.getElementById('allocationPriorityRate')?.value)??10;state.rows=collectRows();state.updatedAt=timestamp();
+   await writeSnapshot(state);
+   updateAllocationWindowPreview();
+   root.querySelectorAll('[data-allocation-group]').forEach(group=>recalcAllocationGroup(group,true));
+   state.phase='approximation-ready';state.rows=collectRows();state.updatedAt=timestamp();
+   await writeSnapshot(state);
+   window.ENERKOM_WORKSTATE_OK=true;initDone=true;
+   if(status())status().textContent='Nový pracovní sklad vytvořen: aktuální vstupy, priority a aproximace jsou uloženy. Finální oranžová data čekají na ruční spuštění OPT.';
    resolveReady(true);
   }catch(error){initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='Nový pracovní sklad se nepodařilo připravit: '+(error.message||String(error));resolveReady(false)}
  }
