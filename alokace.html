@@ -2708,6 +2708,7 @@ loadPeriods();
     if(p)p.value=String(v.priority);
     if(black&&v.blackAdjusted!==null&&v.blackAdjusted!==undefined){
      black.value=String(v.blackAdjusted);
+     black.dispatchEvent(new Event('input',{bubbles:true}));
      black.dataset.manualEdited=v.blackManual?'1':'';
     }
     if(blue&&v.blueAdjusted!==null&&v.blueAdjusted!==undefined){
@@ -2719,7 +2720,6 @@ loadPeriods();
     }
     if(black)black.dataset.manualEdited=v.blackManual?'1':'';
    }
-  }
   }finally{suppressEvents=oldSuppress}
   return true;
  }
@@ -2727,6 +2727,7 @@ loadPeriods();
  function resetRecord(snapshot){
   const now=new Date();
   return{
+   ...(allocationRemoteCurrent&&typeof allocationRemoteCurrent==='object'?allocationRemoteCurrent:{}),
    reset:true,
    targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
    algorithmVersion:'EDC-HOURLY-OPT-2.05',
