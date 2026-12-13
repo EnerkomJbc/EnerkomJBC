@@ -1347,7 +1347,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
     const ean=canonicalEAN(btn.dataset.consumerDetail);
     const currentItems=allocationDetailBaseConfig.filter(x=>x.consumer===ean).sort((x,y)=>x.priority-y.priority);
     const proposalRows=[...$('proposalTables').querySelectorAll('[data-allocation-row][data-consumer-ean]')].filter(row=>canonicalEAN(row.dataset.consumerEan)===ean);
-    const proposedItems=proposalRows.map(row=>{const source=canonicalEAN(row.dataset.sourceEan),base=allocationDetailBaseConfig.find(x=>x.consumer===ean&&x.source===source);return{source,sourceName:base?.sourceName||allocationSourceNames[source]||source,priority:Math.max(1,Math.min(5,Math.round(numVal(row.querySelector('[data-priority-override]')?.value||base?.priority||1))))}}).filter(x=>x.source).sort((x,y)=>x.priority-y.priority);
+    const proposedItems=proposalRows.map(row=>{const source=canonicalEAN(row.dataset.sourceEan),base=allocationDetailBaseConfig.find(x=>x.consumer===ean&&x.source===source);return{source,sourceName:base?.sourceName||allocationSourceNames[source]||source,priority:String(row.querySelector('[data-priority-override]')?.value||base?.priority||1).toUpperCase()==='X'?'X':Math.max(1,Math.min(5,Math.round(numVal(row.querySelector('[data-priority-override]')?.value||base?.priority||1))))}}).filter(x=>x.source).sort((x,y)=>x.priority-y.priority);
     const currentBySource=new Map(currentItems.map(x=>[x.source,x])),proposalBySource=new Map(proposedItems.map(x=>[x.source,x]));
     const allSources=new Set([...currentBySource.keys(),...proposalBySource.keys()]);
     const changedSources=new Set([...allSources].filter(source=>{const before=currentBySource.get(source),after=proposalBySource.get(source);return !before||!after||before.priority!==after.priority}));
@@ -1355,7 +1355,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
     const currentPeriod=allocationDetailPeriod||allocationCurrentPeriod;
     const followingPeriod=nextPeriod(currentPeriod);
     const currentRows=currentItems.map(x=>'<tr class="'+(changedSources.has(x.source)?'allocation-consumer-changed':'')+'"><td>'+esc(x.sourceName||allocationSourceNames[x.source]||x.source)+'</td><td class="num">'+x.priority+'</td><td class="num">'+esc(fmtPercent(x.percent))+' %</td></tr>').join('');
-    const proposalTableRows=proposedItems.map(x=>'<tr class="'+(changedSources.has(x.source)?'allocation-consumer-changed':'')+'"><td>'+esc(x.sourceName)+'</td><td class="num">'+x.priority+'</td></tr>').join('');
+    const proposalTableRows=proposedItems.map(x=>'<tr class="'+(changedSources.has(x.source)?'allocation-consumer-changed':'')+'"><td>'+esc(x.sourceName)+'</td><td class="num">'+(x.priority==='X'?'X – vyřazeno':x.priority)+'</td></tr>').join('');
     const missingProposal=currentItems.filter(x=>!proposalBySource.has(x.source)).map(x=>'<tr class="allocation-consumer-changed"><td>'+esc(x.sourceName||x.source)+'</td><td class="num">—</td></tr>').join('');
     const missingCurrent=proposedItems.filter(x=>!currentBySource.has(x.source)).map(x=>'<tr class="allocation-consumer-changed"><td>'+esc(x.sourceName)+'</td><td class="num">'+x.priority+'</td></tr>').join('');
     modal.querySelector('#allocationConsumerTitle').textContent=currentItems[0]?.name||btn.textContent.trim();
@@ -2059,14 +2059,14 @@ function updateAllocationWindowPreview(){
   const source=canonicalEAN(group.dataset.sourceEan||''),rows=[...group.querySelectorAll('[data-allocation-row]')],adjustedValues=[];
   rows.forEach(row=>{delete row.dataset.windowApproxPercent});
   rows.forEach(row=>{
-   const ean=canonicalEAN(row.dataset.ean||''),priority=Math.max(1,Math.min(5,Math.round(Number(row.querySelector('[data-priority-override]')?.value)||1))),rate=Math.min(50,Math.max(0,Number(document.getElementById('allocationPriorityRate')?.value??10)))/100,factor=Math.pow(1-rate,priority-1);
+   const ean=canonicalEAN(row.dataset.ean||''),prioritySelect=row.querySelector('[data-priority-override]'),priority=String(prioritySelect?.value||'').toUpperCase()==='X'?0:Math.max(1,Math.min(5,Math.round(Number(prioritySelect?.value)||1))),rate=Math.min(50,Math.max(0,Number(document.getElementById('allocationPriorityRate')?.value??10)))/100,factor=Math.pow(1-rate,priority-1);
    let raw=0;
    monthWeights.forEach(period=>{
     let total=0;
     period.rows.forEach(hour=>{const production=hour.productionForAllocation?.[source]??hour.productionBySource[source]??0,consumption=hour.allocationConsumptionByConsumer?.[ean]??hour.consumptionByConsumer[ean]??0;if(production>=0.08)total+=consumption});
     raw+=period.weight*targetDays/Math.max(1,period.days)*total;
    });
-   const adjusted=raw*factor,blueField=row.querySelector('[data-window-adjusted]'),manualBlue=blueField?.dataset.manualEdited==='1',effectiveAdjusted=manualBlue?Math.max(0,Number(blueField.value)||0):adjusted;row.dataset.windowConsumptionRaw=String(raw);adjustedValues.push(effectiveAdjusted);
+   const adjusted=raw*factor,blueField=row.querySelector('[data-window-adjusted]'),manualBlue=blueField?.dataset.manualEdited==='1',effectiveAdjusted=priority===0?0:(manualBlue?Math.max(0,Number(blueField.value)||0):adjusted);row.dataset.windowConsumptionRaw=String(priority===0?0:raw);adjustedValues.push(effectiveAdjusted);if(priority===0){if(blueField)blueField.disabled=true;const ap=row.querySelector('[data-window-approx]');if(ap){ap.textContent='X – vyřazeno';ap.hidden=false}}else if(blueField)blueField.disabled=false;
    const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){if(el.tagName==='INPUT'){el.value=String(value).replace(/\s*(?:kWh|%)$/,'').replace(',','.');el.disabled=!show}else el.textContent=value;el.hidden=!show}};
    const base=Number(row.dataset.baseConsumption);
    put('[data-window-consumption]',fmtPreview(raw),true);
