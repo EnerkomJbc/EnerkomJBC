@@ -3,8 +3,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
-  "when": "13. 12. 2026 20:52:35",
-  "timestamp": "2026-12-13T19:52:35.535Z",
+  "when": "13. 12. 2026 20:53:00",
+  "timestamp": "2026-12-13T19:53:00.652Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
     {
@@ -109,7 +109,7 @@
       "title": "Fáze 1 — nulový sklad",
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
-      "timestamp": "2026-12-13T19:51:52.428Z"
+      "timestamp": "2026-12-13T19:52:05.912Z"
     },
     {
       "phase": 2,
@@ -120,13 +120,13 @@
         "sources": 10,
         "sourcePeriod": "2026-12"
       },
-      "timestamp": "2026-12-13T19:52:14.157Z"
+      "timestamp": "2026-12-13T19:52:30.893Z"
     }
   ],
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "4f886674-bfb7-412e-b67d-eac00eeb8800",
+    "generationId": "e56f2c4c-e229-4748-84ec-842b08ede1ea",
     "sourceFingerprint": "sha256-4809ed7f95e06358bb85c8d74d386c054953c861040352afe7b4ee894a882ee4",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
@@ -2974,7 +2974,7 @@
         "title": "Fáze 1 — nulový sklad",
         "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
         "details": {},
-        "timestamp": "2026-12-13T19:51:52.428Z"
+        "timestamp": "2026-12-13T19:52:05.912Z"
       },
       {
         "phase": 2,
@@ -2985,11 +2985,11 @@
           "sources": 10,
           "sourcePeriod": "2026-12"
         },
-        "timestamp": "2026-12-13T19:52:14.157Z"
+        "timestamp": "2026-12-13T19:52:30.893Z"
       }
     ],
-    "createdAt": "2026-12-13T19:52:14.171Z",
-    "updatedAt": "2026-12-13T19:52:35.535Z",
+    "createdAt": "2026-12-13T19:52:30.900Z",
+    "updatedAt": "2026-12-13T19:53:00.637Z",
     "priorityRate": 10
   }
 }
