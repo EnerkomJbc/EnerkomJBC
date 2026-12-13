@@ -4,8 +4,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 14:12:58",
-  "timestamp": "2026-12-13T13:12:58.850Z",
+  "when": "13. 12. 2026 14:14:56",
+  "timestamp": "2026-12-13T13:14:56.600Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "workState": {
     "auditLog": [],
@@ -1878,6 +1878,6 @@
       }
     ],
     "createdAt": "2026-12-13T12:13:58.798Z",
-    "updatedAt": "2026-12-13T13:12:57.709Z"
+    "updatedAt": "2026-12-13T13:14:55.280Z"
   }
 }
