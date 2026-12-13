@@ -1016,13 +1016,21 @@ footer.contact-footer{
         brandHeader.setAttribute('title', 'Kliknutím se vrátíte na začátek stránky');
     }
 
-    const versionToggle = document.getElementById('versionToggle');
-    const versionPanel = document.getElementById('versionPanel');
-    versionToggle.addEventListener('click', () => {
-        const expanded = versionToggle.getAttribute('aria-expanded') === 'true';
-        versionToggle.setAttribute('aria-expanded', String(!expanded));
-        versionPanel.classList.toggle('open', !expanded);
-        if (!expanded) requestAnimationFrame(() => versionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    // Paticka s ovladanim historie verzi je v HTML az za hlavnim skriptem.
+    // Obsluhu proto pripojujeme az po dokonceni parsovani DOM.
+    window.addEventListener('DOMContentLoaded', () => {
+        const versionToggle = document.getElementById('versionToggle');
+        const versionPanel = document.getElementById('versionPanel');
+        if (!versionToggle || !versionPanel) {
+            console.warn('Ovládání historie verzí není v dokumentu dostupné; hlavní aplikace pokračuje.');
+            return;
+        }
+        versionToggle.addEventListener('click', () => {
+            const expanded = versionToggle.getAttribute('aria-expanded') === 'true';
+            versionToggle.setAttribute('aria-expanded', String(!expanded));
+            versionPanel.classList.toggle('open', !expanded);
+            if (!expanded) requestAnimationFrame(() => versionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        });
     });
     
     // Vnořenou vizi dat lze otevřít až uvnitř rozbalené historie verzí.
