@@ -1691,7 +1691,7 @@ function loadPeriod(){
  $('analysisStatus').textContent='Načítám provozní data MARFY a výchozí napojení z EDC SESTAVY…';$('proposalTables').innerHTML='<div class="alokace-empty">Načítám výchozí data a pracovní návrh…</div>';
  if(!p.config||!p.edcConfig){$('analysisStatus').textContent='Pro toto období chybí EDC SESTAVA nebo doplňující MARFY sestava.';$('proposalTables').innerHTML='<div class="alokace-empty">Chybí povinná EDC SESTAVA. MARFY se jako náhradní zdroj napojení a priorit nepoužije.</div>';return}
  let a=null,c=null,e=null,edcCfg=null,failed=false,edcDone=false;
- const done=()=>{if(requestId!==periodLoadSequence||failed||a===null||c===null||edcCfg===null||!edcDone)return;try{buildAnalysis(a,c,e,p,edcCfg)}catch(err){$('analysisStatus').textContent='Chyba zpracování: '+err.message;$('proposalTables').innerHTML='<div class="alokace-empty">'+esc(err.message)+'</div>'}};
+ const done=()=>{if(requestId!==periodLoadSequence||failed||a===null||c===null||edcCfg===null||!edcDone)return;try{buildAnalysis(a,c,e,p,edcCfg);if(window.refreshAllocationOutlierReview)window.refreshAllocationOutlierReview()}catch(err){$('analysisStatus').textContent='Chyba zpracování: '+err.message;$('proposalTables').innerHTML='<div class="alokace-empty">'+esc(err.message)+'</div>'}};
  loadCSV(p.actual.file.id,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='Provozní CSV MARFY se nepodařilo načíst: '+d.error;return}a=d.content;done()});
  loadCSV(p.config.file.id,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='Doplňující sestavu MARFY se nepodařilo načíst: '+d.error;return}c=d.content;done()});
  loadCSV(p.edcConfig.path,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='EDC SESTAVU se nepodařilo načíst: '+d.error;return}edcCfg=d.content;done()});
@@ -2359,17 +2359,19 @@ loadPeriods();
   // .allocation-priority-setting je původně vnořené uvnitř .alokace-work-section,
   // proto jej nelze vložit přes root.insertBefore() (NotFoundError).
   const settings=root.querySelector('.allocation-priority-setting');
-  const mainTable=root.querySelector('.alokace-work-section > .alokace-table-wrap');
+  // Vyber první (hlavní) tabulku zdrojů bez závislosti na přímém vztahu rodič/dítě.
+  const mainTable=root.querySelector('.alokace-work-section .alokace-table-wrap');
   if(mainTable){
    if(settings)mainTable.insertAdjacentElement('afterend',settings);
-   if(settings)settings.insertAdjacentElement('afterend',section);
-   else mainTable.insertAdjacentElement('afterend',section);
+   settings?.insertAdjacentElement('afterend',section);
+   if(!settings)mainTable.insertAdjacentElement('afterend',section);
   }else{
-   if(settings){root.appendChild(settings);settings.insertAdjacentElement('afterend',section);}
-   else root.appendChild(section);
+   // Pokud je zobrazeno historické období bez nastavení, připoj kontrolu za obsah.
+   root.appendChild(section);
   }
  }
  let refreshQueued=false;
+ window.refreshAllocationOutlierReview=renderSummary;
  function queueRefresh(){
   if(refreshQueued)return;
   refreshQueued=true;
