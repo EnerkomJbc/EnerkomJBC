@@ -2731,7 +2731,6 @@ loadPeriods();
  function resetRecord(snapshot){
   const now=new Date();
   return{
-   ...(allocationRemoteCurrent&&typeof allocationRemoteCurrent==='object'?allocationRemoteCurrent:{}),
    reset:true,
    targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
    algorithmVersion:'EDC-HOURLY-OPT-2.05',
