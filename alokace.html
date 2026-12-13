@@ -1632,7 +1632,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
       const reportNumber=await nextAllocationReportNumber();
       const now=new Date(),selected=analysisPeriods.find(p=>p.key===$('analysisPeriod')?.value);
       const record={when:now.toLocaleString('cs-CZ'),timestamp:now.toISOString(),period:selected?selected.label:allocationCurrentPeriod,targetMonth:result.targetMonth,reportNumber,reportFileName:'ENERKOM_ALOKACE_OPT-2.06_'+result.targetMonth+'_report-'+String(reportNumber).padStart(3,'0')+'.csv',sources:result.sources,rows:result.rows,algorithmVersion:result.algorithmVersion,optimizationRounds:result.optimizationRounds||optimizationRounds,windowedResult:result.comparison&&result.comparison.windowed||null,baselineKwh:result.baselineKwh,optimizedKwh:result.optimizedKwh,gainKwh:result.gainKwh,gainPercent:result.gainPercent,moves:result.moves,evaluations:result.evaluations,roundHistory:result.roundHistory,moveHistory:result.moveHistory,historical:result.historical,values:result.values,sourceNames:allocationSourceNames,sourceProduction:result.sourceProduction,search:result.search||null,warnings:result.warnings||[],workState:window.ENERKOM_WORKSTATE_EXPORT()};
-      const nextHistory=[record,...allocationRemoteHistory];
+      const nextHistory=[record,...allocationRemoteHistory].slice(0,3);
       $('allocationRunStatus').textContent='Výpočet dokončen. Ukládám přepočet č. '+String(reportNumber).padStart(3,'0')+', historii a čítač na GitHub…';
       await saveAllocationRepository(record,nextHistory,{lastReportNumber:reportNumber});
       stopAllocationElapsed();
