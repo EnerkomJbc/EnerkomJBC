@@ -1146,8 +1146,9 @@ function $(id){return document.getElementById(id)}
 function fmtPercent(v){return Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:2})}
 async function loadAllocationJson(path,fallback){const r=await fetch(ALLOCATION_RAW_BASE+path+'?v='+Date.now(),{cache:'no-store'});if(r.status===404)return fallback;if(!r.ok)throw Error('Centrální soubor '+path+' se nepodařilo načíst (HTTP '+r.status+').');return r.json()}
 async function loadAllocationRepository(){
- const [current,history]=await Promise.all([loadAllocationJson(ALLOCATION_CURRENT_PATH,null),loadAllocationJson(ALLOCATION_HISTORY_PATH,[])]);
- allocationRemoteCurrent=current&&typeof current==='object'?current:null;
+ // Historie zůstává archivem. Starý pracovní záznam se nikdy nenačítá.
+ const history=await loadAllocationJson(ALLOCATION_HISTORY_PATH,[]);
+ allocationRemoteCurrent=null;
  allocationRemoteHistory=Array.isArray(history)?history:[];
  allocationRepositoryReady=true;allocationRepositoryError='';return true
 }
@@ -1688,7 +1689,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
  $('allocationProgressClose')?.addEventListener('click',closeAllocationProgress);
  $('allocationProgressX')?.addEventListener('click',closeAllocationProgress);
  renderAllocationHistory();
- allocationRepositoryLoadPromise.then(async()=>{renderAllocationHistory();renderAllocationDeadlineAlert();await window.ENERKOM_WORKSTATE_READY;if(window.ENERKOM_WORKSTATE_OK&&allocationRemoteCurrent?.reset!==true)restoreLatestAllocationResult()});
+ allocationRepositoryLoadPromise.then(async()=>{renderAllocationHistory();renderAllocationDeadlineAlert();await window.ENERKOM_WORKSTATE_READY;renderAllocationDeadlineAlert()});
  $('proposalTables').addEventListener('click',e=>{const toggle=e.target.closest('#proposalSourcesToggle');if(toggle){const expanded=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Sbalit seznam výrobních zdrojů':'Rozbalit seznam výrobních zdrojů');toggle.title=expanded?'Zobrazit pouze první tři zdroje':'Zobrazit všech deset zdrojů';toggle.textContent=expanded?'▲':'▼';const table=toggle.closest('.alokace-table');table?.querySelectorAll('tbody tr.alokace-source-row[data-proposal-source-index]').forEach(row=>{const hide=!expanded&&Number(row.dataset.proposalSourceIndex)>=3;row.hidden=hide;if(hide){const detail=row.nextElementSibling;if(detail?.matches('.alokace-detail-row'))detail.hidden=true;const sourceBtn=row.querySelector('[data-proposal-toggle]');sourceBtn?.setAttribute('aria-expanded','false');const chevron=sourceBtn?.querySelector('.alokace-chevron');if(chevron)chevron.textContent='›'}});return}const btn=e.target.closest('#allocationFullWidth');if(!btn)return;const wide=document.body.classList.toggle('allocation-page-wide');btn.setAttribute('aria-pressed',String(wide));btn.textContent=wide?'↙ Vrátit běžnou šířku':'⛶ Roztáhnout tabulku na celou šířku stránky'});
  $('proposalTables').addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-priority-override]'))return;const row=t.closest('[data-allocation-row]'),consumer=row?.dataset.consumerEan;if(!row||!consumer)return;const linked=[...$('proposalTables').querySelectorAll('[data-allocation-row][data-consumer-ean="'+consumer+'"]')];const originalOrder=[...linked].sort((x,y)=>numVal(x.querySelector('[data-priority-override]')?.value)-numVal(y.querySelector('[data-priority-override]')?.value));const moved=originalOrder.find(x=>x===row);const target=Math.max(1,Math.min(linked.length,Math.round(numVal(t.value))));const next=originalOrder.filter(x=>x!==moved);next.splice(target-1,0,moved);next.forEach((r,index)=>{const sel=r.querySelector('[data-priority-override]');sel.value=String(index+1);sel.classList.toggle('priority-changed',Number(sel.value)!==Number(sel.dataset.originalPriority));const base=numVal(r.dataset.baseConsumption),adjusted=r.querySelector('[data-priority-value]'),rate=Math.min(50,Math.max(0,numVal($('allocationPriorityRate')?.value??10)))/100;if(!adjusted.disabled){adjusted.value=(base*Math.pow(1-rate,index)).toFixed(2);adjusted.dataset.priorityDefault=adjusted.value;adjusted.dataset.manualEdited='';}const g=r.closest('[data-allocation-group]');if(g)recalcAllocationGroup(g,!allocationOptimized)});updateAllocationWindowPreview();});
  $('proposalTables').oninput=e=>{
@@ -2683,7 +2684,7 @@ loadPeriods();
  }
  function currentState(){
   return{
-   auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:(Array.isArray(state?.auditLog)?state.auditLog:[]),
+   auditLog:Array.isArray(state?.auditLog)?state.auditLog:[],
    schemaVersion:1,
    calculationVersion:CALCULATION_VERSION,
    generationId:state?.generationId||makeGeneration(),
@@ -2737,7 +2738,7 @@ loadPeriods();
   const now=new Date();
   return{
    reset:!snapshot,
-   auditLog:Array.isArray(snapshot?.auditLog)?snapshot.auditLog:(Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:[]),
+   auditLog:Array.isArray(snapshot?.auditLog)?snapshot.auditLog:[],
    targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
    algorithmVersion:'EDC-HOURLY-OPT-2.05',
    values:[],
@@ -2815,73 +2816,20 @@ loadPeriods();
   initStarted=true;
   try{
    await allocationRepositoryLoadPromise;
-   if(!allocationRepositoryReady)throw new Error('Centrální úložiště není dostupné: '+allocationRepositoryError);
-   const fingerprint=await digest(payload);
-   const current=allocationRemoteCurrent;
-   const stored=current&&current.workState;
-   const resetDetected=current?.reset===true;
-   if(resetDetected)restoreOriginalInputValues();
-   const expectedRows=collectRows();
-   const expectedKeys=new Set(expectedRows.map(x=>keyOf(x.source,x.consumer)));
-   const storedKeys=new Set(Array.isArray(stored?.rows)?stored.rows.map(x=>keyOf(x.source,x.consumer)):[]);
-   const valid=stored&&stored.schemaVersion===1&&stored.calculationVersion===CALCULATION_VERSION&&stored.sourceFingerprint===fingerprint&&Array.isArray(stored.rows)&&stored.rows.length===expectedRows.length&&storedKeys.size===expectedKeys.size&&[...expectedKeys].every(k=>storedKeys.has(k));
-   if(resetDetected){
-    const resetEvents=Array.isArray(current?.auditLog)?current.auditLog.filter(item=>item&&item.type==='reset'):[];
-    const keepReset=resetEvents[0]||{id:'audit-reset-'+Date.now(),timestamp:current?.timestamp||timestamp(),type:'reset',title:'RESET pracovního návrhu',summary:'Pracovní sklad byl vyprázdněn a tabulka obnovena z původních dat.',details:{targetMonth:current?.targetMonth||''}};
-    const {workState:discardedWorkState,...resetClean}=current||{};
-    if(discardedWorkState||!Array.isArray(current?.values)||current.values.length||!Array.isArray(current?.auditLog)||current.auditLog.length!==1||current.auditLog[0]?.id!==keepReset.id){
-     await saveAllocationRepository({...resetClean,reset:true,values:[],auditLog:[keepReset],note:'RESET: pracovní sklad vyprázdněn; v auditu zůstává pouze informace o RESETu.'},allocationRemoteHistory);
-    }
-    state=null;
-    window.ENERKOM_WORKSTATE_OK=true;
-    initDone=true;
-    if(status())status().textContent='RESET dokončen. Pracovní sklad je prázdný; tabulka byla obnovena z původních dat a priorit.';
-    resolveReady(true);
-    return;
-   }
-   if(valid){
-    state=JSON.parse(JSON.stringify(stored));
-    if(!applyRows(state))throw new Error('Uložený pracovní sklad neodpovídá aktuálním vazbám EANd–EANo.');
-    updateAllocationWindowPreview();
-    requestAnimationFrame(()=>requestAnimationFrame(updateAllocationWindowPreview));
-    window.ENERKOM_WORKSTATE_OK=true;
-    initDone=true;resolveReady(true);
-    return;
-   }
-   const forcedReset=!!current&&!resetDetected&&(!!current.workState||(Array.isArray(current.values)&&current.values.length>0));
-   const resetEvent=forcedReset?{
-    id:'audit-reset-'+Date.now(),
-    timestamp:timestamp(),
-    type:'reset',
-    title:'RESET – vynucen nesouladem dat',
-    summary:'Kontrolní otisk aktuálních vstupů se neshodoval s otiskem uloženého pracovního stavu. Předchozí pracovní změny byly zahozeny a proces začal znovu z aktuálních dat.',
-    details:{targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',sourcePeriod:window.allocationSourcePeriod||''}
-   }:null;
-   if(forcedReset)restoreOriginalInputValues();
-   state={
-    schemaVersion:1,
-    calculationVersion:CALCULATION_VERSION,
-    generationId:makeGeneration(),
-    sourceFingerprint:fingerprint,
-    sourcePeriod:window.allocationSourcePeriod||'',
-    targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
-    priorityRate:numberOf(document.getElementById('allocationPriorityRate')?.value)??10,
-    rows:collectRows(),auditLog:resetEvent?[resetEvent]:[],
-    createdAt:timestamp(),
-    updatedAt:timestamp()
-   };
+   if(!allocationRepositoryReady)throw new Error('Archiv historie se nepodařilo načíst: '+allocationRepositoryError);
+   const root=rowsRoot();allocationOptimized=false;
+   root.querySelectorAll('[data-allocation-group]').forEach(group=>{
+    group.querySelectorAll('[data-final-kwh],[data-final-percent],[data-window-final-kwh],[data-window-final-percent]').forEach(field=>{if(field.matches('input')){field.value='';field.disabled=true}else field.textContent='−'});
+    recalcAllocationGroup(group,true);
+   });
    updateAllocationWindowPreview();
-   await writeSnapshot(state);
-   requestAnimationFrame(()=>requestAnimationFrame(updateAllocationWindowPreview));
-   window.ENERKOM_WORKSTATE_OK=true;
-   initDone=true;
-   if(status())status().textContent=forcedReset?'Pracovní stav byl automaticky obnoven z aktuálních vstupních dat.':'Nový pracovní sklad vytvořen z aktuálních dat EDC/MARFY a hodinových podkladů.';
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const fingerprint=await digest(payload);
+   state={schemaVersion:2,calculationVersion:'fresh-session-v2',generationId:makeGeneration(),sourceFingerprint:fingerprint,sourcePeriod:window.allocationSourcePeriod||'',targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',priorityRate:numberOf(document.getElementById('allocationPriorityRate')?.value)??10,phase:'approximation-ready',rows:collectRows(),auditLog:[],createdAt:timestamp(),updatedAt:timestamp()};
+   await writeSnapshot(state);window.ENERKOM_WORKSTATE_OK=true;initDone=true;
+   if(status())status().textContent='Nový pracovní sklad vytvořen z aktuálních EDC/MARFY dat. Priority a aproximace jsou připravené; finální oranžová data čekají na ruční spuštění OPT.';
    resolveReady(true);
-  }catch(error){
-   initFailed=true;window.ENERKOM_WORKSTATE_OK=false;
-   if(status())status().textContent='Pracovní sklad nebyl obnoven; pokračování z neověřených dat je zastaveno.';
-   resolveReady(false);
-  }
+  }catch(error){initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='Nový pracovní sklad se nepodařilo připravit: '+(error.message||String(error));resolveReady(false)}
  }
  window.ENERKOM_WORKSTATE_TRY_INIT=initialize;
  window.ENERKOM_WORKSTATE_FAIL=message=>{if(initDone||initFailed)return;initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='CHYBA pracovního skladu: '+(message||'Nepodařilo se načíst podkladová data.');resolveReady(false)};
