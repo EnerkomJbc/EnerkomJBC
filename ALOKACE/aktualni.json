@@ -1,6 +1,6 @@
 {
-  "when": "13. 12. 2026 7:11:20",
-  "timestamp": "2026-12-13T12:11:20.333Z",
+  "when": "13. 12. 2026 7:11:28",
+  "timestamp": "2026-12-13T12:11:28.101Z",
   "period": "Poslední dostupné neukončené období – 01-12-2026 až 11-12-2026 (PRŮBĚŽNÉ)",
   "targetMonth": "2027-01",
   "reportNumber": 17,
@@ -5119,7 +5119,7 @@
   "workState": {
     "schemaVersion": 1,
     "calculationVersion": "workstate-v1",
-    "generationId": "dbb6fa81-b41c-44fc-b379-f42ceae474d9",
+    "generationId": "e4cf3faf-27cb-4b6c-8a49-b42ad13b2368",
     "sourceFingerprint": "a01249f77f5e53eff7c3b01cf73ae9c0013009d72af95c679376392ad6929d5c",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
@@ -6699,7 +6699,7 @@
         "blueManual": false
       }
     ],
-    "createdAt": "2026-12-13T12:11:20.332Z",
-    "updatedAt": "2026-12-13T12:11:20.333Z"
+    "createdAt": "2026-12-13T12:11:28.101Z",
+    "updatedAt": "2026-12-13T12:11:28.101Z"
   }
 }
