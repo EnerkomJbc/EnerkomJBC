@@ -1231,8 +1231,8 @@ async function loadAllocationRepository(){
  const current=await loadAllocationJson(ALLOCATION_CURRENT_PATH,null);
  allocationStorePhaseLog=Array.isArray(current?.storePhaseLog)?current.storePhaseLog:[];
  allocationStorePhaseAppend(1,'Fáze 1 — nulový sklad','Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.');
- await saveAllocationRepository({reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.06',values:[],storePhaseLog:allocationStorePhaseLog,when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'Nová relace: centrální pracovní sklad je nulový.'},Array.isArray(history)?history:[]);
- // allocationRemoteCurrent ponechává prázdný záznam právě potvrzený zapisovací bránou.
+ // Otevření stránky pouze načítá stav. Nový pracovní sklad se zapíše až po dokončení inicializace.
+ allocationRemoteCurrent=current;
  allocationRemoteHistory=Array.isArray(history)?history:[];
  allocationRepositoryReady=true;allocationRepositoryError='';return true
 }
@@ -1743,10 +1743,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
    if(typeof window.ENERKOM_WORKSTATE_FLUSH==='function'){try{await window.ENERKOM_WORKSTATE_FLUSH()}catch(_){/* RESET musí pokračovat i při chybě zápisu rozpracované náhrady. */}}if(typeof window.ENERKOM_WORKSTATE_RESET==='function'){const resetReady=await window.ENERKOM_WORKSTATE_RESET();if(!resetReady)throw Error('Předchozí ukládání pracovního skladu se nedokončilo. RESET nebyl proveden.')}
    
    allocationStorePhaseAppend(4,'Fáze 4 — stisknuto RESET','Uživatel spustil reset. Ruční změny, náhrady a pracovní návrh se zahazují.');
-    const resetRecord={reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.06',values:[],storePhaseLog:allocationStorePhaseLog,when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'RESET: pracovní sklad je prázdný; historie fází je pouze popisná.'};
-   await saveAllocationRepository(resetRecord,allocationRemoteHistory);
    allocationStorePhaseAppend(5,'Fáze 5 — návrat do nuly','Reset dokončil vyprázdnění pracovního skladu. Historie fází a archiv hotových OPT přepočtů zůstávají zachovány.');
-   resetRecord.storePhaseLog=allocationStorePhaseLog;
+   const resetRecord={reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.06',values:[],storePhaseLog:allocationStorePhaseLog,when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'RESET: pracovní sklad je prázdný; historie fází je pouze popisná.'};
    await saveAllocationRepository(resetRecord,allocationRemoteHistory);
    allocationOptimized=false;
    if(status)status.textContent='RESET je uložen. Obnovuji původní hodnoty…';
@@ -2717,7 +2715,7 @@ loadPeriods();
  'use strict';
  const CALCULATION_VERSION='workstate-v1';
  let state=null,initStarted=false,initDone=false,initFailed=false,saveTimer=null;
- let saveChain=Promise.resolve(),resolveReady;
+ let saveChain=Promise.resolve(),resolveReady,lastSavedSnapshot='';
  const ready=new Promise(resolve=>{resolveReady=resolve});
  window.ENERKOM_WORKSTATE_READY=ready;
  window.ENERKOM_WORKSTATE_OK=false;
@@ -2788,7 +2786,11 @@ loadPeriods();
  async function writeSnapshot(snapshot){
   await allocationRepositoryLoadPromise;
   if(!allocationRepositoryReady)throw new Error('Centrální úložiště není dostupné: '+allocationRepositoryError);
-  await saveAllocationRepository(resetRecord(snapshot),allocationRemoteHistory);
+  const serialized=JSON.stringify(snapshot);
+  if(serialized!==lastSavedSnapshot){
+   await saveAllocationRepository(resetRecord(snapshot),allocationRemoteHistory);
+   lastSavedSnapshot=serialized;
+  }
   state=snapshot;
  }
  function queueSave(){
@@ -2803,7 +2805,7 @@ loadPeriods();
     window.ENERKOM_WORKSTATE_OK=false;
     if(status())status().textContent='CHYBA pracovního skladu – změny nebyly potvrzeny na GitHubu: '+(error.message||String(error));
    });
-  },450);
+  },5000);
  }
  async function initialize(){
   if(initStarted||initDone||initFailed)return;
@@ -2820,14 +2822,11 @@ loadPeriods();
    allocationStorePhaseAppend(2,'Fáze 2 — načtení aktuálních dat','Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.',{rows:rawRows.length,sources:new Set(rawRows.map(x=>x.source)).size,sourcePeriod:window.allocationSourcePeriod||''});
    state={schemaVersion:2,calculationVersion:'fresh-session-v2',generationId:makeGeneration(),sourceFingerprint:fingerprint,sourcePeriod:window.allocationSourcePeriod||'',targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',phase:'source-ready',sourceRows:rawRows,rows:collectRows(),storePhaseLog:allocationStorePhaseLog,createdAt:timestamp(),updatedAt:timestamp()};
    
-   await writeSnapshot(state);
    updateAllocationWindowPreview();
-   
    state.phase='priority-ready';state.priorityRate=numberOf(document.getElementById('allocationPriorityRate')?.value)??10;state.rows=collectRows();state.updatedAt=timestamp();
-   await writeSnapshot(state);
    root.querySelectorAll('[data-allocation-group]').forEach(group=>recalcAllocationGroup(group,true));
-   
    state.phase='approximation-ready';state.rows=collectRows();state.updatedAt=timestamp();
+   // Fáze 1–3 se uloží společně: jedna inicializace vytvoří jediný commit.
    await writeSnapshot(state);
    window.ENERKOM_WORKSTATE_OK=true;initDone=true;
    if(status())status().textContent='Nový pracovní sklad vytvořen: aktuální vstupy, priority a aproximace jsou uloženy. Finální oranžová data čekají na ruční spuštění OPT.';
