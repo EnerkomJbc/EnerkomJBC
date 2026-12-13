@@ -2028,7 +2028,7 @@ function initHourlyYearGraph(){
   renderHourlyYearGraph();updateAllocationWindowPreview();window.ENERKOM_WORKSTATE_TRY_INIT?.();
  }).catch(error=>{
   $('hourlyYearChart').innerHTML='<div class="hourly-year-loading">Hodinová data se nepodařilo načíst.</div>';
-  $('hourlyYearStatus').textContent='Chyba: '+error.message;
+  $('hourlyYearStatus').textContent='Chyba: '+error.message;window.ENERKOM_WORKSTATE_FAIL?.(error.message);
  });
 }
 
@@ -2655,8 +2655,8 @@ loadPeriods();
   return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');
  }
  function sourcePayload(){
-  if(!window.allocationCurrentPeriodFlag||!window.allocationSourceSignatureText||!window.hourlyLoaded||!Array.isArray(window.hourlyRows)||!window.hourlyRows.length)return null;
-  return window.allocationSourceSignatureText+'\u001f'+JSON.stringify(window.hourlyRows);
+  if(!window.allocationCurrentPeriodFlag||!window.allocationSourceSignatureText||!hourlyLoaded||!Array.isArray(hourlyRows)||!hourlyRows.length)return null;
+  return window.allocationSourceSignatureText+'\u001f'+(window.allocationSourcePeriod||'')+'\u001f'+(typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'')+'\u001f'+JSON.stringify(hourlyRows);
  }
  function collectRows(){
   const root=rowsRoot();if(!root)return [];
@@ -2701,6 +2701,7 @@ loadPeriods();
   }
   const oldSuppress=suppressEvents;suppressEvents=true;
   try{
+   const rate=document.getElementById('allocationPriorityRate');if(rate&&saved.priorityRate!==undefined)rate.value=String(saved.priorityRate);
    for(const row of current){
     const key=keyOf(row.dataset.sourceEan,row.dataset.consumerEan||row.dataset.ean),v=map.get(key);
     const p=row.querySelector('[data-priority-override]'),black=row.querySelector('[data-priority-value]'),blue=row.querySelector('[data-window-adjusted]');
@@ -2714,9 +2715,11 @@ loadPeriods();
      blue.disabled=false;
      blue.dataset.manualEdited=v.blueManual?'1':'';
      blue.dispatchEvent(new Event('input',{bubbles:true}));
+     blue.dataset.manualEdited=v.blueManual?'1':'';
     }
+    if(black)black.dataset.manualEdited=v.blackManual?'1':'';
    }
-   root.querySelectorAll('[data-allocation-group]').forEach(group=>recalcAllocationGroup(group,false));
+  }
   }finally{suppressEvents=oldSuppress}
   return true;
  }
@@ -2804,11 +2807,13 @@ loadPeriods();
   }
  }
  window.ENERKOM_WORKSTATE_TRY_INIT=initialize;
+ window.ENERKOM_WORKSTATE_FAIL=message=>{if(initDone||initFailed)return;initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='CHYBA pracovního skladu: '+(message||'Nepodařilo se načíst podkladová data.');resolveReady(false)};
  window.ENERKOM_WORKSTATE_EXPORT=()=>state?JSON.parse(JSON.stringify(state)):null;
  window.ENERKOM_WORKSTATE_FLUSH=async()=>{
   clearTimeout(saveTimer);
   if(state&&window.ENERKOM_WORKSTATE_OK){
    const snapshot=currentState();
+   state=snapshot;
    saveChain=saveChain.then(()=>writeSnapshot(snapshot));
   }
   await saveChain;
