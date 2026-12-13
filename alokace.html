@@ -2636,7 +2636,7 @@ loadPeriods();
   return 'fallback-'+(hash>>>0).toString(16);
  }
  function sourcePayload(){
-  if(!window.allocationCurrentPeriodFlag||!window.allocationSourceSignatureText||!hourlyLoaded||!Array.isArray(hourlyRows)||!hourlyRows.length)return null;
+  if(!window.allocationSourceSignatureText||!hourlyLoaded||!Array.isArray(hourlyRows)||!hourlyRows.length)return null;
   return CALCULATION_VERSION+'\u001f'+window.allocationSourceSignatureText+'\u001f'+(window.allocationSourcePeriod||'')+'\u001f'+(typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'')+'\u001f'+JSON.stringify(hourlyRows);
  }
  function collectRows(){
