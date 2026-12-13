@@ -2733,6 +2733,8 @@ loadPeriods();
   }catch(error){initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='Nový pracovní sklad se nepodařilo připravit: '+(error.message||String(error));resolveReady(false)}
  }
  window.ENERKOM_WORKSTATE_TRY_INIT=initialize;
+ // Data se mohou načíst ještě před tímto skriptem. Zkus inicializaci i po registraci; tím se odstraní závod mezi načtením dat a pracovním skladem.
+ initialize();
  window.ENERKOM_WORKSTATE_FAIL=message=>{if(initDone||initFailed)return;initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='CHYBA pracovního skladu: '+(message||'Nepodařilo se načíst podkladová data.');resolveReady(false)};
  window.ENERKOM_WORKSTATE_EXPORT=()=>state?JSON.parse(JSON.stringify(state)):null;
  window.ENERKOM_WORKSTATE_RESET=async()=>{
