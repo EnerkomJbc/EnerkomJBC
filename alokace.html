@@ -1151,7 +1151,7 @@ async function loadAllocationRepository(){
  allocationStorePhaseLog=Array.isArray(current?.storePhaseLog)?current.storePhaseLog:[];
  allocationStorePhaseAppend(1,'Fáze 1 — nulový sklad','Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.');
  await saveAllocationRepository({reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.05',values:[],storePhaseLog:allocationStorePhaseLog,when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'Nová relace: centrální pracovní sklad je nulový.'},Array.isArray(history)?history:[]);
- allocationRemoteCurrent=current&&typeof current==='object'?{reportCounter:current.reportCounter||null}:null;
+ // allocationRemoteCurrent ponechává prázdný záznam právě potvrzený zapisovací bránou.
  allocationRemoteHistory=Array.isArray(history)?history:[];
  allocationRepositoryReady=true;allocationRepositoryError='';return true
 }
