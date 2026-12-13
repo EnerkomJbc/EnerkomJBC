@@ -1664,32 +1664,12 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    const resetRecord={reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.05',values:[],when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'RESET pracovního návrhu; vstupní data a historie zachovány.'};
    await saveAllocationRepository(resetRecord,allocationRemoteHistory);
    allocationOptimized=false;
-   $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(group=>{
-    group.querySelectorAll('[data-allocation-row]').forEach(row=>{
-     const priority=row.querySelector('[data-priority-override]');
-     if(priority){priority.value=priority.dataset.originalPriority||'1';priority.classList.remove('priority-changed')}
-     const black=row.querySelector('[data-priority-value]');
-     if(black){
-      const base=numVal(row.dataset.baseConsumption),p=Math.max(1,Math.round(numVal(priority?.value)||1)),rate=Math.min(50,Math.max(0,numVal($('allocationPriorityRate')?.value??10)))/100;
-      if(!black.disabled&&base>=0)black.value=(base*Math.pow(1-rate,p-1)).toFixed(2);
-      black.dataset.priorityDefault=black.value;delete black.dataset.manualEdited;delete black.dataset.manualCorrectionFactor;delete black.dataset.outlierReplacement;
-     }
-     const blue=row.querySelector('[data-window-adjusted]');
-     if(blue){blue.value='';delete blue.dataset.manualEdited;delete blue.dataset.outlierReplacement;delete blue.dataset.previewSync;delete blue.dataset.edited}
-     ['[data-final-kwh]','[data-final-percent]','[data-window-final-kwh]','[data-window-final-percent]'].forEach(selector=>{
-      const field=row.querySelector(selector);if(field){field.value='';field.disabled=true;delete field.dataset.edited}
-     });
-     ['[data-simulated-kwh]','[data-window-simulated-kwh]'].forEach(selector=>{const el=row.querySelector(selector);if(el)el.textContent='−'});
-    });
-    recalcAllocationGroup(group,true);
-    group.querySelectorAll('[data-window-final-kwh],[data-window-final-percent]').forEach(field=>{field.value='';field.disabled=true});
-    ['[data-window-final-total]','[data-window-final-percent-total]','[data-window-simulated-total]'].forEach(selector=>{const el=group.querySelector(selector);if(el){el.textContent='−';el.hidden=true}});
-   });
-   updateAllocationWindowPreview();
-   document.querySelectorAll('#allocationOutlierReviewMount .allocation-outlier-field').forEach(field=>field.classList.remove('allocation-outlier-field','outlier-second'));
-   if(status)status.textContent='RESET dokončen. Původní priority i upravené spotřeby byly obnoveny podle aktuálního datového balíku; oba finální návrhy jsou vymazané.';
-  }catch(error){if(status)status.textContent='RESET se nepodařilo dokončit: '+(error.message||String(error))}
-  finally{if(button)button.disabled=false}
+   if(status)status.textContent='RESET je uložen. Znovu načítám původní data a obnovuji pracovní tabulky…';
+   window.location.reload();
+  }catch(error){
+   if(status)status.textContent='RESET se nepodařilo dokončit: '+(error.message||String(error));
+   if(button)button.disabled=false;
+  }
  });
  $('allocationRecalculate')?.addEventListener('click',runAllocationOptimization);
  $('allocationProgressClose')?.addEventListener('click',closeAllocationProgress);
