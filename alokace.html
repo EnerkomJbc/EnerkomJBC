@@ -1150,6 +1150,7 @@ async function loadAllocationRepository(){
  const current=await loadAllocationJson(ALLOCATION_CURRENT_PATH,null);
  allocationStorePhaseLog=Array.isArray(current?.storePhaseLog)?current.storePhaseLog:[];
  allocationStorePhaseAppend(1,'Fáze 1 — nulový sklad','Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.');
+ await saveAllocationRepository({reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.05',values:[],storePhaseLog:allocationStorePhaseLog,when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'Nová relace: centrální pracovní sklad je nulový.'},Array.isArray(history)?history:[]);
  allocationRemoteCurrent=current&&typeof current==='object'?{reportCounter:current.reportCounter||null}:null;
  allocationRemoteHistory=Array.isArray(history)?history:[];
  allocationRepositoryReady=true;allocationRepositoryError='';return true
@@ -1641,8 +1642,10 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    if(typeof window.ENERKOM_WORKSTATE_RESET==='function'){const resetReady=await window.ENERKOM_WORKSTATE_RESET();if(!resetReady)throw Error('Předchozí ukládání pracovního skladu se nedokončilo. RESET nebyl proveden.')}
    
    allocationStorePhaseAppend(4,'Fáze 4 — stisknuto RESET','Uživatel spustil reset. Ruční změny, náhrady a pracovní návrh se zahazují.');
-    allocationStorePhaseAppend(5,'Fáze 5 — návrat do nuly','Reset dokončil vyprázdnění pracovního skladu. Historie fází a archiv hotových OPT přepočtů zůstávají zachovány.');
     const resetRecord={reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.05',values:[],storePhaseLog:allocationStorePhaseLog,when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'RESET: pracovní sklad je prázdný; historie fází je pouze popisná.'};
+   await saveAllocationRepository(resetRecord,allocationRemoteHistory);
+   allocationStorePhaseAppend(5,'Fáze 5 — návrat do nuly','Reset dokončil vyprázdnění pracovního skladu. Historie fází a archiv hotových OPT přepočtů zůstávají zachovány.');
+   resetRecord.storePhaseLog=allocationStorePhaseLog;
    await saveAllocationRepository(resetRecord,allocationRemoteHistory);
    allocationOptimized=false;
    if(status)status.textContent='RESET je uložen. Obnovuji původní hodnoty…';
@@ -2676,6 +2679,7 @@ loadPeriods();
    when:now.toLocaleString('cs-CZ'),
    timestamp:now.toISOString(),
    note:'Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.',
+   storePhaseLog:allocationStorePhaseLog,
    workState:snapshot
   };
  }
