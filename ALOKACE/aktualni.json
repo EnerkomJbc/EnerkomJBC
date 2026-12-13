@@ -1,20 +1,35 @@
 {
   "reset": false,
-  "auditLog": [],
+  "auditLog": [
+    {
+      "id": "audit-1797173654140-70nujh",
+      "timestamp": "2026-12-13T14:54:14.140Z",
+      "type": "session-start",
+      "title": "Načtení stránky – nová pracovní relace",
+      "summary": "Načtena aktuální vstupní data EDC/MARFY a vytvořen čistý pracovní stav. Archiv přepočtů zůstal oddělený.",
+      "details": {
+        "rows": 143,
+        "sources": 10,
+        "consumers": 34,
+        "sourcePeriod": "2026-12",
+        "targetMonth": "2027-01"
+      }
+    }
+  ],
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 15:42:35",
-  "timestamp": "2026-12-13T14:42:35.137Z",
+  "when": "13. 12. 2026 15:54:14",
+  "timestamp": "2026-12-13T14:54:14.140Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "fe6ffdfe-e462-4fde-891f-40688810fdf5",
+    "generationId": "833a71ae-d6ce-4998-aa69-0e4d5ffc16d5",
     "sourceFingerprint": "sha256-a01249f77f5e53eff7c3b01cf73ae9c0013009d72af95c679376392ad6929d5c",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
-    "phase": "priority-ready",
+    "phase": "source-ready",
     "sourceRows": [
       {
         "source": "859182400409109149",
@@ -2736,9 +2751,23 @@
         "blueReplacementPrevious": 0
       }
     ],
-    "auditLog": [],
-    "createdAt": "2026-12-13T14:41:35.992Z",
-    "updatedAt": "2026-12-13T14:42:35.137Z",
-    "priorityRate": 10
+    "auditLog": [
+      {
+        "id": "audit-1797173654140-70nujh",
+        "timestamp": "2026-12-13T14:54:14.140Z",
+        "type": "session-start",
+        "title": "Načtení stránky – nová pracovní relace",
+        "summary": "Načtena aktuální vstupní data EDC/MARFY a vytvořen čistý pracovní stav. Archiv přepočtů zůstal oddělený.",
+        "details": {
+          "rows": 143,
+          "sources": 10,
+          "consumers": 34,
+          "sourcePeriod": "2026-12",
+          "targetMonth": "2027-01"
+        }
+      }
+    ],
+    "createdAt": "2026-12-13T14:54:14.140Z",
+    "updatedAt": "2026-12-13T14:54:14.140Z"
   }
 }
