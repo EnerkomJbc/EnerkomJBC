@@ -3,8 +3,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
-  "when": "13. 12. 2026 20:58:07",
-  "timestamp": "2026-12-13T19:58:07.369Z",
+  "when": "13. 12. 2026 20:58:17",
+  "timestamp": "2026-12-13T19:58:17.301Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
     {
@@ -127,7 +127,7 @@
       "title": "Fáze 1 — nulový sklad",
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
-      "timestamp": "2026-12-13T19:57:15.038Z"
+      "timestamp": "2026-12-13T19:57:47.611Z"
     },
     {
       "phase": 2,
@@ -138,17 +138,17 @@
         "sources": 10,
         "sourcePeriod": "2026-12"
       },
-      "timestamp": "2026-12-13T19:57:34.549Z"
+      "timestamp": "2026-12-13T19:58:17.291Z"
     }
   ],
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "d7d37868-87cb-428e-9d53-445be1dc2c04",
+    "generationId": "8ba16c88-8e50-445a-a461-307cea824f0b",
     "sourceFingerprint": "sha256-4809ed7f95e06358bb85c8d74d386c054953c861040352afe7b4ee894a882ee4",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
-    "phase": "priority-ready",
+    "phase": "source-ready",
     "sourceRows": [
       {
         "source": "859182400409109149",
@@ -3010,7 +3010,7 @@
         "title": "Fáze 1 — nulový sklad",
         "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
         "details": {},
-        "timestamp": "2026-12-13T19:57:15.038Z"
+        "timestamp": "2026-12-13T19:57:47.611Z"
       },
       {
         "phase": 2,
@@ -3021,11 +3021,10 @@
           "sources": 10,
           "sourcePeriod": "2026-12"
         },
-        "timestamp": "2026-12-13T19:57:34.549Z"
+        "timestamp": "2026-12-13T19:58:17.291Z"
       }
     ],
-    "createdAt": "2026-12-13T19:57:34.556Z",
-    "updatedAt": "2026-12-13T19:58:07.366Z",
-    "priorityRate": 10
+    "createdAt": "2026-12-13T19:58:17.301Z",
+    "updatedAt": "2026-12-13T19:58:17.301Z"
   }
 }
