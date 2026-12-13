@@ -283,5 +283,8 @@ window.ENERKOM_RENDER_FOOTER=()=>{
     visionPanel.classList.toggle('open',!expanded);
   });
 };
-document.addEventListener('DOMContentLoaded',()=>{\n  if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);\n  window.ENERKOM_RENDER_FOOTER?.();\n});
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);
+  window.ENERKOM_RENDER_FOOTER?.();
+});
 })();
