@@ -1138,9 +1138,8 @@ let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationDetailBaseCo
 let allocationElapsedTimer=null,allocationStartedAt=0;
 const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
 const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
-const ALLOCATION_GITHUB_TOKEN='';
 const ALLOCATION_WRITE_URL='https://script.google.com/macros/s/AKfycbyGO3gI00lIzlGjqXuvokGIJoQtIpfp2NH8Tbp_MBgcOzU6E5oHh18tbtO5lDhayQkt/exec';
-let allocationGithubToken='',allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationWorkingAuditLog=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null,allocationSourceNames={};
+let allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationWorkingAuditLog=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null,allocationSourceNames={};
 function allocationAuditAppend(type,title,summary,details={}){const event={id:'audit-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),timestamp:new Date().toISOString(),type,title,summary,details};allocationWorkingAuditLog=[event,...allocationWorkingAuditLog].slice(0,300);document.dispatchEvent(new CustomEvent('enerkom-audit-updated'));return event}
 function $(id){return document.getElementById(id)}
 function fmtPercent(v){return Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:2})}
@@ -1151,31 +1150,6 @@ async function loadAllocationRepository(){
  allocationRemoteCurrent=null;
  allocationRemoteHistory=Array.isArray(history)?history:[];
  allocationRepositoryReady=true;allocationRepositoryError='';return true
-}
-function allocationGithubHeaders(){return{}}
-async function allocationGithubRequest(path,method='GET',body=null){const r=await fetch('https://api.github.com/repos/'+ALLOCATION_REPO+path,{method,headers:allocationGithubHeaders(),body:body===null?undefined:JSON.stringify(body)});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(e){data={message:raw||'Neznámá odpověď GitHub API.'}}if(!r.ok){if(r.status===401||r.status===403)allocationGithubToken='';throw Error('GitHub API ('+r.status+'): '+(data.message||r.statusText))}return data}
-function allocationUtf8Base64(value){const bytes=new TextEncoder().encode(value);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary)}
-async function saveAllocationRepository(currentRecord,historyRecords,reportCounter=null){
- const payload={currentRecord,historyRecords};if(reportCounter)payload.reportCounter=reportCounter;
- const response=await fetch(ALLOCATION_WRITE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
- const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(e){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
- if(!response.ok||!data.ok)throw Error(data.error||('Zapisovací brána HTTP '+response.status));
- if(reportCounter&&data.reportCounterSaved!==true)throw Error('Zapisovací brána nepotvrdila současné uložení čítače reportů. Přepočet nebyl potvrzen jako dokončený.');
- allocationRemoteCurrent=currentRecord;allocationRemoteHistory=historyRecords;allocationRepositoryReady=true;allocationRepositoryError='';return data.commit||'uloženo';
-}
-async function saveAllocationReportCounter(lastReportNumber){
- if(!allocationRepositoryReady)await loadAllocationRepository();
- if(!allocationRemoteCurrent)throw Error('Centrální aktuální záznam není načten. Čítač reportu nebyl změněn.');
- const response=await fetch(ALLOCATION_WRITE_URL,{
-  method:'POST',
-  headers:{'Content-Type':'text/plain;charset=utf-8'},
-  body:JSON.stringify({currentRecord:allocationRemoteCurrent,historyRecords:allocationRemoteHistory,reportCounter:{lastReportNumber}})
- });
- const raw=await response.text();
- let data={};try{data=raw?JSON.parse(raw):{}}catch(e){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
- if(!response.ok||!data.ok)throw Error(data.error||('Zapisovací brána HTTP '+response.status));
- if(data.reportCounterSaved!==true)throw Error('Zapisovací brána zatím nepodporuje ukládání čítače reportů. Aktualizuj nejprve její verzi v Apps Scriptu.');
- return data.commit||'uloženo';
 }
 function easterSunday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,month-1,day)}
 function czechHolidayKeys(y){const keys=new Set([y+'-01-01',y+'-05-01',y+'-05-08',y+'-07-05',y+'-07-06',y+'-09-28',y+'-10-28',y+'-11-17',y+'-12-24',y+'-12-25',y+'-12-26']);const e=easterSunday(y);[-2,1].forEach(o=>{const d=new Date(e);d.setDate(d.getDate()+o);keys.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))});return keys}
@@ -1540,25 +1514,6 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   }
   allocationOptimized=true;
   groups.forEach(group=>recalcAllocationGroup(group,false));
- };
- const restoreLatestAllocationResult=async()=>{
-  await allocationRepositoryLoadPromise;
-  if(!allocationRepositoryReady){$('allocationRunStatus').textContent='Centrální výsledek se nepodařilo načíst z GitHubu: '+allocationRepositoryError;return false}
-  const record=allocationRemoteCurrent;
-  if(record?.reset){$('allocationRunStatus').textContent='Pracovní návrh byl resetován. Vstupní data a historie přepočtů zůstaly zachovány.';return false}
-  if(record){const runDate=new Date(record.timestamp||'');const when=Number.isFinite(runDate.getTime())?runDate.toLocaleString('cs-CZ'):(record.when||'čas neuveden');$('allocationRunStatus').textContent='Na GitHubu je uložen poslední úspěšný přepočet pro '+(record.targetMonth||'neurčené období')+' ('+when+').'}
-  else $('allocationRunStatus').textContent='Na GitHubu zatím není uložen žádný přepočet alokací.';
-  if($('analysisPeriod')?.value!=='current'||!allocationCurrentPeriod)return false;
-  const expectedTarget=getAllocationTargetMonth();
-  if(!record||record.targetMonth!==expectedTarget||!['EDC-HOURLY-OPT-2.0','EDC-HOURLY-OPT-2.03','EDC-HOURLY-OPT-2.05'].includes(record.algorithmVersion)||!Array.isArray(record.values)||!record.values.length)return false;
-  const expectedPairs=new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)+'|'+canonicalEAN(x.consumer))),savedPairs=new Set(record.values.map(v=>canonicalEAN(v.source||v.eand||'')+'|'+canonicalEAN(v.ean||v.consumer||v.eano||'')));
-  if(!expectedPairs.size||record.values.length!==expectedPairs.size||savedPairs.size!==expectedPairs.size||[...expectedPairs].some(k=>!savedPairs.has(k)))return false;
-  let sourceProduction=record.sourceProduction&&typeof record.sourceProduction==='object'?{...record.sourceProduction}:{};
-  if(!Object.keys(sourceProduction).length){const estimates=new Map();record.values.forEach(v=>{const pct=Number(v.percent),allocated=Number(v.allocatedKwh);if(!Number.isFinite(pct)||pct<=0||!Number.isFinite(allocated))return;const source=canonicalEAN(v.source||v.eand||'');if(!source)return;const estimate=allocated/(pct/100);if(!estimates.has(source))estimates.set(source,[]);estimates.get(source).push(estimate)});estimates.forEach((items,source)=>{if(items.length)sourceProduction[source]=items.reduce((a,b)=>a+b,0)/items.length})}
-  const requiredSources=[...new Set(allocationCurrentConfig.map(x=>canonicalEAN(x.source)))];
-  if(requiredSources.some(source=>!Object.keys(sourceProduction).some(key=>canonicalEAN(key)===source&&Number.isFinite(Number(sourceProduction[key])))))return false;
-  try{applyAllocationResult({...record,sourceProduction},record.windowedResult||null);$('allocationRunStatus').textContent='Obnoven poslední centrálně uložený návrh pro '+expectedTarget+' z '+(record.when||record.timestamp||'dřívějšího přepočtu')+'. Nebyl spuštěn nový výpočet.';return true}
-  catch(error){allocationOptimized=false;$('allocationRunStatus').textContent='Centrálně uložený návrh pro '+expectedTarget+' nebylo možné bezpečně obnovit: '+error.message;return false}
  };
  const runAllocationOptimization=async()=>{
   const button=$('allocationRecalculate');if(!button||button.disabled)return;
@@ -2697,43 +2652,6 @@ loadPeriods();
    updatedAt:timestamp()
   };
  }
- function applyRows(saved){
-  const root=rowsRoot();if(!root)return false;
-  const map=new Map((saved.rows||[]).map(x=>[keyOf(x.source,x.consumer),x]));
-  const current=[...root.querySelectorAll('[data-allocation-row]')];
-  if(map.size!==current.length)return false;
-  const seen=new Set();
-  for(const row of current){
-   const key=keyOf(row.dataset.sourceEan,row.dataset.consumerEan||row.dataset.ean),v=map.get(key);
-   if(!v||seen.has(key))return false;
-   seen.add(key);
-  }
-  const oldSuppress=suppressEvents;suppressEvents=true;
-  try{
-   const rate=document.getElementById('allocationPriorityRate');if(rate&&saved.priorityRate!==undefined)rate.value=String(saved.priorityRate);
-   for(const row of current){
-    const key=keyOf(row.dataset.sourceEan,row.dataset.consumerEan||row.dataset.ean),v=map.get(key);
-    const p=row.querySelector('[data-priority-override]'),black=row.querySelector('[data-priority-value]'),blue=row.querySelector('[data-window-adjusted]');
-    if(p)p.value=String(v.priority);
-    if(black&&v.blackAdjusted!==null&&v.blackAdjusted!==undefined){
-     black.value=String(v.blackAdjusted);
-     black.dispatchEvent(new Event('input',{bubbles:true}));
-     black.dataset.manualEdited=v.blackManual?'1':'';
-    }
-    if(blue&&v.blueAdjusted!==null&&v.blueAdjusted!==undefined){
-     blue.value=String(v.blueAdjusted);
-     blue.disabled=false;
-     blue.dataset.manualEdited=v.blueManual?'1':'';
-     blue.dispatchEvent(new Event('input',{bubbles:true}));
-     blue.dataset.manualEdited=v.blueManual?'1':'';
-    }
-    if(black){black.dataset.manualEdited=v.blackManual?'1':'';if(v.blackReplacementPrevious!==null&&v.blackReplacementPrevious!==undefined)black.dataset.outlierReplacementPrevious=String(v.blackReplacementPrevious);else delete black.dataset.outlierReplacementPrevious}
-    if(blue){if(v.blueReplacementPrevious!==null&&v.blueReplacementPrevious!==undefined)blue.dataset.outlierReplacementPrevious=String(v.blueReplacementPrevious);else delete blue.dataset.outlierReplacementPrevious}
-   }
-  }finally{suppressEvents=oldSuppress}
-  return true;
- }
- let suppressEvents=false;
  function resetRecord(snapshot){
   const now=new Date();
   return{
@@ -2767,47 +2685,6 @@ loadPeriods();
     if(status())status().textContent='CHYBA pracovního skladu – změny nebyly potvrzeny na GitHubu: '+(error.message||String(error));
    });
   },450);
- }
- function restoreOriginalInputValues(){
-  const root=rowsRoot();if(!root)return false;
-  const oldSuppress=suppressEvents;suppressEvents=true;
-  try{
-   const priorityRateInput=document.getElementById('allocationPriorityRate');
-   if(priorityRateInput)priorityRateInput.value='10';
-   const replacementRateInput=document.getElementById('allocationOutlierReplacementRate');
-   if(replacementRateInput)replacementRateInput.value='120';
-   const roundsInput=document.getElementById('allocationOptimizationRounds');
-   if(roundsInput)roundsInput.value='3';
-   root.querySelectorAll('[data-allocation-row]').forEach(row=>{
-    const priority=row.querySelector('[data-priority-override]');
-    const black=row.querySelector('[data-priority-value]');
-    const blue=row.querySelector('[data-window-adjusted]');
-    const originalPriority=Math.max(1,Math.min(5,Math.round(numberOf(row.dataset.originalPriority)||1)));
-    const originalConsumption=numberOf(row.dataset.baseConsumption);
-    const priorityRate=Math.min(50,Math.max(0,numberOf(document.getElementById('allocationPriorityRate')?.value)??10))/100;
-    const priorityFactor=Math.pow(1-priorityRate,originalPriority-1);
-    if(priority)priority.value=String(originalPriority);
-    if(black&&originalConsumption!==null){
-     const priorityAdjusted=originalConsumption*priorityFactor;
-     black.value=priorityAdjusted.toFixed(2);
-     black.disabled=false;
-     black.dataset.priorityDefault=black.value;
-     black.dataset.manualEdited='';
-     delete black.dataset.manualCorrectionFactor;
-     delete black.dataset.outlierReplacementPrevious;
-     delete black.dataset.outlierReplacement;
-    }
-    if(blue){
-     blue.value='';
-     blue.disabled=true;
-     blue.dataset.manualEdited='';
-     delete blue.dataset.outlierReplacementPrevious;
-    }
-   });
-   root.querySelectorAll('[data-allocation-group]').forEach(group=>recalcAllocationGroup(group,true));
-   updateAllocationWindowPreview();
-  }finally{suppressEvents=oldSuppress}
-  return true;
  }
  async function initialize(){
   if(initStarted||initDone||initFailed)return;
