@@ -124,10 +124,10 @@
       "title": "Fáze 1 — nulový sklad",
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
-      "timestamp": "2026-12-13T19:56:10.253Z"
+      "timestamp": "2026-12-13T19:56:24.938Z"
     }
   ],
-  "when": "13. 12. 2026 20:56:10",
-  "timestamp": "2026-12-13T19:56:10.255Z",
+  "when": "13. 12. 2026 20:56:24",
+  "timestamp": "2026-12-13T19:56:24.939Z",
   "note": "Nová relace: centrální pracovní sklad je nulový."
 }
