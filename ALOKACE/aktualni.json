@@ -1,8 +1,11 @@
 {
-  "reset": true,
+  "reset": false,
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
+  "when": "13. 12. 2026 21:47:54",
+  "timestamp": "2026-12-13T20:47:54.547Z",
+  "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
     {
       "phase": 1,
@@ -251,9 +254,3029 @@
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
       "timestamp": "2026-12-13T20:47:36.509Z"
+    },
+    {
+      "phase": 2,
+      "title": "Fáze 2 — načtení aktuálních dat",
+      "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+      "details": {
+        "rows": 144,
+        "sources": 10,
+        "sourcePeriod": "2026-12"
+      },
+      "timestamp": "2026-12-13T20:47:54.544Z"
     }
   ],
-  "when": "13. 12. 2026 21:47:36",
-  "timestamp": "2026-12-13T20:47:36.510Z",
-  "note": "Nová relace: centrální pracovní sklad je nulový."
+  "workState": {
+    "schemaVersion": 2,
+    "calculationVersion": "fresh-session-v2",
+    "generationId": "9bc42821-1c57-4b80-8aea-f35e0e2206f0",
+    "sourceFingerprint": "sha256-708853e0969800cc551d8678b04d154366f35a9646ac1c373937ea820cf45215",
+    "sourcePeriod": "2026-12",
+    "targetMonth": "2027-01",
+    "phase": "source-ready",
+    "sourceRows": [
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400408314322",
+        "baseConsumption": 470.9499999999998,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401749442",
+        "baseConsumption": 10.9899999999999,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400402144550",
+        "baseConsumption": 23.74000000000001,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401901765",
+        "baseConsumption": 119.00999999999982,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400408314322",
+        "baseConsumption": 470.9499999999998,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400402472950",
+        "baseConsumption": 122.99999999999999,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400402144550",
+        "baseConsumption": 23.74000000000001,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401749442",
+        "baseConsumption": 10.9899999999999,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408264436",
+        "baseConsumption": 0,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400400730571",
+        "baseConsumption": 38.92000000000004,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401901765",
+        "baseConsumption": 119.00999999999982,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400408314322",
+        "baseConsumption": 470.9499999999998,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401749442",
+        "baseConsumption": 10.9899999999999,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400402144550",
+        "baseConsumption": 23.74000000000001,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "originalPriority": 1
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401901765",
+        "baseConsumption": 119.00999999999982,
+        "originalPriority": 2
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "originalPriority": 3
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "originalPriority": 4
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "originalPriority": 5
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "originalPriority": 5
+      }
+    ],
+    "rows": [
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400408314322",
+        "baseConsumption": 470.9499999999998,
+        "priority": 1,
+        "blackAdjusted": 470.95,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 6.266517768552311,
+        "blueAdjusted": 6.27,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "priority": 1,
+        "blackAdjusted": 142.32,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 50.03748861593836,
+        "blueAdjusted": 50.04,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "priority": 2,
+        "blackAdjusted": 36.25,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 17.069149786193638,
+        "blueAdjusted": 15.36,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "priority": 2,
+        "blackAdjusted": 229.76,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 65.07555581809262,
+        "blueAdjusted": 58.57,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "priority": 2,
+        "blackAdjusted": 408.03,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 57.11746202342739,
+        "blueAdjusted": 51.41,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "priority": 2,
+        "blackAdjusted": 65.53,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 19.42373338848078,
+        "blueAdjusted": 17.48,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "priority": 4,
+        "blackAdjusted": 112.9,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 58.00430176801845,
+        "blueAdjusted": 42.29,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "priority": 4,
+        "blackAdjusted": 45.78,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 32.62369060080653,
+        "blueAdjusted": 23.78,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "priority": 4,
+        "blackAdjusted": 87.92,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 72.62774722961066,
+        "blueAdjusted": 52.95,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "priority": 4,
+        "blackAdjusted": 2523.25,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 700.1550671119531,
+        "blueAdjusted": 510.41,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409109149",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "priority": 4,
+        "blackAdjusted": 53.11,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 4.820042064597317,
+        "blueAdjusted": 3.51,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "priority": 1,
+        "blackAdjusted": 35.65,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 59.74967071692421,
+        "blueAdjusted": 59.75,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401749442",
+        "baseConsumption": 10.9899999999999,
+        "priority": 1,
+        "blackAdjusted": 10.99,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 13.580327335314793,
+        "blueAdjusted": 13.58,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400402144550",
+        "baseConsumption": 23.74000000000001,
+        "priority": 2,
+        "blackAdjusted": 21.37,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 24.186995236932358,
+        "blueAdjusted": 21.77,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "priority": 2,
+        "blackAdjusted": 54.75,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 6.601901441533791,
+        "blueAdjusted": 5.94,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "priority": 3,
+        "blackAdjusted": 54.37,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 81.67230786797172,
+        "blueAdjusted": 66.15,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "priority": 3,
+        "blackAdjusted": 36.92,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 49.885198172214075,
+        "blueAdjusted": 40.41,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "priority": 3,
+        "blackAdjusted": 192.01,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 350.76061811051056,
+        "blueAdjusted": 284.12,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "priority": 3,
+        "blackAdjusted": 138.96,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 220.26119080650935,
+        "blueAdjusted": 178.41,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "priority": 3,
+        "blackAdjusted": 9.1,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 26.403216124468997,
+        "blueAdjusted": 21.39,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "priority": 3,
+        "blackAdjusted": 583.5,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 314.5497494413754,
+        "blueAdjusted": 254.79,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "priority": 4,
+        "blackAdjusted": 1004.93,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 280.38029757622553,
+        "blueAdjusted": 204.4,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "priority": 4,
+        "blackAdjusted": 667.49,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 431.4490329366676,
+        "blueAdjusted": 314.53,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "priority": 4,
+        "blackAdjusted": 56.8,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 97.0140541589024,
+        "blueAdjusted": 70.72,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "priority": 4,
+        "blackAdjusted": 67.18,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 136.5834872489856,
+        "blueAdjusted": 99.57,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "priority": 4,
+        "blackAdjusted": 132.59,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 21.539701080288662,
+        "blueAdjusted": 15.7,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "priority": 5,
+        "blackAdjusted": 36.41,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 37.4313601003801,
+        "blueAdjusted": 24.56,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "priority": 5,
+        "blackAdjusted": 55.92,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 142.42090439324238,
+        "blueAdjusted": 93.44,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "priority": 5,
+        "blackAdjusted": 690,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 284.897793733871,
+        "blueAdjusted": 186.92,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409509710",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "priority": 5,
+        "blackAdjusted": 43.74,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 94.7848487617858,
+        "blueAdjusted": 62.19,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "priority": 1,
+        "blackAdjusted": 55.49,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 8.941914270649308,
+        "blueAdjusted": 8.94,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "priority": 2,
+        "blackAdjusted": 946.5,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 162.65056858047384,
+        "blueAdjusted": 146.39,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "priority": 2,
+        "blackAdjusted": 65.57,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 6.673941487969124,
+        "blueAdjusted": 6.01,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "priority": 3,
+        "blackAdjusted": 125.44,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 117.21933990996004,
+        "blueAdjusted": 94.95,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "priority": 3,
+        "blackAdjusted": 50.87,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 62.949810471708695,
+        "blueAdjusted": 50.99,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401901765",
+        "baseConsumption": 119.00999999999982,
+        "priority": 3,
+        "blackAdjusted": 96.4,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 4.991993801778645,
+        "blueAdjusted": 4.04,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "priority": 3,
+        "blackAdjusted": 97.69,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 147.02517646230584,
+        "blueAdjusted": 119.09,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400408314322",
+        "baseConsumption": 470.9499999999998,
+        "priority": 3,
+        "blackAdjusted": 381.47,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 14.572518570830374,
+        "blueAdjusted": 11.8,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "priority": 3,
+        "blackAdjusted": 2803.61,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 1354.354981530738,
+        "blueAdjusted": 0,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "priority": 3,
+        "blackAdjusted": 115.28,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 74.50804501997263,
+        "blueAdjusted": 60.35,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "priority": 4,
+        "blackAdjusted": 29.36,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 24.775537858504276,
+        "blueAdjusted": 18.06,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "priority": 4,
+        "blackAdjusted": 186.11,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 94.87901106542381,
+        "blueAdjusted": 69.17,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "priority": 4,
+        "blackAdjusted": 330.51,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 79.63192467239702,
+        "blueAdjusted": 58.05,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409417916",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "priority": 5,
+        "blackAdjusted": 47.77,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 24.305676970879645,
+        "blueAdjusted": 15.95,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "priority": 1,
+        "blackAdjusted": 40.28,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 30.588386786025712,
+        "blueAdjusted": 30.59,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "priority": 1,
+        "blackAdjusted": 255.29,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 131.16181138692176,
+        "blueAdjusted": 131.16,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "priority": 1,
+        "blackAdjusted": 453.37,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 13.370895255779292,
+        "blueAdjusted": 13.37,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400402472950",
+        "baseConsumption": 122.99999999999999,
+        "priority": 1,
+        "blackAdjusted": 123,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 30.44891525993001,
+        "blueAdjusted": 30.45,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409410382",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "priority": 1,
+        "blackAdjusted": 72.81,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 27.97915631735304,
+        "blueAdjusted": 27.98,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "priority": 1,
+        "blackAdjusted": 67.12,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 54.46192405198821,
+        "blueAdjusted": 54.46,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400402144550",
+        "baseConsumption": 23.74000000000001,
+        "priority": 1,
+        "blackAdjusted": 23.74,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 17.11529810789979,
+        "blueAdjusted": 17.12,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "priority": 1,
+        "blackAdjusted": 60.83,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 3.107750403522392,
+        "blueAdjusted": 3.11,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "priority": 2,
+        "blackAdjusted": 53.23,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 41.66344952724997,
+        "blueAdjusted": 37.5,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "priority": 2,
+        "blackAdjusted": 76.71,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 107.25111441409138,
+        "blueAdjusted": 96.53,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "priority": 2,
+        "blackAdjusted": 1240.65,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 144.37168265576037,
+        "blueAdjusted": 129.93,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "priority": 2,
+        "blackAdjusted": 824.07,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 237.64347433626898,
+        "blueAdjusted": 213.88,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "priority": 2,
+        "blackAdjusted": 213.34,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 239.15829336683245,
+        "blueAdjusted": 215.24,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "priority": 2,
+        "blackAdjusted": 70.12,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 64.58853615788009,
+        "blueAdjusted": 58.13,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "priority": 2,
+        "blackAdjusted": 82.93,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 94.80883267809071,
+        "blueAdjusted": 85.33,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "priority": 2,
+        "blackAdjusted": 59.99,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 66.4706434563371,
+        "blueAdjusted": 59.82,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "priority": 3,
+        "blackAdjusted": 44.95,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 25.429572506062907,
+        "blueAdjusted": 20.6,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "priority": 3,
+        "blackAdjusted": 147.32,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 6.089271408320657,
+        "blueAdjusted": 4.93,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "priority": 4,
+        "blackAdjusted": 25.99,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 39.07656506042385,
+        "blueAdjusted": 28.49,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "priority": 5,
+        "blackAdjusted": 29.91,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 29.556243650526522,
+        "blueAdjusted": 19.39,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400407773137",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "priority": 5,
+        "blackAdjusted": 472.63,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 154.75987998536246,
+        "blueAdjusted": 101.54,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "priority": 1,
+        "blackAdjusted": 59.14,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 30.546026073303587,
+        "blueAdjusted": 30.55,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "priority": 1,
+        "blackAdjusted": 85.23,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 84.83010250532224,
+        "blueAdjusted": 84.83,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "priority": 1,
+        "blackAdjusted": 1051.67,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 83.24688813354486,
+        "blueAdjusted": 83.25,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "priority": 1,
+        "blackAdjusted": 1378.5,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 108.06667582613005,
+        "blueAdjusted": 108.07,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "priority": 1,
+        "blackAdjusted": 915.63,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 170.63708499234025,
+        "blueAdjusted": 170.64,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "priority": 1,
+        "blackAdjusted": 45.58,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 25.308508876026064,
+        "blueAdjusted": 25.31,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "priority": 1,
+        "blackAdjusted": 237.05,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 188.68703345147503,
+        "blueAdjusted": 188.69,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "priority": 1,
+        "blackAdjusted": 171.55,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 128.41651330248885,
+        "blueAdjusted": 128.42,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "priority": 1,
+        "blackAdjusted": 77.91,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 54.34396834008376,
+        "blueAdjusted": 54.34,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "priority": 1,
+        "blackAdjusted": 720.37,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 96.39927489757025,
+        "blueAdjusted": 96.4,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "priority": 1,
+        "blackAdjusted": 92.15,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 74.98922717742592,
+        "blueAdjusted": 74.99,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "priority": 1,
+        "blackAdjusted": 66.66,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 44.83568958439211,
+        "blueAdjusted": 44.84,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "priority": 1,
+        "blackAdjusted": 181.88,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 3.5876580667445435,
+        "blueAdjusted": 3.59,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "priority": 2,
+        "blackAdjusted": 49.94,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 22.198528664573708,
+        "blueAdjusted": 19.98,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "priority": 2,
+        "blackAdjusted": 60.41,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 42.710562820792056,
+        "blueAdjusted": 38.44,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "priority": 2,
+        "blackAdjusted": 10.12,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 18.964644707421517,
+        "blueAdjusted": 17.07,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "priority": 3,
+        "blackAdjusted": 28.88,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 28.86349645098294,
+        "blueAdjusted": 23.38,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409166289",
+        "consumer": "859182400401749442",
+        "baseConsumption": 10.9899999999999,
+        "priority": 3,
+        "blackAdjusted": 8.9,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 6.723998498111994,
+        "blueAdjusted": 5.45,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408264436",
+        "baseConsumption": 0,
+        "priority": 1,
+        "blackAdjusted": null,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 0,
+        "blueAdjusted": 0,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "priority": 1,
+        "blackAdjusted": 11.24,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 7.933081544157927,
+        "blueAdjusted": 7.93,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "priority": 2,
+        "blackAdjusted": 41.02,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 14.399407553587258,
+        "blueAdjusted": 12.96,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "priority": 2,
+        "blackAdjusted": 154.39,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 82.9459035286301,
+        "blueAdjusted": 74.65,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "priority": 2,
+        "blackAdjusted": 648.33,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 64.73757950802901,
+        "blueAdjusted": 58.26,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "priority": 2,
+        "blackAdjusted": 163.69,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 1.5078138817571203,
+        "blueAdjusted": 1.36,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "priority": 3,
+        "blackAdjusted": 47.9,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 18.71379413427671,
+        "blueAdjusted": 15.16,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "priority": 3,
+        "blackAdjusted": 69.04,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 55.7209254783418,
+        "blueAdjusted": 45.13,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "priority": 3,
+        "blackAdjusted": 1116.58,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 60.69118003955658,
+        "blueAdjusted": 49.16,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "priority": 3,
+        "blackAdjusted": 741.66,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 101.47221197300999,
+        "blueAdjusted": 82.19,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "priority": 3,
+        "blackAdjusted": 63.11,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 33.825769089121074,
+        "blueAdjusted": 27.4,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "priority": 3,
+        "blackAdjusted": 74.64,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 50.02159983631768,
+        "blueAdjusted": 40.52,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "priority": 3,
+        "blackAdjusted": 53.99,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 29.386283518025962,
+        "blueAdjusted": 23.8,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400400204102",
+        "baseConsumption": 55.49000000000009,
+        "priority": 4,
+        "blackAdjusted": 40.45,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 12.140868647134786,
+        "blueAdjusted": 8.85,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "priority": 4,
+        "blackAdjusted": 766.67,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 41.08040690457805,
+        "blueAdjusted": 29.95,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "priority": 5,
+        "blackAdjusted": 44.04,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 26.79123953280137,
+        "blueAdjusted": 17.58,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "priority": 5,
+        "blackAdjusted": 155.53,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 122.67207422025393,
+        "blueAdjusted": 80.49,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400400730571",
+        "baseConsumption": 38.92000000000004,
+        "priority": 1,
+        "blackAdjusted": 38.92,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 0.7707636968444952,
+        "blueAdjusted": 0.77,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401901765",
+        "baseConsumption": 119.00999999999982,
+        "priority": 1,
+        "blackAdjusted": 119.01,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 1.1973575263435405,
+        "blueAdjusted": 1.2,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "priority": 1,
+        "blackAdjusted": 72.85,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 1.0173745340517166,
+        "blueAdjusted": 1.02,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "priority": 2,
+        "blackAdjusted": 139.38,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 43.3193370323192,
+        "blueAdjusted": 38.99,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "priority": 2,
+        "blackAdjusted": 56.52,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 30.075836820749533,
+        "blueAdjusted": 27.07,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "priority": 2,
+        "blackAdjusted": 108.55,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 55.308915607534985,
+        "blueAdjusted": 49.78,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400408314322",
+        "baseConsumption": 470.9499999999998,
+        "priority": 2,
+        "blackAdjusted": 423.85,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 2.6662878990214987,
+        "blueAdjusted": 2.4,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "priority": 2,
+        "blackAdjusted": 3115.13,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 245.37087653644687,
+        "blueAdjusted": 220.83,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "priority": 2,
+        "blackAdjusted": 128.09,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 21.363789776748167,
+        "blueAdjusted": 19.23,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400304423630",
+        "baseConsumption": 40.279999999999994,
+        "priority": 3,
+        "blackAdjusted": 32.63,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 7.414367893624092,
+        "blueAdjusted": 6.01,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "priority": 3,
+        "blackAdjusted": 206.78,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 24.552513780629024,
+        "blueAdjusted": 19.89,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400402360967",
+        "baseConsumption": 453.3700000000005,
+        "priority": 3,
+        "blackAdjusted": 367.23,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 18.896625699151596,
+        "blueAdjusted": 15.31,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409088024",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "priority": 4,
+        "blackAdjusted": 53.08,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 10.87053071940288,
+        "blueAdjusted": 7.92,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401748117",
+        "baseConsumption": 35.65000000000008,
+        "priority": 2,
+        "blackAdjusted": 32.09,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 15.299867986392076,
+        "blueAdjusted": 13.77,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401749442",
+        "baseConsumption": 10.9899999999999,
+        "priority": 2,
+        "blackAdjusted": 9.89,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 3.4158698300182526,
+        "blueAdjusted": 3.07,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400402144550",
+        "baseConsumption": 23.74000000000001,
+        "priority": 3,
+        "blackAdjusted": 19.23,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 7.508370788865202,
+        "blueAdjusted": 6.08,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "priority": 3,
+        "blackAdjusted": 49.27,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 0.9218014706475502,
+        "blueAdjusted": 0.75,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400400721692",
+        "baseConsumption": 67.11999999999998,
+        "priority": 4,
+        "blackAdjusted": 48.93,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 24.125633825333654,
+        "blueAdjusted": 17.59,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401313001",
+        "baseConsumption": 85.22999999999989,
+        "priority": 4,
+        "blackAdjusted": 62.13,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 47.08683714268743,
+        "blueAdjusted": 34.33,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401769136",
+        "baseConsumption": 45.58,
+        "priority": 4,
+        "blackAdjusted": 33.23,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 11.79373603878508,
+        "blueAdjusted": 8.6,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400402472660",
+        "baseConsumption": 237.0499999999998,
+        "priority": 4,
+        "blackAdjusted": 172.81,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 107.44727126605198,
+        "blueAdjusted": 78.33,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "priority": 4,
+        "blackAdjusted": 125.06,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 67.5196102248652,
+        "blueAdjusted": 49.22,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "priority": 4,
+        "blackAdjusted": 8.19,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 6.19325769772597,
+        "blueAdjusted": 4.51,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400407995423",
+        "baseConsumption": 720.3700000000001,
+        "priority": 4,
+        "blackAdjusted": 525.15,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 60.06753010559418,
+        "blueAdjusted": 43.79,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400408295843",
+        "baseConsumption": 66.6599999999999,
+        "priority": 4,
+        "blackAdjusted": 48.6,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 25.429504850702216,
+        "blueAdjusted": 18.54,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401581226",
+        "baseConsumption": 1378.4999999999911,
+        "priority": 5,
+        "blackAdjusted": 904.43,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 55.36743044711234,
+        "blueAdjusted": 36.33,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400401761437",
+        "baseConsumption": 915.6300000000011,
+        "priority": 5,
+        "blackAdjusted": 600.74,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 89.36652834190247,
+        "blueAdjusted": 58.63,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400407495473",
+        "baseConsumption": 77.90999999999998,
+        "priority": 5,
+        "blackAdjusted": 51.12,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 27.922231378752247,
+        "blueAdjusted": 18.32,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409369109",
+        "consumer": "859182400408075667",
+        "baseConsumption": 92.14999999999988,
+        "priority": 5,
+        "blackAdjusted": 60.46,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 40.71839857379308,
+        "blueAdjusted": 26.72,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401618885",
+        "baseConsumption": 154.86999999999998,
+        "priority": 1,
+        "blackAdjusted": 154.87,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 102.53493883253142,
+        "blueAdjusted": 102.53,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401619509",
+        "baseConsumption": 62.80000000000006,
+        "priority": 1,
+        "blackAdjusted": 62.8,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 79.94855898980431,
+        "blueAdjusted": 79.95,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400407782252",
+        "baseConsumption": 120.61000000000003,
+        "priority": 1,
+        "blackAdjusted": 120.61,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 148.68930032553132,
+        "blueAdjusted": 148.69,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400408872754",
+        "baseConsumption": 3461.25,
+        "priority": 1,
+        "blackAdjusted": 3461.25,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 374.9914956692386,
+        "blueAdjusted": 374.99,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401901765",
+        "baseConsumption": 119.00999999999982,
+        "priority": 2,
+        "blackAdjusted": 107.11,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 4.6388846516287146,
+        "blueAdjusted": 4.17,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401418218",
+        "baseConsumption": 1051.670000000002,
+        "priority": 3,
+        "blackAdjusted": 851.85,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 160.7278058208427,
+        "blueAdjusted": 130.19,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400402472967",
+        "baseConsumption": 72.81000000000007,
+        "priority": 3,
+        "blackAdjusted": 58.98,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 22.67873927649773,
+        "blueAdjusted": 18.37,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400610978060",
+        "baseConsumption": 72.85000000000029,
+        "priority": 3,
+        "blackAdjusted": 59.01,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 4.561225527402491,
+        "blueAdjusted": 3.69,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400400035621",
+        "baseConsumption": 59.140000000000185,
+        "priority": 4,
+        "blackAdjusted": 43.11,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 37.80425762512497,
+        "blueAdjusted": 27.56,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400407747534",
+        "baseConsumption": 60.829999999999934,
+        "priority": 4,
+        "blackAdjusted": 44.35,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 9.313431862465771,
+        "blueAdjusted": 6.79,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400701191712",
+        "baseConsumption": 142.31999999999974,
+        "priority": 4,
+        "blackAdjusted": 103.75,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 61.263334104810944,
+        "blueAdjusted": 44.66,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400401762090",
+        "baseConsumption": 255.29000000000045,
+        "priority": 5,
+        "blackAdjusted": 167.5,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 78.85386619996675,
+        "blueAdjusted": 51.74,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400403067063",
+        "baseConsumption": 171.54999999999973,
+        "priority": 5,
+        "blackAdjusted": 112.55,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 163.7188442707886,
+        "blueAdjusted": 107.42,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "priority": 5,
+        "blackAdjusted": 7.37,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 20.508897002604105,
+        "blueAdjusted": 13.46,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400408872747",
+        "consumer": "859182400408434037",
+        "baseConsumption": 181.87999999999985,
+        "priority": 5,
+        "blackAdjusted": 119.33,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 12.946154037387327,
+        "blueAdjusted": 8.49,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      }
+    ],
+    "storePhaseLog": [
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T18:30:49.195Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T18:32:06.430Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T18:58:35.935Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T19:06:30.126Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T19:07:44.103Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T19:23:53.148Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T19:24:11.754Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T19:31:57.537Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T19:32:18.429Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T19:38:59.738Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T19:39:20.383Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T19:52:05.912Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T19:52:30.893Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T19:59:26.262Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T19:59:45.874Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:02:11.036Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:02:43.474Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:07:33.748Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:07:53.223Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:11:59.517Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:12:18.980Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:20:41.240Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:20:59.756Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:28:38.600Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:28:57.622Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:41:08.482Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:41:26.408Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-13T20:47:36.509Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-13T20:47:54.544Z"
+      }
+    ],
+    "createdAt": "2026-12-13T20:47:54.547Z",
+    "updatedAt": "2026-12-13T20:47:54.547Z"
+  }
 }
