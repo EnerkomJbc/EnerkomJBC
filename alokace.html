@@ -1121,8 +1121,8 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
    <p><strong>Černá varianta:</strong> náhrada se převede na korekční poměr vůči výchozí spotřebě po prioritě a stejný poměr se použije na všechny vazby téhož odběru napříč výrobními zdroji. Každá vazba si zachová vlastní výchozí spotřebu podle své priority. <strong>Modrá varianta:</strong> náhrada změní pouze vybranou vazbu, protože modrá spotřeba je individuální podle výrobního zdroje. Tlačítko Nahradit pouze upraví pracovní vstupy a obnoví kontrolní tabulku; samo nikdy nespouští OPT. Přepočet spouští obsluha samostatným tlačítkem až po dokončení úprav.</p>
    <h3>8. Pracovní sklad a platnost vstupů</h3>
    <p>ALOKACE používá centrální pracovní sklad na GitHubu. U každé vazby EANd–EANo uchovává původní spotřebu, prioritu, vypočtenou černou a modrou upravenou spotřebu a případné ruční zásahy včetně akce Nahradit. Tabulka obnovuje pracovní hodnoty ze skladu; výpočty, které hodnoty vytvářejí, zůstávají samostatné a jejich chybný výstup se nezakrývá.</p>
-   <p>Při načtení stránky se porovnává kontrolní otisk skutečného obsahu aktuálních dat MARFY, EDC a hodinových podkladů. Pokud se některý vstup změní, pracovní sklad se zneplatní a vytvoří se nový z aktuálních dat. RESET zahodí předchozí pracovní generaci a zahájí nový postup. Změna priority, ruční úprava spotřeby nebo Nahradit uloží nový pracovní stav a zneplatní finální návrh OPT; historie úspěšných přepočtů zůstává zachována.</p>
-   <p>Historie pracovního skladu je dostupná ikonou hodin vedle RESET. Zaznamenává hlavní kroky: RESET, jednotlivá použití Nahradit (černá/modrá varianta), ruční změny priority a spotřeby a spuštění, dokončení nebo chybu OPT. Přehled ukazuje pouze název akce a čas; rozbalený detail zobrazí dotčený zdroj, odběr EANd–EANo a původní/novou hodnotu. Záznamy se ukládají do centrálního souboru <strong>ALOKACE/aktualni.json</strong> a zůstávají zachované i po RESET a obnovení stránky. Pořadí dalších náhrad se ukládá do pracovního stavu, takže Ctrl+F5 nezačne znovu od první náhrady.</p>
+   <p>Při načtení stránky se porovnává kontrolní otisk skutečného obsahu aktuálních dat MARFY, EDC, hodinových podkladů a vazeb EANd–EANo. Pokud se vstupy liší nebo nelze ověřit shodu, provede se automatický celkový RESET a v historii skladu se zapíše „RESET – vynucen nesouladem dat“. Ruční tlačítko zapisuje „RESET – ručně zadán“. Změna priority, ruční úprava spotřeby nebo Nahradit uloží nový pracovní stav a zneplatní finální návrh OPT; historie úspěšných přepočtů zůstává zachována.</p>
+   <p>Historie pracovního skladu je dostupná ikonou hodin vedle RESET. Zaznamenává hlavní kroky: RESET (ruční nebo vynucený nesouladem vstupních dat), jednotlivá použití Nahradit (černá/modrá varianta), ruční změny priority a spotřeby a spuštění, dokončení nebo chybu OPT. Po RESET zůstane v auditu pouze záznam o jeho zadání; historie dokončených optimalizací v samostatném souboru zůstává zachována. Přehled ukazuje název akce a čas; rozbalený detail zobrazí dotčený zdroj, odběr EANd–EANo a původní/novou hodnotu. Pořadí dalších náhrad se ukládá do pracovního stavu, takže Ctrl+F5 nezačne znovu od první náhrady.</p>
    <p>Při opravě výpočtového vzorce se zvýší interní verze výpočtu pracovního skladu. Tím se zneplatní dříve uložené odvozené hodnoty a sklad se sestaví znovu podle opraveného výpočtu.</p>
    <h3>7. Výsledek, historie a odpovědnost obsluhy</h3>
    <p>Po dokončení se zobrazí černý i modrý návrh, simulované kWh, souhrny kol a protokol přijatých přesunů. Auditní CSV report lze stáhnout také z centrální historie přepočtů na GitHubu. Každý úspěšný přepočet se ukládá do <strong>ALOKACE/aktualni.json</strong> a <strong>ALOKACE/historie.json</strong>. Aplikace sama nic nezapisuje do EDC; výsledky jsou pracovní návrh ke kontrole a ručnímu zadání.</p>
@@ -1673,8 +1673,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    if(!ready.ok||!allocationRepositoryReady)throw Error('Centrální úložiště není dostupné: '+allocationRepositoryError);
    if(typeof window.ENERKOM_WORKSTATE_RESET==='function'){const resetReady=await window.ENERKOM_WORKSTATE_RESET();if(!resetReady)throw Error('Předchozí ukládání pracovního skladu se nedokončilo. RESET nebyl proveden.')}
    allocationRemoteCurrent={...(allocationRemoteCurrent||{}),auditLog:[]};
-   allocationAuditAppend('reset','RESET pracovního návrhu','Pracovní sklad byl vyprázdněn. Původní EDC/MARFY spotřeby, priority a hodinové modré aproximace se obnoví při načtení stránky. Historie dokončených přepočtů zůstává zachována.',{targetMonth:getAllocationTargetMonth()});
-   const resetRecord={reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.05',values:[],when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'RESET: pracovní sklad vyprázdněn; v auditu zůstává pouze informace o RESETu.',auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:[]};
+   allocationAuditAppend('reset','RESET – ručně zadán','Uživatel ručně spustil celkový RESET. Pracovní změny, náhrady a návrh OPT byly odstraněny; původní hodnoty se načtou z aktuálních vstupních dat.',{targetMonth:getAllocationTargetMonth(),resetMode:'manual'});
+   const resetRecord={reset:true,targetMonth:getAllocationTargetMonth(),algorithmVersion:'EDC-HOURLY-OPT-2.05',values:[],when:new Date().toLocaleString('cs-CZ'),timestamp:new Date().toISOString(),note:'RESET: pracovní sklad vyprázdněn; v auditu zůstává pouze informace o RESETu.',auditLog:(Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:[]).filter(x=>x?.type==='reset').slice(-1)};
    await saveAllocationRepository(resetRecord,allocationRemoteHistory);
    allocationOptimized=false;
    if(status)status.textContent='RESET je uložen. Obnovuji původní hodnoty…';
@@ -2653,10 +2653,14 @@ loadPeriods();
  const timestamp=()=>new Date().toISOString();
  const makeGeneration=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():('gen-'+Date.now()+'-'+Math.random().toString(36).slice(2));
  async function digest(value){
-  if(!window.crypto||!crypto.subtle)throw new Error('Prohlížeč nepodporuje bezpečný otisk dat SHA-256.');
-  const bytes=new TextEncoder().encode(value);
-  const hash=await crypto.subtle.digest('SHA-256',bytes);
-  return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(window.crypto&&crypto.subtle){
+   const bytes=new TextEncoder().encode(value);
+   const hash=await crypto.subtle.digest('SHA-256',bytes);
+   return 'sha256-'+Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  let hash=2166136261;
+  for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}
+  return 'fallback-'+(hash>>>0).toString(16);
  }
  function sourcePayload(){
   if(!window.allocationCurrentPeriodFlag||!window.allocationSourceSignatureText||!hourlyLoaded||!Array.isArray(hourlyRows)||!hourlyRows.length)return null;
@@ -2733,7 +2737,7 @@ loadPeriods();
   const now=new Date();
   return{
    reset:!snapshot,
-   auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:(Array.isArray(snapshot?.auditLog)?snapshot.auditLog:[]),
+   auditLog:Array.isArray(snapshot?.auditLog)?snapshot.auditLog:(Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:[]),
    targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
    algorithmVersion:'EDC-HOURLY-OPT-2.05',
    values:[],
@@ -2838,15 +2842,22 @@ loadPeriods();
    if(valid){
     state=JSON.parse(JSON.stringify(stored));
     if(!applyRows(state))throw new Error('Uložený pracovní sklad neodpovídá aktuálním vazbám EANd–EANo.');
-    if(current.reset!==true&&current.workState) {
-     window.ENERKOM_WORKSTATE_OK=true;
-     initDone=true;resolveReady(true);
-     return;
-    }
+    updateAllocationWindowPreview();
+    requestAnimationFrame(()=>requestAnimationFrame(updateAllocationWindowPreview));
     window.ENERKOM_WORKSTATE_OK=true;
     initDone=true;resolveReady(true);
     return;
    }
+   const forcedReset=!!current&&!resetDetected&&(!!current.workState||(Array.isArray(current.values)&&current.values.length>0));
+   const resetEvent=forcedReset?{
+    id:'audit-reset-'+Date.now(),
+    timestamp:timestamp(),
+    type:'reset',
+    title:'RESET – vynucen nesouladem dat',
+    summary:'Kontrolní otisk aktuálních vstupů se neshodoval s otiskem uloženého pracovního stavu. Předchozí pracovní změny byly zahozeny a proces začal znovu z aktuálních dat.',
+    details:{targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',sourcePeriod:window.allocationSourcePeriod||''}
+   }:null;
+   if(forcedReset)restoreOriginalInputValues();
    state={
     schemaVersion:1,
     calculationVersion:CALCULATION_VERSION,
@@ -2855,18 +2866,20 @@ loadPeriods();
     sourcePeriod:window.allocationSourcePeriod||'',
     targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
     priorityRate:numberOf(document.getElementById('allocationPriorityRate')?.value)??10,
-    rows:expectedRows,auditLog:Array.isArray(current?.auditLog)?current.auditLog:[],
+    rows:collectRows(),auditLog:resetEvent?[resetEvent]:[],
     createdAt:timestamp(),
     updatedAt:timestamp()
    };
+   updateAllocationWindowPreview();
    await writeSnapshot(state);
+   requestAnimationFrame(()=>requestAnimationFrame(updateAllocationWindowPreview));
    window.ENERKOM_WORKSTATE_OK=true;
    initDone=true;
-   if(status())status().textContent='Nový pracovní sklad vytvořen z aktuálních dat EDC/MARFY a hodinových podkladů. Předchozí pracovní stav byl zneplatněn.';
+   if(status())status().textContent=forcedReset?'Pracovní stav byl automaticky obnoven z aktuálních vstupních dat.':'Nový pracovní sklad vytvořen z aktuálních dat EDC/MARFY a hodinových podkladů.';
    resolveReady(true);
   }catch(error){
    initFailed=true;window.ENERKOM_WORKSTATE_OK=false;
-   if(status())status().textContent='CHYBA pracovního skladu: '+(error.message||String(error));
+   if(status())status().textContent='Pracovní sklad nebyl obnoven; pokračování z neověřených dat je zastaveno.';
    resolveReady(false);
   }
  }
@@ -2875,8 +2888,9 @@ loadPeriods();
  window.ENERKOM_WORKSTATE_EXPORT=()=>state?({...JSON.parse(JSON.stringify(state)),auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:(state.auditLog||[])}):null;
  window.ENERKOM_WORKSTATE_RESET=async()=>{
   clearTimeout(saveTimer);
-  try{await saveChain}catch(error){if(status())status().textContent='RESET: předchozí automatický zápis selhal; pokračuji v resetu: '+(error.message||String(error))}
   window.ENERKOM_WORKSTATE_OK=false;
+  try{await saveChain}catch(_){}
+  state=null;
   return true;
  };
  window.ENERKOM_WORKSTATE_FLUSH=async()=>{
