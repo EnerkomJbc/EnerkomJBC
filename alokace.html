@@ -1607,8 +1607,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period,edcConfig
     const field=row.querySelector('[data-priority-value]');if(!field||field.disabled||field.dataset.manualEdited!=='1')return;
     const base=numVal(field.dataset.priorityDefault),value=numVal(field.value);
     if(base<=0)throw Error('Ruční úpravu spotřeby odběru '+row.dataset.ean.slice(-6)+' nelze převést na poměr, protože výchozí hodnota je nulová.');
-    const factor=value/base,ean=canonicalEAN(row.dataset.ean);
-    if(factorByConsumer.has(ean)&&Math.abs(factorByConsumer.get(ean)-factor)>0.0001)throw Error('Odběr '+ean.slice(-6)+' má v různých vazbách rozdílnou ruční korekci. Sjednoť prosím upravenou spotřebu tohoto odběru.');
+    const factor=field.dataset.manualCorrectionFactor!==undefined?numVal(field.dataset.manualCorrectionFactor):value/base,ean=canonicalEAN(row.dataset.ean);
+    if(factorByConsumer.has(ean)&&Math.abs(factorByConsumer.get(ean)-factor)>0.0001)throw Error('Odběr '+ean.slice(-6)+' má v různých vazbách rozdílný poměr ruční korekce (upravená/výchozí spotřeba).');
     factorByConsumer.set(ean,factor);
    });
    factorByConsumer.forEach((v,k)=>consumerAdjustments[k]=v);
@@ -2338,7 +2338,7 @@ loadPeriods();
   section.className='allocation-outlier-summary';
   section.dataset.outlierSummary='1';
   const replacementPercent=Math.round(replacementRate()*100);
-  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = '+replacementPercent+' % nejbližší nižší upravené spotřeby (nastavitelné výše). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Sloupec rozdílu porovnává nejvyšší a druhou nejvyšší upravenou spotřebu v dané skupině; procento vyjadřuje rozdíl vůči druhé nejvyšší hodnotě. Po každé změně se kandidáti i návrhy znovu přepočítají.';
+  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = '+replacementPercent+' % nejbližší nižší upravené spotřeby (nastavitelné výše). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Sloupec rozdílu porovnává nejvyšší a druhou nejvyšší upravenou spotřebu v dané skupině; procento vyjadřuje rozdíl vůči druhé nejvyšší hodnotě. U černé varianty se náhrada aplikuje na všechny vazby stejného odběru jednotným korekčním poměrem; výchozí spotřeby podle priorit zůstávají individuální. U modré varianty se mění pouze vybraná vazba. Po každé změně se kandidáti i návrhy znovu přepočítají.';
   let html='<h3>Kontrola vybočujících upravených spotřeb</h3><p class="outlier-intro">'+intro+'</p>';
   if(!candidates.length){
    html+='<div class="allocation-outlier-empty">Aktuálně nebyl nalezen žádný vybočující odběr.</div>';
@@ -2369,6 +2369,7 @@ loadPeriods();
  root.addEventListener('input',event=>{
   if(event.target.matches('[data-priority-value],[data-window-adjusted]')){
    if(event.target.dataset.outlierReplacement!=='1'){
+    delete event.target.dataset.manualCorrectionFactor;
     const row=event.target.closest('[data-allocation-row]');
     const group=event.target.closest('[data-allocation-group]');
     if(row&&group){const variant=event.target.matches('[data-window-adjusted]')?'blue':'black';replacementHistory.delete([group.dataset.sourceEan||'',row.dataset.ean||'',variant].join('|'));}
@@ -2391,15 +2392,35 @@ loadPeriods();
   if(!input||input.disabled)return;
   const key=candidateKey(item);
   replacementHistory.set(key,item.suggestion);
-  input.value=item.suggestion.toFixed(2);
-  input.dataset.manualEdited='1';
-  input.dataset.outlierReplacement='1';
-  input.dispatchEvent(new Event('input',{bubbles:true}));
+  if(item.variant==='black'){
+   const base=num(input.dataset.priorityDefault);
+   if(!(base>0)){const status=document.getElementById('allocationRunStatus');if(status)status.textContent='Náhradu nelze převést na poměr, protože výchozí spotřeba tohoto odběru je nulová.';return;}
+   const factor=item.suggestion/base,consumer=canonicalEAN(item.ean);
+   const linkedRows=[...root.querySelectorAll('[data-allocation-row][data-consumer-ean]')].filter(candidate=>canonicalEAN(candidate.dataset.consumerEan)===consumer);
+   let changed=0;
+   linkedRows.forEach(linkedRow=>{
+    const linkedInput=linkedRow.querySelector('[data-priority-value]');
+    if(!linkedInput||linkedInput.disabled)return;
+    const linkedBase=num(linkedInput.dataset.priorityDefault);
+    if(!(linkedBase>0))return;
+    linkedInput.value=(linkedBase*factor).toFixed(2);
+    linkedInput.dataset.manualEdited='1';
+    linkedInput.dataset.manualCorrectionFactor=factor.toPrecision(15);
+    linkedInput.dataset.outlierReplacement='1';
+    linkedInput.dispatchEvent(new Event('input',{bubbles:true}));
+    changed++;
+   });
+   if(!changed)return;
+  }else{
+   input.value=item.suggestion.toFixed(2);
+   input.dataset.manualEdited='1';
+   input.dataset.outlierReplacement='1';
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+  }
   queueRefresh();
   const status=document.getElementById('allocationRunStatus');
   if(status){
-   status.textContent='Upravená spotřeba byla nahrazena. Změna je připravena, ale úplný výpočet OPT-2.05 se automaticky nespouští. Proveď všechny požadované náhrady a ruční úpravy; až potom jednou stiskni „Přepočítat návrh alokací“. Finální spotřeba i alokace obou variant se aktualizují při tomto jediném přepočtu.';
-  }
+   status.textContent=item.variant==='black'?'Náhrada byla použita na všechny vazby tohoto odběru stejným korekčním poměrem; jednotlivé výchozí spotřeby podle priorit zůstaly zachovány. Výpočet OPT-2.05 se automaticky nespouští. Po dokončení všech úprav jednou stiskni „Přepočítat návrh alokací“.':'Upravená spotřeba modré varianty byla nahrazena. Výpočet OPT-2.05 se automaticky nespouští. Po dokončení všech úprav jednou stiskni „Přepočítat návrh alokací“.';
  });
  const observer=new MutationObserver(()=>{
   if(!root.querySelector('[data-outlier-summary]'))queueRefresh();
