@@ -3,8 +3,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 13:32:22",
-  "timestamp": "2026-12-13T12:32:22.479Z",
+  "when": "13. 12. 2026 13:33:21",
+  "timestamp": "2026-12-13T12:33:21.646Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "workState": {
     "schemaVersion": 1,
@@ -438,7 +438,7 @@
         "consumer": "859182400408872754",
         "baseConsumption": 3461.25,
         "priority": 3,
-        "blackAdjusted": 670.68,
+        "blackAdjusted": 603.61,
         "blackManual": true,
         "blueRaw": 1354.354981530738,
         "blueAdjusted": 0,
@@ -1590,6 +1590,6 @@
       }
     ],
     "createdAt": "2026-12-13T12:13:58.798Z",
-    "updatedAt": "2026-12-13T12:28:56.308Z"
+    "updatedAt": "2026-12-13T12:29:00.120Z"
   }
 }
