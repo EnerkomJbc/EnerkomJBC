@@ -1666,7 +1666,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(status)status.textContent='RESET: zastavuji případný přepočet a ruční ukládání…';
   try{
    if(allocationProgressWorker){allocationProgressWorker.terminate();allocationProgressWorker=null}
-   stopAllocationElapsed?.();if(allocationProgressTimer){clearInterval(allocationProgressTimer);allocationProgressTimer=null}
+   stopAllocationElapsed?.();if(allocationProgressTimer){clearTimeout(allocationProgressTimer);allocationProgressTimer=null}
    if(typeof closeAllocationProgress==='function')closeAllocationProgress();
    const ready=await Promise.race([allocationRepositoryLoadPromise.then(ok=>({ok})),new Promise(resolve=>setTimeout(()=>resolve({timeout:true}),20000))]);
    if(ready.timeout)throw Error('Centrální úložiště se do 20 sekund nepřipravilo. RESET nebyl proveden; zkus stránku obnovit.');
@@ -2817,7 +2817,9 @@ loadPeriods();
  window.ENERKOM_WORKSTATE_EXPORT=()=>state?({...JSON.parse(JSON.stringify(state)),auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:(state.auditLog||[])}):null;
  window.ENERKOM_WORKSTATE_RESET=async()=>{
   clearTimeout(saveTimer);
-  try{await saveChain;window.ENERKOM_WORKSTATE_OK=false;return true}catch(error){window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='RESET: předchozí zápis se nedokončil: '+(error.message||String(error));return false}
+  try{await saveChain}catch(error){if(status())status().textContent='RESET: předchozí automatický zápis selhal; pokračuji v resetu: '+(error.message||String(error))}
+  window.ENERKOM_WORKSTATE_OK=false;
+  return true;
  };
  window.ENERKOM_WORKSTATE_FLUSH=async()=>{
   clearTimeout(saveTimer);
