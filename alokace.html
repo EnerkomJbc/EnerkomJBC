@@ -2942,6 +2942,62 @@ function renderChangeSummary(){
  body.innerHTML='<div class="edc-change-kpis"><div class="edc-change-kpi"><strong>'+x.changed.length+'</strong><span>Mění se</span></div><div class="edc-change-kpi"><strong>'+x.unchanged.length+'</strong><span>Beze změny</span></div><div class="edc-change-kpi"><strong>'+x.added.length+'</strong><span>Nové relace</span></div><div class="edc-change-kpi"><strong>'+x.removed.length+'</strong><span>Odebrané relace</span></div></div><div class="edc-change-columns"><section class="edc-change-card"><h4>Původní sestava EDC</h4><dl><dt>Odběrná místa</dt><dd>'+x.oldConsumers+'</dd><dt>Relace EANd → EANo</dt><dd>'+x.oldRelations+'</dd><dt>Součet alokačních klíčů přes relace</dt><dd>'+pct(x.oldKeyTotal/100)+'</dd></dl></section><section class="edc-change-card"><h4>Nová sestava podle přepočtu</h4><dl><dt>Odběrná místa</dt><dd>'+x.newConsumers+'</dd><dt>Relace EANd → EANo</dt><dd>'+x.newRelations+'</dd><dt>Součet alokačních klíčů přes relace</dt><dd>'+pct(x.newKeyTotal/100)+'</dd></dl></section></div><p class="edc-change-muted">Mění se = stejná dvojice EANd–EANo, ale jiný alokační klíč nebo priorita. Nové a odebrané relace jsou vedeny samostatně. Původní sestava je rekonstruovaný stav EDC účinný pro cílový měsíc; nová sestava vychází z modrých FINÁL hodnot vybraného přepočtu.</p>'+table('Změněné relace',x.changed,'changed')+table('Nově přidané relace',x.added,'added')+table('Odebrané relace',x.removed,'removed')+table('Relace beze změny',x.unchanged,'same');
  $('edcChangeSubtitle').textContent='Původní EDC vs. návrh · '+x.oldRelations+' → '+x.newRelations+' relací';
 }
+async function generateChanges(){
+ const button=$('edcExportChangesOpen'),report=reports().find(r=>Number(r.reportNumber)===Number($('edcExportReportSelect').value));
+ changeSummary=null;
+ if(!report){status('Vyber uložený přepočet.','error');return}
+ const targetMonth=String(report.targetMonth||''),period=monthStart(targetMonth),values=report.windowedResult&&report.windowedResult.values;
+ if(!Array.isArray(values)||!values.length){status('Vybraný přepočet neobsahuje modré FINÁL hodnoty.','error');return}
+ button.disabled=true;button.textContent='NAČÍTÁM POROVNÁNÍ…';
+ status('Samostatně načítám původní EDC sestavu a připravuji její porovnání s vybraným přepočtem…');
+ try{
+  const files=await loadFiles(),snapshots=files.filter(x=>x.type==='edc_sestava'&&/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')<=targetMonth).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||''))||String(b.uploaded_at||'').localeCompare(String(a.uploaded_at||'')));
+  const snap=snapshots[0];if(!snap)throw Error('Pro období '+targetMonth+' není v DATA_WEB dostupný úplný export odběrných EAN.');
+  const deltas=files.filter(x=>x.type==='edc_sestava'&&!/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')>String(snap.period||'')&&String(x.period||'')<=targetMonth).sort((a,b)=>String(a.period||'').localeCompare(String(b.period||''))||String(a.uploaded_at||'').localeCompare(String(b.uploaded_at||'')));
+  let rows=parse(await readCsv(snap.path));
+  const monthEnd=Date.UTC(Number(targetMonth.slice(0,4)),Number(targetMonth.slice(5,7)),0);
+  for(const d of deltas){
+   const changes=parse(await readCsv(d.path));
+   for(const change of changes){
+    if(!change.links.length)throw Error('Změnová sestava obsahuje odběr '+change.consumer+' bez konkrétní vazby; nelze bezpečně určit změnu.');
+    const effectiveFrom=dateValue(change.from),effectiveTo=dateValue(change.to);
+    if(effectiveFrom>period.date&&effectiveFrom<=monthEnd)throw Error('Změna odběru '+change.consumer+' nabývá účinnosti až '+change.from+' uvnitř cílového měsíce. Jednotnou měsíční sestavu nelze bezpečně vytvořit.');
+    if(effectiveFrom>monthEnd||effectiveTo<period.date)continue;
+    const i=rows.findIndex(x=>x.consumer===change.consumer&&groupKey(x.group)===groupKey(change.group));
+    if(i<0){rows.push(change);continue}
+    const current=rows[i],merged=new Map(current.links.map(link=>[link.ean,{...link}]));
+    for(const changedLink of change.links)merged.set(changedLink.ean,{...changedLink});
+    rows[i]={...current,links:[...merged.values()]};
+   }
+  }
+  rows=rows.filter(r=>groupKey(r.group)===groupKey(GROUP)&&dateValue(r.from)<=period.date&&dateValue(r.to)>=period.date);
+  if(!rows.length)throw Error('Pro skupinu ENERKOM nebyla pro období '+targetMonth+' nalezena žádná účinná EDC vazba.');
+  if(new Set(rows.map(r=>r.consumer)).size!==rows.length)throw Error('Rekonstruovaná EDC sestava obsahuje duplicitní řádky EANo.');
+  const reportMap=new Map();
+  for(const v of values){
+   const consumer=String(v.ean||''),source=String(v.source||''),pair=consumer+'|'+source,pct=Number(v.percent),priority=Number(v.priority);
+   if(!consumer||!source)throw Error('Modrá FINÁL varianta obsahuje neúplnou dvojici EANd–EANo.');
+   if(reportMap.has(pair))throw Error('Přepočet obsahuje duplicitní vazbu '+source+' → '+consumer+'.');
+   if(!Number.isFinite(pct)||pct<=0||pct>100)throw Error('Neplatná modrá FINÁL hodnota u vazby '+source+' → '+consumer+'.');
+   if(!Number.isInteger(priority)||priority<1||priority>5)throw Error('Neplatná priorita u vazby '+source+' → '+consumer+'.');
+   reportMap.set(pair,{source,consumer,percent:pct,priority});
+  }
+  const edcPairs=new Set();
+  for(const row of rows)for(const link of row.links){const pair=row.consumer+'|'+link.ean;if(edcPairs.has(pair))throw Error('EDC sestava obsahuje duplicitní vazbu '+link.ean+' → '+row.consumer+'.');edcPairs.add(pair)}
+  const missing=[...edcPairs].filter(p=>!reportMap.has(p)),extra=[...reportMap.keys()].filter(p=>!edcPairs.has(p));
+  if(missing.length||extra.length)throw Error('Přepočet a aktuální EDC sestava se neshodují. Chybí v přepočtu: '+missing.length+' vazeb; navíc v přepočtu: '+extra.length+' vazeb.');
+  const finals=rows.map(row=>{
+   const links=row.links.map(link=>reportMap.get(row.consumer+'|'+link.ean)).sort((a,b)=>a.priority-b.priority).map((v,i)=>({ean:v.source,key:fmtKey(v.percent/100),slot:i+1}));
+   if(links.length!==row.links.length||links.some((x,i)=>x.slot!==i+1))throw Error('Nepodařilo se sestavit souvislé priority odběru '+row.consumer+'.');
+   return {consumer:row.consumer,links};
+  });
+  changeSummary=buildChangeSummary(rows,finals);
+  renderChangeSummary();
+  $('edcChangeModal').classList.add('open');$('edcChangeModal').setAttribute('aria-hidden','false');
+  status('Porovnání hotovo: '+changeSummary.changed.length+' měněných, '+changeSummary.unchanged.length+' beze změny, '+changeSummary.added.length+' nových a '+changeSummary.removed.length+' odebraných relací.','success');
+ }catch(e){status('Porovnání nebylo možné vytvořit: '+(e.message||String(e)),'error')}
+ finally{button.textContent='POPIS ZMĚN';button.disabled=!$('edcExportReportSelect').value}
+}
 async function generate(){
  const b=$('edcExportGenerate'),report=reports().find(r=>Number(r.reportNumber)===Number($('edcExportReportSelect').value));
  zeroCsv='';finalCsv='';changeSummary=null;$('edcExportChangesOpen').disabled=true;$('edcExportDownloads').hidden=true;$('edcExportDownloadZero').disabled=true;$('edcExportDownloadChange').disabled=true;
@@ -3008,9 +3064,9 @@ async function generate(){
 function download(text,name){const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function init(){
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate');if(!s||!b)return;
- s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;$('edcExportChangesOpen').disabled=true;changeSummary=null;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));if(r)$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+'.'});
+ s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;$('edcExportChangesOpen').disabled=!s.value;changeSummary=null;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));if(r)$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+'.'});
  b.addEventListener('click',generate);
- $('edcExportChangesOpen').addEventListener('click',()=>{if(!changeSummary)return;renderChangeSummary();$('edcChangeModal').classList.add('open');$('edcChangeModal').setAttribute('aria-hidden','false')});
+ $('edcExportChangesOpen').addEventListener('click',generateChanges);
  const closeChanges=()=>{$('edcChangeModal').classList.remove('open');$('edcChangeModal').setAttribute('aria-hidden','true')};$('edcChangeClose').addEventListener('click',closeChanges);$('edcChangeModal').addEventListener('click',e=>{if(e.target===$('edcChangeModal'))closeChanges()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeChanges()});
  $('edcExportDownloadZero').addEventListener('click',()=>{if(zeroCsv)download(zeroCsv,zeroName)});
  $('edcExportDownloadChange').addEventListener('click',()=>{if(finalCsv)download(finalCsv,finalName)});
