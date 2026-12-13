@@ -2345,16 +2345,13 @@ loadPeriods();
   }
   section.innerHTML=html;
   section._outlierCandidates=candidates;
-  // Kontrolu připoj přímo na konec pracovní sekce. Nespoléhej na
-  // vyhledání vnořeného wrapperu tabulky, který se může změnit podle období.
+  // Ovládání priorit a kontrolu náhrad zobraz vždy NAD pracovní tabulkou.
+  // Nevkládej je dovnitř dlouhé sekce se zdroji: ta může být vysoká nebo
+  // v historickém režimu přestavěná a kontrola pak není uživatelsky dostupná.
   const settings=root.querySelector('.allocation-priority-setting');
   const workSection=root.querySelector('.alokace-work-section');
-  if(workSection){
-   if(settings)workSection.appendChild(settings);
-   workSection.appendChild(section);
-  }else{
-   root.appendChild(section);
-  }
+  if(settings)root.insertBefore(settings,workSection||root.firstChild);
+  root.insertBefore(section,workSection||root.firstChild);
  }
  let refreshQueued=false;
  window.refreshAllocationOutlierReview=renderSummary;
