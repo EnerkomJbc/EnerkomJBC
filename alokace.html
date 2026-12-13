@@ -2307,11 +2307,14 @@ loadPeriods();
      return {row,input,index,value:Math.max(0,num(input.value)),ean:row.dataset.ean||'',consumer:row.cells[0]?.textContent.trim()||'Neznámý odběr'};
     }).filter(Boolean);
     if(values.length<2)return;
-    const mean=values.reduce((sum,item)=>sum+item.value,0)/values.length;
-    if(!(mean>0))return;
     const sorted=values.slice().sort((a,b)=>b.value-a.value);
-    const outliers=sorted.filter(item=>item.value>mean*LIMIT).slice(0,2);
-    outliers.forEach((item,rank)=>{
+    // Každý odběr porovnávej pouze s ostatními odběry; vlastní hodnota nesmí zvyšovat práh.
+    const outliers=sorted.map(item=>{
+     const others=values.filter(candidate=>candidate!==item);
+     const comparisonMean=others.reduce((sum,candidate)=>sum+candidate.value,0)/others.length;
+     return {item,comparisonMean};
+    }).filter(entry=>entry.comparisonMean>0?entry.item.value>entry.comparisonMean*LIMIT:entry.item.value>0).slice(0,2);
+    outliers.forEach(({item,comparisonMean},rank)=>{
      const itemRank=sorted.indexOf(item);
      const reference=sorted[itemRank+1]||sorted[itemRank-1];
      if(!reference)return;
@@ -2320,7 +2323,7 @@ loadPeriods();
      candidates.push({
       group,source:group.dataset.sourceEan||'',sourceName:getSourceName(group),
       ean:item.ean,consumer:item.consumer,variant,variantLabel:variant==='black'?'Černá':'Modrá',
-      value:item.value,mean,multiple:item.value/mean,rank,
+      value:item.value,mean:comparisonMean,multiple:comparisonMean>0?item.value/comparisonMean:Infinity,rank,
       suggestion:(replacementHistory.has([group.dataset.sourceEan||'',item.ean,variant].join('|'))?replacementHistory.get([group.dataset.sourceEan||'',item.ean,variant].join('|'))*STEP_DOWN:reference.value*replacementRate()),
       leadGap:Math.max(0,sorted[0].value-sorted[1].value),leadGapPercent:sorted[1].value>0?Math.max(0,(sorted[0].value-sorted[1].value)/sorted[1].value*100):null,referenceValue:reference.value,
       input:item.input
@@ -2339,7 +2342,7 @@ loadPeriods();
   section.className='allocation-outlier-summary';
   section.dataset.outlierSummary='1';
   const replacementPercent=Math.round(replacementRate()*100);
-  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr upravených spotřeb ve své skupině. Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = '+replacementPercent+' % nejbližší nižší upravené spotřeby (nastavitelné výše). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Sloupec rozdílu porovnává nejvyšší a druhou nejvyšší upravenou spotřebu v dané skupině; procento vyjadřuje rozdíl vůči druhé nejvyšší hodnotě. U černé varianty se náhrada aplikuje na všechny vazby stejného odběru jednotným korekčním poměrem; výchozí spotřeby podle priorit zůstávají individuální. U modré varianty se mění pouze vybraná vazba. Po každé změně se kandidáti i návrhy znovu přepočítají.';
+  const intro='Pracovní kontrola před OPT: kandidát je hodnota vyšší než 3,78× průměr ostatních upravených spotřeb ve stejné skupině (vlastní hodnota se do srovnávacího průměru nezapočítává). Černá a modrá varianta se vyhodnocují samostatně; v každé se zobrazí nejvýše dva kandidáti. První návrh náhrady = '+replacementPercent+' % nejbližší nižší upravené spotřeby (nastavitelné výše). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Sloupec rozdílu porovnává nejvyšší a druhou nejvyšší upravenou spotřebu v dané skupině; procento vyjadřuje rozdíl vůči druhé nejvyšší hodnotě. U černé varianty se náhrada aplikuje na všechny vazby stejného odběru jednotným korekčním poměrem; výchozí spotřeby podle priorit zůstávají individuální. U modré varianty se mění pouze vybraná vazba. Po každé změně se kandidáti i návrhy znovu přepočítají.';
   let html='<h3>Kontrola vybočujících upravených spotřeb</h3><p class="outlier-intro">'+intro+'</p>';
   if(!candidates.length){
    html+='<div class="allocation-outlier-empty">Aktuálně nebyl nalezen žádný vybočující odběr.</div>';
