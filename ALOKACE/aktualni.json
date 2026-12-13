@@ -3,26 +3,16 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 14:29:07",
-  "timestamp": "2026-12-13T13:29:07.297Z",
-  "note": "RESET: původní hodnoty obnoveny; historie přepočtů zachována.",
+  "when": "13. 12. 2026 14:58:52",
+  "timestamp": "2026-12-13T13:58:52.855Z",
+  "note": "RESET: pracovní sklad vyprázdněn; v auditu zůstává pouze informace o RESETu.",
   "auditLog": [
     {
-      "id": "audit-1797168547296-4r1h8q",
-      "timestamp": "2026-12-13T13:29:07.296Z",
+      "id": "audit-1797170332852-s37csj",
+      "timestamp": "2026-12-13T13:58:52.852Z",
       "type": "reset",
       "title": "RESET pracovního návrhu",
-      "summary": "RESET vrátil pracovní vstupy a aproximace na původní hodnoty. Historie dokončených přepočtů zůstává zachována.",
-      "details": {
-        "targetMonth": "2027-01"
-      }
-    },
-    {
-      "id": "audit-1797168036106-hst1vq",
-      "timestamp": "2026-12-13T13:20:36.107Z",
-      "type": "reset",
-      "title": "RESET pracovního návrhu",
-      "summary": "RESET vrátil pracovní vstupy a aproximace na původní hodnoty. Historie dokončených přepočtů zůstává zachována.",
+      "summary": "Pracovní sklad byl vyprázdněn. Původní EDC/MARFY spotřeby, priority a hodinové modré aproximace se obnoví při načtení stránky. Historie dokončených přepočtů zůstává zachována.",
       "details": {
         "targetMonth": "2027-01"
       }
