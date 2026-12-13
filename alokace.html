@@ -2817,7 +2817,7 @@ loadPeriods();
  window.ENERKOM_WORKSTATE_EXPORT=()=>state?({...JSON.parse(JSON.stringify(state)),auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:(state.auditLog||[])}):null;
  window.ENERKOM_WORKSTATE_RESET=async()=>{
   clearTimeout(saveTimer);
-  try{await saveChain;return true}catch(error){if(status())status().textContent='RESET: předchozí zápis se nedokončil: '+(error.message||String(error));return false}
+  try{await saveChain;window.ENERKOM_WORKSTATE_OK=false;return true}catch(error){window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='RESET: předchozí zápis se nedokončil: '+(error.message||String(error));return false}
  };
  window.ENERKOM_WORKSTATE_FLUSH=async()=>{
   clearTimeout(saveTimer);
