@@ -212,8 +212,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-08",
       "status": "current",
-      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
-      "uploaded_at": "2026-12-12T23:23:04.267Z"
+      "last_confirmed_at": "2026-12-13T21:44:13.020Z",
+      "uploaded_at": "2026-12-13T21:44:13.020Z"
     },
     {
       "name": "edc_sestava_sk-EnerkomJBC_01_2026-09.csv",
@@ -223,8 +223,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-09",
       "status": "current",
-      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
-      "uploaded_at": "2026-12-12T23:23:04.267Z"
+      "last_confirmed_at": "2026-12-13T21:44:13.020Z",
+      "uploaded_at": "2026-12-13T21:44:13.020Z"
     },
     {
       "name": "edc_sestava_sk-EnerkomJBC_01_2026-10.csv",
@@ -234,8 +234,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-10",
       "status": "current",
-      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
-      "uploaded_at": "2026-12-12T23:23:04.267Z"
+      "last_confirmed_at": "2026-12-13T21:44:13.020Z",
+      "uploaded_at": "2026-12-13T21:44:13.020Z"
     },
     {
       "name": "edc_sestava_sk-EnerkomJBC_01_2026-11.csv",
@@ -245,8 +245,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-11",
       "status": "current",
-      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
-      "uploaded_at": "2026-12-12T23:23:04.267Z"
+      "last_confirmed_at": "2026-12-13T21:44:13.020Z",
+      "uploaded_at": "2026-12-13T21:44:13.020Z"
     },
     {
       "name": "edc_vyroba_sk-EnerkomJBC_01_2026-10.csv",
@@ -511,8 +511,8 @@
       "group": "EnerkomJBC_01",
       "period": "2027-01",
       "status": "current",
-      "last_confirmed_at": "2026-12-12T23:23:04.267Z",
-      "uploaded_at": "2026-12-12T23:23:04.267Z"
+      "last_confirmed_at": "2026-12-13T21:44:13.020Z",
+      "uploaded_at": "2026-12-13T21:44:13.020Z"
     }
   ],
   "purged_paths": [
