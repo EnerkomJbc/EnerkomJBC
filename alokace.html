@@ -1657,7 +1657,6 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   if(!period.current){if(status)status.textContent='RESET je dostupný pouze pro aktuální pracovní období.';return}
   const windowState=getAllocationWindowState(getAllocationTargetMonth());
   if(!windowState.open){if(status)status.textContent=windowState.message;renderAllocationDeadlineAlert();return}
-  if(!confirm('Vrátit pracovní vstupy na původní hodnoty aktuálního datového balíku a vymazat oba návrhy alokace? Historie přepočtů a vstupní data zůstanou zachovány.'))return;
   if(button)button.disabled=true;
   try{
    await allocationRepositoryLoadPromise;
@@ -1676,7 +1675,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
       black.dataset.priorityDefault=black.value;delete black.dataset.manualEdited;delete black.dataset.manualCorrectionFactor;delete black.dataset.outlierReplacement;
      }
      const blue=row.querySelector('[data-window-adjusted]');
-     if(blue){delete blue.dataset.manualEdited;delete blue.dataset.outlierReplacement;delete blue.dataset.previewSync}
+     if(blue){blue.value='';delete blue.dataset.manualEdited;delete blue.dataset.outlierReplacement;delete blue.dataset.previewSync;delete blue.dataset.edited}
      ['[data-final-kwh]','[data-final-percent]','[data-window-final-kwh]','[data-window-final-percent]'].forEach(selector=>{
       const field=row.querySelector(selector);if(field){field.value='';field.disabled=true;delete field.dataset.edited}
      });
@@ -1688,7 +1687,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
    });
    updateAllocationWindowPreview();
    document.querySelectorAll('#allocationOutlierReviewMount .allocation-outlier-field').forEach(field=>field.classList.remove('allocation-outlier-field','outlier-second'));
-   if(status)status.textContent='RESET dokončen. Vstupy byly obnoveny z aktuálního datového balíku, černý i modrý finální návrh byl vymazán. Historie a vstupní data zůstávají zachovány.';
+   if(status)status.textContent='RESET dokončen. Původní priority i upravené spotřeby byly obnoveny podle aktuálního datového balíku; oba finální návrhy jsou vymazané.';
   }catch(error){if(status)status.textContent='RESET se nepodařilo dokončit: '+(error.message||String(error))}
   finally{if(button)button.disabled=false}
  });
