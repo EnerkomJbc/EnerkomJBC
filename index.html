@@ -564,8 +564,27 @@
         .upload-info-compare-row .upload-month-chip.complete{border-color:#a9d2aa;background:#edf8ef;color:#286437}
         .upload-info-compare-row .upload-month-chip:not(.complete){border-color:#e1e5e1;background:#f1f3f5;color:#7b8580}
         .upload-info-compare-mark{font-size:15px;font-weight:900;line-height:1}
+
+/* TVRDÁ POJISTKA: společná hlavička a patička musí být vždy viditelné i bez JS. */
+body > #sharedSiteHeader.brand-header{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:fixed!important;
+  top:10px!important;
+  z-index:2147483000!important;
+}
+body > footer.contact-footer{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:10!important;
+  clear:both!important;
+  min-height:56px!important;
+}
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=73-static-shared-layout"></head>
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=73-header-footer-hardfix-1"></head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
         <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
