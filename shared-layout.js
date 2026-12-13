@@ -54,7 +54,8 @@ const updatePagesBuildInfo=async()=>{
     if(footerBuild) footerBuild.textContent='V'+APP_VERSION+' | build '+build+(stamp?' | '+stamp:'');
     if(historyRange) historyRange.textContent='Build '+APP_VERSION_BUILD_START+'-'+build;
     if(previousHistoryRange) previousHistoryRange.textContent='Build 917-941';
-    if(previousPreviousHistoryRange) previousPreviousHistoryRange.textContent='Build 808-913';\n    const version70Range=document.getElementById('version70BuildRange');if(version70Range)version70Range.textContent='Build 775-807';
+    if(previousPreviousHistoryRange) previousPreviousHistoryRange.textContent='Build 808-913';
+    const version70Range=document.getElementById('version70BuildRange');if(version70Range)version70Range.textContent='Build 775-807';
     const version69Range=document.getElementById('version69BuildRange');if(version69Range)version69Range.textContent='Build 734-770';
   };
   try{
