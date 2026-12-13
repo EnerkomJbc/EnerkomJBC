@@ -2822,6 +2822,12 @@ loadPeriods();
    const storedKeys=new Set(Array.isArray(stored?.rows)?stored.rows.map(x=>keyOf(x.source,x.consumer)):[]);
    const valid=stored&&stored.schemaVersion===1&&stored.calculationVersion===CALCULATION_VERSION&&stored.sourceFingerprint===fingerprint&&Array.isArray(stored.rows)&&stored.rows.length===expectedRows.length&&storedKeys.size===expectedKeys.size&&[...expectedKeys].every(k=>storedKeys.has(k));
    if(resetDetected){
+    const resetEvents=Array.isArray(current?.auditLog)?current.auditLog.filter(item=>item&&item.type==='reset'):[];
+    const keepReset=resetEvents[0]||{id:'audit-reset-'+Date.now(),timestamp:current?.timestamp||timestamp(),type:'reset',title:'RESET pracovního návrhu',summary:'Pracovní sklad byl vyprázdněn a tabulka obnovena z původních dat.',details:{targetMonth:current?.targetMonth||''}};
+    const {workState:discardedWorkState,...resetClean}=current||{};
+    if(discardedWorkState||!Array.isArray(current?.values)||current.values.length||!Array.isArray(current?.auditLog)||current.auditLog.length!==1||current.auditLog[0]?.id!==keepReset.id){
+     await saveAllocationRepository({...resetClean,reset:true,values:[],auditLog:[keepReset],note:'RESET: pracovní sklad vyprázdněn; v auditu zůstává pouze informace o RESETu.'},allocationRemoteHistory);
+    }
     state=null;
     window.ENERKOM_WORKSTATE_OK=true;
     initDone=true;
