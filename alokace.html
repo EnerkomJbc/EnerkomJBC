@@ -2385,7 +2385,7 @@ loadPeriods();
   section.className='allocation-outlier-summary';
   section.dataset.outlierSummary='1';
   const percent=Math.round(replacementRate()*100);
-  const intro='Kontrola probíhá samostatně pro černou a modrou variantu v každé skupině výrobního zdroje. Kandidátem je upravená spotřeba vyšší než 3,78× průměr ostatních odběrů v téže skupině; vlastní hodnota se do srovnávacího průměru nezapočítává. Zobrazují se nejvýše dva kandidáti v každé variantě a skupině. První návrh je '+percent+' % nejbližší nižší upravené spotřeby (výchozí nastavení 120 %). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Černá i modrá náhrada mění pouze vybranou vazbu v konkrétní skupině zdroje. Modrá náhrada změní pouze vybranou vazbu. Náhrada pouze upraví vstupy; OPT se automaticky nespouští.';
+  const intro='Kontrola probíhá samostatně pro černou a modrou variantu v každé skupině výrobního zdroje. Kandidátem je upravená spotřeba vyšší než 3,78× průměr ostatních odběrů v téže skupině; vlastní hodnota se do srovnávacího průměru nezapočítává. Zobrazují se nejvýše dva kandidáti v každé variantě a skupině. První návrh je '+percent+' % nejbližší nižší upravené spotřeby (výchozí nastavení 120 %). Každý další návrh pro stejný odběr a variantu se sníží o 10 % oproti předchozímu návrhu. Černá i modrá náhrada mění pouze vybranou vazbu v konkrétní skupině zdroje. Náhrada pouze upraví vstupy; OPT se automaticky nespouští.';
   let html='<h3>Kontrola vybočujících upravených spotřeb</h3><p class="outlier-intro">'+intro+'</p>';
   if(!candidates.length){
    html+='<div class="allocation-outlier-empty">Aktuálně nebyl nalezen žádný vybočující odběr.</div>';
