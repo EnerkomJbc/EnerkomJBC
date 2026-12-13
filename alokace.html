@@ -1049,7 +1049,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 <section class="edc-export-panel" id="edcExportPanel" aria-labelledby="edcExportTitle">
  <div class="edc-export-head"><div><h2 id="edcExportTitle">Export EDC</h2><p id="edcExportPeriodLabel">Kompletní sestava skupiny ENERKOM podle vybraného období.</p></div></div>
  <div class="edc-export-controls"><label for="edcExportReportSelect">Dokončený přepočet – zdroj modrých FINÁL hodnot celé skupiny</label><select id="edcExportReportSelect"><option value="">Načítám uložené přepočty…</option></select><button type="button" id="edcExportGenerate" disabled>PŘIPRAVIT SESTAVU</button></div>
- <div class="edc-export-explainer">Z vybraného přepočtu se použijí modré FINÁL hodnoty pro všechna odběrná místa a všechny vazby skupiny ENERKOM. Vzniknou dva kompletní soubory ve formátu EDC Editovat: nulovací CSV pro celou sestavu a navazující CSV s novými alokačními klíči. Pro leden 2027 zůstává zachována již schválená ruční úprava Dlouhomostecká_1147 na 10 %.</div>
+ <div class="edc-export-explainer">Z vybraného přepočtu se použijí modré FINÁL hodnoty pro všechna odběrná místa a všechny vazby skupiny ENERKOM. Vzniknou dva kompletní soubory ve formátu EDC Editovat: nulovací CSV pro celou sestavu a navazující CSV s novými alokačními klíči.</div>
  <div class="edc-export-status" id="edcExportStatus" role="status" aria-live="polite">Načítám historii uložených přepočtů.</div>
  <div class="edc-export-downloads" id="edcExportDownloads" hidden><div><strong>Kompletní nulovací CSV</strong><span>Všechna odběrná místa a všechny vazby</span><button type="button" id="edcExportDownloadZero" disabled>Stáhnout nulovací CSV</button></div><div><strong>Kompletní změnový CSV</strong><span>Nové klíče pro celou sestavu</span><button type="button" id="edcExportDownloadChange" disabled>Stáhnout změnový CSV</button></div></div>
 </section>
@@ -2812,7 +2812,6 @@ loadPeriods();
 </style><script id="edc-export-v73-full">(function(){
 'use strict';
 const GROUP='0000036406',TO='31.12.9999';
-const JANUARY_OVERRIDE={month:'2027-01',consumer:'859182400407995423',source:'859182400409087119',percent:10,expectedOldPercent:12,label:'Dlouhomostecká_1147'};
 let zeroCsv='',finalCsv='',zeroName='',finalName='';
 const $=id=>document.getElementById(id);
 function status(message,type){const n=$('edcExportStatus');n.textContent=message;n.className='edc-export-status'+(type?' '+type:'')}
@@ -2889,15 +2888,6 @@ async function generate(){
    if(links.length!==r.links.length||links.some((x,i)=>x.slot!==i+1))throw Error('Nepodařilo se sestavit souvislé priority odběru '+r.consumer+'.');
    return {group:GROUP,consumer:r.consumer,from:period.from,to:TO,links};
   });
-  let manualMessage='';
-  if(targetMonth===JANUARY_OVERRIDE.month){
-   const row=finals.find(r=>r.consumer===JANUARY_OVERRIDE.consumer),link=row&&row.links.find(x=>x.ean===JANUARY_OVERRIDE.source);
-   const original=rows.find(r=>r.consumer===JANUARY_OVERRIDE.consumer),old=original&&original.links.find(x=>x.ean===JANUARY_OVERRIDE.source);
-   if(!link||!old)throw Error('Nelze ověřit schválenou úpravu Dlouhomostecká_1147.');
-   if(Math.abs(keyNum(old.key)-JANUARY_OVERRIDE.expectedOldPercent/100)>1e-8)throw Error('Výchozí EDC klíč Dlouhomostecká_1147 již není 12 %. Export byl zastaven.');
-   link.key=fmtKey(JANUARY_OVERRIDE.percent/100);link.percent=JANUARY_OVERRIDE.percent;
-   manualMessage=' Dlouhomostecká_1147: zachována schválená ruční úprava 12 % → 10 %.';
-  }
   const sourceTotals=validate(finals),sourceTotalCount=sourceTotals.size;
   zeroCsv=makeCsv(finals,true);finalCsv=makeCsv(finals,false);
   const reportNo=String(report.reportNumber).padStart(3,'0'),version=String(report.algorithmVersion||'OPT-2.06').replace(/[^A-Za-z0-9._-]/g,'');
@@ -2905,7 +2895,7 @@ async function generate(){
   finalName='ENERKOM_EDC_'+targetMonth+'_'+version+'_report-'+reportNo+'_final.csv';
   $('edcExportDownloads').hidden=false;$('edcExportDownloadZero').disabled=false;$('edcExportDownloadChange').disabled=false;
   $('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · '+targetMonth+' · '+finals.length+' odběrných EAN / '+edcPairs.size+' vazeb.';
-  status('Kontrola úspěšná: '+finals.length+' odběrných EAN, '+edcPairs.size+' vazeb. Všechny dvojice přesně odpovídají vybranému modrému FINÁL přepočtu; priority jsou souvislé a součty všech '+sourceTotalCount+' zdrojů i všech odběrů nepřekračují 100 %. Importuj nejprve kompletní nulovací CSV a potom kompletní finální CSV.'+manualMessage,'success');
+  status('Kontrola úspěšná: '+finals.length+' odběrných EAN, '+edcPairs.size+' vazeb. Všechny dvojice přesně odpovídají vybranému modrému FINÁL přepočtu; priority jsou souvislé a součty všech '+sourceTotalCount+' zdrojů i všech odběrů nepřekračují 100 %. Importuj nejprve kompletní nulovací CSV a potom kompletní finální CSV.','success');
  }catch(e){status('Export zastaven: '+(e.message||String(e)),'error')}
  finally{b.disabled=false;b.textContent='PŘIPRAVIT SESTAVU'}
 }
