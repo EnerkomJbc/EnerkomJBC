@@ -2355,9 +2355,19 @@ loadPeriods();
   }
   section.innerHTML=html;
   section._outlierCandidates=candidates;
-  root.appendChild(section);
+  // Nastavení a kontrola patří až POD hlavní přehled zdrojů.
+  // .allocation-priority-setting je původně vnořené uvnitř .alokace-work-section,
+  // proto jej nelze vložit přes root.insertBefore() (NotFoundError).
   const settings=root.querySelector('.allocation-priority-setting');
-  if(settings)root.insertBefore(settings,section);
+  const mainTable=root.querySelector('.alokace-work-section > .alokace-table-wrap');
+  if(mainTable){
+   if(settings)mainTable.insertAdjacentElement('afterend',settings);
+   if(settings)settings.insertAdjacentElement('afterend',section);
+   else mainTable.insertAdjacentElement('afterend',section);
+  }else{
+   if(settings){root.appendChild(settings);settings.insertAdjacentElement('afterend',section);}
+   else root.appendChild(section);
+  }
  }
  let refreshQueued=false;
  function queueRefresh(){
