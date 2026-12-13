@@ -3,8 +3,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
-  "when": "13. 12. 2026 20:57:20",
-  "timestamp": "2026-12-13T19:57:20.349Z",
+  "when": "13. 12. 2026 20:57:34",
+  "timestamp": "2026-12-13T19:57:34.556Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
     {
@@ -127,7 +127,7 @@
       "title": "Fáze 1 — nulový sklad",
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
-      "timestamp": "2026-12-13T19:56:28.690Z"
+      "timestamp": "2026-12-13T19:57:15.038Z"
     },
     {
       "phase": 2,
@@ -138,13 +138,13 @@
         "sources": 10,
         "sourcePeriod": "2026-12"
       },
-      "timestamp": "2026-12-13T19:57:20.289Z"
+      "timestamp": "2026-12-13T19:57:34.549Z"
     }
   ],
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "c824bb7e-4375-4fc6-8fdd-b593ba0a697c",
+    "generationId": "d7d37868-87cb-428e-9d53-445be1dc2c04",
     "sourceFingerprint": "sha256-4809ed7f95e06358bb85c8d74d386c054953c861040352afe7b4ee894a882ee4",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
@@ -3010,7 +3010,7 @@
         "title": "Fáze 1 — nulový sklad",
         "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
         "details": {},
-        "timestamp": "2026-12-13T19:56:28.690Z"
+        "timestamp": "2026-12-13T19:57:15.038Z"
       },
       {
         "phase": 2,
@@ -3021,10 +3021,10 @@
           "sources": 10,
           "sourcePeriod": "2026-12"
         },
-        "timestamp": "2026-12-13T19:57:20.289Z"
+        "timestamp": "2026-12-13T19:57:34.549Z"
       }
     ],
-    "createdAt": "2026-12-13T19:57:20.349Z",
-    "updatedAt": "2026-12-13T19:57:20.349Z"
+    "createdAt": "2026-12-13T19:57:34.556Z",
+    "updatedAt": "2026-12-13T19:57:34.556Z"
   }
 }
