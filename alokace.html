@@ -1535,6 +1535,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,period){
   await allocationRepositoryLoadPromise;
   if(!allocationRepositoryReady){$('allocationRunStatus').textContent='Centrální výsledek se nepodařilo načíst z GitHubu: '+allocationRepositoryError;return false}
   const record=allocationRemoteCurrent;
+  if(record?.reset){$('allocationRunStatus').textContent='Pracovní návrh byl resetován. Vstupní data a historie přepočtů zůstaly zachovány.';return false}
   if(record){const runDate=new Date(record.timestamp||'');const when=Number.isFinite(runDate.getTime())?runDate.toLocaleString('cs-CZ'):(record.when||'čas neuveden');$('allocationRunStatus').textContent='Na GitHubu je uložen poslední úspěšný přepočet pro '+(record.targetMonth||'neurčené období')+' ('+when+').'}
   else $('allocationRunStatus').textContent='Na GitHubu zatím není uložen žádný přepočet alokací.';
   if($('analysisPeriod')?.value!=='current'||!allocationCurrentPeriod)return false;
