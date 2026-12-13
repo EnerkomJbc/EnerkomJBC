@@ -2731,7 +2731,7 @@ loadPeriods();
  function resetRecord(snapshot){
   const now=new Date();
   return{
-   reset:true,
+   reset:!snapshot,
    auditLog:Array.isArray(allocationRemoteCurrent?.auditLog)?allocationRemoteCurrent.auditLog:(Array.isArray(snapshot?.auditLog)?snapshot.auditLog:[]),
    targetMonth:typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'',
    algorithmVersion:'EDC-HOURLY-OPT-2.05',
@@ -2762,6 +2762,37 @@ loadPeriods();
    });
   },450);
  }
+ function restoreOriginalInputValues(){
+  const root=rowsRoot();if(!root)return false;
+  const oldSuppress=suppressEvents;suppressEvents=true;
+  try{
+   root.querySelectorAll('[data-allocation-row]').forEach(row=>{
+    const priority=row.querySelector('[data-priority-override]');
+    const black=row.querySelector('[data-priority-value]');
+    const blue=row.querySelector('[data-window-adjusted]');
+    const originalPriority=Math.max(1,Math.min(5,Math.round(numberOf(row.dataset.originalPriority)||1)));
+    const originalConsumption=numberOf(row.dataset.baseConsumption);
+    if(priority)priority.value=String(originalPriority);
+    if(black&&originalConsumption!==null){
+     black.value=String(originalConsumption);
+     black.disabled=false;
+     black.dataset.priorityDefault=String(originalConsumption);
+     black.dataset.manualEdited='';
+     delete black.dataset.manualCorrectionFactor;
+     delete black.dataset.outlierReplacementPrevious;
+    }
+    if(blue){
+     blue.value='';
+     blue.disabled=true;
+     blue.dataset.manualEdited='';
+     delete blue.dataset.outlierReplacementPrevious;
+    }
+   });
+   root.querySelectorAll('[data-allocation-group]').forEach(group=>recalcAllocationGroup(group,true));
+   updateAllocationWindowPreview();
+  }finally{suppressEvents=oldSuppress}
+  return true;
+ }
  async function initialize(){
   if(initStarted||initDone||initFailed)return;
   const payload=sourcePayload();
@@ -2773,6 +2804,7 @@ loadPeriods();
    const fingerprint=await digest(payload);
    const current=allocationRemoteCurrent;
    const stored=current&&current.workState;
+   if(current?.reset===true)restoreOriginalInputValues();
    const expectedRows=collectRows();
    const expectedKeys=new Set(expectedRows.map(x=>keyOf(x.source,x.consumer)));
    const storedKeys=new Set(Array.isArray(stored?.rows)?stored.rows.map(x=>keyOf(x.source,x.consumer)):[]);
