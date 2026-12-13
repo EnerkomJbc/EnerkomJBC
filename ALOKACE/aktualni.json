@@ -2,8 +2,8 @@
   "reset": false,
   "auditLog": [
     {
-      "id": "audit-1797173847894-vjvuwm",
-      "timestamp": "2026-12-13T14:57:27.894Z",
+      "id": "audit-1797173933830-bh58yf",
+      "timestamp": "2026-12-13T14:58:53.830Z",
       "type": "session-start",
       "title": "Načtení stránky – nová pracovní relace",
       "summary": "Načtena aktuální vstupní data EDC/MARFY a vytvořen čistý pracovní stav. Archiv přepočtů zůstal oddělený.",
@@ -19,13 +19,13 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 15:57:27",
-  "timestamp": "2026-12-13T14:57:27.894Z",
+  "when": "13. 12. 2026 15:58:53",
+  "timestamp": "2026-12-13T14:58:53.831Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "ee34ccd5-dbfd-4fe4-b9f3-6eb0e1b1f7ba",
+    "generationId": "31f64b62-4b00-4bd2-b9da-c52a748714d5",
     "sourceFingerprint": "sha256-a01249f77f5e53eff7c3b01cf73ae9c0013009d72af95c679376392ad6929d5c",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
@@ -2753,8 +2753,8 @@
     ],
     "auditLog": [
       {
-        "id": "audit-1797173847894-vjvuwm",
-        "timestamp": "2026-12-13T14:57:27.894Z",
+        "id": "audit-1797173933830-bh58yf",
+        "timestamp": "2026-12-13T14:58:53.830Z",
         "type": "session-start",
         "title": "Načtení stránky – nová pracovní relace",
         "summary": "Načtena aktuální vstupní data EDC/MARFY a vytvořen čistý pracovní stav. Archiv přepočtů zůstal oddělený.",
@@ -2767,7 +2767,7 @@
         }
       }
     ],
-    "createdAt": "2026-12-13T14:57:27.894Z",
-    "updatedAt": "2026-12-13T14:57:27.894Z"
+    "createdAt": "2026-12-13T14:58:53.830Z",
+    "updatedAt": "2026-12-13T14:58:53.830Z"
   }
 }
