@@ -2963,7 +2963,7 @@ function renderReview(){
  const item=comparisonReview.items[reviewIndex],total=comparisonReview.items.length,select=$('edcReviewConsumer');
  $('edcReviewPosition').textContent='Odběr '+(reviewIndex+1)+' / '+total;
  $('edcReviewPrev').disabled=reviewIndex===0;$('edcReviewNext').disabled=reviewIndex===total-1;
- if(select.options.length!==total)select.innerHTML=comparisonReview.items.map((x,i)=>'<option value="'+i+'">'+(i+1)+'. '+x.consumer+'</option>').join('');
+ if(select.dataset.report!==String(comparisonReview.reportNumber)){select.innerHTML=comparisonReview.items.map((x,i)=>'<option value="'+i+'">'+(i+1)+'. '+x.consumer+'</option>').join('');select.dataset.report=String(comparisonReview.reportNumber);}
  select.value=String(reviewIndex);
  const labels={same:'BEZE ZMĚNY',changed:'ZMĚNA NASTAVENÍ',added:'NOVÉ NASTAVENÍ',removed:'ODBĚR V NÁVRHU VYŘAZEN'};
  const pctKey=x=>x?((x.key*100).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
