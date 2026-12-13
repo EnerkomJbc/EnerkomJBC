@@ -1122,6 +1122,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
    <h3>8. Pracovní sklad a platnost vstupů</h3>
    <p>ALOKACE používá centrální pracovní sklad na GitHubu. U každé vazby EANd–EANo uchovává původní spotřebu, prioritu, vypočtenou černou a modrou upravenou spotřebu a případné ruční zásahy včetně akce Nahradit. Tabulka obnovuje pracovní hodnoty ze skladu; výpočty, které hodnoty vytvářejí, zůstávají samostatné a jejich chybný výstup se nezakrývá.</p>
    <p>Při načtení stránky se porovnává kontrolní otisk skutečného obsahu aktuálních dat MARFY, EDC a hodinových podkladů. Pokud se některý vstup změní, pracovní sklad se zneplatní a vytvoří se nový z aktuálních dat. RESET zahodí předchozí pracovní generaci a zahájí nový postup. Změna priority, ruční úprava spotřeby nebo Nahradit uloží nový pracovní stav a zneplatní finální návrh OPT; historie úspěšných přepočtů zůstává zachována.</p>
+   <p>Při opravě výpočtového vzorce se zvýší interní verze výpočtu pracovního skladu. Tím se zneplatní dříve uložené odvozené hodnoty a sklad se sestaví znovu podle opraveného výpočtu.</p>
    <h3>7. Výsledek, historie a odpovědnost obsluhy</h3>
    <p>Po dokončení se zobrazí černý i modrý návrh, simulované kWh, souhrny kol a protokol přijatých přesunů. Auditní CSV report lze stáhnout také z centrální historie přepočtů na GitHubu. Každý úspěšný přepočet se ukládá do <strong>ALOKACE/aktualni.json</strong> a <strong>ALOKACE/historie.json</strong>. Aplikace sama nic nezapisuje do EDC; výsledky jsou pracovní návrh ke kontrole a ručnímu zadání.</p>
    <p><strong>Verzování – nejvyšší priorita:</strong> hlavní aplikace i ALOKACE jsou ve verzi <strong>71</strong>; algoritmus je <strong>OPT-2.05</strong>. Verze 70 končí posledním úspěšným buildem <strong>807</strong> a verze 71 začíná prvním následujícím úspěšným buildem <strong>808</strong>. Aktuální úspěšný build se načítá automaticky. Hlavní verzi lze změnit pouze po společném výslovném potvrzení. Build je globální číslo úspěšného nasazení celého webu, bere se přímo z GitHub Pages a při změně hlavní verze se neresetuje. Číslo verze a buildu musí být vždy synchronně propsáno do hlavičky, patičky, historie verzí, nápověd, instrukcí a pokynů.</p>
@@ -1769,11 +1770,11 @@ function hourlyParseFile(text){
 async function loadHourlyYearData(){
  if(hourlyLoadPromise)return hourlyLoadPromise;
  hourlyLoadPromise=(async()=>{
-  const [nameMapRes,...results]=await Promise.all([fetch(DATA_BASE_URL+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv').then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
+  const [nameMapRes,...results]=await Promise.all([fetch(DATA_BASE_URL+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
    const mm=String(month).padStart(2,'0'),base=HOURLY_BASE;
    const [prodRes,shareRes]=await Promise.all([
-    fetch(base+'edc_vyroba_2026-'+mm+'.csv').then(r=>{if(!r.ok)throw Error('výroba HTTP '+r.status);return r.text()}),
-    fetch(base+'edc_sdileni_2026-'+mm+'.csv').then(r=>{if(!r.ok)throw Error('sdílení HTTP '+r.status);return r.text()})
+    fetch(base+'edc_vyroba_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('výroba HTTP '+r.status);return r.text()}),
+    fetch(base+'edc_sdileni_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('sdílení HTTP '+r.status);return r.text()})
    ]);
    const prod=hourlyParseFile(prodRes),share=hourlyParseFile(shareRes);
    const pHeaders=Object.keys(prod[0]),sHeaders=Object.keys(share[0]);
@@ -2638,6 +2639,7 @@ loadPeriods();
 <script id="allocation-central-workstate-v1">
 (function(){
  'use strict';
+ const CALCULATION_VERSION='workstate-v1';
  let state=null,initStarted=false,initDone=false,initFailed=false,saveTimer=null;
  let saveChain=Promise.resolve(),resolveReady;
  const ready=new Promise(resolve=>{resolveReady=resolve});
@@ -2657,7 +2659,7 @@ loadPeriods();
  }
  function sourcePayload(){
   if(!window.allocationCurrentPeriodFlag||!window.allocationSourceSignatureText||!hourlyLoaded||!Array.isArray(hourlyRows)||!hourlyRows.length)return null;
-  return window.allocationSourceSignatureText+'\u001f'+(window.allocationSourcePeriod||'')+'\u001f'+(typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'')+'\u001f'+JSON.stringify(hourlyRows);
+  return CALCULATION_VERSION+'\u001f'+window.allocationSourceSignatureText+'\u001f'+(window.allocationSourcePeriod||'')+'\u001f'+(typeof getAllocationTargetMonth==='function'?getAllocationTargetMonth():'')+'\u001f'+JSON.stringify(hourlyRows);
  }
  function collectRows(){
   const root=rowsRoot();if(!root)return [];
@@ -2679,6 +2681,7 @@ loadPeriods();
  function currentState(){
   return{
    schemaVersion:1,
+   calculationVersion:CALCULATION_VERSION,
    generationId:state?.generationId||makeGeneration(),
    sourceFingerprint:state?.sourceFingerprint||'',
    sourcePeriod:window.allocationSourcePeriod||'',
@@ -2773,7 +2776,7 @@ loadPeriods();
    const expectedRows=collectRows();
    const expectedKeys=new Set(expectedRows.map(x=>keyOf(x.source,x.consumer)));
    const storedKeys=new Set(Array.isArray(stored?.rows)?stored.rows.map(x=>keyOf(x.source,x.consumer)):[]);
-   const valid=stored&&stored.schemaVersion===1&&stored.sourceFingerprint===fingerprint&&Array.isArray(stored.rows)&&stored.rows.length===expectedRows.length&&storedKeys.size===expectedKeys.size&&[...expectedKeys].every(k=>storedKeys.has(k));
+   const valid=stored&&stored.schemaVersion===1&&stored.calculationVersion===CALCULATION_VERSION&&stored.sourceFingerprint===fingerprint&&Array.isArray(stored.rows)&&stored.rows.length===expectedRows.length&&storedKeys.size===expectedKeys.size&&[...expectedKeys].every(k=>storedKeys.has(k));
    if(valid){
     state=JSON.parse(JSON.stringify(stored));
     if(!applyRows(state))throw new Error('Uložený pracovní sklad neodpovídá aktuálním vazbám EANd–EANo.');
@@ -2788,6 +2791,7 @@ loadPeriods();
    }
    state={
     schemaVersion:1,
+    calculationVersion:CALCULATION_VERSION,
     generationId:makeGeneration(),
     sourceFingerprint:fingerprint,
     sourcePeriod:window.allocationSourcePeriod||'',
