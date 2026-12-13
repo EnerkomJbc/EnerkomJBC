@@ -2824,10 +2824,12 @@ loadPeriods();
   try{await saveChain;return window.ENERKOM_WORKSTATE_OK}catch(error){window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='CHYBA pracovního skladu – změny nebyly potvrzeny na GitHubu: '+(error.message||String(error));return false}
  };
  document.addEventListener('input',event=>{
+  if(suppressEvents)return;
   if(event.target.matches('[data-priority-value],[data-window-adjusted],[data-priority-override]'))requestAnimationFrame(()=>requestAnimationFrame(queueSave));
   if(event.target.id==='allocationPriorityRate')requestAnimationFrame(queueSave);
  },true);
  document.addEventListener('change',event=>{
+  if(suppressEvents)return;
   if(event.target.matches('[data-priority-value],[data-window-adjusted],[data-priority-override]')||event.target.id==='allocationPriorityRate')requestAnimationFrame(queueSave);
  },true);
  document.addEventListener('click',event=>{
