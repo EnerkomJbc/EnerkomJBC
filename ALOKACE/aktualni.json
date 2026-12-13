@@ -1,12 +1,14 @@
 {
   "reset": true,
+  "auditLog": [],
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 13:47:49",
-  "timestamp": "2026-12-13T12:47:49.023Z",
+  "when": "13. 12. 2026 14:10:46",
+  "timestamp": "2026-12-13T13:10:46.929Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "workState": {
+    "auditLog": [],
     "schemaVersion": 1,
     "calculationVersion": "workstate-v1",
     "generationId": "7727a784-4a0e-44bd-b0a8-2752a2ac2083",
@@ -22,9 +24,11 @@
         "priority": 1,
         "blackAdjusted": 470.95,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 6.266517768552311,
         "blueAdjusted": 6.27,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -33,9 +37,11 @@
         "priority": 1,
         "blackAdjusted": 142.32,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 50.03748861593836,
         "blueAdjusted": 50.04,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -44,9 +50,11 @@
         "priority": 2,
         "blackAdjusted": 408.03,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 57.11746202342739,
         "blueAdjusted": 51.41,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -55,9 +63,11 @@
         "priority": 2,
         "blackAdjusted": 65.53,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 19.42373338848078,
         "blueAdjusted": 17.48,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -66,9 +76,11 @@
         "priority": 2,
         "blackAdjusted": 229.76,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 65.07555581809262,
         "blueAdjusted": 58.57,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -77,9 +89,11 @@
         "priority": 2,
         "blackAdjusted": 36.25,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 17.069149786193638,
         "blueAdjusted": 15.36,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -88,9 +102,11 @@
         "priority": 4,
         "blackAdjusted": 112.9,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 58.00430176801845,
         "blueAdjusted": 42.29,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -99,9 +115,11 @@
         "priority": 4,
         "blackAdjusted": 53.11,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 4.820042064597317,
         "blueAdjusted": 3.51,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -110,9 +128,11 @@
         "priority": 4,
         "blackAdjusted": 45.78,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 32.62369060080653,
         "blueAdjusted": 23.78,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -121,9 +141,11 @@
         "priority": 4,
         "blackAdjusted": 565.14,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 700.1550671119531,
         "blueAdjusted": 70.28,
-        "blueManual": true
+        "blueManual": true,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409109149",
@@ -132,9 +154,11 @@
         "priority": 4,
         "blackAdjusted": 87.92,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 72.62774722961066,
         "blueAdjusted": 52.95,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -143,9 +167,11 @@
         "priority": 1,
         "blackAdjusted": 35.65,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 59.74967071692421,
         "blueAdjusted": 59.75,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -154,9 +180,11 @@
         "priority": 1,
         "blackAdjusted": 10.99,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 13.580327335314793,
         "blueAdjusted": 13.58,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -165,9 +193,11 @@
         "priority": 2,
         "blackAdjusted": 54.75,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 6.601901441533791,
         "blueAdjusted": 5.94,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -176,9 +206,11 @@
         "priority": 2,
         "blackAdjusted": 21.37,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 24.186995236932358,
         "blueAdjusted": 21.77,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -187,9 +219,11 @@
         "priority": 3,
         "blackAdjusted": 448.99,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 314.5497494413754,
         "blueAdjusted": 254.79,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -198,9 +232,11 @@
         "priority": 3,
         "blackAdjusted": 138.96,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 220.26119080650935,
         "blueAdjusted": 178.41,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -209,9 +245,11 @@
         "priority": 3,
         "blackAdjusted": 9.1,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 26.403216124468997,
         "blueAdjusted": 21.39,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -220,9 +258,11 @@
         "priority": 3,
         "blackAdjusted": 192.01,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 350.76061811051056,
         "blueAdjusted": 284.12,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -231,9 +271,11 @@
         "priority": 3,
         "blackAdjusted": 36.92,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 49.885198172214075,
         "blueAdjusted": 40.41,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -242,9 +284,11 @@
         "priority": 3,
         "blackAdjusted": 54.37,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 81.67230786797172,
         "blueAdjusted": 66.15,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -253,9 +297,11 @@
         "priority": 4,
         "blackAdjusted": 67.18,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 136.5834872489856,
         "blueAdjusted": 99.57,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -264,9 +310,11 @@
         "priority": 4,
         "blackAdjusted": 56.8,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 97.0140541589024,
         "blueAdjusted": 70.72,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -275,9 +323,11 @@
         "priority": 4,
         "blackAdjusted": 132.59,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 21.539701080288662,
         "blueAdjusted": 15.7,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -286,9 +336,11 @@
         "priority": 4,
         "blackAdjusted": 461.93,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 431.4490329366676,
         "blueAdjusted": 314.53,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -297,9 +349,11 @@
         "priority": 4,
         "blackAdjusted": 488.93,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 280.38029757622553,
         "blueAdjusted": 204.4,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -308,9 +362,11 @@
         "priority": 5,
         "blackAdjusted": 36.41,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 37.4313601003801,
         "blueAdjusted": 24.56,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -319,9 +375,11 @@
         "priority": 5,
         "blackAdjusted": 43.74,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 94.7848487617858,
         "blueAdjusted": 62.19,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -330,9 +388,11 @@
         "priority": 5,
         "blackAdjusted": 55.92,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 142.42090439324238,
         "blueAdjusted": 93.44,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409509710",
@@ -341,9 +401,11 @@
         "priority": 5,
         "blackAdjusted": 475.24,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 284.897793733871,
         "blueAdjusted": 186.92,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -352,9 +414,11 @@
         "priority": 1,
         "blackAdjusted": 55.49,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 8.941914270649308,
         "blueAdjusted": 8.94,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -363,9 +427,11 @@
         "priority": 2,
         "blackAdjusted": 65.57,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 6.673941487969124,
         "blueAdjusted": 6.01,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -374,9 +440,11 @@
         "priority": 2,
         "blackAdjusted": 586.71,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 162.65056858047384,
         "blueAdjusted": 146.39,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -385,9 +453,11 @@
         "priority": 3,
         "blackAdjusted": 125.44,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 117.21933990996004,
         "blueAdjusted": 94.95,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -396,9 +466,11 @@
         "priority": 3,
         "blackAdjusted": 50.87,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 62.949810471708695,
         "blueAdjusted": 50.99,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -407,9 +479,11 @@
         "priority": 3,
         "blackAdjusted": 381.47,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 14.572518570830374,
         "blueAdjusted": 11.8,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -418,9 +492,11 @@
         "priority": 3,
         "blackAdjusted": 115.28,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 74.50804501997263,
         "blueAdjusted": 60.35,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -429,9 +505,11 @@
         "priority": 3,
         "blackAdjusted": 96.4,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 4.991993801778645,
         "blueAdjusted": 4.04,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -440,9 +518,11 @@
         "priority": 3,
         "blackAdjusted": 603.61,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 1354.354981530738,
         "blueAdjusted": 0,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -451,9 +531,11 @@
         "priority": 3,
         "blackAdjusted": 97.69,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 147.02517646230584,
         "blueAdjusted": 119.09,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -462,9 +544,11 @@
         "priority": 4,
         "blackAdjusted": 330.51,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 79.63192467239702,
         "blueAdjusted": 58.05,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -473,9 +557,11 @@
         "priority": 4,
         "blackAdjusted": 186.11,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 94.87901106542381,
         "blueAdjusted": 69.17,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -484,9 +570,11 @@
         "priority": 4,
         "blackAdjusted": 29.36,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 24.775537858504276,
         "blueAdjusted": 18.06,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409417916",
@@ -495,9 +583,11 @@
         "priority": 5,
         "blackAdjusted": 47.77,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 24.305676970879645,
         "blueAdjusted": 15.95,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409410382",
@@ -506,9 +596,11 @@
         "priority": 1,
         "blackAdjusted": 453.37,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 13.370895255779292,
         "blueAdjusted": 13.37,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409410382",
@@ -517,9 +609,11 @@
         "priority": 1,
         "blackAdjusted": 72.81,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 27.97915631735304,
         "blueAdjusted": 27.98,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409410382",
@@ -528,9 +622,11 @@
         "priority": 1,
         "blackAdjusted": 123,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 30.44891525993001,
         "blueAdjusted": 30.45,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409410382",
@@ -539,9 +635,11 @@
         "priority": 1,
         "blackAdjusted": 255.29,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 131.16181138692176,
         "blueAdjusted": 36.71,
-        "blueManual": true
+        "blueManual": true,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409410382",
@@ -550,9 +648,11 @@
         "priority": 1,
         "blackAdjusted": 40.28,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 30.588386786025712,
         "blueAdjusted": 30.59,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -561,9 +661,11 @@
         "priority": 1,
         "blackAdjusted": 60.83,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 3.107750403522392,
         "blueAdjusted": 3.11,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -572,9 +674,11 @@
         "priority": 1,
         "blackAdjusted": 23.74,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 17.11529810789979,
         "blueAdjusted": 17.12,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -583,9 +687,11 @@
         "priority": 1,
         "blackAdjusted": 67.12,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 54.46192405198821,
         "blueAdjusted": 54.46,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -594,9 +700,11 @@
         "priority": 2,
         "blackAdjusted": 82.93,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 94.80883267809071,
         "blueAdjusted": 85.33,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -605,9 +713,11 @@
         "priority": 2,
         "blackAdjusted": 70.12,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 64.58853615788009,
         "blueAdjusted": 58.13,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -616,9 +726,11 @@
         "priority": 2,
         "blackAdjusted": 53.23,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 41.66344952724997,
         "blueAdjusted": 37.5,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -627,9 +739,11 @@
         "priority": 2,
         "blackAdjusted": 213.34,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 239.15829336683245,
         "blueAdjusted": 215.24,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -638,9 +752,11 @@
         "priority": 2,
         "blackAdjusted": 824.07,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 237.64347433626898,
         "blueAdjusted": 213.88,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -649,9 +765,11 @@
         "priority": 2,
         "blackAdjusted": 988.88,
         "blackManual": true,
+        "blackReplacementPrevious": 0,
         "blueRaw": 144.37168265576037,
         "blueAdjusted": 129.93,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -660,9 +778,11 @@
         "priority": 2,
         "blackAdjusted": 59.99,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 66.4706434563371,
         "blueAdjusted": 59.82,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -671,9 +791,11 @@
         "priority": 2,
         "blackAdjusted": 76.71,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 107.25111441409138,
         "blueAdjusted": 96.53,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -682,9 +804,11 @@
         "priority": 3,
         "blackAdjusted": 147.32,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 6.089271408320657,
         "blueAdjusted": 4.93,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -693,9 +817,11 @@
         "priority": 3,
         "blackAdjusted": 44.95,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 25.429572506062907,
         "blueAdjusted": 20.6,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -704,9 +830,11 @@
         "priority": 4,
         "blackAdjusted": 25.99,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 39.07656506042385,
         "blueAdjusted": 28.49,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -715,9 +843,11 @@
         "priority": 5,
         "blackAdjusted": 472.63,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 154.75987998536246,
         "blueAdjusted": 101.54,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400407773137",
@@ -726,9 +856,11 @@
         "priority": 5,
         "blackAdjusted": 29.91,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 29.556243650526522,
         "blueAdjusted": 19.39,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -737,9 +869,11 @@
         "priority": 1,
         "blackAdjusted": 720.37,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 96.39927489757025,
         "blueAdjusted": 96.4,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -748,9 +882,11 @@
         "priority": 1,
         "blackAdjusted": 92.15,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 74.98922717742592,
         "blueAdjusted": 74.99,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -759,9 +895,11 @@
         "priority": 1,
         "blackAdjusted": 171.55,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 128.41651330248885,
         "blueAdjusted": 128.42,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -770,9 +908,11 @@
         "priority": 1,
         "blackAdjusted": 77.91,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 54.34396834008376,
         "blueAdjusted": 54.34,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -781,9 +921,11 @@
         "priority": 1,
         "blackAdjusted": 59.14,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 30.546026073303587,
         "blueAdjusted": 30.55,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -792,9 +934,11 @@
         "priority": 1,
         "blackAdjusted": 181.88,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 3.5876580667445435,
         "blueAdjusted": 3.59,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -803,9 +947,11 @@
         "priority": 1,
         "blackAdjusted": 237.05,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 188.68703345147503,
         "blueAdjusted": 188.69,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -814,9 +960,11 @@
         "priority": 1,
         "blackAdjusted": 915.63,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 170.63708499234025,
         "blueAdjusted": 170.64,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -825,9 +973,11 @@
         "priority": 1,
         "blackAdjusted": 1378.5,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 108.06667582613005,
         "blueAdjusted": 108.07,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -836,9 +986,11 @@
         "priority": 1,
         "blackAdjusted": 66.66,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 44.83568958439211,
         "blueAdjusted": 44.84,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -847,9 +999,11 @@
         "priority": 1,
         "blackAdjusted": 85.23,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 84.83010250532224,
         "blueAdjusted": 84.83,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -858,9 +1012,11 @@
         "priority": 1,
         "blackAdjusted": 1051.67,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 83.24688813354486,
         "blueAdjusted": 83.25,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -869,9 +1025,11 @@
         "priority": 1,
         "blackAdjusted": 45.58,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 25.308508876026064,
         "blueAdjusted": 25.31,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -880,9 +1038,11 @@
         "priority": 2,
         "blackAdjusted": 10.12,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 18.964644707421517,
         "blueAdjusted": 17.07,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -891,9 +1051,11 @@
         "priority": 2,
         "blackAdjusted": 49.94,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 22.198528664573708,
         "blueAdjusted": 19.98,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -902,9 +1064,11 @@
         "priority": 2,
         "blackAdjusted": 60.41,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 42.710562820792056,
         "blueAdjusted": 38.44,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -913,9 +1077,11 @@
         "priority": 3,
         "blackAdjusted": 28.88,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 28.86349645098294,
         "blueAdjusted": 23.38,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409166289",
@@ -924,9 +1090,11 @@
         "priority": 3,
         "blackAdjusted": 8.9,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 6.723998498111994,
         "blueAdjusted": 5.45,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -935,9 +1103,11 @@
         "priority": 1,
         "blackAdjusted": 11.24,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 7.933081544157927,
         "blueAdjusted": 7.93,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -946,9 +1116,11 @@
         "priority": 2,
         "blackAdjusted": 648.33,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 64.73757950802901,
         "blueAdjusted": 58.26,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -957,9 +1129,11 @@
         "priority": 2,
         "blackAdjusted": 154.39,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 82.9459035286301,
         "blueAdjusted": 74.65,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -968,9 +1142,11 @@
         "priority": 2,
         "blackAdjusted": 163.69,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 1.5078138817571203,
         "blueAdjusted": 1.36,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -979,9 +1155,11 @@
         "priority": 2,
         "blackAdjusted": 41.02,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 14.399407553587258,
         "blueAdjusted": 12.96,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -990,9 +1168,11 @@
         "priority": 3,
         "blackAdjusted": 74.64,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 50.02159983631768,
         "blueAdjusted": 40.52,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1001,9 +1181,11 @@
         "priority": 3,
         "blackAdjusted": 63.11,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 33.825769089121074,
         "blueAdjusted": 27.4,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1012,9 +1194,11 @@
         "priority": 3,
         "blackAdjusted": 47.9,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 18.71379413427671,
         "blueAdjusted": 15.16,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1023,9 +1207,11 @@
         "priority": 3,
         "blackAdjusted": 741.66,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 101.47221197300999,
         "blueAdjusted": 82.19,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1034,9 +1220,11 @@
         "priority": 3,
         "blackAdjusted": 1116.58,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 60.69118003955658,
         "blueAdjusted": 49.16,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1045,9 +1233,11 @@
         "priority": 3,
         "blackAdjusted": 53.99,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 29.386283518025962,
         "blueAdjusted": 23.8,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1056,9 +1246,11 @@
         "priority": 3,
         "blackAdjusted": 69.04,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 55.7209254783418,
         "blueAdjusted": 45.13,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1067,9 +1259,11 @@
         "priority": 4,
         "blackAdjusted": 40.45,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 12.140868647134786,
         "blueAdjusted": 8.85,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1078,9 +1272,11 @@
         "priority": 4,
         "blackAdjusted": 766.67,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 41.08040690457805,
         "blueAdjusted": 29.95,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1089,9 +1285,11 @@
         "priority": 5,
         "blackAdjusted": 155.53,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 122.67207422025393,
         "blueAdjusted": 80.49,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409087119",
@@ -1100,9 +1298,11 @@
         "priority": 5,
         "blackAdjusted": 44.04,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 26.79123953280137,
         "blueAdjusted": 17.58,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1111,9 +1311,11 @@
         "priority": 1,
         "blackAdjusted": 72.85,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 1.0173745340517166,
         "blueAdjusted": 1.02,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1122,9 +1324,11 @@
         "priority": 1,
         "blackAdjusted": 38.92,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 0.7707636968444952,
         "blueAdjusted": 0.77,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1133,9 +1337,11 @@
         "priority": 1,
         "blackAdjusted": 119.01,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 1.1973575263435405,
         "blueAdjusted": 1.2,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1144,9 +1350,11 @@
         "priority": 2,
         "blackAdjusted": 139.38,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 43.3193370323192,
         "blueAdjusted": 38.99,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1155,9 +1363,11 @@
         "priority": 2,
         "blackAdjusted": 56.52,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 30.075836820749533,
         "blueAdjusted": 27.07,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1166,9 +1376,11 @@
         "priority": 2,
         "blackAdjusted": 423.85,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 2.6662878990214987,
         "blueAdjusted": 2.4,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1177,9 +1389,11 @@
         "priority": 2,
         "blackAdjusted": 128.09,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 21.363789776748167,
         "blueAdjusted": 19.23,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1188,9 +1402,11 @@
         "priority": 2,
         "blackAdjusted": 3115.13,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 245.37087653644687,
         "blueAdjusted": 220.83,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1199,9 +1415,11 @@
         "priority": 2,
         "blackAdjusted": 108.55,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 55.308915607534985,
         "blueAdjusted": 49.78,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1210,9 +1428,11 @@
         "priority": 3,
         "blackAdjusted": 367.23,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 18.896625699151596,
         "blueAdjusted": 15.31,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1221,9 +1441,11 @@
         "priority": 3,
         "blackAdjusted": 206.78,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 24.552513780629024,
         "blueAdjusted": 19.89,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1232,9 +1454,11 @@
         "priority": 3,
         "blackAdjusted": 32.63,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 7.414367893624092,
         "blueAdjusted": 6.01,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409088024",
@@ -1243,9 +1467,11 @@
         "priority": 4,
         "blackAdjusted": 53.08,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 10.87053071940288,
         "blueAdjusted": 7.92,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1254,9 +1480,11 @@
         "priority": 2,
         "blackAdjusted": 32.09,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 15.299867986392076,
         "blueAdjusted": 13.77,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1265,9 +1493,11 @@
         "priority": 2,
         "blackAdjusted": 9.89,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 3.4158698300182526,
         "blueAdjusted": 3.07,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1276,9 +1506,11 @@
         "priority": 3,
         "blackAdjusted": 49.27,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 0.9218014706475502,
         "blueAdjusted": 0.75,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1287,9 +1519,11 @@
         "priority": 3,
         "blackAdjusted": 19.23,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 7.508370788865202,
         "blueAdjusted": 6.08,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1298,9 +1532,11 @@
         "priority": 4,
         "blackAdjusted": 525.15,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 60.06753010559418,
         "blueAdjusted": 43.79,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1309,9 +1545,11 @@
         "priority": 4,
         "blackAdjusted": 125.06,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 67.5196102248652,
         "blueAdjusted": 49.22,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1320,9 +1558,11 @@
         "priority": 4,
         "blackAdjusted": 8.19,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 6.19325769772597,
         "blueAdjusted": 4.51,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1331,9 +1571,11 @@
         "priority": 4,
         "blackAdjusted": 172.81,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 107.44727126605198,
         "blueAdjusted": 78.33,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1342,9 +1584,11 @@
         "priority": 4,
         "blackAdjusted": 48.6,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 25.429504850702216,
         "blueAdjusted": 18.54,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1353,9 +1597,11 @@
         "priority": 4,
         "blackAdjusted": 62.13,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 47.08683714268743,
         "blueAdjusted": 34.33,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1364,9 +1610,11 @@
         "priority": 4,
         "blackAdjusted": 33.23,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 11.79373603878508,
         "blueAdjusted": 8.6,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1375,9 +1623,11 @@
         "priority": 4,
         "blackAdjusted": 48.93,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 24.125633825333654,
         "blueAdjusted": 17.59,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1386,9 +1636,11 @@
         "priority": 5,
         "blackAdjusted": 60.46,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 40.71839857379308,
         "blueAdjusted": 26.72,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1397,9 +1649,11 @@
         "priority": 5,
         "blackAdjusted": 51.12,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 27.922231378752247,
         "blueAdjusted": 18.32,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1408,9 +1662,11 @@
         "priority": 5,
         "blackAdjusted": 600.74,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 89.36652834190247,
         "blueAdjusted": 58.63,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400409369109",
@@ -1419,9 +1675,11 @@
         "priority": 5,
         "blackAdjusted": 904.43,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 55.36743044711234,
         "blueAdjusted": 36.33,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1430,9 +1688,11 @@
         "priority": 1,
         "blackAdjusted": 154.87,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 102.53493883253142,
         "blueAdjusted": 102.53,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1441,9 +1701,11 @@
         "priority": 1,
         "blackAdjusted": 62.8,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 79.94855898980431,
         "blueAdjusted": 79.95,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1452,9 +1714,11 @@
         "priority": 1,
         "blackAdjusted": 3461.25,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 374.9914956692386,
         "blueAdjusted": 374.99,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1463,9 +1727,11 @@
         "priority": 1,
         "blackAdjusted": 120.61,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 148.68930032553132,
         "blueAdjusted": 148.69,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1474,9 +1740,11 @@
         "priority": 2,
         "blackAdjusted": 107.11,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 4.6388846516287146,
         "blueAdjusted": 4.17,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1485,9 +1753,11 @@
         "priority": 3,
         "blackAdjusted": 58.98,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 22.67873927649773,
         "blueAdjusted": 18.37,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1496,9 +1766,11 @@
         "priority": 3,
         "blackAdjusted": 59.01,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 4.561225527402491,
         "blueAdjusted": 3.69,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1507,9 +1779,11 @@
         "priority": 3,
         "blackAdjusted": 851.85,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 160.7278058208427,
         "blueAdjusted": 130.19,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1518,9 +1792,11 @@
         "priority": 4,
         "blackAdjusted": 44.35,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 9.313431862465771,
         "blueAdjusted": 6.79,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1529,9 +1805,11 @@
         "priority": 4,
         "blackAdjusted": 43.11,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 37.80425762512497,
         "blueAdjusted": 27.56,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1540,9 +1818,11 @@
         "priority": 4,
         "blackAdjusted": 103.75,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 61.263334104810944,
         "blueAdjusted": 44.66,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1551,9 +1831,11 @@
         "priority": 5,
         "blackAdjusted": 112.55,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 163.7188442707886,
         "blueAdjusted": 107.42,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1562,9 +1844,11 @@
         "priority": 5,
         "blackAdjusted": 7.37,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 20.508897002604105,
         "blueAdjusted": 13.46,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1573,9 +1857,11 @@
         "priority": 5,
         "blackAdjusted": 119.33,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 12.946154037387327,
         "blueAdjusted": 8.49,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       },
       {
         "source": "859182400408872747",
@@ -1584,12 +1870,14 @@
         "priority": 5,
         "blackAdjusted": 167.5,
         "blackManual": false,
+        "blackReplacementPrevious": 0,
         "blueRaw": 78.85386619996675,
         "blueAdjusted": 51.74,
-        "blueManual": false
+        "blueManual": false,
+        "blueReplacementPrevious": 0
       }
     ],
     "createdAt": "2026-12-13T12:13:58.798Z",
-    "updatedAt": "2026-12-13T12:47:49.023Z"
+    "updatedAt": "2026-12-13T13:10:45.761Z"
   }
 }
