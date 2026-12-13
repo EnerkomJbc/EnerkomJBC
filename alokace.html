@@ -2277,6 +2277,7 @@ loadPeriods();
 </style>
 <script id="allocation-outlier-review-v67">
 (function(){
+ function initOutlierReview(){
  const root=document.getElementById('proposalTables');
  if(!root||root.dataset.outlierReviewBound==='1')return;
  root.dataset.outlierReviewBound='1';
@@ -2425,8 +2426,11 @@ loadPeriods();
  const observer=new MutationObserver(()=>{
   if(!root.querySelector('[data-outlier-summary]'))queueRefresh();
  });
- observer.observe(root,{childList:true});
+ observer.observe(root,{childList:true,subtree:true});
  queueRefresh();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initOutlierReview,{once:true});
+ else initOutlierReview();
 })();
 </script>
 
