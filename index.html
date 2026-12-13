@@ -566,7 +566,7 @@
         .upload-info-compare-mark{font-size:15px;font-weight:900;line-height:1}
 
 /* TVRDÁ POJISTKA: společná hlavička a patička musí být vždy viditelné i bez JS. */
-body > #sharedSiteHeader.brand-header{
+ #sharedSiteHeader.brand-header{
   display:flex!important;
   visibility:visible!important;
   opacity:1!important;
@@ -574,7 +574,7 @@ body > #sharedSiteHeader.brand-header{
   top:10px!important;
   z-index:2147483000!important;
 }
-body > footer.contact-footer{
+footer.contact-footer{
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
@@ -586,7 +586,7 @@ body > footer.contact-footer{
 </style>
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=73-header-footer-hardfix-1"></head>
 <body>
-<header id="sharedSiteHeader" class="brand-header">
+<header id="sharedSiteHeader" class="brand-header" style="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:10px!important;z-index:2147483000!important">
         <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
         <div class="header-logo">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 95" width="380" height="95">
@@ -901,7 +901,7 @@ body > footer.contact-footer{
 
 
 
-<footer class="contact-footer" aria-label="Kontakty a informace o verzi Enerkom Jablonecko">
+<footer class="contact-footer" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:10!important;clear:both!important;min-height:56px!important" aria-label="Kontakty a informace o verzi Enerkom Jablonecko">
   <div class="contact-bar">
     <a class="contact-link" href="https://enerkomjbc.github.io/EnerkomJBC/" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-7"/><path d="M19 6h-4"/></svg>
