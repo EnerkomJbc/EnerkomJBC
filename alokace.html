@@ -2827,6 +2827,7 @@ function parse(text){
  return lines.map(line=>{const c=line.split(';'),consumer=String(c[ci]||'').trim(),links=[];if(!consumer)return null;for(let n=0;n<5;n++){const e=String(c[si[n]]||'').trim(),k=String(c[ki[n]]||'').trim();if(e){if(!k)throw Error('Vazba '+e+' → '+consumer+' nemá alokační klíč.');links.push({ean:e,key:k,slot:n+1})}else if(k)throw Error('Řádek '+consumer+' má alokační klíč bez EANd.')}return {group:String(c[gi]||'').trim(),consumer,from:String(c[fi]||''),to:String(c[ti]||''),links}}).filter(Boolean)
 }
 function keyNum(v){const n=Number(String(v).replace(',','.'));if(!Number.isFinite(n)||n<0)throw Error('Neplatný alokační klíč '+v);return n}
+function dateValue(v){const m=String(v||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)throw Error('Neplatné datum účinnosti v EDC sestavě: '+v);return Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1]))}
 function clone(rows){return rows.map(r=>({...r,links:r.links.map(x=>({...x}))}))}
 function validate(rows){const src=new Map(),con=new Map();for(const r of rows){if(r.links.length>5)throw Error('Odběr '+r.consumer+' má více než pět zdrojů.');if(r.links.some((x,i)=>x.slot!==i+1))throw Error('Priority odběru '+r.consumer+' nejsou souvislá řada od 1.');if(new Set(r.links.map(x=>x.ean)).size!==r.links.length)throw Error('Odběr '+r.consumer+' obsahuje duplicitní EANd.');let sum=0;for(const x of r.links){const k=keyNum(x.key);sum+=k;src.set(x.ean,(src.get(x.ean)||0)+k)}con.set(r.consumer,sum)}for(const [e,v] of src)if(v>1.0000001)throw Error('Výrobní zdroj '+e+' by překročil 100 % ('+(v*100).toLocaleString('cs-CZ')+' %).');for(const [e,v] of con)if(v>1.0000001)throw Error('Odběr '+e+' by překročil 100 % ('+(v*100).toLocaleString('cs-CZ')+' %).');return src}
 function fmt(v){return Number(v).toFixed(3).replace('.',',').replace(/,?0+$/,'').replace(/,$/,'')}
@@ -2847,7 +2848,7 @@ async function generate(){
   const deltas=files.filter(x=>x.type==='edc_sestava'&&!/^Export-odberovych-EAN/i.test(x.name)&&x.period>String(snap.period||'')&&x.period<=MONTH).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
   if(!deltas.some(x=>x.period===MONTH))throw Error('Chybí lednová EDC sestava '+MONTH+'.');
   let rows=parse(await readCsv(snap.path));for(const d of deltas){const changes=parse(await readCsv(d.path));for(const r of changes){const i=rows.findIndex(x=>x.consumer===r.consumer);if(i>=0)rows[i]=r;else rows.push(r)}}
-  rows=rows.filter(r=>r.group.replace(/^0+/,'')===GROUP.replace(/^0+/,''));if(!rows.length)throw Error('V EDC sestavě nebyla nalezena skupina '+GROUP+'.');
+  rows=rows.filter(r=>r.group.replace(/^0+/,'')===GROUP.replace(/^0+/,''));if(!rows.length)throw Error('V EDC sestavě nebyla nalezena skupina '+GROUP+'.');const targetDate=Date.UTC(2027,0,1);rows=rows.filter(r=>dateValue(r.from)<=targetDate&&dateValue(r.to)>=targetDate);if(!rows.length)throw Error('Pro leden 2027 nebyla nalezena žádná účinná EDC vazba.');
   const nr=rows.find(r=>r.consumer===NEW_EAN),lr=rows.find(r=>r.consumer===LONG_EAN);
   if(!nr||nr.links.length!==1||nr.links[0].ean!==SOURCE)throw Error('Lednová EDC sestava neobsahuje právě jednu novou vazbu '+SOURCE+' → '+NEW_EAN+'.');
   if(Math.abs(keyNum(nr.links[0].key)-.0001)>1e-8)throw Error('Nová lednová vazba nemá nulovací klíč 0,0001.');
