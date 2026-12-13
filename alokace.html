@@ -2355,18 +2355,14 @@ loadPeriods();
   }
   section.innerHTML=html;
   section._outlierCandidates=candidates;
-  // Nastavení a kontrola patří až POD hlavní přehled zdrojů.
-  // .allocation-priority-setting je původně vnořené uvnitř .alokace-work-section,
-  // proto jej nelze vložit přes root.insertBefore() (NotFoundError).
+  // Kontrolu připoj přímo na konec pracovní sekce. Nespoléhej na
+  // vyhledání vnořeného wrapperu tabulky, který se může změnit podle období.
   const settings=root.querySelector('.allocation-priority-setting');
-  // Vyber první (hlavní) tabulku zdrojů bez závislosti na přímém vztahu rodič/dítě.
-  const mainTable=root.querySelector('.alokace-work-section .alokace-table-wrap');
-  if(mainTable){
-   if(settings)mainTable.insertAdjacentElement('afterend',settings);
-   settings?.insertAdjacentElement('afterend',section);
-   if(!settings)mainTable.insertAdjacentElement('afterend',section);
+  const workSection=root.querySelector('.alokace-work-section');
+  if(workSection){
+   if(settings)workSection.appendChild(settings);
+   workSection.appendChild(section);
   }else{
-   // Pokud je zobrazeno historické období bez nastavení, připoj kontrolu za obsah.
    root.appendChild(section);
   }
  }
@@ -2411,22 +2407,13 @@ loadPeriods();
   if(item.variant==='black'){
    const base=num(input.dataset.priorityDefault);
    if(!(base>0)){const status=document.getElementById('allocationRunStatus');if(status)status.textContent='Náhradu nelze převést na poměr, protože výchozí spotřeba tohoto odběru je nulová.';return;}
-   const factor=item.suggestion/base,consumer=canonicalEAN(item.ean);
-   const linkedRows=[...root.querySelectorAll('[data-allocation-row][data-consumer-ean]')].filter(candidate=>canonicalEAN(candidate.dataset.consumerEan)===consumer);
-   let changed=0;
-   linkedRows.forEach(linkedRow=>{
-    const linkedInput=linkedRow.querySelector('[data-priority-value]');
-    if(!linkedInput||linkedInput.disabled)return;
-    const linkedBase=num(linkedInput.dataset.priorityDefault);
-    if(!(linkedBase>0))return;
-    linkedInput.value=(linkedBase*factor).toFixed(2);
-    linkedInput.dataset.manualEdited='1';
-    linkedInput.dataset.manualCorrectionFactor=factor.toPrecision(15);
-    linkedInput.dataset.outlierReplacement='1';
-    linkedInput.dispatchEvent(new Event('input',{bubbles:true}));
-    changed++;
-   });
-   if(!changed)return;
+   const factor=item.suggestion/base;
+   // Náhrada platí pouze pro vybraný odběr v právě vybrané skupině.
+   input.value=(base*factor).toFixed(2);
+   input.dataset.manualEdited='1';
+   input.dataset.manualCorrectionFactor=factor.toPrecision(15);
+   input.dataset.outlierReplacement='1';
+   input.dispatchEvent(new Event('input',{bubbles:true}));
   }else{
    input.value=item.suggestion.toFixed(2);
    input.dataset.manualEdited='1';
@@ -2436,7 +2423,7 @@ loadPeriods();
   queueRefresh();
   const status=document.getElementById('allocationRunStatus');
   if(status){
-   status.textContent=item.variant==='black'?'Náhrada byla použita na všechny vazby tohoto odběru stejným korekčním poměrem; jednotlivé výchozí spotřeby podle priorit zůstaly zachovány. Výpočet OPT-2.05 se automaticky nespouští. Po dokončení všech úprav jednou stiskni „Přepočítat návrh alokací“.':'Upravená spotřeba modré varianty byla nahrazena. Výpočet OPT-2.05 se automaticky nespouští. Po dokončení všech úprav jednou stiskni „Přepočítat návrh alokací“.';
+   status.textContent=item.variant==='black'?'Náhrada byla použita pouze pro tento odběr v této skupině. Výpočet OPT-2.05 se automaticky nespouští. Po dokončení všech úprav jednou stiskni „Přepočítat návrh alokací“.':'Upravená spotřeba modré varianty byla nahrazena. Výpočet OPT-2.05 se automaticky nespouští. Po dokončení všech úprav jednou stiskni „Přepočítat návrh alokací“.';
  });
  const observer=new MutationObserver(()=>{
   if(!root.querySelector('[data-outlier-summary]'))queueRefresh();
