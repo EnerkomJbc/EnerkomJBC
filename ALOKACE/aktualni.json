@@ -2,6 +2,16 @@
   "reset": false,
   "auditLog": [
     {
+      "id": "audit-1797173997996-bhw0oq",
+      "timestamp": "2026-12-13T14:59:57.996Z",
+      "type": "blue-prepared",
+      "title": "Připraveny modré individuální spotřeby",
+      "summary": "Modré hodnoty byly vypočteny podle hodinových dat v individuálních výrobních oknech jednotlivých zdrojů.",
+      "details": {
+        "rows": 143
+      }
+    },
+    {
       "id": "audit-1797173933830-bh58yf",
       "timestamp": "2026-12-13T14:58:53.830Z",
       "type": "session-start",
@@ -19,8 +29,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.05",
   "values": [],
-  "when": "13. 12. 2026 15:58:53",
-  "timestamp": "2026-12-13T14:58:53.831Z",
+  "when": "13. 12. 2026 15:59:57",
+  "timestamp": "2026-12-13T14:59:57.997Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "workState": {
     "schemaVersion": 2,
@@ -29,7 +39,7 @@
     "sourceFingerprint": "sha256-a01249f77f5e53eff7c3b01cf73ae9c0013009d72af95c679376392ad6929d5c",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
-    "phase": "source-ready",
+    "phase": "priority-ready",
     "sourceRows": [
       {
         "source": "859182400409109149",
@@ -2753,6 +2763,16 @@
     ],
     "auditLog": [
       {
+        "id": "audit-1797173997996-bhw0oq",
+        "timestamp": "2026-12-13T14:59:57.996Z",
+        "type": "blue-prepared",
+        "title": "Připraveny modré individuální spotřeby",
+        "summary": "Modré hodnoty byly vypočteny podle hodinových dat v individuálních výrobních oknech jednotlivých zdrojů.",
+        "details": {
+          "rows": 143
+        }
+      },
+      {
         "id": "audit-1797173933830-bh58yf",
         "timestamp": "2026-12-13T14:58:53.830Z",
         "type": "session-start",
@@ -2768,6 +2788,7 @@
       }
     ],
     "createdAt": "2026-12-13T14:58:53.830Z",
-    "updatedAt": "2026-12-13T14:58:53.830Z"
+    "updatedAt": "2026-12-13T14:59:57.997Z",
+    "priorityRate": 10
   }
 }
