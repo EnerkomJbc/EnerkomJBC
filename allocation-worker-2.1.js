@@ -19,13 +19,12 @@ function parseProfile(item,model,adjustments){
  if(keys.length!==skeys.length||keys.some((k,i)=>k!==skeys[i]))throw Error("Výroba a sdílení nemají shodné hodinové klíče v období "+item.period+".");
  const ph=Object.keys(rows[0]),prodCols=model.sources.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-D")||null),consCols=model.consumers.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-O")||null);
  const sh=Object.keys(shares[0]),shareCols=model.links.map(l=>sh.find(h=>h.toUpperCase()===l.source+"-"+l.consumer)||null);
- const P=new Float64Array(rows.length*model.sources.length),C=new Float64Array(rows.length*model.consumers.length),actualPairs=new Float64Array(model.links.length),actualConsumer=new Float64Array(model.consumers.length);
- const scale=model.consumers.map(e=>adjustments[e]===undefined?1:Math.max(0,Number(adjustments[e])||0));
+ const P=new Float64Array(rows.length*model.sources.length),C=new Float64Array(rows.length*model.links.length),actualPairs=new Float64Array(model.links.length),actualConsumer=new Float64Array(model.links.length);
+ const scale=model.links.map(l=>{const key=l.source+"|"+l.consumer;return adjustments[key]===undefined?1:Math.max(0,Number(adjustments[key])||0)});
  for(let t=0;t<rows.length;t++){
-  for(let s=0;s<model.sources.length;s++)P[t*model.sources.length+s]=prodCols[s]?Math.max(0,num(rows[t][prodCols[s]])):0;
-  for(let c=0;c<model.consumers.length;c++)C[t*model.consumers.length+c]=consCols[c]?Math.max(0,-num(rows[t][consCols[c]]))*scale[c]:0;
-  for(let l=0;l<model.links.length;l++)if(shareCols[l])actualPairs[l]+=Math.max(0,num(shares[t][shareCols[l]]));
-  for(let c=0;c<model.consumers.length;c++)actualConsumer[c]+=C[t*model.consumers.length+c];
+  for(let si=0;si<model.sources.length;si++)P[t*model.sources.length+si]=prodCols[si]?Math.max(0,num(rows[t][prodCols[si]])):0;
+  for(let i=0;i<model.links.length;i++){const ci=model.links[i].ci;C[t*model.links.length+i]=consCols[ci]?Math.max(0,-num(rows[t][consCols[ci]]))*scale[i]:0}
+  for(let i=0;i<model.links.length;i++){if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));actualConsumer[i]+=C[t*model.links.length+i]}
  }
  const dateCol=header(rows,x=>norm(x)==="datum"),days=new Set(rows.map(r=>r[dateCol])).size;
  return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,actualConsumer,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length,keys};
@@ -102,18 +101,18 @@ function roundFinalPercents(model,continuous){
  return out;
 }
 function simulate(model,profile,pct,collect,windowed=false){
- const L=model.links.length,S=model.sources.length,C=model.consumers.length,pt=collect?new Float64Array(L):null;
- const rp=new Float64Array(S),rc=new Float64Array(C),used=new Float64Array(S);let total=0;
+ const L=model.links.length,S=model.sources.length,pt=collect?new Float64Array(L):null;
+ const rp=new Float64Array(S),rc=new Float64Array(L),used=new Float64Array(S);let total=0;
  for(let t=0;t<profile.rows;t++){
   for(let s=0;s<S;s++)rp[s]=profile.P[t*S+s];
-  for(let c=0;c<C;c++)rc[c]=profile.C[t*C+c];
+  for(let i=0;i<L;i++)rc[i]=profile.C[t*L+i];
   for(let round=0;round<5;round++){
    used.fill(0);let shared=0;
-   for(let c=0;c<C;c++){
+   for(let c=0;c<model.consumers.length;c++){
     const start=model.consumerOffsets[c],end=model.consumerOffsets[c+1];
     for(let pos=start;pos<end;pos++){
-     const li=model.consumerLinks[pos],si=model.linkSource[li];if(windowed&&profile.P[t*S+si]<0.08)continue;const raw=Math.min(rc[c],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
-     if(v>0){rc[c]-=v;used[si]+=v;shared+=v;if(pt)pt[li]+=v}
+     const li=model.consumerLinks[pos],si=model.linkSource[li];if(windowed&&profile.P[t*S+si]<0.08)continue;const raw=Math.min(rc[li],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
+     if(v>0){rc[li]-=v;used[si]+=v;shared+=v;if(pt)pt[li]+=v}
     }
    }
    for(let s=0;s<S;s++)rp[s]=Math.max(0,rp[s]-used[s]);
@@ -139,20 +138,18 @@ function evaluate(model,profiles,pct,targetDays,collect,windowed=false){
 }
 async function runSingle(payload,windowed=false){
  const model=buildModel((windowed&&payload.windowedConfig)||payload.currentConfig||[]);if(!model.links.length)throw Error("Aktuální sestava neobsahuje platné vazby.");
- const adjustments=payload.consumerAdjustments||{};
- const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.05 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
+ const adjustments=(windowed?payload.windowedAdjustments:payload.consumerAdjustments)||{};
+ const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.06 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
  const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,periodDays(payload.targetMonth),true,windowed);
- const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),consumerSize=new Float64Array(model.consumers.length),linkConsumerSize=new Float64Array(model.links.length);
+ const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),linkConsumerSize=new Float64Array(model.links.length);
  profiles.forEach(p=>{
-  const sourceTotals=new Float64Array(model.sources.length),consumerTotals=new Float64Array(model.consumers.length);
+  const sourceTotals=new Float64Array(model.sources.length);
   for(let t=0;t<p.rows;t++){
    for(let si=0;si<model.sources.length;si++){const production=p.P[t*model.sources.length+si];if(!windowed||production>=0.08)sourceTotals[si]+=production}
-   for(let c=0;c<model.consumers.length;c++)consumerTotals[c]+=p.C[t*model.consumers.length+c];
-   if(windowed)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)linkConsumerSize[i]+=p.weight*p.C[t*model.consumers.length+l.ci]/Math.max(1,p.days)*periodDays(payload.targetMonth)}
+   for(let i=0;i<model.links.length;i++){const l=model.links[i];if(!windowed||p.P[t*model.sources.length+l.si]>=0.08)linkConsumerSize[i]+=p.weight*p.C[t*model.links.length+i]/Math.max(1,p.days)*periodDays(payload.targetMonth)}
   }
   for(let i=0;i<model.links.length;i++)if(p.shareAvailable[i]){const l=model.links[i],production=sourceTotals[l.si];if(production>0){coefficient[i]+=p.weight*(p.actualPairs[i]/production);coefficientWeight[i]+=p.weight}}
-  for(let c=0;c<model.consumers.length;c++)consumerSize[c]+=p.weight*consumerTotals[c]/Math.max(1,p.days)*periodDays(payload.targetMonth);
  });
  const coefficientEstimated=new Array(model.links.length).fill(false);
  const known=Array.from(coefficient).filter((v,i)=>coefficientWeight[i]>0).sort((a,b)=>a-b),globalMedian=known.length?known[Math.floor(known.length/2)]:0;
@@ -160,14 +157,14 @@ async function runSingle(payload,windowed=false){
   if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
   else{const sameSource=model.bySource[model.links[i].si].filter(j=>coefficientWeight[j]>0).map(j=>coefficient[j]).sort((a,b)=>a-b);coefficient[i]=sameSource.length?sameSource[Math.floor(sameSource.length/2)]:globalMedian;coefficientEstimated[i]=true}
  }
- const sizeBase=windowed?linkConsumerSize:consumerSize,sortedSizes=Array.from(sizeBase).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
+ const sizeBase=linkConsumerSize,sortedSizes=Array.from(sizeBase).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
  const sizeFactor=sizeBase.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
  const EPS=0.000001,stepSizes=[5,2,1],maxRounds=Math.max(1,Math.min(3,Math.round(Number(payload.optimizationRounds)||3))),maxMovesPerSource=3;
  const moveHistory=[],roundHistory=[];
  const tryBestMoveForSource=async(sourceIndex,step)=>{
   const ids=model.bySource[sourceIndex];if(ids.length<2)return false;
-  const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[windowed?i:model.links[i].ci],h:coefficient[i]}));
+  const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[i],h:coefficient[i]}));
   const donors=efficiency.filter(x=>current[x.i]-step>=MIN_LINK_PERCENT-1e-8),recipients=efficiency.filter(x=>current[x.i]+step<=100);
   const candidates=[];
   for(const d of donors)for(const r of recipients)if(d.i!==r.i)candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
@@ -203,14 +200,14 @@ async function runSingle(payload,windowed=false){
   }
   roundHistory.push({round,beforeKwh:roundStart,afterKwh:currentEval.score,gainKwh:currentEval.score-roundStart,moves:moves-roundMovesStart,totalMoves:moves,evaluations});
  }
- const finalPercents=roundFinalPercents(model,current),final=evaluate(model,profiles,finalPercents,periodDays(payload.targetMonth),true,windowed),windowConsumption=new Float64Array(model.links.length);if(windowed){for(const p of profiles){const factor=p.weight*periodDays(payload.targetMonth)/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)windowConsumption[i]+=p.C[t*model.consumers.length+l.ci]*factor}}}if(roundHistory.length){const last=roundHistory[roundHistory.length-1];last.continuousAfterKwh=last.afterKwh;last.roundingDeltaKwh=final.score-currentEval.score;last.afterKwh=final.score;last.gainKwh=final.score-last.beforeKwh;}
+ const finalPercents=roundFinalPercents(model,current),final=evaluate(model,profiles,finalPercents,periodDays(payload.targetMonth),true,windowed),windowConsumption=new Float64Array(model.links.length);if(windowed){for(const p of profiles){const factor=p.weight*periodDays(payload.targetMonth)/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)windowConsumption[i]+=p.C[t*model.links.length+i]*factor}}}if(roundHistory.length){const last=roundHistory[roundHistory.length-1];last.continuousAfterKwh=last.afterKwh;last.roundingDeltaKwh=final.score-currentEval.score;last.afterKwh=final.score;last.gainKwh=final.score-last.beforeKwh;}
  const values=model.links.map((l,i)=>({
   source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],initialPercent:l.percent,originalPercent:l.originalPercent,continuousPercent:current[i],percent:finalPercents[i],
   simulatedKwh:final.pairTotals[i],windowConsumptionKwh:windowed?windowConsumption[i]:null,baselineSimulatedKwh:initial.pairTotals[i],deltaKwh:final.pairTotals[i]-initial.pairTotals[i],
   allocatedKwh:final.sourceProduction[l.si]*finalPercents[i]/100,historicalCoefficient:coefficient[i],historicalCoefficientEstimated:coefficientEstimated[i]
  }));
  const sourceProduction={};model.sources.forEach((s,i)=>sourceProduction[s]=final.sourceProduction[i]);
- return {targetMonth:payload.targetMonth,optimizationRounds:maxRounds,algorithmVersion:"EDC-HOURLY-OPT-2.05",windowedMode:windowed,windowThresholdKwhPerHour:windowed?0.08:null,baselineKwh:initial.score,optimizedKwh:final.score,gainKwh:final.score-initial.score,gainPercent:initial.score?100*(final.score-initial.score)/initial.score:0,moves,evaluations,rounds,search:{method:maxRounds+" optimalizační kola celé struktury; nejvýše tři přijaté přesuny na zdroj v každém kole; každý přesun se ověřuje proti celkovému sdílení celé skupiny",stepSizes:[5,2,1],maxRounds,maxMovesPerSource:3,moveLimit:"3 × "+maxRounds+" × počet zdrojů",sizeBias:"plynulá mocninná preference podle velikosti odběru, exponent 0,02",pairCoefficient:"vážený historický podíl skutečného sdílení dvojice na výrobě jejího zdroje"},sources:model.sources.length,rows:model.links.length,values,sourceProduction,moveHistory,roundHistory,historical:profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight,missingSources:p.missingSources,missingConsumers:p.missingConsumers})),warnings:[...(windowed?["Modrá varianta: spotřeba konkrétní vazby EANd→EANo je dostupná pouze v hodinách, kdy výroba dané FVE dosáhne alespoň 0,08 kWh/h. Spotřeba odběru se mezi aktivními vazbami sdílí pouze jednou."]:[]),"Individuální historický koeficient vazby je vážený podíl skutečného sdílení této dvojice na výrobě jejího zdroje; vazby bez historického sloupce dostávají označený odhad z ostatních vazeb stejného zdroje.","Historicky chybějící výrobní nebo odběrové sloupce se považují za nedostupná data daného období, nikoli za důkaz trvalé nulové výroby či spotřeby.","Výsledek je lokální optimum dosažené přesuny po 1 procentním bodu, nikoli matematický důkaz globálního optima."]};
+ return {targetMonth:payload.targetMonth,optimizationRounds:maxRounds,algorithmVersion:"EDC-HOURLY-OPT-2.06",windowedMode:windowed,windowThresholdKwhPerHour:windowed?0.08:null,baselineKwh:initial.score,optimizedKwh:final.score,gainKwh:final.score-initial.score,gainPercent:initial.score?100*(final.score-initial.score)/initial.score:0,moves,evaluations,rounds,search:{method:maxRounds+" optimalizační kola celé struktury; nejvýše tři přijaté přesuny na zdroj v každém kole; každý přesun se ověřuje proti celkovému sdílení celé skupiny",stepSizes:[5,2,1],maxRounds,maxMovesPerSource:3,moveLimit:"3 × "+maxRounds+" × počet zdrojů",sizeBias:"plynulá mocninná preference podle velikosti odběru, exponent 0,02",pairCoefficient:"vážený historický podíl skutečného sdílení dvojice na výrobě jejího zdroje"},sources:model.sources.length,rows:model.links.length,values,sourceProduction,moveHistory,roundHistory,historical:profiles.map(p=>({period:p.period,days:p.days,rows:p.rows,weight:p.weight,missingSources:p.missingSources,missingConsumers:p.missingConsumers})),warnings:[...(windowed?["Modrá varianta: spotřeba konkrétní vazby EANd→EANo je dostupná pouze v hodinách, kdy výroba dané FVE dosáhne alespoň 0,08 kWh/h. Každá vazba EANd→EANo má vlastní vstupní spotřebu."]:[]),"Individuální historický koeficient vazby je vážený podíl skutečného sdílení této dvojice na výrobě jejího zdroje; vazby bez historického sloupce dostávají označený odhad z ostatních vazeb stejného zdroje.","Historicky chybějící výrobní nebo odběrové sloupce se považují za nedostupná data daného období, nikoli za důkaz trvalé nulové výroby či spotřeby.","Výsledek je lokální optimum dosažené přesuny po 1 procentním bodu, nikoli matematický důkaz globálního optima."]};
 }
 async function run(payload){const standard=await runSingle(payload,false);postMessage({type:"progress",percent:82,status:"Dopočítávám modrou variantu",detail:"Samostatná aproximace a "+Math.max(1,Math.min(3,Math.round(Number(payload.optimizationRounds)||3)))+" optimalizační kola; spotřeba se omezuje podle výroby konkrétního zdroje ≥ 0,08 kWh/h."});const windowed=await runSingle(payload,true);return {...standard,comparison:{windowed}};}
-self.onmessage=async e=>{if(!e.data||e.data.type!=="run")return;try{postMessage({type:"progress",percent:8,status:"Načítám hodinový model OPT-2.05",detail:"Zpracovávám šest období, aktuální sestavu a ručně upravené spotřeby."});const r=await run(e.data.payload);postMessage({type:"progress",percent:92,status:"Kontroluji výsledné alokace",detail:"Ověřuji součty procent na všech zdrojích."});const checkSums=(values,label)=>{const groups={};values.forEach(v=>(groups[v.source]||(groups[v.source]=[])).push(v.percent));for(const source in groups){const p=groups[source],minima=p.filter(x=>Math.abs(x-1.9)<1e-6).length,limit=100-0.1*minima;if(p.some(x=>x<1.9-1e-7||(Math.abs(x-1.9)>1e-7&&Math.abs(x-Math.round(x))>1e-7))||p.reduce((a,b)=>a+b,0)>limit+1e-7)throw Error(label+" – zdroj "+source.slice(-4)+" porušuje minimum 1,9 %, celé finální hodnoty nebo limit součtu "+limit.toFixed(1)+" %.")}};checkSums(r.values,"Černá varianta");checkSums(r.comparison.windowed.values,"Modrá varianta");postMessage({type:"done",result:r})}catch(err){postMessage({type:"error",message:err&&err.message||String(err)})}};
+self.onmessage=async e=>{if(!e.data||e.data.type!=="run")return;try{postMessage({type:"progress",percent:8,status:"Načítám hodinový model OPT-2.06",detail:"Zpracovávám šest období, aktuální sestavu a ručně upravené spotřeby."});const r=await run(e.data.payload);postMessage({type:"progress",percent:92,status:"Kontroluji výsledné alokace",detail:"Ověřuji součty procent na všech zdrojích."});const checkSums=(values,label)=>{const groups={};values.forEach(v=>(groups[v.source]||(groups[v.source]=[])).push(v.percent));for(const source in groups){const p=groups[source],minima=p.filter(x=>Math.abs(x-1.9)<1e-6).length,limit=100-0.1*minima;if(p.some(x=>x<1.9-1e-7||(Math.abs(x-1.9)>1e-7&&Math.abs(x-Math.round(x))>1e-7))||p.reduce((a,b)=>a+b,0)>limit+1e-7)throw Error(label+" – zdroj "+source.slice(-4)+" porušuje minimum 1,9 %, celé finální hodnoty nebo limit součtu "+limit.toFixed(1)+" %.")}};checkSums(r.values,"Černá varianta");checkSums(r.comparison.windowed.values,"Modrá varianta");postMessage({type:"done",result:r})}catch(err){postMessage({type:"error",message:err&&err.message||String(err)})}};
