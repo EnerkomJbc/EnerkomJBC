@@ -2865,7 +2865,21 @@ async function generate(){
   const snap=snapshots[0];if(!snap)throw Error('Pro období '+targetMonth+' není v DATA_WEB dostupný úplný export odběrných EAN.');
   const deltas=files.filter(x=>x.type==='edc_sestava'&&!/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')>String(snap.period||'')&&String(x.period||'')<=targetMonth).sort((a,b)=>String(a.period||'').localeCompare(String(b.period||''))||String(a.uploaded_at||'').localeCompare(String(b.uploaded_at||'')));
   let rows=parse(await readCsv(snap.path));
-  for(const d of deltas){const changes=parse(await readCsv(d.path));for(const r of changes){const i=rows.findIndex(x=>x.consumer===r.consumer);if(i>=0)rows[i]=r;else rows.push(r)}}
+  const monthEnd=Date.UTC(Number(targetMonth.slice(0,4)),Number(targetMonth.slice(5,7)),0);
+  for(const d of deltas){
+   const changes=parse(await readCsv(d.path));
+   for(const change of changes){
+    if(!change.links.length)throw Error('Změnová sestava obsahuje odběr '+change.consumer+' bez konkrétní vazby; nelze bezpečně určit změnu.');
+    const effectiveFrom=dateValue(change.from),effectiveTo=dateValue(change.to);
+    if(effectiveFrom>period.date&&effectiveFrom<=monthEnd)throw Error('Změna odběru '+change.consumer+' nabývá účinnosti až '+change.from+' uvnitř cílového měsíce. Jednotnou měsíční sestavu nelze bezpečně vytvořit.');
+    if(effectiveFrom>monthEnd||effectiveTo<period.date)continue;
+    const i=rows.findIndex(x=>x.consumer===change.consumer&&groupKey(x.group)===groupKey(change.group));
+    if(i<0){rows.push(change);continue}
+    const current=rows[i],merged=new Map(current.links.map(link=>[link.ean,{...link}]));
+    for(const changedLink of change.links)merged.set(changedLink.ean,{...changedLink});
+    rows[i]={...current,links:[...merged.values()]};
+   }
+  }
   rows=rows.filter(r=>groupKey(r.group)===groupKey(GROUP)&&dateValue(r.from)<=period.date&&dateValue(r.to)>=period.date);
   if(!rows.length)throw Error('Pro skupinu ENERKOM nebyla pro období '+targetMonth+' nalezena žádná účinná EDC vazba.');
   if(new Set(rows.map(r=>r.consumer)).size!==rows.length)throw Error('Rekonstruovaná EDC sestava obsahuje duplicitní řádky EANo.');
