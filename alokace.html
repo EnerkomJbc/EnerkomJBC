@@ -1039,7 +1039,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 <style id="allocation-compact-editable-fix">.allocation-calc-table th,.allocation-calc-table td{padding:2px 3px!important;line-height:1.05!important}.allocation-calc-table td:first-child{line-height:1.08!important}.allocation-calc-table .allocation-edit{padding:2px 3px!important;min-height:22px!important;height:22px!important;font-size:12px!important}.allocation-calc-table .allocation-compare-blue{display:block;box-sizing:border-box;width:100%;margin-top:2px;padding:2px 3px!important;min-height:22px!important;height:22px!important;font-size:12px!important}.allocation-calc-table .allocation-blue-share{height:auto!important;min-height:0!important;border:0!important;background:transparent!important;color:#2563eb;text-align:right;font-weight:700}.allocation-calc-table .priority-adjust-cell{display:block!important}.allocation-calc-table .priority-adjust-cell>.priority-edit{display:inline-block;width:calc(100% - 1px)}.allocation-calc-table .priority-share-inline{display:block;text-align:right;font-size:11px}.allocation-calc-table .allocation-blue-adjusted{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}.allocation-calc-table .allocation-blue-final-kwh,.allocation-calc-table .allocation-blue-final-percent{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}@media(max-width:900px){.allocation-calc-table th,.allocation-calc-table td{padding:2px!important}.allocation-calc-table .allocation-edit{font-size:11px!important;min-height:20px!important;height:20px!important}}
 </style></head>
 <body>
-<script src="shared-layout.js?v=73-edc-export-pilot"></script>
+<script src="shared-layout.js?v=73-edc-export-full"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -1047,11 +1047,11 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 <div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div>
 
 <section class="edc-export-panel" id="edcExportPanel" aria-labelledby="edcExportTitle">
- <div class="edc-export-head"><div><h2 id="edcExportTitle">Export EDC</h2><p>LEDEN 2027 · pilotní export pouze dvou změněných vazeb.</p></div><span class="edc-export-pilot">PILOT</span></div>
- <div class="edc-export-controls"><label for="edcExportReportSelect">Uložený přepočet – zdroj modrých FINÁL hodnot</label><select id="edcExportReportSelect"><option value="">Načítám uložené přepočty…</option></select><button type="button" id="edcExportGenerate" disabled>GENEROVAT</button></div>
- <div class="edc-export-explainer">Z vybraného přepočtu se převezme modrá FINÁL hodnota nové vazby <strong>859182400409087119 → 859182400408264436</strong>. Druhá změna sníží vazbu pro odběr Dlouhomostecká_1147 (<strong>859182400407995423</strong>) z 12 % na 10 %. Ostatní vazby zůstanou beze změny.</div>
+ <div class="edc-export-head"><div><h2 id="edcExportTitle">Export EDC</h2><p id="edcExportPeriodLabel">Kompletní sestava skupiny ENERKOM podle vybraného období.</p></div></div>
+ <div class="edc-export-controls"><label for="edcExportReportSelect">Dokončený přepočet – zdroj modrých FINÁL hodnot celé skupiny</label><select id="edcExportReportSelect"><option value="">Načítám uložené přepočty…</option></select><button type="button" id="edcExportGenerate" disabled>PŘIPRAVIT SESTAVU</button></div>
+ <div class="edc-export-explainer">Z vybraného přepočtu se použijí modré FINÁL hodnoty pro všechna odběrná místa a všechny vazby skupiny ENERKOM. Vzniknou dva kompletní soubory ve formátu EDC Editovat: nulovací CSV pro celou sestavu a navazující CSV s novými alokačními klíči. Pro leden 2027 zůstává zachována již schválená ruční úprava Dlouhomostecká_1147 na 10 %.</div>
  <div class="edc-export-status" id="edcExportStatus" role="status" aria-live="polite">Načítám historii uložených přepočtů.</div>
- <div class="edc-export-downloads" id="edcExportDownloads" hidden><div><strong>Nulovací CSV</strong><span>První import do EDC</span><button type="button" id="edcExportDownloadZero" disabled>Stáhnout nulovací CSV</button></div><div><strong>Změnový CSV</strong><span>Druhý import do EDC</span><button type="button" id="edcExportDownloadChange" disabled>Stáhnout změnový CSV</button></div></div>
+ <div class="edc-export-downloads" id="edcExportDownloads" hidden><div><strong>Kompletní nulovací CSV</strong><span>Všechna odběrná místa a všechny vazby</span><button type="button" id="edcExportDownloadZero" disabled>Stáhnout nulovací CSV</button></div><div><strong>Kompletní změnový CSV</strong><span>Nové klíče pro celou sestavu</span><button type="button" id="edcExportDownloadChange" disabled>Stáhnout změnový CSV</button></div></div>
 </section>
 <div class="hourly-year-graph" id="hourlyYearGraph">
  <div class="hourly-year-head">
@@ -2809,70 +2809,113 @@ loadPeriods();
 .edc-export-explainer{margin-top:13px;padding:11px 13px;border-radius:7px;background:#f6f8f6;color:#475569;font-size:13px;line-height:1.55}.edc-export-explainer strong{color:#243b29}.edc-export-status{margin-top:12px;font-size:13px;color:#475569;line-height:1.5}.edc-export-status.error{color:#a12626;font-weight:700}.edc-export-status.success{color:#286437}
 .edc-export-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.edc-export-downloads>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:13px;border:1px solid #dce5dc;border-radius:8px}.edc-export-downloads span{font-size:12px;color:#64748b}.edc-export-downloads button{margin-top:4px}
 @media(max-width:620px){.edc-export-panel{padding:14px}.edc-export-controls{grid-template-columns:1fr}.edc-export-downloads{grid-template-columns:1fr}.edc-export-controls label{grid-column:auto}.edc-export-controls button{width:100%}}
-</style><script id="edc-export-v73">(function(){
+</style><script id="edc-export-v73-full">(function(){
 'use strict';
-const SOURCE='859182400409087119', NEW_EAN='859182400408264436', LONG_EAN='859182400407995423';
-const MONTH='2027-01', FROM='01.01.2027', TO='31.12.9999', GROUP='0000036406';
-let zeroCsv='',changeCsv='',zeroName='',changeName='';
+const GROUP='0000036406',TO='31.12.9999';
+const JANUARY_OVERRIDE={month:'2027-01',consumer:'859182400407995423',source:'859182400409087119',percent:10,expectedOldPercent:12,label:'Dlouhomostecká_1147'};
+let zeroCsv='',finalCsv='',zeroName='',finalName='';
 const $=id=>document.getElementById(id);
 function status(message,type){const n=$('edcExportStatus');n.textContent=message;n.className='edc-export-status'+(type?' '+type:'')}
 function reports(){return (Array.isArray(allocationRemoteHistory)?allocationRemoteHistory:[]).filter(r=>Number(r.reportNumber)>0&&r.targetMonth&&Array.isArray(r.values)&&Array.isArray(r.windowedResult&&r.windowedResult.values)&&r.windowedResult.values.length).slice().sort((a,b)=>String(b.timestamp||'').localeCompare(String(a.timestamp||''))||Number(b.reportNumber)-Number(a.reportNumber))}
-function renderReports(){const s=$('edcExportReportSelect'),b=$('edcExportGenerate'),rs=reports();if(!rs.length){s.innerHTML='<option value="">Žádné uložené přepočty s modrou FINÁL variantou</option>';b.disabled=true;status('V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}s.innerHTML=rs.map(r=>'<option value="'+String(r.reportNumber)+'">'+String(r.when||r.timestamp||'')+' · '+String(r.targetMonth)+' · přepočet #'+String(r.reportNumber).padStart(3,'0')+'</option>').join('');b.disabled=false;status('Načteno '+rs.length+' uložených přepočtů. Vyber přepočet, jehož modrá FINÁL hodnota se použije pro novou lednovou vazbu.')}
+function renderReports(){
+ const s=$('edcExportReportSelect'),b=$('edcExportGenerate'),rs=reports();
+ if(!rs.length){s.innerHTML='<option value="">Žádné uložené přepočty s modrými FINÁL hodnotami</option>';b.disabled=true;status('V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}
+ s.innerHTML=rs.map(r=>'<option value="'+String(r.reportNumber)+'">'+String(r.when||r.timestamp||'')+' · '+String(r.targetMonth)+' · přepočet #'+String(r.reportNumber).padStart(3,'0')+'</option>').join('');
+ b.disabled=false;
+ const selected=rs[0];$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+selected.targetMonth+'.';
+ status('Načteno '+rs.length+' uložených přepočtů. Vyber přepočet pro kompletní sestavu skupiny ENERKOM.');
+}
 function loadFiles(){return new Promise(function(resolve,reject){loadFileList(function(r){if(r&&r.ok)resolve(r.files);else reject(new Error(r&&r.error||'Seznam DATA_WEB se nepodařilo načíst.'))})})}
 function readCsv(path){return new Promise(function(resolve,reject){loadCSV(path,function(r){if(r&&r.ok)resolve(r.content);else reject(new Error(r&&r.error||'Soubor '+path+' se nepodařilo načíst.'))})})}
 function parse(text){
  const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()!=='');if(lines.length<2)throw Error('EDC sestava je prázdná.');
  const h=lines.shift().split(';').map(x=>x.trim()),ix=n=>{const i=h.indexOf(n);if(i<0)throw Error('V EDC CSV chybí sloupec '+n+'.');return i};
- const gi=ix('IdSkupinySdileni'),ci=ix('EANo'),fi=ix('DatumOd'),ti=ix('DatumDo'),si=[],ki=[];for(let n=1;n<=5;n++){si.push(ix('EANd'+n));ki.push(ix('AlokacniKlic'+n))}
- return lines.map(line=>{const c=line.split(';'),consumer=String(c[ci]||'').trim(),links=[];if(!consumer)return null;for(let n=0;n<5;n++){const e=String(c[si[n]]||'').trim(),k=String(c[ki[n]]||'').trim();if(e){if(!k)throw Error('Vazba '+e+' → '+consumer+' nemá alokační klíč.');links.push({ean:e,key:k,slot:n+1})}else if(k)throw Error('Řádek '+consumer+' má alokační klíč bez EANd.')}return {group:String(c[gi]||'').trim(),consumer,from:String(c[fi]||''),to:String(c[ti]||''),links}}).filter(Boolean)
+ const gi=ix('IdSkupinySdileni'),oi=ix('Operace'),ci=ix('EANo'),fi=ix('DatumOd'),ti=ix('DatumDo'),si=[],ki=[];for(let n=1;n<=5;n++){si.push(ix('EANd'+n));ki.push(ix('AlokacniKlic'+n))}
+ return lines.map(line=>{const c=line.split(';'),consumer=String(c[ci]||'').trim(),links=[];if(!consumer)return null;for(let n=0;n<5;n++){const e=String(c[si[n]]||'').trim(),k=String(c[ki[n]]||'').trim();if(e){if(!k)throw Error('Vazba '+e+' → '+consumer+' nemá alokační klíč.');links.push({ean:e,key:k,slot:n+1})}else if(k)throw Error('Řádek '+consumer+' má alokační klíč bez EANd.')}return {group:String(c[gi]||'').trim(),operation:String(c[oi]||'').trim(),consumer,from:String(c[fi]||''),to:String(c[ti]||''),links}}).filter(Boolean)
 }
 function keyNum(v){const n=Number(String(v).replace(',','.'));if(!Number.isFinite(n)||n<0)throw Error('Neplatný alokační klíč '+v);return n}
 function dateValue(v){const m=String(v||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)throw Error('Neplatné datum účinnosti v EDC sestavě: '+v);return Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1]))}
-function clone(rows){return rows.map(r=>({...r,links:r.links.map(x=>({...x}))}))}
-function validate(rows){const src=new Map(),con=new Map();for(const r of rows){if(r.links.length>5)throw Error('Odběr '+r.consumer+' má více než pět zdrojů.');if(r.links.some((x,i)=>x.slot!==i+1))throw Error('Priority odběru '+r.consumer+' nejsou souvislá řada od 1.');if(new Set(r.links.map(x=>x.ean)).size!==r.links.length)throw Error('Odběr '+r.consumer+' obsahuje duplicitní EANd.');let sum=0;for(const x of r.links){const k=keyNum(x.key);sum+=k;src.set(x.ean,(src.get(x.ean)||0)+k)}con.set(r.consumer,sum)}for(const [e,v] of src)if(v>1.0000001)throw Error('Výrobní zdroj '+e+' by překročil 100 % ('+(v*100).toLocaleString('cs-CZ')+' %).');for(const [e,v] of con)if(v>1.0000001)throw Error('Odběr '+e+' by překročil 100 % ('+(v*100).toLocaleString('cs-CZ')+' %).');return src}
-function fmt(v){return Number(v).toFixed(3).replace('.',',').replace(/,?0+$/,'').replace(/,$/,'')}
-function rowCsv(r,zero){const c=[GROUP,'Editovat',r.consumer,FROM,TO];for(let i=0;i<5;i++){const x=r.links[i];c.push(x?x.ean:'');c.push(x?(zero?'0,0001':x.key):'')}return c.join(';')}
+function monthStart(month){const m=String(month||'').match(/^(\d{4})-(\d{2})$/);if(!m||Number(m[2])<1||Number(m[2])>12)throw Error('Neplatné cílové období přepočtu: '+month);return {date:Date.UTC(Number(m[1]),Number(m[2])-1,1),from:'01.'+m[2]+'.'+m[1]}}
+function groupKey(v){return String(v||'').replace(/^0+/,'')||'0'}
+function fmtKey(v){if(!Number.isFinite(v)||v<0)throw Error('Výsledný alokační klíč není platné číslo.');return v.toFixed(6).replace(/0+$/,'').replace(/\.$/,'').replace('.',',')}
+function validate(rows){
+ const src=new Map(),con=new Map();
+ for(const r of rows){
+  if(r.links.length>5)throw Error('Odběr '+r.consumer+' má více než pět zdrojů.');
+  if(r.links.some((x,i)=>x.slot!==i+1))throw Error('Priority odběru '+r.consumer+' nejsou souvislá řada od 1.');
+  if(new Set(r.links.map(x=>x.ean)).size!==r.links.length)throw Error('Odběr '+r.consumer+' obsahuje duplicitní EANd.');
+  let sum=0;for(const x of r.links){const k=keyNum(x.key);sum+=k;src.set(x.ean,(src.get(x.ean)||0)+k)}con.set(r.consumer,sum);
+ }
+ for(const [e,v] of src)if(v>1.0000001)throw Error('Výrobní zdroj '+e+' by překročil 100 % ('+(v*100).toLocaleString('cs-CZ')+' %).');
+ for(const [e,v] of con)if(v>1.0000001)throw Error('Odběr '+e+' by překročil 100 % ('+(v*100).toLocaleString('cs-CZ')+' %).');
+ return src;
+}
+function rowCsv(r,zero){const c=[GROUP,'Editovat',r.consumer,r.from,r.to];for(let i=0;i<5;i++){const x=r.links[i];c.push(x?x.ean:'');c.push(x?(zero?'0,0001':x.key):'')}return c.join(';')}
 function makeCsv(rows,zero){const h='IdSkupinySdileni;Operace;EANo;DatumOd;DatumDo;EANd1;AlokacniKlic1;EANd2;AlokacniKlic2;EANd3;AlokacniKlic3;EANd4;AlokacniKlic4;EANd5;AlokacniKlic5';return [h].concat(rows.map(r=>rowCsv(r,zero))).join('\r\n')+'\r\n'}
 async function generate(){
  const b=$('edcExportGenerate'),report=reports().find(r=>Number(r.reportNumber)===Number($('edcExportReportSelect').value));
- zeroCsv='';changeCsv='';$('edcExportDownloads').hidden=true;$('edcExportDownloadZero').disabled=true;$('edcExportDownloadChange').disabled=true;
+ zeroCsv='';finalCsv='';$('edcExportDownloads').hidden=true;$('edcExportDownloadZero').disabled=true;$('edcExportDownloadChange').disabled=true;
  if(!report){status('Vyber uložený přepočet.','error');return}
- if(report.targetMonth!==MONTH){status('Tento pilot je určen pouze pro leden 2027. Vybraný přepočet je pro '+report.targetMonth+'.','error');return}
- if(Date.now()>=new Date(2026,11,17).getTime()){status('Termín pro lednové změny v EDC (16. 12. 2026) již uplynul. CSV nelze připravit jako platný import.','error');return}
- const vals=report.windowedResult.values.filter(v=>String(v.source)===SOURCE&&String(v.ean)===NEW_EAN);if(vals.length!==1){status('Vybraný přepočet neobsahuje právě jednu modrou FINÁL hodnotu nové vazby.','error');return}
- const pct=Number(vals[0].percent);if(!Number.isFinite(pct)||pct<=0||pct>100){status('Modrá FINÁL hodnota nové vazby není platné procento.','error');return}
- b.disabled=true;b.textContent='PŘIPRAVUJI…';status('Načítám aktuální EDC strukturu a lednové změny…');
+ const targetMonth=String(report.targetMonth||''),period=monthStart(targetMonth),values=report.windowedResult&&report.windowedResult.values;
+ if(!Array.isArray(values)||!values.length){status('Vybraný přepočet neobsahuje modré FINÁL hodnoty.','error');return}
+ if(report.windowedResult.targetMonth&&report.windowedResult.targetMonth!==targetMonth){status('Cílové období reportu a modrého výsledku se neshoduje.','error');return}
+ if(targetMonth==='2027-01'&&Date.now()>=new Date(2026,11,17).getTime()){status('Termín pro lednové změny v EDC (16. 12. 2026) již uplynul. CSV nelze připravit jako platný import.','error');return}
+ b.disabled=true;b.textContent='PŘIPRAVUJI…';status('Načítám úplný EDC export a všechny následné změny pro '+targetMonth+'…');
  try{
-  const files=await loadFiles(),snaps=files.filter(x=>x.type==='edc_sestava'&&/^Export-odberovych-EAN/i.test(x.name)).sort((a,b)=>String(b.uploaded_at||'').localeCompare(String(a.uploaded_at||''))),snap=snaps[0];
-  if(!snap)throw Error('V DATA_WEB není úplný export odběrných EAN.');
-  const deltas=files.filter(x=>x.type==='edc_sestava'&&!/^Export-odberovych-EAN/i.test(x.name)&&x.period>String(snap.period||'')&&x.period<=MONTH).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
-  if(!deltas.some(x=>x.period===MONTH))throw Error('Chybí lednová EDC sestava '+MONTH+'.');
-  let rows=parse(await readCsv(snap.path));for(const d of deltas){const changes=parse(await readCsv(d.path));for(const r of changes){const i=rows.findIndex(x=>x.consumer===r.consumer);if(i>=0)rows[i]=r;else rows.push(r)}}
-  rows=rows.filter(r=>r.group.replace(/^0+/,'')===GROUP.replace(/^0+/,''));if(!rows.length)throw Error('V EDC sestavě nebyla nalezena skupina '+GROUP+'.');const targetDate=Date.UTC(2027,0,1);rows=rows.filter(r=>dateValue(r.from)<=targetDate&&dateValue(r.to)>=targetDate);if(!rows.length)throw Error('Pro leden 2027 nebyla nalezena žádná účinná EDC vazba.');
-  const nr=rows.find(r=>r.consumer===NEW_EAN),lr=rows.find(r=>r.consumer===LONG_EAN);
-  if(!nr||nr.links.length!==1||nr.links[0].ean!==SOURCE)throw Error('Lednová EDC sestava neobsahuje právě jednu novou vazbu '+SOURCE+' → '+NEW_EAN+'.');
-  if(Math.abs(keyNum(nr.links[0].key)-.0001)>1e-8)throw Error('Nová lednová vazba nemá nulovací klíč 0,0001.');
-  if(!lr)throw Error('Nebyl nalezen odběr Dlouhomostecká_1147 ('+LONG_EAN+').');
-  const old=lr.links.filter(x=>x.ean===SOURCE);if(old.length!==1||Math.abs(keyNum(old[0].key)-.12)>1e-8)throw Error('Vazba na Dlouhomosteckou není v EDC právě 12 %. Export byl zastaven.');
-  const finals=clone(rows),fn=finals.find(r=>r.consumer===NEW_EAN),fl=finals.find(r=>r.consumer===LONG_EAN);
-  fn.links[0].key=fmt(pct/100);fl.links.find(x=>x.ean===SOURCE).key='0,1';
-  const before=new Map();for(const r of rows)for(const x of r.links)before.set(r.consumer+'|'+x.ean,keyNum(x.key));
-  const diff=[];for(const r of finals)for(const x of r.links){const oldVal=before.get(r.consumer+'|'+x.ean);if(oldVal===undefined)throw Error('Výsledný stav přidává neočekávanou vazbu.');if(Math.abs(oldVal-keyNum(x.key))>1e-9)diff.push(r.consumer+'|'+x.ean)}
-  if(diff.length!==2||!diff.includes(NEW_EAN+'|'+SOURCE)||!diff.includes(LONG_EAN+'|'+SOURCE))throw Error('Rozdíl EDC neobsahuje přesně dvě požadované změny.');
-  const sourceTotals=validate(finals),sourceTotal=sourceTotals.get(SOURCE)||0,affected=[fn,fl];
-  zeroCsv=makeCsv(affected,true);changeCsv=makeCsv(affected,false);zeroName='ENERKOM_EDC_2027-01_v73_nulovani.csv';changeName='ENERKOM_EDC_2027-01_v73_zmeny.csv';
+  const files=await loadFiles(),snapshots=files.filter(x=>x.type==='edc_sestava'&&/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')<=targetMonth).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||''))||String(b.uploaded_at||'').localeCompare(String(a.uploaded_at||'')));
+  const snap=snapshots[0];if(!snap)throw Error('Pro období '+targetMonth+' není v DATA_WEB dostupný úplný export odběrných EAN.');
+  const deltas=files.filter(x=>x.type==='edc_sestava'&&!/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')>String(snap.period||'')&&String(x.period||'')<=targetMonth).sort((a,b)=>String(a.period||'').localeCompare(String(b.period||''))||String(a.uploaded_at||'').localeCompare(String(b.uploaded_at||'')));
+  let rows=parse(await readCsv(snap.path));
+  for(const d of deltas){const changes=parse(await readCsv(d.path));for(const r of changes){const i=rows.findIndex(x=>x.consumer===r.consumer);if(i>=0)rows[i]=r;else rows.push(r)}}
+  rows=rows.filter(r=>groupKey(r.group)===groupKey(GROUP)&&dateValue(r.from)<=period.date&&dateValue(r.to)>=period.date);
+  if(!rows.length)throw Error('Pro skupinu ENERKOM nebyla pro období '+targetMonth+' nalezena žádná účinná EDC vazba.');
+  if(new Set(rows.map(r=>r.consumer)).size!==rows.length)throw Error('Rekonstruovaná EDC sestava obsahuje duplicitní řádky EANo.');
+  const reportMap=new Map();
+  for(const v of values){
+   const consumer=String(v.ean||''),source=String(v.source||''),pair=consumer+'|'+source,pct=Number(v.percent),priority=Number(v.priority);
+   if(!consumer||!source)throw Error('Modrá FINÁL varianta obsahuje neúplnou dvojici EANd–EANo.');
+   if(reportMap.has(pair))throw Error('Přepočet obsahuje duplicitní vazbu '+source+' → '+consumer+'.');
+   if(!Number.isFinite(pct)||pct<=0||pct>100)throw Error('Neplatná modrá FINÁL hodnota u vazby '+source+' → '+consumer+'.');
+   if(!Number.isInteger(priority)||priority<1||priority>5)throw Error('Neplatná priorita u vazby '+source+' → '+consumer+'.');
+   reportMap.set(pair,{source,consumer,percent:pct,priority});
+  }
+  const edcPairs=new Set();
+  for(const r of rows)for(const x of r.links){const pair=r.consumer+'|'+x.ean;if(edcPairs.has(pair))throw Error('EDC sestava obsahuje duplicitní vazbu '+x.ean+' → '+r.consumer+'.');edcPairs.add(pair)}
+  const missing=[...edcPairs].filter(p=>!reportMap.has(p)),extra=[...reportMap.keys()].filter(p=>!edcPairs.has(p));
+  if(missing.length||extra.length)throw Error('Přepočet a aktuální EDC sestava se neshodují. Chybí v přepočtu: '+missing.length+' vazeb; navíc v přepočtu: '+extra.length+' vazeb. Export byl zastaven.');
+  if(reportMap.size!==edcPairs.size)throw Error('Počet vazeb v reportu a EDC sestavě není shodný.');
+  const finals=rows.map(r=>{
+   const links=r.links.map(x=>reportMap.get(r.consumer+'|'+x.ean)).sort((a,b)=>a.priority-b.priority).map((v,i)=>({ean:v.source,key:fmtKey(v.percent/100),slot:i+1,percent:v.percent}));
+   if(links.length!==r.links.length||links.some((x,i)=>x.slot!==i+1))throw Error('Nepodařilo se sestavit souvislé priority odběru '+r.consumer+'.');
+   return {group:GROUP,consumer:r.consumer,from:period.from,to:TO,links};
+  });
+  let manualMessage='';
+  if(targetMonth===JANUARY_OVERRIDE.month){
+   const row=finals.find(r=>r.consumer===JANUARY_OVERRIDE.consumer),link=row&&row.links.find(x=>x.ean===JANUARY_OVERRIDE.source);
+   const original=rows.find(r=>r.consumer===JANUARY_OVERRIDE.consumer),old=original&&original.links.find(x=>x.ean===JANUARY_OVERRIDE.source);
+   if(!link||!old)throw Error('Nelze ověřit schválenou úpravu Dlouhomostecká_1147.');
+   if(Math.abs(keyNum(old.key)-JANUARY_OVERRIDE.expectedOldPercent/100)>1e-8)throw Error('Výchozí EDC klíč Dlouhomostecká_1147 již není 12 %. Export byl zastaven.');
+   link.key=fmtKey(JANUARY_OVERRIDE.percent/100);link.percent=JANUARY_OVERRIDE.percent;
+   manualMessage=' Dlouhomostecká_1147: zachována schválená ruční úprava 12 % → 10 %.';
+  }
+  const sourceTotals=validate(finals),sourceTotalCount=sourceTotals.size;
+  zeroCsv=makeCsv(finals,true);finalCsv=makeCsv(finals,false);
+  const reportNo=String(report.reportNumber).padStart(3,'0'),version=String(report.algorithmVersion||'OPT-2.06').replace(/[^A-Za-z0-9._-]/g,'');
+  zeroName='ENERKOM_EDC_'+targetMonth+'_'+version+'_report-'+reportNo+'_nulovani.csv';
+  finalName='ENERKOM_EDC_'+targetMonth+'_'+version+'_report-'+reportNo+'_final.csv';
   $('edcExportDownloads').hidden=false;$('edcExportDownloadZero').disabled=false;$('edcExportDownloadChange').disabled=false;
-  status('Kontrola úspěšná: přesně 2 změněné vazby. Nová vazba '+pct.toLocaleString('cs-CZ')+' %, Dlouhomostecká 12 % → 10 %. Součet zdroje po změně: '+(sourceTotal*100).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %. Priority jsou souvislé a součty všech zdrojů i odběrů nepřekračují 100 %. Importuj nejprve nulovací CSV a potom změnový CSV.','success');
+  $('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · '+targetMonth+' · '+finals.length+' odběrných EAN / '+edcPairs.size+' vazeb.';
+  status('Kontrola úspěšná: '+finals.length+' odběrných EAN, '+edcPairs.size+' vazeb. Všechny dvojice přesně odpovídají vybranému modrému FINÁL přepočtu; priority jsou souvislé a součty všech '+sourceTotalCount+' zdrojů i všech odběrů nepřekračují 100 %. Importuj nejprve kompletní nulovací CSV a potom kompletní finální CSV.'+manualMessage,'success');
  }catch(e){status('Export zastaven: '+(e.message||String(e)),'error')}
- finally{b.disabled=false;b.textContent='GENEROVAT'}
+ finally{b.disabled=false;b.textContent='PŘIPRAVIT SESTAVU'}
 }
 function download(text,name){const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function init(){
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate');if(!s||!b)return;
- s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;zeroCsv='';changeCsv=''});
+ s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));if(r)$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+'.'});
  b.addEventListener('click',generate);
  $('edcExportDownloadZero').addEventListener('click',()=>{if(zeroCsv)download(zeroCsv,zeroName)});
- $('edcExportDownloadChange').addEventListener('click',()=>{if(changeCsv)download(changeCsv,changeName)});
+ $('edcExportDownloadChange').addEventListener('click',()=>{if(finalCsv)download(finalCsv,finalName)});
  if(typeof allocationRepositoryLoadPromise!=='undefined'&&allocationRepositoryLoadPromise)allocationRepositoryLoadPromise.then(renderReports).catch(e=>status('Historii přepočtů se nepodařilo načíst: '+e.message,'error'));else renderReports();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
