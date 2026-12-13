@@ -3,8 +3,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
-  "when": "13. 12. 2026 20:37:54",
-  "timestamp": "2026-12-13T19:37:54.086Z",
+  "when": "13. 12. 2026 20:38:04",
+  "timestamp": "2026-12-13T19:38:04.203Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
     {
@@ -91,7 +91,7 @@
       "title": "Fáze 1 — nulový sklad",
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
-      "timestamp": "2026-12-13T19:36:34.055Z"
+      "timestamp": "2026-12-13T19:37:22.022Z"
     },
     {
       "phase": 2,
@@ -102,14 +102,14 @@
         "sources": 10,
         "sourcePeriod": "2026-12"
       },
-      "timestamp": "2026-12-13T19:37:18.058Z"
+      "timestamp": "2026-12-13T19:37:44.971Z"
     }
   ],
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "ae9f2b65-0556-4259-9809-761b72f1808f",
-    "sourceFingerprint": "sha256-4809ed7f95e06358bb85c8d74d386c054953c861040352afe7b4ee894a882ee4",
+    "generationId": "76a79c72-5abb-4f01-96f3-f5e527262b65",
+    "sourceFingerprint": "sha256-708853e0969800cc551d8678b04d154366f35a9646ac1c373937ea820cf45215",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
     "phase": "priority-ready",
@@ -614,14 +614,14 @@
       },
       {
         "source": "859182400409087119",
-        "consumer": "859182400403274478",
-        "baseConsumption": 11.239999999999897,
+        "consumer": "859182400408264436",
+        "baseConsumption": 0,
         "originalPriority": 1
       },
       {
         "source": "859182400409087119",
-        "consumer": "859182400408264436",
-        "baseConsumption": 0,
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
         "originalPriority": 1
       },
       {
@@ -2061,19 +2061,6 @@
       },
       {
         "source": "859182400409087119",
-        "consumer": "859182400403274478",
-        "baseConsumption": 11.239999999999897,
-        "priority": 1,
-        "blackAdjusted": 11.24,
-        "blackManual": false,
-        "blackReplacementPrevious": 0,
-        "blueRaw": 7.933081544157927,
-        "blueAdjusted": 7.93,
-        "blueManual": false,
-        "blueReplacementPrevious": 0
-      },
-      {
-        "source": "859182400409087119",
         "consumer": "859182400408264436",
         "baseConsumption": 0,
         "priority": 1,
@@ -2082,6 +2069,19 @@
         "blackReplacementPrevious": 0,
         "blueRaw": 0,
         "blueAdjusted": 0,
+        "blueManual": false,
+        "blueReplacementPrevious": 0
+      },
+      {
+        "source": "859182400409087119",
+        "consumer": "859182400403274478",
+        "baseConsumption": 11.239999999999897,
+        "priority": 1,
+        "blackAdjusted": 11.24,
+        "blackManual": false,
+        "blackReplacementPrevious": 0,
+        "blueRaw": 7.933081544157927,
+        "blueAdjusted": 7.93,
         "blueManual": false,
         "blueReplacementPrevious": 0
       },
@@ -2938,7 +2938,7 @@
         "title": "Fáze 1 — nulový sklad",
         "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
         "details": {},
-        "timestamp": "2026-12-13T19:36:34.055Z"
+        "timestamp": "2026-12-13T19:37:22.022Z"
       },
       {
         "phase": 2,
@@ -2949,11 +2949,11 @@
           "sources": 10,
           "sourcePeriod": "2026-12"
         },
-        "timestamp": "2026-12-13T19:37:18.058Z"
+        "timestamp": "2026-12-13T19:37:44.971Z"
       }
     ],
-    "createdAt": "2026-12-13T19:37:18.068Z",
-    "updatedAt": "2026-12-13T19:37:54.064Z",
+    "createdAt": "2026-12-13T19:37:44.988Z",
+    "updatedAt": "2026-12-13T19:38:04.201Z",
     "priorityRate": 10
   }
 }
