@@ -1098,9 +1098,9 @@ footer.contact-footer{
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 75" aria-label="Historie dat, verze aplikace 75.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 76" aria-label="Historie dat, verze aplikace 75.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V75.<span id="pagesBuildHeader">…</span></span>
+                <span id="historyButtonLabel">Historie V76.<span id="pagesBuildHeader">…</span></span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -2021,11 +2021,12 @@ function renderHourlyYearGraph(){
  const label=x=>hourlyDrill.level==='month'?monthNames[+x.key]:hourlyDrill.level==='day'?x.key+'.':String(x.key).padStart(2,'0')+':00';
  const drill=x=>hourlyDrill.level==='month'?'data-drill="month" data-month="'+x.key+'"':hourlyDrill.level==='day'?'data-drill="day" data-day="'+x.key+'"':'';
  const variants=[
-  {name:'1. Březnový základ',desc:'Schválené vnoření: Celkem široké vzadu, Provoz FVE úzký vpředu.',widths:{all:1,sun:.7667,fve:.5333},shadow:.22,blur:1.6,stroke:1.35,round:1.5,gradient:false,spatial:false,gloss:false},
-  {name:'2. Jemnější vnoření',desc:'Vrstvy jsou blíž šířkou k sobě, zůstává stejná barevnost a pořadí.',widths:{all:1,sun:.86,fve:.72},shadow:.18,blur:1.4,stroke:1.25,round:2,gradient:true,spatial:false,gloss:false},
-  {name:'3. Výraznější vnoření',desc:'Větší rozdíly šířek zvýrazní tři samostatná časová okna.',widths:{all:1,sun:.67,fve:.40},shadow:.28,blur:2.2,stroke:1.5,round:1,gradient:false,spatial:false,gloss:false},
-  {name:'4. Čistý matný styl',desc:'Stejné březnové proporce, plošší vzhled a jemné obrysy.',widths:{all:1,sun:.7667,fve:.5333},shadow:.06,blur:.6,stroke:1.05,round:0,gradient:false,spatial:false,gloss:false},
-  {name:'5. Jemně prostorový',desc:'Březnové proporce s decentní boční a horní hranou do prostoru.',widths:{all:1,sun:.7667,fve:.5333},shadow:.34,blur:2.4,stroke:1.25,round:1.5,gradient:true,spatial:true,gloss:true}
+  {name:'1. Čistá elegance',desc:'Březnové vnoření s jemnými barevnými konturami a klidnými plochami.',widths:{all:1,sun:.7667,fve:.5333},shadow:.14,blur:1.5,stroke:1.15,round:3,opacity:{all:.24,sun:.92,fve:1},outline:'#FFFFFF',highlight:false},
+  {name:'2. Výrazné moderní vrstvy',desc:'Sytější prostřední a přední vrstva, jasně čitelné oddělení všech tří úrovní.',widths:{all:1,sun:.7667,fve:.5333},shadow:.20,blur:1.8,stroke:1.45,round:2,opacity:{all:.28,sun:1,fve:1},outline:'current',highlight:true},
+  {name:'3. Jemná kontura',desc:'Stejná moderní skladba s tenčími obrysy a větším důrazem na barevné plochy.',widths:{all:1,sun:.82,fve:.64},shadow:.10,blur:1.2,stroke:.85,round:4,opacity:{all:.20,sun:.88,fve:1},outline:'current',highlight:false},
+  {name:'4. Kontrastní vrstvení',desc:'Výraznější hranice vrstev a pevnější vnitřní plocha Provozu FVE.',widths:{all:1,sun:.72,fve:.48},shadow:.18,blur:1.6,stroke:1.65,round:1,opacity:{all:.18,sun:.96,fve:1},outline:'current',highlight:false},
+  {name:'5. Vyvážená moderní',desc:'Kompromis mezi čistou elegancí a výrazným vrstvením, bez efektových ozdob.',widths:{all:1,sun:.79,fve:.58},shadow:.16,blur:1.7,stroke:1.2,round:3,opacity:{all:.22,sun:.94,fve:1},outline:'current',highlight:true},
+  {name:'6. Volná interpretace',desc:'Současný editorial styl: lehká vnější plocha, barevně pevné vnitřní vrstvy a čisté měkké hrany.',widths:{all:1,sun:.76,fve:.54},shadow:.12,blur:2.1,stroke:1.05,round:5,opacity:{all:.16,sun:.82,fve:1},outline:'#FFFFFF',highlight:true}
  ];
  const makeSvg=(v,vi)=>{
   const id='hourlyShadow'+vi,gap=bins.length>1?Math.min(10,pw/(bins.length*5)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length),sideColors={production:'#14532D',consumption:'#854D0E',sharing:'#164E80'};
@@ -2034,10 +2035,9 @@ function renderHourlyYearGraph(){
   for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);z+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
   bins.forEach((bin,i)=>{const gx=left+i*(gw+gap),base=top+ph;
    keys.forEach((k,ki)=>{const cx=gx+ki*cw+cw/2,outer=Math.max(3,cw*.94);
-    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;const width=Math.max(2.5,outer*v.widths[m]),x=cx-width/2,y=yAt(val),barHeight=base-y,dash=m==='fve'?' stroke-dasharray="5 3"':'',fill=v.gradient?'url(#'+id+ki+m+')':palettes[k][m],strokeWidth=v.stroke+(m==='fve'?.25:0);
-     if(v.spatial){const d=3.5;z+='<path d="M'+(x+width)+' '+y+' L'+(x+width+d)+' '+(y-d)+' L'+(x+width+d)+' '+(base-d)+' L'+(x+width)+' '+base+' Z" fill="'+sideColors[k]+'" opacity=".62"/><path d="M'+x+' '+y+' L'+(x+d)+' '+(y-d)+' L'+(x+width+d)+' '+(y-d)+' L'+(x+width)+' '+y+' Z" fill="#FFFFFF" opacity=".38"/>'}
-     z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="'+v.round+'" fill="'+fill+'" stroke="#263238" stroke-width="'+strokeWidth+'"'+dash+' filter="url(#'+id+')" vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
-     if(v.gloss&&barHeight>8)z+='<line x1="'+(x+2)+'" y1="'+(y+2)+'" x2="'+(x+width-2)+'" y2="'+(y+2)+'" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="1.5" pointer-events="none"/>';
+    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;const width=Math.max(2.5,outer*v.widths[m]),x=cx-width/2,y=yAt(val),barHeight=base-y,dash=m==='fve'?' stroke-dasharray="5 3"':'',fill=palettes[k][m],strokeColor=v.outline==='#FFFFFF'?'#FFFFFF':colors[k],strokeWidth=v.stroke+(m==='fve'?.2:0),opacity=v.opacity[m];
+     z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="'+v.round+'" fill="'+fill+'" fill-opacity="'+opacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWidth+'"'+dash+' filter="url(#'+id+')" vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
+     if(v.highlight&&barHeight>12)z+='<line x1="'+(x+v.round+1)+'" y1="'+(y+3)+'" x2="'+(x+width-v.round-1)+'" y2="'+(y+3)+'" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="1" pointer-events="none"/>';
     });
    });
    const attrs=drill(bin);if(attrs)z+='<rect '+attrs+' x="'+gx+'" y="'+top+'" width="'+gw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"><title>'+label(bin)+' – otevřít detail</title></rect>';
@@ -3244,7 +3244,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </a>
     <button type="button" class="version-toggle" id="versionToggle" aria-expanded="false" aria-controls="versionPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M8 2h8"/></svg>
-      <span><strong>Verze aplikace</strong><small id="appBuildInfo">V75 | build …</small></span>
+      <span><strong>Verze aplikace</strong><small id="appBuildInfo">V76 | build …</small></span>
       <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <button type="button" class="footer-icon-btn" id="visitorCountPreview" title="Celkový počet zobrazení stránek" aria-label="Celkový počet zobrazení stránek">…</button>
