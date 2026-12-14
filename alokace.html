@@ -958,6 +958,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-mode{border:1px solid #cbd5cb;border-radius:6px;padding:8px 15px;background:#f7faf7;color:#355b36;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .hourly-mode.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}.hourly-mode:disabled{opacity:.55;cursor:not-allowed}
 .hourly-view-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #cbd5cb;border-radius:8px;background:#f1f5f1}.hourly-view-switch .hourly-mode{padding:6px 11px}.hourly-view-switch .hourly-mode.active{background:#315d3c;border-color:#315d3c}
+.hourly-year-graph.is-bar-view .hourly-year-controls button[data-hourly-mode],.hourly-year-graph.is-bar-view #hourlyComparePeriods{display:none}
 .hourly-help-modal{display:none;position:fixed;inset:0;z-index:7600;background:rgba(15,23,42,.58);align-items:center;justify-content:center;padding:18px}
 .hourly-help-modal.open{display:flex}
 .hourly-help-dialog{width:min(650px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.3);padding:22px}
@@ -2042,6 +2043,7 @@ function renderHourlyYearGraph(){
  if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true;prev.hidden=true;next.hidden=true}
  else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
  else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ds=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),di=ds.indexOf(hourlyDrill.day),ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),mi=ms.indexOf(hourlyDrill.month);prev.disabled=di>0?false:mi<=0;next.disabled=di>=0&&di<ds.length-1?false:mi<0||mi>=ms.length-1}
+ const graphPanel=host.closest('.hourly-year-graph');if(graphPanel)graphPanel.classList.toggle('is-bar-view',hourlyChartStyle==='bars');$('hourlySunSetting')?.classList.toggle('visible',hourlyChartStyle==='bars'||hourlyMode==='sun');
  const note=$('hourlyCompareNote');if(note)note.hidden=hourlyChartStyle!=='bars'&&!compare;
  $('hourlyYearStatus').textContent=(hourlyChartStyle==='bars'?'Sloupcové zobrazení · překrývané vrstvy celkem / solární okno / provoz FVE · ':compare?'Porovnání Vše / Slunce / FVE · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
@@ -2161,7 +2163,7 @@ function initHourlyYearGraph(){
  document.querySelectorAll('[data-hourly-mode]').forEach(button=>button.addEventListener('click',()=>{
   hourlyMode=button.dataset.hourlyMode;
   document.querySelectorAll('[data-hourly-mode]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
-  $('hourlySunSetting').classList.toggle('visible',hourlyMode==='sun');
+  $('hourlySunSetting').classList.toggle('visible',hourlyChartStyle==='bars'||hourlyMode==='sun');
   if(hourlyLoaded)renderHourlyYearGraph();
  }));
  $('hourlyComparePeriods')?.addEventListener('click',()=>{hourlyCompare=!hourlyCompare;const b=$('hourlyComparePeriods');b.classList.toggle('active',hourlyCompare);b.setAttribute('aria-pressed',String(hourlyCompare));if(hourlyLoaded)renderHourlyYearGraph()});
@@ -2181,7 +2183,7 @@ function initHourlyYearGraph(){
   else hourlyConsumerFilter=[];
   hourlyUpdateFilterUI();if(hourlyLoaded)renderHourlyYearGraph();
  });
- $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyMode==='sun'||hourlyCompare))renderHourlyYearGraph()});
+ $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyChartStyle==='bars'||hourlyMode==='sun'||hourlyCompare))renderHourlyYearGraph()});
  loadHourlyYearData().then(()=>{
   hourlyUpdateFilterUI();
   renderHourlyYearGraph();updateAllocationWindowPreview();window.ENERKOM_WORKSTATE_TRY_INIT?.();
