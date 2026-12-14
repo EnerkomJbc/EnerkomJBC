@@ -976,14 +976,26 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-metric-toggle.active{opacity:1;background:#e4eee4;border-color:#9caf9c;color:#304d34}
 .hourly-compare-button{border:1px solid #9caf9c;border-radius:6px;padding:8px 13px;background:#fff;color:#355b36;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .hourly-compare-button.active{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
-.hourly-filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 4px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8}
-.hourly-filter-bar select[multiple]{min-width:240px;min-height:100px;padding:5px;border:1px solid #cbd5cb;border-radius:5px;background:#fff;color:#334155;font:inherit;font-weight:400}
-.hourly-filter-bar small{align-self:center;color:#718071;font-size:11px}
+.hourly-filter-bar{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 4px;padding:8px 10px;border:1px solid #e1e9e1;border-radius:7px;background:#f8fbf8}
+.hourly-filter{position:relative;min-width:220px;max-width:min(360px,100%)}
+.hourly-filter>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;padding:9px 11px;border:1px solid #cbd5cb;border-radius:6px;background:#fff;color:#355b36;font-size:13px;font-weight:600;cursor:pointer}
+.hourly-filter>summary::-webkit-details-marker{display:none}
+.hourly-filter>summary:after{content:'⌄';font-size:16px;color:#718071}
+.hourly-filter[open]>summary{border-color:#86a789;border-radius:6px 6px 0 0;background:#f4f8f4}
+.hourly-filter-summary{margin-left:auto;color:#64748b;font-size:12px;font-weight:500;white-space:nowrap}
+.hourly-filter-popover{position:absolute;top:100%;left:0;right:0;z-index:30;max-height:300px;overflow:auto;padding:8px;border:1px solid #9caf9c;border-top:0;border-radius:0 0 7px 7px;background:#fff;box-shadow:0 8px 18px #00000018}
+.hourly-filter-actions{display:flex;justify-content:flex-end;margin-bottom:6px}
+.hourly-filter-actions button{border:0;background:transparent;color:#386b40;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:4px 6px}
+.hourly-filter-options{display:grid;gap:2px}
+.hourly-filter-options label{display:flex;align-items:flex-start;gap:8px;padding:6px 7px;border-radius:4px;color:#405344;font-size:12px;font-weight:400;cursor:pointer}
+.hourly-filter-options label:hover{background:#f0f6f0}
+.hourly-filter-options input{margin:2px 0 0;accent-color:#5b7f5c}
+.hourly-filter-empty{padding:9px;color:#718071;font-size:12px}
+@media(max-width:600px){.hourly-filter{min-width:min(100%,260px);flex:1 1 100%}.hourly-filter-popover{max-height:260px}}
 .hourly-period-nav{border:1px solid #cbd5cb;border-radius:6px;padding:6px 12px;background:#f7faf7;color:#355b36;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .hourly-period-nav:disabled{opacity:.3;cursor:default}
 .hourly-drill-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hourly-filter-bar label{display:flex;align-items:center;gap:7px;color:#425344;font-size:12px;font-weight:600}
-.hourly-filter-bar select{max-width:min(310px,65vw);padding:7px 9px;border:1px solid #cbd5cb;border-radius:5px;background:#fff;color:#334155;font:inherit;font-weight:400}
+
 .hourly-year-legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
 .hourly-drill-head{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:#425344;font-size:13px}
 .hourly-drill-head button{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 10px;color:#355b36;cursor:pointer}
@@ -1077,9 +1089,9 @@ footer.contact-footer{
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 73" aria-label="Historie dat, verze aplikace 73.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 74" aria-label="Historie dat, verze aplikace 74.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V73.<span id="pagesBuildHeader">…</span></span>
+                <span id="historyButtonLabel">Historie V74.<span id="pagesBuildHeader">…</span></span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -1112,7 +1124,7 @@ footer.contact-footer{
         </div>
     </header>
 
-<script src="shared-layout.js?v=73-shared-layout-recovery-20261213-1"></script>
+<script src="shared-layout.js?v=74-hourly-graph-fix-20261214-1"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -1144,7 +1156,16 @@ footer.contact-footer{
  <button type="button" class="hourly-metric-toggle active" data-metric="sharing" aria-pressed="true"><i class="hourly-legend-sharing"></i>Sdílení</button>
  <button type="button" class="hourly-metric-toggle active" data-metric="consumption" aria-pressed="true"><i class="hourly-legend-consumption"></i>Evidovaná spotřeba</button>
  </div>
- <div class="hourly-filter-bar"><label>Výrobní zdroje <select id="hourlySourceFilter" multiple size="4" aria-label="Výběr výrobních zdrojů"></select></label><label>Odběrná místa <select id="hourlyConsumerFilter" multiple size="4" aria-label="Výběr odběrných míst"></select></label><small>Více položek vybereš pomocí Ctrl nebo Shift. Prázdný výběr znamená všechny.</small></div>
+ <div class="hourly-filter-bar" id="hourlyFilterBar">
+  <details class="hourly-filter" id="hourlySourceFilterPanel">
+   <summary><span>Výrobní zdroje</span><span class="hourly-filter-summary" id="hourlySourceFilterSummary">Všechny</span></summary>
+   <div class="hourly-filter-popover"><div class="hourly-filter-actions"><button type="button" data-hourly-clear="source">Vybrat všechny</button></div><div class="hourly-filter-options" id="hourlySourceFilterOptions"></div></div>
+  </details>
+  <details class="hourly-filter" id="hourlyConsumerFilterPanel">
+   <summary><span>Odběrná místa</span><span class="hourly-filter-summary" id="hourlyConsumerFilterSummary">Všechna</span></summary>
+   <div class="hourly-filter-popover"><div class="hourly-filter-actions"><button type="button" data-hourly-clear="consumer">Vybrat všechna</button></div><div class="hourly-filter-options" id="hourlyConsumerFilterOptions"></div></div>
+  </details>
+ </div>
  <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Měsíční přehled</strong><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
@@ -1861,6 +1882,7 @@ async function loadHourlyYearData(){
    sourceOut.forEach(h=>{const id=h.match(/^OUT-(\d{18})-D$/i)[1];if(!hourlySourceIds.includes(id))hourlySourceIds.push(id)});
    consumerIn.forEach(h=>{const id=h.match(/^IN-(\d{18})-O$/i)[1];if(!hourlyConsumerIds.includes(id))hourlyConsumerIds.push(id)});
    const pairs=sHeaders.filter(h=>/^\d{18}-\d{18}$/i.test(h));
+   pairs.forEach(col=>{const [sourceId,consumerId]=col.split('-');if(!hourlyConsumerSourceMap[consumerId])hourlyConsumerSourceMap[consumerId]=[];if(!hourlyConsumerSourceMap[consumerId].includes(sourceId))hourlyConsumerSourceMap[consumerId].push(sourceId)});
    if(!sourceOut.length||!consumerIn.length||!pairs.length)throw Error('V souboru '+mm+'/2026 chybí výrobní, odběrové nebo sdílecí sloupce.');
    const shareMap=new Map();
    share.forEach(r=>{const key=String(r.Datum||'')+'|'+String(r.Hodina??'');const byPair={};pairs.forEach(col=>byPair[col]=hourlyNum(r[col]));shareMap.set(key,byPair)});
@@ -1898,8 +1920,26 @@ function hourlyMonthlyTotals(mode,variation){
  return monthly;
 }
 let hourlyDrill={level:'month',month:null,day:null};
-let hourlyCompare=false,hourlySourceFilter=[],hourlyConsumerFilter=[],hourlySourceIds=[],hourlyConsumerIds=[],hourlySourceNames={},hourlyConsumerNames={};
+let hourlyCompare=false,hourlySourceFilter=[],hourlyConsumerFilter=[],hourlySourceIds=[],hourlyConsumerIds=[],hourlySourceNames={},hourlyConsumerNames={},hourlyConsumerSourceMap={};
 let hourlyMetricVisible={production:true,sharing:true,consumption:true};
+function hourlyEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function hourlyEligibleConsumerIds(){
+ if(!hourlySourceFilter.length)return hourlyConsumerIds.slice();
+ return hourlyConsumerIds.filter(id=>(hourlyConsumerSourceMap[id]||[]).some(sourceId=>hourlySourceFilter.includes(sourceId)));
+}
+function hourlyUpdateFilterUI(){
+ const sourceOptions=$('hourlySourceFilterOptions'),consumerOptions=$('hourlyConsumerFilterOptions');
+ if(!sourceOptions||!consumerOptions)return;
+ const sourceIds=hourlySourceIds.slice().sort((x,y)=>(hourlySourceNames[x]||x).localeCompare(hourlySourceNames[y]||y,'cs'));
+ const consumerIds=hourlyEligibleConsumerIds().sort((x,y)=>(hourlyConsumerNames[x]||x).localeCompare(hourlyConsumerNames[y]||y,'cs'));
+ const validConsumers=new Set(consumerIds);
+ hourlyConsumerFilter=hourlyConsumerFilter.filter(id=>validConsumers.has(id));
+ sourceOptions.innerHTML=sourceIds.map(id=>'<label><input type="checkbox" data-hourly-filter="source" value="'+hourlyEsc(id)+'" '+(hourlySourceFilter.includes(id)?'checked':'')+'><span>'+hourlyEsc(hourlySourceNames[id]||'Neznámý zdroj')+'</span></label>').join('');
+ consumerOptions.innerHTML=consumerIds.length?consumerIds.map(id=>'<label><input type="checkbox" data-hourly-filter="consumer" value="'+hourlyEsc(id)+'" '+(hourlyConsumerFilter.includes(id)?'checked':'')+'><span>'+hourlyEsc(hourlyConsumerNames[id]||'Neznámé odběrné místo')+'</span></label>').join(''):'<div class="hourly-filter-empty">Pro vybrané výrobní zdroje nejsou v EDC evidována propojená odběrná místa.</div>';
+ const sourceSummary=$('hourlySourceFilterSummary'),consumerSummary=$('hourlyConsumerFilterSummary');
+ if(sourceSummary)sourceSummary.textContent=hourlySourceFilter.length?hourlySourceFilter.length+' vybráno':'Všechny';
+ if(consumerSummary)consumerSummary.textContent=hourlyConsumerFilter.length?hourlyConsumerFilter.length+' vybráno':'Všechna';
+}
 function hourlyActiveSourceIds(row,sourceIds){
  return sourceIds.filter(id=>(row.productionBySource[id]||0)>=0.08);
 }
@@ -1918,6 +1958,29 @@ function hourlyRowsFor(mode,variation){
   (hourlyDrill.level!=='hour'||r.parts.d===hourlyDrill.day));
 }
 function hourlyShiftPeriod(direction){const months=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b);if(hourlyDrill.level==='day'){const i=months.indexOf(hourlyDrill.month),m=months[i+direction];if(m){hourlyDrill={level:'day',month:m,day:null};renderHourlyYearGraph()}return}if(hourlyDrill.level==='hour'){const days=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),i=days.indexOf(hourlyDrill.day),d=days[i+direction];if(d){hourlyDrill={level:'hour',month:hourlyDrill.month,day:d};renderHourlyYearGraph();return}const mi=months.indexOf(hourlyDrill.month),m=months[mi+direction];if(m){const ds=[...new Set(hourlyRows.filter(r=>r.month===m).map(r=>r.parts.d))].sort((a,b)=>a-b);if(ds.length){hourlyDrill={level:'hour',month:m,day:direction>0?ds[0]:ds[ds.length-1]};renderHourlyYearGraph()}}}}
+function hourlyDailySourceStats(sourceIds){
+ const daily=new Map();
+ hourlyRows.forEach(row=>{
+  const day=[row.parts.y,row.parts.m,row.parts.d].join('-');
+  if(!daily.has(day))daily.set(day,{});
+  const stats=daily.get(day);
+  sourceIds.forEach(id=>{
+   const value=row.productionBySource[id]||0;if(value<0.08)return;
+   if(!stats[id])stats[id]={first:row.hour,last:row.hour,activeHours:0,production:0};
+   const item=stats[id];item.first=Math.min(item.first,row.hour);item.last=Math.max(item.last,row.hour);item.activeHours++;item.production+=value;
+  });
+ });
+ return daily;
+}
+function hourlyAssignedSourceForConsumer(row,activeSources,consumerId,dailyStats){
+ const relations=hourlyConsumerSourceMap[consumerId]||[];
+ const day=[row.parts.y,row.parts.m,row.parts.d].join('-'),stats=dailyStats.get(day)||{};
+ return activeSources.filter(id=>relations.includes(id)).sort((a,b)=>{
+  const x=stats[a]||{first:0,last:0,activeHours:0,production:0},y=stats[b]||{first:0,last:0,activeHours:0,production:0};
+  const spanX=x.last-x.first+1,spanY=y.last-y.first+1;
+  return spanY-spanX||y.activeHours-x.activeHours||y.production-x.production||a.localeCompare(b);
+ })[0]||null;
+}
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
@@ -1930,22 +1993,29 @@ function renderHourlyYearGraph(){
  const colors={production:'#5b7f5c',sharing:'#7b9fca',consumption:'#e2a24d'};
  if(!keys.length){host.innerHTML='<div class="hourly-year-loading">Zapni alespoň jednu veličinu v legendě.</div>';return}
  const binsMap=new Map();
+ const selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds;
+ const selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyEligibleConsumerIds();
+ const dailySourceStats=hourlyDailySourceStats(selectedSources);
  hourlyRows.forEach(row=>{
   if(hourlyDrill.level!=='month'&&row.month!==hourlyDrill.month)return;
   if(hourlyDrill.level==='hour'&&row.parts.d!==hourlyDrill.day)return;
   const key=hourlyDrill.level==='month'?String(row.month):hourlyDrill.level==='day'?String(row.parts.d):String(row.hour);
-  if(!binsMap.has(key))binsMap.set(key,{key,label:key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}});
+  if(!binsMap.has(key))binsMap.set(key,{key,label:key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0,consumptionBySource:{}}}});
   const bin=binsMap.get(key);
-  const selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds;
-  const selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyConsumerIds;
   const production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0);
   const consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
   let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
   ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=production;bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
   const activeSources=hourlyActiveSourceIds(row,selectedSources);
+  if(activeSources.length){
+   bin.sets.fve.consumption+=consumption;
+   selectedConsumers.forEach(consumerId=>{
+    const assignedSource=hourlyAssignedSourceForConsumer(row,activeSources,consumerId,dailySourceStats);
+    if(assignedSource)bin.sets.fve.consumptionBySource[assignedSource]=(bin.sets.fve.consumptionBySource[assignedSource]||0)+(row.consumptionByConsumer[consumerId]||0);
+   });
+  }
   activeSources.forEach(sourceId=>{
    bin.sets.fve.production+=(row.productionBySource[sourceId]||0);
-   bin.sets.fve.consumption+=consumption;
    Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===sourceId&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val});
   });
  });
@@ -2098,12 +2168,24 @@ function initHourlyYearGraph(){
   if(hourlyLoaded)renderHourlyYearGraph();
  }));
  $('hourlyComparePeriods')?.addEventListener('click',()=>{hourlyCompare=!hourlyCompare;const b=$('hourlyComparePeriods');b.classList.toggle('active',hourlyCompare);b.setAttribute('aria-pressed',String(hourlyCompare));if(hourlyLoaded)renderHourlyYearGraph()});
- $('hourlySourceFilter')?.addEventListener('change',e=>{hourlySourceFilter=[...e.target.selectedOptions].map(o=>o.value);if(hourlyLoaded)renderHourlyYearGraph()});
- $('hourlyConsumerFilter')?.addEventListener('change',e=>{hourlyConsumerFilter=[...e.target.selectedOptions].map(o=>o.value);if(hourlyLoaded)renderHourlyYearGraph()});
+ $('hourlyFilterBar')?.addEventListener('change',e=>{
+  const input=e.target.closest('input[data-hourly-filter]');if(!input)return;
+  const type=input.dataset.hourlyFilter,id=input.value;
+  const selected=type==='source'?hourlySourceFilter:hourlyConsumerFilter;
+  if(input.checked){if(!selected.includes(id))selected.push(id)}else{const i=selected.indexOf(id);if(i>=0)selected.splice(i,1)}
+  if(type==='source')hourlyUpdateFilterUI();
+  if(hourlyLoaded)renderHourlyYearGraph();
+ });
+ $('hourlyFilterBar')?.addEventListener('click',e=>{
+  const clear=e.target.closest('button[data-hourly-clear]');if(!clear)return;
+  e.preventDefault();const type=clear.dataset.hourlyClear;
+  if(type==='source')hourlySourceFilter=[];
+  else hourlyConsumerFilter=[];
+  hourlyUpdateFilterUI();if(hourlyLoaded)renderHourlyYearGraph();
+ });
  $('hourlySunVariation')?.addEventListener('change',()=>{const input=$('hourlySunVariation');let v=Number(input.value);if(!Number.isFinite(v)||v<0)v=0;v=Math.round(v*2)/2;input.value=String(v);if(hourlyLoaded&&(hourlyMode==='sun'||hourlyCompare))renderHourlyYearGraph()});
  loadHourlyYearData().then(()=>{
-  $('hourlySourceFilter').innerHTML=hourlySourceIds.sort((a,b)=>(hourlySourceNames[a]||a).localeCompare(hourlySourceNames[b]||b,'cs')).map(id=>'<option value="'+id+'">'+(hourlySourceNames[id]||'Neznámý zdroj')+'</option>').join('');
-  $('hourlyConsumerFilter').innerHTML=hourlyConsumerIds.sort((a,b)=>(hourlyConsumerNames[a]||a).localeCompare(hourlyConsumerNames[b]||b,'cs')).map(id=>'<option value="'+id+'">'+(hourlyConsumerNames[id]||'Neznámé odběrné místo')+'</option>').join('');
+  hourlyUpdateFilterUI();
   renderHourlyYearGraph();updateAllocationWindowPreview();window.ENERKOM_WORKSTATE_TRY_INIT?.();
  }).catch(error=>{
   $('hourlyYearChart').innerHTML='<div class="hourly-year-loading">Hodinová data se nepodařilo načíst.</div>';
@@ -3143,7 +3225,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </a>
     <button type="button" class="version-toggle" id="versionToggle" aria-expanded="false" aria-controls="versionPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M8 2h8"/></svg>
-      <span><strong>Verze aplikace</strong><small id="appBuildInfo">V73 | build …</small></span>
+      <span><strong>Verze aplikace</strong><small id="appBuildInfo">V74 | build …</small></span>
       <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <button type="button" class="footer-icon-btn" id="visitorCountPreview" title="Celkový počet zobrazení stránek" aria-label="Celkový počet zobrazení stránek">…</button>
@@ -3221,7 +3303,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <p><strong>Účel:</strong> pracovní předání pro další pokračování vývoje. Není to archiv všech historických Buildů. Obsahuje pouze aktuálně platný technický stav a poslední změny; při dalším Buildu se přepíše a zastaralé informace se odstraní.</p>
         <h4>Aktuální stav projektu</h4>
         <ul>
-          <li>Hlavní verze aplikace: <strong>73</strong>; ALOKACE používá algoritmus <strong>OPT-2.06</strong>. Poslední potvrzený úspěšný GitHub Pages build před tímto nasazením: <strong>948</strong>.</li>
+          <li>Hlavní verze aplikace: <strong>74</strong>; ALOKACE používá algoritmus <strong>OPT-2.06</strong>. Poslední potvrzený úspěšný GitHub Pages build před tímto nasazením: <strong>1093</strong>.</li>
           <li>Historie dokončených přepočtů v <strong>ALOKACE/historie.json</strong> uchovává pouze tři nejnovější výsledky. Při každém novém úspěšném uložení se přidá nový výsledek a starší než třetí se odstraní.</li>
           <li>Globální čítač exportů je oddělen v <strong>GPT-data/report-counter.json</strong>. Poslední přidělené číslo je <strong>022</strong>; další úspěšně uložený přepočet naváže číslem <strong>023</strong>. Omezení historie čítač nemaže ani neresetuje.</li>
           <li>Export EDC nadále připravuje úplnou sestavu celé skupiny z vybraného přepočtu. Vytváří nulovací CSV a navazující finální CSV; pořadí importu zůstává nulovací → finální.</li>
@@ -3230,17 +3312,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </ul>
         <h4>Poslední změny tohoto nasazení</h4>
         <ul>
-          <li>Centrální historie byla zkrácena z 25 záznamů na poslední tři dokončené přepočty: reporty <strong>022</strong>, <strong>020</strong> a <strong>019</strong>.</li>
-          <li>Nové přepočty budou automaticky ukládat nejvýše tři záznamy. Samostatný globální čítač reportů zůstává zachován.</li>
+          <li>V grafu Provoz FVE se spotřeba každého vybraného odběru započítá pouze jednou za hodinu, bez násobení počtem současně aktivních FVE.</li>
+          <li>Výběr výrobních zdrojů a odběrných míst je nově v rozbalovacích seznamech s klikacími volbami. Výběr odběrů se při omezení na konkrétní FVE filtruje podle skutečných EDC vazeb.</li>
           <li>Opravena chyba syntaxe v <strong>shared-layout.js</strong>, kvůli které se nespouštělo vykreslení společné hlavičky a patičky. Odkaz na společný skript byl na hlavní stránce i ALOKACI aktualizován kvůli vyřazení staré cache.</li>
-          <li>Hlavní verze aplikace zůstává <strong>73</strong>; algoritmus OPT-2.06 se nemění. Změněné soubory: <strong>alokace.html</strong>, <strong>ALOKACE/historie.json</strong>, <strong>index.html</strong> a <strong>shared-layout.js</strong>.</li>
+          <li>Hlavní verze aplikace je <strong>74</strong>; algoritmus OPT-2.06 se nemění. Opraveno dvojí započítání spotřeby v režimu Provoz FVE a zjednodušen výběr zdrojů a odběrů. Změněné soubory: <strong>alokace.html</strong>, <strong>index.html</strong> a <strong>shared-layout.js</strong>.</li>
         </ul>
         <h4>Pravidlo pro další práci</h4>
         <p>Na začátku každého nového rozhovoru nejprve ověř aktuální číslo verze a úspěšný Build, otevři tento pracovní záznam a načti aktuální související soubory z GitHubu. Samotný commit není potvrzené nasazení; ověř skutečný výsledek GitHub Pages.</p>
       </div>
     </section>
     <ol class="version-history">
-      <li><div class="version-meta"><span class="version-number">Verze 73</span><small class="version-build-range" id="version73BuildRange">Build 942-…</small></div><span class="version-description">ALOKACE: Export EDC připravuje kompletní sestavu skupiny ENERKOM pro cílové období vybraného přepočtu. Rekonstruuje se úplný stav z exportu odběrných EAN a následných měsíčních změn. Změnové sestavy mění pouze uvedené vazby EANd, ostatní vazby stejného odběru zůstávají zachovány; změna účinná až během cílového měsíce export zastaví. Procenta se nepřepisují ručně a přebírají se výhradně z modrých FINÁL hodnot vybraného přepočtu, které musí přesně odpovídat sestavě. Výstup tvoří dvě úplná CSV ve formátu EDC Editovat: nulovací soubor s klíčem 0,0001 pro všechny vazby a finální soubor s novými alokačními klíči. Kontrolují se duplicity, priority 1–5, úplnost vazeb a součty do 100 %.  Algoritmus zůstává OPT-2.06; hlavní verze aplikace zůstává 73. Historie přepočtů uchovává pouze poslední tři výsledky; samostatný globální čítač reportů zůstává zachován a číslování navazuje bez resetu. Opravena společná hlavička a patička ALOKACE.</span></li>
+      <li><div class="version-meta"><span class="version-number">Verze 74</span><small class="version-build-range" id="version74BuildRange">Build 1094-…</small></div><span class="version-description">ALOKACE – oprava grafu „Provoz FVE“: spotřeba vybraných odběrných míst se započítá pouze jednou za hodinu, i když současně vyrábí více FVE. Výběr zdrojů a odběrů nahrazen kompaktními rozbalovacími seznamy s klikacími zaškrtávacími volbami bez Ctrl/Shift; při výběru zdroje se nabídka odběrů omezí na odběry s evidovanou vazbou v EDC. Při vnitřním rozpadu spotřeby na FVE se odběr přiřadí právě jedné aktivní výrobně s EDC vazbou: rozhoduje nejdelší denní výrobní okno, poté počet aktivních hodin, denní výroba a nakonec EAN. Odběry bez aktivní vazby zůstávají v celkovém součtu spotřeby, pouze se nepřiřadí konkrétní FVE. Algoritmus OPT-2.06 beze změny.</span></li>
+      <li><div class="version-meta"><span class="version-number">Verze 73</span><small class="version-build-range" id="version73BuildRange">Build 942-1093</small></div><span class="version-description">ALOKACE: Export EDC připravuje kompletní sestavu skupiny ENERKOM pro cílové období vybraného přepočtu. Rekonstruuje se úplný stav z exportu odběrných EAN a následných měsíčních změn. Změnové sestavy mění pouze uvedené vazby EANd, ostatní vazby stejného odběru zůstávají zachovány; změna účinná až během cílového měsíce export zastaví. Procenta se nepřepisují ručně a přebírají se výhradně z modrých FINÁL hodnot vybraného přepočtu, které musí přesně odpovídat sestavě. Výstup tvoří dvě úplná CSV ve formátu EDC Editovat: nulovací soubor s klíčem 0,0001 pro všechny vazby a finální soubor s novými alokačními klíči. Kontrolují se duplicity, priority 1–5, úplnost vazeb a součty do 100 %.  Algoritmus zůstává OPT-2.06; hlavní verze aplikace zůstává 73. Historie přepočtů uchovává pouze poslední tři výsledky; samostatný globální čítač reportů zůstává zachován a číslování navazuje bez resetu. Opravena společná hlavička a patička ALOKACE.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 72</span><small class="version-build-range" id="version72BuildRange">Build 917-941</small></div><span class="version-description">ALOKACE: OPT-2.06 – ruční korekce vstupní spotřeby se vyhodnocuje samostatně pro každou vazbu výrobna EANd → odběr EANo. Jeden odběr tak může mít pro každý zdroj jinou vstupní hodnotu; rozdílné poměry korekce již nejsou chybou a nezastaví přepočet. Černá a modrá varianta používají vlastní vstupní hodnoty vazeb. Odstraněno blokování přepočtu podle časového okna; spuštění vychází z načtené tabulky vazeb.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 71</span><small class="version-build-range" id="version71BuildRange">Build 808-913</small></div><span class="version-description">ALOKACE: historie pracovního skladu; pořadí náhrad přežívá obnovení stránky. RESET zastaví výpočet a čekající zápisy a obnoví původní vstupní spotřebu a priority všech odběrů; odstraní ruční i modré korekce. Přepočet zobrazuje přípravné okno ihned, čeká na připravený a uložený pracovní sklad a při chybě uvolní tlačítko s vysvětlením. OPT přebírá černé a modré aproximace z aktuální tabulky.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 70</span><small class="version-build-range" id="version70BuildRange">Build …</small></div><span class="version-description">ALOKACE – kontrola priorit podle EDC SESTAVY. EDC je jediným rozhodujícím zdrojem napojení odběrů, pořadí zdrojů, priorit 1–5 a nastavených alokačních klíčů. MARFY doplňuje názvy a skutečné statistiky, ale nikdy nenahrazuje chybějící EDC vazby. Každý odběr má nejvýše pět zdrojů a priority tvoří souvislou řadu od 1. Změna priority přeřadí ostatní zdroje pouze v daném odběru; změněná pole jsou zeleně zvýrazněna. Kliknutí na odběr otevře přehled jeho zdrojů, priorit a alokací. Algoritmus OPT-2.05 zůstává samostatný.</span></li>
