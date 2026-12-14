@@ -1180,7 +1180,7 @@ footer.contact-footer{
  <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Měsíční přehled</strong><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
- <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Sloupce se kreslí přes sebe, nesčítají se: tmavší odstín = celek, světlejší = solární okno, nejsvětlejší = provoz FVE. Všechny mají tmavý okraj; provoz FVE má čárkovaný okraj.</div>
+ <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Vnořené vrstvy se kreslí od největší po nejmenší: Celkem je nejširší a nejsvětlejší vzadu, Solární okno je uprostřed a Provoz FVE je nejužší, nejtmavší a vpředu. Čárkovaný okraj má pouze Provoz FVE. Šířka je jen vizuální rozlišení; výška sloupce odpovídá hodnotě v kWh.</div>
  <div class="hourly-year-status" id="hourlyYearStatus" aria-live="polite">Načítám hodinové soubory za rok 2026.</div>
 </div>
 <div class="hourly-help-modal" id="hourlyHelpModal" role="presentation" aria-hidden="true">
@@ -1998,7 +1998,11 @@ function renderHourlyYearGraph(){
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0),modes=hourlyCompare?['all','sun','fve']:[hourlyMode];
  const names={all:'Celkem',sun:'Solární okno',fve:'Provoz FVE'},monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
  const keys=['production','consumption','sharing'].filter(k=>hourlyMetricVisible[k]),labels={production:'Výroba zdrojů',consumption:'Evidovaná spotřeba',sharing:'Sdílení'};
- const palettes={production:{all:'#28683b',sun:'#70a879',fve:'#c5dfca'},consumption:{all:'#c66b16',sun:'#e9a45b',fve:'#f7d8b5'},sharing:{all:'#245eaa',sun:'#6d9bd3',fve:'#c3d8f1'}},colors={production:'#56865b',consumption:'#d97706',sharing:'#2874bd'};
+ const palettes={
+  production:{all:'#CDEBD9',sun:'#65B98B',fve:'#176C43'},
+  consumption:{all:'#F8E2C2',sun:'#EAB56F',fve:'#A65D0C'},
+  sharing:{all:'#D2E5F5',sun:'#83B4DE',fve:'#205F99'}
+ },colors={production:'#269B63',consumption:'#E69A36',sharing:'#438BCB'};
  if(!keys.length){host.innerHTML='<div class="hourly-year-loading">Zapni alespoň jednu veličinu v legendě.</div>';return}
  const binsMap=new Map(),selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds,selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyEligibleConsumerIds();
  hourlyRows.forEach(row=>{
@@ -2017,22 +2021,23 @@ function renderHourlyYearGraph(){
  const label=x=>hourlyDrill.level==='month'?monthNames[+x.key]:hourlyDrill.level==='day'?x.key+'.':String(x.key).padStart(2,'0')+':00';
  const drill=x=>hourlyDrill.level==='month'?'data-drill="month" data-month="'+x.key+'"':hourlyDrill.level==='day'?'data-drill="day" data-day="'+x.key+'"':'';
  const variants=[
-  {name:'1. Vrstvený stín',desc:'Jemný stín pod každou vrstvou.',dy:3,blur:2.1,opacity:.94,stroke:2.1,round:2},
-  {name:'2. Technické vrstvy',desc:'Výrazné tmavé obrysy a přesné vnoření.',dy:2,blur:1.3,opacity:.98,stroke:2.8,round:0},
-  {name:'3. Plastický reliéf',desc:'Silnější prostorový stín a světelná hrana.',dy:5,blur:3.2,opacity:.88,stroke:1.8,round:3},
-  {name:'4. Skleněné vrstvy',desc:'Jemný lesk a měkčí stínování.',dy:3,blur:3.5,opacity:.78,stroke:1.7,round:3},
-  {name:'5. Minimalistický obrys',desc:'Lehčí výplně, čisté obrysy a stín.',dy:2,blur:2.5,opacity:.82,stroke:2.2,round:1}
+  {name:'1. Březnový základ',desc:'Schválené vnoření: Celkem široké vzadu, Provoz FVE úzký vpředu.',widths:{all:1,sun:.7667,fve:.5333},shadow:.22,blur:1.6,stroke:1.35,round:1.5,gradient:false,spatial:false,gloss:false},
+  {name:'2. Jemnější vnoření',desc:'Vrstvy jsou blíž šířkou k sobě, zůstává stejná barevnost a pořadí.',widths:{all:1,sun:.86,fve:.72},shadow:.18,blur:1.4,stroke:1.25,round:2,gradient:true,spatial:false,gloss:false},
+  {name:'3. Výraznější vnoření',desc:'Větší rozdíly šířek zvýrazní tři samostatná časová okna.',widths:{all:1,sun:.67,fve:.40},shadow:.28,blur:2.2,stroke:1.5,round:1,gradient:false,spatial:false,gloss:false},
+  {name:'4. Čistý matný styl',desc:'Stejné březnové proporce, plošší vzhled a jemné obrysy.',widths:{all:1,sun:.7667,fve:.5333},shadow:.06,blur:.6,stroke:1.05,round:0,gradient:false,spatial:false,gloss:false},
+  {name:'5. Jemně prostorový',desc:'Březnové proporce s decentní boční a horní hranou do prostoru.',widths:{all:1,sun:.7667,fve:.5333},shadow:.34,blur:2.4,stroke:1.25,round:1.5,gradient:true,spatial:true,gloss:true}
  ];
  const makeSvg=(v,vi)=>{
-  const id='hourlyShadow'+vi,gap=bins.length>1?Math.min(10,pw/(bins.length*5)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length);
-  let z='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="'+v.name+' – vnořené vrstvy celkem, solární okno a provoz FVE"><defs><filter id="'+id+'" x="-45%" y="-25%" width="190%" height="175%"><feDropShadow dx="'+(vi===2?3:1)+'" dy="'+v.dy+'" stdDeviation="'+v.blur+'" flood-color="#17251b" flood-opacity=".32"/></filter>';
-  keys.forEach((k,i)=>['all','sun','fve'].forEach(m=>{z+='<linearGradient id="'+id+i+m+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="'+(vi===3?'.68':'0')+'"/><stop offset="38%" stop-color="'+palettes[k][m]+'"/><stop offset="100%" stop-color="'+palettes[k][m]+'"/></linearGradient>'}));z+='</defs>';
+  const id='hourlyShadow'+vi,gap=bins.length>1?Math.min(10,pw/(bins.length*5)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length),sideColors={production:'#14532D',consumption:'#854D0E',sharing:'#164E80'};
+  let z='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="'+v.name+' – vnořené vrstvy Celkem, Solární okno a Provoz FVE"><defs><filter id="'+id+'" x="-45%" y="-25%" width="190%" height="175%"><feDropShadow dx="'+(v.spatial?2:1)+'" dy="'+(v.spatial?3:1.4)+'" stdDeviation="'+v.blur+'" flood-color="#17251b" flood-opacity="'+v.shadow+'"/></filter>';
+  keys.forEach((k,i)=>['all','sun','fve'].forEach(m=>{z+='<linearGradient id="'+id+i+m+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+(v.gradient?'#FFFFFF':palettes[k][m])+'" stop-opacity="'+(v.gradient?'.30':'0')+'"/><stop offset="35%" stop-color="'+palettes[k][m]+'"/><stop offset="100%" stop-color="'+palettes[k][m]+'"/></linearGradient>'}));z+='</defs>';
   for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);z+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
   bins.forEach((bin,i)=>{const gx=left+i*(gw+gap),base=top+ph;
-   keys.forEach((k,ki)=>{const cx=gx+ki*cw+cw/2,outer=Math.max(3,cw),width={all:outer,sun:outer*.76,fve:outer*.55};
-    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;const y=yAt(val),dash=m==='fve'?' stroke-dasharray="5 3"':'';
-     z+='<rect x="'+(cx-width[m]/2).toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width[m].toFixed(2)+'" height="'+(base-y).toFixed(2)+'" rx="'+v.round+'" fill="url(#'+id+ki+m+')" fill-opacity="'+v.opacity+'" stroke="#263238" stroke-width="'+(v.stroke+(m==='all'?.3:0))+'"'+dash+' filter="url(#'+id+')" vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
-     if(vi===2&&(base-y)>8)z+='<line x1="'+(cx-width[m]/2+2)+'" y1="'+(y+2)+'" x2="'+(cx+width[m]/2-2)+'" y2="'+(y+2)+'" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" pointer-events="none"/>';
+   keys.forEach((k,ki)=>{const cx=gx+ki*cw+cw/2,outer=Math.max(3,cw*.94);
+    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;const width=Math.max(2.5,outer*v.widths[m]),x=cx-width/2,y=yAt(val),barHeight=base-y,dash=m==='fve'?' stroke-dasharray="5 3"':'',fill=v.gradient?'url(#'+id+ki+m+')':palettes[k][m],strokeWidth=v.stroke+(m==='fve'?.25:0);
+     if(v.spatial){const d=3.5;z+='<path d="M'+(x+width)+' '+y+' L'+(x+width+d)+' '+(y-d)+' L'+(x+width+d)+' '+(base-d)+' L'+(x+width)+' '+base+' Z" fill="'+sideColors[k]+'" opacity=".62"/><path d="M'+x+' '+y+' L'+(x+d)+' '+(y-d)+' L'+(x+width+d)+' '+(y-d)+' L'+(x+width)+' '+y+' Z" fill="#FFFFFF" opacity=".38"/>'}
+     z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="'+v.round+'" fill="'+fill+'" stroke="#263238" stroke-width="'+strokeWidth+'"'+dash+' filter="url(#'+id+')" vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
+     if(v.gloss&&barHeight>8)z+='<line x1="'+(x+2)+'" y1="'+(y+2)+'" x2="'+(x+width-2)+'" y2="'+(y+2)+'" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="1.5" pointer-events="none"/>';
     });
    });
    const attrs=drill(bin);if(attrs)z+='<rect '+attrs+' x="'+gx+'" y="'+top+'" width="'+gw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"><title>'+label(bin)+' – otevřít detail</title></rect>';
@@ -2059,7 +2064,7 @@ function renderHourlyYearGraph(){
  const panel=host.closest('.hourly-year-graph');if(panel)panel.classList.toggle('is-bar-view',hourlyChartStyle==='bars');$('hourlySunSetting')?.classList.toggle('visible',hourlyChartStyle==='bars'||hourlyMode==='sun');
  const note=$('hourlyCompareNote');if(note)note.hidden=hourlyChartStyle!=='bars'&&!hourlyCompare;
  const layers=$('hourlyLayerLegend');if(layers)layers.hidden=hourlyChartStyle!=='bars';
- $('hourlyYearStatus').textContent=(hourlyChartStyle==='bars'?'Pět pracovních variant sloupcového grafu · stejné hodnoty · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
+ $('hourlyYearStatus').textContent=(hourlyChartStyle==='bars'?'Pět mutací schváleného březnového vzhledu · stejné hodnoty · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
 function showHourlyHelp(mode){
  const modal=$('hourlyHelpModal'),title=$('hourlyHelpTitle'),content=$('hourlyHelpContent');if(!modal||!title||!content)return;
@@ -3317,26 +3322,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <p><strong>Účel:</strong> pracovní předání pro další pokračování vývoje. Není to archiv všech historických Buildů. Obsahuje pouze aktuálně platný technický stav a poslední změny; při dalším Buildu se přepíše a zastaralé informace se odstraní.</p>
         <h4>Aktuální stav projektu</h4>
         <ul>
-          <li>Hlavní verze aplikace: <strong>74</strong>; ALOKACE používá algoritmus <strong>OPT-2.06</strong>. Poslední potvrzený úspěšný GitHub Pages build před tímto nasazením: <strong>1093</strong>.</li>
+          <li>Hlavní verze aplikace: <strong>76</strong>; ALOKACE používá algoritmus <strong>OPT-2.06</strong>. Poslední potvrzený úspěšný GitHub Pages build před tímto nasazením: <strong>1111</strong>.</li>
           <li>Historie dokončených přepočtů v <strong>ALOKACE/historie.json</strong> uchovává pouze tři nejnovější výsledky. Při každém novém úspěšném uložení se přidá nový výsledek a starší než třetí se odstraní.</li>
           <li>Globální čítač exportů je oddělen v <strong>GPT-data/report-counter.json</strong>. Poslední přidělené číslo je <strong>022</strong>; další úspěšně uložený přepočet naváže číslem <strong>023</strong>. Omezení historie čítač nemaže ani neresetuje.</li>
           <li>Export EDC nadále připravuje úplnou sestavu celé skupiny z vybraného přepočtu. Vytváří nulovací CSV a navazující finální CSV; pořadí importu zůstává nulovací → finální.</li>
           <li>Sdílená hlavička a patička jsou poskytovány soubory <strong>shared-layout.js</strong> a <strong>shared-layout.css</strong>. V JavaScriptu byla opravena chybná víceřádková textová konstanta, která blokovala načtení celého společného rozhraní.</li>
           <li>Zdroj pravdy: aktuální soubory větve <strong>main</strong> v repozitáři <strong>EnerkomJbc/EnerkomJBC</strong>. Hlavní verze i algoritmus zůstávají beze změny.</li>
         </ul>
-        <h4>Poslední změny tohoto nasazení</h4>
-        <ul>
-          <li>V grafu Provoz FVE se spotřeba každého vybraného odběru započítá pouze jednou za hodinu, bez násobení počtem současně aktivních FVE.</li>
-          <li>Výběr výrobních zdrojů a odběrných míst je nově v rozbalovacích seznamech s klikacími volbami. Výběr odběrů se při omezení na konkrétní FVE filtruje podle skutečných EDC vazeb.</li>
-          <li>Opravena chyba syntaxe v <strong>shared-layout.js</strong>, kvůli které se nespouštělo vykreslení společné hlavičky a patičky. Odkaz na společný skript byl na hlavní stránce i ALOKACI aktualizován kvůli vyřazení staré cache.</li>
-          <li>Hlavní verze aplikace je <strong>74</strong>; algoritmus OPT-2.06 se nemění. Opraveno dvojí započítání spotřeby v režimu Provoz FVE a zjednodušen výběr zdrojů a odběrů. Změněné soubory: <strong>alokace.html</strong>, <strong>index.html</strong> a <strong>shared-layout.js</strong>.</li>
-        </ul>
+        <h4>Poslední změny tohoto nasazení</h4><ul><li>ALOKACE: pět pracovních variant hodinového sloupcového grafu odvozeno od schváleného březnového návrhu. Varianta 1 je základní březnové vnoření, varianty 2–4 mění proporce nebo míru stínování a varianta 5 přidává jemný prostorový efekt.</li><li>Vrstvy jsou vykreslovány v pořadí Celkem (nejširší, světlá) → Solární okno (střední) → Provoz FVE (nejužší, tmavá). Čárkovaný okraj má pouze Provoz FVE; výška vyjadřuje hodnotu a šířka pouze odlišuje vrstvy.</li><li>Barvy zůstávají oddělené podle veličin: výroba zelená, spotřeba oranžová a sdílení modrá. Změna je čistě vizuální; datové zdroje, filtry, výpočty a algoritmus OPT-2.06 se nemění. Změněné soubory: <strong>alokace.html</strong>, <strong>index.html</strong> a <strong>shared-layout.js</strong>.</li></ul>
         <h4>Pravidlo pro další práci</h4>
         <p>Na začátku každého nového rozhovoru nejprve ověř aktuální číslo verze a úspěšný Build, otevři tento pracovní záznam a načti aktuální související soubory z GitHubu. Samotný commit není potvrzené nasazení; ověř skutečný výsledek GitHub Pages.</p>
       </div>
     </section>
     <ol class="version-history">
-      <li><div class="version-meta"><span class="version-number">Verze 75</span><small class="version-build-range" id="version75BuildRange">Build 1097-…</small></div><span class="version-description">ALOKACE – čistě vizuální úprava hodinového grafu: tři datové řady Výroba, Sdílení a Evidovaná spotřeba se zobrazují jako překrývající se plošné průběhy místo úzkých sloupců. Přidáno jemné stínování, výraznější využití plochy grafu a zachováno samostatné vypínání řad, barvy výroby v zelené a obou oranžových veličin, časové přiblížení i porovnání režimů. Datové zdroje, filtry, výpočty a algoritmus OPT-2.06 beze změny.</span></li>
+      <li><div class="version-meta"><span class="version-number">Verze 76</span><small class="version-build-range" id="version76BuildRange">Build 1112-…</small></div><span class="version-description">ALOKACE – pět pracovních variant hodinového sloupcového grafu vychází ze schváleného březnového vzhledu. Zachována barevná rodina výroby (zelená), spotřeby (oranžová) a sdílení (modrá), vnořené vrstvy Celkem → Solární okno → Provoz FVE, společná základna, výšky podle hodnot a čárkovaný okraj pouze u Provozu FVE. Varianty mění pouze vizuální proporce a stínování; pátá přidává jemný prostorový efekt. Datové zdroje, filtry, časové přiblížení a algoritmus OPT-2.06 beze změny.</span></li>
+      <li><div class="version-meta"><span class="version-number">Verze 75</span><small class="version-build-range" id="version75BuildRange">Build 1097-1111</small></div><span class="version-description">ALOKACE – čistě vizuální úprava hodinového grafu: tři datové řady Výroba, Sdílení a Evidovaná spotřeba se zobrazují jako překrývající se plošné průběhy místo úzkých sloupců. Přidáno jemné stínování, výraznější využití plochy grafu a zachováno samostatné vypínání řad, barvy výroby v zelené a obou oranžových veličin, časové přiblížení i porovnání režimů. Datové zdroje, filtry, výpočty a algoritmus OPT-2.06 beze změny.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 74</span><small class="version-build-range" id="version74BuildRange">Build 1094-1096</small></div><span class="version-description">ALOKACE – oprava grafu „Provoz FVE“: spotřeba vybraných odběrných míst se započítá pouze jednou za hodinu, i když současně vyrábí více FVE. Výběr zdrojů a odběrů nahrazen kompaktními rozbalovacími seznamy s klikacími zaškrtávacími volbami bez Ctrl/Shift; při výběru zdroje se nabídka odběrů omezí na odběry s evidovanou vazbou v EDC. Při vnitřním rozpadu spotřeby na FVE se odběr přiřadí právě jedné aktivní výrobně s EDC vazbou: rozhoduje nejdelší denní výrobní okno, poté počet aktivních hodin, denní výroba a nakonec EAN. Odběry bez aktivní vazby zůstávají v celkovém součtu spotřeby, pouze se nepřiřadí konkrétní FVE. Algoritmus OPT-2.06 beze změny.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 73</span><small class="version-build-range" id="version73BuildRange">Build 942-1093</small></div><span class="version-description">ALOKACE: Export EDC připravuje kompletní sestavu skupiny ENERKOM pro cílové období vybraného přepočtu. Rekonstruuje se úplný stav z exportu odběrných EAN a následných měsíčních změn. Změnové sestavy mění pouze uvedené vazby EANd, ostatní vazby stejného odběru zůstávají zachovány; změna účinná až během cílového měsíce export zastaví. Procenta se nepřepisují ručně a přebírají se výhradně z modrých FINÁL hodnot vybraného přepočtu, které musí přesně odpovídat sestavě. Výstup tvoří dvě úplná CSV ve formátu EDC Editovat: nulovací soubor s klíčem 0,0001 pro všechny vazby a finální soubor s novými alokačními klíči. Kontrolují se duplicity, priority 1–5, úplnost vazeb a součty do 100 %.  Algoritmus zůstává OPT-2.06; hlavní verze aplikace zůstává 73. Historie přepočtů uchovává pouze poslední tři výsledky; samostatný globální čítač reportů zůstává zachován a číslování navazuje bez resetu. Opravena společná hlavička a patička ALOKACE.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 72</span><small class="version-build-range" id="version72BuildRange">Build 917-941</small></div><span class="version-description">ALOKACE: OPT-2.06 – ruční korekce vstupní spotřeby se vyhodnocuje samostatně pro každou vazbu výrobna EANd → odběr EANo. Jeden odběr tak může mít pro každý zdroj jinou vstupní hodnotu; rozdílné poměry korekce již nejsou chybou a nezastaví přepočet. Černá a modrá varianta používají vlastní vstupní hodnoty vazeb. Odstraněno blokování přepočtu podle časového okna; spuštění vychází z načtené tabulky vazeb.</span></li>
