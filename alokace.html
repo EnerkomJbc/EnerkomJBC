@@ -2015,11 +2015,14 @@ function renderHourlyYearGraph(){
   const groupW=plotW/Math.max(1,bins.length),barW=Math.min(48,Math.max(8,groupW*.66));
   bins.forEach((bin,i)=>{
    const x=xAt(i);
-   ['all','sun','fve'].forEach(mode=>keys.forEach(key=>{
-    const value=bin.sets[mode][key]||0;if(value<=0)return;
-    const y=yAt(value),fill=palettes[key][mode];
-    svg+='<rect x="'+(x-barW/2).toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+barW.toFixed(2)+'" height="'+(top+plotH-y).toFixed(2)+'" fill="'+fill+'" fill-opacity=".92" stroke="#263238" stroke-width="'+(mode==='all'?2.2:1.8)+'"'+(mode==='fve'?' stroke-dasharray="5 4"':'')+' vector-effect="non-scaling-stroke"><title>'+labels[key]+' · '+names[mode]+': '+hourlyFormat(value)+' kWh</title></rect>';
-   }));
+   keys.forEach((key,keyIndex)=>{
+    const categoryX=x+(keyIndex-(keys.length-1)/2)*barW*1.42;
+    ['all','sun','fve'].forEach(mode=>{
+     const value=bin.sets[mode][key]||0;if(value<=0)return;
+     const y=yAt(value),fill=palettes[key][mode];
+     svg+='<rect x="'+(categoryX-barW/2).toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+barW.toFixed(2)+'" height="'+(top+plotH-y).toFixed(2)+'" fill="'+fill+'" fill-opacity=".92" stroke="#263238" stroke-width="'+(mode==='all'?2.2:1.8)+'"'+(mode==='fve'?' stroke-dasharray="5 4"':'')+' vector-effect="non-scaling-stroke"><title>'+labels[key]+' · '+names[mode]+': '+hourlyFormat(value)+' kWh</title></rect>';
+    });
+   });
    const label=hourlyDrill.level==='month'?monthNames[+bin.key]:hourlyDrill.level==='day'?bin.key+'.':String(bin.key).padStart(2,'0')+':00',attrs=hourlyDrill.level==='month'?'data-drill="month" data-month="'+bin.key+'"':hourlyDrill.level==='day'?'data-drill="day" data-day="'+bin.key+'"':'';
    if(attrs)svg+='<rect '+attrs+' x="'+(x-groupW*.46)+'" y="'+top+'" width="'+(groupW*.92)+'" height="'+plotH+'" fill="transparent" style="cursor:pointer"><title>'+label+' – otevřít detail</title></rect>';
    svg+='<text x="'+x+'" y="'+(height-22)+'" text-anchor="middle" fill="#526052" font-size="14">'+label+'</text>';
