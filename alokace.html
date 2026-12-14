@@ -2021,23 +2021,24 @@ function renderHourlyYearGraph(){
  const label=x=>hourlyDrill.level==='month'?monthNames[+x.key]:hourlyDrill.level==='day'?x.key+'.':String(x.key).padStart(2,'0')+':00';
  const drill=x=>hourlyDrill.level==='month'?'data-drill="month" data-month="'+x.key+'"':hourlyDrill.level==='day'?'data-drill="day" data-day="'+x.key+'"':'';
  const variants=[
-  {name:'1. Původní rozložení',desc:'Stejné rozestupy a vzhled jako výchozí včerejší graf.',categorySpread:1,monthGapScale:1,widths:{all:1,sun:.7667,fve:.5333},shadow:.14,blur:1.5,stroke:1.15,round:3,opacity:{all:.24,sun:.92,fve:1},outline:'#FFFFFF',highlight:false},
-  {name:'2. Menší mezery',desc:'Výroba, Spotřeba a Sdílení jsou v každém měsíci blíže u sebe.',categorySpread:.86,monthGapScale:1,widths:{all:1,sun:.7667,fve:.5333},shadow:.14,blur:1.5,stroke:1.15,round:3,opacity:{all:.24,sun:.92,fve:1},outline:'#FFFFFF',highlight:false},
-  {name:'3. Lehké překrytí',desc:'Skupiny jednotlivých veličin se mírně přiblíží a jejich sloupce se začnou překrývat.',categorySpread:.72,monthGapScale:1,widths:{all:1,sun:.7667,fve:.5333},shadow:.12,blur:1.3,stroke:1.1,round:3,opacity:{all:.24,sun:.92,fve:1},outline:'#FFFFFF',highlight:false},
-  {name:'4. Výrazné překrytí',desc:'Výroba, Spotřeba a Sdílení jsou v rámci měsíce výrazněji přes sebe.',categorySpread:.57,monthGapScale:1.05,widths:{all:1,sun:.7667,fve:.5333},shadow:.10,blur:1.2,stroke:1.05,round:3,opacity:{all:.24,sun:.92,fve:1},outline:'#FFFFFF',highlight:false},
-  {name:'5. Překrytí s konturou',desc:'Kompaktní sestava s jemným světlým oddělením sousedních veličin.',categorySpread:.66,monthGapScale:1.12,widths:{all:.96,sun:.74,fve:.52},shadow:.10,blur:1.2,stroke:1.25,round:2,opacity:{all:.22,sun:.94,fve:1},outline:'#FFFFFF',highlight:false},
-  {name:'6. Kompaktní rytmus',desc:'Vyvážené překrytí a o něco výraznější mezera mezi měsíci, aby zůstala čitelná jejich hranice.',categorySpread:.64,monthGapScale:1.45,widths:{all:1,sun:.78,fve:.56},shadow:.08,blur:1,stroke:1.05,round:4,opacity:{all:.20,sun:.90,fve:1},outline:'current',highlight:true}
+  {name:'1. Původní rozestupy – seskupené barvy',desc:'Stejný jednoduchý vzhled jako včera; tři odstíny jedné veličiny leží přes sebe.',groupSpread:1,monthGapScale:1},
+  {name:'2. Menší mezery',desc:'Zelená, modrá a oranžová skupina jsou v každém měsíci blíže u sebe.',groupSpread:.86,monthGapScale:1},
+  {name:'3. Lehké překrytí skupin',desc:'Barevné skupiny se mírně přiblíží; vrstvy uvnitř každé skupiny zůstávají přesně nad sebou.',groupSpread:.72,monthGapScale:1},
+  {name:'4. Výrazné překrytí skupin',desc:'Kompaktní měsíční sestava s výrazným překrytím sousedních barevných skupin.',groupSpread:.57,monthGapScale:1.05},
+  {name:'5. Širší barevné skupiny',desc:'Větší šířka sloupců a těsnější seskupení, při zachování čitelného oddělení měsíců.',groupSpread:.78,monthGapScale:1.18},
+  {name:'6. Kompaktní měsíce',desc:'Nejkompaktnější varianta s větším odstupem mezi jednotlivými měsíci.',groupSpread:.64,monthGapScale:1.5}
  ];
  const makeSvg=(v,vi)=>{
-  const id='hourlyShadow'+vi,gap=bins.length>1?Math.min(10,pw/(bins.length*5))*v.monthGapScale:0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length),sideColors={production:'#14532D',consumption:'#854D0E',sharing:'#164E80'};
-  let z='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="'+v.name+' – vnořené vrstvy Celkem, Solární okno a Provoz FVE"><defs><filter id="'+id+'" x="-45%" y="-25%" width="190%" height="175%"><feDropShadow dx="'+(v.spatial?2:1)+'" dy="'+(v.spatial?3:1.4)+'" stdDeviation="'+v.blur+'" flood-color="#17251b" flood-opacity="'+v.shadow+'"/></filter>';
-  keys.forEach((k,i)=>['all','sun','fve'].forEach(m=>{z+='<linearGradient id="'+id+i+m+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+(v.gradient?'#FFFFFF':palettes[k][m])+'" stop-opacity="'+(v.gradient?'.30':'0')+'"/><stop offset="35%" stop-color="'+palettes[k][m]+'"/><stop offset="100%" stop-color="'+palettes[k][m]+'"/></linearGradient>'}));z+='</defs>';
+  const id='hourlyShadow'+vi,gap=bins.length>1?Math.min(10,pw/(bins.length*5))*v.monthGapScale:0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length);
+  let z='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="'+v.name+' – barevně seskupené vrstvy Celkem, Solární okno a Provoz FVE"><defs></defs>';
   for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);z+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
   bins.forEach((bin,i)=>{const gx=left+i*(gw+gap),base=top+ph;
-   keys.forEach((k,ki)=>{const cx=gx+gw/2+(ki-(keys.length-1)/2)*cw*v.categorySpread,outer=Math.max(3,cw*.94);
-    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;const width=Math.max(2.5,outer*v.widths[m]),x=cx-width/2,y=yAt(val),barHeight=base-y,dash=m==='fve'?' stroke-dasharray="5 3"':'',fill=palettes[k][m],strokeColor=v.outline==='#FFFFFF'?'#FFFFFF':colors[k],strokeWidth=v.stroke+(m==='fve'?.2:0),opacity=v.opacity[m];
-     z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="'+v.round+'" fill="'+fill+'" fill-opacity="'+opacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWidth+'"'+dash+' filter="url(#'+id+')" vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
-     if(v.highlight&&barHeight>12)z+='<line x1="'+(x+v.round+1)+'" y1="'+(y+3)+'" x2="'+(x+width-v.round-1)+'" y2="'+(y+3)+'" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="1" pointer-events="none"/>';
+   keys.forEach((k,ki)=>{
+    const cx=gx+gw/2+(ki-(keys.length-1)/2)*cw*v.groupSpread,outer=Math.max(5,cw*1.12);
+    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;
+     const widths={all:1,sun:.80,fve:.60},width=Math.max(3,outer*widths[m]),x=cx-width/2,y=yAt(val),barHeight=base-y;
+     const fill=m==='all'?palettes[k].all:'#FFFFFF',fillOpacity=m==='all'?.94:1,strokeColor=m==='all'?palettes[k].all:colors[k],strokeWidth=m==='all'?.5:1.35,dash=m==='fve'?' stroke-dasharray="4 2"':'';
+     z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="1.5" fill="'+fill+'" fill-opacity="'+fillOpacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWidth+'"'+dash+' vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
     });
    });
    const attrs=drill(bin);if(attrs)z+='<rect '+attrs+' x="'+gx+'" y="'+top+'" width="'+gw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"><title>'+label(bin)+' – otevřít detail</title></rect>';
