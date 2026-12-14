@@ -2092,13 +2092,13 @@ function renderHourlyYearGraph(){
  const panel=host.closest('.hourly-year-graph');if(panel)panel.classList.toggle('is-bar-view',hourlyChartStyle==='bars');$('hourlySunSetting')?.classList.toggle('visible',hourlyChartStyle==='bars'||hourlyMode==='sun');
  const note=$('hourlyCompareNote');if(note)note.hidden=hourlyChartStyle!=='bars'&&!hourlyCompare;hourlyColorSvgPreview();hourlyColorSvgPreview();
  const layers=$('hourlyLayerLegend');if(layers)layers.hidden=hourlyChartStyle!=='bars';
- $('hourlyYearStatus').textContent=(hourlyChartStyle==='bars'?'1. Původní rozestupy · stejné hodnoty · ''Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
+ $('hourlyYearStatus').textContent=(hourlyChartStyle==='bars'?'1. Původní rozestupy · stejné hodnoty · ':'Režim '+names[hourlyMode]+' · ')+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
 function showHourlyHelp(mode){
  const modal=$('hourlyHelpModal'),title=$('hourlyHelpTitle'),content=$('hourlyHelpContent');if(!modal||!title||!content)return;
  const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  if(mode==='fve'){
-  title.textContent='Provoz FVE – přehled výrobních oken';
+  title.textContent='Provoz FVE – šest návrhů zobrazení výrobních oken';
   const monthNames=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
   const months=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b);
   const stats=hourlySourceIds.map(id=>{
