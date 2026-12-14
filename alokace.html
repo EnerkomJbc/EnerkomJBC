@@ -1001,15 +1001,17 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-drill-head button{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 10px;color:#355b36;cursor:pointer}
 .hourly-year-chart svg [data-drill]{cursor:pointer}
 .hourly-year-chart svg [data-drill]:hover{opacity:.72}
-.hourly-legend-production{background:#5b7f5c}.hourly-legend-sharing{background:#7b9fca}
-.hourly-legend-consumption{background:#e2a24d}
+.hourly-legend-production{background:#56865b}.hourly-legend-sharing{background:#d97706}
+.hourly-legend-consumption{background:#f2b36f}
 .hourly-compare-toggle{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;color:#425344;font-size:13px;cursor:pointer}
 .hourly-compare-toggle input{width:16px;height:16px;accent-color:#5b7f5c}
 .hourly-compare-note{margin-top:5px;color:#718071;font-size:11px}
 .hourly-compare-note[hidden]{display:none}
 
-.hourly-year-chart{width:100%;min-height:290px;overflow-x:auto}
-.hourly-year-chart svg{display:block;width:100%;min-width:540px;height:auto}
+.hourly-year-chart{width:100%;min-height:390px;overflow-x:auto;border-radius:8px;background:linear-gradient(180deg,#ffffff 0%,#fbfdfb 100%)}
+.hourly-year-chart svg{display:block;width:100%;min-width:540px;height:390px;overflow:visible}
+.hourly-year-chart svg [data-drill]{cursor:pointer}
+.hourly-year-chart svg [data-drill]:hover{filter:brightness(.96)}
 .hourly-year-loading{padding:55px 10px;text-align:center;color:#64748b;font-size:13px}
 .hourly-year-status{margin-top:7px;color:#718071;font-size:11px;line-height:1.45}
 @media(max-width:650px){.hourly-year-graph{padding:14px}.hourly-year-head{display:block}.hourly-year-controls{margin-top:12px}.hourly-mode{flex:1;padding:8px 9px}.hourly-year-chart{min-height:250px}}
@@ -1983,65 +1985,37 @@ function hourlyAssignedSourceForConsumer(row,activeSources,consumerId,dailyStats
 }
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
- const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
- const compare=hourlyCompare;
- const modes=compare?['all','sun','fve']:[hourlyMode];
- const names={all:'Celá spotřeba',sun:'Solární okno',fve:'Provoz FVE'};
- const monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
- const keys=['production','sharing','consumption'].filter(k=>hourlyMetricVisible[k]);
- const labels={production:'Výroba zdrojů',sharing:'Sdílení',consumption:'Evidovaná spotřeba'};
- const colors={production:'#5b7f5c',sharing:'#7b9fca',consumption:'#e2a24d'};
+ const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0),compare=hourlyCompare,modes=compare?['all','sun','fve']:[hourlyMode];
+ const names={all:'Celá spotřeba',sun:'Solární okno',fve:'Provoz FVE'},monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+ const keys=['production','sharing','consumption'].filter(k=>hourlyMetricVisible[k]),labels={production:'Výroba zdrojů',sharing:'Sdílení',consumption:'Evidovaná spotřeba'},colors={production:'#56865b',sharing:'#d97706',consumption:'#f2b36f'};
  if(!keys.length){host.innerHTML='<div class="hourly-year-loading">Zapni alespoň jednu veličinu v legendě.</div>';return}
- const binsMap=new Map();
- const selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds;
- const selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyEligibleConsumerIds();
- const dailySourceStats=hourlyDailySourceStats(selectedSources);
+ const binsMap=new Map(),selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds,selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyEligibleConsumerIds(),dailySourceStats=hourlyDailySourceStats(selectedSources);
  hourlyRows.forEach(row=>{
   if(hourlyDrill.level!=='month'&&row.month!==hourlyDrill.month)return;
   if(hourlyDrill.level==='hour'&&row.parts.d!==hourlyDrill.day)return;
   const key=hourlyDrill.level==='month'?String(row.month):hourlyDrill.level==='day'?String(row.parts.d):String(row.hour);
   if(!binsMap.has(key))binsMap.set(key,{key,label:key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0,consumptionBySource:{}}}});
-  const bin=binsMap.get(key);
-  const production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0);
-  const consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
+  const bin=binsMap.get(key),production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0),consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
   let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
   ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=production;bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
   const activeSources=hourlyActiveSourceIds(row,selectedSources);
-  if(activeSources.length){
-   bin.sets.fve.consumption+=consumption;
-   selectedConsumers.forEach(consumerId=>{
-    const assignedSource=hourlyAssignedSourceForConsumer(row,activeSources,consumerId,dailySourceStats);
-    if(assignedSource)bin.sets.fve.consumptionBySource[assignedSource]=(bin.sets.fve.consumptionBySource[assignedSource]||0)+(row.consumptionByConsumer[consumerId]||0);
-   });
-  }
-  activeSources.forEach(sourceId=>{
-   bin.sets.fve.production+=(row.productionBySource[sourceId]||0);
-   Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===sourceId&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val});
-  });
+  if(activeSources.length){bin.sets.fve.consumption+=consumption;selectedConsumers.forEach(consumerId=>{const assignedSource=hourlyAssignedSourceForConsumer(row,activeSources,consumerId,dailySourceStats);if(assignedSource)bin.sets.fve.consumptionBySource[assignedSource]=(bin.sets.fve.consumptionBySource[assignedSource]||0)+(row.consumptionByConsumer[consumerId]||0)})}
+  activeSources.forEach(sourceId=>{bin.sets.fve.production+=(row.productionBySource[sourceId]||0);Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===sourceId&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val})});
  });
- let bins=[...binsMap.values()].sort((a,b)=>+a.key- +b.key);
- if(hourlyDrill.level==='month')bins=bins.filter(b=>hourlyRows.some(r=>r.month===+b.key));
- const values=bins.flatMap(b=>modes.flatMap(mode=>keys.map(k=>b.sets[mode][k])));
- const max=Math.max(1,...values),w=1400,height=520,left=88,right=24,top=28,bottom=72,plotH=height-top-bottom,plotW=w-left-right,step=plotW/Math.max(1,bins.length);
- const metricW=Math.min(24,step/(keys.length*4.8)),modeGap=3,groupW=keys.length*(modes.length*metricW+(modes.length-1)*modeGap+8),barGap=3;
- let svg='<svg viewBox="0 0 '+w+' '+height+'" preserveAspectRatio="none" role="img" aria-label="Graf výroby, sdílení a spotřeby s přiblížením po měsících, dnech a hodinách">';
- for(let t=0;t<=4;t++){const val=max*t/4,y=top+plotH-plotH*t/4;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
- bins.forEach((bin,i)=>{
-  const cx=left+step*(i+.5),startX=cx-groupW/2;
-  keys.forEach((key,j)=>{
-   const gx=startX+j*(modes.length*(metricW+modeGap)+barGap);
-   modes.forEach((mode,k)=>{
-    const val=bin.sets[mode][key],bh=plotH*val/max,x=gx+k*(metricW+modeGap),y=top+plotH-bh;
-    const fill=mode==='all'?colors[key]:'#fff',stroke=colors[key],dash=mode==='fve'?' stroke-dasharray="4 2"':'';
-    const title=(hourlyDrill.level==='month'?monthNames[+bin.key]:hourlyDrill.level==='day'?'den '+bin.key:bin.key+':00')+' · '+names[mode]+' · '+labels[key]+': '+hourlyFormat(val)+' kWh';
-    svg+='<rect '+(hourlyDrill.level==='month'?'data-drill="month" data-month="'+bin.key+'"':'')+(hourlyDrill.level==='day'?'data-drill="day" data-day="'+bin.key+'"':'')+' x="'+x+'" y="'+y+'" width="'+metricW+'" height="'+Math.max(0,bh)+'" rx="2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(mode==='all'?'.8':'2')+'"'+dash+'><title>'+title+'</title></rect>';
-   });
-  });
-  const label=hourlyDrill.level==='month'?monthNames[+bin.key]:hourlyDrill.level==='day'?bin.key+'.':' '+String(bin.key).padStart(2,'0')+':00';
-  svg+='<text x="'+cx+'" y="'+(height-24)+'" text-anchor="middle" fill="#526052" font-size="14">'+label+'</text>';
- });
- svg+='<text x="15" y="'+(top+plotH/2)+'" transform="rotate(-90 15 '+(top+plotH/2)+')" text-anchor="middle" fill="#718071" font-size="14">kWh</text></svg>';
- host.innerHTML=svg;
+ let bins=[...binsMap.values()].sort((a,b)=>+a.key- +b.key);if(hourlyDrill.level==='month')bins=bins.filter(b=>hourlyRows.some(r=>r.month===+b.key));
+ const values=bins.flatMap(b=>modes.flatMap(mode=>keys.map(k=>b.sets[mode][k]))),max=Math.max(1,...values),w=1400,height=540,left=78,right=28,top=34,bottom=66,plotH=height-top-bottom,plotW=w-left-right;
+ const xAt=i=>left+(bins.length<=1?plotW/2:i/(bins.length-1)*plotW),yAt=v=>top+plotH-Math.max(0,v)/max*plotH;
+ let svg='<svg viewBox="0 0 '+w+' '+height+'" preserveAspectRatio="none" role="img" aria-label="Překrývající se plochy výroby, sdílení a spotřeby; jednotlivé veličiny lze vypínat v legendě."><defs><filter id="hourlySeriesShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#334155" flood-opacity=".22"/></filter></defs>';
+ for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
+ ['production','consumption','sharing'].filter(k=>keys.includes(k)).forEach(key=>modes.forEach(mode=>{
+  const points=bins.map((bin,i)=>[xAt(i),yAt(bin.sets[mode][key]),bin.sets[mode][key]]);if(!points.length)return;
+  const line=points.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '),base=top+plotH,area='M'+points[0][0].toFixed(2)+' '+base+' '+points.map(p=>'L'+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ')+' L'+points[points.length-1][0].toFixed(2)+' '+base+' Z',fillMode=!compare||mode==='all',dash=mode==='sun'?' stroke-dasharray="10 6"':mode==='fve'?' stroke-dasharray="3 5"':'',name=labels[key]+' · '+names[mode];
+  if(fillMode)svg+='<path d="'+area+'" fill="'+colors[key]+'" fill-opacity="'+(compare?'.12':'.19')+'" stroke="none"><title>'+name+'</title></path>';
+  svg+='<path d="'+line+'" fill="none" stroke="'+colors[key]+'" stroke-width="'+(mode==='all'?4:2.6)+'" stroke-linecap="round" stroke-linejoin="round"'+dash+' opacity="'+(mode==='all'?'.98':mode==='sun'?'.86':'.72')+'" filter="url(#hourlySeriesShadow)" vector-effect="non-scaling-stroke"><title>'+name+'</title></path>';
+  if(mode==='all')points.forEach((p,i)=>{const label=hourlyDrill.level==='month'?monthNames[+bins[i].key]:hourlyDrill.level==='day'?'den '+bins[i].key:String(bins[i].key).padStart(2,'0')+':00',attrs=hourlyDrill.level==='month'?'data-drill="month" data-month="'+bins[i].key+'"':hourlyDrill.level==='day'?'data-drill="day" data-day="'+bins[i].key+'"':'';svg+='<circle '+attrs+' cx="'+p[0]+'" cy="'+p[1]+'" r="4.2" fill="'+colors[key]+'" stroke="#fff" stroke-width="1.8"><title>'+label+' · '+name+': '+hourlyFormat(p[2])+' kWh</title></circle>'});
+ }));
+ bins.forEach((bin,i)=>{const x=xAt(i),label=hourlyDrill.level==='month'?monthNames[+bin.key]:hourlyDrill.level==='day'?bin.key+'.':String(bin.key).padStart(2,'0')+':00';svg+='<text x="'+x+'" y="'+(height-22)+'" text-anchor="middle" fill="#526052" font-size="14">'+label+'</text>'});
+ svg+='<text x="15" y="'+(top+plotH/2)+'" transform="rotate(-90 15 '+(top+plotH/2)+')" text-anchor="middle" fill="#718071" font-size="14">kWh</text></svg>';host.innerHTML=svg;
  const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
  if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true;prev.hidden=true;next.hidden=true}
  else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
@@ -3225,7 +3199,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </a>
     <button type="button" class="version-toggle" id="versionToggle" aria-expanded="false" aria-controls="versionPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M8 2h8"/></svg>
-      <span><strong>Verze aplikace</strong><small id="appBuildInfo">V74 | build …</small></span>
+      <span><strong>Verze aplikace</strong><small id="appBuildInfo">V75 | build …</small></span>
       <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <button type="button" class="footer-icon-btn" id="visitorCountPreview" title="Celkový počet zobrazení stránek" aria-label="Celkový počet zobrazení stránek">…</button>
@@ -3322,7 +3296,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </section>
     <ol class="version-history">
-      <li><div class="version-meta"><span class="version-number">Verze 74</span><small class="version-build-range" id="version74BuildRange">Build 1094-…</small></div><span class="version-description">ALOKACE – oprava grafu „Provoz FVE“: spotřeba vybraných odběrných míst se započítá pouze jednou za hodinu, i když současně vyrábí více FVE. Výběr zdrojů a odběrů nahrazen kompaktními rozbalovacími seznamy s klikacími zaškrtávacími volbami bez Ctrl/Shift; při výběru zdroje se nabídka odběrů omezí na odběry s evidovanou vazbou v EDC. Při vnitřním rozpadu spotřeby na FVE se odběr přiřadí právě jedné aktivní výrobně s EDC vazbou: rozhoduje nejdelší denní výrobní okno, poté počet aktivních hodin, denní výroba a nakonec EAN. Odběry bez aktivní vazby zůstávají v celkovém součtu spotřeby, pouze se nepřiřadí konkrétní FVE. Algoritmus OPT-2.06 beze změny.</span></li>
+      <li><div class="version-meta"><span class="version-number">Verze 75</span><small class="version-build-range" id="version75BuildRange">Build 1095-…</small></div><span class="version-description">ALOKACE – čistě vizuální úprava hodinového grafu: tři datové řady Výroba, Sdílení a Evidovaná spotřeba se zobrazují jako překrývající se plošné průběhy místo úzkých sloupců. Přidáno jemné stínování, výraznější využití plochy grafu a zachováno samostatné vypínání řad, barvy výroby v zelené a obou oranžových veličin, časové přiblížení i porovnání režimů. Datové zdroje, filtry, výpočty a algoritmus OPT-2.06 beze změny.</span></li>
+      <li><div class="version-meta"><span class="version-number">Verze 74</span><small class="version-build-range" id="version74BuildRange">Build 1094-1094</small></div><span class="version-description">ALOKACE – oprava grafu „Provoz FVE“: spotřeba vybraných odběrných míst se započítá pouze jednou za hodinu, i když současně vyrábí více FVE. Výběr zdrojů a odběrů nahrazen kompaktními rozbalovacími seznamy s klikacími zaškrtávacími volbami bez Ctrl/Shift; při výběru zdroje se nabídka odběrů omezí na odběry s evidovanou vazbou v EDC. Při vnitřním rozpadu spotřeby na FVE se odběr přiřadí právě jedné aktivní výrobně s EDC vazbou: rozhoduje nejdelší denní výrobní okno, poté počet aktivních hodin, denní výroba a nakonec EAN. Odběry bez aktivní vazby zůstávají v celkovém součtu spotřeby, pouze se nepřiřadí konkrétní FVE. Algoritmus OPT-2.06 beze změny.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 73</span><small class="version-build-range" id="version73BuildRange">Build 942-1093</small></div><span class="version-description">ALOKACE: Export EDC připravuje kompletní sestavu skupiny ENERKOM pro cílové období vybraného přepočtu. Rekonstruuje se úplný stav z exportu odběrných EAN a následných měsíčních změn. Změnové sestavy mění pouze uvedené vazby EANd, ostatní vazby stejného odběru zůstávají zachovány; změna účinná až během cílového měsíce export zastaví. Procenta se nepřepisují ručně a přebírají se výhradně z modrých FINÁL hodnot vybraného přepočtu, které musí přesně odpovídat sestavě. Výstup tvoří dvě úplná CSV ve formátu EDC Editovat: nulovací soubor s klíčem 0,0001 pro všechny vazby a finální soubor s novými alokačními klíči. Kontrolují se duplicity, priority 1–5, úplnost vazeb a součty do 100 %.  Algoritmus zůstává OPT-2.06; hlavní verze aplikace zůstává 73. Historie přepočtů uchovává pouze poslední tři výsledky; samostatný globální čítač reportů zůstává zachován a číslování navazuje bez resetu. Opravena společná hlavička a patička ALOKACE.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 72</span><small class="version-build-range" id="version72BuildRange">Build 917-941</small></div><span class="version-description">ALOKACE: OPT-2.06 – ruční korekce vstupní spotřeby se vyhodnocuje samostatně pro každou vazbu výrobna EANd → odběr EANo. Jeden odběr tak může mít pro každý zdroj jinou vstupní hodnotu; rozdílné poměry korekce již nejsou chybou a nezastaví přepočet. Černá a modrá varianta používají vlastní vstupní hodnoty vazeb. Odstraněno blokování přepočtu podle časového okna; spuštění vychází z načtené tabulky vazeb.</span></li>
       <li><div class="version-meta"><span class="version-number">Verze 71</span><small class="version-build-range" id="version71BuildRange">Build 808-913</small></div><span class="version-description">ALOKACE: historie pracovního skladu; pořadí náhrad přežívá obnovení stránky. RESET zastaví výpočet a čekající zápisy a obnoví původní vstupní spotřebu a priority všech odběrů; odstraní ruční i modré korekce. Přepočet zobrazuje přípravné okno ihned, čeká na připravený a uložený pracovní sklad a při chybě uvolní tlačítko s vysvětlením. OPT přebírá černé a modré aproximace z aktuální tabulky.</span></li>
