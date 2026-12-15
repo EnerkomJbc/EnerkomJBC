@@ -2093,9 +2093,13 @@ function renderHourlyYearGraph(){
    lineSvg+='<path d="'+d+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(m==='all'?3.5:2.5)+'" stroke-linecap="round"'+dash+' opacity="'+(m==='all'?'.98':m==='sun'?'.88':'.78')+'" filter="url(#hourlySeriesShadow)"><title>'+labels[k]+' · '+names[m]+'</title></path>';
    if(m==='all')pts.forEach((p,i)=>{const attrs=drill(bins[i]);lineSvg+='<circle '+attrs+' cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+colors[k]+'" stroke="#fff" stroke-width="1.8"><title>'+label(bins[i])+' · '+labels[k]+': '+hourlyFormat(p[2])+' kWh</title></circle>'});
   }));
+  if(!hourlyBarsVisible){
+   for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);lineSvg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
+   bins.forEach((x,i)=>lineSvg+='<text x="'+xAt(i)+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="14">'+label(x)+'</text>');
+  }
   lineSvg+='</svg>';
   host.innerHTML='<section class="hourly-chart-option"><header><strong>1. Původní rozestupy</strong></header><div class="hourly-chart-stack" style="position:relative">'+
-   '<div class="hourly-bars-layer" style="display:'+(hourlyBarsVisible?'block':'none')+'">'+barSvg+'</div>'+
+   '<div class="hourly-bars-layer" style="visibility:'+(hourlyBarsVisible?'visible':'hidden')+'">'+barSvg+'</div>'+
    '<div class="hourly-lines-layer" style="position:absolute;inset:0;display:'+(hourlyLineVisible?'block':'none')+';pointer-events:none">'+lineSvg+'</div></div></section>';
   const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
  if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true;prev.hidden=true;next.hidden=true}
