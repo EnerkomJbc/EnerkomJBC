@@ -3594,42 +3594,7 @@ function renderReviewPopup(){
 
 
 
-<script id="hourly-hover-value-tooltip">
-(function(){
- const host=document.getElementById('hourlyYearChart');
- if(!host||host.dataset.valueTooltipBound==='1')return;
- host.dataset.valueTooltipBound='1';
- const tip=document.createElement('div');
- tip.id='hourly-hover-value-tooltip';
- tip.setAttribute('role','status');
- tip.style.cssText='position:absolute;display:none;z-index:50;pointer-events:none;max-width:280px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#172033;box-shadow:0 3px 12px #0f172a26;font:12px/1.45 Arial,Helvetica,sans-serif;white-space:normal;overflow-wrap:anywhere';
- host.appendChild(tip);
- let active=null;
- function hide(){tip.style.display='none';active=null;}
- function position(e){
-  const r=host.getBoundingClientRect();
-  const x=e.clientX-r.left+host.scrollLeft;
-  const y=e.clientY-r.top+host.scrollTop;
-  tip.style.left=Math.max(4,Math.min(x+14,host.clientWidth-tip.offsetWidth-6))+'px';
-  tip.style.top=Math.max(4,Math.min(y+14,host.clientHeight-tip.offsetHeight-6))+'px';
- }
- host.addEventListener('pointerover',function(e){
-  const el=e.target.closest('rect,circle,path');
-  if(!el||!host.contains(el))return;
-  const title=el.querySelector(':scope > title');
-  const value=title?.textContent?.trim()||el.getAttribute('data-hover-value');
-  if(!value){hide();return;}
-  if(title)title.remove();
-  active=el;tip.textContent=value;tip.style.display='block';position(e);
- },true);
- host.addEventListener('pointermove',function(e){if(active&&host.contains(active))position(e);},true);
- host.addEventListener('pointerout',function(e){
-  if(active&&(!e.relatedTarget||!active.contains(e.relatedTarget))&&e.target===active)hide();
-  else if(active&&!host.contains(e.relatedTarget))hide();
- },true);
- host.addEventListener('pointerleave',hide);
-})();
-</script>
+
 </body></html>');
  w.document.close();
  w.document.getElementById('prev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);renderReviewPopup()});
