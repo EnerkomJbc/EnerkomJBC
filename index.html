@@ -4043,7 +4043,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   else if(action==='zip') click('headerDownloadDataZip');
   else if(action==='cleanup') click('headerCleanupData');
   else if(action==='source') click('headerSourceData');
-  else if(action==='guidance') click('headerEditGuidance');
+  else if(action==='guidance'){const modal=document.getElementById('editGuidanceModal');if(modal){modal.style.display='flex';modal.setAttribute('aria-hidden','false');}else click('headerEditGuidance');}
   else if(action==='gdpr') click('gdprOpen');
   history.replaceState({},'',location.pathname+location.hash);
 });
