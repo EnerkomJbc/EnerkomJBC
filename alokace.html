@@ -2484,7 +2484,7 @@ function renderHourlyYearGraph(){
   if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val})});
  });
  let bins=[...binsMap.values()].sort((x,y)=>+x.key- +y.key);if(hourlyDrill.level==='month')bins=bins.filter(x=>hourlyRows.some(r=>r.month===+x.key));
- const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>visibleModes.filter(m=>m==='all'||k==='consumption'||hourlyFilterMetrics[k]),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
+ const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>k==='consumption'?visibleModes:(hourlyFilterMetrics[k]?visibleModes:['all']),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
  const label=x=>hourlyDrill.level==='month'?monthNames[+x.key]:hourlyDrill.level==='day'?x.key+'.':String(x.key).padStart(2,'0')+':00';
  const previewMonth=hourlyDrill.level==='month'?Number(bins[0]?.key||hourlyRows[0]?.month):hourlyDrill.month;
  const previewBin={key:String(previewMonth),sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}};
