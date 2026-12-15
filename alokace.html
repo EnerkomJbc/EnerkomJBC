@@ -1232,6 +1232,22 @@ footer.contact-footer{
  const table=document.getElementById('hourlyPeriodTableToggle');if(table)table.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 })();
 </script>
+<style id="v77-layout-order-fix">
+/* V77 FIX – pevné svislé pořadí ovládání a grafu */
+#hourlyYearGraph > .hourly-year-head{display:block!important;width:100%!important;min-width:0!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-year-title{display:block!important;width:100%!important;margin:0 0 8px!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0 0 8px!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0 0 12px!important}
+#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section{display:flex!important;flex:1 1 50%!important;min-width:0!important;width:50%!important;box-sizing:border-box!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{display:flex!important;flex:1 1 50%!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;min-width:0!important;width:50%!important;box-sizing:border-box!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-period-panel{position:absolute!important;z-index:8!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-year-chart{display:block!important;position:relative!important;clear:both!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-period-table-wrap{width:min(1600px,calc(100vw - 32px))!important;max-width:none!important}
+@media(max-width:1050px){#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section,#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{flex:1 1 100%!important;width:100%!important}}
+@media(max-width:700px){#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section{display:block!important}#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{justify-content:flex-start!important;flex-wrap:wrap!important}}
+</style>
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
