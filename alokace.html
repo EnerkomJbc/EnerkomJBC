@@ -1232,22 +1232,7 @@ footer.contact-footer{
  const table=document.getElementById('hourlyPeriodTableToggle');if(table)table.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 })();
 </script>
-<style id="v77-layout-order-fix">
-/* V77 FIX – pevné svislé pořadí ovládání a grafu */
-#hourlyYearGraph > .hourly-year-head{display:block!important;width:100%!important;min-width:0!important}
-#hourlyYearGraph > .hourly-year-head > .hourly-year-title{display:block!important;width:100%!important;margin:0 0 8px!important}
-#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0 0 8px!important}
-#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0 0 12px!important}
-#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section{display:flex!important;flex:1 1 50%!important;min-width:0!important;width:50%!important;box-sizing:border-box!important}
-#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
-#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
-#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{display:flex!important;flex:1 1 50%!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;min-width:0!important;width:50%!important;box-sizing:border-box!important}
-#hourlyYearGraph > .hourly-year-head > .hourly-period-panel{position:absolute!important;z-index:8!important}
-#hourlyYearGraph > .hourly-year-head > .hourly-year-chart{display:block!important;position:relative!important;clear:both!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
-#hourlyYearGraph > .hourly-year-head > .hourly-period-table-wrap{width:min(1600px,calc(100vw - 32px))!important;max-width:none!important}
-@media(max-width:1050px){#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section,#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{flex:1 1 100%!important;width:100%!important}}
-@media(max-width:700px){#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section{display:block!important}#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{justify-content:flex-start!important;flex-wrap:wrap!important}}
-</style>
+
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -3719,4 +3704,24 @@ button.addEventListener('click',async()=>{if(button.disabled)return;enabled=!ena
 const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mode==='graph'){const c=document.getElementById('hourlyHelpContent');if(c&&!c.querySelector('[data-spot-help]')){const p=document.createElement('section');p.className='hourly-help-section';p.dataset.spotHelp='1';p.innerHTML='<h4>Spotové ceny SPOT</h4><p>Tlačítko SPOT načítá historické spotové ceny z veřejného API Spotovky.cz (zdroj cen OTE-ČR). Roční a denní přehled zobrazuje průměr dostupných čtvrthodinových cen; po otevření konkrétního dne se vykreslí jednotlivé čtvrthodinové ceny. Pravá osa je v Kč/MWh, levá osa zůstává v kWh. Záporné ceny se zobrazují pod nulovou osou. Ceny jsou bez DPH, distribuce a dalších poplatků, nejde o koncovou cenu elektřiny. Chybějící den API se přeskočí a uvede ve stavovém řádku. Zdroj: Spotovky.cz / OTE-ČR.</p>';c.appendChild(p);}}};
 })();
 </script>
+<style id="v77-layout-order-fix-1175">
+/* V77 HOTFIX 1175: force the complete graph module into vertical document flow */
+#hourlyYearGraph{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;float:none!important;clear:both!important;box-sizing:border-box!important}
+#hourlyYearGraph > .hourly-year-head{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:stretch!important;justify-items:stretch!important;gap:0!important;width:100%!important;max-width:100%!important;min-width:0!important;float:none!important;clear:both!important}
+#hourlyYearGraph > .hourly-year-head > *{grid-column:1 / -1!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;justify-self:stretch!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-year-title{order:1!important;margin:0 0 8px!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{order:2!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;margin:0 0 8px!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{order:3!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 12px!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-period-panel{order:4!important;position:absolute!important;z-index:20!important;width:auto!important;max-width:calc(100% - 24px)!important;min-width:0!important;justify-self:start!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-year-chart{order:5!important;display:block!important;position:relative!important;inset:auto!important;clear:both!important;margin:0!important;height:auto!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-period-table-wrap{order:6!important;width:100vw!important;max-width:calc(100vw - 32px)!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-layer-note{order:7!important}
+#hourlyYearGraph > .hourly-year-head > .hourly-year-status{order:8!important}
+#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section{display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;width:100%!important;min-width:0!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important}
+#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;flex-flow:row nowrap!important;justify-content:flex-end!important}
+@media(max-width:1050px){#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section,#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{flex:1 1 100%!important;width:100%!important}}
+@media(max-width:700px){#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{justify-content:flex-start!important;flex-wrap:wrap!important}}
+</style>
 </body></html>
