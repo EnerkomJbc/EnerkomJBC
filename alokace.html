@@ -1233,6 +1233,99 @@ footer.contact-footer{
 })();
 </script>
 
+
+<style id="v77-graph-layout-final">
+/* V77 – dvě samostatné zelené sekce vedle sebe, bez překrývání */
+#hourlyYearGraph>.hourly-year-head>.hourly-data-controls-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+ align-items:stretch!important;
+ gap:10px!important;
+ flex-wrap:nowrap!important;
+ width:100%!important;
+ min-width:0!important;
+}
+#hourlyYearGraph .hourly-filter-section,
+#hourlyYearGraph .hourly-window-inline{
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:7px 9px!important;
+ background:#edf5ed!important;
+ border:1px solid #d5e4d5!important;
+ border-radius:8px!important;
+}
+#hourlyYearGraph .hourly-filter-section{width:100%!important;flex:initial!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+#hourlyYearGraph .hourly-filter-section .hourly-filter,
+#hourlyYearGraph #hourlySourceFilterPanel,
+#hourlyYearGraph #hourlyConsumerFilterPanel{
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ flex:initial!important;
+}
+#hourlyYearGraph .hourly-filter-section .hourly-filter>summary{
+ display:flex!important;
+ align-items:center!important;
+ gap:6px!important;
+ min-width:0!important;
+ white-space:normal!important;
+}
+#hourlyYearGraph .hourly-filter-summary{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#hourlyYearGraph .hourly-window-inline{
+ width:100%!important;
+ flex:initial!important;
+ justify-content:space-between!important;
+ flex-wrap:wrap!important;
+ gap:6px!important;
+}
+#hourlyYearGraph .hourly-window-inline .hourly-mode{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;padding:7px 9px!important}
+#hourlyYearGraph .hourly-window-inline .hourly-sun-setting{flex:0 0 auto!important}
+@media(max-width:700px){
+ #hourlyYearGraph>.hourly-year-head>.hourly-data-controls-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important}
+ #hourlyYearGraph .hourly-filter-section,#hourlyYearGraph .hourly-window-inline{padding:6px!important}
+ #hourlyYearGraph .hourly-filter-section .hourly-filter-bar{grid-template-columns:minmax(0,1fr)!important}
+ #hourlyYearGraph .hourly-window-inline .hourly-mode{flex-basis:100%!important}
+}
+/* Tabulka nikdy nepřesáhne šířku vykresleného grafu. */
+#hourlyYearGraph .hourly-period-table-wrap{
+ position:static!important;
+ left:auto!important;
+ transform:none!important;
+ width:100%!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ margin:12px 0 10px!important;
+ overflow:auto!important;
+}
+/* Plovoucí období napravo od svislé osy a jejích popisků. */
+#hourlyYearGraph .hourly-plot-area{position:relative!important;min-width:0!important}
+#hourlyYearGraph .hourly-plot-area>.hourly-period-panel{
+ position:absolute!important;
+ top:8px!important;
+ left:82px!important;
+ right:auto!important;
+ z-index:20!important;
+ width:max-content!important;
+ max-width:calc(100% - 94px)!important;
+ margin:0!important;
+}
+/* Informace o typu grafu a počtu období už nepatří pod graf. Jednotka zůstává u osy Y. */
+#hourlyYearGraph .hourly-year-status{display:none!important}
+#hourlyYearChart:after{display:none!important;content:none!important}
+</style>
+
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -2313,7 +2406,7 @@ function renderHourlyYearGraph(){
  else{const range=$('hourlyDisplayRange');if(range)range.hidden=true;title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ds=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),di=ds.indexOf(hourlyDrill.day),ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),mi=ms.indexOf(hourlyDrill.month);prev.disabled=di>0?false:mi<=0;next.disabled=di>=0&&di<ds.length-1?false:mi<0||mi>=ms.length-1}
  const titleOnGraph=$('hourlyDrillTitle');if(titleOnGraph)titleOnGraph.hidden=hourlyDrill.level!=='month';updateHourlyPeriodPanel();
  const panel=host.closest('.hourly-year-graph');if(panel)panel.classList.toggle('is-bar-view',hourlyBarsVisible);$('hourlySunSetting')?.classList.toggle('visible',hourlyBarsVisible||hourlyLayersVisible.sun);const note=$('hourlyLayerNote');if(note)note.hidden=hourlyChartStyle!=='bars';hourlyColorSvgPreview();hourlyColorSvgPreview();
- $('hourlyYearStatus').textContent=(hourlyBarsVisible?'Sloupce':'')+(hourlyBarsVisible&&hourlyLineVisible?' + ':'')+(hourlyLineVisible?'Spojnice':'')+' · '+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
+ $('hourlyYearStatus').textContent='';
 }
 function showHourlyHelp(mode){
  const modal=$('hourlyHelpModal'),title=$('hourlyHelpTitle'),content=$('hourlyHelpContent');if(!modal||!title||!content)return;
