@@ -3590,16 +3590,7 @@ function renderReviewPopup(){
 
 
 
-<script id="v77-hourly-metric-filter-help">
-(function(){
- const original=showHourlyHelp;
- showHourlyHelp=function(mode){original(mode);if(mode!=='graph')return;const host=document.getElementById('hourlyHelpContent');if(!host||host.querySelector('[data-hourly-metric-filter-help]'))return;
- const section=document.createElement('section');section.className='hourly-help-section';section.dataset.hourlyMetricFilterHelp='1';
- section.innerHTML='<h4>Rozšířené filtrování výroby a sdílení</h4><p>Časové režimy Vše, Solární okno a Provoz FVE standardně filtrují pouze spotřebu. Výroba a sdílení zůstávají v plné naměřené hodnotě, protože jejich rozdíly mezi režimy jsou v souhrnu zanedbatelné. Pokud chcete zobrazit i jejich filtrované průběhy, zapněte níže příslušnou volbu.</p><div class="hourly-metric-filter-options" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px;background:#f2f7f2;border:1px solid #dce8dc;border-radius:8px"><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hourly-metric-filter="production"> Filtrovat také Výrobu</label><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hourly-metric-filter="sharing"> Filtrovat také Sdílení</label></div><p style="font-size:13px;color:#718071;margin-top:8px">Výchozí stav obou voleb je vypnuto. Změna se projeví ihned v grafu; nastavení se zapamatuje v tomto prohlížeči.</p>';
- host.appendChild(section);section.querySelectorAll('[data-hourly-metric-filter]').forEach(input=>{const key=input.dataset.hourlyMetricFilter;input.checked=hourlyFilterMetrics[key]===true;input.addEventListener('change',()=>{hourlyFilterMetrics[key]=input.checked;try{localStorage.setItem('enerkom-hourly-filter-metrics-v77',JSON.stringify(hourlyFilterMetrics))}catch(e){}if(hourlyLoaded)renderHourlyYearGraph()})});
- };
-})();
-</script>
+
 </body></html>');
  w.document.close();
  w.document.getElementById('prev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);renderReviewPopup()});
@@ -3950,6 +3941,36 @@ return true;
 const original=renderHourlyYearGraph;renderHourlyYearGraph=function(){original();if(!enabled){document.querySelectorAll('#hourlyYearChart .hourly-bars-layer svg,#hourlyYearChart .hourly-lines-layer svg').forEach(svg=>svg.setAttribute('viewBox','0 0 1400 390'));}else setButtonState(render()?'ready':'error');};
 button.addEventListener('click',async()=>{if(button.disabled)return;enabled=!enabled;button.classList.toggle('active',enabled);button.setAttribute('aria-pressed',String(enabled));if(!enabled){setButtonState('off');const stack=document.querySelector('#hourlyYearChart .hourly-chart-stack');if(stack)stack.querySelector('.hourly-spot-layer')?.remove();if(hourlyLoaded)renderHourlyYearGraph();return;}setButtonState('loading');if(!loaded||missing>0){button.disabled=true;const status=document.getElementById('hourlyYearStatus');if(status)status.textContent='Načítám historické spotové ceny z API Spotovky.cz…';try{if(!hourlyLoaded)await loadHourlyYearData();await load();}catch(e){if(!hourlyLoaded)hourlyLoadPromise=null;if(status)status.textContent='Spotové ceny se nepodařilo načíst: '+e.message+' Kliknutím na SPOT lze načítání opakovat.';setButtonState('error');}finally{button.disabled=false;}}if(hourlyLoaded)renderHourlyYearGraph();else setButtonState('error');});
 const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mode==='graph'){const c=document.getElementById('hourlyHelpContent');if(c&&!c.querySelector('[data-spot-help]')){const p=document.createElement('section');p.className='hourly-help-section';p.dataset.spotHelp='1';p.innerHTML='<h4>Spotové ceny SPOT</h4><p>Tlačítko SPOT načítá historické spotové ceny z veřejného API Spotovky.cz (zdroj cen OTE-ČR). Roční a denní přehled zobrazuje průměr dostupných čtvrthodinových cen; po otevření konkrétního dne se vykreslí jednotlivé čtvrthodinové ceny. Pravá osa je v Kč/MWh, levá osa zůstává v kWh. Záporné ceny se zobrazují pod nulovou osou. Ceny jsou bez DPH, distribuce a dalších poplatků, nejde o koncovou cenu elektřiny. Chybějící den API se přeskočí a uvede ve stavovém řádku. Zdroj: Spotovky.cz / OTE-ČR.</p>';c.appendChild(p);}}};
+})();
+</script>
+
+<script id="v77-hourly-metric-filter-help">
+(function(){
+ 'use strict';
+ const original=window.showHourlyHelp;
+ if(typeof original!=='function'||window.__v77MetricHelpBound)return;
+ window.__v77MetricHelpBound=true;
+ window.showHourlyHelp=function(mode){
+  original(mode);
+  if(mode!=='graph')return;
+  const host=document.getElementById('hourlyHelpContent');
+  if(!host||host.querySelector('[data-hourly-metric-filter-help]'))return;
+  const section=document.createElement('section');
+  section.className='hourly-help-section';
+  section.dataset.hourlyMetricFilterHelp='1';
+  section.innerHTML='<h4>Rozšířené filtrování výroby a sdílení</h4><p>Časové režimy Vše, Solární okno a Provoz FVE standardně filtrují pouze spotřebu. Výroba a sdílení se zobrazují v plné naměřené hodnotě. Pokud chcete zobrazit také jejich filtrované průběhy, zapněte příslušnou volbu níže.</p><div class="hourly-metric-filter-options" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px;background:#f2f7f2;border:1px solid #dce8dc;border-radius:8px"><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hourly-metric-filter="production"> Filtrovat také Výrobu</label><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hourly-metric-filter="sharing"> Filtrovat také Sdílení</label></div><p style="font-size:13px;color:#718071;margin-top:8px">Obě volby jsou ve výchozím stavu vypnuté. Změna se projeví ihned v grafu a nastavení se uloží v tomto prohlížeči.</p>';
+  host.appendChild(section);
+  section.querySelectorAll('[data-hourly-metric-filter]').forEach(input=>{
+   const key=input.dataset.hourlyMetricFilter;
+   input.checked=window.hourlyFilterMetrics?.[key]===true;
+   input.addEventListener('change',()=>{
+    if(!window.hourlyFilterMetrics)return;
+    window.hourlyFilterMetrics[key]=input.checked;
+    try{localStorage.setItem('enerkom-hourly-filter-metrics-v77',JSON.stringify(window.hourlyFilterMetrics))}catch(e){}
+    if(window.hourlyLoaded&&typeof window.renderHourlyYearGraph==='function')window.renderHourlyYearGraph();
+   });
+  });
+ };
 })();
 </script>
 </body></html>
