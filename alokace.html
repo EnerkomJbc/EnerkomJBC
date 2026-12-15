@@ -1087,6 +1087,18 @@ footer.contact-footer{
 .hourly-color-note{margin-top:12px;padding:9px 11px;border-radius:8px;background:#f1f7fc;color:#38536c;font-size:12px}.hourly-color-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}.hourly-color-actions button{min-height:42px;padding:8px 15px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#263442;font:inherit;font-weight:650;cursor:pointer}.hourly-color-actions .save{border-color:#1472c9;background:#1472c9;color:#fff}.hourly-color-actions .reset{margin-right:auto}
 @media(max-width:950px){.hourly-filter-bar{flex-wrap:wrap}#hourlySourceFilterPanel{flex:2 1 300px}#hourlyConsumerFilterPanel{flex:1 1 210px}.hourly-sun-setting{flex:1 1 100%;width:max-content}.hourly-color-groups{grid-template-columns:1fr}}@media(max-width:600px){.hourly-color-body{padding:10px}.hourly-color-head h3{font-size:16px}.hourly-color-preview svg{height:180px}.hourly-color-row{grid-template-columns:minmax(90px,1fr) 42px 42px 100px}}
 
+
+/* V76 – filtry a časové režimy v jednom kompaktním řádku */
+.hourly-data-controls-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.hourly-filter-section{flex:0 1 auto;min-width:0;padding:5px 6px}
+.hourly-filter-section .hourly-filter-bar{gap:6px}
+.hourly-filter-section .hourly-filter{flex:0 1 205px;width:205px;min-width:150px;max-width:205px}
+.hourly-filter-section .hourly-filter>summary{gap:7px;padding:8px 9px}
+.hourly-window-inline{flex:1 1 auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;padding:5px 7px;gap:6px}
+.hourly-window-inline .hourly-mode{white-space:nowrap;padding:7px 10px}
+.hourly-window-inline .hourly-sun-setting{flex:0 0 auto;gap:3px;padding:2px 5px}
+.hourly-window-inline .hourly-sun-setting input{width:36px;padding:3px 4px;text-align:center}
+@media(max-width:900px){.hourly-data-controls-row{align-items:stretch}.hourly-filter-section{flex:1 1 100%}.hourly-filter-section .hourly-filter{flex:1 1 180px;width:auto;max-width:none}.hourly-window-inline{flex-wrap:wrap}}
 </style>
 <style id="allocation-compact-editable-fix">.allocation-calc-table th,.allocation-calc-table td{padding:2px 3px!important;line-height:1.05!important}.allocation-calc-table td:first-child{line-height:1.08!important}.allocation-calc-table .allocation-edit{padding:2px 3px!important;min-height:22px!important;height:22px!important;font-size:12px!important}.allocation-calc-table .allocation-compare-blue{display:block;box-sizing:border-box;width:100%;margin-top:2px;padding:2px 3px!important;min-height:22px!important;height:22px!important;font-size:12px!important}.allocation-calc-table .allocation-blue-share{height:auto!important;min-height:0!important;border:0!important;background:transparent!important;color:#2563eb;text-align:right;font-weight:700}.allocation-calc-table .priority-adjust-cell{display:block!important}.allocation-calc-table .priority-adjust-cell>.priority-edit{display:inline-block;width:calc(100% - 1px)}.allocation-calc-table .priority-share-inline{display:block;text-align:right;font-size:11px}.allocation-calc-table .allocation-blue-adjusted{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}.allocation-calc-table .allocation-blue-final-kwh,.allocation-calc-table .allocation-blue-final-percent{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}@media(max-width:900px){.allocation-calc-table th,.allocation-calc-table td{padding:2px!important}.allocation-calc-table .allocation-edit{font-size:11px!important;min-height:20px!important;height:20px!important}}
 </style><link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=73-shared-layout-recovery-20261213-1"></head>
@@ -1170,16 +1182,7 @@ footer.contact-footer{
 <div class="hourly-year-graph" id="hourlyYearGraph">
  <div class="hourly-year-head">
   <div class="hourly-year-title"><div class="hourly-year-title-line"><h2>Spotřeba, výroba a sdílení v čase</h2><button type="button" class="hourly-graph-help" id="hourlyGraphHelp" aria-label="Nápověda ke grafu" title="Nápověda ke grafu">?<span class="sr-only">Nápověda ke grafu</span></button></div></div>
-  <div class="hourly-control-sections">
-  <div class="hourly-window-section" role="group" aria-label="Časové režimy">
-   <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span> Vše</button>
-   <button type="button" class="hourly-mode active" data-hourly-mode="fve" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#1682c5" stroke="#fff" stroke-width="1"><path d="M4 3h16l2 12H2L4 3Z"/><path d="m8 4-2 10m7-10-1 10m5-10 2 10M3 9h18" fill="none"/><path d="M12 15v4m-4 2h8" fill="none" stroke="#1682c5" stroke-width="2"/></svg></span> Provoz FVE</button>
-   <button type="button" class="hourly-mode active" data-hourly-mode="sun" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e9a018" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#e9a018" stroke="none"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></svg></span> Solární okno</button>
-   <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">±</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5" aria-label="Rozšíření solárního okna v hodinách"><span>hod.</span></div>
-  </div>
-  
- </div>
- </div>
+
  <div class="hourly-metric-toolbar">
  <div class="hourly-year-legend hourly-metric-section" id="hourlyMetricLegend" aria-label="Veličiny grafu">
  <button type="button" class="hourly-metric-toggle active" data-metric="production" aria-pressed="true"><i class="hourly-legend-production"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5C11 3.5 4.2 7.1 3.3 14.2c-.4 3.2 1.7 5.4 4.7 5.2 7.2-.5 11.8-7.4 12.5-15.9Z"/></svg></i>Výroba</button>
@@ -1198,7 +1201,7 @@ footer.contact-footer{
  </button>
 </div>
 </div>
- <div class="hourly-data-controls-row"><div class="hourly-filter-section"><div class="hourly-filter-bar" id="hourlyFilterBar">
+ <div class="hourly-data-controls-row"> <div class="hourly-data-controls-row"><div class="hourly-filter-section"><div class="hourly-filter-bar" id="hourlyFilterBar">
   <details class="hourly-filter" id="hourlySourceFilterPanel">
    <summary><span class="filter-leading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="2.5" fill="#f7bd36" stroke="#d28b13"/><path d="m3 8 15-2-2 12H5L3 8Z" fill="#25834b" stroke="#176c3a"/><path d="m8 9-1 7m6-8-1 8m-6-4h11" stroke="#e8f4eb" stroke-width="1.2"/></svg></span><span>Výrobní zdroje</span><span class="hourly-filter-summary" id="hourlySourceFilterSummary">Všechny</span></summary>
    <div class="hourly-filter-popover"><div class="hourly-filter-actions"><button type="button" data-hourly-clear="source">Vybrat všechny</button></div><div class="hourly-filter-options" id="hourlySourceFilterOptions"></div></div>
@@ -1208,7 +1211,12 @@ footer.contact-footer{
    <div class="hourly-filter-popover"><div class="hourly-filter-actions"><button type="button" data-hourly-clear="consumer">Vybrat všechna</button></div><div class="hourly-filter-options" id="hourlyConsumerFilterOptions"></div></div>
   </details>
 
-</div></div> </div>
+</div></div><div class="hourly-window-section hourly-window-inline" role="group" aria-label="Časové režimy">
+   <button type="button" class="hourly-mode active" data-hourly-mode="all" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span> Vše</button>
+   <button type="button" class="hourly-mode active" data-hourly-mode="fve" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#1682c5" stroke="#fff" stroke-width="1"><path d="M4 3h16l2 12H2L4 3Z"/><path d="m8 4-2 10m7-10-1 10m5-10 2 10M3 9h18" fill="none"/><path d="M12 15v4m-4 2h8" fill="none" stroke="#1682c5" stroke-width="2"/></svg></span> Provoz FVE</button>
+   <button type="button" class="hourly-mode active" data-hourly-mode="sun" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e9a018" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#e9a018" stroke="none"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></svg></span> Solární okno</button>
+   <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">±</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5" aria-label="Rozšíření solárního okna v hodinách"><span>hod.</span></div>
+  </div></div>
 <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Roční přehled</strong><span id="hourlyDisplayRange" class="hourly-display-range"></span><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
