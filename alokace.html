@@ -1350,8 +1350,11 @@ footer.contact-footer{
    <button type="button" class="hourly-mode active" data-hourly-mode="sun" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e9a018" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#e9a018" stroke="none"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></svg></span> Solární okno</button>
    <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">±</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5" aria-label="Rozšíření solárního okna v hodinách"><span>h</span></div>
   </div></div>
+</div>
+<div class="hourly-plot-area">
 <div class="hourly-period-panel"><div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle" class="hourly-drill-title">Roční přehled</strong><div class="hourly-period-range" id="hourlyPeriodRange" aria-live="polite"></div><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
+</div>
  <div class="hourly-period-table-wrap" id="hourlyPeriodTableWrap" hidden></div>
 
  <div class="hourly-layer-note" id="hourlyLayerNote" hidden></div>
@@ -3723,5 +3726,25 @@ const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mo
 #hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;flex-flow:row nowrap!important;justify-content:flex-end!important}
 @media(max-width:1050px){#hourlyYearGraph > .hourly-year-head > .hourly-data-controls-row{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-filter-section,#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{flex:1 1 100%!important;width:100%!important}}
 @media(max-width:700px){#hourlyYearGraph > .hourly-year-head > .hourly-metric-toolbar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-data-controls-row > .hourly-window-inline{justify-content:flex-start!important;flex-wrap:wrap!important}}
+
+<style id="v77-structural-graph-layout-fix">
+/* V77 – strukturální oprava: ovládání končí před samostatnou grafovou oblastí */
+#hourlyYearGraph{display:block!important;width:100%!important;min-width:0!important;float:none!important;clear:both!important}
+#hourlyYearGraph>.hourly-year-head{display:block!important;width:100%!important;min-width:0!important;float:none!important;clear:both!important;overflow:visible!important}
+#hourlyYearGraph .hourly-metric-toolbar{display:flex!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#hourlyYearGraph .hourly-data-controls-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;margin:8px 0 12px!important;float:none!important;clear:both!important;box-sizing:border-box!important}
+#hourlyYearGraph .hourly-filter-section,#hourlyYearGraph .hourly-window-inline{display:flex!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{display:flex!important;flex-flow:row nowrap!important;width:100%!important;min-width:0!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+#hourlyYearGraph .hourly-window-inline{justify-content:flex-start!important;flex-flow:row nowrap!important;overflow-x:auto!important}
+#hourlyYearGraph .hourly-plot-area{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#hourlyYearGraph .hourly-plot-area>.hourly-period-panel{display:flex!important;position:absolute!important;z-index:20!important;top:12px!important;left:12px!important;right:auto!important;bottom:auto!important;width:max-content!important;max-width:calc(100% - 24px)!important;margin:0!important;box-sizing:border-box!important}
+#hourlyYearGraph .hourly-plot-area>.hourly-year-chart{display:block!important;position:relative!important;float:none!important;clear:both!important;order:initial!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#hourlyYearGraph>.hourly-period-table-wrap,#hourlyYearGraph>.hourly-layer-note,#hourlyYearGraph>.hourly-year-status{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:700px){
+ #hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}
+ #hourlyYearGraph .hourly-window-inline{flex-wrap:wrap!important;overflow:visible!important}
+}
+</style>
 </style>
 </body></html>
