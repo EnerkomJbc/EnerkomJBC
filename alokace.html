@@ -2354,6 +2354,9 @@ function hourlyMonthlyTotals(mode,variation){
 let hourlyDrill={level:'month',month:null,day:null};
 let hourlySourceFilter=[],hourlyConsumerFilter=[],hourlySourceIds=[],hourlyConsumerIds=[],hourlySourceNames={},hourlyConsumerNames={},hourlyConsumerSourceMap={};
 let hourlyMetricVisible={production:true,sharing:true,consumption:true};
+// V77: filtrování výroby a sdílení je volitelné; výchozí stav je vypnuto.
+let hourlyFilterMetrics={production:false,sharing:false};
+try{const saved=JSON.parse(localStorage.getItem('enerkom-hourly-filter-metrics-v77')||'null');if(saved&&typeof saved==='object'){hourlyFilterMetrics.production=saved.production===true;hourlyFilterMetrics.sharing=saved.sharing===true}}catch(e){}
 // Jednotný analytický režim ovládá současně oba typy grafu.
 function hourlyEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function hourlyEligibleConsumerIds(){
@@ -2457,7 +2460,7 @@ function renderHourlyPeriodTable(bins){
  const periodLabel=bin=>hourlyDrill.level==='month'?monthNames[Number(bin.key)]:
   hourlyDrill.level==='day'?String(bin.key)+'. '+monthNames[hourlyDrill.month]:
   String(bin.key).padStart(2,'0')+':00';
- const rows=(bins||[]).map(bin=>{const a=bin.sets.all||{},sun=bin.sets.sun||{},fve=bin.sets.fve||{},balance=Number(a.production||0)-Number(a.consumption||0),ratio=Number(a.consumption||0)>0?100*Number(a.sharing||0)/Number(a.consumption||0):0;return '<tr><td>'+periodLabel(bin)+'</td><td>'+fmt(a.production)+'</td><td>'+fmt(a.consumption)+'</td><td>'+fmt(a.sharing)+'</td><td>'+fmt(balance)+'</td><td>'+fmt(ratio)+' %</td><td>'+fmt(sun.production)+'</td><td>'+fmt(sun.consumption)+'</td><td>'+fmt(sun.sharing)+'</td><td>'+fmt(fve.production)+'</td><td>'+fmt(fve.consumption)+'</td><td>'+fmt(fve.sharing)+'</td></tr>'}).join('');
+ const rows=(bins||[]).map(bin=>{const a=bin.sets.all||{},sun=bin.sets.sun||{},fve=bin.sets.fve||{},balance=Number(a.production||0)-Number(a.consumption||0),ratio=Number(a.consumption||0)>0?100*Number(a.sharing||0)/Number(a.consumption||0):0,na='—';return '<tr><td>'+periodLabel(bin)+'</td><td>'+fmt(a.production)+'</td><td>'+fmt(a.consumption)+'</td><td>'+fmt(a.sharing)+'</td><td>'+fmt(balance)+'</td><td>'+fmt(ratio)+' %</td><td>'+(hourlyFilterMetrics.production?fmt(sun.production):na)+'</td><td>'+fmt(sun.consumption)+'</td><td>'+(hourlyFilterMetrics.sharing?fmt(sun.sharing):na)+'</td><td>'+(hourlyFilterMetrics.production?fmt(fve.production):na)+'</td><td>'+fmt(fve.consumption)+'</td><td>'+(hourlyFilterMetrics.sharing?fmt(fve.sharing):na)+'</td></tr>'}).join('');
  wrap.innerHTML='<div class="hourly-period-table-heading">Podrobná data zobrazeného období</div><table class="hourly-period-table"><thead><tr><th>Období</th><th>Výroba celkem (kWh)</th><th>Spotřeba celkem (kWh)</th><th>Sdílení celkem (kWh)</th><th>Bilance výroba − spotřeba (kWh)</th><th>Podíl sdílení na spotřebě</th><th>Výroba – solární okno</th><th>Spotřeba – solární okno</th><th>Sdílení – solární okno</th><th>Výroba – provoz FVE</th><th>Spotřeba – provoz FVE</th><th>Sdílení – provoz FVE</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 function renderHourlyYearGraph(){
@@ -2475,12 +2478,13 @@ function renderHourlyYearGraph(){
   if(!binsMap.has(key))binsMap.set(key,{key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}});
   const bin=binsMap.get(key),production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0),consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
   let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
-  ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){bin.sets[mode].production+=production;bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
+  ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){if(mode==='all'||hourlyFilterMetrics.production)bin.sets[mode].production+=production;if(mode==='all'||hourlyFilterMetrics.sharing)bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
   const activeSources=hourlyActiveSourceIds(row,selectedSources);if(activeSources.length)bin.sets.fve.consumption+=consumption;
-  activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0);Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val})});
+  if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
+  if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val})});
  });
  let bins=[...binsMap.values()].sort((x,y)=>+x.key- +y.key);if(hourlyDrill.level==='month')bins=bins.filter(x=>hourlyRows.some(r=>r.month===+x.key));
- const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),values=bins.flatMap(x=>visibleModes.flatMap(m=>keys.map(k=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
+ const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>visibleModes.filter(m=>m==='all'||k==='consumption'||hourlyFilterMetrics[k]),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
  const label=x=>hourlyDrill.level==='month'?monthNames[+x.key]:hourlyDrill.level==='day'?x.key+'.':String(x.key).padStart(2,'0')+':00';
  const previewMonth=hourlyDrill.level==='month'?Number(bins[0]?.key||hourlyRows[0]?.month):hourlyDrill.month;
  const previewBin={key:String(previewMonth),sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}};
@@ -2488,9 +2492,10 @@ function renderHourlyYearGraph(){
   const production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0),consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
   let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
   if(hourlyInclude(row,'all',variation)){previewBin.sets.all.production+=production;previewBin.sets.all.consumption+=consumption;previewBin.sets.all.sharing+=sharing}
-  if(hourlyInclude(row,'sun',variation)){previewBin.sets.sun.production+=production;previewBin.sets.sun.consumption+=consumption;previewBin.sets.sun.sharing+=sharing}
+  if(hourlyInclude(row,'sun',variation)){if(hourlyFilterMetrics.production)previewBin.sets.sun.production+=production;previewBin.sets.sun.consumption+=consumption;if(hourlyFilterMetrics.sharing)previewBin.sets.sun.sharing+=sharing}
   const activeSources=hourlyActiveSourceIds(row,selectedSources);if(activeSources.length)previewBin.sets.fve.consumption+=consumption;
-  activeSources.forEach(id=>{previewBin.sets.fve.production+=(row.productionBySource[id]||0);Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))previewBin.sets.fve.sharing+=val})});
+  if(hourlyFilterMetrics.production)activeSources.forEach(id=>previewBin.sets.fve.production+=(row.productionBySource[id]||0));
+  if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))previewBin.sets.fve.sharing+=val}));
  });
  hourlyColorPreviewBin=previewBin;
  hourlyColorPreviewBin=bins[0]||null;
@@ -2502,7 +2507,7 @@ function renderHourlyYearGraph(){
   bins.forEach((bin,i)=>{const gx=left+i*(gw+gap),base=top+ph;
    keys.forEach((k,ki)=>{
     const cx=gx+gw/2+(ki-(keys.length-1)/2)*cw,outer=Math.max(5,cw*1.12);
-    ['all','sun','fve'].forEach(m=>{if(!visibleModes.includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;
+    ['all','sun','fve'].forEach(m=>{if(!visibleModesFor(k).includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;
      const widths={all:1,sun:.80,fve:.60},width=Math.max(3,outer*widths[m]),x=cx-width/2,y=yAt(val),barHeight=base-y;
      const cfg=hourlyColorSettings[hourlyColorKey(k,m)],fill=cfg.fill,fillOpacity=1,strokeColor=cfg.stroke,strokeWidth=1.6,dash=hourlyColorDash(cfg.style)?' stroke-dasharray="'+hourlyColorDash(cfg.style)+'"':'';
      z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+width.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="1.5" fill="'+fill+'" fill-opacity="'+fillOpacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWidth+'"'+dash+' vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
@@ -2516,7 +2521,7 @@ function renderHourlyYearGraph(){
  const barSvg=makeSvg();
   const xAt=i=>left+i*(gw+gap)+gw/2;
   let lineSvg='<svg class="hourly-line-overlay" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="Spojnicový průběh výroby, spotřeby a sdílení"><defs><filter id="hourlySeriesShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#334155" flood-opacity=".22"/></filter></defs>';
-  keys.forEach(k=>visibleModes.forEach(m=>{
+  keys.forEach(k=>visibleModesFor(k).forEach(m=>{
    const pts=bins.map((x,i)=>[xAt(i),yAt(x.sets[m][k]),x.sets[m][k]]);if(!pts.length)return;
    const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' '),dash=m==='sun'?' stroke-dasharray="10 6"':m==='fve'?' stroke-dasharray="3 5"':'';
    lineSvg+='<path d="'+d+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(m==='all'?3.5:2.5)+'" stroke-linecap="round"'+dash+' opacity="'+(m==='all'?'.98':m==='sun'?'.88':'.78')+'" filter="url(#hourlySeriesShadow)"><title>'+labels[k]+' · '+names[m]+'</title></path>';
@@ -3584,6 +3589,17 @@ function renderReviewPopup(){
 
 
 
+
+<script id="v77-hourly-metric-filter-help">
+(function(){
+ const original=showHourlyHelp;
+ showHourlyHelp=function(mode){original(mode);if(mode!=='graph')return;const host=document.getElementById('hourlyHelpContent');if(!host||host.querySelector('[data-hourly-metric-filter-help]'))return;
+ const section=document.createElement('section');section.className='hourly-help-section';section.dataset.hourlyMetricFilterHelp='1';
+ section.innerHTML='<h4>Rozšířené filtrování výroby a sdílení</h4><p>Časové režimy Vše, Solární okno a Provoz FVE standardně filtrují pouze spotřebu. Výroba a sdílení zůstávají v plné naměřené hodnotě, protože jejich rozdíly mezi režimy jsou v souhrnu zanedbatelné. Pokud chcete zobrazit i jejich filtrované průběhy, zapněte níže příslušnou volbu.</p><div class="hourly-metric-filter-options" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px;background:#f2f7f2;border:1px solid #dce8dc;border-radius:8px"><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hourly-metric-filter="production"> Filtrovat také Výrobu</label><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hourly-metric-filter="sharing"> Filtrovat také Sdílení</label></div><p style="font-size:13px;color:#718071;margin-top:8px">Výchozí stav obou voleb je vypnuto. Změna se projeví ihned v grafu; nastavení se zapamatuje v tomto prohlížeči.</p>';
+ host.appendChild(section);section.querySelectorAll('[data-hourly-metric-filter]').forEach(input=>{const key=input.dataset.hourlyMetricFilter;input.checked=hourlyFilterMetrics[key]===true;input.addEventListener('change',()=>{hourlyFilterMetrics[key]=input.checked;try{localStorage.setItem('enerkom-hourly-filter-metrics-v77',JSON.stringify(hourlyFilterMetrics))}catch(e){}if(hourlyLoaded)renderHourlyYearGraph()})});
+ };
+})();
+</script>
 </body></html>');
  w.document.close();
  w.document.getElementById('prev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);renderReviewPopup()});
