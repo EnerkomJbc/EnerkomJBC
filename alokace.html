@@ -2080,7 +2080,6 @@ function renderHourlyYearGraph(){
   return z+'<text x="15" y="'+(top+ph/2)+'" transform="rotate(-90 15 '+(top+ph/2)+')" text-anchor="middle" fill="#718071" font-size="14">kWh</text></svg>';
  };
  const barSvg=makeSvg();
-  const gap=bins.length>1?Math.min(10,pw/(bins.length*5)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length);
   const xAt=i=>left+i*(gw+gap)+gw/2;
   let lineSvg='<svg class="hourly-line-overlay" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="Spojnicový průběh výroby, spotřeby a sdílení"><defs><filter id="hourlySeriesShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#334155" flood-opacity=".22"/></filter></defs>';
   keys.forEach(k=>visibleModes.forEach(m=>{
