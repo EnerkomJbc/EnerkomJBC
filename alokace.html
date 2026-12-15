@@ -1194,7 +1194,45 @@ footer.contact-footer{
  #hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 100%!important;min-width:0!important}
  #hourlyYearGraph>.hourly-period-panel{max-width:100%!important;white-space:normal!important}
 }
-</style></head>
+</style>
+<style id="v77-graph-feedback-layout">
+/* V77 – sjednocené finální rozložení podle graf-15-4 */
+#hourlyYearGraph>.hourly-year-head>.hourly-data-controls-row{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+#hourlyYearGraph .hourly-filter-section{flex:1 1 54%!important;min-width:0!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:nowrap!important;gap:9px!important}
+#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 50%!important;width:auto!important;min-width:0!important;max-width:none!important}
+#hourlyYearGraph .hourly-window-inline{flex:0 0 auto!important;margin-left:auto!important;justify-content:flex-end!important;flex-wrap:nowrap!important;white-space:nowrap!important;padding:7px 9px!important}
+#hourlyYearGraph .hourly-period-panel{position:absolute!important;z-index:20!important;top:0!important;left:0!important;width:max-content!important;max-width:min(620px,calc(100% - 16px))!important;margin:0!important;padding:7px 9px!important;background:rgba(247,250,247,.94)!important;box-shadow:0 4px 14px rgba(37,69,40,.18)!important;backdrop-filter:blur(5px)!important}
+#hourlyYearGraph .hourly-drill-head{cursor:grab!important;touch-action:none!important;user-select:none!important}
+#hourlyYearGraph .hourly-graph-help,#hourlyYearGraph .hourly-period-table-toggle{box-sizing:border-box!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:1px solid #a9c5aa!important;border-radius:9px!important;background:linear-gradient(145deg,#f7fbf7,#e6f0e6)!important;color:#47764a!important;vertical-align:middle!important}
+#hourlyYearGraph .hourly-graph-help svg,#hourlyYearGraph .hourly-period-table-toggle svg{width:20px!important;height:20px!important;display:block!important}
+#hourlyYearGraph .hourly-period-table-wrap{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:min(1600px,calc(100vw - 32px))!important;max-width:none!important;box-sizing:border-box!important;margin:16px 0 14px!important;padding:16px!important;overflow:auto!important}
+#hourlyYearGraph .hourly-period-table-heading{font-size:17px;font-weight:750;color:#355b36;margin:0 0 12px}
+#hourlyYearGraph .hourly-period-table{min-width:1250px;font-size:12px}
+#hourlyYearGraph .hourly-period-table th{white-space:normal;text-align:center!important;vertical-align:bottom}
+#hourlyYearGraph .hourly-period-table td{font-variant-numeric:tabular-nums}
+#hourlyYearChart{position:relative!important}
+#hourlyYearChart:after{content:"kWh";position:absolute;top:7px;left:8px;z-index:3;padding:2px 5px;border-radius:4px;background:#ffffffd9;color:#64748b;font-size:11px;font-weight:700;pointer-events:none}
+@media(max-width:1050px){#hourlyYearGraph>.hourly-year-head>.hourly-data-controls-row{flex-wrap:wrap!important}#hourlyYearGraph .hourly-filter-section,#hourlyYearGraph .hourly-window-inline{flex:1 1 100%!important;width:100%!important;margin-left:0!important;justify-content:flex-start!important}}
+@media(max-width:700px){#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 100%!important}#hourlyYearGraph .hourly-period-panel{max-width:calc(100% - 12px)!important}}
+</style>
+<script id="v77-period-overlay-position">
+(function(){
+ const root=document.getElementById('hourlyYearGraph');if(!root)return;
+ const panel=root.querySelector('.hourly-period-panel'),chart=root.querySelector('.hourly-year-chart');
+ if(!panel||!chart)return;
+ const place=()=>{const r=chart.getBoundingClientRect(),p=root.getBoundingClientRect();panel.style.top=Math.max(0,r.top-p.top+8)+'px';panel.style.left='12px';};
+ place();window.addEventListener('resize',place);
+ const observer=new MutationObserver(place);observer.observe(chart,{childList:true,subtree:false});
+ const head=panel.querySelector('.hourly-drill-head');let drag=null;
+ head?.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const pr=panel.getBoundingClientRect(),rr=root.getBoundingClientRect();drag={x:e.clientX-pr.left,y:e.clientY-pr.top,rr};panel.classList.add('is-dragging');head.setPointerCapture(e.pointerId);});
+ head?.addEventListener('pointermove',e=>{if(!drag)return;const rr=root.getBoundingClientRect(),maxX=root.clientWidth-panel.offsetWidth,maxY=root.clientHeight-panel.offsetHeight;panel.style.left=Math.max(0,Math.min(maxX,e.clientX-rr.left-drag.x))+'px';panel.style.top=Math.max(0,Math.min(maxY,e.clientY-rr.top-drag.y))+'px';});
+ const stop=()=>{drag=null;panel.classList.remove('is-dragging')};head?.addEventListener('pointerup',stop);head?.addEventListener('pointercancel',stop);
+ const help=document.getElementById('hourlyGraphHelp');if(help)help.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.1-2 1.4-2 3"/><path d="M12 17.2h.01"/></svg>';
+ const table=document.getElementById('hourlyPeriodTableToggle');if(table)table.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+})();
+</script>
+</head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
         <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
@@ -2186,8 +2224,8 @@ function renderHourlyPeriodTable(bins){
  const periodLabel=bin=>hourlyDrill.level==='month'?monthNames[Number(bin.key)]:
   hourlyDrill.level==='day'?String(bin.key)+'. '+monthNames[hourlyDrill.month]:
   String(bin.key).padStart(2,'0')+':00';
- const rows=(bins||[]).map(bin=>'<tr><td>'+periodLabel(bin)+'</td><td>'+fmt(bin.sets.all.production)+'</td><td>'+fmt(bin.sets.all.consumption)+'</td><td>'+fmt(bin.sets.all.sharing)+'</td></tr>').join('');
- wrap.innerHTML='<table class="hourly-period-table"><thead><tr><th>Období</th><th>Výroba (kWh)</th><th>Spotřeba (kWh)</th><th>Sdílení (kWh)</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ const rows=(bins||[]).map(bin=>{const a=bin.sets.all||{},sun=bin.sets.sun||{},fve=bin.sets.fve||{},balance=Number(a.production||0)-Number(a.consumption||0),ratio=Number(a.consumption||0)>0?100*Number(a.sharing||0)/Number(a.consumption||0):0;return '<tr><td>'+periodLabel(bin)+'</td><td>'+fmt(a.production)+'</td><td>'+fmt(a.consumption)+'</td><td>'+fmt(a.sharing)+'</td><td>'+fmt(balance)+'</td><td>'+fmt(ratio)+' %</td><td>'+fmt(sun.production)+'</td><td>'+fmt(sun.consumption)+'</td><td>'+fmt(sun.sharing)+'</td><td>'+fmt(fve.production)+'</td><td>'+fmt(fve.consumption)+'</td><td>'+fmt(fve.sharing)+'</td></tr>'}).join('');
+ wrap.innerHTML='<div class="hourly-period-table-heading">Podrobná data zobrazeného období</div><table class="hourly-period-table"><thead><tr><th>Období</th><th>Výroba celkem (kWh)</th><th>Spotřeba celkem (kWh)</th><th>Sdílení celkem (kWh)</th><th>Bilance výroba − spotřeba (kWh)</th><th>Podíl sdílení na spotřebě</th><th>Výroba – solární okno</th><th>Spotřeba – solární okno</th><th>Sdílení – solární okno</th><th>Výroba – provoz FVE</th><th>Spotřeba – provoz FVE</th><th>Sdílení – provoz FVE</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
