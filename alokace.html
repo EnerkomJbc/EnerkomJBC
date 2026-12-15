@@ -3962,12 +3962,11 @@ const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mo
   host.appendChild(section);
   section.querySelectorAll('[data-hourly-metric-filter]').forEach(input=>{
    const key=input.dataset.hourlyMetricFilter;
-   input.checked=window.hourlyFilterMetrics?.[key]===true;
+   input.checked=hourlyFilterMetrics[key]===true;
    input.addEventListener('change',()=>{
-    if(!window.hourlyFilterMetrics)return;
-    window.hourlyFilterMetrics[key]=input.checked;
-    try{localStorage.setItem('enerkom-hourly-filter-metrics-v77',JSON.stringify(window.hourlyFilterMetrics))}catch(e){}
-    if(window.hourlyLoaded&&typeof window.renderHourlyYearGraph==='function')window.renderHourlyYearGraph();
+    hourlyFilterMetrics[key]=input.checked;
+    try{localStorage.setItem('enerkom-hourly-filter-metrics-v77',JSON.stringify(hourlyFilterMetrics))}catch(e){}
+    if(hourlyLoaded)renderHourlyYearGraph();
    });
   });
  };
