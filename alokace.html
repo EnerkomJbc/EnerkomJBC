@@ -2061,7 +2061,7 @@ function renderHourlyYearGraph(){
  hourlyColorPreviewBin=previewBin;
  hourlyColorPreviewBin=bins[0]||null;
  const drill=x=>hourlyDrill.level==='month'?'data-drill="month" data-month="'+x.key+'"':hourlyDrill.level==='day'?'data-drill="day" data-day="'+x.key+'"':'';
- const gap=bins.length>1?Math.min(10,pw/(bins.length*5)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length);
+ const gap=bins.length>1?Math.min(16,pw/(bins.length*4)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length);
  const makeSvg=()=>{
   let z='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="Barevně seskupené vrstvy Celkem, Solární okno a Provoz FVE"><defs></defs>';
   for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);z+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
