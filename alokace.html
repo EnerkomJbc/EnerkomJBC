@@ -1004,8 +1004,8 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-legend-production{background:#25834b}.hourly-legend-sharing{background:#287fc2}.hourly-legend-consumption{background:#df8420}.hourly-metric-toggle[data-metric="production"].active{background:#e2f1e6;border-color:#25834b;color:#185b32}.hourly-metric-toggle[data-metric="sharing"].active{background:#e1effb;border-color:#287fc2;color:#174f82}.hourly-metric-toggle[data-metric="consumption"].active{background:#fff0dc;border-color:#df8420;color:#8c4a08}
 .hourly-compare-toggle{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;color:#425344;font-size:13px;cursor:pointer}
 .hourly-compare-toggle input{width:16px;height:16px;accent-color:#5b7f5c}
-.hourly-compare-note{margin-top:5px;color:#718071;font-size:11px}
-.hourly-compare-note[hidden]{display:none}
+.hourly-layer-note{margin-top:5px;color:#718071;font-size:11px}
+.hourly-layer-note[hidden]{display:none}
 
 .hourly-year-chart{width:100%;min-height:390px;overflow-x:auto;border-radius:8px;background:linear-gradient(180deg,#ffffff 0%,#fbfdfb 100%)}
 .hourly-year-chart svg{display:block;width:100%;min-width:540px;height:390px;overflow:visible}
@@ -1198,7 +1198,7 @@ footer.contact-footer{
 <div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle">Měsíční přehled</strong><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 
- <div class="hourly-compare-note" id="hourlyCompareNote" hidden>Vnořené vrstvy se kreslí od největší po nejmenší: Celkem je nejširší a nejsvětlejší vzadu, Solární okno je uprostřed a Provoz FVE je nejužší, nejtmavší a vpředu. Čárkovaný okraj má pouze Provoz FVE. Šířka je jen vizuální rozlišení; výška sloupce odpovídá hodnotě v kWh.</div>
+ <div class="hourly-layer-note" id="hourlyLayerNote" hidden>Vnořené vrstvy se kreslí od největší po nejmenší: Celkem je nejširší a nejsvětlejší vzadu, Solární okno je uprostřed a Provoz FVE je nejužší, nejtmavší a vpředu. Čárkovaný okraj má pouze Provoz FVE. Šířka je jen vizuální rozlišení; výška sloupce odpovídá hodnotě v kWh.</div>
  <div class="hourly-year-status" id="hourlyYearStatus" aria-live="polite">Načítám hodinové soubory za rok 2026.</div>
 </div>
 <div class="hourly-help-modal" id="hourlyHelpModal" role="presentation" aria-hidden="true">
@@ -2102,7 +2102,7 @@ function renderHourlyYearGraph(){
  if(hourlyDrill.level==='month'){title.textContent='Měsíční přehled';back.hidden=true;prev.hidden=true;next.hidden=true}
  else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
  else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ds=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),di=ds.indexOf(hourlyDrill.day),ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),mi=ms.indexOf(hourlyDrill.month);prev.disabled=di>0?false:mi<=0;next.disabled=di>=0&&di<ds.length-1?false:mi<0||mi>=ms.length-1}
- const panel=host.closest('.hourly-year-graph');if(panel)panel.classList.toggle('is-bar-view',hourlyBarsVisible);$('hourlySunSetting')?.classList.toggle('visible',hourlyBarsVisible||hourlyLayersVisible.sun);const note=$('hourlyCompareNote');if(note)note.hidden=hourlyChartStyle!=='bars';hourlyColorSvgPreview();hourlyColorSvgPreview();
+ const panel=host.closest('.hourly-year-graph');if(panel)panel.classList.toggle('is-bar-view',hourlyBarsVisible);$('hourlySunSetting')?.classList.toggle('visible',hourlyBarsVisible||hourlyLayersVisible.sun);const note=$('hourlyLayerNote');if(note)note.hidden=hourlyChartStyle!=='bars';hourlyColorSvgPreview();hourlyColorSvgPreview();
  $('hourlyYearStatus').textContent=(hourlyBarsVisible?'Sloupce':'')+(hourlyBarsVisible&&hourlyLineVisible?' + ':'')+(hourlyLineVisible?'Spojnice':'')+' · '+bins.length+(hourlyDrill.level==='month'?' měsíců':hourlyDrill.level==='day'?' dnů':' hodin')+'. Hodnoty v kWh.';
 }
 function showHourlyHelp(mode){
