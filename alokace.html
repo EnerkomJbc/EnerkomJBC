@@ -1218,6 +1218,7 @@ footer.contact-footer{
 </style>
 <style id="v78-floating-chart-legend">
 #hourlyYearChart .hourly-floating-legend{position:absolute;top:7px;right:12px;z-index:25;max-width:min(350px,calc(100% - 24px));font-size:11px;color:#334155}
+#hourlyYearChart .hourly-floating-legend.spot-active{right:70px}
 #hourlyYearChart .hourly-floating-legend-toggle{display:flex;align-items:center;justify-content:center;gap:8px;min-width:54px;height:29px;padding:4px 8px;border:1px solid #cbd8cb;border-radius:8px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(15,23,42,.13);backdrop-filter:blur(5px);cursor:pointer}
 #hourlyYearChart .hourly-floating-legend-toggle:hover{background:#f2f7f2;border-color:#91ad93}
 #hourlyYearChart .hourly-legend-mini-samples{display:inline-flex;align-items:center;gap:4px}
@@ -1241,7 +1242,7 @@ footer.contact-footer{
 #hourlyYearChart .hourly-legend-color{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%}
 #hourlyYearChart .hourly-legend-color.spot{width:20px;height:0;flex-basis:20px;border-top:3px dotted #7c3aed;border-radius:0}
 #hourlyYearChart .hourly-legend-color.spot-off{border-top-color:#9ca3af}
-@media(max-width:600px){#hourlyYearChart .hourly-floating-legend{right:7px;top:5px;max-width:calc(100% - 14px)}#hourlyYearChart .hourly-floating-legend-content{padding:8px 9px}}
+@media(max-width:600px){#hourlyYearChart .hourly-floating-legend{right:7px;top:5px;max-width:calc(100% - 14px)}#hourlyYearChart .hourly-floating-legend.spot-active{right:62px}#hourlyYearChart .hourly-floating-legend-content{padding:8px 9px}}
 </style>
 <script id="v77-period-overlay-position">
 (function(){
@@ -2498,7 +2499,7 @@ function renderHourlyFloatingLegend(){
  host.querySelector('.hourly-floating-legend')?.remove();
  const spotOn=$('hourlySpotToggle')?.getAttribute('aria-pressed')==='true';
  const fill=k=>hourlyColorSettings?.[k]?.fill||({production:'#25834b',consumption:'#df8420',sharing:'#287fc2'}[k]||'#64748b');
- const legend=document.createElement('div');legend.className='hourly-floating-legend'+(hourlyLegendExpanded?' is-expanded':'');
+ const legend=document.createElement('div');legend.className='hourly-floating-legend'+(hourlyLegendExpanded?' is-expanded':'')+(spotOn?' spot-active':'');
  legend.innerHTML='<button type="button" class="hourly-floating-legend-toggle" aria-expanded="'+String(hourlyLegendExpanded)+'" aria-controls="hourlyFloatingLegendContent" aria-label="'+(hourlyLegendExpanded?'Sbalit legendu grafu':'Rozbalit legendu grafu')+'" title="Legenda grafu"><span class="hourly-legend-mini-samples" aria-hidden="true"><i class="all"></i><i class="sun"></i><i class="fve"></i></span><span class="hourly-floating-legend-chevron" aria-hidden="true">'+(hourlyLegendExpanded?'▴':'▾')+'</span></button><div class="hourly-floating-legend-content" id="hourlyFloatingLegendContent"><section class="hourly-floating-legend-section"><h4 class="hourly-floating-legend-heading">PLOCHY / SLOUPCE</h4><div class="hourly-floating-legend-row"><i class="hourly-legend-area-sample all"></i>Celkem – plná vrstva</div><div class="hourly-floating-legend-row"><i class="hourly-legend-area-sample sun"></i>Solární okno – čárkovaná vrstva</div><div class="hourly-floating-legend-row"><i class="hourly-legend-area-sample fve"></i>Provoz FVE – tečkovaná vrstva</div></section><section class="hourly-floating-legend-section"><h4 class="hourly-floating-legend-heading">ČÁRY</h4><div class="hourly-floating-legend-row"><i class="hourly-legend-line-sample"></i>Celkem – plná čára</div><div class="hourly-floating-legend-row"><i class="hourly-legend-line-sample sun"></i>Solární okno – čárkovaná čára</div><div class="hourly-floating-legend-row"><i class="hourly-legend-line-sample fve"></i>Provoz FVE – tečkovaná čára</div></section><section class="hourly-floating-legend-section"><h4 class="hourly-floating-legend-heading">VELIČINY A CENY</h4><div class="hourly-floating-legend-row"><i class="hourly-legend-color" style="background:'+fill('production')+'"></i>Výroba</div><div class="hourly-floating-legend-row"><i class="hourly-legend-color" style="background:'+fill('consumption')+'"></i>Spotřeba</div><div class="hourly-floating-legend-row"><i class="hourly-legend-color" style="background:'+fill('sharing')+'"></i>Sdílení</div><div class="hourly-floating-legend-row"><i class="hourly-legend-color spot'+(spotOn?'':' spot-off')+'"></i>SPOT – tečkovaná cena'+(spotOn?'':' (vypnuto)')+'; záporná cena červeně</div></section></div>';
  legend.querySelector('button')?.addEventListener('click',()=>{hourlyLegendExpanded=!hourlyLegendExpanded;renderHourlyFloatingLegend();});
  host.appendChild(legend);
