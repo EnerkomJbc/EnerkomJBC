@@ -1216,6 +1216,33 @@ footer.contact-footer{
 @media(max-width:1050px){#hourlyYearGraph>.hourly-year-head>.hourly-data-controls-row{flex-wrap:wrap!important}#hourlyYearGraph .hourly-filter-section,#hourlyYearGraph .hourly-window-inline{flex:1 1 100%!important;width:100%!important;margin-left:0!important;justify-content:flex-start!important}}
 @media(max-width:700px){#hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap!important}#hourlyYearGraph .hourly-filter-section .hourly-filter{flex:1 1 100%!important}#hourlyYearGraph .hourly-period-panel{max-width:calc(100% - 12px)!important}}
 </style>
+<style id="v78-floating-chart-legend">
+#hourlyYearChart .hourly-floating-legend{position:absolute;top:7px;right:12px;z-index:25;max-width:min(350px,calc(100% - 24px));font-size:11px;color:#334155}
+#hourlyYearChart .hourly-floating-legend-toggle{display:flex;align-items:center;justify-content:center;gap:8px;min-width:54px;height:29px;padding:4px 8px;border:1px solid #cbd8cb;border-radius:8px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(15,23,42,.13);backdrop-filter:blur(5px);cursor:pointer}
+#hourlyYearChart .hourly-floating-legend-toggle:hover{background:#f2f7f2;border-color:#91ad93}
+#hourlyYearChart .hourly-legend-mini-samples{display:inline-flex;align-items:center;gap:4px}
+#hourlyYearChart .hourly-legend-mini-samples i{display:block;width:13px;height:11px;border-radius:2px}
+#hourlyYearChart .hourly-legend-mini-samples .all{background:#9bad9c;border:1px solid #527356}
+#hourlyYearChart .hourly-legend-mini-samples .sun{background:#fff;border:2px dashed #718071}
+#hourlyYearChart .hourly-legend-mini-samples .fve{background:#fff;border:2px dotted #718071}
+#hourlyYearChart .hourly-floating-legend-chevron{font-size:13px;color:#64748b;line-height:1}
+#hourlyYearChart .hourly-floating-legend-content{display:none;margin-top:5px;padding:10px 12px;border:1px solid #cbd8cb;border-radius:9px;background:rgba(255,255,255,.97);box-shadow:0 5px 16px rgba(15,23,42,.17);backdrop-filter:blur(7px)}
+#hourlyYearChart .hourly-floating-legend.is-expanded .hourly-floating-legend-content{display:block}
+#hourlyYearChart .hourly-floating-legend-section+.hourly-floating-legend-section{margin-top:8px;padding-top:7px;border-top:1px solid #e6ece6}
+#hourlyYearChart .hourly-floating-legend-heading{margin:0 0 5px;color:#64748b;font-size:9px;font-weight:800;letter-spacing:.08em}
+#hourlyYearChart .hourly-floating-legend-row{display:flex;align-items:center;gap:8px;min-height:19px;color:#334155;white-space:nowrap}
+#hourlyYearChart .hourly-legend-area-sample{display:inline-block;width:20px;height:11px;flex:0 0 20px;border-radius:2px;background:#dce9dd}
+#hourlyYearChart .hourly-legend-area-sample.all{border:1.5px solid #527356}
+#hourlyYearChart .hourly-legend-area-sample.sun{border:1.5px dashed #718071;background:#f4f7f4}
+#hourlyYearChart .hourly-legend-area-sample.fve{border:1.5px dotted #718071;background:#f4f7f4}
+#hourlyYearChart .hourly-legend-line-sample{display:inline-block;width:20px;height:0;flex:0 0 20px;border-top:3px solid #527356}
+#hourlyYearChart .hourly-legend-line-sample.sun{border-top-style:dashed}
+#hourlyYearChart .hourly-legend-line-sample.fve{border-top-style:dotted}
+#hourlyYearChart .hourly-legend-color{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%}
+#hourlyYearChart .hourly-legend-color.spot{width:20px;height:0;flex-basis:20px;border-top:3px dotted #7c3aed;border-radius:0}
+#hourlyYearChart .hourly-legend-color.spot-off{border-top-color:#9ca3af}
+@media(max-width:600px){#hourlyYearChart .hourly-floating-legend{right:7px;top:5px;max-width:calc(100% - 14px)}#hourlyYearChart .hourly-floating-legend-content{padding:8px 9px}}
+</style>
 <script id="v77-period-overlay-position">
 (function(){
  const root=document.getElementById('hourlyYearGraph');if(!root)return;
@@ -1524,7 +1551,7 @@ footer.contact-footer{
         </div>
     </header>
 
-<script src="shared-layout.js?v=78-spot-axis-check-20261216-2"></script>
+<script src="shared-layout.js?v=78-floating-legend-20261216-1"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -2465,6 +2492,17 @@ function renderHourlyPeriodTable(bins){
  const rows=(bins||[]).map(bin=>{const a=bin.sets.all||{},sun=bin.sets.sun||{},fve=bin.sets.fve||{},balance=Number(a.production||0)-Number(a.consumption||0),ratio=Number(a.consumption||0)>0?100*Number(a.sharing||0)/Number(a.consumption||0):0,na='—';return '<tr><td>'+periodLabel(bin)+'</td><td>'+fmt(a.production)+'</td><td>'+fmt(a.consumption)+'</td><td>'+fmt(a.sharing)+'</td><td>'+fmt(balance)+'</td><td>'+fmt(ratio)+' %</td><td>'+(hourlyFilterMetrics.production?fmt(sun.production):na)+'</td><td>'+fmt(sun.consumption)+'</td><td>'+(hourlyFilterMetrics.sharing?fmt(sun.sharing):na)+'</td><td>'+(hourlyFilterMetrics.production?fmt(fve.production):na)+'</td><td>'+fmt(fve.consumption)+'</td><td>'+(hourlyFilterMetrics.sharing?fmt(fve.sharing):na)+'</td></tr>'}).join('');
  wrap.innerHTML='<div class="hourly-period-table-heading">Podrobná data zobrazeného období</div><table class="hourly-period-table"><thead><tr><th>Období</th><th>Výroba celkem (kWh)</th><th>Spotřeba celkem (kWh)</th><th>Sdílení celkem (kWh)</th><th>Bilance výroba − spotřeba (kWh)</th><th>Podíl sdílení na spotřebě</th><th>Výroba – solární okno</th><th>Spotřeba – solární okno</th><th>Sdílení – solární okno</th><th>Výroba – provoz FVE</th><th>Spotřeba – provoz FVE</th><th>Sdílení – provoz FVE</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
+let hourlyLegendExpanded=false;
+function renderHourlyFloatingLegend(){
+ const host=$('hourlyYearChart');if(!host)return;
+ host.querySelector('.hourly-floating-legend')?.remove();
+ const spotOn=$('hourlySpotToggle')?.getAttribute('aria-pressed')==='true';
+ const fill=k=>hourlyColorSettings?.[k]?.fill||({production:'#25834b',consumption:'#df8420',sharing:'#287fc2'}[k]||'#64748b');
+ const legend=document.createElement('div');legend.className='hourly-floating-legend'+(hourlyLegendExpanded?' is-expanded':'');
+ legend.innerHTML='<button type="button" class="hourly-floating-legend-toggle" aria-expanded="'+String(hourlyLegendExpanded)+'" aria-controls="hourlyFloatingLegendContent" aria-label="'+(hourlyLegendExpanded?'Sbalit legendu grafu':'Rozbalit legendu grafu')+'" title="Legenda grafu"><span class="hourly-legend-mini-samples" aria-hidden="true"><i class="all"></i><i class="sun"></i><i class="fve"></i></span><span class="hourly-floating-legend-chevron" aria-hidden="true">'+(hourlyLegendExpanded?'▴':'▾')+'</span></button><div class="hourly-floating-legend-content" id="hourlyFloatingLegendContent"><section class="hourly-floating-legend-section"><h4 class="hourly-floating-legend-heading">PLOCHY / SLOUPCE</h4><div class="hourly-floating-legend-row"><i class="hourly-legend-area-sample all"></i>Celkem – plná vrstva</div><div class="hourly-floating-legend-row"><i class="hourly-legend-area-sample sun"></i>Solární okno – čárkovaná vrstva</div><div class="hourly-floating-legend-row"><i class="hourly-legend-area-sample fve"></i>Provoz FVE – tečkovaná vrstva</div></section><section class="hourly-floating-legend-section"><h4 class="hourly-floating-legend-heading">ČÁRY</h4><div class="hourly-floating-legend-row"><i class="hourly-legend-line-sample"></i>Celkem – plná čára</div><div class="hourly-floating-legend-row"><i class="hourly-legend-line-sample sun"></i>Solární okno – čárkovaná čára</div><div class="hourly-floating-legend-row"><i class="hourly-legend-line-sample fve"></i>Provoz FVE – tečkovaná čára</div></section><section class="hourly-floating-legend-section"><h4 class="hourly-floating-legend-heading">VELIČINY A CENY</h4><div class="hourly-floating-legend-row"><i class="hourly-legend-color" style="background:'+fill('production')+'"></i>Výroba</div><div class="hourly-floating-legend-row"><i class="hourly-legend-color" style="background:'+fill('consumption')+'"></i>Spotřeba</div><div class="hourly-floating-legend-row"><i class="hourly-legend-color" style="background:'+fill('sharing')+'"></i>Sdílení</div><div class="hourly-floating-legend-row"><i class="hourly-legend-color spot'+(spotOn?'':' spot-off')+'"></i>SPOT – tečkovaná cena'+(spotOn?'':' (vypnuto)')+'; záporná cena červeně</div></section></div>';
+ legend.querySelector('button')?.addEventListener('click',()=>{hourlyLegendExpanded=!hourlyLegendExpanded;renderHourlyFloatingLegend();});
+ host.appendChild(legend);
+}
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
@@ -2537,6 +2575,7 @@ function renderHourlyYearGraph(){
   host.innerHTML='<div class="hourly-chart-stack" style="position:relative">'+
    '<div class="hourly-bars-layer" style="visibility:'+(hourlyBarsVisible?'visible':'hidden')+'">'+barSvg+'</div>'+
    '<div class="hourly-lines-layer" style="position:absolute;inset:0;display:'+(hourlyLineVisible?'block':'none')+';pointer-events:none">'+lineSvg+'</div></div>';
+  renderHourlyFloatingLegend();
   renderHourlyPeriodTable(bins);
   const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
  if(hourlyDrill.level==='month'){
@@ -2556,7 +2595,7 @@ function showHourlyHelp(mode){
  const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  if(mode==='graph'){
   title.textContent='Nápověda ke grafu';
-  content.innerHTML='<section class="hourly-help-section"><h4>Co graf zobrazuje</h4><p>Měsíční součty z hodinových CSV EDC. Provoz FVE se vyhodnocuje pro každý výrobní EANd zvlášť a následně se sčítají jeho individuální výrobní okna. Graf porovnává evidovanou výrobu, spotřebu a sdílení ve stejném vybraném období.</p></section><section class="hourly-help-section"><h4>Časové režimy</h4><ul><li><strong>Vše</strong> – všechna dostupná hodinová data bez časového omezení.</li><li><strong>Provoz FVE</strong> – pouze hodinové intervaly, ve kterých konkrétní výrobní zdroj dosáhl výroby alespoň 0,08 kWh. Každý zdroj má vlastní provozní hodiny.</li><li><strong>Solární okno</strong> – astronomické denní okno podle východu a západu Slunce pro Jablonec nad Nisou; stejné časové pravidlo pro všechny výrobny, nezávislé na jejich naměřené výrobě.</li></ul><p>Rozšíření solárního okna nastavuje počet hodin přidaných před východ a po západ Slunce. Výchozí hodnota je 0,5 hodiny na každou stranu; nastavení se mění po 0,5 hodině. Do výpočtu vstupují hodinové intervaly, které se s rozšířeným oknem překrývají.</p><div class="hourly-help-season"><strong>Ukázka rozdílu ročních období</strong><p>V létě je astronomický den delší, v zimě kratší. Solární okno proto mění délku automaticky podle data.</p></div></section><section class="hourly-help-section"><h4>Veličiny a výběr míst</h4><p>Tlačítka <strong>Výroba</strong>, <strong>Spotřeba</strong> a <strong>Sdílení</strong> zapínají nebo vypínají jednotlivé veličiny. Filtry <strong>Výrobní zdroje</strong> a <strong>Odběrná místa</strong> omezují zobrazení na vybraná místa.</p></section><section class="hourly-help-section"><h4>Typ grafu a barvy</h4><p>Spojnicový a sloupcový způsob zobrazení lze zapínat samostatně i současně. Nastavení barev umožňuje upravit výplň, obrys a typ čáry pro každou kombinaci veličiny a časového režimu.</p></section><section class="hourly-help-section"><h4>Jak číst vrstvy ve sloupcovém grafu</h4><p>Vnořené vrstvy se kreslí od největší po nejmenší: <strong>Celkem</strong> je nejširší a nejsvětlejší vzadu, <strong>Solární okno</strong> je uprostřed a <strong>Provoz FVE</strong> je nejužší, nejtmavší a vpředu. Čárkovaný okraj má pouze Provoz FVE. Šířka je jen vizuální rozlišení; výška sloupce odpovídá hodnotě v kWh.</p></section>';
+  content.innerHTML='<section class="hourly-help-section"><h4>Co graf zobrazuje</h4><p>Měsíční součty z hodinových CSV EDC. Provoz FVE se vyhodnocuje pro každý výrobní EANd zvlášť a následně se sčítají jeho individuální výrobní okna. Graf porovnává evidovanou výrobu, spotřebu a sdílení ve stejném vybraném období.</p></section><section class="hourly-help-section"><h4>Časové režimy</h4><ul><li><strong>Vše</strong> – všechna dostupná hodinová data bez časového omezení.</li><li><strong>Provoz FVE</strong> – pouze hodinové intervaly, ve kterých konkrétní výrobní zdroj dosáhl výroby alespoň 0,08 kWh. Každý zdroj má vlastní provozní hodiny.</li><li><strong>Solární okno</strong> – astronomické denní okno podle východu a západu Slunce pro Jablonec nad Nisou; stejné časové pravidlo pro všechny výrobny, nezávislé na jejich naměřené výrobě.</li></ul><p>Rozšíření solárního okna nastavuje počet hodin přidaných před východ a po západ Slunce. Výchozí hodnota je 0,5 hodiny na každou stranu; nastavení se mění po 0,5 hodině. Do výpočtu vstupují hodinové intervaly, které se s rozšířeným oknem překrývají.</p><div class="hourly-help-season"><strong>Ukázka rozdílu ročních období</strong><p>V létě je astronomický den delší, v zimě kratší. Solární okno proto mění délku automaticky podle data.</p></div></section><section class="hourly-help-section"><h4>Veličiny a výběr míst</h4><p>Tlačítka <strong>Výroba</strong>, <strong>Spotřeba</strong> a <strong>Sdílení</strong> zapínají nebo vypínají jednotlivé veličiny. Filtry <strong>Výrobní zdroje</strong> a <strong>Odběrná místa</strong> omezují zobrazení na vybraná místa.</p></section><section class="hourly-help-section"><h4>Typ grafu a barvy</h4><p>Spojnicový a sloupcový způsob zobrazení lze zapínat samostatně i současně. Nastavení barev umožňuje upravit výplň, obrys a typ čáry pro každou kombinaci veličiny a časového režimu.</p></section><section class="hourly-help-section"><h4>Jak číst vrstvy ve sloupcovém grafu</h4><p>Vnořené vrstvy se kreslí od největší po nejmenší: <strong>Celkem</strong> je nejširší a nejsvětlejší vzadu, <strong>Solární okno</strong> je uprostřed a <strong>Provoz FVE</strong> je nejužší, nejtmavší a vpředu. Čárkovaný okraj má pouze Provoz FVE. Šířka je jen vizuální rozlišení; výška sloupce odpovídá hodnotě v kWh.</p></section><section class="hourly-help-section"><h4>Plovoucí legenda grafu</h4><p>Legenda je umístěna v pravém horním rohu grafu. Ve výchozím stavu ukazuje pouze grafické vzorky plné, čárkované a tečkované vrstvy. Kliknutím na legendu se rozbalí popis ploch a sloupců, typů čar, barev veličin a spotové ceny SPOT; dalším kliknutím se opět sbalí. Legenda překrývá graf a nezabírá místo v řádku ovládání.</p></section>';
  }else if(mode==='fve'){
   title.textContent='Provoz FVE – šest návrhů zobrazení výrobních oken';
   const monthNames=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
