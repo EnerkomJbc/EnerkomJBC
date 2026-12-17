@@ -273,6 +273,17 @@ window.ENERKOM_RENDER_FOOTER=()=>{
     buildLogToggle.setAttribute('aria-expanded',String(!expanded));
     buildLogPanel.classList.toggle('open',!expanded);
   });
+  // InfoUPLOAD zobrazuje tentýž živý strom DATA_WEB jako Vize ukládání dat.
+  if(!document.getElementById('dataTreeRoot')){
+    const uploadStorage=document.getElementById('uploadInfoStorage');
+    if(uploadStorage){
+      const treeBlock=document.createElement('section');
+      treeBlock.className='data-vision-tree upload-info-data-tree';
+      treeBlock.setAttribute('aria-label','Aktuální struktura dat');
+      treeBlock.innerHTML='<div class="data-tree-heading"><strong>Aktuální struktura DATA_WEB</strong><a class="data-tree-crosslink" href="index.html?open=guidance" title="Otevřít nápovědu – Vize ukládání dat" aria-label="Otevřít nápovědu – Vize ukládání dat">ⓘ</a><button type="button" class="data-tree-collapse" id="dataTreeCollapse" aria-label="Sbalit celý strom" title="Sbalit celý strom">▾</button><span id="dataTreeStatus" role="status" aria-live="polite">Načítám GitHub…</span></div><div id="dataTreeRoot" class="data-tree-root" role="tree" aria-label="Adresáře a soubory DATA_WEB"></div>';
+      uploadStorage.insertAdjacentElement('afterend',treeBlock);
+    }
+  }
   const treeRoot=document.getElementById('dataTreeRoot');
   if(treeRoot&&treeRoot.dataset.initialized!=='true'){
     treeRoot.dataset.initialized='true';
