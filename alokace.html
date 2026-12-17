@@ -1203,7 +1203,7 @@ footer.contact-footer{
  const root=document.getElementById('hourlyYearGraph');if(!root)return;
  const panel=root.querySelector('.hourly-period-panel'),chart=root.querySelector('.hourly-year-chart');
  if(!panel||!chart)return;
- const place=()=>{const r=chart.getBoundingClientRect(),p=root.getBoundingClientRect();panel.style.top=Math.max(0,r.top-p.top+8)+'px';panel.style.left='12px';};
+ const place=()=>{const r=chart.getBoundingClientRect(),p=panel.offsetParent?.getBoundingClientRect()||root.getBoundingClientRect(),left=window.matchMedia('(max-width:600px)').matches?58:82;panel.style.setProperty('top',Math.max(0,r.top-p.top+7)+'px','important');panel.style.setProperty('left',left+'px','important');};
  place();window.addEventListener('resize',place);
  const observer=new MutationObserver(place);observer.observe(chart,{childList:true,subtree:false});
  const head=panel.querySelector('.hourly-drill-head');let drag=null;
