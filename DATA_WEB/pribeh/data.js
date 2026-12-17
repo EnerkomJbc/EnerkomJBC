@@ -4,10 +4,6 @@
 // =========================================================================
 
 const WEB_DATA = {
-  // Hlavní nadpis a podnadpis
-  nadpis: "Energie, která roste s námi.",
-  podnadpis: "Společně sdílíme energii, podporujeme udržitelnou budoucnost a budujeme silnou komunitu na Jablonecku.",
-
   // Nastavení budíku a animace (5 stupňů odpovídá 5 milníkům na ose)
   budik: {
     cilovyStupen: 5,       // Který z 5 stupňů je cíl (1 = začátek, 2, 3, 4, 5 = konec / maximum)
