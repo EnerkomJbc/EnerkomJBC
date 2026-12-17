@@ -332,7 +332,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
     });
     const makeFolder=(name,path)=>({name,path,dirs:new Map(),files:[]});
     const addFolder=(parent,name,path)=>{if(!parent.dirs.has(name))parent.dirs.set(name,makeFolder(name,path));return parent.dirs.get(name);};
-    const countCsvFiles=folder=>folder.files.filter(file=>/\\.csv$/i.test(file.name)).length+[...folder.dirs.values()].reduce((sum,dir)=>sum+countCsvFiles(dir),0);
+    const countCsvFiles=folder=>folder.files.filter(file=>/\.csv$/i.test(file.name)).length+[...folder.dirs.values()].reduce((sum,dir)=>sum+countCsvFiles(dir),0);
     const renderFolder=(folder,isRoot)=>{
       const wrapper=document.createElement('div'),row=document.createElement('div');
       wrapper.className='data-tree-folder';row.className='data-tree-folder-row';
