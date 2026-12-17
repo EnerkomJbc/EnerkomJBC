@@ -358,85 +358,89 @@
         : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
+    // Karty a body osy měníme jen při skutečné změně milníku.
+    // Předchozí verze znovu nastavovala stejné CSS třídy v každém snímku
+    // (cca 60× za sekundu), čímž opakovaně restartovala přechody.
+    let renderedMilestoneIndex = -1;
+
+    function renderMilestone(index) {
+      if (index === renderedMilestoneIndex) return;
+      renderedMilestoneIndex = index;
+      updateMilestoneCardStates(index);
+
+      dotElements.forEach((dot) => {
+        if (dot.index < index) {
+          dot.el.setAttribute("r", "9.5");
+          dot.el.setAttribute("fill", "#ffffff");
+          dot.el.setAttribute("stroke", activeDotColors[dot.index]);
+        } else if (dot.index === index) {
+          dot.el.setAttribute("r", "11");
+          dot.el.setAttribute("fill", "#104927");
+          dot.el.setAttribute("stroke", "#ffffff");
+        } else {
+          dot.el.setAttribute("r", "9.5");
+          dot.el.setAttribute("fill", "#ffffff");
+          dot.el.setAttribute("stroke", "#c2d4c8");
+        }
+      });
+    }
+
+    function getMilestoneIndex(fraction) {
+      let index = 0;
+      for (let i = 0; i <= targetStepIndex; i++) {
+        const threshold = i === 0 ? 0 : stepFractions[i] - 0.125;
+        if (fraction >= threshold) index = i;
+      }
+      return index;
+    }
+
+    function animateNeedle(timestamp) {
+      const flutterTime = (timestamp - startTime - duration) / 1000;
+      const microOscillation =
+        Math.sin(flutterTime * 4.0) * flutterAmp +
+        Math.sin(flutterTime * 9.2) * (flutterAmp * 0.35);
+      needle.style.transform = `rotate(${(targetAngle + microOscillation).toFixed(2)}deg)`;
+      animFrameId = requestAnimationFrame(animateNeedle);
+    }
+
     function animateAll(timestamp) {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
+      const rawT = Math.min(elapsed / duration, 1);
+      const easedT = easeInOutCubic(rawT);
 
-      if (elapsed < duration) {
-        const rawT = elapsed / duration;
-        const easedT = easeInOutCubic(rawT);
+      // Plynulé prvky zůstávají animované po jednotlivých snímcích.
+      const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
+      needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
 
-        // A) Úhel ručičky
-        const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
-        needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
+      const currentFraction = targetAxisFraction * easedT;
+      progressPath.style.strokeDashoffset =
+        (pathLength * (1 - currentFraction)).toFixed(2);
 
-        // B) Souběžné vybarvování prohnuté osy
-        const currentFraction = targetAxisFraction * easedT;
-        const dashOffset = pathLength * (1 - currentFraction);
-        progressPath.style.strokeDashoffset = dashOffset.toFixed(2);
+      // Náročnější změny vzhledu karet a SVG bodů jen při přechodu milníku.
+      renderMilestone(getMilestoneIndex(currentFraction));
 
-        // C) Určení, nad kterým bodem/kartou se osa právě nachází (přepíná zhruba v polovině mezi body)
-        let currentMilestoneIdx = 0;
-        for (let i = 0; i <= targetStepIndex; i++) {
-          const threshold = i === 0 ? 0 : stepFractions[i] - 0.125;
-          if (currentFraction >= threshold) {
-            currentMilestoneIdx = i;
-          }
-        }
-        updateMilestoneCardStates(currentMilestoneIdx);
-
-        // D) Postupné rozsvěcení kroužků na ose
-        dotElements.forEach((dot) => {
-          if (dot.index < currentMilestoneIdx) {
-            dot.el.setAttribute("r", "9.5");
-            dot.el.setAttribute("fill", "#ffffff");
-            dot.el.setAttribute("stroke", activeDotColors[dot.index]);
-          } else if (dot.index === currentMilestoneIdx) {
-            dot.el.setAttribute("r", "11");
-            dot.el.setAttribute("fill", "#104927");
-            dot.el.setAttribute("stroke", "#ffffff");
-          } else {
-            dot.el.setAttribute("r", "9.5");
-            dot.el.setAttribute("fill", "#ffffff");
-            dot.el.setAttribute("stroke", "#c2d4c8");
-          }
-        });
+      if (rawT < 1) {
+        animFrameId = requestAnimationFrame(animateAll);
       } else {
-        // Dokončení vybarvení osy na přesný cíl
-        progressPath.style.strokeDashoffset = (pathLength * (1 - targetAxisFraction)).toFixed(2);
-        updateMilestoneCardStates(targetStepIndex);
-
-        dotElements.forEach((dot) => {
-          if (dot.index < targetStepIndex) {
-            dot.el.setAttribute("r", "9.5");
-            dot.el.setAttribute("fill", "#ffffff");
-            dot.el.setAttribute("stroke", activeDotColors[dot.index]);
-          } else if (dot.index === targetStepIndex) {
-            dot.el.setAttribute("r", "11");
-            dot.el.setAttribute("fill", "#104927");
-            dot.el.setAttribute("stroke", "#ffffff");
-          }
-        });
-
-        // Jemné živé kmitání ručičky na cílovém stupni
-        const flutterTime = (elapsed - duration) / 1000;
-        const microOscillation =
-          Math.sin(flutterTime * 4.0) * flutterAmp +
-          Math.sin(flutterTime * 9.2) * (flutterAmp * 0.35);
-        const currentAngle = targetAngle + microOscillation;
-        needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
+        // Konečný stav nastavíme jednou a dál běží už jen jemné kmitání ručičky.
+        progressPath.style.strokeDashoffset =
+          (pathLength * (1 - targetAxisFraction)).toFixed(2);
+        renderMilestone(targetStepIndex);
+        animFrameId = requestAnimationFrame(animateNeedle);
       }
-
-      animFrameId = requestAnimationFrame(animateAll);
     }
 
+    let animationDelayId = null;
+
     function startAnimation(delayMs = 0) {
-      if (animFrameId) {
-        cancelAnimationFrame(animFrameId);
-      }
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (animationDelayId) clearTimeout(animationDelayId);
       resetVisualState();
+      renderedMilestoneIndex = -1;
       startTime = null;
-      setTimeout(() => {
+      animationDelayId = setTimeout(() => {
+        animationDelayId = null;
         animFrameId = requestAnimationFrame(animateAll);
       }, delayMs);
     }
