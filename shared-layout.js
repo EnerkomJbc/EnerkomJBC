@@ -496,8 +496,124 @@ window.ENERKOM_RENDER_FOOTER=()=>{
   }
 
 };
+
+function initGrowthStory(){
+  const logo=document.querySelector('.header-logo');
+  if(!logo)return;
+  logo.setAttribute('role','button');
+  logo.setAttribute('tabindex','0');
+  logo.setAttribute('aria-label','Otevřít příběh růstu ENERKOM Jablonecko');
+  logo.setAttribute('title','Příběh růstu ENERKOM Jablonecko');
+  const modal=document.createElement('div');
+  modal.className='growth-story-modal';
+  modal.id='growthStoryModal';
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  modal.setAttribute('aria-labelledby','growthStoryTitle');
+  modal.innerHTML=`
+    <section class="growth-story-dialog">
+      <button type="button" class="growth-story-close" aria-label="Zavřít">×</button>
+      <header class="growth-story-hero">
+        <div class="growth-story-brand">ENERKOM JABLONECKO</div>
+        <div class="growth-story-kicker">NAŠE SPOLEČNÁ ENERGETICKÁ CESTA</div>
+        <h2 id="growthStoryTitle">Energie, která <span>roste s námi.</span></h2>
+        <p>Od prvních kroků ke komunitě, která propojuje výrobu a spotřebu elektřiny v našem regionu. Každý nový člen a každá sdílená kilowatthodina posouvají Jablonecko dál.</p>
+      </header>
+      <div class="growth-story-landscape" aria-label="Ilustrace růstu energetického společenství">
+        <svg viewBox="0 0 1000 300" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+          <defs><linearGradient id="growthHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebd8"/><stop offset="1" stop-color="#f2f6ec"/></linearGradient></defs>
+          <circle cx="850" cy="58" r="31" fill="#f3d987"/>
+          <path d="M0 235 C130 195 180 230 290 180 S470 205 570 135 S760 160 1000 48 L1000 300 L0 300Z" fill="url(#growthHill)"/>
+          <path d="M0 247 C140 205 210 235 315 190 S500 200 600 145 S790 155 1000 68" fill="none" stroke="#719a70" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0 247 C140 205 210 235 315 190 S500 200 600 145 S790 155 1000 68" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 13" stroke-linecap="round"/>
+          <g fill="#749c75" stroke="#fff" stroke-width="5">
+            <circle cx="70" cy="230" r="13"/><circle cx="290" cy="190" r="13"/><circle cx="500" cy="178" r="13"/><circle cx="710" cy="125" r="13"/><circle cx="930" cy="90" r="17"/>
+          </g>
+          <g stroke="#668767" stroke-width="4" stroke-linecap="round" fill="none"><path d="M100 260v-54m-17 19h34m-17-19-13-13m13 13 14-13"/><path d="M760 190v-57m-19 20h38m-19-20-14-14m14 14 14-14"/></g>
+          <g fill="#668767"><path d="M150 274l22-33 22 33z"/><path d="M185 274l19-27 19 27z"/><path d="M820 218l23-35 23 35z"/></g>
+          <g transform="translate(390 222)"><path d="M0 30h88L74 0H14z" fill="#557b8b"/><path d="M14 9h60M9 19h70M28 0v30M54 0v30" stroke="#d8e8ed" stroke-width="2"/><path d="M44 30v17" stroke="#557b8b" stroke-width="4"/></g>
+          <g transform="translate(560 198)" fill="#749c75"><rect x="0" y="0" width="56" height="37" rx="3"/><path d="M-5 0L28-20 61 0z"/><rect x="23" y="18" width="11" height="19" fill="#f4f7ef"/></g>
+        </svg>
+      </div>
+      <div class="growth-story-timeline">
+        <div class="growth-story-track" aria-hidden="true"></div>
+        <article class="growth-milestone">
+          <span class="growth-milestone-date">2025</span>
+          <strong>Začínáme</strong>
+          <p>Založení ENERKOM Jablonecko a první společná vize komunitní energetiky.</p>
+        </article>
+        <article class="growth-milestone">
+          <span class="growth-milestone-date">DUBEN 2026</span>
+          <strong>20 členů</strong>
+          <p>První velký krok. Do komunity se zapojuje 20 výrobních a odběrných míst.</p>
+        </article>
+        <article class="growth-milestone">
+          <span class="growth-milestone-date">ZÁŘÍ 2026</span>
+          <strong>40 členů</strong>
+          <p>Komunita dál sílí — počet zapojených míst překonává hranici čtyřiceti.</p>
+        </article>
+        <article class="growth-milestone">
+          <span class="growth-milestone-date">ŘÍJEN 2026</span>
+          <strong>10 MWh sdílení</strong>
+          <p>Společně nasdílená energie překonává významnou hranici deseti megawatthodin.</p>
+        </article>
+        <article class="growth-milestone growth-milestone-current">
+          <span class="growth-milestone-date">DNES</span>
+          <strong>Pokračujeme v růstu</strong>
+          <p>Aktuální finální stav se načítá přímo z hlavního přehledu aplikace.</p>
+        </article>
+      </div>
+      <footer class="growth-story-footer">
+        <div class="growth-story-footer-title">A TOHLE JE NÁŠ AKTUÁLNÍ STAV</div>
+        <div class="growth-story-stats">
+          <div class="growth-story-stat"><strong id="growthSources">—</strong><span>výrobních zdrojů</span></div>
+          <div class="growth-story-stat"><strong id="growthTargets">—</strong><span>odběrných míst</span></div>
+          <div class="growth-story-stat growth-story-stat-energy"><strong id="growthEnergy">—</strong><span>celkem nasdílené energie</span></div>
+          <div class="growth-story-stat"><strong id="growthMembers">—</strong><span>členů (EANd + EANo)</span></div>
+        </div>
+        <p class="growth-story-live-note" id="growthStoryLiveNote">Hodnoty se průběžně přebírají z finálního přehledu na hlavní stránce.</p>
+      </footer>
+    </section>`;
+  document.body.appendChild(modal);
+  const close=()=>{modal.classList.remove('open');document.body.classList.remove('growth-story-open');};
+  const readNumber=id=>{
+    const el=document.getElementById(id);
+    if(!el)return null;
+    const raw=(el.textContent||'').trim().replace(/\s/g,'').replace(',','.');
+    const match=raw.match(/-?\d+(?:\.\d+)?/);
+    return match?Number(match[0]):null;
+  };
+  const update=()=>{
+    const sources=readNumber('kpi-sources-count');
+    const targets=readNumber('kpi-targets-count');
+    const energy=readNumber('kpi-all-time-kwh');
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value==null?'—':value.toLocaleString('cs-CZ',{maximumFractionDigits:2});};
+    set('growthSources',sources);set('growthTargets',targets);set('growthMembers',sources==null||targets==null?null:sources+targets);
+    const energyEl=document.getElementById('growthEnergy');
+    if(energyEl)energyEl.textContent=energy==null?'—':energy.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' MWh';
+    const note=document.getElementById('growthStoryLiveNote');
+    if(note)note.textContent=energy==null?'Čekáme na načtení aktuálních dat hlavního přehledu.':'Živý stav převzatý z hlavního přehledu · aktualizuje se společně s jeho daty.';
+  };
+  const open=()=>{update();modal.classList.add('open');document.body.classList.add('growth-story-open');modal.querySelector('.growth-story-close')?.focus();};
+  logo.addEventListener('click',()=>{
+    if(!document.getElementById('kpi-all-time-kwh')&&!location.pathname.toLowerCase().endsWith('index.html')){
+      location.href='index.html?open=story';return;
+    }
+    open();
+  });
+  logo.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();logo.click();}});
+  modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('.growth-story-close'))close();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))close();});
+  ['kpi-all-time-kwh','kpi-sources-count','kpi-targets-count'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)new MutationObserver(update).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  if(new URLSearchParams(location.search).get('open')==='story')open();
+}
+
 document.addEventListener('DOMContentLoaded',()=>{
   if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);
   window.ENERKOM_RENDER_FOOTER?.();
+  initGrowthStory();
 });
 })();
