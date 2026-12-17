@@ -584,7 +584,7 @@ footer.contact-footer{
   min-height:56px!important;
 }
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=79-growth-story-20261217-2"></head>
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=80-story-20261217-1"></head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
         <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
@@ -613,7 +613,7 @@ footer.contact-footer{
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
             <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 77" aria-label="Historie dat, verze aplikace 75.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V79.<span id="pagesBuildHeader">…</span></span>
+                <span id="historyButtonLabel">Historie V80.<span id="pagesBuildHeader">…</span></span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -646,7 +646,7 @@ footer.contact-footer{
         </div>
     </header>
 
-<script src="shared-layout.js?v=79-growth-story-20261217-2"></script>
+<script src="shared-layout.js?v=80-story-20261217-1"></script>
 <div class="container">
     <!-- Návrh 1 + Návrh 4: Firemní hlavička s logem vlevo a tlačítkem nahrání vpravo -->
     
@@ -903,7 +903,7 @@ footer.contact-footer{
 
 <div class="info-modal" id="editGuidanceModal" role="dialog" aria-modal="true" aria-labelledby="editGuidanceTitle"><div class="info-dialog"><button type="button" class="info-close" data-close-info aria-label="Zavřít">×</button><h2 id="editGuidanceTitle">Pokyny pro úpravy aplikace</h2>      <div class="edit-guidance-panel" id="editGuidancePanel" style="display:block">
         <h4>Aktuální pravidla pro další úpravy</h4>
-        <p>Hlavní aplikace ENERKOM Jablonecko i stránka ALOKACE jsou součástí hlavní verze <strong>79</strong>. Aktuální algoritmus ALOKACE je <strong>OPT-2.06</strong>. Verze 78 zahrnuje buildy <strong>1209–1210</strong>; verze 79 začíná buildem <strong>1211</strong>. Aktuální úspěšný build se načítá automaticky. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, hlavní větev <strong>main</strong>.</p>
+        <p>Hlavní aplikace ENERKOM Jablonecko i stránka ALOKACE jsou součástí hlavní verze <strong>80</strong>. Aktuální algoritmus ALOKACE je <strong>OPT-2.06</strong> a zůstává beze změny. Verze 79 zahrnuje buildy <strong>1211–1327</strong>; verze 80 začíná buildem <strong>1328</strong>. Aktuální úspěšný build se načítá automaticky. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, hlavní větev <strong>main</strong>.</p>
         <ol>
           <li><strong>Verze 79 – archiv SPOT, strom DATA_WEB a společná patička:</strong> původní čtvrthodinové ceny SPOT jsou archivovány v DATA_WEB/{rok}/data_spot/ a předpočítané hodinové i denní hodnoty v DATA_WEB/HOURLY/{rok}/. Graf používá nový měsíční archiv; původní cena bez paušálu se zobrazuje jako tenká tečkovaná křivka nad energetickými řadami vedle hlavní ceny po paušálu. InfoUPLOAD obsahuje živý rozbalovací strom DATA_WEB s počty souborů a tlačítkem vedle pěti souhrnných okének. Opraveno společné ovládání patičky a rozbalovacích panelů. Algoritmus OPT-2.06 beze změny.</li>
           <li><strong>Verze 78 – vlastní archiv SPOT:</strong> graf ALOKACE načítá spotové ceny z archivu DATA_WEB/SPOT na GitHubu. Archiv uchovává původní čtvrthodinové ceny a předpočítané hodinové a denní průměry; graf při vykreslení nevolá externí API.</li>
