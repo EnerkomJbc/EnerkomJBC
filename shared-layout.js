@@ -553,14 +553,14 @@ function initGrowthStory(){
           <p>Komunita dál sílí — počet zapojených míst překonává hranici čtyřiceti.</p>
         </article>
         <article class="growth-milestone">
-          <span class="growth-milestone-date">ŘÍJEN 2026</span>
+          <span class="growth-milestone-date">PODZIM 2026</span>
           <strong>10 MWh sdílení</strong>
           <p>Společně nasdílená energie překonává významnou hranici deseti megawatthodin.</p>
         </article>
         <article class="growth-milestone growth-milestone-current">
           <span class="growth-milestone-date">DNES</span>
-          <strong>Pokračujeme v růstu</strong>
-          <p>Aktuální finální stav se načítá přímo z hlavního přehledu aplikace.</p>
+          <strong><span id="growthCurrentEnergy">—</span> MWh</strong>
+          <p><span id="growthCurrentMembers">—</span> členů · <span id="growthCurrentSources">—</span> zdrojů · <span id="growthCurrentTargets">—</span> odběrných míst</p>
         </article>
       </div>
       <footer class="growth-story-footer">
@@ -590,7 +590,12 @@ function initGrowthStory(){
     const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value==null?'—':value.toLocaleString('cs-CZ',{maximumFractionDigits:2});};
     set('growthSources',sources);set('growthTargets',targets);set('growthMembers',sources==null||targets==null?null:sources+targets);
     const energyEl=document.getElementById('growthEnergy');
-    if(energyEl)energyEl.textContent=energy==null?'—':energy.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' MWh';
+    const energyText=energy==null?'—':energy.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+    if(energyEl)energyEl.textContent=energy==null?'—':energyText+' MWh';
+    const currentEnergy=document.getElementById('growthCurrentEnergy');if(currentEnergy)currentEnergy.textContent=energyText;
+    const currentMembers=document.getElementById('growthCurrentMembers');if(currentMembers)currentMembers.textContent=sources==null||targets==null?'—':(sources+targets).toLocaleString('cs-CZ');
+    const currentSources=document.getElementById('growthCurrentSources');if(currentSources)currentSources.textContent=sources==null?'—':sources.toLocaleString('cs-CZ');
+    const currentTargets=document.getElementById('growthCurrentTargets');if(currentTargets)currentTargets.textContent=targets==null?'—':targets.toLocaleString('cs-CZ');
     const note=document.getElementById('growthStoryLiveNote');
     if(note)note.textContent=energy==null?'Čekáme na načtení aktuálních dat hlavního přehledu.':'Živý stav převzatý z hlavního přehledu · aktualizuje se společně s jeho daty.';
   };
