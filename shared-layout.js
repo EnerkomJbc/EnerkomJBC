@@ -526,8 +526,8 @@ function initGrowthStory(){
   const readNumber=id=>{
     const el=document.getElementById(id);
     if(!el)return null;
-    const raw=(el.textContent||'').trim().replace(/\\s/g,'').replace(',','.');
-    const match=raw.match(/-?\\d+(?:\\.\\d+)?/);
+    const raw=(el.textContent||'').trim().replace(/\s/g,'').replace(',','.');
+    const match=raw.match(/-?\d+(?:\.\d+)?/);
     return match?Number(match[0]):null;
   };
   const update=()=>{

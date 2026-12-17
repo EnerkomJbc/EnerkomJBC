@@ -611,7 +611,7 @@ footer.contact-footer{
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 77" aria-label="Historie dat, verze aplikace 75.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 80" aria-label="Historie dat, verze aplikace 80.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
                 <span id="historyButtonLabel">Historie V80.<span id="pagesBuildHeader">…</span></span>
             </button>
@@ -905,6 +905,7 @@ footer.contact-footer{
         <h4>Aktuální pravidla pro další úpravy</h4>
         <p>Hlavní aplikace ENERKOM Jablonecko i stránka ALOKACE jsou součástí hlavní verze <strong>80</strong>. Aktuální algoritmus ALOKACE je <strong>OPT-2.06</strong> a zůstává beze změny. Verze 79 zahrnuje buildy <strong>1211–1327</strong>; verze 80 začíná buildem <strong>1328</strong>. Aktuální úspěšný build se načítá automaticky. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, hlavní větev <strong>main</strong>.</p>
         <ol>
+          <li><strong>Verze 80 – Příběh ENERKOMu Jablonecko:</strong> logo otevírá celostránkovou prezentaci pěti milníků. Energetická cesta roste napříč celou šířkou od založení v prosinci 2025 přes 20 a 40 členů a 10 MWh sdílení až po živý současný stav. Logo se přebírá ze společné hlavičky a současné počty i sdílená energie z živých KPI hlavní stránky. Algoritmus OPT-2.06 a výpočty ALOKACE beze změny.</li>
           <li><strong>Verze 79 – archiv SPOT, strom DATA_WEB a společná patička:</strong> původní čtvrthodinové ceny SPOT jsou archivovány v DATA_WEB/{rok}/data_spot/ a předpočítané hodinové i denní hodnoty v DATA_WEB/HOURLY/{rok}/. Graf používá nový měsíční archiv; původní cena bez paušálu se zobrazuje jako tenká tečkovaná křivka nad energetickými řadami vedle hlavní ceny po paušálu. InfoUPLOAD obsahuje živý rozbalovací strom DATA_WEB s počty souborů a tlačítkem vedle pěti souhrnných okének. Opraveno společné ovládání patičky a rozbalovacích panelů. Algoritmus OPT-2.06 beze změny.</li>
           <li><strong>Verze 78 – vlastní archiv SPOT:</strong> graf ALOKACE načítá spotové ceny z archivu DATA_WEB/SPOT na GitHubu. Archiv uchovává původní čtvrthodinové ceny a předpočítané hodinové a denní průměry; graf při vykreslení nevolá externí API.</li>
           <li><strong>Verze 77 – spotové ceny SPOT v grafu ALOKACE:</strong> tlačítko SPOT vedle Výroba, Spotřeba a Sdílení načítá skutečné čtvrthodinové ceny z veřejného API Spotovky.cz, které přebírá ceny OTE-ČR. Roční a denní pohled zobrazuje průměr dostupných čtvrthodinových cen; detail konkrétního dne zobrazuje jednotlivé čtvrthodiny. Spotové ceny mají vlastní pravou osu v Kč/MWh, zatímco výroba, spotřeba a sdílení zůstávají na levé ose v kWh. Záporné ceny se vykreslují pod nulovou osou. Ceny jsou bez DPH, distribuce a poplatků; chybějící dny API se označí ve stavovém řádku.</li>
