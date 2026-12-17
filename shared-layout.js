@@ -275,7 +275,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
   });
   // InfoUPLOAD zobrazuje tentýž živý strom DATA_WEB jako Vize ukládání dat.
   if(!document.getElementById('dataTreeRoot')){
-    const uploadStorage=document.getElementById('uploadInfoStorage');
+    const uploadStorage=document.querySelector('.upload-info-storage');
     if(uploadStorage){
       const treeBlock=document.createElement('section');
       treeBlock.className='data-vision-tree upload-info-data-tree';
