@@ -348,6 +348,52 @@ window.ENERKOM_RENDER_FOOTER=()=>{
       })
       .catch(error=>{treeStatus.textContent='Načtení se nezdařilo';treeRoot.innerHTML='<div class="data-tree-error">Aktuální strukturu se nepodařilo načíst. <a href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">Otevřít DATA_WEB na GitHubu</a>.</div>';});
   }
+
+  // InfoUPLOAD: pět souhrnných karet zůstává viditelných; strom se otevře až na vyžádání.
+  const uploadStorage=document.querySelector('.upload-info-storage');
+  const uploadCounts=document.getElementById('uploadInfoCounts');
+  if(uploadStorage&&uploadCounts&&!document.getElementById('uploadDataTreeToggle')){
+    const toggle=document.createElement('button');
+    toggle.type='button';toggle.id='uploadDataTreeToggle';toggle.className='upload-info-details-toggle';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.innerHTML='<span aria-hidden="true">📁</span> Zobrazit strukturu adresářů DATA_WEB';
+    const panel=document.createElement('div');panel.id='uploadDataTreePanel';panel.hidden=true;
+    panel.style.marginTop='10px';
+    uploadCounts.insertAdjacentElement('afterend',toggle);
+    toggle.insertAdjacentElement('afterend',panel);
+    let treeBlock=null,treeParent=null,treeNext=null;
+    const moveTreeIntoUpload=()=>{
+      if(!treeBlock){
+        treeBlock=document.querySelector('.data-vision-tree:not(.upload-info-data-tree)');
+        if(!treeBlock)return false;
+        treeParent=treeBlock.parentNode;treeNext=treeBlock.nextSibling;
+      }
+      panel.appendChild(treeBlock);
+      return true;
+    };
+    const restoreTree=()=>{
+      if(treeBlock&&treeParent&&treeBlock.parentNode===panel){
+        if(treeNext&&treeNext.parentNode===treeParent)treeParent.insertBefore(treeBlock,treeNext);
+        else treeParent.appendChild(treeBlock);
+      }
+      panel.hidden=true;toggle.setAttribute('aria-expanded','false');
+      toggle.innerHTML='<span aria-hidden="true">📁</span> Zobrazit strukturu adresářů DATA_WEB';
+    };
+    toggle.addEventListener('click',()=>{
+      const open=toggle.getAttribute('aria-expanded')==='true';
+      if(open){restoreTree();return;}
+      if(!moveTreeIntoUpload()){
+        panel.hidden=false;
+        panel.textContent='Strom adresářů se zatím nenačetl. Otevři nejprve Vizi ukládání dat a zkus to znovu.';
+      }else{
+        panel.hidden=false;
+        toggle.setAttribute('aria-expanded','true');
+        toggle.innerHTML='<span aria-hidden="true">📂</span> Skrýt strukturu adresářů DATA_WEB';
+      }
+    });
+    document.getElementById('uploadInfoClose')?.addEventListener('click',restoreTree);
+  }
+
 };
 document.addEventListener('DOMContentLoaded',()=>{
   if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);
