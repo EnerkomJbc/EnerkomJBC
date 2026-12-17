@@ -303,21 +303,20 @@ window.ENERKOM_RENDER_FOOTER=()=>{
       '.data-vision-tree{min-width:0;border:1px solid #dce3dc;border-radius:8px;background:#fff;padding:16px}.data-tree-heading{display:flex;align-items:center;gap:9px;padding:1px 2px 11px;border-bottom:1px solid #e7ece7;margin-bottom:9px;flex-wrap:wrap}.data-tree-heading strong{font-size:19px;color:#26382b}.data-tree-heading span{font-size:12px;color:#647268;flex-basis:100%;order:3}.data-tree-collapse,.data-tree-crosslink{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:5px;background:#f1f4f1;color:#405347;text-decoration:none;cursor:pointer;font-size:20px}.data-tree-crosslink{font-size:18px}.data-tree-collapse:hover,.data-tree-crosslink:hover{background:#e5ece5}.data-tree-root{max-height:820px;overflow:auto;font-size:16px;color:#26352b}'+
       '.data-tree-folder-row{display:flex;align-items:center;gap:7px;min-height:32px;white-space:nowrap}.data-tree-folder-toggle,.data-tree-files-toggle{border:0;background:transparent;color:#53645a;cursor:pointer;padding:3px 5px;border-radius:3px;line-height:1.2;font-size:18px}'+
       '.data-tree-folder-toggle:hover,.data-tree-files-toggle:hover{background:#edf2ed}.data-tree-folder-icon{color:#bd8a2c;font-size:18px}.data-tree-folder-name{font-weight:600;overflow:hidden;text-overflow:ellipsis}'+
-      '.data-tree-files-toggle{margin-left:auto;font-size:13px}.data-tree-children{margin-left:18px;border-left:1px solid #edf0ed;padding-left:7px}.data-tree-files{margin:2px 0 7px 28px;padding-left:9px;border-left:1px dotted #d5ddd5}'+
+      '.data-tree-children{margin-left:18px;border-left:1px solid #edf0ed;padding-left:7px}.data-tree-files{margin:2px 0 7px 28px;padding-left:9px;border-left:1px dotted #d5ddd5}'+
       '.data-tree-file{display:block;max-width:100%;padding:3px 4px;color:#46564b;text-decoration:none;white-space:normal;overflow-wrap:anywhere;line-height:1.4}.data-tree-file:hover{text-decoration:underline;color:#245c35}.data-tree-file-icon{display:inline-block;width:20px;color:#718075;font-size:11px}'+
       '.upload-info-count-row{display:flex;align-items:stretch;gap:8px}.upload-info-count-row #uploadInfoCounts{flex:1 1 auto;min-width:0}.upload-data-tree-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-width:105px;margin-bottom:12px;padding:8px 10px;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;cursor:pointer;font:inherit}.upload-data-tree-toggle:hover{background:#f2f7f2}.upload-data-tree-toggle span{font-size:19px}.upload-data-tree-toggle strong{font-size:13px}.upload-info-data-tree{margin-top:0}.data-tree-error{color:#a33;font-size:12px;padding:8px 2px}@media(max-width:760px){.upload-info-count-row{flex-wrap:wrap}.upload-info-count-row #uploadInfoCounts{flex-basis:100%}.upload-data-tree-toggle{min-height:48px;margin-top:-8px}}@media(max-width:900px){.data-vision-layout{grid-template-columns:minmax(0,1fr)}.data-tree-root{max-height:600px}}@media(max-width:520px){.data-vision-layout{grid-template-columns:minmax(0,1fr)}.data-vision-tree{padding:11px}}';
     if(!document.getElementById('enerkom-data-tree-style'))document.head.appendChild(treeStyle);
     const wholeTreeToggle=document.getElementById('dataTreeCollapse');
     const syncWholeTreeToggle=()=>{
       if(!wholeTreeToggle)return;
-      const expanded=[...treeRoot.querySelectorAll('.data-tree-folder-toggle,.data-tree-files-toggle')].some(button=>button.getAttribute('aria-expanded')==='true');
+      const expanded=[...treeRoot.querySelectorAll('.data-tree-folder-toggle')].some(button=>button.getAttribute('aria-expanded')==='true');
       wholeTreeToggle.textContent=expanded?'▴':'▾';
       wholeTreeToggle.title=expanded?'Sbalit celý strom':'Rozbalit celý strom';
       wholeTreeToggle.setAttribute('aria-label',wholeTreeToggle.title);
     };
     if(wholeTreeToggle)wholeTreeToggle.addEventListener('click',()=>{
-      const controls=[...treeRoot.querySelectorAll('.data-tree-folder-toggle,.data-tree-files-toggle')];
-      const expanded=controls.some(button=>button.getAttribute('aria-expanded')==='true');
+      const expanded=[...treeRoot.querySelectorAll('.data-tree-folder-toggle')].some(button=>button.getAttribute('aria-expanded')==='true');
       treeRoot.querySelectorAll('.data-tree-folder-toggle').forEach(button=>{
         const folder=button.closest('.data-tree-folder');
         const children=folder?.querySelector(':scope > .data-tree-children');
@@ -329,39 +328,26 @@ window.ENERKOM_RENDER_FOOTER=()=>{
         const icon=folder?.querySelector(':scope > .data-tree-folder-row .data-tree-folder-icon');
         if(icon)icon.textContent=open?'📂':'📁';
       });
-      treeRoot.querySelectorAll('.data-tree-files-toggle').forEach(button=>{
-        const files=button.parentElement?.nextElementSibling;
-        const open=!expanded;
-        button.setAttribute('aria-expanded',String(open));
-        button.textContent=open?'▾':'▸';
-        button.title=(open?'Skrýt':'Zobrazit')+' soubory';
-        if(files)files.hidden=!open;
-      });
       syncWholeTreeToggle();
     });
     const makeFolder=(name,path)=>({name,path,dirs:new Map(),files:[]});
     const addFolder=(parent,name,path)=>{if(!parent.dirs.has(name))parent.dirs.set(name,makeFolder(name,path));return parent.dirs.get(name);};
+    const countCsvFiles=folder=>folder.files.filter(file=>/\\.csv$/i.test(file.name)).length+[...folder.dirs.values()].reduce((sum,dir)=>sum+countCsvFiles(dir),0);
     const renderFolder=(folder,isRoot)=>{
       const wrapper=document.createElement('div'),row=document.createElement('div');
       wrapper.className='data-tree-folder';row.className='data-tree-folder-row';
-      const toggle=document.createElement('button');toggle.type='button';toggle.className='data-tree-folder-toggle';toggle.textContent='−';toggle.title='Sbalit složku';toggle.setAttribute('aria-expanded','true');
-      const icon=document.createElement('span');icon.className='data-tree-folder-icon';icon.textContent='📂';
-      const label=document.createElement('span');label.className='data-tree-folder-name';label.textContent=folder.name+'/';
+      const initiallyOpen=!!isRoot;
+      const toggle=document.createElement('button');toggle.type='button';toggle.className='data-tree-folder-toggle';toggle.textContent=initiallyOpen?'−':'+';toggle.title=initiallyOpen?'Sbalit složku':'Rozbalit složku';toggle.setAttribute('aria-expanded',String(initiallyOpen));
+      const icon=document.createElement('span');icon.className='data-tree-folder-icon';icon.textContent=initiallyOpen?'📂':'📁';
+      const label=document.createElement('span');label.className='data-tree-folder-name';label.textContent=folder.name+(isRoot?'':'/')+' ('+countCsvFiles(folder).toLocaleString('cs-CZ')+' CSV)';
       row.append(toggle,icon,label);
-      const childWrap=document.createElement('div');childWrap.className='data-tree-children';
+      const childWrap=document.createElement('div');childWrap.className='data-tree-children';childWrap.hidden=!initiallyOpen;
       [...folder.dirs.values()].sort((a,b)=>a.name.localeCompare(b.name,'cs')).forEach(dir=>childWrap.appendChild(renderFolder(dir,false)));
-      const files=[...folder.files].sort((a,b)=>a.name.localeCompare(b.name,'cs'));
-      if(files.length){
-        const filesToggle=document.createElement('button');filesToggle.type='button';filesToggle.className='data-tree-files-toggle';filesToggle.textContent='▸';filesToggle.title='Zobrazit soubory ('+files.length+')';filesToggle.setAttribute('aria-expanded','false');
-        const filesWrap=document.createElement('div');filesWrap.className='data-tree-files';filesWrap.hidden=true;
-        files.forEach(file=>{
-          const link=document.createElement('a');link.className='data-tree-file';link.href='https://github.com/EnerkomJbc/EnerkomJBC/blob/main/'+file.path.split('/').map(encodeURIComponent).join('/');link.target='_blank';link.rel='noopener noreferrer';
-          const glyph=document.createElement('span');glyph.className='data-tree-file-icon';const ext=file.name.split('.').pop().toLowerCase();glyph.textContent=ext==='csv'?'▤':ext==='json'?'{}':ext==='pdf'?'PDF':'▧';
-          link.append(glyph,document.createTextNode(file.name));filesWrap.appendChild(link);
-        });
-        row.appendChild(filesToggle);childWrap.appendChild(filesWrap);
-        filesToggle.addEventListener('click',()=>{const open=filesToggle.getAttribute('aria-expanded')==='true';filesToggle.setAttribute('aria-expanded',String(!open));filesToggle.textContent=open?'▸':'▾';filesToggle.title=(open?'Zobrazit':'Skrýt')+' soubory ('+files.length+')';filesWrap.hidden=open;syncWholeTreeToggle();});
-      }
+      [...folder.files].sort((a,b)=>a.name.localeCompare(b.name,'cs')).forEach(file=>{
+        const link=document.createElement('a');link.className='data-tree-file';link.href='https://github.com/EnerkomJbc/EnerkomJBC/blob/main/'+file.path.split('/').map(encodeURIComponent).join('/');link.target='_blank';link.rel='noopener noreferrer';
+        const glyph=document.createElement('span');glyph.className='data-tree-file-icon';const ext=file.name.split('.').pop().toLowerCase();glyph.textContent=ext==='csv'?'▤':ext==='json'?'{}':ext==='pdf'?'PDF':'▧';
+        link.append(glyph,document.createTextNode(file.name));childWrap.appendChild(link);
+      });
       toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.textContent=open?'+':'−';toggle.title=open?'Rozbalit složku':'Sbalit složku';childWrap.hidden=open;icon.textContent=open?'📁':'📂';syncWholeTreeToggle();});
       wrapper.append(row,childWrap);return wrapper;
     };
