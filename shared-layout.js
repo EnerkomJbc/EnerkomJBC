@@ -308,7 +308,37 @@ window.ENERKOM_RENDER_FOOTER=()=>{
       '.upload-info-count-row{display:flex;align-items:stretch;gap:8px}.upload-info-count-row #uploadInfoCounts{flex:1 1 auto;min-width:0}.upload-data-tree-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-width:105px;margin-bottom:12px;padding:8px 10px;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;cursor:pointer;font:inherit}.upload-data-tree-toggle:hover{background:#f2f7f2}.upload-data-tree-toggle span{font-size:19px}.upload-data-tree-toggle strong{font-size:13px}.upload-info-data-tree{margin-top:0}.data-tree-error{color:#a33;font-size:12px;padding:8px 2px}@media(max-width:760px){.upload-info-count-row{flex-wrap:wrap}.upload-info-count-row #uploadInfoCounts{flex-basis:100%}.upload-data-tree-toggle{min-height:48px;margin-top:-8px}}@media(max-width:900px){.data-vision-layout{grid-template-columns:minmax(0,1fr)}.data-tree-root{max-height:600px}}@media(max-width:520px){.data-vision-layout{grid-template-columns:minmax(0,1fr)}.data-vision-tree{padding:11px}}';
     if(!document.getElementById('enerkom-data-tree-style'))document.head.appendChild(treeStyle);
     const wholeTreeToggle=document.getElementById('dataTreeCollapse');
-    if(wholeTreeToggle)wholeTreeToggle.addEventListener('click',()=>{const folders=[...treeRoot.querySelectorAll('.data-tree-folder-toggle')];const allOpen=folders.every(b=>b.getAttribute('aria-expanded')==='true');folders.forEach(b=>{if((b.getAttribute('aria-expanded')==='true')===allOpen)b.click();});wholeTreeToggle.textContent=allOpen?'▸':'▾';wholeTreeToggle.title=allOpen?'Rozbalit celý strom':'Sbalit celý strom';wholeTreeToggle.setAttribute('aria-label',wholeTreeToggle.title);});
+    const syncWholeTreeToggle=()=>{
+      if(!wholeTreeToggle)return;
+      const expanded=[...treeRoot.querySelectorAll('.data-tree-folder-toggle,.data-tree-files-toggle')].some(button=>button.getAttribute('aria-expanded')==='true');
+      wholeTreeToggle.textContent=expanded?'▴':'▾';
+      wholeTreeToggle.title=expanded?'Sbalit celý strom':'Rozbalit celý strom';
+      wholeTreeToggle.setAttribute('aria-label',wholeTreeToggle.title);
+    };
+    if(wholeTreeToggle)wholeTreeToggle.addEventListener('click',()=>{
+      const controls=[...treeRoot.querySelectorAll('.data-tree-folder-toggle,.data-tree-files-toggle')];
+      const expanded=controls.some(button=>button.getAttribute('aria-expanded')==='true');
+      treeRoot.querySelectorAll('.data-tree-folder-toggle').forEach(button=>{
+        const folder=button.closest('.data-tree-folder');
+        const children=folder?.querySelector(':scope > .data-tree-children');
+        const open=!expanded;
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent=open?'−':'+';
+        button.title=open?'Sbalit složku':'Rozbalit složku';
+        if(children)children.hidden=!open;
+        const icon=folder?.querySelector(':scope > .data-tree-folder-row .data-tree-folder-icon');
+        if(icon)icon.textContent=open?'📂':'📁';
+      });
+      treeRoot.querySelectorAll('.data-tree-files-toggle').forEach(button=>{
+        const files=button.parentElement?.nextElementSibling;
+        const open=!expanded;
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent=open?'▾':'▸';
+        button.title=(open?'Skrýt':'Zobrazit')+' soubory';
+        if(files)files.hidden=!open;
+      });
+      syncWholeTreeToggle();
+    });
     const makeFolder=(name,path)=>({name,path,dirs:new Map(),files:[]});
     const addFolder=(parent,name,path)=>{if(!parent.dirs.has(name))parent.dirs.set(name,makeFolder(name,path));return parent.dirs.get(name);};
     const renderFolder=(folder,isRoot)=>{
@@ -330,9 +360,9 @@ window.ENERKOM_RENDER_FOOTER=()=>{
           link.append(glyph,document.createTextNode(file.name));filesWrap.appendChild(link);
         });
         row.appendChild(filesToggle);childWrap.appendChild(filesWrap);
-        filesToggle.addEventListener('click',()=>{const open=filesToggle.getAttribute('aria-expanded')==='true';filesToggle.setAttribute('aria-expanded',String(!open));filesToggle.textContent=open?'▸':'▾';filesToggle.title=(open?'Zobrazit':'Skrýt')+' soubory ('+files.length+')';filesWrap.hidden=open;});
+        filesToggle.addEventListener('click',()=>{const open=filesToggle.getAttribute('aria-expanded')==='true';filesToggle.setAttribute('aria-expanded',String(!open));filesToggle.textContent=open?'▸':'▾';filesToggle.title=(open?'Zobrazit':'Skrýt')+' soubory ('+files.length+')';filesWrap.hidden=open;syncWholeTreeToggle();});
       }
-      toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.textContent=open?'+':'−';toggle.title=open?'Rozbalit složku':'Sbalit složku';childWrap.hidden=open;icon.textContent=open?'📁':'📂';});
+      toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.textContent=open?'+':'−';toggle.title=open?'Rozbalit složku':'Sbalit složku';childWrap.hidden=open;icon.textContent=open?'📁':'📂';syncWholeTreeToggle();});
       wrapper.append(row,childWrap);return wrapper;
     };
     fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/git/trees/main?recursive=1',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
@@ -350,6 +380,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
           }
         });
         treeRoot.replaceChildren(renderFolder(root,true));
+        syncWholeTreeToggle();
         treeStatus.textContent='Načteno '+fileCount.toLocaleString('cs-CZ')+' souborů'+(data.truncated?' · výpis GitHubu je zkrácený':'')+' · '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});
         if(data.truncated)treeStatus.title='GitHub vrátil zkrácený výpis stromu.';
       })
@@ -369,7 +400,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
     const countRow=document.createElement('div');countRow.className='upload-info-count-row';
     uploadCounts.parentNode.insertBefore(countRow,uploadCounts);
     countRow.append(uploadCounts,toggle);
-    toggle.insertAdjacentElement('afterend',panel);
+    countRow.insertAdjacentElement('afterend',panel);
     let treeBlock=null,treeParent=null,treeNext=null;
     const moveTreeIntoUpload=()=>{
       if(!treeBlock){
@@ -378,7 +409,16 @@ window.ENERKOM_RENDER_FOOTER=()=>{
         treeParent=treeBlock.parentNode;treeNext=treeBlock.nextSibling;
       }
       panel.appendChild(treeBlock);
+      updateTreeCrosslink(true);
       return true;
+    };
+    const updateTreeCrosslink=(inUpload)=>{
+      const link=treeBlock?.querySelector('.data-tree-crosslink');
+      if(!link)return;
+      link.href=inUpload?'#dataVisionToggle':'#uploadDataTreeToggle';
+      link.textContent=inUpload?'ⓘ':'↗';
+      link.title=inUpload?'Otevřít nápovědu – Vize ukládání a struktura dat':'Otevřít InfoUPLOAD – aktuálnost a obsah dat';
+      link.setAttribute('aria-label',link.title);
     };
     const restoreTree=()=>{
       if(treeBlock&&treeParent&&treeBlock.parentNode===panel){
@@ -387,6 +427,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
       }
       panel.hidden=true;toggle.setAttribute('aria-expanded','false');
       toggle.innerHTML='<span aria-hidden="true">📁</span><strong>DATA_WEB</strong>';
+      updateTreeCrosslink(false);
     };
     toggle.addEventListener('click',()=>{
       const open=toggle.getAttribute('aria-expanded')==='true';
@@ -401,6 +442,26 @@ window.ENERKOM_RENDER_FOOTER=()=>{
       }
     });
     document.getElementById('uploadInfoClose')?.addEventListener('click',restoreTree);
+    const treeCrosslink=document.querySelector('.data-vision-tree .data-tree-crosslink');
+    treeCrosslink?.addEventListener('click',event=>{
+      event.preventDefault();
+      if(treeBlock&&treeBlock.parentNode===panel){
+        restoreTree();
+        document.getElementById('uploadInfoClose')?.click();
+        document.getElementById('editGuidanceOpen')?.click();
+        const visionToggle=document.getElementById('dataVisionToggle');
+        const visionPanel=document.getElementById('dataVisionPanel');
+        if(visionToggle&&visionPanel&&visionToggle.getAttribute('aria-expanded')!=='true')visionToggle.click();
+        requestAnimationFrame(()=>visionPanel?.scrollIntoView({behavior:'smooth',block:'start'}));
+      }else{
+        document.querySelector('[data-close-info]')?.click();
+        document.getElementById('headerInfoUpload')?.click();
+        if(toggle.getAttribute('aria-expanded')!=='true')toggle.click();
+      }
+    });
+    const uploadModal=document.getElementById('uploadInfoModal');
+    uploadModal?.addEventListener('click',event=>{if(event.target===uploadModal)restoreTree();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&uploadModal?.style.display==='flex')restoreTree();});
   }
 
 };
