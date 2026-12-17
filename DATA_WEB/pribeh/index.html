@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENERKOM Jablonecko – Energie, která roste s námi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Záložní banner, pokud uživatel prezentaci zavře a není nastaven externí odkaz -->
+  <div class="reopen-banner" id="reopen-banner">
+    <p>Prezentace <strong>ENERKOM Jablonecko</strong> byla zavřena.</p>
+    <button type="button" class="reopen-btn" id="btn-reopen">Znovu zobrazit prezentaci</button>
+  </div>
+
+  <main class="presentation-card" id="presentation-card">
+    <!-- Samostatná vrstva optimalizovaného pozadí s městem Jablonec -->
+    <div class="background-layer" role="img" aria-label="Ilustrace města Jablonec nad Nisou"></div>
+    <div class="background-overlay"></div>
+
+    <div class="content-wrapper">
+      <!-- Horní lišta s logem, nadpisem a 2 ovládacími ikonkami vpravo nahoře -->
+      <header class="header-section">
+        <div class="brand-logo">
+          <img src="assets/logo-enerkom.png" alt="ENERKOM Jablonecko" />
+        </div>
+
+        <div class="hero-text">
+          <h1 id="main-title">Energie, která roste s námi.</h1>
+          <p id="main-subtitle">Společně sdílíme energii, podporujeme udržitelnou budoucnost a budujeme silnou komunitu na Jablonecku.</p>
+        </div>
+
+        <!-- 2 klikací ikonky v pravém horním rohu -->
+        <div class="top-right-controls">
+          <!-- 1. Ikonka: Znovuspuštění animace -->
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-replay"
+            title="Spustit animaci znovu"
+            aria-label="Spustit animaci znovu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+
+          <!-- 2. Ikonka: Vypnutí / zavření -->
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-close"
+            title="Vypnout / zavřít prezentaci"
+            aria-label="Vypnout nebo zavřít prezentaci"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Středový budík s přesně 5 stupni a animovanou ručičkou -->
+      <section class="gauge-section" aria-label="Ukazatel růstu komunity">
+        <svg class="gauge-svg" viewBox="0 0 500 265" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gaugeArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#b4e83a" />
+              <stop offset="50%" stop-color="#3eb549" />
+              <stop offset="100%" stop-color="#0d5b2d" />
+            </linearGradient>
+            <linearGradient id="gaugeGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#eef5f0" stop-opacity="0.90" />
+            </linearGradient>
+          </defs>
+
+          <!-- Vnější bílý obal budíku -->
+          <path d="M 45 245 A 205 205 0 0 1 455 245 Z" fill="url(#gaugeGlass)" stroke="#ffffff" stroke-width="5" />
+
+          <!-- Barevná stupnice (oblouk) -->
+          <path d="M 76 235 A 174 174 0 0 1 424 235" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="24" stroke-linecap="butt" />
+
+          <!-- 5 hlavních rysek stupnice (začátek, 3 uprostřed, konec) -->
+          <g id="gauge-ticks"></g>
+
+          <!-- Ručička budíku -->
+          <g id="gauge-needle">
+            <polygon points="246,238 254,238 251,76 249,76" fill="rgba(0,0,0,0.18)" transform="translate(3, 4)" />
+            <polygon points="245,235 255,235 251.5,74 248.5,74" fill="#173824" />
+            <circle cx="250" cy="235" r="16" fill="#ffffff" />
+            <circle cx="250" cy="235" r="12" fill="#133822" />
+            <circle cx="250" cy="235" r="4.5" fill="#9bd93c" />
+          </g>
+        </svg>
+
+        <!-- Samostatné logo uvnitř budíku -->
+        <div class="gauge-center-logo">
+          <img src="assets/ikona-budik.png" alt="Symbol ENERKOM" />
+        </div>
+      </section>
+
+      <!-- Prohnutá časová osa s 5 body a 5 kartami -->
+      <section class="timeline-section" aria-label="Milníky rozvoje">
+        <div class="curved-axis-wrapper">
+          <svg class="curved-axis-svg" viewBox="0 0 1128 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="axisColorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b4e83a" />
+                <stop offset="50%" stop-color="#37a847" />
+                <stop offset="100%" stop-color="#0d5b2d" />
+              </linearGradient>
+            </defs>
+
+            <!-- Nevybarvená podkladová prohnutá osa -->
+            <path
+              id="axis-bg-path"
+              d="M 101 44 Q 564 -6 1027 44"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.78)"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+
+            <!-- Barevná prohnutá osa, která se postupně vybarvuje s ručičkou -->
+            <path
+              id="axis-progress-path"
+              d="M 101 44 Q 564 -6 1027 44"
+              fill="none"
+              stroke="url(#axisColorGrad)"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+
+            <!-- 5 kroužků usazených přesně na křivce -->
+            <g id="axis-dots-group"></g>
+          </svg>
+        </div>
+
+        <div class="milestones-grid" id="milestones-container"></div>
+      </section>
+
+      <!-- Spodní zelená lišta se statistikami -->
+      <section class="stats-bar" aria-label="Aktuální statistiky">
+        <!-- 1. Zdroje -->
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="34" cy="14" r="4.5" />
+            <line x1="34" y1="5" x2="34" y2="7" />
+            <line x1="34" y1="21" x2="34" y2="23" />
+            <line x1="25" y1="14" x2="27" y2="14" />
+            <line x1="41" y1="14" x2="43" y2="14" />
+            <line x1="27.6" y1="7.6" x2="29" y2="9" />
+            <line x1="39" y1="19" x2="40.4" y2="20.4" />
+            <polygon points="10,22 28,22 32,35 6,35" />
+            <line x1="17" y1="22" x2="15" y2="35" />
+            <line x1="23" y1="22" x2="25" y2="35" />
+            <line x1="8" y1="28.5" x2="30" y2="28.5" />
+            <line x1="19" y1="35" x2="19" y2="42" />
+            <line x1="13" y1="42" x2="25" y2="42" />
+          </svg>
+          <div class="stat-info">
+            <div class="stat-value-row">
+              <span class="stat-number" id="stat-zdroje-cislo">10</span>
+            </div>
+            <span class="stat-label" id="stat-zdroje-popisek">zdrojů</span>
+          </div>
+        </div>
+
+        <!-- 2. Odběrná místa -->
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="7,24 24,9 41,24" />
+            <polyline points="12,20 12,40 36,40 36,20" />
+            <rect x="19" y="27" width="10" height="13" />
+            <line x1="22" y1="23" x2="22" y2="27" />
+            <line x1="26" y1="23" x2="26" y2="27" />
+          </svg>
+          <div class="stat-info">
+            <div class="stat-value-row">
+              <span class="stat-number" id="stat-om-cislo">34</span>
+            </div>
+            <span class="stat-label" id="stat-om-popisek">odběrných míst</span>
+          </div>
+        </div>
+
+        <!-- 3. Sdílená energie -->
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="27,6 12,27 24,27 21,42 36,21 24,21" />
+          </svg>
+          <div class="stat-info">
+            <div class="stat-value-row">
+              <span class="stat-number" id="stat-energie-hodnota">12,31</span>
+              <span class="stat-unit" id="stat-energie-jednotka">MWh</span>
+            </div>
+            <span class="stat-label" id="stat-energie-popisek">sdílené energie</span>
+          </div>
+        </div>
+
+        <!-- 4. Členové -->
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="16" r="5.5" />
+            <path d="M 14 38 C 14 31, 34 31, 34 38 Z" />
+            <circle cx="11" cy="20" r="4" />
+            <path d="M 4 38 C 4 33, 14 33, 16 36" />
+            <circle cx="37" cy="20" r="4" />
+            <path d="M 44 38 C 44 33, 34 33, 32 36" />
+          </svg>
+          <div class="stat-info">
+            <div class="stat-value-row">
+              <span class="stat-number" id="stat-clenove-cislo">44</span>
+            </div>
+            <span class="stat-label" id="stat-clenove-popisek">členů</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    // 1. Naplnění textů a čísel ze souboru data.js
+    document.getElementById("main-title").innerHTML = WEB_DATA.nadpis;
+    document.getElementById("main-subtitle").innerHTML = WEB_DATA.podnadpis;
+
+    document.getElementById("stat-zdroje-cislo").textContent = WEB_DATA.statistiky.zdroje.cislo;
+    document.getElementById("stat-zdroje-popisek").textContent = WEB_DATA.statistiky.zdroje.popisek;
+
+    document.getElementById("stat-om-cislo").textContent = WEB_DATA.statistiky.odbernaMista.cislo;
+    document.getElementById("stat-om-popisek").textContent = WEB_DATA.statistiky.odbernaMista.popisek;
+
+    document.getElementById("stat-energie-hodnota").textContent = WEB_DATA.statistiky.sdilenaEnergie.hodnota;
+    document.getElementById("stat-energie-jednotka").textContent = WEB_DATA.statistiky.sdilenaEnergie.jednotka;
+    document.getElementById("stat-energie-popisek").textContent = WEB_DATA.statistiky.sdilenaEnergie.popisek;
+
+    document.getElementById("stat-clenove-cislo").textContent = WEB_DATA.statistiky.clenove.cislo;
+    document.getElementById("stat-clenove-popisek").textContent = WEB_DATA.statistiky.clenove.popisek;
+
+    // 2. Vykreslení 5 karet milníků (na začátku je 1. zelená a ostatní světle šedivé)
+    const milestonesContainer = document.getElementById("milestones-container");
+    const cardElements = [];
+
+    WEB_DATA.milniky.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "milestone-card " + (index === 0 ? "state-active" : "state-upcoming");
+      card.innerHTML = `
+        <div class="milestone-title">${item.titulek}</div>
+        <div class="milestone-date">${item.datum}</div>
+      `;
+      milestonesContainer.appendChild(card);
+      cardElements.push(card);
+    });
+
+    // Funkce pro aktualizaci barevného stavu všech 5 kartiček podle aktuálního aktivního bodu
+    function updateMilestoneCardStates(activeIndex) {
+      cardElements.forEach((card, idx) => {
+        card.classList.remove("state-upcoming", "state-active", "state-passed");
+        if (idx < activeIndex) {
+          // Osa už tímto bodem projela dál -> karta zůstane bílá
+          card.classList.add("state-passed");
+        } else if (idx === activeIndex) {
+          // Osa právě projíždí nad touto kartou (nebo na ní končí) -> zelená
+          card.classList.add("state-active");
+        } else {
+          // Osa sem ještě nedorazila -> světle šedivá
+          card.classList.add("state-upcoming");
+        }
+      });
+    }
+
+    // 3. Vykreslení přesně 5 rysek na budíku
+    const ticksGroup = document.getElementById("gauge-ticks");
+    const stepAngles = [-76, -38, 0, 38, 76];
+
+    stepAngles.forEach((angle) => {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", "250");
+      line.setAttribute("y1", "73");
+      line.setAttribute("x2", "250");
+      line.setAttribute("y2", "97");
+      line.setAttribute("stroke", "#103b22");
+      line.setAttribute("stroke-width", "4.5");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("transform", `rotate(${angle} 250 235)`);
+      ticksGroup.appendChild(line);
+    });
+
+    // 4. Příprava prohnuté SVG osy a 5 kroužků na křivce
+    const progressPath = document.getElementById("axis-progress-path");
+    const dotsGroup = document.getElementById("axis-dots-group");
+    const pathLength = progressPath.getTotalLength();
+
+    const dotElements = [];
+    const stepFractions = [0, 0.25, 0.5, 0.75, 1];
+    const activeDotColors = ["#a2db38", "#6cc641", "#37a847", "#1f853c", "#0d5b2d"];
+
+    stepFractions.forEach((fraction, index) => {
+      const pt = progressPath.getPointAtLength(fraction * pathLength);
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", pt.x.toFixed(1));
+      circle.setAttribute("cy", pt.y.toFixed(1));
+      circle.setAttribute("r", "9.5");
+      circle.setAttribute("fill", "#ffffff");
+      circle.setAttribute("stroke", "#c2d4c8");
+      circle.setAttribute("stroke-width", "4.5");
+      circle.setAttribute("class", "axis-dot-ring");
+      dotsGroup.appendChild(circle);
+      dotElements.push({ el: circle, fraction, index });
+    });
+
+    // 5. Synchronizovaná animace ručičky, prohnuté osy a přelévání zeleného podbarvení karet
+    const needle = document.getElementById("gauge-needle");
+    const minAngle = stepAngles[0]; // -76°
+
+    const targetStepIndex = Math.min(Math.max((WEB_DATA.budik.cilovyStupen || 5) - 1, 0), 4);
+    const targetAngle = stepAngles[targetStepIndex];
+    const targetAxisFraction = stepFractions[targetStepIndex];
+
+    const duration = WEB_DATA.budik.dobaPohybuMs;
+    const flutterAmp = WEB_DATA.budik.kmitaniStupne;
+
+    let startTime = null;
+    let animFrameId = null;
+
+    function resetVisualState() {
+      // Vrácení ručičky na začátek
+      needle.style.transform = `rotate(${minAngle}deg)`;
+
+      // Skrytí barevné linky na ose
+      progressPath.style.strokeDasharray = pathLength;
+      progressPath.style.strokeDashoffset = pathLength;
+
+      // Vrácení bodů na ose (1. bod se rozsvítí na startu, ostatní šedé)
+      dotElements.forEach((dot, idx) => {
+        if (idx === 0) {
+          dot.el.setAttribute("r", "10.5");
+          dot.el.setAttribute("fill", "#104927");
+          dot.el.setAttribute("stroke", "#ffffff");
+        } else {
+          dot.el.setAttribute("r", "9.5");
+          dot.el.setAttribute("fill", "#ffffff");
+          dot.el.setAttribute("stroke", "#c2d4c8");
+        }
+      });
+
+      // Startovní stav karet: 1. karta zelená, ostatní světle šedivé
+      updateMilestoneCardStates(0);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function animateAll(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+
+      if (elapsed < duration) {
+        const rawT = elapsed / duration;
+        const easedT = easeInOutCubic(rawT);
+
+        // A) Úhel ručičky
+        const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
+        needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
+
+        // B) Souběžné vybarvování prohnuté osy
+        const currentFraction = targetAxisFraction * easedT;
+        const dashOffset = pathLength * (1 - currentFraction);
+        progressPath.style.strokeDashoffset = dashOffset.toFixed(2);
+
+        // C) Určení, nad kterým bodem/kartou se osa právě nachází (přepíná zhruba v polovině mezi body)
+        let currentMilestoneIdx = 0;
+        for (let i = 0; i <= targetStepIndex; i++) {
+          const threshold = i === 0 ? 0 : stepFractions[i] - 0.125;
+          if (currentFraction >= threshold) {
+            currentMilestoneIdx = i;
+          }
+        }
+        updateMilestoneCardStates(currentMilestoneIdx);
+
+        // D) Postupné rozsvěcení kroužků na ose
+        dotElements.forEach((dot) => {
+          if (dot.index < currentMilestoneIdx) {
+            dot.el.setAttribute("r", "9.5");
+            dot.el.setAttribute("fill", "#ffffff");
+            dot.el.setAttribute("stroke", activeDotColors[dot.index]);
+          } else if (dot.index === currentMilestoneIdx) {
+            dot.el.setAttribute("r", "11");
+            dot.el.setAttribute("fill", "#104927");
+            dot.el.setAttribute("stroke", "#ffffff");
+          } else {
+            dot.el.setAttribute("r", "9.5");
+            dot.el.setAttribute("fill", "#ffffff");
+            dot.el.setAttribute("stroke", "#c2d4c8");
+          }
+        });
+      } else {
+        // Dokončení vybarvení osy na přesný cíl
+        progressPath.style.strokeDashoffset = (pathLength * (1 - targetAxisFraction)).toFixed(2);
+        updateMilestoneCardStates(targetStepIndex);
+
+        dotElements.forEach((dot) => {
+          if (dot.index < targetStepIndex) {
+            dot.el.setAttribute("r", "9.5");
+            dot.el.setAttribute("fill", "#ffffff");
+            dot.el.setAttribute("stroke", activeDotColors[dot.index]);
+          } else if (dot.index === targetStepIndex) {
+            dot.el.setAttribute("r", "11");
+            dot.el.setAttribute("fill", "#104927");
+            dot.el.setAttribute("stroke", "#ffffff");
+          }
+        });
+
+        // Jemné živé kmitání ručičky na cílovém stupni
+        const flutterTime = (elapsed - duration) / 1000;
+        const microOscillation =
+          Math.sin(flutterTime * 4.0) * flutterAmp +
+          Math.sin(flutterTime * 9.2) * (flutterAmp * 0.35);
+        const currentAngle = targetAngle + microOscillation;
+        needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
+      }
+
+      animFrameId = requestAnimationFrame(animateAll);
+    }
+
+    function startAnimation(delayMs = 0) {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+      }
+      resetVisualState();
+      startTime = null;
+      setTimeout(() => {
+        animFrameId = requestAnimationFrame(animateAll);
+      }, delayMs);
+    }
+
+    // Spuštění po načtení stránky
+    startAnimation(400);
+
+    // 6. Ovládání 2 ikonek v pravém horním rohu
+    const btnReplay = document.getElementById("btn-replay");
+    const btnClose = document.getElementById("btn-close");
+    const presentationCard = document.getElementById("presentation-card");
+    const reopenBanner = document.getElementById("reopen-banner");
+    const btnReopen = document.getElementById("btn-reopen");
+
+    btnReplay.addEventListener("click", () => {
+      btnReplay.classList.remove("is-spinning");
+      void btnReplay.offsetWidth;
+      btnReplay.classList.add("is-spinning");
+      startAnimation(80);
+    });
+
+    btnClose.addEventListener("click", () => {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "enerkom-story-close" }, "*");
+        return;
+      }
+      if (WEB_DATA.odkazPoZavreni && WEB_DATA.odkazPoZavreni.trim() !== "") {
+        window.location.href = WEB_DATA.odkazPoZavreni.trim();
+        return;
+      }
+      presentationCard.classList.add("is-closed");
+      reopenBanner.classList.add("visible");
+    });
+
+    btnReopen.addEventListener("click", () => {
+      reopenBanner.classList.remove("visible");
+      presentationCard.classList.remove("is-closed");
+      startAnimation(150);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #eef2ef;
+  color: #103b22;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Hlavní karta prezentace */
+.presentation-card {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(16, 59, 34, 0.18);
+  background-color: #f4f7f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.presentation-card.is-closed {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+  display: none;
+}
+
+/* Samostatná vrstva datově optimalizovaného pozadí (Jablonec nad Nisou) */
+.background-layer {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/pozadi-jablonec.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  z-index: 0;
+}
+
+/* Jemný přechod nahoře pro perfektní čitelnost nadpisu a loga */
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 249, 246, 0.94) 0%,
+    rgba(246, 249, 246, 0.85) 26%,
+    rgba(246, 249, 246, 0.22) 55%,
+    rgba(16, 59, 34, 0.35) 100%
+  );
+  z-index: 1;
+}
+
+/* Obsah nad pozadím */
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  padding: 32px 36px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Hlavička s logem, hlavním textem a ovládacími tlačítky vpravo nahoře */
+.header-section {
+  display: grid;
+  grid-template-columns: 240px 1fr 240px;
+  align-items: start;
+  gap: 16px;
+}
+
+.brand-logo img {
+  width: 220px;
+  height: auto;
+  display: block;
+}
+
+.hero-text {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.hero-text h1 {
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: #0e4425;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.hero-text p {
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  color: #1f2e25;
+  line-height: 1.45;
+  max-width: 650px;
+  margin: 0 auto;
+  font-weight: 500;
+}
+
+/* 2 klikací ikonky v pravém horním rohu */
+.top-right-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(16, 59, 34, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  color: #103b22;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 59, 34, 0.12);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: #0d4624;
+  color: #ffffff;
+  border-color: #0d4624;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(13, 70, 36, 0.25);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes spinOnce {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.icon-btn.is-spinning svg {
+  animation: spinOnce 0.55s ease-out;
+}
+
+/* Tlačítko pro znovuotevření po zavření karty */
+.reopen-banner {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 36px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(16, 59, 34, 0.12);
+}
+
+.reopen-banner.visible {
+  display: flex;
+}
+
+.reopen-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  background: #0d4624;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.reopen-btn:hover {
+  background: #146334;
+  transform: translateY(-1px);
+}
+
+/* Sekce s animovaným budíkem */
+.gauge-section {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto -42px auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.gauge-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.14));
+}
+
+/* Středové logo v budíku */
+.gauge-center-logo {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.gauge-center-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Animovaná ručička */
+#gauge-needle {
+  transform-origin: 250px 235px;
+  transform: rotate(-76deg);
+  will-change: transform;
+}
+
+/* Prohnutá časová osa s 5 kartami */
+.timeline-section {
+  position: relative;
+  margin-top: 0;
+}
+
+.curved-axis-wrapper {
+  width: 100%;
+  height: 56px;
+  margin-bottom: 4px;
+  overflow: visible;
+}
+
+.curved-axis-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 8px rgba(13, 70, 36, 0.25));
+}
+
+.axis-dot-ring {
+  transition: stroke 0.2s ease, fill 0.2s ease, r 0.2s ease;
+}
+
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+/* Tři stavy kartičky při průjezdu osy:
+   1. state-upcoming: světle šedivá před průjezdem
+   2. state-active:   zelená v momentě, kdy přes ni projíždí osa (nebo na ní končí)
+   3. state-passed:   čistě bílá poté, co přes ni osa přejela dál
+*/
+.milestone-card {
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 98px;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.25s ease,
+    opacity 0.35s ease;
+}
+
+/* Stav 1: Světle šedivá před průjezdem osy */
+.milestone-card.state-upcoming {
+  background: rgba(232, 236, 233, 0.86);
+  border: 1px solid rgba(205, 214, 208, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.milestone-card.state-upcoming .milestone-title {
+  color: #55665c;
+}
+
+.milestone-card.state-upcoming .milestone-date {
+  color: #6c7d73;
+}
+
+/* Stav 2: Zeleně podbarvená v momentě průjezdu (nebo cílový bod) */
+.milestone-card.state-active {
+  background: linear-gradient(180deg, #d7f57a 0%, #b4e64a 100%);
+  border: 2px solid #96cf2b;
+  box-shadow: 0 10px 24px rgba(132, 196, 36, 0.35);
+  transform: translateY(-2px);
+}
+
+.milestone-card.state-active .milestone-title {
+  color: #103b22;
+}
+
+.milestone-card.state-active .milestone-date {
+  color: #174a2b;
+}
+
+/* Stav 3: Bílá po průjezdu osy dál */
+.milestone-card.state-passed {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.milestone-card.state-passed .milestone-title {
+  color: #132a1c;
+}
+
+.milestone-card.state-passed .milestone-date {
+  color: #2f4538;
+}
+
+.milestone-card:hover {
+  transform: translateY(-3px);
+}
+
+.milestone-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+/* Tenký jednotný styl pro všechny spodní popisky včetně "44 členů / 12,31MWh" */
+.milestone-date {
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+/* Spodní tmavě zelený panel se statistikami */
+.stats-bar {
+  background: #0d4624;
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(9, 46, 24, 0.3);
+  margin-top: 8px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 4px 16px;
+  position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stat-number {
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.stat-unit {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+}
+
+/* Responzivita pro tablety a mobily */
+@media (max-width: 960px) {
+  .header-section {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    position: relative;
+  }
+
+  .top-right-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .milestones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .curved-axis-wrapper {
+    display: none;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .stat-item:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .content-wrapper {
+    padding: 20px 16px;
+  }
+
+  .brand-logo {
+    margin-top: 28px;
+  }
+
+  .milestones-grid,
+  .stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-item::after {
+    display: none;
+  }
+
+  .stat-item {
+    justify-content: flex-start;
+    padding-left: 24px;
+  }
+
+  .gauge-center-logo {
+    width: 82px;
+    height: 82px;
+    bottom: 42px;
+  }
+}

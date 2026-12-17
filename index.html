@@ -584,11 +584,22 @@ footer.contact-footer{
   min-height:56px!important;
 }
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=80-story-20261217-3"></head>
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=80-story-20261217-3"><style id="enerkom-story-integration-css">
+/* Příběh ENERKOM – samostatná vrstva, izolovaná v iframe od aplikace. */
+#enerkomStoryLogo{cursor:pointer}
+#enerkomStoryLogo:focus-visible{outline:3px solid #749c75;outline-offset:5px;border-radius:4px}
+#enerkomStoryModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,22,14,.76)}
+#enerkomStoryModal.is-open{display:flex}
+#enerkomStoryFrameWrap{width:min(1240px,100%);height:min(920px,100%);overflow:hidden;border-radius:20px;background:#eef2ef;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+#enerkomStoryFrame{display:block;width:100%;height:100%;border:0;background:#eef2ef}
+body.enerkom-story-open{overflow:hidden}
+@media(max-width:640px){#enerkomStoryModal{padding:0}#enerkomStoryFrameWrap{width:100%;height:100%;border-radius:0}}
+</style>
+</head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
         <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
-        <div class="header-logo">
+        <div class="header-logo" id="enerkomStoryLogo" role="button" tabindex="0" aria-label="Otevřít příběh ENERKOM Jablonecko" title="Příběh ENERKOM Jablonecko">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 95" width="380" height="95">
   <g transform="translate(8, 5)">
     <path d="M 32 76 A 38 38 0 1 1 78 46" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="butt"/>
@@ -4024,6 +4035,49 @@ document.addEventListener('DOMContentLoaded',()=>{
   else if(action==='gdpr') click('gdprOpen');
   history.replaceState({},'',location.pathname+location.hash);
 });
+</script>
+
+
+<div id="enerkomStoryModal" aria-hidden="true">
+  <div id="enerkomStoryFrameWrap" role="dialog" aria-modal="true" aria-label="Příběh ENERKOM Jablonecko">
+    <iframe id="enerkomStoryFrame" title="Energie, která roste s námi" data-src="DATA_WEB/pribeh/index.html" src="about:blank" loading="eager"></iframe>
+  </div>
+</div>
+<script id="enerkom-story-integration">
+(() => {
+  const modal = document.getElementById('enerkomStoryModal');
+  const frame = document.getElementById('enerkomStoryFrame');
+  const logo = document.getElementById('enerkomStoryLogo');
+  if (!modal || !frame || !logo) return;
+  const closeStory = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('enerkom-story-open');
+    frame.src = 'about:blank';
+  };
+  const openStory = () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('enerkom-story-open');
+    frame.src = frame.dataset.src + '?open=' + Date.now();
+  };
+  logo.addEventListener('click', openStory);
+  logo.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openStory();
+    }
+  });
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+    if (event.data && event.data.type === 'enerkom-story-close') closeStory();
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', openStory, { once: true });
+  } else {
+    openStory();
+  }
+})();
 </script>
 
 </body>
