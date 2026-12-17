@@ -434,11 +434,19 @@ window.ENERKOM_RENDER_FOOTER=()=>{
       if(treeBlock&&treeBlock.parentNode===panel){
         restoreTree();
         document.getElementById('uploadInfoClose')?.click();
-        document.getElementById('editGuidanceOpen')?.click();
+        // Vize ukládání a struktura dat je uvnitř panelu Historie verzí,
+        // nikoli v modálním okně Pokyny pro úpravy.
+        const versionToggle=document.getElementById('versionToggle');
+        const versionPanel=document.getElementById('versionPanel');
+        if(versionToggle&&versionPanel&&versionToggle.getAttribute('aria-expanded')!=='true'){
+          versionToggle.click();
+        }
         const visionToggle=document.getElementById('dataVisionToggle');
         const visionPanel=document.getElementById('dataVisionPanel');
-        if(visionToggle&&visionPanel&&visionToggle.getAttribute('aria-expanded')!=='true')visionToggle.click();
-        requestAnimationFrame(()=>visionPanel?.scrollIntoView({behavior:'smooth',block:'start'}));
+        if(visionToggle&&visionPanel&&visionToggle.getAttribute('aria-expanded')!=='true'){
+          visionToggle.click();
+        }
+        requestAnimationFrame(()=>requestAnimationFrame(()=>visionToggle?.scrollIntoView({behavior:'smooth',block:'center'})));
       }else{
         document.querySelector('[data-close-info]')?.click();
         document.getElementById('headerInfoUpload')?.click();
