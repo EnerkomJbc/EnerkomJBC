@@ -386,10 +386,11 @@
     }
 
     function getMilestoneIndex(fraction) {
+      // Milník se aktivuje přesně ve chvíli, kdy společný postup
+      // dosáhne jeho bodu na ciferníku i odpovídajícího bodu časové osy.
       let index = 0;
-      for (let i = 0; i <= targetStepIndex; i++) {
-        const threshold = i === 0 ? 0 : stepFractions[i] - 0.125;
-        if (fraction >= threshold) index = i;
+      for (let i = 1; i <= targetStepIndex; i++) {
+        if (fraction >= stepFractions[i]) index = i;
       }
       return index;
     }
