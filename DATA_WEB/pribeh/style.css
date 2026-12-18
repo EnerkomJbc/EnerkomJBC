@@ -567,3 +567,34 @@ body {
   background:rgba(255,255,255,.20)!important;
   border:1px solid rgba(255,255,255,.20)!important;
 }
+
+
+/* V80 – grafika vyplní celé kompaktní plovoucí okno bez bílého okraje kolem. */
+html,body{
+  width:100%;
+  height:100%;
+  min-height:100%;
+  margin:0;
+  padding:0;
+}
+body{
+  background:transparent!important;
+  align-items:stretch;
+  justify-content:stretch;
+  overflow:hidden;
+}
+.presentation-card{
+  width:100%;
+  height:100%;
+  min-height:100%;
+  max-width:none;
+  margin:0;
+  border-radius:0;
+  box-shadow:none;
+}
+/* Všechny tři stavy karet i ciferník mají 80% průhlednost. */
+.milestone-card.state-upcoming,
+.milestone-card.state-active,
+.milestone-card.state-passed{
+  border-width:1px!important;
+}
