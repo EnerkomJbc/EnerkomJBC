@@ -68,7 +68,7 @@
 .alokace-detail-total td{font-weight:800;background:#f0f6f0;border-top:2px solid #b9cfba;color:#294b2b}
 .alokace-detail-total td:first-child{text-align:left}
 
-@media(max-width:700px){.alokace-detail-wrap{padding:10px 8px}.alokace-detail-table{font-size:11px}.alokace-detail-table th,.alokace-detail-table td{padding:7px 6px}}
+@media(max-width:700px){.alokace-detail-table{font-size:11px}.alokace-detail-table th,.alokace-detail-table td{padding:7px 6px}}
 
 
 .alokace-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
