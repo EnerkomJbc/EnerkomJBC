@@ -196,11 +196,11 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-layer-note[hidden]{display:none}
 .hourly-year-chart svg{display:block;width:100%;min-width:540px;height:390px;overflow:visible}
 .hourly-year-chart svg [data-drill]{cursor:pointer}.hourly-year-chart svg [data-drill]:hover{opacity:.72;filter:brightness(.96)}
-@media(max-width:650px){}
+
 
 .hourly-year-loading{padding:55px 10px;text-align:center;color:#64748b;font-size:13px}
 .hourly-year-status{margin-top:7px;color:#718071;font-size:11px;line-height:1.45}
-@media(max-width:650px){.hourly-year-graph{padding:14px}.hourly-year-head{display:block}.hourly-mode{flex:1;padding:8px 9px}.hourly-year-chart{min-height:250px}}
+@media(max-width:650px){.hourly-year-graph{padding:14px}.hourly-year-head{display:block}.hourly-mode{flex:1;padding:8px 9px}}
 
 /* Verze 68 – OPT-2.06: hodinová data, upravené vstupy a ruční priority */
 
