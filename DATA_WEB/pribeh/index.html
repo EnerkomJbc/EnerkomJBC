@@ -324,7 +324,7 @@
       milestoneCount === 1 ? 0 : -76 + (152 * index / (milestoneCount - 1))
     );
     const ticksGroup = document.getElementById("gauge-ticks");
-    stepAngles.forEach((angle) => {
+    stepAngles.forEach((angle, index) => {
       const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
       line.setAttribute("x1", "250");
       line.setAttribute("y1", "73");
@@ -335,6 +335,23 @@
       line.setAttribute("stroke-linecap", "round");
       line.setAttribute("transform", `rotate(${angle} 250 235)`);
       ticksGroup.appendChild(line);
+
+      // Číslování hlavních stupňů ciferníku písmem Audiowide.
+      const number = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      number.setAttribute("x", "250");
+      number.setAttribute("y", "49");
+      number.setAttribute("text-anchor", "middle");
+      number.setAttribute("dominant-baseline", "middle");
+      number.setAttribute("font-family", "Audiowide, Arial, sans-serif");
+      number.setAttribute("font-size", "17");
+      number.setAttribute("font-weight", "400");
+      number.setAttribute("fill", "#103b22");
+      number.setAttribute("stroke", "#ffffff");
+      number.setAttribute("stroke-width", "3");
+      number.setAttribute("paint-order", "stroke");
+      number.setAttribute("transform", `rotate(${angle} 250 235)`);
+      number.textContent = String(index + 1);
+      ticksGroup.appendChild(number);
     });
 
     // 4. Body časové osy se rovnoměrně generují pro všechny milníky.
