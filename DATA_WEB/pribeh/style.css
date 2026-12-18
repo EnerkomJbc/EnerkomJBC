@@ -772,3 +772,11 @@ body{
   font-weight:400;
   letter-spacing:0;
 }
+
+
+/* V80 – Audiowide také pro tučné názvy milníků. Tenké datum zůstává beze změny. */
+.milestone-title{
+  font-family:'Audiowide','Arial',sans-serif;
+  font-weight:400;
+  letter-spacing:0;
+}
