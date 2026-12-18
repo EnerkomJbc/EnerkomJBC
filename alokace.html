@@ -135,7 +135,7 @@
 <section class="edc-export-panel" id="edcExportPanel" aria-labelledby="edcExportTitle">
  <div class="edc-export-head"><div><h2 id="edcExportTitle">Export EDC</h2><p id="edcExportPeriodLabel">Kompletní sestava skupiny ENERKOM podle vybraného období.</p></div></div>
  <div class="edc-export-controls"><label for="edcExportReportSelect">Dokončený přepočet – zdroj modrých FINÁL hodnot celé skupiny</label><select id="edcExportReportSelect"><option value="">Načítám uložené přepočty…</option></select><div class="edc-export-actions"><button type="button" id="edcExportGenerate" disabled>PŘIPRAVIT SESTAVU</button><button type="button" id="edcExportChangesOpen" disabled>POPIS ZMĚN</button><button type="button" id="edcExportReviewOpen" disabled aria-label="Přehled odběrů – aktuální a plánované nastavení" title="Přehled aktuálního a plánovaného nastavení"><span aria-hidden="true">☰</span> PŘEHLED ODBĚRŮ</button></div></div>
- <div class="edc-export-explainer">Z vybraného přepočtu se použijí modré FINÁL hodnoty pro všechna odběrná místa a všechny vazby skupiny ENERKOM. Vzniknou dva kompletní soubory ve formátu EDC Editovat: nulovací CSV pro celou sestavu a navazující CSV s novými alokačními klíči.</div>
+ <div class="edc-export-explainer">Z vybraného přepočtu se použijí modré FINÁL hodnoty pro všechna odběrná místa a všechny vazby skupiny ENERKOM. Pokud již uplynul termín EDC pro změny daného období, lze uložený přepočet pouze načíst a prohlížet; příprava importních CSV je uzamčena. Pro kontrolu použijte POPIS ZMĚN nebo PŘEHLED ODBĚRŮ.</div>
  <div class="edc-export-status" id="edcExportStatus" role="status" aria-live="polite">Načítám historii uložených přepočtů.</div>
  <div class="edc-export-downloads" id="edcExportDownloads" hidden><div><strong>Kompletní nulovací CSV</strong><span>Všechna odběrná místa a všechny vazby</span><button type="button" id="edcExportDownloadZero" disabled>Stáhnout nulovací CSV</button></div><div><strong>Kompletní změnový CSV</strong><span>Nové klíče pro celou sestavu</span><button type="button" id="edcExportDownloadChange" disabled>Stáhnout změnový CSV</button></div></div>
 </section>
@@ -1877,14 +1877,16 @@ const GROUP='0000036406',TO='31.12.9999';
 let zeroCsv='',finalCsv='',zeroName='',finalName='',changeSummary=null,comparisonReview=null,reviewIndex=0,reviewPopup=null;
 const $=id=>document.getElementById(id);
 function status(message,type){const n=$('edcExportStatus');n.textContent=message;n.className='edc-export-status'+(type?' '+type:'')}
+function edcDeadlinePassed(targetMonth){return targetMonth==='2027-01'&&Date.now()>=new Date(2026,11,17).getTime()}
 function reports(){return (Array.isArray(allocationRemoteHistory)?allocationRemoteHistory:[]).filter(r=>Number(r.reportNumber)>0&&r.targetMonth&&Array.isArray(r.values)&&Array.isArray(r.windowedResult&&r.windowedResult.values)&&r.windowedResult.values.length).slice().sort((a,b)=>String(b.timestamp||'').localeCompare(String(a.timestamp||''))||Number(b.reportNumber)-Number(a.reportNumber))}
 function renderReports(){
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate'),rs=reports();
- if(!rs.length){s.innerHTML='<option value="">Žádné uložené přepočty s modrými FINÁL hodnotami</option>';b.disabled=true;status('V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}
- s.innerHTML=rs.map(r=>'<option value="'+String(r.reportNumber)+'">'+String(r.when||r.timestamp||'')+' · '+String(r.targetMonth)+' · přepočet #'+String(r.reportNumber).padStart(3,'0')+'</option>').join('');
- b.disabled=false;
- const selected=rs[0];$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+selected.targetMonth+'.';
- status('Načteno '+rs.length+' uložených přepočtů. Vyber přepočet pro kompletní sestavu skupiny ENERKOM.');
+ if(!rs.length){s.innerHTML='<option value="">Žádné uložené přepočty s modrými FINÁL hodnotami</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true;status('V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}
+ s.innerHTML=rs.map(r=>'<option value="'+String(r.reportNumber)+'">'+String(r.when||r.timestamp||'')+' · '+String(r.targetMonth)+' · přepočet #'+String(r.reportNumber).padStart(3,'0')+(edcDeadlinePassed(String(r.targetMonth))?' · POUZE PROHLÍŽENÍ':'')+'</option>').join('');
+ const selected=rs[0],closed=edcDeadlinePassed(String(selected.targetMonth));b.disabled=closed;$('edcExportChangesOpen').disabled=false;$('edcExportReviewOpen').disabled=false;
+ $('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+selected.targetMonth+(closed?' · uzavřený termín EDC – pouze prohlížení':'.');
+ if(closed)status('Termín EDC pro změny období '+selected.targetMonth+' již uplynul. Uložený přepočet lze načíst a prohlížet přes POPIS ZMĚN a PŘEHLED ODBĚRŮ; příprava importních CSV je uzamčena.','error');
+ else status('Načteno '+rs.length+' uložených přepočtů. Vyber přepočet pro kompletní sestavu skupiny ENERKOM.');
 }
 function loadFiles(){return new Promise(function(resolve,reject){loadFileList(function(r){if(r&&r.ok)resolve(r.files);else reject(new Error(r&&r.error||'Seznam DATA_WEB se nepodařilo načíst.'))})})}
 function readCsv(path){return new Promise(function(resolve,reject){loadCSV(path,function(r){if(r&&r.ok)resolve(r.content);else reject(new Error(r&&r.error||'Soubor '+path+' se nepodařilo načíst.'))})})}
@@ -2060,7 +2062,7 @@ async function generate(){
  const targetMonth=String(report.targetMonth||''),period=monthStart(targetMonth),values=report.windowedResult&&report.windowedResult.values;
  if(!Array.isArray(values)||!values.length){status('Vybraný přepočet neobsahuje modré FINÁL hodnoty.','error');return}
  if(report.windowedResult.targetMonth&&report.windowedResult.targetMonth!==targetMonth){status('Cílové období reportu a modrého výsledku se neshoduje.','error');return}
- if(targetMonth==='2027-01'&&Date.now()>=new Date(2026,11,17).getTime()){status('Termín pro lednové změny v EDC (16. 12. 2026) již uplynul. CSV nelze připravit jako platný import.','error');return}
+ if(edcDeadlinePassed(targetMonth)){status('Termín EDC pro změny období '+targetMonth+' již uplynul. Tento přepočet lze pouze prohlížet; importní CSV nelze připravit.','error');return}
  b.disabled=true;b.textContent='PŘIPRAVUJI…';status('Načítám úplný EDC export a všechny následné změny pro '+targetMonth+'…');
  try{
   const files=await loadFiles(),snapshots=files.filter(x=>x.type==='edc_sestava'&&/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')<=targetMonth).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||''))||String(b.uploaded_at||'').localeCompare(String(a.uploaded_at||'')));
@@ -2114,12 +2116,12 @@ async function generate(){
   $('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · '+targetMonth+' · '+finals.length+' odběrných EAN / '+edcPairs.size+' vazeb.';
   status('Kontrola úspěšná: '+finals.length+' odběrných EAN, '+edcPairs.size+' vazeb. Všechny dvojice přesně odpovídají vybranému modrému FINÁL přepočtu; priority jsou souvislé a součty všech '+sourceTotalCount+' zdrojů i všech odběrů nepřekračují 100 %. Importuj nejprve kompletní nulovací CSV a potom kompletní finální CSV.','success');
  }catch(e){status('Export zastaven: '+(e.message||String(e)),'error')}
- finally{b.disabled=false;b.textContent='PŘIPRAVIT SESTAVU'}
+ finally{b.disabled=edcDeadlinePassed(String(report.targetMonth||''));b.textContent='PŘIPRAVIT SESTAVU'}
 }
 function download(text,name){const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function init(){
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate');if(!s||!b)return;
- s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;$('edcExportChangesOpen').disabled=!s.value;$('edcExportReviewOpen').disabled=!s.value;changeSummary=null;comparisonReview=null;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));if(r)$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+'.'});
+ s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;changeSummary=null;comparisonReview=null;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));const closed=!!r&&edcDeadlinePassed(String(r.targetMonth));b.disabled=!r||closed;$('edcExportChangesOpen').disabled=!r;$('edcExportReviewOpen').disabled=!r;if(r){$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+(closed?' · uzavřený termín EDC – pouze prohlížení':'.');if(closed)status('Termín EDC pro změny období '+r.targetMonth+' již uplynul. Přepočet lze načíst a prohlížet; exportní CSV již nelze připravit.','error');else status('Vybrán přepočet #'+String(r.reportNumber).padStart(3,'0')+'. Pro přípravu exportu spusťte PŘIPRAVIT SESTAVU.')}});
  b.addEventListener('click',generate);
  $('edcExportChangesOpen').addEventListener('click',()=>generateChanges('changes'));$('edcExportReviewOpen').addEventListener('click',()=>{const popup=window.open('','enerkom-edc-review','popup=yes,width=1600,height=1000,resizable=yes,scrollbars=yes');if(!popup){status('Prohlížeč zablokoval samostatné okno. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.','error');return}reviewPopup=popup;popup.document.open();popup.document.write('<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Kontrola odběrů</title></head><body style="font:16px Arial;padding:30px">Načítám aktuální EDC sestavu a připravuji přehled odběrů…</body></html>');popup.document.close();generateChanges('review',popup)});
  const closeReview=()=>{$('edcReviewModal').classList.remove('open');$('edcReviewModal').setAttribute('aria-hidden','true')};$('edcReviewClose').addEventListener('click',closeReview);$('edcReviewModal').addEventListener('click',e=>{if(e.target===$('edcReviewModal'))closeReview()});$('edcReviewPrev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);renderReview()});$('edcReviewNext').addEventListener('click',()=>{reviewIndex=Math.min(comparisonReview.items.length-1,reviewIndex+1);renderReview()});$('edcReviewConsumer').addEventListener('change',e=>{reviewIndex=Number(e.target.value)||0;renderReview()});
