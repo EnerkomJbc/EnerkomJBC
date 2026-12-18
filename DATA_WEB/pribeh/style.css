@@ -723,3 +723,14 @@ body{
   .story-intro h1{font-size:clamp(1.35rem,6vw,1.8rem)}
   .story-intro p{font-size:.82rem}
 }
+
+
+/* V80 – ciferník zpět o 20 % menší; uvolní prostor pro spodní tmavě zelený panel. */
+.gauge-section{
+  max-width:672px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:560px){
+  .gauge-section{max-width:100%!important}
+}
