@@ -776,6 +776,9 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 }
 @media(max-width:600px){#hourlyYearGraph .hourly-period-panel{max-width:calc(100% - 70px)!important}}
 
+/* Původní blok: allocation-rounds-control-v68 */
+.allocation-rounds-control{display:inline-flex;align-items:center;gap:7px;margin-left:9px;font-size:13px;font-weight:600;color:#334155;white-space:nowrap}.allocation-rounds-control select{min-width:54px;padding:8px 9px;border:1px solid #b8c8b8;border-radius:7px;background:#fff;color:#203b24;font:600 14px inherit}@media(max-width:650px){.allocation-rounds-control{margin:8px 0 0}}
+
 /* Původní blok: allocation-table-v67-unified */
 /* V67 – sjednocený vzhled pracovní tabulky. Bez změny výpočtů. */
 #proposalTables .allocation-calc-table{
