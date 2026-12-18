@@ -433,6 +433,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
   group.querySelector('[data-final-total]').textContent=allocationOptimized?allocationFmt(rows.reduce((a,row)=>a+numVal(row.querySelector('[data-final-kwh]').value),0))+' kWh':'−';
   group.querySelector('[data-rounded-total]').textContent=allocationOptimized?rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %':'−';
  }
+ // Pracovní sklad běží v samostatném skriptu; zpřístupníme mu stejný výpočet, ne jeho kopii.
+ window.ENERKOM_RECALC_ALLOCATION_GROUP=recalcAllocationGroup;
  $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
  const historyFmt=value=>Number(value||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
  let allocationHistoryExpanded=false;
@@ -1819,7 +1821,7 @@ loadPeriods();
    
    updateAllocationWindowPreview();
    state.phase='priority-ready';state.priorityRate=numberOf(document.getElementById('allocationPriorityRate')?.value)??10;state.rows=collectRows();state.updatedAt=timestamp();
-   root.querySelectorAll('[data-allocation-group]').forEach(group=>recalcAllocationGroup(group,true));
+   root.querySelectorAll('[data-allocation-group]').forEach(group=>{if(typeof window.ENERKOM_RECALC_ALLOCATION_GROUP!=='function')throw new Error('Společný přepočet skupiny není dostupný.');window.ENERKOM_RECALC_ALLOCATION_GROUP(group,true)});
    state.phase='approximation-ready';state.rows=collectRows();state.updatedAt=timestamp();
    // Fáze 1–3 se uloží společně: jedna inicializace vytvoří jediný commit.
    await writeSnapshot(state);
