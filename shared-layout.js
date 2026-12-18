@@ -29,7 +29,7 @@ if(isAlokace){
     const el=document.getElementById(id);
     if(el) el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(action);});
   });
-  const storyLogo=headerEl.querySelector('.header-logo');
+  const storyLogo=document.querySelector('.brand-header .header-logo');
   if(storyLogo){
     storyLogo.id='enerkomStoryLogo';
     storyLogo.setAttribute('role','button');
