@@ -463,15 +463,25 @@
     // Samotný plynulý pohyb zůstává dlouhý 3,6 s; pauzy se vloží do jeho průběhu.
     const milestonePauseMs = 500 / (targetStepIndex + 1);
 
+    function inverseEaseInOutCubic(value) {
+      let low = 0, high = 1;
+      for (let i = 0; i < 24; i++) {
+        const mid = (low + high) / 2;
+        if (easeInOutCubic(mid) < value) low = mid;
+        else high = mid;
+      }
+      return (low + high) / 2;
+    }
+
     function getPausedProgress(elapsed) {
       let accumulatedPause = 0;
       for (let i = 0; i <= targetStepIndex; i++) {
-        const fraction = stepFractions[i];
-        const pauseStart = duration * fraction + accumulatedPause;
+        const milestoneProgress = inverseEaseInOutCubic(stepFractions[i]);
+        const pauseStart = duration * milestoneProgress + accumulatedPause;
         if (elapsed < pauseStart) {
           return Math.max(0, Math.min(1, (elapsed - accumulatedPause) / duration));
         }
-        if (elapsed < pauseStart + milestonePauseMs) return fraction;
+        if (elapsed < pauseStart + milestonePauseMs) return milestoneProgress;
         accumulatedPause += milestonePauseMs;
       }
       return Math.min(1, Math.max(0, (elapsed - accumulatedPause) / duration));
