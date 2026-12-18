@@ -1571,8 +1571,8 @@ function najitAktualniPrehledPribehu_() {
   if (!valid.length) throw new Error('V historii nebyl nalezen žádný platný MARFY_PREHLED.');
   
   const selected = valid[0];
-  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
-  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\\r?\\n/)[0]));
+  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
+  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
   if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_PREHLED neobsahuje datové řádky.');
   const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
   const idxSource = headers.findIndex(function(header) { return header.indexOf('eand') !== -1; });
