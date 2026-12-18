@@ -1201,21 +1201,21 @@ footer.contact-footer{
 <script id="v77-period-overlay-position">
 (function(){
  const root=document.getElementById('hourlyYearGraph');if(!root)return;
- const area=root.querySelector('.hourly-plot-area'),panel=root.querySelector('.hourly-period-panel'),chart=root.querySelector('.hourly-year-chart');
- if(!area||!panel||!chart)return;
+ const panel=root.querySelector('.hourly-period-panel'),chart=root.querySelector('.hourly-year-chart');
+ if(!panel||!chart)return;
  const place=()=>{
-  const ar=area.getBoundingClientRect(),cr=chart.getBoundingClientRect();
+  const rr=root.getBoundingClientRect(),cr=chart.getBoundingClientRect();
   const left=window.matchMedia('(max-width:600px)').matches?58:82;
-  panel.style.setProperty('top',Math.max(0,cr.top-ar.top+7)+'px','important');
-  panel.style.setProperty('left',left+'px','important');
+  panel.style.setProperty('top',Math.max(0,cr.top-rr.top+5)+'px','important');
+  panel.style.setProperty('left',Math.max(0,cr.left-rr.left+left)+'px','important');
  };
- requestAnimationFrame(place);
- window.addEventListener('resize',place);
- const observer=new MutationObserver(()=>requestAnimationFrame(place));observer.observe(chart,{childList:true,subtree:false});
- if('ResizeObserver' in window){const ro=new ResizeObserver(()=>requestAnimationFrame(place));ro.observe(area);ro.observe(chart);}
+ const schedule=()=>requestAnimationFrame(place);
+ schedule();window.addEventListener('resize',schedule);window.addEventListener('scroll',schedule,{passive:true});
+ const observer=new MutationObserver(schedule);observer.observe(chart,{childList:true,subtree:false});
+ if('ResizeObserver' in window){const ro=new ResizeObserver(schedule);ro.observe(root);ro.observe(chart);}
  const head=panel.querySelector('.hourly-drill-head');let drag=null;
  head?.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const pr=panel.getBoundingClientRect();drag={x:e.clientX-pr.left,y:e.clientY-pr.top};panel.classList.add('is-dragging');head.setPointerCapture(e.pointerId);});
- head?.addEventListener('pointermove',e=>{if(!drag)return;const rr=area.getBoundingClientRect(),maxX=area.clientWidth-panel.offsetWidth,maxY=area.clientHeight-panel.offsetHeight;panel.style.left=Math.max(0,Math.min(maxX,e.clientX-rr.left-drag.x))+'px';panel.style.top=Math.max(0,Math.min(maxY,e.clientY-rr.top-drag.y))+'px';});
+ head?.addEventListener('pointermove',e=>{if(!drag)return;const rr=root.getBoundingClientRect(),maxX=root.clientWidth-panel.offsetWidth,maxY=root.clientHeight-panel.offsetHeight;panel.style.left=Math.max(0,Math.min(maxX,e.clientX-rr.left-drag.x))+'px';panel.style.top=Math.max(0,Math.min(maxY,e.clientY-rr.top-drag.y))+'px';});
  const stop=()=>{drag=null;panel.classList.remove('is-dragging')};head?.addEventListener('pointerup',stop);head?.addEventListener('pointercancel',stop);
  const help=document.getElementById('hourlyGraphHelp');if(help)help.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.1-2 1.4-2 3"/><path d="M12 17.2h.01"/></svg>';
  const table=document.getElementById('hourlyPeriodTableToggle');if(table)table.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -3530,37 +3530,17 @@ function renderReviewPopup(){
 .hourly-year-chart>.hourly-drill-title{font-family:inherit}
 .hourly-data-controls-row{flex-basis:100%}
 .hourly-chart-tools{flex:0 0 auto;align-self:stretch}
-@media(max-width:700px){.hourly-metric-toolbar{flex-wrap:wrap}.hourly-metric-toolbar .hourly-metric-section{flex:1 1 100%}.hourly-metric-toolbar .hourly-chart-tools{margin-left:auto}}\n/* V77 – samostatná ikona tabulky vedle nápovědy; ovládací sekce zůstávají nad grafem */\n#hourlyYearGraph .hourly-year-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n#hourlyYearGraph .hourly-period-table-toggle{width:32px;height:32px;flex:0 0 32px;padding:0;border:1px solid #a9c5aa;border-radius:9px;background:linear-gradient(145deg,#f7fbf7,#e6f0e6);color:#47764a;box-shadow:0 1px 3px rgba(42,76,43,.12);font-size:17px;line-height:1;cursor:pointer}\n#hourlyYearGraph .hourly-period-table-toggle:hover{background:#dcebdd;border-color:#7fa582}\n#hourlyYearGraph .hourly-period-table-toggle span{display:block;transform:translateY(-1px)}\n#hourlyYearGraph .hourly-data-controls-row{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin:8px 0 10px}\n#hourlyYearGraph .hourly-period-panel{z-index:8}\n@media(max-width:1050px){#hourlyYearGraph .hourly-data-controls-row{flex-wrap:wrap}}\n</style></head><body><header class="head"><div><h1>Kontrola plánovaného nastavení odběrů</h1><p>'+esc(comparisonReview.targetMonth)+' · přepočet #'+String(comparisonReview.reportNumber).padStart(3,'0')+' · aktuální EDC vs. modré FINÁL hodnoty</p></div><button class="close" id="close" title="Zavřít okno">×</button></header><nav class="nav"><button id="prev" '+(reviewIndex===0?'disabled':'')+'>← Předchozí odběr</button><strong>Odběr '+(reviewIndex+1)+' / '+total+'</strong><button id="next" '+(reviewIndex===total-1?'disabled':'')+'>Další odběr →</button><select id="consumer" aria-label="Vybrat odběrné místo">'+options+'</select></nav><main class="content"><div class="consumer">'+esc(item.consumerName)+' <span class="ean">· EANo: '+esc(item.consumer)+'</span></div><span class="status '+item.state+'">'+labels[item.state]+'</span><div class="table-wrap"><table class="review"><thead><tr><th>Priorita</th><th>Aktuální zdroj EANd</th><th>Aktuální alokace</th><th>Plánovaný zdroj EANd</th><th>Plánovaná alokace</th><th>Výsledek</th></tr></thead><tbody>'+rows+'</tbody></table></div></main>
-
-
-
-
-
-
-
-
-<style id="v80-period-picker-floating-alignment">
-/* V80 – období plovoucí přímo nad grafem, ve stejné horní linii jako legenda. */
-#hourlyYearGraph>.hourly-plot-area{
-  position:relative!important;
-  isolation:isolate;
+@media(max-width:700px){.hourly-metric-toolbar{flex-wrap:wrap}.hourly-metric-toolbar .hourly-metric-section{flex:1 1 100%}.hourly-metric-toolbar .hourly-chart-tools{margin-left:auto}}\n/* V77 – samostatná ikona tabulky vedle nápovědy; ovládací sekce zůstávají nad grafem */\n#hourlyYearGraph .hourly-year-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n#hourlyYearGraph .hourly-period-table-toggle{width:32px;height:32px;flex:0 0 32px;padding:0;border:1px solid #a9c5aa;border-radius:9px;background:linear-gradient(145deg,#f7fbf7,#e6f0e6);color:#47764a;box-shadow:0 1px 3px rgba(42,76,43,.12);font-size:17px;line-height:1;cursor:pointer}\n#hourlyYearGraph .hourly-period-table-toggle:hover{background:#dcebdd;border-color:#7fa582}\n#hourlyYearGraph .hourly-period-table-toggle span{display:block;transform:translateY(-1px)}\n#hourlyYearGraph .hourly-data-controls-row{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin:8px 0 10px}\n#hourlyYearGraph .hourly-period-panel{z-index:8}\n@media(max-width:1050px){#hourlyYearGraph .hourly-data-controls-row{flex-wrap:wrap}}\n</style></head><body><header class="head"><div><h1>Kontrola plánovaného nastavení odběrů</h1><p>'+esc(comparisonReview.targetMonth)+' · přepočet #'+String(comparisonReview.reportNumber).padStart(3,'0')+' · aktuální EDC vs. modré FINÁL hodnoty</p></div><button class="close" id="close" title="Zavřít okno">×</button></header><nav class="nav"><button id="prev" '+(reviewIndex===0?'disabled':'')+'>← Předchozí odběr</button><strong>Odběr '+(reviewIndex+1)+' / '+total+'</strong><button id="next" '+(reviewIndex===total-1?'disabled':'')+'>Další odběr →</button><select id="consumer" aria-label="Vybrat odběrné místo">'+options+'</select></nav><main class="content"><div class="consumer">'+esc(item.consumerName)+' <span class="ean">· EANo: '+esc(item.consumer)+'</span></div><span class="status '+item.state+'">'+labels[item.state]+'</span><div class="table-wrap"><table class="review"><thead><tr><th>Priorita</th><th>Aktuální zdroj EANd</th><th>Aktuální alokace</th><th>Plánovaný zdroj EANd</th><th>Plánovaná alokace</th><th>Výsledek</th></tr></thead><tbody>'+rows+'</tbody></table></d<style id="v80-period-picker-floating-alignment">
+/* V80 – plovoucí výběr období přesně v horní linii grafu a jeho legendy. */
+#hourlyYearGraph{position:relative!important}
+#hourlyYearGraph>.hourly-plot-area{position:static!important;isolation:auto!important}
+#hourlyYearGraph .hourly-period-panel{
+ position:absolute!important;top:0;left:0;right:auto!important;z-index:100!important;
+ width:max-content!important;max-width:calc(100% - 94px)!important;margin:0!important;
+ box-shadow:0 3px 12px rgba(37,69,40,.18)!important;backdrop-filter:blur(7px);
 }
-#hourlyYearGraph>.hourly-plot-area>.hourly-period-panel{
-  position:absolute!important;
-  top:5px!important;
-  left:82px!important;
-  right:auto!important;
-  z-index:30!important;
-  width:max-content!important;
-  max-width:calc(100% - 94px)!important;
-  margin:0!important;
-  box-shadow:0 3px 12px rgba(37,69,40,.18)!important;
-  backdrop-filter:blur(7px);
-}
-@media(max-width:600px){
-  #hourlyYearGraph>.hourly-plot-area>.hourly-period-panel{
-    left:58px!important;
-    max-width:calc(100% - 70px)!important;
+@media(max-width:600px){#hourlyYearGraph .hourly-period-panel{max-width:calc(100% - 70px)!important}}
+</style>ant;
   }
 }
 </style>
