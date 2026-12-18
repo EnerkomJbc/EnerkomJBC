@@ -62,7 +62,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-header-audiowide-1">
-<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-28">
+<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-29">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -288,9 +288,7 @@ async function saveAllocationRepository(currentRecord,historyRecords,reportCount
  if(reportCounter&&data.reportCounterSaved!==true)throw Error('Zapisovací brána nepotvrdila současné uložení čítače reportů.');
  allocationRemoteCurrent=currentRecord;allocationRemoteHistory=historyRecords;allocationRepositoryReady=true;allocationRepositoryError='';return data.commit||'uloženo';
 }
-function getAllocationTargetMonth(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+1,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function getAllocationWindowState(target){const deadline=edcDeadlineForTargetMonth(target);if(!deadline)return{open:false,deadline:null,message:'Termín EDC pro cílový měsíc '+target+' není dostupný.'};const p=String(target).split('-').map(Number),start=new Date(p[0],p[1]-2,1),now=new Date(),end=new Date(deadline.getFullYear(),deadline.getMonth(),deadline.getDate(),23,59,59,999);if(now<start)return{open:false,deadline,message:'Výpočetní okno pro '+target+' se otevře '+start.toLocaleDateString('cs-CZ')+'.'};if(now>end){const next=new Date(p[0],p[1]-1,1);return{open:false,deadline,message:'Období pro změnu alokací pro '+target+' je uzavřeno. Nový přepočet bude možné spustit v dalším období od '+next.toLocaleDateString('cs-CZ')+'.'}}return{open:true,deadline,message:'Přepočet pro '+target+' lze spustit do '+deadline.toLocaleDateString('cs-CZ')+'.'}}
-allocationRepositoryLoadPromise=loadAllocationRepository().catch(e=>{allocationRepositoryReady=false;allocationRepositoryError=e.message||String(e);return false});
+function getAllocationTargetMonth(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+1,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}allocationRepositoryLoadPromise=loadAllocationRepository().catch(e=>{allocationRepositoryReady=false;allocationRepositoryError=e.message||String(e);return false});
 /* Upozornění na termín bylo odstraněno; termín se kontroluje pouze při pokusu o přepočet. */
 
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');let lines=text.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];let delim=lines[0].includes(';')?';':',';function split(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(v);v=''}else v+=c}a.push(v);return a}let rawH=split(lines.shift()).map(x=>x.trim().replace(/^\uFEFF/,''));let seen={};let h=rawH.map(k=>{let n=seen[k]||0;seen[k]=n+1;return n?k+'.'+n:k});return lines.map(line=>{let a=split(line),o={};h.forEach((k,i)=>o[k]=a[i]??'');return o})}
@@ -578,15 +576,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
   $('allocationProgressSpinner').style.display='none';$('allocationProgressCheck').style.display='none';$('allocationProgressErrorIcon').style.display='block';
   $('allocationProgressStatus').textContent='Přepočet nebyl dokončen';$('allocationProgressDetail').textContent=message;
   $('allocationProgressResult').style.display='none';$('allocationProgressClose').disabled=false;$('allocationProgressX').disabled=false;
- };
- const findAllocationFile=(type,period)=>DATA_FILES.find(x=>x.type===type&&x.period===period)||null;
- const fetchAllocationFile=async(file)=>{
-  if(!file)throw Error('Požadovaný soubor EDC/MARFY nebyl nalezen v DATA_WEB.');
-  const response=await fetch(DATA_BASE_URL+file.path+'?v=63');
-  if(!response.ok)throw Error('Soubor '+file.name+' se nepodařilo načíst (HTTP '+response.status+').');
-  return response.text();
- };
- const updateFinalPercentTitle=field=>{const baseline=Number(field.dataset.originalPercent||0),adjustedStart=Number(field.dataset.adjustedStartPercent??baseline),configured=Number(field.dataset.configuredPercent??baseline),notes=(Math.abs(adjustedStart-baseline)>0.0001?' · Po uplatnění minima a limitu: '+adjustedStart.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'')+(Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'');field.title='Výchozí aproximace před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+notes+' · Minimum: 1,9 % · Finální návrh: '+field.value+' %'};
+ };const updateFinalPercentTitle=field=>{const baseline=Number(field.dataset.originalPercent||0),adjustedStart=Number(field.dataset.adjustedStartPercent??baseline),configured=Number(field.dataset.configuredPercent??baseline),notes=(Math.abs(adjustedStart-baseline)>0.0001?' · Po uplatnění minima a limitu: '+adjustedStart.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'')+(Math.abs(configured-baseline)>0.0001?' · Původní nastavení MARFY: '+configured.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'');field.title='Výchozí aproximace před optimalizací: '+baseline.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'+notes+' · Minimum: 1,9 % · Finální návrh: '+field.value+' %'};
  const applyAllocationResult=(result,windowedResult=null)=>{
   const values=Array.isArray(result.values)?result.values:[];
   const canonical=canonicalEAN;
@@ -938,25 +928,7 @@ async function loadHourlyYearData(){
  })();
  return hourlyLoadPromise;
 }
-function hourlyFormat(v){return v.toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:1})}
-function hourlyMonthlyTotals(mode,variation){
- const monthly=HOURLY_MONTHS.map(month=>({month,production:0,sharing:0,consumption:0,count:0}));
- hourlyRows.forEach(row=>{
-  let include=true;
-  if(mode==='fve')include=row.anyFve;
-  else if(mode==='sun'){
-   const window=hourlySolarWindow(row.parts,variation);
-   if(!window)include=false;
-   else{
-    const start=new Date(row.parts.y,row.parts.m-1,row.parts.d,row.hour).getTime();
-    include=start+3600000>window.start&&start<window.end;
-   }
-  }
-  if(include){const item=monthly.find(x=>x.month===row.month);if(item){item.production+=row.production;item.sharing+=row.sharing;item.consumption+=row.consumption;item.count++}}
- });
- return monthly;
-}
-let hourlyDrill={level:'month',month:null,day:null};
+function hourlyFormat(v){return v.toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:1})}let hourlyDrill={level:'month',month:null,day:null};
 let hourlySourceFilter=[],hourlyConsumerFilter=[],hourlySourceIds=[],hourlyConsumerIds=[],hourlySourceNames={},hourlyConsumerNames={},hourlyConsumerSourceMap={};
 let hourlyMetricVisible={production:true,sharing:true,consumption:true};
 // V77: filtrování výroby a sdílení je volitelné; výchozí stav je vypnuto.
@@ -992,37 +964,7 @@ function hourlyInclude(row,mode,variation){
   return t+3600000>win.start&&t<win.end;
  }
  return true;
-}
-function hourlyRowsFor(mode,variation){
- return hourlyRows.filter(r=>hourlyInclude(r,mode,variation)&&
-  (hourlyDrill.level==='month'||r.month===hourlyDrill.month)&&
-  (hourlyDrill.level!=='hour'||r.parts.d===hourlyDrill.day));
-}
-function hourlyShiftPeriod(direction){const months=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b);if(hourlyDrill.level==='day'){const i=months.indexOf(hourlyDrill.month),m=months[i+direction];if(m){hourlyDrill={level:'day',month:m,day:null};renderHourlyYearGraph()}return}if(hourlyDrill.level==='hour'){const days=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),i=days.indexOf(hourlyDrill.day),d=days[i+direction];if(d){hourlyDrill={level:'hour',month:hourlyDrill.month,day:d};renderHourlyYearGraph();return}const mi=months.indexOf(hourlyDrill.month),m=months[mi+direction];if(m){const ds=[...new Set(hourlyRows.filter(r=>r.month===m).map(r=>r.parts.d))].sort((a,b)=>a-b);if(ds.length){hourlyDrill={level:'hour',month:m,day:direction>0?ds[0]:ds[ds.length-1]};renderHourlyYearGraph()}}}}
-function hourlyDailySourceStats(sourceIds){
- const daily=new Map();
- hourlyRows.forEach(row=>{
-  const day=[row.parts.y,row.parts.m,row.parts.d].join('-');
-  if(!daily.has(day))daily.set(day,{});
-  const stats=daily.get(day);
-  sourceIds.forEach(id=>{
-   const value=row.productionBySource[id]||0;if(value<0.08)return;
-   if(!stats[id])stats[id]={first:row.hour,last:row.hour,activeHours:0,production:0};
-   const item=stats[id];item.first=Math.min(item.first,row.hour);item.last=Math.max(item.last,row.hour);item.activeHours++;item.production+=value;
-  });
- });
- return daily;
-}
-function hourlyAssignedSourceForConsumer(row,activeSources,consumerId,dailyStats){
- const relations=hourlyConsumerSourceMap[consumerId]||[];
- const day=[row.parts.y,row.parts.m,row.parts.d].join('-'),stats=dailyStats.get(day)||{};
- return activeSources.filter(id=>relations.includes(id)).sort((a,b)=>{
-  const x=stats[a]||{first:0,last:0,activeHours:0,production:0},y=stats[b]||{first:0,last:0,activeHours:0,production:0};
-  const spanX=x.last-x.first+1,spanY=y.last-y.first+1;
-  return spanY-spanX||y.activeHours-x.activeHours||y.production-x.production||a.localeCompare(b);
- })[0]||null;
-}
-function updateHourlyPeriodPanel(){
+}function hourlyShiftPeriod(direction){const months=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b);if(hourlyDrill.level==='day'){const i=months.indexOf(hourlyDrill.month),m=months[i+direction];if(m){hourlyDrill={level:'day',month:m,day:null};renderHourlyYearGraph()}return}if(hourlyDrill.level==='hour'){const days=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),i=days.indexOf(hourlyDrill.day),d=days[i+direction];if(d){hourlyDrill={level:'hour',month:hourlyDrill.month,day:d};renderHourlyYearGraph();return}const mi=months.indexOf(hourlyDrill.month),m=months[mi+direction];if(m){const ds=[...new Set(hourlyRows.filter(r=>r.month===m).map(r=>r.parts.d))].sort((a,b)=>a-b);if(ds.length){hourlyDrill={level:'hour',month:m,day:direction>0?ds[0]:ds[ds.length-1]};renderHourlyYearGraph()}}}}unction updateHourlyPeriodPanel(){
  const panel=$('hourlyPeriodRange'),title=$('hourlyDrillTitle');if(!panel||!hourlyRows?.length)return;
  let rows=hourlyRows;
  if(hourlyDrill.level==='day')rows=hourlyRows.filter(r=>r.month===hourlyDrill.month);
