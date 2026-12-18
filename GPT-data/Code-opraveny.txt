@@ -1446,9 +1446,8 @@ function zjistitMesicniDuplicityDataWeb_() {
 
 // ======================================================
 // AKTUÁLNÍ STATISTIKY PŘÍBĚHU – aktualizace po ověřeném importu
-// Energie, zdroje i odběrná místa se počítají ze stejného nejnovějšího
-// MARFY_PREHLED CSV, které automaticky načítá INDEX do hlavní mapy.
-// Výběr souboru, odstranění překrytých exportů i výpočet hran odpovídají INDEXU.
+// Počty zdrojů a odběrných míst odpovídají nejnovějšímu MARFY_PREHLED.
+// Celoživotní energie se počítá stejně jako KPI INDEXU ze všech tří skupin.
 // ======================================================
 
 function normalizovatTextPribehu_(value) {
@@ -1481,10 +1480,7 @@ function skupinaSouboruPribehu_(name) {
 }
 
 function najitAktualniPrehledPribehu_() {
-  // Musí odpovídat automatickému načtení INDEXU:
-  // 1) seznam všech povolených MARFY_PREHLED souborů podle názvu,
-  // 2) odstranění exportů plně překrytých novějším exportem stejné skupiny,
-  // 3) výběr souboru s nejnovějším koncem období.
+  // Seznam a odstranění překryvů odpovídají INDEXU.
   const folder = DriveApp.getFolderById(HISTORY_FOLDER_ID);
   const iterator = folder.getFiles();
   const files = [];
@@ -1498,11 +1494,11 @@ function najitAktualniPrehledPribehu_() {
       file: file,
       name: name,
       groupKey: klicSkupinySouboruPribehu_(name),
+      group: skupinaSouboruPribehu_(name),
       period: period
     });
   }
 
-  // listHistoryFiles() vrací názvy seřazené česky vzestupně.
   files.sort(function(a, b) { return a.name.localeCompare(b.name, 'cs'); });
   const valid = files.filter(function(candidate, index) {
     return !files.some(function(other, otherIndex) {
@@ -1516,52 +1512,62 @@ function najitAktualniPrehledPribehu_() {
     });
   });
 
-  // INDEX řadí po odstranění překryvů sestupně podle konce období.
-  // Při shodě zůstává pořadí názvů ze seznamu.
+  // Počty zdrojů a odběrů bereme z nejnovějšího přehledu pro mapu INDEXU.
   valid.sort(function(a, b) { return b.period.to - a.period.to; });
   if (!valid.length) throw new Error('V historii nebyl nalezen žádný platný MARFY_PREHLED.');
-
   const selected = valid[0];
-  const csv = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
-  const rows = Utilities.parseCsv(csv, zjistiOddelovacCSV_(csv.split(/\r?\n/)[0]));
-  if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_PREHLED neobsahuje datové řádky.');
 
-  const headers = (rows[0] || []).map(function(value) { return String(value || '').trim(); });
+  function nactiRadky_(item) {
+    const csv = item.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
+    const rows = Utilities.parseCsv(csv, zjistiOddelovacCSV_(csv.split(/\\r?\\n/)[0]));
+    if (!rows || rows.length < 2) throw new Error('MARFY_PREHLED neobsahuje datové řádky: ' + item.name);
+    const headers = (rows[0] || []).map(function(value) { return String(value || '').trim(); });
+    let idxValue = headers.findIndex(function(header) {
+      const normalized = header.toLowerCase();
+      return normalized.indexOf('množství') !== -1 ||
+        normalized.indexOf('energie') !== -1 ||
+        normalized.indexOf('kwh') !== -1 ||
+        normalized.indexOf('sdílené') !== -1;
+    });
+    if (idxValue < 0) idxValue = headers.length - 1;
+    return { rows: rows, idxValue: idxValue };
+  }
+
+  const current = nactiRadky_(selected);
+  const headers = (current.rows[0] || []).map(function(value) { return String(value || '').trim(); });
   const idxSource = headers.findIndex(function(header) { return header.toLowerCase().indexOf('eand') !== -1; });
   const idxTarget = headers.findIndex(function(header) { return header.toLowerCase().indexOf('eano') !== -1; });
-  let idxValue = headers.findIndex(function(header) {
-    const normalized = header.toLowerCase();
-    return normalized.indexOf('množství') !== -1 ||
-      normalized.indexOf('energie') !== -1 ||
-      normalized.indexOf('kwh') !== -1 ||
-      normalized.indexOf('sdílené') !== -1;
-  });
   if (idxSource < 0 || idxTarget < 0) {
     throw new Error('V aktuálním MARFY_PREHLED chybí sloupce EANd nebo EANo.');
   }
-  if (idxValue < 0) idxValue = headers.length - 1;
 
-  // Stejná logika jako processRawMatrix() + buildNetworkAndTables() na INDEXU.
   const sources = {};
   const targets = {};
-  const edges = {};
-  rows.slice(1).forEach(function(row) {
+  current.rows.slice(1).forEach(function(row) {
     if (!row[idxSource] || !row[idxTarget]) return;
     const source = String(row[idxSource]).trim().replace(/^PVE/i, 'FVE');
     const target = String(row[idxTarget]).trim();
-    let value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(',', '.'));
-    if (!Number.isFinite(value)) value = 0;
-
     sources[source] = true;
     targets[target] = true;
-    const edgeKey = source + '|||' + target;
-    if (!Object.prototype.hasOwnProperty.call(edges, edgeKey)) edges[edgeKey] = 0;
-    edges[edgeKey] += value;
   });
 
-  // INDEX sčítá až agregované vazby zdroj → odběrné místo.
+  // KPI „MWh od začátku sdílení“ na INDEXU sčítá všechny úspěšně
+  // načtené MARFY_PREHLED exporty tří skupin po odstranění překryvů.
+  const energyGroups = { 'JANOV': true, 'PALACKÉHO': true, 'ENERKOM JBC 01': true };
+  const energyFiles = valid.filter(function(item) { return !!energyGroups[item.group]; });
+  if (!energyFiles.length) {
+    throw new Error('Pro celoživotní součet nebyly nalezeny přehledy skupin JANOV, PALACKÉHO a ENERKOM JBC 01.');
+  }
+
   let totalKwh = 0;
-  Object.keys(edges).forEach(function(key) { totalKwh += edges[key]; });
+  energyFiles.forEach(function(item) {
+    const parsed = nactiRadky_(item);
+    parsed.rows.slice(1).forEach(function(row) {
+      const value = parseFloat(String(row[parsed.idxValue] == null ? '' : row[parsed.idxValue]).replace(/\\s/g, '').replace(',', '.'));
+      if (Number.isFinite(value)) totalKwh += value;
+    });
+  });
+
   const sourceCount = Object.keys(sources).length;
   const targetCount = Object.keys(targets).length;
   if (!sourceCount || !targetCount) {
@@ -1572,7 +1578,8 @@ function najitAktualniPrehledPribehu_() {
     targets: targetCount,
     members: sourceCount + targetCount,
     totalKwh: totalKwh,
-    file: selected.name
+    file: selected.name,
+    energyFiles: energyFiles.length
   };
 }
 
@@ -1608,6 +1615,7 @@ function aktualizovatAktualniStavPribehu_() {
   if (!response || !response.commit || !response.commit.sha) throw new Error('GitHub nepotvrdil zápis aktuálních statistik příběhu.');
   Logger.log('PŘÍBĚH AKTUALIZOVÁN: ' + JSON.stringify(state.aktualni.statistiky) +
     ' | aktuální přehled: ' + counts.file +
+    ' | historických souborů pro energii: ' + counts.energyFiles +
     ' | commit: ' + response.commit.sha);
   return state;
 }
