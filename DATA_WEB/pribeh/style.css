@@ -764,3 +764,11 @@ body{
   .content-wrapper{padding-bottom:292px!important}
   .stats-bar{min-height:272px}
 }
+
+
+/* V80 – Audiowide pouze pro hlavní slogan; swap zajistí okamžitý náhradní font. */
+.story-intro h1{
+  font-family:'Audiowide','Arial',sans-serif;
+  font-weight:400;
+  letter-spacing:0;
+}
