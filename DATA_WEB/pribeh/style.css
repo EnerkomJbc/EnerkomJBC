@@ -483,3 +483,25 @@ body {
     bottom: 42px;
   }
 }
+
+
+/* V80 – rozložení příběhu: ovládání v pravém horním rohu a statistiky jako spodní pás přes celou kartu. */
+.header-section{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;min-height:44px;padding-right:112px}
+.top-right-controls{position:absolute;top:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:10px;z-index:5}
+.background-layer{inset:0 0 104px 0}
+.background-overlay{inset:0 0 104px 0}
+.content-wrapper{padding-bottom:18px}
+.stats-bar{position:relative;z-index:3;width:100%;flex:0 0 auto;box-sizing:border-box;margin:0;border-radius:0 0 24px 24px;padding:18px 24px;background:#0d4624;box-shadow:none}
+.presentation-card{overflow:hidden}
+@media(max-width:960px){
+  .header-section{display:flex;justify-content:flex-start;padding-right:100px;min-height:42px}
+  .top-right-controls{top:0;right:0}
+  .background-layer,.background-overlay{bottom:170px}
+  .stats-bar{border-radius:0 0 20px 20px}
+}
+@media(max-width:560px){
+  .header-section{padding-right:92px}
+  .top-right-controls{gap:6px}
+  .icon-btn{width:36px;height:36px}
+  .stats-bar{padding:16px 14px}
+}
