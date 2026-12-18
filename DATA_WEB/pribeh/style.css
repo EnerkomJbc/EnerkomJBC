@@ -598,3 +598,7 @@ body{
 .milestone-card.state-passed{
   border-width:1px!important;
 }
+
+
+/* V80 – časová osa se přizpůsobuje počtu milníků; lze přidávat další bez změny animace. */
+.milestones-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));}
