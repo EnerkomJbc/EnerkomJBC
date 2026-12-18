@@ -1556,8 +1556,8 @@ function nactiHistorickeCsvPribehuZGitHubu_(item) {
     throw new Error('CSV z GitHubu se nepodařilo načíst (HTTP ' + code + '): ' + item.name);
   }
 
-  const csv = response.getContentText('UTF-8').replace(/^\\uFEFF/, '');
-  const firstLine = csv.split(/\\r?\\n/)[0] || '';
+  const csv = response.getContentText('UTF-8').replace(/^\uFEFF/, '');
+  const firstLine = csv.split(/\r?\n/)[0] || '';
   const rows = Utilities.parseCsv(csv, zjistiOddelovacCSV_(firstLine));
   if (!rows || rows.length < 2) {
     throw new Error('MARFY_PREHLED na GitHubu neobsahuje datové řádky: ' + item.name);
@@ -1632,7 +1632,7 @@ function najitAktualniPrehledPribehu_() {
     const parsed = nactiHistorickeCsvPribehuZGitHubu_(item);
     parsed.rows.slice(1).forEach(function(row) {
       const value = parseFloat(String(row[parsed.idxValue] == null ? '' : row[parsed.idxValue])
-        .replace(/\\s/g, '').replace(',', '.'));
+        .replace(/\s/g, '').replace(',', '.'));
       if (Number.isFinite(value)) totalKwh += value;
     });
   });
