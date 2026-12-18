@@ -1948,6 +1948,173 @@ function zjistitMesicniDuplicityDataWeb_() {
   };
 }
 
+
+// ======================================================
+// AKTUÁLNÍ STATISTIKY PŘÍBĚHU – aktualizace po ověřeném importu
+// Energie se počítá stejným způsobem jako KPI INDEXU:
+// součet MARFY_PREHLED všech skupin ENERKOM JBC 01, JANOV a PALACKÉHO
+// po odstranění překrývajících se exportů podle názvu souboru.
+// Počty zdrojů a odběrných míst se berou z nejnovější MARFY_SESTAVA
+// skupiny EnerkomJBC_01 v DATA_WEB.
+// ======================================================
+
+function normalizovatTextPribehu_(value) {
+  return String(value || '').normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '')
+    .toLowerCase().trim();
+}
+
+function obdobiSouboruPribehu_(name) {
+  const m = String(name || '').match(/za_obdobi_(\\d{2})-(\\d{2})-(\\d{4})_(\\d{2})-(\\d{2})-(\\d{4})/i);
+  if (!m) return null;
+  return {
+    from: new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime(),
+    to: new Date(Number(m[6]), Number(m[5]) - 1, Number(m[4])).getTime()
+  };
+}
+
+function skupinaSouboruPribehu_(name) {
+  const m = String(name || '').match(/sk-(.+?)_za_obdobi_/i);
+  if (!m) return '';
+  const key = normalizovatTextPribehu_(m[1].replace(/_/g, ' '));
+  if (key.indexOf('enerkomjbc') !== -1 || key.indexOf('enerkom jbc') !== -1) return 'ENERKOM JBC 01';
+  if (key.indexOf('janov') !== -1) return 'JANOV';
+  if (key.indexOf('palackeho') !== -1) return 'PALACKÉHO';
+  return '';
+}
+
+function spocitatCelkovouEnergiiPribehu_() {
+  const folder = DriveApp.getFolderById(HISTORY_FOLDER_ID);
+  const iterator = folder.getFiles();
+  const files = [];
+  while (iterator.hasNext()) {
+    const file = iterator.next();
+    const name = file.getName();
+    if (!FILE_NAME_PATTERN.test(name)) continue;
+    const group = skupinaSouboruPribehu_(name);
+    const period = obdobiSouboruPribehu_(name);
+    if (!group || !period) continue;
+    files.push({file:file, name:name, group:group, period:period});
+  }
+
+  // Stejné pořadí jako listHistoryFiles() na INDEXU – důležité při shodných obdobích.
+  files.sort(function(a, b) { return a.name.localeCompare(b.name, 'cs'); });
+  const kept = files.filter(function(candidate, index) {
+    return !files.some(function(other, otherIndex) {
+      if (index === otherIndex || candidate.group !== other.group) return false;
+      const contains = other.period.from <= candidate.period.from && other.period.to >= candidate.period.to;
+      if (!contains) return false;
+      const longer = other.period.from < candidate.period.from || other.period.to > candidate.period.to;
+      return longer || otherIndex < index;
+    });
+  });
+
+  let totalKwh = 0;
+  let loaded = 0;
+  kept.forEach(function(item) {
+    const content = item.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
+    const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\\r?\\n/)[0]));
+    if (!rows || rows.length < 2) throw new Error('Historický MARFY soubor nemá datové řádky: ' + item.name);
+    const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
+    let idxValue = headers.findIndex(function(header) {
+      return ['množství','energie','kwh','sdílené'].some(function(term) { return header.indexOf(term) !== -1; });
+    });
+    if (idxValue === -1) idxValue = Math.max(0, headers.length - 1);
+    rows.slice(1).forEach(function(row) {
+      const value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(/\\s/g, '').replace(',', '.'));
+      if (Number.isFinite(value)) totalKwh += value;
+    });
+    loaded++;
+  });
+  if (!loaded) throw new Error('V historické složce nebyly nalezeny platné MARFY_PREHLED soubory pro tři skupiny INDEXU.');
+  return {totalKwh:totalKwh, files:loaded};
+}
+
+function najitAktualniSestavuPribehu_() {
+  const root = DriveApp.getFolderById(DATA_WEB_FOLDER_ID);
+  const years = root.getFolders();
+  let selected = null;
+  while (years.hasNext()) {
+    const yearFolder = years.next();
+    const marfyFolders = yearFolder.getFoldersByName('data_marfy');
+    if (!marfyFolders.hasNext()) continue;
+    const marfy = marfyFolders.next();
+    const files = marfy.getFiles();
+    while (files.hasNext()) {
+      const file = files.next();
+      const m = file.getName().match(/^sestava_skupiny_sdileni_sk-EnerkomJBC_01_(\\d{4})-(\\d{2})(?: \\(\\d+\\))?\\.csv$/i);
+      if (!m) continue;
+      const key = Number(m[1]) * 100 + Number(m[2]);
+      if (!selected || key > selected.key) selected = {file:file, key:key};
+    }
+  }
+  if (!selected) throw new Error('V DATA_WEB nebyla nalezena aktuální MARFY_SESTAVA skupiny EnerkomJBC_01.');
+  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
+  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\\r?\\n/)[0]));
+  if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_SESTAVA neobsahuje datové řádky.');
+  const headers = (rows[0] || []).map(function(value) {
+    return normalizovatTextPribehu_(value).replace(/\\s+/g, '');
+  });
+  const idxTarget = headers.indexOf('eano');
+  const sourceIndexes = [];
+  headers.forEach(function(header, index) {
+    if (/^eand[1-5]$/.test(header)) sourceIndexes.push(index);
+  });
+  if (idxTarget < 0 || !sourceIndexes.length) throw new Error('V aktuální MARFY_SESTAVA chybí sloupce EANO nebo EAND1–EAND5.');
+  const targets = {};
+  const sources = {};
+  rows.slice(1).forEach(function(row) {
+    const target = String(row[idxTarget] || '').trim();
+    if (/^\\d{18}$/.test(target)) targets[target] = true;
+    sourceIndexes.forEach(function(index) {
+      const source = String(row[index] || '').trim();
+      if (/^\\d{18}$/.test(source)) sources[source] = true;
+    });
+  });
+  const sourceCount = Object.keys(sources).length;
+  const targetCount = Object.keys(targets).length;
+  if (!sourceCount || !targetCount) throw new Error('Z aktuální MARFY_SESTAVA se nepodařilo zjistit počty zdrojů a odběrných míst.');
+  return {sources:sourceCount, targets:targetCount, members:sourceCount + targetCount, file:selected.file.getName()};
+}
+
+function aktualizovatAktualniStavPribehu_() {
+  const energy = spocitatCelkovouEnergiiPribehu_();
+  const counts = najitAktualniSestavuPribehu_();
+  const now = new Date();
+  const state = {
+    schemaVersion: 1,
+    updated: now.toISOString(),
+    aktualni: {
+      id: 'soucasnost',
+      datum: Utilities.formatDate(now, 'Europe/Prague', 'd. M. yyyy'),
+      statistiky: {
+        zdroje: counts.sources,
+        odbernaMista: counts.targets,
+        sdilenaEnergieMWh: Number((energy.totalKwh / 1000).toFixed(2)),
+        clenove: counts.members
+      }
+    }
+  };
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('Chybí GITHUB_TOKEN pro aktualizaci aktuálního stavu příběhu.');
+  const api = 'https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
+  const path = 'DATA_WEB/pribeh/aktualni-stav.json';
+  const current = githubApiDavka_(api + '/contents/' + path + '?ref=main', 'get', token);
+  if (!current || !current.sha) throw new Error('GitHub nevrátil SHA existujícího aktualni-stav.json.');
+  const response = githubApiDavka_(api + '/contents/' + path, 'put', token, {
+    message: 'Aktualizace aktuálních statistik příběhu po ověřeném importu',
+    content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify(state, null, 2), 'application/json').getBytes()),
+    sha: current.sha,
+    branch: 'main'
+  });
+  if (!response || !response.commit || !response.commit.sha) throw new Error('GitHub nepotvrdil zápis aktuálních statistik příběhu.');
+  Logger.log('PŘÍBĚH AKTUALIZOVÁN: ' + JSON.stringify(state.aktualni.statistiky) +
+    ' | MARFY soubory: ' + energy.files + ' | sestava: ' + counts.file +
+    ' | commit: ' + response.commit.sha);
+  return state;
+}
+
+
 function zpracovatUpload() {
   ulozitPrubehUklidu_('running', 'Kontroluji cílové složky DATA_WEB…', 'Kontrola cílové struktury DATA_WEB.');
   // Nejdřív ověříme a případně obnovíme strukturu DATA_WEB/2026.
@@ -2448,6 +2615,18 @@ function zpracovatUpload() {
         stale.name + ' – ' + cleanupError.message);
     }
   });
+
+  // 5c. Aktualizujeme poslední milník příběhu až po ověřené publikaci dat.
+  // Chyba vedlejšího JSON nesmí zneplatnit úspěšný import ani smazat jeho výsledek.
+  try {
+    aktualizovatAktualniStavPribehu_();
+    ulozitPrubehUklidu_('running', 'Aktuální statistiky příběhu byly aktualizovány.',
+      'Příběh: aktualizován aktuální milník podle ověřených dat INDEXU.');
+  } catch (storyError) {
+    Logger.log('VAROVÁNÍ – AKTUÁLNÍ STAV PŘÍBĚHU SE NEPODAŘILO AKTUALIZOVAT: ' + storyError.message);
+    ulozitPrubehUklidu_('running', 'Import je ověřen; aktualizace příběhu se nepodařila.',
+      'VAROVÁNÍ příběhu: ' + storyError.message);
+  }
 
   // 6. Vstupní soubory mažeme až po dokončené synchronizaci a ověření GitHubu.
   // Mažou se pouze zdrojové soubory skutečně vybrané a zpracované v této dávce.
