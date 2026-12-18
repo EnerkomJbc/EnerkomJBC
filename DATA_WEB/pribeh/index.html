@@ -375,7 +375,8 @@
       progressPath.style.strokeDashoffset = pathLength;
 
       // Vrácení bodů na ose (1. bod se rozsvítí na startu, ostatní šedé)
-      zobrazStatistiky(0);\n      dotElements.forEach((dot, idx) => {
+      zobrazStatistiky(0);
+      dotElements.forEach((dot, idx) => {
         if (idx === 0) {
           dot.el.setAttribute("r", "10.5");
           dot.el.setAttribute("fill", "#104927");
@@ -456,7 +457,8 @@
       const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
       needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
 
-      const currentFraction = targetAxisFraction * easedT;\n      zobrazStatistiky(easedT);
+      const currentFraction = targetAxisFraction * easedT;
+      zobrazStatistiky(easedT);
       progressPath.style.strokeDashoffset =
         (pathLength * (1 - currentFraction)).toFixed(2);
 
