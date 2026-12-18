@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 th{background:var(--brand-green-light);color:var(--brand-dark);text-align:left;padding:10px;border-bottom:2px solid #cbd5e1;cursor:pointer;user-select:none}
 th:hover{background:#dfeae0}
 td{padding:9px 10px;border-bottom:1px solid #eee;cursor:pointer}
-tr:hover td{background:#f4f8f4}/* ENERKOM – společné zápatí INDEX / ALOKACE */
+tr:hover td{background:#f4f8f4}/* ENERKOM – jednotné společné zápatí celého webu */
 .contact-footer{max-width:1440px;margin:22px auto 8px;padding:0 12px;display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:10!important;clear:both!important;min-height:56px!important}
 .contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(4,56px);gap:10px}
 .contact-link,.version-toggle{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid #d5e2d5;border-radius:9px;color:#355b36;text-decoration:none;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);font:inherit;text-align:left}
@@ -181,9 +181,7 @@ min-width:245px;
 .shared-header-spacer{display:none}
 .is-alokace .shared-header-spacer{display:block;width:100%;min-height:1px}
 .is-alokace .alokace-main{margin-top:0!important;padding-top:0!important}
-.is-alokace .contact-footer{margin:24px auto 12px!important;max-width:1440px;width:calc(100% - 24px);box-sizing:border-box}
-.is-alokace .contact-bar{display:grid!important}
-@media(max-width:760px){}
+
 
 /* Ikona Domů v hlavičce ALOKACE */
 .header-home-btn{display:none;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;padding:0;border:1px solid #9bb99e;border-radius:7px;background:#edf5ee;color:#315d3c;text-decoration:none}
