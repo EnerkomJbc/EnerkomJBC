@@ -55,12 +55,6 @@
         .leaflet-control-layers,
         .leaflet-control-scale { width:170px !important; box-sizing:border-box !important; }
         .leaflet-control-scale { margin:0 10px 10px 0 !important; }
-        h3 { border-bottom: 2px solid var(--brand-green); padding-bottom: 8px; margin-top: 0; color: var(--brand-dark); }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-        th { background: var(--brand-green-light); color: var(--brand-dark); text-align: left; padding: 10px; border-bottom: 2px solid #cbd5e1; cursor: pointer; user-select: none; }
-        th:hover { background: #dfeae0; }
-        td { padding: 9px 10px; border-bottom: 1px solid #eee; cursor: pointer; }
-        tr:hover td { background: #f4f8f4; }
         
         
         
