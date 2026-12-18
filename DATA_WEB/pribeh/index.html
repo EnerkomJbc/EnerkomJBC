@@ -459,9 +459,9 @@
       animFrameId = requestAnimationFrame(animateNeedle);
     }
 
-    // Celkem přidáme 500 ms: krátké zastavení u každého dosaženého milníku.
-    // Samotný plynulý pohyb zůstává dlouhý 3,6 s; pauzy se vloží do jeho průběhu.
-    const milestonePauseMs = 500 / (targetStepIndex + 1);
+    // U každého dosaženého milníku se animace zastaví na 300 ms.
+    // Při šesti milnících se tak hlavní animace prodlouží celkem o 1,8 s.
+    const milestonePauseMs = 300;
 
     function inverseEaseInOutCubic(value) {
       let low = 0, high = 1;
@@ -490,7 +490,7 @@
     function animateAll(timestamp) {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
-      const totalDuration = duration + 500;
+      const totalDuration = duration + milestonePauseMs * (targetStepIndex + 1);
       const rawT = Math.min(elapsed / totalDuration, 1);
       const easedT = easeInOutCubic(getPausedProgress(elapsed));
 
