@@ -1482,57 +1482,11 @@ function skupinaSouboruPribehu_(name) {
   return '';
 }
 
-function spocitatCelkovouEnergiiPribehu_() {
-  const folder = DriveApp.getFolderById(HISTORY_FOLDER_ID);
-  const iterator = folder.getFiles();
-  const files = [];
-  while (iterator.hasNext()) {
-    const file = iterator.next();
-    const name = file.getName();
-    if (!FILE_NAME_PATTERN.test(name)) continue;
-    const group = skupinaSouboruPribehu_(name);
-    const period = obdobiSouboruPribehu_(name);
-    if (!group || !period) continue;
-    files.push({file:file, name:name, group:group, groupKey:klicSkupinySouboruPribehu_(name), period:period});
-  }
-
-  // Stejné pořadí jako listHistoryFiles() na INDEXU – důležité při shodných obdobích.
-  files.sort(function(a, b) { return a.name.localeCompare(b.name, 'cs'); });
-  const kept = files.filter(function(candidate, index) {
-    return !files.some(function(other, otherIndex) {
-      if (index === otherIndex || candidate.groupKey !== other.groupKey) return false;
-      const contains = other.period.from <= candidate.period.from && other.period.to >= candidate.period.to;
-      if (!contains) return false;
-      const longer = other.period.from < candidate.period.from || other.period.to > candidate.period.to;
-      return longer || otherIndex < index;
-    });
-  });
-
-  let totalKwh = 0;
-  let loaded = 0;
-  kept.forEach(function(item) {
-    const content = item.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
-    const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
-    if (!rows || rows.length < 2) throw new Error('Historický MARFY soubor nemá datové řádky: ' + item.name);
-    const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
-    let idxValue = headers.findIndex(function(header) {
-      return ['množství','energie','kwh','sdílené'].some(function(term) { return header.indexOf(term) !== -1; });
-    });
-    if (idxValue === -1) idxValue = Math.max(0, headers.length - 1);
-    rows.slice(1).forEach(function(row) {
-      const value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(/\s/g, '').replace(',', '.'));
-      if (Number.isFinite(value)) totalKwh += value;
-    });
-    loaded++;
-  });
-  if (!loaded) throw new Error('V historické složce nebyly nalezeny platné MARFY_PREHLED soubory pro tři skupiny INDEXU.');
-  return {totalKwh:totalKwh, files:loaded};
-}
-
 function najitAktualniPrehledPribehu_() {
-  // INDEX automaticky načítá první soubor po stejném výběru:
-  // seznam podle názvu, odstranění obsahově překrytých exportů,
-  // následně nejnovější konec období. Počty proto bereme ze stejného CSV.
+  // Musí odpovídat automatickému načtení INDEXU:
+  // 1) seznam všech povolených MARFY_PREHLED souborů podle názvu,
+  // 2) odstranění exportů plně překrytých novějším exportem stejné skupiny,
+  // 3) výběr souboru s nejnovějším koncem období.
   const folder = DriveApp.getFolderById(HISTORY_FOLDER_ID);
   const iterator = folder.getFiles();
   const files = [];
@@ -1550,7 +1504,7 @@ function najitAktualniPrehledPribehu_() {
     });
   }
 
-  // Stejné pořadí názvů jako listHistoryFiles() na INDEXU.
+  // listHistoryFiles() vrací názvy seřazené česky vzestupně.
   files.sort(function(a, b) { return a.name.localeCompare(b.name, 'cs'); });
   const valid = files.filter(function(candidate, index) {
     return !files.some(function(other, otherIndex) {
@@ -1563,40 +1517,68 @@ function najitAktualniPrehledPribehu_() {
       return longer || otherIndex < index;
     });
   });
-  // Stabilní výběr přesně jako na INDEXU: nejnovější konec období,
-  // při shodě rozhoduje původní abecední pořadí názvů.
-  valid.sort(function(a, b) {
-    return b.period.to - a.period.to || a.name.localeCompare(b.name, 'cs');
-  });
+
+  // INDEX řadí po odstranění překryvů sestupně podle konce období.
+  // Při shodě zůstává pořadí názvů ze seznamu.
+  valid.sort(function(a, b) { return b.period.to - a.period.to; });
   if (!valid.length) throw new Error('V historii nebyl nalezen žádný platný MARFY_PREHLED.');
-  
+
   const selected = valid[0];
-  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
-  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
+  const csv = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
+  const rows = Utilities.parseCsv(csv, zjistiOddelovacCSV_(csv.split(/\r?\n/)[0]));
   if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_PREHLED neobsahuje datové řádky.');
-  const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
-  const idxSource = headers.findIndex(function(header) { return header.indexOf('eand') !== -1; });
-  const idxTarget = headers.findIndex(function(header) { return header.indexOf('eano') !== -1; });
-  if (idxSource < 0 || idxTarget < 0) throw new Error('V aktuálním MARFY_PREHLED chybí sloupce EANd nebo EANo.');
+
+  const headers = (rows[0] || []).map(function(value) { return String(value || '').trim(); });
+  const idxSource = headers.findIndex(function(header) { return header.toLowerCase().indexOf('eand') !== -1; });
+  const idxTarget = headers.findIndex(function(header) { return header.toLowerCase().indexOf('eano') !== -1; });
+  let idxValue = headers.findIndex(function(header) {
+    const normalized = header.toLowerCase();
+    return normalized.indexOf('množství') !== -1 ||
+      normalized.indexOf('energie') !== -1 ||
+      normalized.indexOf('kwh') !== -1 ||
+      normalized.indexOf('sdílené') !== -1;
+  });
+  if (idxSource < 0 || idxTarget < 0) {
+    throw new Error('V aktuálním MARFY_PREHLED chybí sloupce EANd nebo EANo.');
+  }
+  if (idxValue < 0) idxValue = headers.length - 1;
+
+  // Stejná logika jako processRawMatrix() + buildNetworkAndTables() na INDEXU.
   const sources = {};
   const targets = {};
+  const edges = {};
   rows.slice(1).forEach(function(row) {
-    // INDEX zahrnuje do počtů všechny řádky s EANd a EANo,
-    // i když je množství prázdné nebo nečíselné (pak je spotřeba 0).
     if (!row[idxSource] || !row[idxTarget]) return;
     const source = String(row[idxSource]).trim().replace(/^PVE/i, 'FVE');
     const target = String(row[idxTarget]).trim();
-    if (source) sources[source] = true;
-    if (target) targets[target] = true;
+    let value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(',', '.'));
+    if (!Number.isFinite(value)) value = 0;
+
+    sources[source] = true;
+    targets[target] = true;
+    const edgeKey = source + '|||' + target;
+    if (!Object.prototype.hasOwnProperty.call(edges, edgeKey)) edges[edgeKey] = 0;
+    edges[edgeKey] += value;
   });
+
+  // INDEX sčítá až agregované vazby zdroj → odběrné místo.
+  let totalKwh = 0;
+  Object.keys(edges).forEach(function(key) { totalKwh += edges[key]; });
   const sourceCount = Object.keys(sources).length;
   const targetCount = Object.keys(targets).length;
-  if (!sourceCount || !targetCount) throw new Error('Z aktuálního MARFY_PREHLED se nepodařilo zjistit počty zdrojů a odběrných míst.');
-  return {sources:sourceCount, targets:targetCount, members:sourceCount + targetCount, file:selected.name};
+  if (!sourceCount || !targetCount) {
+    throw new Error('Z aktuálního MARFY_PREHLED se nepodařilo zjistit počty zdrojů a odběrných míst.');
+  }
+  return {
+    sources: sourceCount,
+    targets: targetCount,
+    members: sourceCount + targetCount,
+    totalKwh: totalKwh,
+    file: selected.name
+  };
 }
 
 function aktualizovatAktualniStavPribehu_() {
-  const energy = spocitatCelkovouEnergiiPribehu_();
   const counts = najitAktualniPrehledPribehu_();
   const now = new Date();
   const state = {
@@ -1608,7 +1590,7 @@ function aktualizovatAktualniStavPribehu_() {
       statistiky: {
         zdroje: counts.sources,
         odbernaMista: counts.targets,
-        sdilenaEnergieMWh: Number((energy.totalKwh / 1000).toFixed(2)),
+        sdilenaEnergieMWh: Number((counts.totalKwh / 1000).toFixed(2)),
         clenove: counts.members
       }
     }
