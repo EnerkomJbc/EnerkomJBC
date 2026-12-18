@@ -227,7 +227,7 @@
     const statClenove = document.getElementById("stat-clenove-cislo");
 
     function cisloStatistiky(value) {
-      const parsed = Number(String(value ?? "").replace(/\\s/g, "").replace(",", "."));
+      const parsed = Number(String(value ?? "").replace(/\s/g, "").replace(",", "."));
       return Number.isFinite(parsed) ? parsed : 0;
     }
 
@@ -260,6 +260,8 @@
         const f = n => Number(n).toLocaleString("cs-CZ");
         const e = values[2].toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         posledni.datum = `${f(values[0])} zdrojů · ${f(values[1])} odběrů · ${f(values[3])} členů · ${e} MWh`;
+        const posledniKarta = document.querySelector("#milestones-container .milestone-card:last-child .milestone-date");
+        if (posledniKarta) posledniKarta.innerHTML = posledni.datum;
       }
     }
 
@@ -412,7 +414,7 @@
         if (dot.index < index) {
           dot.el.setAttribute("r", "9.5");
           dot.el.setAttribute("fill", "#ffffff");
-          dot.el.setAttribute("stroke", activeDotColors[dot.index]);
+          dot.el.setAttribute("stroke", activeDotPalette[dot.index % activeDotPalette.length]);
         } else if (dot.index === index) {
           dot.el.setAttribute("r", "11");
           dot.el.setAttribute("fill", "#104927");
