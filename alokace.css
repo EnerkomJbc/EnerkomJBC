@@ -1,10 +1,4 @@
-/* ENERKOM ALOKACE – V81
-   Sloučené styly; pořadí původních pravidel je zachováno.
-*/
 
-/* Původní blok: inline-style */
-body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background: #f2f5f2; color: #2c3e50; }
-        .container { max-width: 1440px; margin: 0 auto; padding-top: 90px; }
         .map-section-heading { margin: 0 0 14px; padding: 0 2px; }
         .map-section-heading h1 { margin: 0; font-size: 23px; color: var(--brand-dark); }
         #file-name { margin-top: 4px; font-size: 13px; color: #64748b; }
