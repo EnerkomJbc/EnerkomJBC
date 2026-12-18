@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-18T06:20:30.409Z",
+  "updated": "2026-12-18T06:43:15.900Z",
   "aktualni": {
     "id": "soucasnost",
     "datum": "18. 12. 2026",
     "statistiky": {
       "zdroje": 10,
       "odbernaMista": 34,
-      "sdilenaEnergieMWh": 12.31,
+      "sdilenaEnergieMWh": 0.31,
       "clenove": 44
     }
   }
