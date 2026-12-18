@@ -949,10 +949,12 @@ function hourlyUpdateFilterUI(){
 function hourlyActiveSourceIds(row,sourceIds){
  return sourceIds.filter(id=>(row.productionBySource[id]||0)>=0.08);
 }
-function hourlyInclude(row,mode,variation){
+function hourlyInclude(row,mode,variation,solarWindowCache){
  if(mode==='fve')return hourlyActiveSourceIds(row,hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds).length>0;
  if(mode==='sun'){
-  const win=hourlySolarWindow(row.parts,variation);if(!win)return false;
+  const dayKey=row.parts.y+'-'+row.parts.m+'-'+row.parts.d;
+  if(!solarWindowCache.has(dayKey))solarWindowCache.set(dayKey,hourlySolarWindow(row.parts,variation));
+  const win=solarWindowCache.get(dayKey);if(!win)return false;
   const t=new Date(row.parts.y,row.parts.m-1,row.parts.d,row.hour).getTime();
   return t+3600000>win.start&&t<win.end;
  }
@@ -1056,6 +1058,7 @@ function renderHourlyYearGraph(){
  const colors={production:hourlyColorSettings.production_all.fill,consumption:hourlyColorSettings.consumption_all.fill,sharing:hourlyColorSettings.sharing_all.fill};
  if(!keys.length){host.innerHTML='<div class="hourly-year-loading">Zapni alespoň jednu veličinu v legendě.</div>';return}
  const binsMap=new Map(),selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds,selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyEligibleConsumerIds();
+ const solarWindowCache=new Map();
  const selectedSourceSet=new Set(selectedSources),selectedConsumerSet=new Set(selectedConsumers);
  hourlyRows.forEach(row=>{
   if(hourlyDrill.level!=='month'&&row.month!==hourlyDrill.month)return;
@@ -1066,7 +1069,7 @@ function renderHourlyYearGraph(){
   const activeSources=hourlyActiveSourceIds(row,selectedSources),activeSourceSet=new Set(activeSources);
   let sharing=0;const sharingByActiveSource=new Map();
   Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const split=pair.indexOf('-');if(split<0)return;const sourceId=pair.slice(0,split),consumerId=pair.slice(split+1);if(!selectedConsumerSet.has(consumerId))return;if(selectedSourceSet.has(sourceId))sharing+=val;if(activeSourceSet.has(sourceId))sharingByActiveSource.set(sourceId,(sharingByActiveSource.get(sourceId)||0)+val)});
-  ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){if(mode==='all'||hourlyFilterMetrics.production)bin.sets[mode].production+=production;if(mode==='all'||hourlyFilterMetrics.sharing)bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
+  ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation,solarWindowCache)){if(mode==='all'||hourlyFilterMetrics.production)bin.sets[mode].production+=production;if(mode==='all'||hourlyFilterMetrics.sharing)bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
   if(activeSources.length)bin.sets.fve.consumption+=consumption;
   if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
   if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{bin.sets.fve.sharing+=(sharingByActiveSource.get(id)||0)});
