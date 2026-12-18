@@ -1200,25 +1200,55 @@ footer.contact-footer{
 </style>
 <script id="v77-period-overlay-position">
 (function(){
- const root=document.getElementById('hourlyYearGraph');if(!root)return;
- const panel=root.querySelector('.hourly-period-panel'),chart=root.querySelector('.hourly-year-chart');
- if(!panel||!chart)return;
- const place=()=>{
-  const rr=root.getBoundingClientRect(),cr=chart.getBoundingClientRect();
-  const left=window.matchMedia('(max-width:600px)').matches?58:82;
-  panel.style.setProperty('top',Math.max(0,cr.top-rr.top+5)+'px','important');
-  panel.style.setProperty('left',Math.max(0,cr.left-rr.left+left)+'px','important');
+ const init=()=>{
+  const root=document.getElementById('hourlyYearGraph');
+  if(!root)return;
+  const panel=root.querySelector('.hourly-period-panel');
+  const chart=root.querySelector('.hourly-year-chart');
+  const head=root.querySelector('.hourly-year-head');
+  const plot=root.querySelector('.hourly-plot-area');
+  if(!panel||!chart)return;
+  const place=()=>{
+   const rr=root.getBoundingClientRect(),cr=chart.getBoundingClientRect();
+   const left=window.matchMedia('(max-width:600px)').matches?58:82;
+   panel.style.setProperty('top',Math.max(0,cr.top-rr.top+5)+'px','important');
+   panel.style.setProperty('left',Math.max(0,cr.left-rr.left+left)+'px','important');
+  };
+  const schedule=()=>requestAnimationFrame(place);
+  schedule();
+  window.addEventListener('load',schedule,{once:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('scroll',schedule,{passive:true});
+  const observer=new MutationObserver(schedule);
+  observer.observe(chart,{childList:true,subtree:true});
+  if('ResizeObserver' in window){
+   const ro=new ResizeObserver(schedule);
+   [root,chart,head,plot].filter(Boolean).forEach(el=>ro.observe(el));
+  }
+  const dragHead=panel.querySelector('.hourly-drill-head');let drag=null;
+  dragHead?.addEventListener('pointerdown',e=>{
+   if(e.target.closest('button'))return;
+   const pr=panel.getBoundingClientRect();
+   drag={x:e.clientX-pr.left,y:e.clientY-pr.top};
+   panel.classList.add('is-dragging');
+   dragHead.setPointerCapture(e.pointerId);
+  });
+  dragHead?.addEventListener('pointermove',e=>{
+   if(!drag)return;
+   const rr=root.getBoundingClientRect(),maxX=root.clientWidth-panel.offsetWidth,maxY=root.clientHeight-panel.offsetHeight;
+   panel.style.left=Math.max(0,Math.min(maxX,e.clientX-rr.left-drag.x))+'px';
+   panel.style.top=Math.max(0,Math.min(maxY,e.clientY-rr.top-drag.y))+'px';
+  });
+  const stop=()=>{drag=null;panel.classList.remove('is-dragging')};
+  dragHead?.addEventListener('pointerup',stop);
+  dragHead?.addEventListener('pointercancel',stop);
+  const help=document.getElementById('hourlyGraphHelp');
+  if(help)help.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.1-2 1.4-2 3"/><path d="M12 17.2h.01"/></svg>';
+  const table=document.getElementById('hourlyPeriodTableToggle');
+  if(table)table.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  };
- const schedule=()=>requestAnimationFrame(place);
- schedule();window.addEventListener('resize',schedule);window.addEventListener('scroll',schedule,{passive:true});
- const observer=new MutationObserver(schedule);observer.observe(chart,{childList:true,subtree:false});
- if('ResizeObserver' in window){const ro=new ResizeObserver(schedule);ro.observe(root);ro.observe(chart);}
- const head=panel.querySelector('.hourly-drill-head');let drag=null;
- head?.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const pr=panel.getBoundingClientRect();drag={x:e.clientX-pr.left,y:e.clientY-pr.top};panel.classList.add('is-dragging');head.setPointerCapture(e.pointerId);});
- head?.addEventListener('pointermove',e=>{if(!drag)return;const rr=root.getBoundingClientRect(),maxX=root.clientWidth-panel.offsetWidth,maxY=root.clientHeight-panel.offsetHeight;panel.style.left=Math.max(0,Math.min(maxX,e.clientX-rr.left-drag.x))+'px';panel.style.top=Math.max(0,Math.min(maxY,e.clientY-rr.top-drag.y))+'px';});
- const stop=()=>{drag=null;panel.classList.remove('is-dragging')};head?.addEventListener('pointerup',stop);head?.addEventListener('pointercancel',stop);
- const help=document.getElementById('hourlyGraphHelp');if(help)help.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.1-2 1.4-2 3"/><path d="M12 17.2h.01"/></svg>';
- const table=document.getElementById('hourlyPeriodTableToggle');if(table)table.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
 })();
 </script>
 
