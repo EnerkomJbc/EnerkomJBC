@@ -264,7 +264,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 #hourlyYearGraph .hourly-period-table th{background:#f1f6f1;color:#355b36;font-weight:700}
 @media(max-width:1050px){
  #hourlyYearGraph .hourly-data-controls-row{flex-wrap:wrap}
- 
 }
 @media(max-width:700px){
  #hourlyYearGraph .hourly-filter-section{flex:1 1 100%;width:100%}
