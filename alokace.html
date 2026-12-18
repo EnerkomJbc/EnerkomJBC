@@ -1203,7 +1203,7 @@ footer.contact-footer{
  const root=document.getElementById('hourlyYearGraph');if(!root)return;
  const panel=root.querySelector('.hourly-period-panel'),chart=root.querySelector('.hourly-year-chart');
  if(!panel||!chart)return;
- const place=()=>{const r=chart.getBoundingClientRect(),p=panel.offsetParent?.getBoundingClientRect()||root.getBoundingClientRect(),left=window.matchMedia('(max-width:600px)').matches?58:82;panel.style.setProperty('top',Math.max(0,r.top-p.top+7)+'px','important');panel.style.setProperty('left',left+'px','important');};
+ const place=()=>{const r=chart.getBoundingClientRect(),p=panel.offsetParent?.getBoundingClientRect()||root.getBoundingClientRect(),left=window.matchMedia('(max-width:600px)').matches?58:82;panel.style.setProperty('top',Math.max(0,r.top-p.top+5)+'px','important');panel.style.setProperty('left',left+'px','important');};
  place();window.addEventListener('resize',place);
  const observer=new MutationObserver(place);observer.observe(chart,{childList:true,subtree:false});
  const head=panel.querySelector('.hourly-drill-head');let drag=null;
@@ -3530,6 +3530,33 @@ function renderReviewPopup(){
 
 
 
+
+
+<style id="v80-period-picker-floating-alignment">
+/* V80 – období plovoucí přímo nad grafem, ve stejné horní linii jako legenda. */
+#hourlyYearGraph>.hourly-plot-area{
+  position:relative!important;
+  isolation:isolate;
+}
+#hourlyYearGraph>.hourly-plot-area>.hourly-period-panel{
+  position:absolute!important;
+  top:5px!important;
+  left:82px!important;
+  right:auto!important;
+  z-index:30!important;
+  width:max-content!important;
+  max-width:calc(100% - 94px)!important;
+  margin:0!important;
+  box-shadow:0 3px 12px rgba(37,69,40,.18)!important;
+  backdrop-filter:blur(7px);
+}
+@media(max-width:600px){
+  #hourlyYearGraph>.hourly-plot-area>.hourly-period-panel{
+    left:58px!important;
+    max-width:calc(100% - 70px)!important;
+  }
+}
+</style>
 
 </body></html>');
  w.document.close();
