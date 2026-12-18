@@ -100,7 +100,6 @@
 @media print{.allocation-vision-modal{position:static;display:block;background:none;padding:0}.allocation-vision-dialog{width:100%;max-height:none;box-shadow:none;padding:0}.allocation-vision-close,.allocation-vision-actions{display:none}}
 
 .allocation-mode-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;padding:10px 12px;border:1px solid #dce8dc;border-radius:8px;background:#fbfdfb;font-size:13px}.allocation-mode-row button{border:1px solid #d5dfd5;background:#f4f7f4;color:#536353;border-radius:7px;padding:7px 10px;font:inherit}.allocation-mode-row button:disabled{opacity:.72;cursor:not-allowed}.allocation-mode-note{color:#64748b}.allocation-priority-setting{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;padding:10px 12px;background:#f4f8f4;border-radius:8px;font-size:13px}.allocation-priority-setting input{width:64px;padding:6px;border:1px solid #b8cbb8;border-radius:5px;font:inherit}.allocation-priority-setting span{color:#64748b}.allocation-priority-setting .outlier-rate-label{margin-left:14px;padding-left:14px;border-left:1px solid #cbd9cb;font-weight:600;color:#334155}.allocation-calc-table{min-width:980px;table-layout:fixed;font-size:13px}
-.allocation-calc-table col.col-place{width:22%}.allocation-calc-table col.col-priority{width:5%}.allocation-calc-table col.col-set,.allocation-calc-table col.col-actual{width:7%}.allocation-calc-table col.col-consumption{width:9%}.allocation-calc-table col.col-adjusted{width:13%}.allocation-calc-table col.col-adjusted-pct{width:8%}.allocation-calc-table col.col-final-kwh{width:12%}
 .allocation-calc-table thead tr:first-child th{background:#e8f0e8;text-align:center}.allocation-calc-table th,.allocation-calc-table td{white-space:nowrap;padding:9px 7px}.allocation-calc-table td:first-child{white-space:normal;min-width:0;font-size:12.5px}
 .allocation-calc-table .fixed-data-head,.allocation-calc-table tbody td:nth-child(n+2):nth-child(-n+5){background:#f0f7ef}.allocation-calc-table thead .fixed-data-head{background:#e4f0df}
 .allocation-calc-table .num,.allocation-calc-table .allocation-edit{font-size:13px}.allocation-calc-table .allocation-edit{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:8px 5px;border:1px solid #9dbb9d;border-radius:5px;background:#f0f8e9;color:#203020;text-align:right;font:inherit}.allocation-calc-table .priority-edit{min-width:72px}.allocation-calc-table .priority-percent-edit,.allocation-calc-table .final-percent-edit{min-width:55px}.allocation-calc-table .allocation-edit:disabled{background:#f1f3f1;border-color:#d8ded8}.allocation-edit-hint{margin:10px 0 0;color:#526052;font-size:13px;line-height:1.5}
@@ -118,10 +117,7 @@
 /* Verze 61 – kompaktní pracovní tabulka bez vodorovného posuvníku */
 .allocation-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 .allocation-calc-table{width:100%;min-width:0;max-width:100%;table-layout:fixed;font-size:14.5px}
-.allocation-calc-table col.col-place{width:19%}
-.allocation-calc-table col.col-adjusted{width:15%}
 .allocation-calc-table col.col-adjusted-pct{width:7%}
-.allocation-calc-table col.col-final-pct{width:9%}
 .allocation-calc-table th,.allocation-calc-table td{padding:9px 5px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
 .allocation-calc-table td:first-child{font-size:13.5px;line-height:1.25}
 .allocation-calc-table .num{font-size:14px;font-variant-numeric:tabular-nums}
@@ -132,11 +128,6 @@
 .allocation-calc-table .priority-share-unit{font-size:11px}
 @media(max-width:900px){.allocation-calc-table th,.allocation-calc-table td{padding:7px 3px;font-size:12px}.allocation-calc-table .allocation-edit{font-size:12px;padding:6px 2px}.allocation-calc-table td:first-child{font-size:11.5px}}
 .allocation-table-wrap{width:100%;max-width:100%;min-width:0;overflow:visible}
-.allocation-calc-table col.col-place{width:20%}
-.allocation-calc-table col.col-set,.allocation-calc-table col.col-actual{width:6%}
-.allocation-calc-table col.col-adjusted{width:19%}
-.allocation-calc-table col.col-final-kwh{width:18%}
-.allocation-calc-table col.col-final-pct{width:11%}
 .allocation-calc-table th,.allocation-calc-table td{box-sizing:border-box;padding:8px 4px;font-size:15px;white-space:normal;overflow-wrap:anywhere;}
 .allocation-calc-table td:first-child{font-size:14px;line-height:1.2}
 .allocation-calc-table .allocation-edit{font-size:15px;padding:7px 3px;min-width:0;width:100%;}
@@ -158,14 +149,6 @@ body.allocation-page-wide .alokace-detail-wrap{padding-left:2px;padding-right:2p
 
 /* Verze 61 – finální kompaktní rozměry polí; jediná stránka je alokace.html */
 .allocation-table-wrap{overflow-x:hidden!important;width:100%;max-width:100%}
-.allocation-calc-table col.col-place{width:16%}
-.allocation-calc-table col.col-set{width:5%}
-.allocation-calc-table col.col-actual{width:5%}
-.allocation-calc-table col.col-consumption{width:8%}
-.allocation-calc-table col.col-adjusted{width:17%}
-.allocation-calc-table col.col-approx{width:8%}
-.allocation-calc-table col.col-final-kwh{width:16%}
-.allocation-calc-table col.col-final-pct{width:8%}
 .allocation-calc-table th,.allocation-calc-table td{box-sizing:border-box;padding:8px 4px;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .allocation-calc-table td:first-child{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .allocation-calc-table .num{font-size:15px;font-variant-numeric:tabular-nums}
@@ -185,16 +168,6 @@ body.allocation-page-wide .alokace-detail-wrap{padding-left:2px;padding-right:2p
 body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:12px;padding-right:12px}.alokace-panel{background:#fff;border:1px solid #dce5dc;border-radius:10px;padding:18px 20px;box-shadow:0 2px 8px rgba(0,0,0,.045);min-width:0}.alokace-detail-row>td{padding:0!important;background:#f7faf7;border-bottom:2px solid #d5e2d5;width:100%;max-width:100%;overflow:hidden}.alokace-detail-wrap{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:10px 4px 12px;overflow:hidden}
 .allocation-table-wrap{width:100%;max-width:100%;min-width:0;overflow:hidden!important}
 .allocation-calc-table,.alokace-detail-table.allocation-calc-table{width:100%!important;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
-/* Šířky sloupců dávají přesně 100 %, takže prohlížeč nevytváří zbytkové prázdné místo. */
-.allocation-calc-table col.col-place{width:15%}
-.allocation-calc-table col.col-priority{width:4%}
-.allocation-calc-table col.col-set{width:4%}
-.allocation-calc-table col.col-actual{width:4%}
-.allocation-calc-table col.col-consumption{width:7%}
-.allocation-calc-table col.col-adjusted{width:24%}
-.allocation-calc-table col.col-approx{width:7%}
-.allocation-calc-table col.col-final-kwh{width:25%}
-.allocation-calc-table col.col-final-pct{width:10%}
 .allocation-calc-table th,.allocation-calc-table td{box-sizing:border-box;padding:9px 5px;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .allocation-calc-table th{font-size:13px;font-weight:700}
 .allocation-calc-table td:first-child{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -207,11 +180,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-calc-table [data-final-kwh],.allocation-calc-table [data-final-percent]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin:0}
 .allocation-calc-table .final-kwh-edit,.allocation-calc-table .final-percent-edit{width:100%!important;min-width:0!important;max-width:100%!important}.allocation-fullwidth-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0 6px}.allocation-fullwidth-button{border:1px solid #9bb99e;border-radius:7px;padding:8px 13px;background:#edf5ed;color:#315d3c;font:600 14px 'Segoe UI',Arial,sans-serif;font-size:15px;cursor:pointer}
 @media(max-width:1100px){.alokace-main{width:calc(100% - 20px);padding-left:10px;padding-right:10px}.allocation-calc-table th,.allocation-calc-table td{padding:7px 3px;font-size:14px}.allocation-calc-table .allocation-edit{font-size:14px;height:32px}.allocation-calc-table td:first-child{font-size:12px}.allocation-calc-table .priority-share-inline{font-size:11px}}
-.allocation-calc-table col.col-set{width:4%!important}
-.allocation-calc-table col.col-actual{width:4%!important}
-.allocation-calc-table col.col-consumption{width:7%!important}
-.allocation-calc-table col.col-adjusted{width:24%!important}
-.allocation-calc-table col.col-final-kwh{width:23%!important}
 .allocation-calc-table .priority-adjust-cell{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:4px 5px!important}
 .allocation-calc-table .priority-edit{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;height:36px!important;font-size:17px!important;font-family:inherit!important;padding:5px 7px!important}
 .allocation-calc-table .priority-share-inline{flex:0 0 auto!important;font-size:17px!important;line-height:1!important;font-weight:600!important}
@@ -228,11 +196,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
  .allocation-calc-table .priority-share-inline,.allocation-calc-table .num{font-size:15px!important}
  .allocation-calc-table td:first-child{font-size:14px!important}
 }
-
-/* Verze 61 – viditelný sloupec sdílení, individuální priorita a kompaktní vstupy */
-.allocation-calc-table col.col-place{width:19%!important}
-.allocation-calc-table col.col-adjusted{width:18%!important}
-.allocation-calc-table col.col-final-kwh{width:17%!important}
 .allocation-calc-table thead th.fixed-data-head,
 .allocation-calc-table tbody td:nth-child(2),
 .allocation-calc-table tbody td:nth-child(3),
