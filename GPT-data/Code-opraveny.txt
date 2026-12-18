@@ -1,8 +1,8 @@
-// ENERKOM Jablonecko – Apps Script: EDC sestava a automatická hodinová vrstva EDC
+// ENERKOM Jablonecko – Apps Script: import dat, hodinová vrstva EDC a aktuální statistiky příběhu
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
- * NAPOSLEDY UPRAVENO VE VERZI WEBU: 69
- * DATUM ÚPRAVY: 13. 12. 2026
+ * NAPOSLEDY UPRAVENO VE VERZI WEBU: 80
+ * DATUM ÚPRAVY: 18. 12. 2026
  * Poznámka: číslo verze označuje poslední verzi webové aplikace, ve které byl tento Apps Script upraven.
  * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
  * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
