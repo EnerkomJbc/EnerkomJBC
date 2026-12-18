@@ -1068,7 +1068,7 @@ function renderHourlyYearGraph(){
   if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
   if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val})});
  });
- let bins=[...binsMap.values()].sort((x,y)=>+x.key- +y.key);if(hourlyDrill.level==='month')bins=bins.filter(x=>hourlyRows.some(r=>r.month===+x.key));
+ let bins=[...binsMap.values()].sort((x,y)=>+x.key- +y.key);
  const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>k==='consumption'?visibleModes:(hourlyFilterMetrics[k]?visibleModes:['all']),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
  const label=x=>hourlyDrill.level==='month'?monthNames[+x.key]:hourlyDrill.level==='day'?x.key+'.':String(x.key).padStart(2,'0')+':00';
  hourlyColorPreviewBin=bins[0]||null;
@@ -1114,7 +1114,6 @@ function renderHourlyYearGraph(){
  if(hourlyDrill.level==='month'){
   title.textContent='Roční přehled';
   // Rozsah a úplnost se vykreslují ve společném panelu nad grafem, nikoli uvnitř plochy grafu.
-  updateHourlyPeriodPanel();
   back.hidden=true;prev.hidden=true;next.hidden=true
  }
  else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
