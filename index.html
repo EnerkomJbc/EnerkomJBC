@@ -561,10 +561,23 @@
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M7.5 13h3M13.5 13h3M7.5 17h3"/></svg>
 </button>
 </section></div>
-<script>(async function(){
+<script>
+window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
+    let request = null;
+    let requestedAt = 0;
+    return () => {
+        if (request && Date.now() - requestedAt < 30000) return request;
+        requestedAt = Date.now();
+        request = fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/aktualni.json?v=' + requestedAt, {cache:'no-store'})
+            .then(response => response.ok ? response.json() : null)
+            .catch(() => null);
+        return request;
+    };
+})();
+(async function(){
  const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+1,1),key=target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0');
  const box=document.getElementById('allocation-deadline-alert'),title=document.getElementById('allocationAlertTitle');if(!box||!title)return;
- let lastRun=null;try{const r=await fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/aktualni.json?v='+Date.now(),{cache:'no-store'});if(r.ok)lastRun=await r.json()}catch(error){}
+ const lastRun=await window.ENERKOM_GET_ALLOCATION_LAST_RUN();
  function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,mo-1,day)}
  function deadlineFor(targetKey){if(targetKey==='2027-01')return new Date('2026-12-16T12:00:00');const p=targetKey.split('-').map(Number),d=new Date(p[0],p[1]-1,0),y=d.getFullYear(),e=easter(y),holidays=new Set([y+'-01-01',y+'-05-01',y+'-05-08',y+'-07-05',y+'-07-06',y+'-09-28',y+'-10-28',y+'-11-17',y+'-12-24',y+'-12-25',y+'-12-26']);[-2,1].forEach(o=>{const x=new Date(e);x.setDate(x.getDate()+o);holidays.add(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))});let n=10;while(n>0){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(d.getDay()!==0&&d.getDay()!==6&&!holidays.has(k))n--;if(n>0)d.setDate(d.getDate()-1)}return d}
  const deadline=deadlineFor(key),deadlineEnd=new Date(deadline.getFullYear(),deadline.getMonth(),deadline.getDate(),23,59,59,999),calculated=!!(lastRun&&lastRun.timestamp&&lastRun.targetMonth===key),month=target.toLocaleDateString('cs-CZ',{month:'long'}).toLocaleUpperCase('cs-CZ'),date=String(deadline.getDate()).padStart(2,'0')+'.'+String(deadline.getMonth()+1).padStart(2,'0');
@@ -3106,8 +3119,7 @@ historyStatus.textContent = 'Načítám seznam období…';
         track.className = 'upload-info-calendar-track';
         let record = null;
         try {
-            const response = await fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/aktualni.json?v=' + Date.now(), {cache:'no-store'});
-            if (response.ok) record = await response.json();
+            record = await window.ENERKOM_GET_ALLOCATION_LAST_RUN();
         } catch (error) {}
         const now = new Date();
         const target = new Date(now.getFullYear(), now.getMonth() + 1, 1);
