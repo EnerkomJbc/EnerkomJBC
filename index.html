@@ -130,24 +130,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; bac
             .kpi-card { padding: 11px 7px; }
             .history-file { align-items:flex-start; flex-direction:column; }
         }
-
-
-
-        .footer-icon-btn { width:56px; height:56px; min-height:56px; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid #d5e2d5; border-radius:9px; background:#fff; color:#355b36; cursor:pointer; position:relative; box-shadow:0 2px 6px rgba(0,0,0,.04); }
-        .footer-icon-btn:hover { background:#f3f8f3; border-color:var(--brand-green); }
-        .footer-icon-btn svg { width:27px; height:27px; }
-        .gdpr-footer-btn { flex-direction:column; gap:1px; }
-        .gdpr-footer-btn svg { width:25px; height:25px; }
-        .gdpr-footer-label { font-size:9px; line-height:1; font-weight:800; letter-spacing:.45px; }
-        @media(max-width:760px) {
-            .contact-bar { grid-template-columns:repeat(2,minmax(0,1fr)) repeat(3,48px); gap:7px; }
-            .contact-bar .footer-icon-btn { width:48px; height:48px; min-height:48px; }
-        }
-        @media(max-width:430px) {
-            .contact-bar { grid-template-columns:minmax(0,1fr) repeat(3,44px); gap:6px; }
-            .contact-bar .footer-icon-btn { width:44px; height:44px; min-height:44px; }
-        }
-        .footer-icon-btn[title]:hover::after { content:attr(title); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); z-index:30; background:#263b2b; color:#fff; padding:7px 10px; border-radius:5px; white-space:nowrap; font-size:12px; box-shadow:0 3px 10px rgba(0,0,0,.18); }
+        
+        
         .info-modal { display:none; position:fixed; inset:0; z-index:6000; background:rgba(15,23,42,.55); align-items:center; justify-content:center; padding:18px; }
         .info-dialog { width:min(900px,100%); max-height:88vh; overflow:auto; background:#fff; border-radius:13px; box-shadow:0 18px 55px rgba(0,0,0,.28); padding:24px; position:relative; }
         .info-dialog h2 { margin:0 0 12px; color:var(--brand-dark); font-size:23px; }
@@ -318,42 +302,9 @@ body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; bac
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
             .tables-section { grid-template-columns: 1fr; }
         }
-
-        /* Trvale viditelné kontakty a rozbalovací historie verzí */
-        .contact-footer { max-width:1440px; margin:22px auto 8px; }
-        .contact-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,56px); gap:10px; }
-        .contact-link, .version-toggle { display:flex; align-items:center; gap:11px; min-width:0; padding:13px 14px; border:1px solid #d5e2d5; border-radius:9px; color:#355b36; text-decoration:none; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05); font:inherit; text-align:left; }
-        .contact-link { transition:background .2s,border-color .2s; }
-        .contact-link:hover, .version-toggle:hover { background:#f2f7f2; border-color:var(--brand-green); }
-        .contact-link svg, .version-toggle svg { width:25px; height:25px; flex:0 0 auto; stroke:currentColor; }
-        .contact-link span, .version-toggle span { min-width:0; overflow-wrap:anywhere; }
-        .contact-link strong, .version-toggle strong { display:block; margin-bottom:3px; color:#334155; font-size:13px; }
-        .contact-link small, .version-toggle small { display:block; color:#64748b; font-size:12px; }
-        .version-toggle { width:100%; cursor:pointer; }
-        .version-toggle .version-chevron { margin-left:auto; width:17px; height:17px; transition:transform .2s; }
-        .version-toggle[aria-expanded="true"] .version-chevron { transform:rotate(180deg); }
-        .version-panel { scroll-margin-top: 18px; display:none; margin-top:10px; padding:15px 18px; background:#fff; border:1px solid #d5e2d5; border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
-        .version-panel.open { display:block; }
-        .version-panel .data-vision { margin:0 0 16px; border:1px solid #d5e2d5; border-radius:9px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05); overflow:hidden; }
-        .data-vision-toggle { display:flex; align-items:center; gap:11px; width:100%; padding:13px 16px; border:0; background:#fff; color:#355b36; text-align:left; font:inherit; cursor:pointer; }
-        .data-vision-toggle:hover { background:#f2f7f2; }
-        .data-vision-toggle strong { color:#334155; font-size:14px; }
-        .data-vision-toggle .vision-chevron { width:17px; height:17px; margin-left:auto; transition:transform .2s; }
-        .data-vision-toggle[aria-expanded="true"] .vision-chevron { transform:rotate(180deg); }
-        .data-vision-panel { display:none; padding:4px 18px 16px; color:#475569; font-size:13px; line-height:1.6; }
-        .data-vision-panel.open { display:block; }
-        .data-vision-panel h4 { margin:13px 0 5px; color:#334155; font-size:13px; }
-        .data-vision-panel ul { margin:5px 0 8px; padding-left:20px; }
-        .data-vision-panel p { margin:5px 0 8px; }
-        .data-vision-panel pre { margin:7px 0; padding:10px 12px; border-radius:6px; background:#f5f8f5; color:#334155; font:12px/1.5 Consolas,monospace; overflow-x:auto; }
-        .version-panel h3 { margin:0 0 12px; font-size:16px; }
-        .version-history { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
-        .version-history li { display:grid; grid-template-columns:120px minmax(0,1fr); gap:10px; padding:9px 0; border-bottom:1px solid #edf1ed; font-size:13px; } .version-meta { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; } .version-description { min-width:0; } .version-build-range { display:block; margin:0; }
-        .version-history li:last-child { border-bottom:0; }
-        .version-number { color:var(--brand-green-dark); font-weight:700; white-space:nowrap; }
-        @media(max-width:1050px) { .contact-bar { grid-template-columns:repeat(2,minmax(0,1fr)) 56px 56px; } }
-        @media(max-width:850px) { .contact-bar { grid-template-columns:repeat(2,minmax(0,1fr)) 52px 52px; } .footer-icon-btn { width:52px; height:52px; min-height:52px; } }
-        @media(max-width:520px) { .contact-bar { grid-template-columns:repeat(2,minmax(0,1fr)) 48px 48px; gap:7px; } .footer-icon-btn { width:48px; height:48px; min-height:48px; } }
+        
+        
+        
 
         .edit-guidance { margin-top:14px; border-top:1px solid #edf1ed; padding-top:12px; }
         .edit-guidance-toggle { display:inline-flex; align-items:center; gap:8px; border:1px solid #d5e2d5; border-radius:7px; background:#f8fbf8; color:#355b36; padding:9px 12px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
@@ -366,7 +317,6 @@ body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; bac
     
         .source-hero-icon { display:block; width:min(620px,100%); height:auto; max-height:460px; object-fit:contain; margin:0 auto 16px; }
         .source-step-logo { display:block; width: min(190px, 85%); height:58px; object-fit:contain; margin:0 auto 10px; }
-        .footer-icon-btn img { width:32px; height:32px; object-fit:contain; display:block; }
         .source-flow { align-items:stretch; }
         .source-step { display:flex; flex-direction:column; align-items:center; text-align:center; }
 
@@ -510,17 +460,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; bac
   top:10px!important;
   z-index:2147483000!important;
 }
-footer.contact-footer{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  position:relative!important;
-  z-index:10!important;
-  clear:both!important;
-  min-height:56px!important;
-}
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-shared-base-1"><style id="enerkom-story-integration-css">
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-footer-central-1"><style id="enerkom-story-integration-css">
 /* Příběh ENERKOM – samostatná vrstva, izolovaná v iframe od aplikace. */
 #enerkomStoryLogo{cursor:pointer}
 #enerkomStoryLogo:focus-visible{outline:3px solid #749c75;outline-offset:5px;border-radius:4px}
