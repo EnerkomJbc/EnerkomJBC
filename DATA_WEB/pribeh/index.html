@@ -493,8 +493,9 @@
       }, delayMs);
     }
 
-    // Spuštění po načtení stránky
-    startAnimation(400);
+    // Nejdřív načteme předpočítaný stav z JSON na GitHubu; data.js zůstává okamžitou zálohou.
+    // Animace tak vždy startuje už se stejnými hodnotami, jaké zobrazuje INDEX.
+    nactiAktualniStatistiky().then(() => startAnimation(400));
 
     // 6. Ovládání 2 ikonek v pravém horním rohu
     const btnReplay = document.getElementById("btn-replay");
