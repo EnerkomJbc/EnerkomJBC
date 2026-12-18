@@ -489,13 +489,14 @@
       const t = Math.max(0, Math.min(1, elapsed / mainAnimationDuration));
       if (targetStepIndex <= 0) return t;
 
-      // Časové úseky jsou rozdělené podle polohy milníků.
-      // Lokální easing zajistí plynulé zpomalení před bodem a zrychlení za ním.
-      const scaled = t * (targetStepIndex + 1);
-      const segment = Math.min(targetStepIndex, Math.floor(scaled));
+      // Milníky jsou na pěti rozestupech mezi šesti body (0 %, 20 %, …, 100 %).
+      // Zpomalení proto musí být rozloženo do pěti intervalů, ne do šesti.
+      const intervalCount = targetStepIndex;
+      const scaled = t * intervalCount;
+      const segment = Math.min(intervalCount - 1, Math.floor(scaled));
       const local = scaled - segment;
       const eased = easeInOutCubic(local);
-      return Math.min(1, (segment + eased) / (targetStepIndex + 1));
+      return Math.min(1, (segment + eased) / intervalCount);
     }
 
     function animateAll(timestamp) {
