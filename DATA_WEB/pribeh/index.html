@@ -65,7 +65,7 @@
         <p class="story-intro-detail">Propojujeme ty, kteří elektřinu vyrábějí, s těmi, kteří ji právě potřebují.</p>
       </section>
 
-      <!-- Středový budík s přesně 5 stupni a animovanou ručičkou -->
+      <!-- Středový budík s dynamickým počtem stupňů a animovanou ručičkou -->
       <section class="gauge-section" aria-label="Ukazatel růstu komunity">
         <svg class="gauge-svg" viewBox="0 0 500 265" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -86,7 +86,7 @@
           <!-- Barevná stupnice (oblouk) -->
           <path d="M 76 235 A 174 174 0 0 1 424 235" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="24" stroke-linecap="butt" />
 
-          <!-- 5 hlavních rysek stupnice (začátek, 3 uprostřed, konec) -->
+          <!-- Hlavní rysky stupnice se generují podle počtu milníků -->
           <g id="gauge-ticks"></g>
 
           <!-- Ručička budíku -->
@@ -105,7 +105,7 @@
         </div>
       </section>
 
-      <!-- Prohnutá časová osa s 5 body a 5 kartami -->
+      <!-- Prohnutá časová osa s body a kartami všech milníků -->
       <section class="timeline-section" aria-label="Milníky rozvoje">
         <div class="curved-axis-wrapper">
           <svg class="curved-axis-svg" viewBox="0 0 1128 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -137,7 +137,7 @@
               stroke-linecap="round"
             />
 
-            <!-- 5 kroužků usazených přesně na křivce -->
+            <!-- Kroužky všech milníků usazené přesně na křivce -->
             <g id="axis-dots-group"></g>
           </svg>
         </div>
@@ -225,7 +225,7 @@
     </section>
   </main>
 
-  <script src="data.js?v=80-story-dynamic-milestones-20261218-2"></script>
+  <script src="data.js?v=80-story-six-milestones-20261218-1"></script>
   <script>
     // 1. Aktuální statistiky: data.js je bezpečná záloha, JSON se obnovuje po úspěšném importu.
     const statZdroje = document.getElementById("stat-zdroje-cislo");
@@ -266,7 +266,7 @@
       if (posledni && posledni.id === "soucasnost") {
         const f = n => Number(n).toLocaleString("cs-CZ");
         const e = values[2].toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        posledni.datum = `${f(values[0])} zdrojů · ${f(values[1])} odběrů · ${f(values[3])} členů · ${e} MWh`;
+        posledni.datum = `${f(values[3])} členů · ${e} MWh`;
         const posledniKarta = document.querySelector("#milestones-container .milestone-card:last-child .milestone-date");
         if (posledniKarta) posledniKarta.innerHTML = posledni.datum;
       }
