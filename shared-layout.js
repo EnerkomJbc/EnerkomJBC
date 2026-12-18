@@ -5,7 +5,7 @@ const FOOTER="<footer class=\"contact-footer\" aria-label=\"Kontakty a informace
 const path=location.pathname.toLowerCase();
 const isAlokace=path.endsWith('/alokace.html') || path.endsWith('alokace.html');
 if(isAlokace) document.body.classList.add('is-alokace');
-if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);
+if(!document.getElementById('sharedSiteHeader')&&!document.querySelector('.brand-header')) document.body.insertAdjacentHTML('afterbegin',HEADER);
 if(isAlokace){
   const headerEl=document.querySelector('.brand-header');
   if(headerEl){
@@ -500,7 +500,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
 };
 
 document.addEventListener('DOMContentLoaded',()=>{
-  if(!document.getElementById('sharedSiteHeader')) document.body.insertAdjacentHTML('afterbegin',HEADER);
+  if(!document.getElementById('sharedSiteHeader')&&!document.querySelector('.brand-header')) document.body.insertAdjacentHTML('afterbegin',HEADER);
   window.ENERKOM_RENDER_FOOTER?.();
 });
 })();
