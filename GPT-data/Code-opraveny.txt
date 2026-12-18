@@ -1960,12 +1960,12 @@ function zjistitMesicniDuplicityDataWeb_() {
 
 function normalizovatTextPribehu_(value) {
   return String(value || '').normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().trim();
 }
 
 function obdobiSouboruPribehu_(name) {
-  const m = String(name || '').match(/za_obdobi_(\\d{2})-(\\d{2})-(\\d{4})_(\\d{2})-(\\d{2})-(\\d{4})/i);
+  const m = String(name || '').match(/za_obdobi_(\d{2})-(\d{2})-(\d{4})_(\d{2})-(\d{2})-(\d{4})/i);
   if (!m) return null;
   return {
     from: new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime(),
@@ -2012,8 +2012,8 @@ function spocitatCelkovouEnergiiPribehu_() {
   let totalKwh = 0;
   let loaded = 0;
   kept.forEach(function(item) {
-    const content = item.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
-    const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\\r?\\n/)[0]));
+    const content = item.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
+    const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
     if (!rows || rows.length < 2) throw new Error('Historický MARFY soubor nemá datové řádky: ' + item.name);
     const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
     let idxValue = headers.findIndex(function(header) {
@@ -2021,7 +2021,7 @@ function spocitatCelkovouEnergiiPribehu_() {
     });
     if (idxValue === -1) idxValue = Math.max(0, headers.length - 1);
     rows.slice(1).forEach(function(row) {
-      const value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(/\\s/g, '').replace(',', '.'));
+      const value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(/\s/g, '').replace(',', '.'));
       if (Number.isFinite(value)) totalKwh += value;
     });
     loaded++;
@@ -2042,18 +2042,18 @@ function najitAktualniSestavuPribehu_() {
     const files = marfy.getFiles();
     while (files.hasNext()) {
       const file = files.next();
-      const m = file.getName().match(/^sestava_skupiny_sdileni_sk-EnerkomJBC_01_(\\d{4})-(\\d{2})(?: \\(\\d+\\))?\\.csv$/i);
+      const m = file.getName().match(/^sestava_skupiny_sdileni_sk-EnerkomJBC_01_(\d{4})-(\d{2})(?: \(\d+\))?\.csv$/i);
       if (!m) continue;
       const key = Number(m[1]) * 100 + Number(m[2]);
       if (!selected || key > selected.key) selected = {file:file, key:key};
     }
   }
   if (!selected) throw new Error('V DATA_WEB nebyla nalezena aktuální MARFY_SESTAVA skupiny EnerkomJBC_01.');
-  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
-  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\\r?\\n/)[0]));
+  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
+  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
   if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_SESTAVA neobsahuje datové řádky.');
   const headers = (rows[0] || []).map(function(value) {
-    return normalizovatTextPribehu_(value).replace(/\\s+/g, '');
+    return normalizovatTextPribehu_(value).replace(/\s+/g, '');
   });
   const idxTarget = headers.indexOf('eano');
   const sourceIndexes = [];
@@ -2065,10 +2065,10 @@ function najitAktualniSestavuPribehu_() {
   const sources = {};
   rows.slice(1).forEach(function(row) {
     const target = String(row[idxTarget] || '').trim();
-    if (/^\\d{18}$/.test(target)) targets[target] = true;
+    if (/^\d{18}$/.test(target)) targets[target] = true;
     sourceIndexes.forEach(function(index) {
       const source = String(row[index] || '').trim();
-      if (/^\\d{18}$/.test(source)) sources[source] = true;
+      if (/^\d{18}$/.test(source)) sources[source] = true;
     });
   });
   const sourceCount = Object.keys(sources).length;
