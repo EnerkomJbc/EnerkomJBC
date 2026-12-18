@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-18",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -350,15 +350,15 @@
       "status": "current"
     },
     {
-      "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_13-12-2026.csv",
-      "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_13-12-2026.csv",
+      "name": "prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_17-12-2026.csv",
+      "path": "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_17-12-2026.csv",
       "source": "MARFY",
       "type": "marfy_prehled",
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-14T13:22:34.112Z",
-      "uploaded_at": "2026-12-14T13:22:34.112Z"
+      "last_confirmed_at": "2026-12-18T13:35:45.938Z",
+      "uploaded_at": "2026-12-18T13:35:45.938Z"
     },
     {
       "name": "prehled_sdileni_skupiny_sk-Janov_za_obdobi_01-01-2026_31-01-2026.csv",
@@ -537,6 +537,7 @@
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_08-12-2026.csv",
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-09-08-25-report-09_12_2026_20_25.csv",
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-09-08-24-report-09_12_2026_20_24.csv",
-    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_11-12-2026.csv"
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_11-12-2026.csv",
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_13-12-2026.csv"
   ]
 }
