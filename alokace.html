@@ -62,7 +62,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-header-audiowide-1">
-<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-16">
+<link rel="stylesheet" href="alokace.css?v=81-workstore-save-guard-1">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -1823,10 +1823,9 @@ loadPeriods();
    state.phase='priority-ready';state.priorityRate=numberOf(document.getElementById('allocationPriorityRate')?.value)??10;state.rows=collectRows();state.updatedAt=timestamp();
    root.querySelectorAll('[data-allocation-group]').forEach(group=>{if(typeof window.ENERKOM_RECALC_ALLOCATION_GROUP!=='function')throw new Error('Společný přepočet skupiny není dostupný.');window.ENERKOM_RECALC_ALLOCATION_GROUP(group,true)});
    state.phase='approximation-ready';state.rows=collectRows();state.updatedAt=timestamp();
-   // Fáze 1–3 se uloží společně: jedna inicializace vytvoří jediný commit.
-   await writeSnapshot(state);
+   // Inicializace stránky je pouze lokální. Zápis do GitHubu proběhne až po skutečné ruční změně uživatele.
    window.ENERKOM_WORKSTATE_OK=true;initDone=true;
-   if(status())status().textContent='Nový pracovní sklad vytvořen: aktuální vstupy, priority a aproximace jsou uloženy. Finální oranžová data čekají na ruční spuštění OPT.';
+   if(status())status().textContent='Nový pracovní sklad připraven: aktuální vstupy, priority a aproximace jsou načtené. Uložení na GitHub proběhne až po ruční změně. Finální oranžová data čekají na ruční spuštění OPT.';
    resolveReady(true);
   }catch(error){initFailed=true;window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='Nový pracovní sklad se nepodařilo připravit: '+(error.message||String(error));resolveReady(false)}
  }
@@ -1852,22 +1851,18 @@ loadPeriods();
   try{await saveChain;return window.ENERKOM_WORKSTATE_OK}catch(error){window.ENERKOM_WORKSTATE_OK=false;if(status())status().textContent='CHYBA pracovního skladu – změny nebyly potvrzeny na GitHubu: '+(error.message||String(error));return false}
  };
  document.addEventListener('input',event=>{
-  if(suppressEvents)return;
+  if(!event.isTrusted||suppressEvents)return;
   if(event.target.matches('[data-priority-value],[data-window-adjusted],[data-priority-override]'))requestAnimationFrame(()=>requestAnimationFrame(queueSave));
   if(event.target.id==='allocationPriorityRate')requestAnimationFrame(queueSave);
  },true);
  document.addEventListener('change',event=>{
-  if(suppressEvents)return;
+  if(!event.isTrusted||suppressEvents)return;
   if(event.target.matches('[data-priority-value],[data-window-adjusted],[data-priority-override]')||event.target.id==='allocationPriorityRate')requestAnimationFrame(queueSave);
  },true);
  document.addEventListener('click',event=>{
-  if(event.target.closest('#allocationOutlierReviewMount')||event.target.closest('.allocation-undo-change'))requestAnimationFrame(()=>requestAnimationFrame(queueSave));
+  if(event.isTrusted&&(event.target.closest('#allocationOutlierReviewMount')||event.target.closest('.allocation-undo-change')))requestAnimationFrame(()=>requestAnimationFrame(queueSave));
  },true);
- const observer=new MutationObserver(records=>{
-  if(records.some(record=>record.addedNodes.length)&&window.ENERKOM_WORKSTATE_OK)requestAnimationFrame(queueSave);
- });
- const mount=document.getElementById('allocationOutlierReviewMount');
- if(mount)observer.observe(mount,{childList:true,subtree:true});
+ // Automatické změny DOM (vykreslení, přepočet, načtení dat) nikdy nespouštějí zápis do repozitáře.
 
 })();
 </script>
