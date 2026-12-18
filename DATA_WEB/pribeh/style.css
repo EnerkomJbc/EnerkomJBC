@@ -734,3 +734,33 @@ body{
 @media(max-width:560px){
   .gauge-section{max-width:100%!important}
 }
+
+
+/* V80 – spodní tmavě zelený panel musí být vždy viditelný uvnitř okna příběhu. */
+.presentation-card{
+  position:relative!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+}
+.content-wrapper{
+  padding-bottom:112px!important;
+}
+.stats-bar{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  width:auto!important;
+  z-index:6!important;
+  min-height:92px;
+  background:#0d4624!important;
+}
+@media(max-width:960px){
+  .content-wrapper{padding-bottom:166px!important}
+  .stats-bar{min-height:146px}
+}
+@media(max-width:560px){
+  .content-wrapper{padding-bottom:292px!important}
+  .stats-bar{min-height:272px}
+}
