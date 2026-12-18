@@ -1878,7 +1878,8 @@ let zeroCsv='',finalCsv='',zeroName='',finalName='',changeSummary=null,compariso
 const $=id=>document.getElementById(id);
 function status(message,type){const n=$('edcExportStatus');n.textContent=message;n.className='edc-export-status'+(type?' '+type:'')}
 function edcDeadlinePassed(targetMonth){return targetMonth==='2027-01'&&Date.now()>=new Date(2026,11,17).getTime()}
-function reports(){return (Array.isArray(allocationRemoteHistory)?allocationRemoteHistory:[]).filter(r=>Number(r.reportNumber)>0&&r.targetMonth&&Array.isArray(r.values)&&Array.isArray(r.windowedResult&&r.windowedResult.values)&&r.windowedResult.values.length).slice().sort((a,b)=>String(b.timestamp||'').localeCompare(String(a.timestamp||''))||Number(b.reportNumber)-Number(a.reportNumber))}
+let edcSavedReports=[];
+function reports(){return edcSavedReports.filter(r=>Number(r.reportNumber)>0&&r.targetMonth&&Array.isArray(r.values)&&Array.isArray(r.windowedResult&&r.windowedResult.values)&&r.windowedResult.values.length).slice().sort((a,b)=>String(b.timestamp||'').localeCompare(String(a.timestamp||''))||Number(b.reportNumber)-Number(a.reportNumber))}
 function renderReports(){
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate'),rs=reports();
  if(!rs.length){s.innerHTML='<option value="">Žádné uložené přepočty s modrými FINÁL hodnotami</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true;status('V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}
@@ -2129,7 +2130,7 @@ function init(){
  $('edcExportDownloadZero').addEventListener('click',()=>{if(zeroCsv)download(zeroCsv,zeroName)});
  $('edcExportDownloadChange').addEventListener('click',()=>{if(finalCsv)download(finalCsv,finalName)});
   // Archiv přepočtů načítáme nezávisle na pracovním skladu: chyba v aktualni.json nesmí zablokovat seznam uložených OPT reportů.
-  fetch(ALLOCATION_RAW_BASE+ALLOCATION_HISTORY_PATH+'?edc='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');allocationRemoteHistory=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
+  fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/historie.json?edc='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');edcSavedReports=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();</script>
