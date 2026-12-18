@@ -476,33 +476,26 @@
       animFrameId = requestAnimationFrame(animateNeedle);
     }
 
-    // Hlavní animace trvá celkem 8 sekund včetně rovnoměrných zastavení.
-    // Základní pohyb trvá 3,6 s; zbývajících 4,4 s se rozdělí mezi šest milníků.
+    // Plynulý průjezd milníky bez zastavení: před bodem zpomalí a za bodem zrychlí.
+    // Celková délka animace zůstává 8 sekund.
     const mainAnimationDuration = 8000;
-    const milestonePauseMs = (mainAnimationDuration - duration) / (targetStepIndex + 1);
 
-    function inverseEaseInOutCubic(value) {
-      let low = 0, high = 1;
-      for (let i = 0; i < 24; i++) {
-        const mid = (low + high) / 2;
-        if (easeInOutCubic(mid) < value) low = mid;
-        else high = mid;
-      }
-      return (low + high) / 2;
+    function smoothstep(edge0, edge1, value) {
+      const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
     }
 
-    function getPausedProgress(elapsed) {
-      let accumulatedPause = 0;
-      for (let i = 0; i <= targetStepIndex; i++) {
-        const milestoneProgress = inverseEaseInOutCubic(stepFractions[i]);
-        const pauseStart = duration * milestoneProgress + accumulatedPause;
-        if (elapsed < pauseStart) {
-          return Math.max(0, Math.min(1, (elapsed - accumulatedPause) / duration));
-        }
-        if (elapsed < pauseStart + milestonePauseMs) return milestoneProgress;
-        accumulatedPause += milestonePauseMs;
-      }
-      return Math.min(1, Math.max(0, (elapsed - accumulatedPause) / duration));
+    function getSmoothMilestoneProgress(elapsed) {
+      const t = Math.max(0, Math.min(1, elapsed / mainAnimationDuration));
+      if (targetStepIndex <= 0) return t;
+
+      // Časové úseky jsou rozdělené podle polohy milníků.
+      // Lokální easing zajistí plynulé zpomalení před bodem a zrychlení za ním.
+      const scaled = t * (targetStepIndex + 1);
+      const segment = Math.min(targetStepIndex, Math.floor(scaled));
+      const local = scaled - segment;
+      const eased = easeInOutCubic(local);
+      return Math.min(1, (segment + eased) / (targetStepIndex + 1));
     }
 
     function animateAll(timestamp) {
@@ -510,7 +503,7 @@
       const elapsed = timestamp - startTime;
       const totalDuration = mainAnimationDuration;
       const rawT = Math.min(elapsed / totalDuration, 1);
-      const easedT = easeInOutCubic(getPausedProgress(elapsed));
+      const easedT = getSmoothMilestoneProgress(elapsed);
 
       // Ručička, barevná osa i statistiky se pohybují společně;
       // u každého milníku se na okamžik zastaví a zvýrazní jeho kartu.
