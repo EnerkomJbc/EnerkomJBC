@@ -70,30 +70,6 @@ if(isAlokace){
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
 const APP_VERSION=81;
 const APP_VERSION_BUILD_START=1471;
-const renderBuildHistoryArchive=(runs)=>{
-  const list=document.getElementById('buildHistoryList');
-  if(!list)return;
-  const ordered=(runs||[]).filter(run=>run.path==='dynamic/pages/pages-build-deployment'&&run.status==='completed'&&run.conclusion==='success'&&Number(run.run_number)>=APP_VERSION_BUILD_START).sort((a,b)=>Number(b.run_number)-Number(a.run_number));
-  if(!ordered.length){list.replaceChildren(Object.assign(document.createElement('li'),{textContent:'Zatím nebyly nalezeny úspěšné buildy této verze.'}));return;}
-  const fragment=document.createDocumentFragment();
-  ordered.forEach(run=>{
-    const item=document.createElement('li');
-    const heading=document.createElement('strong');
-    const date=new Date(run.created_at||run.updated_at);
-    const dateText=Number.isNaN(date.getTime())?'':date.toLocaleString('cs-CZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    heading.textContent='Build '+run.run_number+(dateText?' · '+dateText:'');
-    const description=document.createElement('span');
-    description.textContent=String(run.head_commit&&run.head_commit.message||run.display_title||'Bez popisu').trim().split('\n')[0];
-    item.append(heading,document.createTextNode(' — '),description);
-    if(run.html_url){
-      const link=document.createElement('a');
-      link.href=run.html_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='GitHub Actions';
-      item.append(document.createTextNode(' '),link);
-    }
-    fragment.appendChild(item);
-  });
-  list.replaceChildren(fragment);
-};
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
   const footerBuild=document.getElementById('appBuildInfo');
@@ -116,35 +92,25 @@ const updatePagesBuildInfo=async()=>{
     const version69Range=document.getElementById('version69BuildRange');if(version69Range)version69Range.textContent='Build 734-770';
   };
   let cached=null;
-  try{cached=JSON.parse(sessionStorage.getItem('enerkom-pages-build-cache-v4')||'null');}catch(_){}
-  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<30000&&cached.run&&Array.isArray(cached.runs)){
-    apply(cached.run);renderBuildHistoryArchive(cached.runs);return;
+  try{cached=JSON.parse(sessionStorage.getItem('enerkom-pages-build-cache-v5')||'null');}catch(_){}
+  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<30000&&cached.run){
+    apply(cached.run);return;
   }
   try{
-    const allRuns=[];
-    for(let page=1;page<=20;page++){
-      const response=await fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/actions/runs?per_page=100&page='+page,{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
-      if(!response.ok)throw new Error('GitHub API '+response.status);
-      const data=await response.json();
-      const pageRuns=data.workflow_runs||[];
-      const pagesRuns=pageRuns.filter(item=>item.path==='dynamic/pages/pages-build-deployment');
-      allRuns.push(...pagesRuns);
-      if(pagesRuns.some(item=>Number(item.run_number)<APP_VERSION_BUILD_START)||pageRuns.length<100)break;
-    }
-    const successful=allRuns.filter(item=>item.status==='completed'&&item.conclusion==='success'&&Number(item.run_number)>=APP_VERSION_BUILD_START).sort((a,b)=>Number(b.run_number)-Number(a.run_number));
-    const run=successful[0];
-    if(!run)throw new Error('Úspěšné Pages nasazení nebylo nalezeno');
-    apply(run);renderBuildHistoryArchive(successful);
-    try{sessionStorage.setItem('enerkom-pages-build-cache-v4',JSON.stringify({savedAt:Date.now(),run,runs:successful}));}catch(_){}
+    const response=await fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/actions/runs?per_page=100&page=1',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
+    if(!response.ok)throw new Error('GitHub API '+response.status);
+    const data=await response.json();
+    const run=(data.workflow_runs||[]).filter(item=>item.path==='dynamic/pages/pages-build-deployment'&&item.status==='completed'&&item.conclusion==='success'&&Number(item.run_number)>=APP_VERSION_BUILD_START).sort((a,b)=>Number(b.run_number)-Number(a.run_number))[0];
+    if(!run)throw new Error('Úspěšné Pages nasazení této verze nebylo nalezeno');
+    apply(run);
+    try{sessionStorage.setItem('enerkom-pages-build-cache-v5',JSON.stringify({savedAt:Date.now(),run}));}catch(_){}
   }catch(error){
-    if(cached&&cached.run&&Array.isArray(cached.runs)){apply(cached.run);renderBuildHistoryArchive(cached.runs);}
+    if(cached&&cached.run){apply(cached.run);}
     else{
       if(headerBuild)headerBuild.textContent='?';
       if(buildLogNumber)buildLogNumber.textContent='?';
       if(footerBuild)footerBuild.textContent='V'+APP_VERSION+' | build se nepodařilo načíst';
       if(historyRange)historyRange.textContent='Build '+APP_VERSION_BUILD_START+'-?';
-      const list=document.getElementById('buildHistoryList');
-      if(list)list.replaceChildren(Object.assign(document.createElement('li'),{textContent:'Historii buildů se nepodařilo načíst z GitHub Actions. Záznamy zůstávají uloženy v historii GitHubu.'}));
     }
     console.warn('ENERKOM: historii GitHub Pages buildů se nepodařilo načíst.',error);
   }
