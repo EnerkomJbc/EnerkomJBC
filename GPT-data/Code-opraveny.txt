@@ -2030,7 +2030,7 @@ function spocitatCelkovouEnergiiPribehu_() {
   return {totalKwh:totalKwh, files:loaded};
 }
 
-function najitAktualniSestavuPribehu_() {
+function najitAktualniPrehledPribehu_() {
   const root = DriveApp.getFolderById(DATA_WEB_FOLDER_ID);
   const years = root.getFolders();
   let selected = null;
@@ -2042,44 +2042,44 @@ function najitAktualniSestavuPribehu_() {
     const files = marfy.getFiles();
     while (files.hasNext()) {
       const file = files.next();
-      const m = file.getName().match(/^sestava_skupiny_sdileni_sk-EnerkomJBC_01_(\d{4})-(\d{2})(?: \(\d+\))?\.csv$/i);
-      if (!m) continue;
-      const key = Number(m[1]) * 100 + Number(m[2]);
-      if (!selected || key > selected.key) selected = {file:file, key:key};
+      const name = file.getName();
+      if (!FILE_NAME_PATTERN.test(name) || skupinaSouboruPribehu_(name) !== 'ENERKOM JBC 01') continue;
+      const period = obdobiSouboruPribehu_(name);
+      if (!period) continue;
+      if (!selected || period.to > selected.period.to) selected = {file:file, period:period};
     }
   }
-  if (!selected) throw new Error('V DATA_WEB nebyla nalezena aktuální MARFY_SESTAVA skupiny EnerkomJBC_01.');
+  if (!selected) throw new Error('V DATA_WEB nebyl nalezen aktuální MARFY_PREHLED skupiny EnerkomJBC_01.');
   const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
   const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
-  if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_SESTAVA neobsahuje datové řádky.');
-  const headers = (rows[0] || []).map(function(value) {
-    return normalizovatTextPribehu_(value).replace(/\s+/g, '');
+  if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_PREHLED neobsahuje datové řádky.');
+  const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
+  const idxSource = headers.findIndex(function(header) { return header.indexOf('eand') !== -1; });
+  const idxTarget = headers.findIndex(function(header) { return header.indexOf('eano') !== -1; });
+  let idxValue = headers.findIndex(function(header) {
+    return ['množství','energie','kwh','sdílené'].some(function(term) { return header.indexOf(term) !== -1; });
   });
-  const idxTarget = headers.indexOf('eano');
-  const sourceIndexes = [];
-  headers.forEach(function(header, index) {
-    if (/^eand[1-5]$/.test(header)) sourceIndexes.push(index);
-  });
-  if (idxTarget < 0 || !sourceIndexes.length) throw new Error('V aktuální MARFY_SESTAVA chybí sloupce EANO nebo EAND1–EAND5.');
-  const targets = {};
+  if (idxValue === -1) idxValue = Math.max(0, headers.length - 1);
+  if (idxSource < 0 || idxTarget < 0) throw new Error('V aktuálním MARFY_PREHLED chybí sloupce EANd nebo EANo.');
   const sources = {};
+  const targets = {};
   rows.slice(1).forEach(function(row) {
+    const value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(/\s/g, '').replace(',', '.'));
+    if (!Number.isFinite(value)) return;
+    const source = String(row[idxSource] || '').trim().replace(/^PVE/i, 'FVE');
     const target = String(row[idxTarget] || '').trim();
-    if (/^\d{18}$/.test(target)) targets[target] = true;
-    sourceIndexes.forEach(function(index) {
-      const source = String(row[index] || '').trim();
-      if (/^\d{18}$/.test(source)) sources[source] = true;
-    });
+    if (source) sources[source] = true;
+    if (target) targets[target] = true;
   });
   const sourceCount = Object.keys(sources).length;
   const targetCount = Object.keys(targets).length;
-  if (!sourceCount || !targetCount) throw new Error('Z aktuální MARFY_SESTAVA se nepodařilo zjistit počty zdrojů a odběrných míst.');
+  if (!sourceCount || !targetCount) throw new Error('Z aktuálního MARFY_PREHLED se nepodařilo zjistit počty zdrojů a odběrných míst.');
   return {sources:sourceCount, targets:targetCount, members:sourceCount + targetCount, file:selected.file.getName()};
 }
 
 function aktualizovatAktualniStavPribehu_() {
   const energy = spocitatCelkovouEnergiiPribehu_();
-  const counts = najitAktualniSestavuPribehu_();
+  const counts = najitAktualniPrehledPribehu_();
   const now = new Date();
   const state = {
     schemaVersion: 1,
@@ -2114,6 +2114,11 @@ function aktualizovatAktualniStavPribehu_() {
   return state;
 }
 
+
+
+function testAktualizovatAktualniStavPribehu() {
+  return aktualizovatAktualniStavPribehu_();
+}
 
 function zpracovatUpload() {
   ulozitPrubehUklidu_('running', 'Kontroluji cílové složky DATA_WEB…', 'Kontrola cílové struktury DATA_WEB.');
