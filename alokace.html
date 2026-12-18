@@ -1359,6 +1359,18 @@ footer.contact-footer{
 }
 #hourlyYearChart:after{display:none!important;content:none!important}
 </style>
+<style id="v80-period-picker-floating-alignment">
+/* V80 – výběr období je ukotven k celému grafovému bloku; souřadnice panelu se počítají od stejného základu. */
+#hourlyYearGraph{position:relative!important}
+#hourlyYearGraph>.hourly-plot-area{position:static!important;isolation:auto!important}
+#hourlyYearGraph>.hourly-plot-area>.hourly-period-panel,
+#hourlyYearGraph .hourly-period-panel{
+ position:absolute!important;right:auto!important;z-index:100!important;
+ width:max-content!important;max-width:calc(100% - 94px)!important;margin:0!important;
+ box-shadow:0 3px 12px rgba(37,69,40,.18)!important;backdrop-filter:blur(7px);
+}
+@media(max-width:600px){#hourlyYearGraph .hourly-period-panel{max-width:calc(100% - 70px)!important}}
+</style>
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -3530,17 +3542,7 @@ function renderReviewPopup(){
 .hourly-year-chart>.hourly-drill-title{font-family:inherit}
 .hourly-data-controls-row{flex-basis:100%}
 .hourly-chart-tools{flex:0 0 auto;align-self:stretch}
-@media(max-width:700px){.hourly-metric-toolbar{flex-wrap:wrap}.hourly-metric-toolbar .hourly-metric-section{flex:1 1 100%}.hourly-metric-toolbar .hourly-chart-tools{margin-left:auto}}\n/* V77 – samostatná ikona tabulky vedle nápovědy; ovládací sekce zůstávají nad grafem */\n#hourlyYearGraph .hourly-year-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n#hourlyYearGraph .hourly-period-table-toggle{width:32px;height:32px;flex:0 0 32px;padding:0;border:1px solid #a9c5aa;border-radius:9px;background:linear-gradient(145deg,#f7fbf7,#e6f0e6);color:#47764a;box-shadow:0 1px 3px rgba(42,76,43,.12);font-size:17px;line-height:1;cursor:pointer}\n#hourlyYearGraph .hourly-period-table-toggle:hover{background:#dcebdd;border-color:#7fa582}\n#hourlyYearGraph .hourly-period-table-toggle span{display:block;transform:translateY(-1px)}\n#hourlyYearGraph .hourly-data-controls-row{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin:8px 0 10px}\n#hourlyYearGraph .hourly-period-panel{z-index:8}\n@media(max-width:1050px){#hourlyYearGraph .hourly-data-controls-row{flex-wrap:wrap}}\n</style></head><body><header class="head"><div><h1>Kontrola plánovaného nastavení odběrů</h1><p>'+esc(comparisonReview.targetMonth)+' · přepočet #'+String(comparisonReview.reportNumber).padStart(3,'0')+' · aktuální EDC vs. modré FINÁL hodnoty</p></div><button class="close" id="close" title="Zavřít okno">×</button></header><nav class="nav"><button id="prev" '+(reviewIndex===0?'disabled':'')+'>← Předchozí odběr</button><strong>Odběr '+(reviewIndex+1)+' / '+total+'</strong><button id="next" '+(reviewIndex===total-1?'disabled':'')+'>Další odběr →</button><select id="consumer" aria-label="Vybrat odběrné místo">'+options+'</select></nav><main class="content"><div class="consumer">'+esc(item.consumerName)+' <span class="ean">· EANo: '+esc(item.consumer)+'</span></div><span class="status '+item.state+'">'+labels[item.state]+'</span><div class="table-wrap"><table class="review"><thead><tr><th>Priorita</th><th>Aktuální zdroj EANd</th><th>Aktuální alokace</th><th>Plánovaný zdroj EANd</th><th>Plánovaná alokace</th><th>Výsledek</th></tr></thead><tbody>'+rows+'</tbody></table></d<style id="v80-period-picker-floating-alignment">
-/* V80 – plovoucí výběr období přesně v horní linii grafu a jeho legendy. */
-#hourlyYearGraph{position:relative!important}
-#hourlyYearGraph>.hourly-plot-area{position:static!important;isolation:auto!important}
-#hourlyYearGraph .hourly-period-panel{
- position:absolute!important;top:0;left:0;right:auto!important;z-index:100!important;
- width:max-content!important;max-width:calc(100% - 94px)!important;margin:0!important;
- box-shadow:0 3px 12px rgba(37,69,40,.18)!important;backdrop-filter:blur(7px);
-}
-@media(max-width:600px){#hourlyYearGraph .hourly-period-panel{max-width:calc(100% - 70px)!important}}
-</style>ant;
+@media(max-width:700px){.hourly-metric-toolbar{flex-wrap:wrap}.hourly-metric-toolbar .hourly-metric-section{flex:1 1 100%}.hourly-metric-toolbar .hourly-chart-tools{margin-left:auto}}\n/* V77 – samostatná ikona tabulky vedle nápovědy; ovládací sekce zůstávají nad grafem */\n#hourlyYearGraph .hourly-year-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n#hourlyYearGraph .hourly-period-table-toggle{width:32px;height:32px;flex:0 0 32px;padding:0;border:1px solid #a9c5aa;border-radius:9px;background:linear-gradient(145deg,#f7fbf7,#e6f0e6);color:#47764a;box-shadow:0 1px 3px rgba(42,76,43,.12);font-size:17px;line-height:1;cursor:pointer}\n#hourlyYearGraph .hourly-period-table-toggle:hover{background:#dcebdd;border-color:#7fa582}\n#hourlyYearGraph .hourly-period-table-toggle span{display:block;transform:translateY(-1px)}\n#hourlyYearGraph .hourly-data-controls-row{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin:8px 0 10px}\n#hourlyYearGraph .hourly-period-panel{z-index:8}\n@media(max-width:1050px){#hourlyYearGraph .hourly-data-controls-row{flex-wrap:wrap}}\n</style></head><body><header class="head"><div><h1>Kontrola plánovaného nastavení odběrů</h1><p>'+esc(comparisonReview.targetMonth)+' · přepočet #'+String(comparisonReview.reportNumber).padStart(3,'0')+' · aktuální EDC vs. modré FINÁL hodnoty</p></div><button class="close" id="close" title="Zavřít okno">×</button></header><nav class="nav"><button id="prev" '+(reviewIndex===0?'disabled':'')+'>← Předchozí odběr</button><strong>Odběr '+(reviewIndex+1)+' / '+total+'</strong><button id="next" '+(reviewIndex===total-1?'disabled':'')+'>Další odběr →</button><select id="consumer" aria-label="Vybrat odběrné místo">'+options+'</select></nav><main class="content"><div class="consumer">'+esc(item.consumerName)+' <span class="ean">· EANo: '+esc(item.consumer)+'</span></div><span class="status '+item.state+'">'+labels[item.state]+'</span><div class="table-wrap"><table class="review"><thead><tr><th>Priorita</th><th>Aktuální zdroj EANd</th><th>Aktuální alokace</th><th>Plánovaný zdroj EANd</th><th>Plánovaná alokace</th><th>Výsledek</th></tr></thead><tbody>'+rows+'</tbody></table></dant;
   }
 }
 </style>
