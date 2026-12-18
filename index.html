@@ -2854,7 +2854,9 @@ historyStatus.textContent = 'Načítám seznam období…';
                     ? (Papa.parse(csv, { skipEmptyLines: true }).data || [])
                     : csv.trim().split(/\r?\n/).map(line => line.split(';'));
                 if (file.type === 'edc_sdileni' || file.type === 'marfy_prehled') {
-                    const compareTotal = uploadInfoCompareTotalFromCsv(csv, file.type);
+                    const compareTotal = typeof Papa !== 'undefined' && Papa.parse
+                        ? uploadInfoCompareTotalFromRows(rows, file.type)
+                        : uploadInfoCompareTotalFromCsv(csv, file.type);
                     if (compareTotal !== null) uploadInfoCompareCache.set(file.path, Promise.resolve(compareTotal));
                 }
                 let from = null, to = null;
@@ -2889,6 +2891,14 @@ historyStatus.textContent = 'Načítám seznam období…';
     function uploadInfoCompareNumber(value) {
         const n=Number(String(value??'').trim().replace(/[\s\u00a0]/g,'').replace(',','.').replace(/[^0-9+.-]/g,''));
         return Number.isFinite(n)?n:0;
+    }
+    function uploadInfoCompareTotalFromRows(rows,type) {
+        if(!Array.isArray(rows)||!rows.length)return null;
+        const headers=(rows[0]||[]).map(h=>String(h??'').trim());
+        const columns=headers.map((h,i)=>({name:h,index:i})).filter(col=>type==='edc_sdileni'?/^\d{18}-\d{18}$/.test(col.name):col.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').includes('mnozstvisdileneenergie'));
+        if(!columns.length)return null;
+        let total=0;for(let i=1;i<rows.length;i++){const row=rows[i]||[];columns.forEach(col=>total+=uploadInfoCompareNumber(row[col.index]));}
+        return total;
     }
     function uploadInfoCompareTotalFromCsv(csv,type) {
         const rows=uploadInfoParseCompareCsv(csv);
