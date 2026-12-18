@@ -62,7 +62,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-header-audiowide-1">
-<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-29">
+<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-30">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -261,7 +261,7 @@ const DATA_MANIFEST_URL=DATA_BASE_URL+'DATA_WEB/manifest.json';
 let DATA_FILES=null,dataManifestPromise=null,analysisPeriods=[],periodLoadSequence=0;
 let allocationCurrentConfig=[],allocationCurrentPeriod='',allocationDetailBaseConfig=[],allocationDetailPeriod='',allocationOptimized=false,allocationProgressWorker=null,allocationProgressTimer=null;
 let allocationElapsedTimer=null,allocationStartedAt=0;
-const ALLOCATION_REPO='EnerkomJbc/EnerkomJBC',ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
+const ALLOCATION_CURRENT_PATH='ALOKACE/aktualni.json',ALLOCATION_HISTORY_PATH='ALOKACE/historie.json';
 const ALLOCATION_RAW_BASE='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
 const ALLOCATION_WRITE_URL='https://script.google.com/macros/s/AKfycbyGO3gI00lIzlGjqXuvokGIJoQtIpfp2NH8Tbp_MBgcOzU6E5oHh18tbtO5lDhayQkt/exec';
 let allocationRemoteCurrent=null,allocationRemoteHistory=[],allocationRepositoryReady=false,allocationRepositoryError='',allocationRepositoryLoadPromise=null,allocationSourceNames={};
@@ -346,17 +346,11 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
  allocationSourceNames=Object.fromEntries(sourceNames);
  const fmt=n=>Number(n||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2}),keys=new Set([...sharedPair.keys()].map(k=>k.split('|')[0]).concat([...bySource.keys()]));
  const src=[...keys].map(ean=>{const links=bySource.get(ean)||[],sharedValues=links.filter(x=>x.shared!==null),shared=sharedValues.length?sharedValues.reduce((n,x)=>n+x.shared,0):null,pct=links.reduce((n,x)=>n+numVal(x.actualPct),0),prod=pct>0?shared/(pct/100):null;return{ean,name:sourceNames.get(ean)||ean,shared,pct:fmt(pct)+' %',links,production:prod===null?'−':fmt(prod)}}).sort((a,b)=>a.name.localeCompare(b.name,'cs'));
- const totalShared=[...sharedPair.values()].reduce((n,v)=>n+v,0);
- const totalConsumption=[...consumption.values()].reduce((n,v)=>n+v,0);
- const totalDerivedProduction=[...keys].reduce((n,ean)=>{const links=bySource.get(ean)||[],values=links.filter(x=>x.shared!==null),shared=values.length?values.reduce((a,x)=>a+x.shared,0):null,pct=links.reduce((a,x)=>a+numVal(x.actualPct),0);return n+(shared!==null&&pct>0?shared/(pct/100):0)},0);
  const label=period.current?'ORIENTAČNÍ DATA – průběžné soubory nemusí mít shodný rozsah.':'KOMPLETNÍ OBDOBÍ – celé kalendářní měsíce, dostupné soubory MARFY a EDC.';
  const sumAvailable=(items,field)=>{const values=items.map(x=>x[field]).filter(v=>v!==null&&v!==undefined&&String(v).trim()!==''&&String(v).trim()!=='—');return values.length?values.reduce((n,v)=>n+numVal(v),0):null};
  const sumCell=(value,suffix='')=>value===null?'−':fmt(value)+suffix;
  const consumerSourceCounts=new Map();allocationDetailBaseConfig.forEach(x=>{const ce=x.consumer;if(ce)consumerSourceCounts.set(ce,(consumerSourceCounts.get(ce)||0)+1)});const rows=src.map((r,i)=>{const links=r.links.slice().sort((x,y)=>numVal(x.priority)-numVal(y.priority));const detail=links.length?'<div class="alokace-detail-wrap"><div class="alokace-detail-title">Odběrná místa napojená na tento zdroj</div><div class="alokace-table-wrap"><table class="alokace-detail-table"><thead><tr><th>Odběrné místo</th><th>EANo</th><th>Priorita</th><th>Alokace (nastavené %)</th><th>Skutečné %</th><th>Sdílení (kWh)</th><th>Skutečná spotřeba EDC (kWh)</th></tr></thead><tbody>'+links.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+eanDisplay(x.ean)+'</td><td class="num">'+esc(x.priority)+'</td><td class="num">'+esc(x.setPct)+'</td><td class="num">'+esc(x.actualPct)+'</td><td class="num">'+(x.shared===null?'−':fmt(x.shared))+'</td><td class="num">'+(x.consumption===null?'<span class="alokace-unavailable">−</span>':fmt(x.consumption))+'</td></tr>').join('')+'</tbody><tfoot><tr class="alokace-detail-total"><td colspan="3">Součet napojených odběrných míst</td><td class="num">'+sumCell(sumAvailable(links,'setPct'),' %')+'</td><td class="num">'+sumCell(sumAvailable(links,'actualPct'),' %')+'</td><td class="num">'+sumCell(sumAvailable(links,'shared'))+'</td><td class="num">'+sumCell(sumAvailable(links,'consumption'))+'</td></tr></tfoot></table></div></div>':'<div class="alokace-detail-wrap">Pro tento zdroj nejsou v měsíční sestavě napojená odběrná místa.</div>';
  return '<tr class="alokace-source-row"><td>'+eanDisplay(r.ean)+'</td><td><button type="button" class="alokace-source-toggle" aria-expanded="false" data-source-toggle="'+i+'"><span class="alokace-chevron">›</span>'+esc(r.name)+'</button></td><td class="num" >'+(r.shared===null?'−':fmt(r.shared))+'</td><td class="num">'+esc(r.pct)+'</td><td class="num">'+links.length+'</td><td class="num">'+esc(r.production)+'</td></tr><tr class="alokace-detail-row" data-source-detail="'+i+'" hidden><td colspan="6">'+detail+'</td></tr>'}).join('');
- const summaryHtml='<div class="alokace-summary-grid"><div class="alokace-summary-card"><span>Celkové sdílení MARFY</span><strong>'+fmt(totalShared)+' kWh</strong></div><div class="alokace-summary-card"><span>Odvozená výroba zdrojů</span><strong>'+fmt(totalDerivedProduction)+' kWh</strong></div><div class="alokace-summary-card"><span>Celková spotřeba EDC</span><strong>'+fmt(totalConsumption)+' kWh</strong></div></div>';
-
-
  const proposalSources=src.map((source,i)=>{
   const links=[...new Map(source.links.map(x=>[x.ean,x])).values()].sort((x,y)=>numVal(x.priority)-numVal(y.priority));
   const sharedSum=sumAvailable(links,'shared'),consumptionSum=sumAvailable(links,'consumption');
@@ -399,7 +393,6 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
     const currentRows=currentItems.map(x=>'<tr class="'+(changedSources.has(x.source)?'allocation-consumer-changed':'')+'"><td>'+esc(x.sourceName||allocationSourceNames[x.source]||x.source)+'</td><td class="num">'+x.priority+'</td><td class="num">'+esc(fmtPercent(x.percent))+' %</td></tr>').join('');
     const proposalTableRows=proposedItems.map(x=>'<tr class="'+(changedSources.has(x.source)?'allocation-consumer-changed':'')+'"><td>'+esc(x.sourceName)+'</td><td class="num">'+(x.priority==='X'?'X – vyřazeno':x.priority)+'</td></tr>').join('');
     const missingProposal=currentItems.filter(x=>!proposalBySource.has(x.source)).map(x=>'<tr class="allocation-consumer-changed"><td>'+esc(x.sourceName||x.source)+'</td><td class="num">—</td></tr>').join('');
-    const missingCurrent=proposedItems.filter(x=>!currentBySource.has(x.source)).map(x=>'<tr class="allocation-consumer-changed"><td>'+esc(x.sourceName)+'</td><td class="num">'+x.priority+'</td></tr>').join('');
     modal.querySelector('#allocationConsumerTitle').textContent=currentItems[0]?.name||btn.textContent.trim();
     modal.querySelector('.allocation-consumer-period').textContent='Porovnání napojení a priorit pro odběrné místo';
     modal.querySelector('.allocation-consumer-content').innerHTML=
@@ -638,7 +631,6 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
      const put=(selector,value,show=true)=>{const el=row.querySelector(selector);if(el){if(el.tagName==='INPUT'){el.value=String(value).replace(/\s*(?:kWh|%)$/,'').replace(',','.');el.disabled=!show}else el.textContent=value;el.hidden=!show}};
      put('[data-window-consumption]',allocationFmt(raw),true);
      put('[data-window-adjusted]',allocationFmt(adjusted)+' kWh',true);
-     const blackKwh=Number(row.querySelector('[data-final-kwh]')?.value),blackPct=Number(row.querySelector('[data-final-percent]')?.value),blackSim=Number(row.dataset.simulatedKwh);
      put('[data-window-final-kwh]',allocationFmt(v.allocatedKwh)+' kWh',true);const blueKwh=row.querySelector('[data-window-final-kwh]'),bluePercent=row.querySelector('[data-window-final-percent]'),blueSourceProduction=Number(windowedResult.sourceProduction?.[source]??windowedResult.sourceProduction?.[group.dataset.sourceEan]??0);if(blueKwh)blueKwh.dataset.total=String(blueSourceProduction);if(bluePercent)bluePercent.dataset.total=String(blueSourceProduction);
      put('[data-window-final-percent]',(Math.abs(Number(v.percent||0)-1.9)<1e-6?'1,9':String(Math.round(Number(v.percent||0))))+' %',true);
      const bluePct=row.querySelector('[data-window-final-percent]');if(bluePct)bluePct.title='Modrá varianta – výchozí aproximace: '+Number(v.initialPercent??v.currentPercent??0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' % · Minimum: 1,9 % · Finální návrh: '+(Math.abs(Number(v.percent||0)-1.9)<1e-6?'1,9':String(Math.round(Number(v.percent||0))))+' %';
@@ -1060,7 +1052,7 @@ function renderHourlyYearGraph(){
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
  const names={all:'Celkem',sun:'Solární okno',fve:'Provoz FVE'},monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
  const keys=['production','consumption','sharing'].filter(k=>hourlyMetricVisible[k]),labels={production:'Výroba zdrojů',consumption:'Evidovaná spotřeba',sharing:'Sdílení'};
- const palettes={production:{all:hourlyColorSettings.production_all.fill,sun:hourlyColorSettings.production_sun.fill,fve:hourlyColorSettings.production_fve.fill},consumption:{all:hourlyColorSettings.consumption_all.fill,sun:hourlyColorSettings.consumption_sun.fill,fve:hourlyColorSettings.consumption_fve.fill},sharing:{all:hourlyColorSettings.sharing_all.fill,sun:hourlyColorSettings.sharing_sun.fill,fve:hourlyColorSettings.sharing_fve.fill}},colors={production:hourlyColorSettings.production_all.fill,consumption:hourlyColorSettings.consumption_all.fill,sharing:hourlyColorSettings.sharing_all.fill};
+ const colors={production:hourlyColorSettings.production_all.fill,consumption:hourlyColorSettings.consumption_all.fill,sharing:hourlyColorSettings.sharing_all.fill};
  if(!keys.length){host.innerHTML='<div class="hourly-year-loading">Zapni alespoň jednu veličinu v legendě.</div>';return}
  const binsMap=new Map(),selectedSources=hourlySourceFilter.length?hourlySourceFilter:hourlySourceIds,selectedConsumers=hourlyConsumerFilter.length?hourlyConsumerFilter:hourlyEligibleConsumerIds();
  hourlyRows.forEach(row=>{
