@@ -3,8 +3,8 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
-  "when": "18. 12. 2026 14:01:24",
-  "timestamp": "2026-12-18T13:01:24.824Z",
+  "when": "18. 12. 2026 14:01:34",
+  "timestamp": "2026-12-18T13:01:34.332Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
     {
@@ -48,7 +48,7 @@
       "title": "Fáze 1 — nulový sklad",
       "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
       "details": {},
-      "timestamp": "2026-12-18T13:01:24.235Z"
+      "timestamp": "2026-12-18T13:01:33.889Z"
     },
     {
       "phase": 2,
@@ -59,13 +59,13 @@
         "sources": 10,
         "sourcePeriod": "2026-12"
       },
-      "timestamp": "2026-12-18T13:01:24.661Z"
+      "timestamp": "2026-12-18T13:01:34.213Z"
     }
   ],
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "fb5585db-c16e-4f55-acee-32a200ae9fb8",
+    "generationId": "f99c5276-4b26-4e8a-9fb0-e8d3f71d8d57",
     "sourceFingerprint": "sha256-61be03d94489f445222eed2754ce4b918a29c570f1b482df0af5dfe652b07f68",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
@@ -2852,7 +2852,7 @@
         "title": "Fáze 1 — nulový sklad",
         "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
         "details": {},
-        "timestamp": "2026-12-18T13:01:24.235Z"
+        "timestamp": "2026-12-18T13:01:33.889Z"
       },
       {
         "phase": 2,
@@ -2863,11 +2863,11 @@
           "sources": 10,
           "sourcePeriod": "2026-12"
         },
-        "timestamp": "2026-12-18T13:01:24.661Z"
+        "timestamp": "2026-12-18T13:01:34.213Z"
       }
     ],
-    "createdAt": "2026-12-18T13:01:24.663Z",
-    "updatedAt": "2026-12-18T13:01:24.823Z",
+    "createdAt": "2026-12-18T13:01:34.215Z",
+    "updatedAt": "2026-12-18T13:01:34.331Z",
     "priorityRate": 10
   }
 }
