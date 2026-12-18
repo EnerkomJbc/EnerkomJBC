@@ -220,22 +220,61 @@
 
   <script src="data.js"></script>
   <script>
-    // 1. Naplnění textů a čísel ze souboru data.js
+    // 1. Aktuální statistiky: data.js je bezpečná záloha, JSON se obnovuje po úspěšném importu.
+    const statZdroje = document.getElementById("stat-zdroje-cislo");
+    const statOdbery = document.getElementById("stat-om-cislo");
+    const statEnergie = document.getElementById("stat-energie-hodnota");
+    const statClenove = document.getElementById("stat-clenove-cislo");
 
-    document.getElementById("stat-zdroje-cislo").textContent = WEB_DATA.statistiky.zdroje.cislo;
-    document.getElementById("stat-zdroje-popisek").textContent = WEB_DATA.statistiky.zdroje.popisek;
+    function cisloStatistiky(value) {
+      const parsed = Number(String(value ?? "").replace(/\\s/g, "").replace(",", "."));
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
 
-    document.getElementById("stat-om-cislo").textContent = WEB_DATA.statistiky.odbernaMista.cislo;
-    document.getElementById("stat-om-popisek").textContent = WEB_DATA.statistiky.odbernaMista.popisek;
+    function zobrazStatistiky(progress = 1) {
+      const p = Math.max(0, Math.min(1, progress));
+      const zdroje = cisloStatistiky(WEB_DATA.statistiky.zdroje.cislo);
+      const odbery = cisloStatistiky(WEB_DATA.statistiky.odbernaMista.cislo);
+      const energie = cisloStatistiky(WEB_DATA.statistiky.sdilenaEnergie.hodnota);
+      const clenove = cisloStatistiky(WEB_DATA.statistiky.clenove.cislo);
+      statZdroje.textContent = Math.round(zdroje * p).toLocaleString("cs-CZ");
+      statOdbery.textContent = Math.round(odbery * p).toLocaleString("cs-CZ");
+      statEnergie.textContent = (energie * p).toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      statClenove.textContent = Math.round(clenove * p).toLocaleString("cs-CZ");
+    }
 
-    document.getElementById("stat-energie-hodnota").textContent = WEB_DATA.statistiky.sdilenaEnergie.hodnota;
-    document.getElementById("stat-energie-jednotka").textContent = WEB_DATA.statistiky.sdilenaEnergie.jednotka;
-    document.getElementById("stat-energie-popisek").textContent = WEB_DATA.statistiky.sdilenaEnergie.popisek;
+    function nastavAktualniStatistiky(payload) {
+      const aktualni = payload && payload.aktualni;
+      const s = aktualni && aktualni.statistiky;
+      if (!s) return;
+      const values = [s.zdroje, s.odbernaMista, s.sdilenaEnergieMWh, s.clenove].map(Number);
+      if (!values.every(Number.isFinite)) return;
 
-    document.getElementById("stat-clenove-cislo").textContent = WEB_DATA.statistiky.clenove.cislo;
-    document.getElementById("stat-clenove-popisek").textContent = WEB_DATA.statistiky.clenove.popisek;
+      WEB_DATA.statistiky.zdroje.cislo = String(values[0]);
+      WEB_DATA.statistiky.odbernaMista.cislo = String(values[1]);
+      WEB_DATA.statistiky.sdilenaEnergie.hodnota = values[2].toFixed(2).replace(".", ",");
+      WEB_DATA.statistiky.clenove.cislo = String(values[3]);
 
-    // 2. Vykreslení 5 karet milníků (na začátku je 1. zelená a ostatní světle šedivé)
+      const posledni = WEB_DATA.milniky[WEB_DATA.milniky.length - 1];
+      if (posledni && posledni.id === "soucasnost") {
+        const f = n => Number(n).toLocaleString("cs-CZ");
+        const e = values[2].toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        posledni.datum = `${f(values[0])} zdrojů · ${f(values[1])} odběrů · ${f(values[3])} členů · ${e} MWh`;
+      }
+    }
+
+    async function nactiAktualniStatistiky() {
+      try {
+        const response = await fetch("aktualni-stav.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Aktuální statistiky nejsou dostupné.");
+        nastavAktualniStatistiky(await response.json());
+      } catch (error) {
+        console.info("Příběh používá poslední uložené statistiky z data.js.", error);
+      }
+    }
+
+    // 2. Vykreslení karet libovolného počtu milníků.
+    // Karty se generují podle pole WEB_DATA.milniky.
     const milestonesContainer = document.getElementById("milestones-container");
     const cardElements = [];
 
@@ -267,10 +306,12 @@
       });
     }
 
-    // 3. Vykreslení přesně 5 rysek na budíku
+    // 3. Rysky ciferníku se rovnoměrně přizpůsobí počtu milníků.
+    const milestoneCount = WEB_DATA.milniky.length;
+    const stepAngles = Array.from({ length: milestoneCount }, (_, index) =>
+      milestoneCount === 1 ? 0 : -76 + (152 * index / (milestoneCount - 1))
+    );
     const ticksGroup = document.getElementById("gauge-ticks");
-    const stepAngles = [-76, -38, 0, 38, 76];
-
     stepAngles.forEach((angle) => {
       const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
       line.setAttribute("x1", "250");
@@ -284,14 +325,15 @@
       ticksGroup.appendChild(line);
     });
 
-    // 4. Příprava prohnuté SVG osy a 5 kroužků na křivce
+    // 4. Body časové osy se rovnoměrně generují pro všechny milníky.
     const progressPath = document.getElementById("axis-progress-path");
     const dotsGroup = document.getElementById("axis-dots-group");
     const pathLength = progressPath.getTotalLength();
-
     const dotElements = [];
-    const stepFractions = [0, 0.25, 0.5, 0.75, 1];
-    const activeDotColors = ["#a2db38", "#6cc641", "#37a847", "#1f853c", "#0d5b2d"];
+    const stepFractions = Array.from({ length: milestoneCount }, (_, index) =>
+      milestoneCount === 1 ? 1 : index / (milestoneCount - 1)
+    );
+    const activeDotPalette = ["#a2db38", "#6cc641", "#37a847", "#1f853c", "#0d5b2d"];
 
     stepFractions.forEach((fraction, index) => {
       const pt = progressPath.getPointAtLength(fraction * pathLength);
@@ -311,7 +353,10 @@
     const needle = document.getElementById("gauge-needle");
     const minAngle = stepAngles[0]; // -76°
 
-    const targetStepIndex = Math.min(Math.max((WEB_DATA.budik.cilovyStupen || 5) - 1, 0), 4);
+    const configuredStep = WEB_DATA.budik.cilovyStupen;
+    const targetStepIndex = configuredStep === "posledni" || !Number.isFinite(Number(configuredStep))
+      ? milestoneCount - 1
+      : Math.min(Math.max(Number(configuredStep) - 1, 0), milestoneCount - 1);
     const targetAngle = stepAngles[targetStepIndex];
     const targetAxisFraction = stepFractions[targetStepIndex];
 
@@ -330,7 +375,7 @@
       progressPath.style.strokeDashoffset = pathLength;
 
       // Vrácení bodů na ose (1. bod se rozsvítí na startu, ostatní šedé)
-      dotElements.forEach((dot, idx) => {
+      zobrazStatistiky(0);\n      dotElements.forEach((dot, idx) => {
         if (idx === 0) {
           dot.el.setAttribute("r", "10.5");
           dot.el.setAttribute("fill", "#104927");
@@ -411,7 +456,7 @@
       const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
       needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
 
-      const currentFraction = targetAxisFraction * easedT;
+      const currentFraction = targetAxisFraction * easedT;\n      zobrazStatistiky(easedT);
       progressPath.style.strokeDashoffset =
         (pathLength * (1 - currentFraction)).toFixed(2);
 
