@@ -780,3 +780,35 @@ body{
   font-weight:400;
   letter-spacing:0;
 }
+
+
+/* V80 – oba úvodní texty mají stejnou velikost a při otevření se jemně vynoří. */
+.story-intro .story-intro-lead,
+.story-intro .story-intro-detail{
+  font-size:clamp(.88rem,1.15vw,1.04rem);
+  line-height:1.4;
+  opacity:0;
+  transform:translateY(14px);
+  animation:storyTextReveal .85s cubic-bezier(.22,.75,.25,1) forwards;
+}
+.story-intro .story-intro-lead{
+  animation-delay:.25s;
+}
+.story-intro .story-intro-detail{
+  margin-top:3px;
+  animation-delay:.55s;
+}
+@keyframes storyTextReveal{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .story-intro .story-intro-lead,
+  .story-intro .story-intro-detail{
+    opacity:1;
+    transform:none;
+    animation:none;
+  }
+}
