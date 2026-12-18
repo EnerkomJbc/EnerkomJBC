@@ -1446,11 +1446,9 @@ function zjistitMesicniDuplicityDataWeb_() {
 
 // ======================================================
 // AKTUÁLNÍ STATISTIKY PŘÍBĚHU – aktualizace po ověřeném importu
-// Energie se počítá stejným způsobem jako KPI INDEXU:
-// součet MARFY_PREHLED všech skupin ENERKOM JBC 01, JANOV a PALACKÉHO
-// po odstranění překrývajících se exportů podle názvu souboru.
-// Počty zdrojů a odběrných míst se berou z nejnovější MARFY_SESTAVA
-// skupiny EnerkomJBC_01 v DATA_WEB.
+// Energie, zdroje i odběrná místa se počítají ze stejného nejnovějšího
+// MARFY_PREHLED CSV, které automaticky načítá INDEX do hlavní mapy.
+// Výběr souboru, odstranění překrytých exportů i výpočet hran odpovídají INDEXU.
 // ======================================================
 
 function normalizovatTextPribehu_(value) {
