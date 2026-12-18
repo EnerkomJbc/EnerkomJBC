@@ -17,7 +17,7 @@ if(isAlokace){
     window.addEventListener('resize',syncSpacer);
   }
 }
-const go=(action)=>{location.href='index.html?open='+encodeURIComponent(action);};
+const go=(action)=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}location.href='index.html?open='+encodeURIComponent(action);};
 if(isAlokace){
   const headerRoutes={
     fileInput:'upload',historyBtn:'history',allHistoryGraphBtn:'graph',
@@ -29,6 +29,12 @@ if(isAlokace){
     const el=document.getElementById(id);
     if(el) el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(action);});
   });
+  const label=document.querySelector('label[for="fileInput"]');
+  if(label) label.addEventListener('click',e=>{e.preventDefault();go('upload');});
+}
+
+/* Příběh: automaticky pouze při přímém otevření indexu; logo jej otevírá na obou stránkách. */
+{
   const storyLogo=document.querySelector('.brand-header .header-logo');
   if(storyLogo){
     storyLogo.id='enerkomStoryLogo';
@@ -51,11 +57,15 @@ if(isAlokace){
     storyLogo.addEventListener('click',openStory);
     storyLogo.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openStory();}});
     window.addEventListener('message',event=>{if(event.source===storyFrame.contentWindow&&event.origin===location.origin&&event.data&&event.data.type==='enerkom-story-close')closeStory();});
-    openStory();
+    let suppressAutoStory=false;
+    try{
+      suppressAutoStory=sessionStorage.getItem('enerkom-suppress-index-story')==='1';
+      sessionStorage.removeItem('enerkom-suppress-index-story');
+    }catch(_){}
+    if(!isAlokace&&!suppressAutoStory) openStory();
   }
-  const label=document.querySelector('label[for="fileInput"]');
-  if(label) label.addEventListener('click',e=>{e.preventDefault();go('upload');});
 }
+
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
 const APP_VERSION=80;
 const APP_VERSION_BUILD_START=1328;
