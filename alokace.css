@@ -53,7 +53,7 @@
 .alokace-table td.num{text-align:right;font-variant-numeric:tabular-nums}
 .alokace-table tbody tr:hover{background:#f8fbf8}
 .alokace-empty{padding:26px;text-align:center;color:#64748b;background:#f8fafc;border-radius:7px}
-@media(max-width:650px){.alokace-main{padding:0 10px 24px;margin-top:12px}.alokace-panel{padding:13px}.alokace-toolbar select{width:100%;min-width:0}}
+@media(max-width:650px){.alokace-toolbar select{width:100%;min-width:0}}
 
 /* V59 – rozbalovací detail odběrných míst a měsíční hodnoty */
 .alokace-source-toggle{display:inline-flex;align-items:center;gap:7px;padding:3px 0;border:0;background:transparent;color:#315d3c;font:inherit;font-weight:700;text-align:left;cursor:pointer}
