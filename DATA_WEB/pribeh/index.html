@@ -459,9 +459,10 @@
       animFrameId = requestAnimationFrame(animateNeedle);
     }
 
-    // U každého dosaženého milníku se animace zastaví na 300 ms.
-    // Při šesti milnících se tak hlavní animace prodlouží celkem o 1,8 s.
-    const milestonePauseMs = 300;
+    // Hlavní animace trvá celkem 8 sekund včetně rovnoměrných zastavení.
+    // Základní pohyb trvá 3,6 s; zbývajících 4,4 s se rozdělí mezi šest milníků.
+    const mainAnimationDuration = 8000;
+    const milestonePauseMs = (mainAnimationDuration - duration) / (targetStepIndex + 1);
 
     function inverseEaseInOutCubic(value) {
       let low = 0, high = 1;
@@ -490,7 +491,7 @@
     function animateAll(timestamp) {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
-      const totalDuration = duration + milestonePauseMs * (targetStepIndex + 1);
+      const totalDuration = mainAnimationDuration;
       const rawT = Math.min(elapsed / totalDuration, 1);
       const easedT = easeInOutCubic(getPausedProgress(elapsed));
 
@@ -518,7 +519,7 @@
 
     let animationDelayId = null;
 
-    // Před rozběhnutím příběhu se ručička dvě sekundy jemně rozkmitá nad startem.
+    // Před rozběhnutím příběhu se ručička 1,6 sekundy jemně rozkmitá nad startem.
     // Během této chvíle se v klidu vykreslí pozadí, milníky a ostatní prvky stránky.
     let wiggleStartTime = null;
     function animateStartWiggle(timestamp) {
@@ -528,7 +529,7 @@
         + Math.sin(elapsed / 1000 * 15.5) * 0.65;
       needle.style.transform = `rotate(${(minAngle + wiggle).toFixed(2)}deg)`;
 
-      if (elapsed < 2000) {
+      if (elapsed < 1600) {
         animFrameId = requestAnimationFrame(animateStartWiggle);
       } else {
         needle.style.transform = `rotate(${minAngle}deg)`;
