@@ -746,9 +746,10 @@ function zjistiOddelovacCSV_(line) {
 
 
 // ======================================================
-// KOPÍROVÁNÍ DAT Z UPLOAD DO DATA_WEB
-// Bez mazání, přesouvání a přepisování souborů
-// ======================================================function diagnostikaDavkyUpload() {
+// DIAGNOSTIKA DÁVKY UPLOAD – POUZE ČTENÍ
+// Žádné změny na Google Disku.
+// ======================================================
+function diagnostikaDavkyUpload() {
   const upload = DriveApp.getFolderById(UPLOAD_FOLDER_ID);
   const files = upload.getFiles();
 
