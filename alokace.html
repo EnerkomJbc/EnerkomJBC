@@ -62,7 +62,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-shared-cleanup-1">
-<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-31">
+<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-32">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -1652,7 +1652,6 @@ loadPeriods();
  window.ENERKOM_WORKSTATE_OK=false;
  const status=()=>document.getElementById('allocationRunStatus');
  const rowsRoot=()=>document.getElementById('proposalTables');
- const keyOf=(source,consumer)=>String(source||'')+'|'+String(consumer||'');
  const numberOf=value=>{const n=Number(String(value??'').trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:null};
  const timestamp=()=>new Date().toISOString();
  const makeGeneration=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():('gen-'+Date.now()+'-'+Math.random().toString(36).slice(2));
