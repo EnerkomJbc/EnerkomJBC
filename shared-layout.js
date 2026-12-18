@@ -29,6 +29,30 @@ if(isAlokace){
     const el=document.getElementById(id);
     if(el) el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(action);});
   });
+  const storyLogo=headerEl.querySelector('.header-logo');
+  if(storyLogo){
+    storyLogo.id='enerkomStoryLogo';
+    storyLogo.setAttribute('role','button');
+    storyLogo.setAttribute('tabindex','0');
+    storyLogo.setAttribute('aria-label','Otevřít příběh ENERKOM Jablonecko');
+    storyLogo.setAttribute('title','Příběh ENERKOM Jablonecko');
+    storyLogo.style.cursor='pointer';
+    const storyStyle=document.createElement('style');
+    storyStyle.textContent='#enerkomStoryModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,22,14,.76)}#enerkomStoryModal.is-open{display:flex}#enerkomStoryFrameWrap{width:min(1240px,100%);height:min(920px,100%);overflow:hidden;border-radius:20px;background:#eef2ef;box-shadow:0 24px 80px rgba(0,0,0,.4)}#enerkomStoryFrame{display:block;width:100%;height:100%;border:0;background:#eef2ef}body.enerkom-story-open{overflow:hidden}@media(max-width:640px){#enerkomStoryModal{padding:0}#enerkomStoryFrameWrap{width:100%;height:100%;border-radius:0}}';
+    document.head.appendChild(storyStyle);
+    const storyModal=document.createElement('div');
+    storyModal.id='enerkomStoryModal';
+    storyModal.setAttribute('aria-hidden','true');
+    storyModal.innerHTML='<div id="enerkomStoryFrameWrap" role="dialog" aria-modal="true" aria-label="Příběh ENERKOM Jablonecko"><iframe id="enerkomStoryFrame" title="Energie, která roste s námi" loading="eager"></iframe></div>';
+    document.body.appendChild(storyModal);
+    const storyFrame=storyModal.querySelector('#enerkomStoryFrame');
+    const closeStory=()=>{storyModal.classList.remove('is-open');storyModal.setAttribute('aria-hidden','true');document.body.classList.remove('enerkom-story-open');storyFrame.src='about:blank';};
+    const openStory=()=>{storyModal.classList.add('is-open');storyModal.setAttribute('aria-hidden','false');document.body.classList.add('enerkom-story-open');storyFrame.src=new URL('DATA_WEB/pribeh/index.html',document.baseURI).href+'?open='+Date.now();};
+    storyLogo.addEventListener('click',openStory);
+    storyLogo.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openStory();}});
+    window.addEventListener('message',event=>{if(event.source===storyFrame.contentWindow&&event.origin===location.origin&&event.data&&event.data.type==='enerkom-story-close')closeStory();});
+    openStory();
+  }
   const label=document.querySelector('label[for="fileInput"]');
   if(label) label.addEventListener('click',e=>{e.preventDefault();go('upload');});
 }
