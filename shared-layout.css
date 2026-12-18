@@ -10,6 +10,8 @@
 body{font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:20px;background:#f2f5f2;color:#2c3e50}
 .container{max-width:1440px;margin:0 auto;padding-top:90px}
 
+.ean-blur{display:inline-block;filter:blur(4px);user-select:none;-webkit-user-select:none;transition:filter .15s ease}
+
 /* Společná typografie a tabulkový základ */
 h3{border-bottom:2px solid var(--brand-green);padding-bottom:8px;margin-top:0;color:var(--brand-dark)}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
