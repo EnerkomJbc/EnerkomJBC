@@ -459,13 +459,33 @@
       animFrameId = requestAnimationFrame(animateNeedle);
     }
 
+    // Celkem přidáme 500 ms: krátké zastavení u každého dosaženého milníku.
+    // Samotný plynulý pohyb zůstává dlouhý 3,6 s; pauzy se vloží do jeho průběhu.
+    const milestonePauseMs = 500 / (targetStepIndex + 1);
+
+    function getPausedProgress(elapsed) {
+      let accumulatedPause = 0;
+      for (let i = 0; i <= targetStepIndex; i++) {
+        const fraction = stepFractions[i];
+        const pauseStart = duration * fraction + accumulatedPause;
+        if (elapsed < pauseStart) {
+          return Math.max(0, Math.min(1, (elapsed - accumulatedPause) / duration));
+        }
+        if (elapsed < pauseStart + milestonePauseMs) return fraction;
+        accumulatedPause += milestonePauseMs;
+      }
+      return Math.min(1, Math.max(0, (elapsed - accumulatedPause) / duration));
+    }
+
     function animateAll(timestamp) {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
-      const rawT = Math.min(elapsed / duration, 1);
-      const easedT = easeInOutCubic(rawT);
+      const totalDuration = duration + 500;
+      const rawT = Math.min(elapsed / totalDuration, 1);
+      const easedT = easeInOutCubic(getPausedProgress(elapsed));
 
-      // Plynulé prvky zůstávají animované po jednotlivých snímcích.
+      // Ručička, barevná osa i statistiky se pohybují společně;
+      // u každého milníku se na okamžik zastaví a zvýrazní jeho kartu.
       const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
       needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
 
@@ -474,13 +494,11 @@
       progressPath.style.strokeDashoffset =
         (pathLength * (1 - currentFraction)).toFixed(2);
 
-      // Náročnější změny vzhledu karet a SVG bodů jen při přechodu milníku.
       renderMilestone(getMilestoneIndex(currentFraction));
 
-      if (rawT < 1) {
+      if (elapsed < totalDuration) {
         animFrameId = requestAnimationFrame(animateAll);
       } else {
-        // Konečný stav nastavíme jednou a dál běží už jen jemné kmitání ručičky.
         progressPath.style.strokeDashoffset =
           (pathLength * (1 - targetAxisFraction)).toFixed(2);
         renderMilestone(targetStepIndex);
