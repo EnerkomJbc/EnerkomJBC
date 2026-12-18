@@ -241,7 +241,7 @@
 
     WEB_DATA.milniky.forEach((item, index) => {
       const card = document.createElement("div");
-      card.className = "milestone-card " + (index === 0 ? "state-active" : "state-upcoming");
+      card.className = "milestone-card state-upcoming";
       card.innerHTML = `
         <div class="milestone-title">${item.titulek}</div>
         <div class="milestone-date">${item.datum}</div>
@@ -253,17 +253,16 @@
     // Funkce pro aktualizaci barevného stavu všech 5 kartiček podle aktuálního aktivního bodu
     function updateMilestoneCardStates(activeIndex) {
       cardElements.forEach((card, idx) => {
+        // Přidávat/odebírat pouze skutečně změněný stav. Opakované
+        // remove/add všech tříd zbytečně restartovalo CSS přechody.
+        const nextState = idx < activeIndex
+          ? "state-passed"
+          : idx === activeIndex
+            ? "state-active"
+            : "state-upcoming";
+        if (card.classList.contains(nextState)) return;
         card.classList.remove("state-upcoming", "state-active", "state-passed");
-        if (idx < activeIndex) {
-          // Osa už tímto bodem projela dál -> karta zůstane bílá
-          card.classList.add("state-passed");
-        } else if (idx === activeIndex) {
-          // Osa právě projíždí nad touto kartou (nebo na ní končí) -> zelená
-          card.classList.add("state-active");
-        } else {
-          // Osa sem ještě nedorazila -> světle šedivá
-          card.classList.add("state-upcoming");
-        }
+        card.classList.add(nextState);
       });
     }
 
@@ -342,8 +341,8 @@
         }
       });
 
-      // Startovní stav karet: 1. karta zelená, ostatní světle šedivé
-      updateMilestoneCardStates(0);
+      // Startovní stav: všech pět karet je šedých, první se aktivuje až s pohybem.
+      updateMilestoneCardStates(-1);
     }
 
     function easeInOutCubic(t) {
@@ -382,6 +381,9 @@
     function getMilestoneIndex(fraction) {
       // Milník se aktivuje přesně ve chvíli, kdy společný postup
       // dosáhne jeho bodu na ciferníku i odpovídajícího bodu časové osy.
+      // Nejdřív necháme všechny karty šedé. První se aktivuje až poté,
+      // co se ručička a osa skutečně dají do pohybu.
+      if (fraction < 0.015) return -1;
       let index = 0;
       for (let i = 1; i <= targetStepIndex; i++) {
         if (fraction >= stepFractions[i]) index = i;
