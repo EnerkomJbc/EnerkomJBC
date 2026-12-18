@@ -1468,10 +1468,14 @@ function obdobiSouboruPribehu_(name) {
   };
 }
 
-function skupinaSouboruPribehu_(name) {
+function klicSkupinySouboruPribehu_(name) {
   const m = String(name || '').match(/sk-(.+?)_za_obdobi_/i);
-  if (!m) return '';
-  const key = normalizovatTextPribehu_(m[1].replace(/_/g, ' '));
+  if (!m) return 'ostatni skupiny';
+  return normalizovatTextPribehu_(m[1].replace(/\.csv$/i, '').replace(/_/g, ' ').trim());
+}
+
+function skupinaSouboruPribehu_(name) {
+  const key = klicSkupinySouboruPribehu_(name);
   if (key.indexOf('enerkomjbc') !== -1 || key.indexOf('enerkom jbc') !== -1) return 'ENERKOM JBC 01';
   if (key.indexOf('janov') !== -1) return 'JANOV';
   if (key.indexOf('palackeho') !== -1) return 'PALACKÉHO';
@@ -1489,14 +1493,14 @@ function spocitatCelkovouEnergiiPribehu_() {
     const group = skupinaSouboruPribehu_(name);
     const period = obdobiSouboruPribehu_(name);
     if (!group || !period) continue;
-    files.push({file:file, name:name, group:group, period:period});
+    files.push({file:file, name:name, group:group, groupKey:klicSkupinySouboruPribehu_(name), period:period});
   }
 
   // Stejné pořadí jako listHistoryFiles() na INDEXU – důležité při shodných obdobích.
   files.sort(function(a, b) { return a.name.localeCompare(b.name, 'cs'); });
   const kept = files.filter(function(candidate, index) {
     return !files.some(function(other, otherIndex) {
-      if (index === otherIndex || candidate.group !== other.group) return false;
+      if (index === otherIndex || candidate.groupKey !== other.groupKey) return false;
       const contains = other.period.from <= candidate.period.from && other.period.to >= candidate.period.to;
       if (!contains) return false;
       const longer = other.period.from < candidate.period.from || other.period.to > candidate.period.to;
