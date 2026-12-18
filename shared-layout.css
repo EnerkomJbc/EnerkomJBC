@@ -221,3 +221,7 @@ min-width:245px;
 /* Logo otevírá jednotný příběh z DATA_WEB/pribeh. */
 .header-logo{cursor:pointer;border-radius:5px;outline-offset:5px}
 .header-logo:focus-visible{outline:2px solid #749c75}
+
+
+/* Pojistka: společná hlavička zůstává viditelná i při chybě JavaScriptu. */
+#sharedSiteHeader.brand-header{display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:10px!important;z-index:2147483000!important}
