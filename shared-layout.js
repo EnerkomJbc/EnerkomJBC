@@ -18,6 +18,7 @@ if(isAlokace){
   }
 }
 const go=(action)=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}location.href='index.html?open='+encodeURIComponent(action);};
+if(isAlokace){const homeLink=document.querySelector('.header-home-btn');if(homeLink)homeLink.addEventListener('click',()=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}});}
 if(isAlokace){
   const headerRoutes={
     fileInput:'upload',historyBtn:'history',allHistoryGraphBtn:'graph',
