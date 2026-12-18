@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Sdílení ENERKOM Jablonecko, z.s.</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vis-network/standalone/umd/vis-network.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/vis-network/standalone/umd/vis-network.min.js';"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -879,6 +877,31 @@ window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
 
 <script>
 
+    const externalLibraryPromises = new Map();
+    function loadExternalLibrary(key, urls, isReady) {
+        if (isReady()) return Promise.resolve();
+        if (externalLibraryPromises.has(key)) return externalLibraryPromises.get(key);
+        const promise = new Promise((resolve, reject) => {
+            let nextIndex = 0;
+            const tryNext = () => {
+                if (nextIndex >= urls.length) {
+                    externalLibraryPromises.delete(key);
+                    reject(new Error('Knihovnu ' + key + ' se nepodařilo načíst.'));
+                    return;
+                }
+                const script = document.createElement('script');
+                script.src = urls[nextIndex++];
+                script.async = true;
+                script.onload = () => isReady() ? resolve() : tryNext();
+                script.onerror = tryNext;
+                document.head.appendChild(script);
+            };
+            tryNext();
+        });
+        externalLibraryPromises.set(key, promise);
+        return promise;
+    }
+
     const brandHeader = document.querySelector('.brand-header');
     if (brandHeader) {
         brandHeader.addEventListener('click', (event) => {
@@ -1247,13 +1270,22 @@ const KML_POINTS = [
         const fileExt = file.name.split('.').pop().toLowerCase();
         if (fileExt === 'xlsx' || fileExt === 'xls') {
             const reader = new FileReader();
-            reader.onload = function(e) {
-                const data = new Uint8Array(e.target.result);
-                const workbook = XLSX.read(data, {type: 'array'});
-                const firstSheetName = workbook.SheetNames[0];
-                const worksheet = workbook.Sheets[firstSheetName];
-                const json = XLSX.utils.sheet_to_json(worksheet, {header: 1});
-                processRawMatrix(json, onProcessed, sourceMode);
+            reader.onload = async function(e) {
+                try {
+                    await loadExternalLibrary('XLSX', [
+                        'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+                        'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+                    ], () => !!(window.XLSX && window.XLSX.read));
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, {type: 'array'});
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const json = XLSX.utils.sheet_to_json(worksheet, {header: 1});
+                    processRawMatrix(json, onProcessed, sourceMode);
+                } catch (error) {
+                    alert('Soubor ' + file.name + ' se nepodařilo načíst: ' + (error?.message || String(error)));
+                    if (typeof onProcessed === 'function') onProcessed(false);
+                }
             };
             reader.readAsArrayBuffer(file);
         } else {
@@ -2746,7 +2778,11 @@ historyStatus.textContent = 'Načítám seznam období…';
         button.textContent = 'Připravuji ZIP…';
         button.title = 'Stahujeme CSV soubory z GitHubu';
         try {
-            if (typeof JSZip === 'undefined') throw new Error('Knihovna pro vytvoření ZIP není dostupná. Obnov stránku a zkus to znovu.');
+            await loadExternalLibrary('JSZip', [
+                'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+                'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
+            ], () => typeof window.JSZip === 'function');
+            if (typeof JSZip === 'undefined') throw new Error('Knihovna pro vytvoření ZIP není dostupná. Zkus to znovu.');
             const files = await loadDataManifest();
             if (!files.length) throw new Error('Manifest neobsahuje žádné soubory.');
             const zip = new JSZip();
