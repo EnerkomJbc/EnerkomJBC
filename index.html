@@ -571,7 +571,7 @@
  if(calculated){title.style.display='none';box.style.border='0';box.style.background='transparent';box.style.padding='0';box.removeAttribute('title');box.setAttribute('aria-label','Poslední centrální přepočet alokací pro '+month+' '+target.getFullYear()+' je uložen na GitHubu.')}
  else{title.textContent=now<=deadlineEnd?'Alokace '+month+' '+target.getFullYear()+', termín do '+date+'!':'Alokace '+month+' '+target.getFullYear()+': období pro změnu je uzavřeno.';title.style.display='block';box.style.border='2px solid #a61b2b';box.style.borderLeftWidth='7px';box.style.borderRadius='8px';box.style.background='#fff7f7';box.style.padding='7px 10px';box.title='Stav přepočtu se načítá z centrálního GitHub úložiště.';box.setAttribute('aria-label',title.textContent+' Otevřít stránku ALOKACE.')}
  box.style.display='flex';
-})();</script></script>
+})();</script>
         <div id="file-name">Zatím nebyl vybrán žádný soubor</div>
         <div class="data-mode-banner" id="dataModeBanner" role="status" aria-live="polite">
             <div><strong>TESTOVACÍ DATA – LOKÁLNÍ NÁHLED</strong><small id="dataModeFileName">Data jsou načtena pouze v této stránce. Nejsou uložena do DATA_WEB ani na GitHub.</small></div>
