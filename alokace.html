@@ -1064,7 +1064,7 @@ function renderHourlyYearGraph(){
   const bin=binsMap.get(key),production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0),consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
   const activeSources=hourlyActiveSourceIds(row,selectedSources),selectedSourceSet=new Set(selectedSources),selectedConsumerSet=new Set(selectedConsumers),activeSourceSet=new Set(activeSources);
   let sharing=0;const sharingByActiveSource=new Map();
-  Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const split=pair.indexOf('-');if(split<0)return;const sourceId=pair.slice(0,split),consumerId=pair.slice(split+1);if(!selectedConsumerSet.has(consumerId))return;if(selectedSourceSet.has(sourceId))sharing+=val;if(activeSourceSet.has(sourceId))sharingByActiveSource.set(sourceId,(sharingByActiveSource.get(sourceId)||0)+val)});
+  Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-'),sourceId=ids[0],consumerId=ids[1];if(!selectedConsumerSet.has(consumerId))return;if(selectedSourceSet.has(sourceId))sharing+=val;if(activeSourceSet.has(sourceId))sharingByActiveSource.set(sourceId,(sharingByActiveSource.get(sourceId)||0)+val)});
   ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){if(mode==='all'||hourlyFilterMetrics.production)bin.sets[mode].production+=production;if(mode==='all'||hourlyFilterMetrics.sharing)bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
   if(activeSources.length)bin.sets.fve.consumption+=consumption;
   if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
