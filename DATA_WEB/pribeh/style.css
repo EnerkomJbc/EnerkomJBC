@@ -602,3 +602,62 @@ body{
 
 /* V80 – časová osa se přizpůsobuje počtu milníků; lze přidávat další bez změny animace. */
 .milestones-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));}
+
+
+/* V80 – vizuální doladění plovoucího příběhu podle zadání 18. 12. 2026. */
+/* Jemný bílý rám plovoucího okna, šířka přibližně 0,5 cm. */
+.presentation-card{
+  border:19px solid #fff;
+  border-radius:0;
+}
+
+/* Ciferník je o 20 % větší a jeho skleněná plocha má 90% průhlednost. */
+.gauge-section{
+  max-width:840px;
+  margin:0 auto 0 auto;
+}
+.gauge-svg{
+  width:100%;
+}
+.gauge-svg defs #gaugeGlass stop{
+  stop-opacity:.10;
+}
+
+/* Pět oken milníků: 90% průhlednost pozadí, text zůstává plně čitelný. */
+.milestone-card.state-upcoming{
+  background:rgba(232,236,233,.10)!important;
+  border:1px solid rgba(205,214,208,.10)!important;
+}
+.milestone-card.state-active{
+  background:rgba(201,239,154,.10)!important;
+  border:1px solid rgba(150,207,43,.10)!important;
+}
+.milestone-card.state-passed{
+  background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+}
+
+/* Milníky jsou níže, těsně nad spodním panelem statistik. */
+.timeline-section{
+  margin-top:18px;
+}
+@media(max-width:960px){
+  .gauge-section{
+    max-width:840px;
+    margin-bottom:0;
+  }
+  .timeline-section{
+    margin-top:14px;
+  }
+}
+@media(max-width:560px){
+  .presentation-card{
+    border-width:12px;
+  }
+  .gauge-section{
+    max-width:100%;
+  }
+  .timeline-section{
+    margin-top:12px;
+  }
+}
