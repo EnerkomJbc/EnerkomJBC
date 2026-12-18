@@ -505,3 +505,24 @@ body {
   .icon-btn{width:36px;height:36px}
   .stats-bar{padding:16px 14px}
 }
+
+
+/* V80 – klidné přechody pěti milníků bez blikání a poskakování karet. */
+.milestone-card{
+  transition:background-color .42s ease,border-color .42s ease,color .42s ease;
+  transform:none;
+  box-shadow:0 5px 14px rgba(0,0,0,.08);
+  will-change:auto;
+}
+.milestone-card.state-active,
+.milestone-card.state-upcoming,
+.milestone-card.state-passed{
+  transform:none;
+  box-shadow:0 5px 14px rgba(0,0,0,.08);
+}
+.milestone-card:hover{
+  transform:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .milestone-card{transition:none!important}
+}
