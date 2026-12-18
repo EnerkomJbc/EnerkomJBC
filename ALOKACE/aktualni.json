@@ -3,28 +3,10 @@
   "targetMonth": "2027-01",
   "algorithmVersion": "EDC-HOURLY-OPT-2.06",
   "values": [],
-  "when": "18. 12. 2026 14:26:13",
-  "timestamp": "2026-12-18T13:26:13.908Z",
+  "when": "18. 12. 2026 14:35:36",
+  "timestamp": "2026-12-18T13:35:36.547Z",
   "note": "Pracovní stav ALOKACE uložen centrálně; poslední OPT návrh je neplatný po změně pracovních vstupů.",
   "storePhaseLog": [
-    {
-      "phase": 1,
-      "title": "Fáze 1 — nulový sklad",
-      "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
-      "details": {},
-      "timestamp": "2026-12-18T13:01:07.087Z"
-    },
-    {
-      "phase": 2,
-      "title": "Fáze 2 — načtení aktuálních dat",
-      "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
-      "details": {
-        "rows": 144,
-        "sources": 10,
-        "sourcePeriod": "2026-12"
-      },
-      "timestamp": "2026-12-18T13:01:09.376Z"
-    },
     {
       "phase": 1,
       "title": "Fáze 1 — nulový sklad",
@@ -96,12 +78,30 @@
         "sourcePeriod": "2026-12"
       },
       "timestamp": "2026-12-18T13:26:13.748Z"
+    },
+    {
+      "phase": 1,
+      "title": "Fáze 1 — nulový sklad",
+      "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+      "details": {},
+      "timestamp": "2026-12-18T13:35:35.918Z"
+    },
+    {
+      "phase": 2,
+      "title": "Fáze 2 — načtení aktuálních dat",
+      "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+      "details": {
+        "rows": 144,
+        "sources": 10,
+        "sourcePeriod": "2026-12"
+      },
+      "timestamp": "2026-12-18T13:35:36.382Z"
     }
   ],
   "workState": {
     "schemaVersion": 2,
     "calculationVersion": "fresh-session-v2",
-    "generationId": "15892466-e67c-4153-9a72-573ec38eb35b",
+    "generationId": "e7149d26-30be-432b-8756-b2b7246068c4",
     "sourceFingerprint": "sha256-61be03d94489f445222eed2754ce4b918a29c570f1b482df0af5dfe652b07f68",
     "sourcePeriod": "2026-12",
     "targetMonth": "2027-01",
@@ -2852,24 +2852,6 @@
         "title": "Fáze 1 — nulový sklad",
         "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
         "details": {},
-        "timestamp": "2026-12-18T13:01:07.087Z"
-      },
-      {
-        "phase": 2,
-        "title": "Fáze 2 — načtení aktuálních dat",
-        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
-        "details": {
-          "rows": 144,
-          "sources": 10,
-          "sourcePeriod": "2026-12"
-        },
-        "timestamp": "2026-12-18T13:01:09.376Z"
-      },
-      {
-        "phase": 1,
-        "title": "Fáze 1 — nulový sklad",
-        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
-        "details": {},
         "timestamp": "2026-12-18T13:05:00.548Z"
       },
       {
@@ -2936,10 +2918,28 @@
           "sourcePeriod": "2026-12"
         },
         "timestamp": "2026-12-18T13:26:13.748Z"
+      },
+      {
+        "phase": 1,
+        "title": "Fáze 1 — nulový sklad",
+        "summary": "Při otevření stránky začíná nová pracovní relace. Starý pracovní stav se nepřebírá.",
+        "details": {},
+        "timestamp": "2026-12-18T13:35:35.918Z"
+      },
+      {
+        "phase": 2,
+        "title": "Fáze 2 — načtení aktuálních dat",
+        "summary": "Načtena aktuální data EDC/MARFY a hodinové podklady; připravuje se nový pracovní sklad.",
+        "details": {
+          "rows": 144,
+          "sources": 10,
+          "sourcePeriod": "2026-12"
+        },
+        "timestamp": "2026-12-18T13:35:36.382Z"
       }
     ],
-    "createdAt": "2026-12-18T13:26:13.750Z",
-    "updatedAt": "2026-12-18T13:26:13.908Z",
+    "createdAt": "2026-12-18T13:35:36.385Z",
+    "updatedAt": "2026-12-18T13:35:36.547Z",
     "priorityRate": 10
   }
 }
