@@ -257,7 +257,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 @media(max-width:700px){
  #hourlyYearGraph .hourly-period-panel{left:10px;max-width:calc(100% - 20px);padding:7px 8px}
  #hourlyYearGraph .hourly-period-range{white-space:normal}
- #hourlyYearGraph .hourly-window-inline{flex-wrap:wrap}
+ 
  .edc-review-nav select{flex-basis:100%;width:100%;min-width:0;margin-left:0}
 }#hourlyYearGraph .hourly-graph-help{width:32px;height:32px;border:1px solid #a9c5aa;border-radius:9px;background:linear-gradient(145deg,#f7fbf7,#e6f0e6);color:#47764a;box-shadow:0 1px 3px rgba(42,76,43,.12);font-size:19px;font-family:Arial,sans-serif}
 #hourlyYearGraph .hourly-data-controls-row{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
@@ -278,7 +278,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 }
 @media(max-width:700px){
  #hourlyYearGraph .hourly-filter-section{flex:1 1 100%;width:100%}
- #hourlyYearGraph .hourly-filter-section .hourly-filter-bar{flex-wrap:wrap}
+ 
  #hourlyYearGraph .hourly-filter-section .hourly-filter,#hourlyYearGraph #hourlyConsumerFilterPanel{flex:1 1 100%;width:100%;max-width:none}
  #hourlyYearGraph .hourly-window-inline{margin-left:0;max-width:100%;overflow-x:auto}
  #hourlyYearGraph .hourly-period-panel{left:8px;max-width:calc(100% - 16px);padding:5px 6px}
