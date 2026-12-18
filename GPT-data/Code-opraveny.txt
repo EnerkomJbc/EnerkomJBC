@@ -1530,50 +1530,69 @@ function spocitatCelkovouEnergiiPribehu_() {
 }
 
 function najitAktualniPrehledPribehu_() {
-  const root = DriveApp.getFolderById(DATA_WEB_FOLDER_ID);
-  const years = root.getFolders();
-  let selected = null;
-  while (years.hasNext()) {
-    const yearFolder = years.next();
-    const marfyFolders = yearFolder.getFoldersByName('data_marfy');
-    if (!marfyFolders.hasNext()) continue;
-    const marfy = marfyFolders.next();
-    const files = marfy.getFiles();
-    while (files.hasNext()) {
-      const file = files.next();
-      const name = file.getName();
-      if (!FILE_NAME_PATTERN.test(name) || skupinaSouboruPribehu_(name) !== 'ENERKOM JBC 01') continue;
-      const period = obdobiSouboruPribehu_(name);
-      if (!period) continue;
-      if (!selected || period.to > selected.period.to) selected = {file:file, period:period};
-    }
+  // INDEX automaticky načítá první soubor po stejném výběru:
+  // seznam podle názvu, odstranění obsahově překrytých exportů,
+  // následně nejnovější konec období. Počty proto bereme ze stejného CSV.
+  const folder = DriveApp.getFolderById(HISTORY_FOLDER_ID);
+  const iterator = folder.getFiles();
+  const files = [];
+  while (iterator.hasNext()) {
+    const file = iterator.next();
+    const name = file.getName();
+    if (!FILE_NAME_PATTERN.test(name)) continue;
+    const period = obdobiSouboruPribehu_(name);
+    if (!period) continue;
+    files.push({
+      file: file,
+      name: name,
+      groupKey: klicSkupinySouboruPribehu_(name),
+      period: period
+    });
   }
-  if (!selected) throw new Error('V DATA_WEB nebyl nalezen aktuální MARFY_PREHLED skupiny EnerkomJBC_01.');
-  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');
-  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\r?\n/)[0]));
+
+  // Stejné pořadí názvů jako listHistoryFiles() na INDEXU.
+  files.sort(function(a, b) { return a.name.localeCompare(b.name, 'cs'); });
+  const valid = files.filter(function(candidate, index) {
+    return !files.some(function(other, otherIndex) {
+      if (index === otherIndex || candidate.groupKey !== other.groupKey) return false;
+      const contains = other.period.from <= candidate.period.from &&
+        other.period.to >= candidate.period.to;
+      if (!contains) return false;
+      const longer = other.period.from < candidate.period.from ||
+        other.period.to > candidate.period.to;
+      return longer || otherIndex < index;
+    });
+  });
+  // Stabilní výběr přesně jako na INDEXU: nejnovější konec období,
+  // při shodě rozhoduje původní abecední pořadí názvů.
+  valid.sort(function(a, b) {
+    return b.period.to - a.period.to || a.name.localeCompare(b.name, 'cs');
+  });
+  if (!valid.length) throw new Error('V historii nebyl nalezen žádný platný MARFY_PREHLED.');
+  
+  const selected = valid[0];
+  const content = selected.file.getBlob().getDataAsString('UTF-8').replace(/^\\uFEFF/, '');
+  const rows = Utilities.parseCsv(content, zjistiOddelovacCSV_(content.split(/\\r?\\n/)[0]));
   if (!rows || rows.length < 2) throw new Error('Aktuální MARFY_PREHLED neobsahuje datové řádky.');
   const headers = (rows[0] || []).map(function(value) { return String(value || '').trim().toLowerCase(); });
   const idxSource = headers.findIndex(function(header) { return header.indexOf('eand') !== -1; });
   const idxTarget = headers.findIndex(function(header) { return header.indexOf('eano') !== -1; });
-  let idxValue = headers.findIndex(function(header) {
-    return ['množství','energie','kwh','sdílené'].some(function(term) { return header.indexOf(term) !== -1; });
-  });
-  if (idxValue === -1) idxValue = Math.max(0, headers.length - 1);
   if (idxSource < 0 || idxTarget < 0) throw new Error('V aktuálním MARFY_PREHLED chybí sloupce EANd nebo EANo.');
   const sources = {};
   const targets = {};
   rows.slice(1).forEach(function(row) {
-    const value = parseFloat(String(row[idxValue] == null ? '' : row[idxValue]).replace(/\s/g, '').replace(',', '.'));
-    if (!Number.isFinite(value)) return;
-    const source = String(row[idxSource] || '').trim().replace(/^PVE/i, 'FVE');
-    const target = String(row[idxTarget] || '').trim();
+    // INDEX zahrnuje do počtů všechny řádky s EANd a EANo,
+    // i když je množství prázdné nebo nečíselné (pak je spotřeba 0).
+    if (!row[idxSource] || !row[idxTarget]) return;
+    const source = String(row[idxSource]).trim().replace(/^PVE/i, 'FVE');
+    const target = String(row[idxTarget]).trim();
     if (source) sources[source] = true;
     if (target) targets[target] = true;
   });
   const sourceCount = Object.keys(sources).length;
   const targetCount = Object.keys(targets).length;
   if (!sourceCount || !targetCount) throw new Error('Z aktuálního MARFY_PREHLED se nepodařilo zjistit počty zdrojů a odběrných míst.');
-  return {sources:sourceCount, targets:targetCount, members:sourceCount + targetCount, file:selected.file.getName()};
+  return {sources:sourceCount, targets:targetCount, members:sourceCount + targetCount, file:selected.name};
 }
 
 function aktualizovatAktualniStavPribehu_() {
