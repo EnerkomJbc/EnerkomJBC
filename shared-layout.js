@@ -45,7 +45,7 @@ if(isAlokace){
     storyLogo.setAttribute('title','Příběh ENERKOM Jablonecko');
     storyLogo.style.cursor='pointer';
     const storyStyle=document.createElement('style');
-    storyStyle.textContent='#enerkomStoryModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,22,14,.76)}#enerkomStoryModal.is-open{display:flex}#enerkomStoryFrameWrap{width:min(1240px,100%);height:min(920px,100%);overflow:hidden;border-radius:20px;background:#eef2ef;box-shadow:0 24px 80px rgba(0,0,0,.4)}#enerkomStoryFrame{display:block;width:100%;height:100%;border:0;background:#eef2ef}body.enerkom-story-open{overflow:hidden}@media(max-width:640px){#enerkomStoryModal{padding:0}#enerkomStoryFrameWrap{width:100%;height:100%;border-radius:0}}';
+    storyStyle.textContent='#enerkomStoryModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:stretch;justify-content:stretch;padding:0;box-sizing:border-box;background:rgba(8,22,14,.76)}#enerkomStoryModal.is-open{display:flex}#enerkomStoryFrameWrap{width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;border-radius:0;background:transparent;box-shadow:none}#enerkomStoryFrame{display:block;width:100%;height:100%;border:0;background:transparent}body.enerkom-story-open{overflow:hidden}';
     document.head.appendChild(storyStyle);
     const storyModal=document.createElement('div');
     storyModal.id='enerkomStoryModal';
