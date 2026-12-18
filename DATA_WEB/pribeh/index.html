@@ -251,18 +251,19 @@
     });
 
     // Funkce pro aktualizaci barevného stavu všech 5 kartiček podle aktuálního aktivního bodu
+    // Stav každé karty je jednosměrný: šedá -> zelená -> bílá.
+    const milestoneCardStates = cardElements.map(() => "state-upcoming");
     function updateMilestoneCardStates(activeIndex) {
       cardElements.forEach((card, idx) => {
-        // Přidávat/odebírat pouze skutečně změněný stav. Opakované
-        // remove/add všech tříd zbytečně restartovalo CSS přechody.
-        const nextState = idx < activeIndex
-          ? "state-passed"
-          : idx === activeIndex
-            ? "state-active"
-            : "state-upcoming";
-        if (card.classList.contains(nextState)) return;
+        const nextState = idx < activeIndex ? "state-passed" : idx === activeIndex ? "state-active" : "state-upcoming";
+        const currentState = milestoneCardStates[idx];
+        if (currentState === nextState) return;
+        const order = { "state-upcoming": 0, "state-active": 1, "state-passed": 2 };
+        // Ignorovat návrat animace zpět – stav karty je pouze dopředný.
+        if (order[nextState] <= order[currentState]) return;
         card.classList.remove("state-upcoming", "state-active", "state-passed");
         card.classList.add(nextState);
+        milestoneCardStates[idx] = nextState;
       });
     }
 
@@ -434,6 +435,7 @@
       if (animFrameId) cancelAnimationFrame(animFrameId);
       if (animationDelayId) clearTimeout(animationDelayId);
       resetVisualState();
+      milestoneCardStates.fill("state-upcoming");
       renderedMilestoneIndex = -1;
       startTime = null;
       animationDelayId = setTimeout(() => {
