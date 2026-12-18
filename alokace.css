@@ -105,14 +105,6 @@
 .allocation-calc-table .fixed-data-head,.allocation-calc-table tbody td:nth-child(n+2):nth-child(-n+5){background:#f0f7ef}.allocation-calc-table thead .fixed-data-head{background:#e4f0df}.allocation-calc-table .allocation-edit{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:8px 5px;border:1px solid #9dbb9d;border-radius:5px;background:#f0f8e9;color:#203020;text-align:right;font:inherit}.allocation-calc-table .allocation-edit:disabled{background:#f1f3f1;border-color:#d8ded8}.allocation-edit-hint{margin:10px 0 0;color:#526052;font-size:13px;line-height:1.5}
 .allocation-vision-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:10px 17px;border:1px solid #9bb99e;border-radius:7px;background:#f4f8f4;color:#315d3c;font:600 14px 'Segoe UI',Arial,sans-serif;cursor:pointer}.allocation-excel-pending{padding:10px;background:#fff8e8;border-radius:6px;color:#795b1a}
 
-/* Verze 64 – nižší řádky, o něco větší písmo a součet upravených podílů */
-.allocation-calc-table th,.allocation-calc-table td{font-size:14.5px;padding:4px 5px;line-height:1.15}
-.allocation-calc-table td:first-child{font-size:14px;line-height:1.15}
-.allocation-calc-table .num,.allocation-calc-table .allocation-edit{font-size:14.5px}
-.allocation-calc-table .allocation-edit{padding:3px 3px;line-height:1.1}
-.allocation-calc-table .priority-share-inline{font-size:14px}
-.allocation-calc-table tfoot .alokace-detail-total td{font-size:14.5px;padding:3px 4px;line-height:1.1}
-@media(max-width:700px){.allocation-calc-table th,.allocation-calc-table td{font-size:13.5px;padding:3px 4px}.allocation-calc-table td:first-child{font-size:13px}.allocation-calc-table .num,.allocation-calc-table .allocation-edit{font-size:13.5px}.allocation-calc-table tfoot .alokace-detail-total td{font-size:13.5px;padding:2px 3px}}
 .allocation-calc-table{width:100%;min-width:0;max-width:100%;table-layout:fixed;font-size:14.5px}
 .allocation-calc-table th,.allocation-calc-table td{padding:9px 5px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
 .allocation-calc-table td:first-child{font-size:13.5px;line-height:1.25}
