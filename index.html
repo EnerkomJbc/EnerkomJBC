@@ -4038,47 +4038,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 
-<div id="enerkomStoryModal" aria-hidden="true">
-  <div id="enerkomStoryFrameWrap" role="dialog" aria-modal="true" aria-label="Příběh ENERKOM Jablonecko">
-    <iframe id="enerkomStoryFrame" title="Energie, která roste s námi" data-src="DATA_WEB/pribeh/index.html" src="about:blank" loading="eager"></iframe>
-  </div>
-</div>
-<script id="enerkom-story-integration">
-(() => {
-  const modal = document.getElementById('enerkomStoryModal');
-  const frame = document.getElementById('enerkomStoryFrame');
-  const logo = document.getElementById('enerkomStoryLogo');
-  if (!modal || !frame || !logo) return;
-  const closeStory = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('enerkom-story-open');
-    frame.src = 'about:blank';
-  };
-  const openStory = () => {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('enerkom-story-open');
-    frame.src = frame.dataset.src + '?open=' + Date.now();
-  };
-  logo.addEventListener('click', openStory);
-  logo.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      openStory();
-    }
-  });
-  window.addEventListener('message', event => {
-    if (event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
-    if (event.data && event.data.type === 'enerkom-story-close') closeStory();
-  });
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', openStory, { once: true });
-  } else {
-    openStory();
-  }
-})();
-</script>
+
 
 </body>
 </html>
