@@ -1062,11 +1062,13 @@ function renderHourlyYearGraph(){
   const key=hourlyDrill.level==='month'?String(row.month):hourlyDrill.level==='day'?String(row.parts.d):String(row.hour);
   if(!binsMap.has(key))binsMap.set(key,{key,sets:{all:{production:0,sharing:0,consumption:0},sun:{production:0,sharing:0,consumption:0},fve:{production:0,sharing:0,consumption:0}}});
   const bin=binsMap.get(key),production=selectedSources.reduce((sum,id)=>sum+(row.productionBySource[id]||0),0),consumption=selectedConsumers.reduce((sum,id)=>sum+(row.consumptionByConsumer[id]||0),0);
-  let sharing=0;Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(selectedSources.includes(ids[0])&&selectedConsumers.includes(ids[1]))sharing+=val});
+  const activeSources=hourlyActiveSourceIds(row,selectedSources),selectedSourceSet=new Set(selectedSources),selectedConsumerSet=new Set(selectedConsumers),activeSourceSet=new Set(activeSources);
+  let sharing=0;const sharingByActiveSource=new Map();
+  Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const split=pair.indexOf('-');if(split<0)return;const sourceId=pair.slice(0,split),consumerId=pair.slice(split+1);if(!selectedConsumerSet.has(consumerId))return;if(selectedSourceSet.has(sourceId))sharing+=val;if(activeSourceSet.has(sourceId))sharingByActiveSource.set(sourceId,(sharingByActiveSource.get(sourceId)||0)+val)});
   ['all','sun'].forEach(mode=>{if(hourlyInclude(row,mode,variation)){if(mode==='all'||hourlyFilterMetrics.production)bin.sets[mode].production+=production;if(mode==='all'||hourlyFilterMetrics.sharing)bin.sets[mode].sharing+=sharing;bin.sets[mode].consumption+=consumption}});
-  const activeSources=hourlyActiveSourceIds(row,selectedSources);if(activeSources.length)bin.sets.fve.consumption+=consumption;
+  if(activeSources.length)bin.sets.fve.consumption+=consumption;
   if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
-  if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{Object.entries(row.sharingByPair||{}).forEach(([pair,val])=>{const ids=pair.split('-');if(ids[0]===id&&selectedConsumers.includes(ids[1]))bin.sets.fve.sharing+=val})});
+  if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{bin.sets.fve.sharing+=(sharingByActiveSource.get(id)||0)});
  });
  let bins=[...binsMap.values()].sort((x,y)=>+x.key- +y.key);
  const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>k==='consumption'?visibleModes:(hourlyFilterMetrics[k]?visibleModes:['all']),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
