@@ -1607,7 +1607,7 @@ function aktualizovatAktualniStavPribehu_() {
   });
   if (!response || !response.commit || !response.commit.sha) throw new Error('GitHub nepotvrdil zápis aktuálních statistik příběhu.');
   Logger.log('PŘÍBĚH AKTUALIZOVÁN: ' + JSON.stringify(state.aktualni.statistiky) +
-    ' | MARFY soubory: ' + energy.files + ' | sestava: ' + counts.file +
+    ' | aktuální přehled: ' + counts.file +
     ' | commit: ' + response.commit.sha);
   return state;
 }
