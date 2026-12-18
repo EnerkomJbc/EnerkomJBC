@@ -158,9 +158,7 @@ display:block;
 .header-menu-item {
 display:flex; align-items:center; width:100%; gap:9px; padding:10px 11px; border:0; border-radius:6px; background:#fff; color:#355b36; text-align:left; font:inherit; font-size:13px; cursor:pointer;
 }
-.header-menu-links-heading {
-padding:9px 11px 3px; margin-top:4px; border-top:1px solid #e3ebe3; color:#718171; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-}
+
 a.header-menu-item {
 text-decoration:none;
 }
@@ -184,7 +182,7 @@ min-width:245px;
 .header-home-btn svg{width:21px;height:21px;display:block}
 .header-home-btn:hover{background:#dfeee0;border-color:#749c75}
 /* Statická ukázka počítadla návštěvnosti – bez sběru dat. */
-.visitor-count-preview{font-size:18px;font-weight:700;line-height:1;color:#355b36;}
+
 
 /* Verze a build: popis buildu v patičce zůstává na jednom řádku. */
 .version-toggle small{white-space:nowrap;font-size:11px;letter-spacing:-.12px}
