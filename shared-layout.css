@@ -1,3 +1,10 @@
+:root {
+  --brand-green: #749c75;
+  --brand-green-dark: #5b7f5c;
+  --brand-green-light: #eef4ee;
+  --brand-dark: #1e293b;
+}
+
 /* ENERKOM – společné zápatí INDEX / ALOKACE */
 .contact-footer{max-width:1440px;margin:22px auto 8px;padding:0 12px}
 .contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(4,56px);gap:10px}
