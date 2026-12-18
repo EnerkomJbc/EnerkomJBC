@@ -89,7 +89,7 @@
 @media print{.allocation-vision-modal{position:static;display:block;background:none;padding:0}.allocation-vision-dialog{width:100%;max-height:none;box-shadow:none;padding:0}.allocation-vision-close{display:none}}
 
 .allocation-mode-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;padding:10px 12px;border:1px solid #dce8dc;border-radius:8px;background:#fbfdfb;font-size:13px}.allocation-mode-row button{border:1px solid #d5dfd5;background:#f4f7f4;color:#536353;border-radius:7px;padding:7px 10px;font:inherit}.allocation-mode-row button:disabled{opacity:.72;cursor:not-allowed}.allocation-mode-note{color:#64748b}.allocation-priority-setting{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;padding:10px 12px;background:#f4f8f4;border-radius:8px;font-size:13px}.allocation-priority-setting input{width:64px;padding:6px;border:1px solid #b8cbb8;border-radius:5px;font:inherit}.allocation-priority-setting span{color:#64748b}.allocation-priority-setting .outlier-rate-label{margin-left:14px;padding-left:14px;border-left:1px solid #cbd9cb;font-weight:600;color:#334155}.allocation-calc-table td:first-child{min-width:0}
-.allocation-calc-table .fixed-data-head,.allocation-calc-table tbody td:nth-child(n+2):nth-child(-n+5){background:#f0f7ef}.allocation-calc-table thead .fixed-data-head{background:#e4f0df}.allocation-calc-table .allocation-edit{width:100%;min-width:0;max-width:100%;padding:8px 5px;border:1px solid #9dbb9d;border-radius:5px;background:#f0f8e9;color:#203020;font:inherit;appearance:textfield;-moz-appearance:textfield}.allocation-calc-table .allocation-edit:disabled{background:#f1f3f1;border-color:#d8ded8}.allocation-edit-hint{margin:10px 0 0;color:#526052;font-size:13px;line-height:1.5}
+.allocation-calc-table .fixed-data-head,.allocation-calc-table tbody td:nth-child(n+2):nth-child(-n+5){background:#f0f7ef}.allocation-calc-table thead .fixed-data-head{background:#e4f0df}.allocation-calc-table .allocation-edit{border:1px solid #9dbb9d;border-radius:5px;background:#f0f8e9;color:#203020;font:inherit;appearance:textfield;-moz-appearance:textfield}.allocation-calc-table .allocation-edit:disabled{background:#f1f3f1;border-color:#d8ded8}.allocation-edit-hint{margin:10px 0 0;color:#526052;font-size:13px;line-height:1.5}
 .allocation-vision-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:10px 17px;border:1px solid #9bb99e;border-radius:7px;background:#f4f8f4;color:#315d3c;font:600 14px 'Segoe UI',Arial,sans-serif;cursor:pointer}
 .allocation-fullwidth-button:hover{background:#e0eee0}
 body.allocation-page-wide .alokace-panel{padding-left:8px;padding-right:8px}
@@ -264,7 +264,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 #hourlyYearGraph .hourly-period-table th{background:#f1f6f1;color:#355b36;font-weight:700}
 @media(max-width:1050px){
  #hourlyYearGraph .hourly-data-controls-row{flex-wrap:wrap}
- #hourlyYearGraph .hourly-window-inline{margin-left:auto}
+ 
 }
 @media(max-width:700px){
  #hourlyYearGraph .hourly-filter-section{flex:1 1 100%;width:100%}
