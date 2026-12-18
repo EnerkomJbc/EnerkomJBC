@@ -526,3 +526,29 @@ body {
 @media(prefers-reduced-motion:reduce){
   .milestone-card{transition:none!important}
 }
+
+
+/* V80 – šedá a zelená jsou plně neprůhledné; bílá zůstává lehce průhledná.
+   Karty mění stav pouze při překročení milníku, bez průběžného blikání. */
+.milestone-card.state-upcoming{
+  background:#e8ece9!important;
+  border:1px solid #cdd6d0!important;
+}
+.milestone-card.state-active{
+  background:#c9ef9a!important;
+  border:1px solid #96cf2b!important;
+}
+.milestone-card.state-passed{
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+}
+.milestone-card{
+  transition:none!important;
+  transform:none!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.08)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.milestone-card:hover{
+  transform:none!important;
+}
