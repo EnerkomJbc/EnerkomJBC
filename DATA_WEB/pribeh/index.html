@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ENERKOM Jablonecko – Energie, která roste s námi</title>
-  <link rel="stylesheet" href="style.css?v=80-story-milky-glass-20261218-4" />
+  <link rel="stylesheet" href="style.css?v=80-story-gauge-minus20-wiggle-20261218-5" />
 </head>
 <body>
 
@@ -487,16 +487,37 @@
 
     let animationDelayId = null;
 
+    // Před rozběhnutím příběhu se ručička dvě sekundy jemně rozkmitá nad startem.
+    // Během této chvíle se v klidu vykreslí pozadí, milníky a ostatní prvky stránky.
+    let wiggleStartTime = null;
+    function animateStartWiggle(timestamp) {
+      if (wiggleStartTime === null) wiggleStartTime = timestamp;
+      const elapsed = timestamp - wiggleStartTime;
+      const wiggle = Math.sin(elapsed / 1000 * 8.5) * 2.1
+        + Math.sin(elapsed / 1000 * 15.5) * 0.65;
+      needle.style.transform = `rotate(${(minAngle + wiggle).toFixed(2)}deg)`;
+
+      if (elapsed < 2000) {
+        animFrameId = requestAnimationFrame(animateStartWiggle);
+      } else {
+        needle.style.transform = `rotate(${minAngle}deg)`;
+        wiggleStartTime = null;
+        startTime = null;
+        animFrameId = requestAnimationFrame(animateAll);
+      }
+    }
+
     function startAnimation(delayMs = 0) {
       if (animFrameId) cancelAnimationFrame(animFrameId);
       if (animationDelayId) clearTimeout(animationDelayId);
+      wiggleStartTime = null;
       resetVisualState();
       milestoneCardStates.fill("state-upcoming");
       renderedMilestoneIndex = -1;
       startTime = null;
       animationDelayId = setTimeout(() => {
         animationDelayId = null;
-        animFrameId = requestAnimationFrame(animateAll);
+        animFrameId = requestAnimationFrame(animateStartWiggle);
       }, delayMs);
     }
 
