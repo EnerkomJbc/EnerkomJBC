@@ -661,3 +661,65 @@ body{
     margin-top:12px;
   }
 }
+
+
+/* V80 – motto nad ciferníkem a efekt mléčného skla pro ciferník i pět milníků. */
+.story-intro{
+  width:100%;
+  text-align:center;
+  padding:2px 12px 0;
+  color:#103b22;
+}
+.story-intro h1{
+  margin:0 0 7px;
+  color:#0e4425;
+  font-size:clamp(1.65rem,3vw,2.45rem);
+  line-height:1.12;
+  font-weight:850;
+  letter-spacing:.015em;
+}
+.story-intro p{
+  margin:0 auto;
+  max-width:900px;
+  line-height:1.4;
+  font-size:clamp(.88rem,1.15vw,1.04rem);
+  font-weight:500;
+  color:#203b2b;
+}
+.story-intro .story-intro-detail{
+  margin-top:3px;
+  font-size:clamp(.84rem,1.05vw,.98rem);
+}
+
+/* Sklo ciferníku: výraznější mléčný zákal místo téměř neviditelné výplně. */
+.gauge-svg defs #gaugeGlass stop{
+  stop-opacity:.62;
+}
+.gauge-svg > path:first-of-type{
+  stroke:rgba(255,255,255,.88);
+  stroke-width:5;
+}
+
+/* Karty zůstávají průsvitné, ale mají světlou mléčnou vrstvu a jemné rozostření. */
+.milestone-card{
+  backdrop-filter:blur(14px) saturate(115%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(115%)!important;
+  box-shadow:0 5px 16px rgba(13,59,34,.12)!important;
+}
+.milestone-card.state-upcoming{
+  background:rgba(241,246,242,.70)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+}
+.milestone-card.state-active{
+  background:rgba(218,244,184,.72)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+}
+.milestone-card.state-passed{
+  background:rgba(255,255,255,.68)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+}
+@media(max-width:560px){
+  .story-intro{padding:0 2px}
+  .story-intro h1{font-size:clamp(1.35rem,6vw,1.8rem)}
+  .story-intro p{font-size:.82rem}
+}
