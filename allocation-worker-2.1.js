@@ -3,7 +3,7 @@
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
 function num(v){const n=Number(String(v??"").trim().replace(/\s/g,"").replace(",",".").replace(/[^0-9+\-.]/g,""));return Number.isFinite(n)?n:0}
 function csv(text){
- text=String(text||"").replace(/^\uFEFF/,"");const lines=text.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];
+ text=String(text||"").replace(/^\uFEFF/,"");const rawLines=text.split(/\r?\n/),lines=[];for(let i=0;i<rawLines.length;i++)if(rawLines[i].trim())lines.push(rawLines[i]);if(!lines.length)return[];
  const delim=lines[0].includes(";")?";":",";
  const split=line=>{const a=[];let v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(v);v=""}else v+=c}a.push(v);return a};
  const raw=split(lines.shift()).map(x=>x.trim()),seen={};const hs=raw.map(x=>{const n=seen[x]||0;seen[x]=n+1;return n?x+"."+n:x});
