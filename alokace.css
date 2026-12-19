@@ -181,7 +181,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-period-range{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #d5e4d5;border-radius:6px;background:#fff;font-size:12px;font-weight:600;white-space:nowrap}
 .hourly-period-range.complete{border-color:#b9d5bd;background:#f2faf3;color:#347342}
 .hourly-period-range.partial{border-color:#e6c99f;background:#fff8ed;color:#b96b20}
-@media(max-width:600px){.hourly-period-panel{align-items:flex-start;flex-direction:column;gap:7px}}
+@media(max-width:600px){.hourly-period-panel{align-items:flex-start;flex-direction:column;gap:7px;max-width:calc(100vw - 24px);overflow:visible}}
 .hourly-drill-head button{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 10px;color:#355b36;cursor:pointer}
 .hourly-aggregation-select{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 9px;color:#355b36;font:inherit;font-size:12px;max-width:190px;cursor:pointer}.hourly-aggregation-select[hidden]{display:none}
 .hourly-legend-production{background:#25834b}.hourly-legend-sharing{background:#287fc2}.hourly-legend-consumption{background:#df8420}.hourly-metric-toggle[data-metric="production"].active{background:#e2f1e6;border-color:#25834b;color:#185b32}.hourly-metric-toggle[data-metric="sharing"].active{background:#e1effb;border-color:#287fc2;color:#174f82}.hourly-metric-toggle[data-metric="consumption"].active{background:#fff0dc;border-color:#df8420;color:#8c4a08}
@@ -765,7 +765,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
  .hourly-range-controls .hourly-custom-range input{width:112px;min-height:30px;font-size:11px}
 }
 @media(max-width:600px){
- .hourly-period-panel{max-width:calc(100vw - 24px);overflow:visible}
+ 
  .hourly-range-controls{max-width:calc(100% - 12px)}
  .hourly-range-controls .hourly-custom-range input{width:108px}
 }
