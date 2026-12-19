@@ -455,6 +455,12 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   padding-top:2px!important;
   padding-bottom:2px!important;
 }
+/* V82 – druhá úroveň záhlaví odběrných míst je nižší a jemnější */
+#proposalTables .allocation-calc-table thead tr:nth-child(2)>th{
+  padding:2px 3px!important;
+  font-size:12.2px!important;
+  line-height:1.05!important;
+}
 /* V67 – natvrdo poloviční výška odběrného řádku.
    Rozměry inputů a písma se nemění. Obsah přesahuje do prostoru pod řádkem. */
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]{
