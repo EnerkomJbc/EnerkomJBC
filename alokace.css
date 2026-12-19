@@ -460,15 +460,16 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   white-space:normal!important;
 }
 
-/* V82 – kompaktní záhlaví vnořeného pracovního návrhu pod názvem FVE */
-#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead tr{
-  height:16px!important;
+/* V82 – kompaktní záhlaví vnořeného pracovního návrhu.
+   Skutečný detail je uvnitř .alokace-detail-wrap; #proposalTables na stránce neexistuje. */
+.alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead tr{
+  height:14px!important;
 }
-#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead th{
+.alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead th{
   box-sizing:border-box!important;
-  height:16px!important;
-  min-height:16px!important;
-  max-height:16px!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
   padding:0 3px!important;
   font-size:11px!important;
   line-height:1!important;
