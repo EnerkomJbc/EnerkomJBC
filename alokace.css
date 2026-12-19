@@ -446,6 +446,12 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   text-align:center!important;
   white-space:normal!important;
 }
+
+/* V82 – první úroveň záhlaví hlavní tabulky je kompaktnější */
+#proposalTables .allocation-calc-table thead tr:first-child>th{
+  padding-top:2px!important;
+  padding-bottom:2px!important;
+}
 /* V67 – natvrdo poloviční výška odběrného řádku.
    Rozměry inputů a písma se nemění. Obsah přesahuje do prostoru pod řádkem. */
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]{
