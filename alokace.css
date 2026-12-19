@@ -243,7 +243,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-window-inline .hourly-sun-setting input{width:36px;padding:3px 4px;text-align:center}
 @media(max-width:900px){.hourly-data-controls-row{align-items:stretch}.hourly-filter-section{flex:1 1 100%}.hourly-filter-section .hourly-filter{flex:1 1 180px;width:auto;max-width:none}.hourly-window-inline{flex-wrap:wrap}}.hourly-year-chart{width:100%;min-height:500px;overflow-x:auto;border-radius:8px;background:linear-gradient(180deg,#ffffff 0%,#fbfdfb 100%);position:relative;padding-top:34px}
 .hourly-year-chart>.hourly-drill-title{position:absolute;z-index:2;top:8px;left:12px;margin:0;color:#334155;font-size:13px;font-weight:750;line-height:20px}.hourly-drill-head{display:flex;align-items:center;gap:9px;flex-wrap:nowrap;color:#425344;font-size:13px;margin:0;min-height:24px}
-#hourlyYearGraph .hourly-period-panel.is-dragging .hourly-drill-head{cursor:grabbing}
 #hourlyYearGraph .hourly-graph-help svg{width:19px;height:19px;display:block}
 #hourlyYearGraph .hourly-graph-help:hover{background:#dcebdd;border-color:#7fa582;transform:translateY(-1px)}
 #hourlyYearGraph .hourly-window-inline .hourly-sun-setting.visible{display:inline-flex}
