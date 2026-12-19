@@ -464,7 +464,7 @@ function renderHourlyYearGraph(){
   if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
   if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{bin.sets.fve.sharing+=(sharingByActiveSource.get(id)||0)});
  });
- let bins=[...binsMap.values()].sort((x,y)=>aggregation==='month'?Number(x.key)-Number(y.key):String(x.key).localeCompare(String(y.key),'cs'));
+ let bins=[...binsMap.values()].sort((x,y)=>aggregation==='month'||(aggregation==='day'&&scope==='day')||(aggregation==='hour'&&scope==='hour')?Number(x.key)-Number(y.key):String(x.key).localeCompare(String(y.key),'cs'));
  const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>k==='consumption'?visibleModes:(hourlyFilterMetrics[k]?visibleModes:['all']),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=500,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
  const label=x=>aggregation==='month'?monthNames[+x.key]:aggregation==='day'?(scope==='day'?x.key+'.':String(x.day)+'. '+String(x.month)+'.'):(scope==='hour'?String(x.key).padStart(2,'0')+':00':String(x.day)+'. '+String(x.month)+'. '+String(x.hour).padStart(2,'0')+':00');
  hourlyColorPreviewBin=bins[0]||null;
