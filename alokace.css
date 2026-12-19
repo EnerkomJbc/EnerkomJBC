@@ -144,7 +144,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-calc-table tfoot [data-adjusted-total]{white-space:nowrap}
 
 /* Verze 68 – analytický graf z hodinových CSV EDC */
-.hourly-year-graph{margin:22px 0 8px;padding:19px 21px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.055)}
+.hourly-year-graph{position:relative;margin:22px 0 8px;padding:19px 21px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.055)}
 .hourly-year-graph:has(#hourlyDrillBack:not([hidden])){padding:24px}
 .hourly-year-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .hourly-year-head h2{margin:0 0 5px;color:var(--brand-dark);font-size:20px}
@@ -700,7 +700,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .alokace-detail-row[hidden]{display:none!important}
 
 /* V82 – kompaktní a pevné plovoucí ovládání grafu */
-.hourly-year-graph{position:relative}
 .hourly-range-controls{
  position:absolute;z-index:28;top:7px;left:50%;
  display:flex;align-items:center;justify-content:center;gap:6px;
