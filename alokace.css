@@ -117,7 +117,7 @@ body.allocation-page-wide .alokace-detail-wrap{padding-left:2px;padding-right:2p
 .alokace-main{width:calc(100% - 40px);max-width:1500px;margin:22px auto;padding:0 20px 34px;box-sizing:border-box}
 body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:12px;padding-right:12px}.alokace-panel{background:#fff;border:1px solid #dce5dc;border-radius:10px;padding:18px 20px;box-shadow:0 2px 8px rgba(0,0,0,.045);min-width:0}.alokace-detail-row>td{padding:0!important;background:#f7faf7;border-bottom:2px solid #d5e2d5;width:100%;max-width:100%;overflow:hidden}.alokace-detail-wrap{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:10px 4px 12px;overflow:hidden}
 .allocation-table-wrap{width:100%;max-width:100%;min-width:0;overflow:hidden!important}
-.allocation-calc-table,.alokace-detail-table.allocation-calc-table{width:100%!important;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.allocation-calc-table{width:100%!important;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
 .allocation-calc-table th,.allocation-calc-table td{box-sizing:border-box;padding:9px 5px;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .allocation-calc-table th{font-size:13px;font-weight:700}
 .allocation-calc-table td:first-child{min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -460,21 +460,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   white-space:normal!important;
 }
 
-/* V82 – kompaktní záhlaví vnořeného pracovního návrhu.
-   Skutečný detail je uvnitř .alokace-detail-wrap; #proposalTables na stránce neexistuje. */
-.alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead tr{
-  height:14px!important;
-}
-.alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead th{
-  box-sizing:border-box!important;
-  height:14px!important;
-  min-height:14px!important;
-  max-height:14px!important;
-  padding:0 3px!important;
-  font-size:11px!important;
-  line-height:1!important;
-  vertical-align:middle!important;
-}
 /* V67 – natvrdo poloviční výška odběrného řádku.
    Rozměry inputů a písma se nemění. Obsah přesahuje do prostoru pod řádkem. */
 #proposalTables .allocation-calc-table tbody tr[data-allocation-row]{
