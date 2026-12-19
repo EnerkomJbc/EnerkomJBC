@@ -6,6 +6,8 @@ const embed=qs.get('graphView');
 const isAllocation=location.pathname.endsWith('/alokace.html');
 const localType=isAllocation?'hourly':'monthly';
 const selectors={monthly:'#all-history-graph-section',hourly:'#hourlyYearGraph'};
+let cancelReveal=()=>{};
+let animationToggle=null,animationEnabled=true;
 function isolateGraph(){
  const root=document.querySelector(selectors[embed]);
  if(!root)return;
@@ -107,6 +109,7 @@ function initSwitcher(){
  });
  function select(type){
   cancelReveal();
+  if(animationToggle){animationEnabled=false;animationToggle.setAttribute('aria-pressed','false');animationToggle.setAttribute('aria-checked','false');animationToggle.classList.remove('is-on');animationToggle.querySelector('.graph-reveal-switch-icon').textContent='Ⅱ';animationToggle.querySelector('.graph-reveal-switch-state').textContent='vypnuto';}
   if(revealStage&&frame.parentElement===revealStage){panelRemote.appendChild(frame);revealStage.remove();revealStage=null;}
   const localActive=type===localType,spotActive=type==='spot';
   for(const name of ['monthly','hourly','spot']){buttons[name].setAttribute('aria-selected',String(name===type));buttons[name].tabIndex=name===type?0:-1;}
@@ -117,20 +120,11 @@ function initSwitcher(){
   if(spotActive){loadSpotPreview();const demo=panelSpot.querySelector('#spotPreviewToggle');if(demo&&!demo.dataset.bound){demo.dataset.bound='1';demo.addEventListener('click',()=>{const active=demo.getAttribute('aria-pressed')!=='true';demo.setAttribute('aria-pressed',String(active));demo.classList.toggle('spot-preview-ready',active);demo.classList.toggle('spot-preview-off',!active);panelSpot.querySelector('#spotPreviewToggleStatus').textContent=active?'Zelená fajfka – ceny jsou načtené a SPOT je aktivní.':'Šedá fajfka – SPOT je vypnutý.';});}}
  }
  if(!isAllocation){
-  const preview=document.createElement('div');preview.className='graph-reveal-preview';preview.setAttribute('aria-label','Ukázky animace odhalení grafu');
+  const preview=document.createElement('div');preview.className='graph-reveal-preview';preview.setAttribute('aria-label','Ovládání animace odhalení grafu');
   const caption=document.createElement('span');caption.className='graph-reveal-caption';caption.textContent='Animace';preview.appendChild(caption);
-  const runs=[
-   {name:'Plynulé odhalení',steps:[{to:210,duration:1500,hold:1200},{to:0,duration:1300,hold:0}]},
-   {name:'Rychlé nahlédnutí',steps:[{to:285,duration:650,hold:2200},{to:0,duration:950,hold:0}]},
-   {name:'Postupné odhalování',steps:[{to:95,duration:550,hold:450},{to:195,duration:550,hold:450},{to:295,duration:700,hold:1500},{to:0,duration:1200,hold:0}]},
-   {name:'Pomalý průjezd',steps:[{to:330,duration:2600,hold:1800},{to:0,duration:2200,hold:0}]},
-   {name:'Dvojité nahlédnutí',steps:[{to:145,duration:850,hold:650},{to:265,duration:700,hold:1100},{to:125,duration:650,hold:650},{to:0,duration:950,hold:0}]},
-   {name:'Rozložení papíru',steps:[]},
-   {name:'Zatočený papír',steps:[]}
-  ];
   let activeAnimation=0,frameId=0,timerId=0;
-  const numberButtons=[];
-  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';if(revealStage._roller){revealStage._roller.classList.remove('is-horizontal','is-sheet','is-curled');revealStage._roller.style.cssText='';}}};
+  const cancelCurrentReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';if(revealStage._roller){revealStage._roller.classList.remove('is-horizontal','is-sheet','is-curled');revealStage._roller.style.cssText='';}}};
+  cancelReveal=cancelCurrentReveal;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   let revealStage=null;
   const setPaperPosition=(stage,value)=>{
@@ -148,8 +142,8 @@ function initSwitcher(){
    return revealStage;
   }
   function playReveal(index){
+   if(!animationEnabled)return;
    cancelReveal();
-   numberButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));button.classList.toggle('is-selected',i===index);});
    const runId=activeAnimation,stage=ensureRevealStage();
    const revealHeight=Math.min(Math.max(260,window.innerHeight*.55),Math.max(300,window.innerHeight-180));
    const place=()=>{
@@ -166,13 +160,12 @@ function initSwitcher(){
      animate(0,width,750,()=>animate(width,0,750,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 0 100%)';if(roller){roller.classList.remove('is-horizontal');roller.style.cssText='';}}));
      return;
     }
-    if(index===5||index===6){
-     const width=stage.clientWidth,roller=stage._roller,isDeep=index===6,half=isDeep?34:19;
-     const paperClass=isDeep?'is-curled':'is-sheet';
-     stage.style.clipPath='inset(0 100% 0 0)';
-     if(roller){roller.classList.add(paperClass);roller.style.top='12px';roller.style.bottom='12px';roller.style.width=(half*2)+'px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(-half)+'px';roller.style.transform=isDeep?'perspective(78px) rotateY(-58deg)':'perspective(110px) rotateY(-25deg)';}
-     const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 '+Math.max(0,width-v)+'px 0 0)';if(roller)roller.style.left=(v-half)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
-     animate(0,width,2000,()=>animate(width,0,2000,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 100% 0 0)';if(roller){roller.classList.remove('is-sheet','is-curled');roller.style.cssText='';}}));
+    if(index===0){
+     const width=stage.clientWidth,roller=stage._roller,half=50;
+     stage.style.clipPath='inset(0 0 0 100%)';
+     if(roller){roller.classList.add('is-curled');roller.style.top='12px';roller.style.bottom='12px';roller.style.width=(half*2)+'px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(width-half)+'px';roller.style.transform='perspective(58px) rotateY(-68deg)';}
+     const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 0 0 '+Math.max(0,width-v)+'px)';if(roller)roller.style.left=(width-v-half)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
+     animate(0,width,3200,()=>animate(width,0,3200,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 0 100%)';if(roller){roller.classList.remove('is-curled');roller.style.cssText='';}timerId=setTimeout(()=>{timerId=0;if(runId===activeAnimation&&animationEnabled)playReveal(0);},1400);}));
      return;
     }
     stage.style.clipPath='inset(0 0 100% 0)';
@@ -213,17 +206,24 @@ function initSwitcher(){
    stage.dataset.reveal='0';
    waitForFrame();
   }
-  runs.forEach((run,index)=>{const button=document.createElement('button');button.type='button';button.className='graph-reveal-number';button.textContent=String(index+1);button.title=run.name;button.setAttribute('aria-label','Spustit animaci '+(index+1)+': '+run.name);button.setAttribute('aria-pressed',String(index===0));if(index===0)button.classList.add('is-selected');button.addEventListener('click',()=>playReveal(index));numberButtons.push(button);preview.appendChild(button);});
+  animationToggle=document.createElement('button');animationToggle.type='button';animationToggle.className='graph-reveal-switch is-on';animationToggle.setAttribute('role','switch');animationToggle.setAttribute('aria-checked','true');animationToggle.setAttribute('aria-pressed','true');animationToggle.setAttribute('aria-label','Animace je zapnutá');
+  const switchIcon=document.createElement('span');switchIcon.className='graph-reveal-switch-icon';switchIcon.setAttribute('aria-hidden','true');switchIcon.textContent='▶';
+  const switchLabel=document.createElement('span');switchLabel.className='graph-reveal-switch-label';switchLabel.textContent='Animace';
+  const switchState=document.createElement('span');switchState.className='graph-reveal-switch-state';switchState.textContent='zapnuto';
+  animationToggle.append(switchIcon,switchLabel,switchState);
+  animationToggle.addEventListener('click',()=>{animationEnabled=!animationEnabled;animationToggle.setAttribute('aria-pressed',String(animationEnabled));animationToggle.setAttribute('aria-checked',String(animationEnabled));animationToggle.setAttribute('aria-label','Animace je '+(animationEnabled?'zapnutá':'vypnutá'));animationToggle.classList.toggle('is-on',animationEnabled);switchIcon.textContent=animationEnabled?'▶':'Ⅱ';switchState.textContent=animationEnabled?'zapnuto':'vypnuto';if(animationEnabled)playReveal(0);else cancelReveal();});
+  preview.appendChild(animationToggle);
   const stopOnUserAction=event=>{
    if(event.type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))return;
    if(event.type==='pointerdown'&&event.target.closest('.graph-reveal-preview'))return;
    if(event.type==='click'&&event.target.closest('.graph-reveal-preview'))return;
    cancelReveal();
+   if(animationToggle){animationEnabled=false;animationToggle.setAttribute('aria-pressed','false');animationToggle.setAttribute('aria-checked','false');animationToggle.setAttribute('aria-label','Animace je vypnutá');animationToggle.classList.remove('is-on');animationToggle.querySelector('.graph-reveal-switch-icon').textContent='Ⅱ';animationToggle.querySelector('.graph-reveal-switch-state').textContent='vypnuto';}
   };
   ['wheel','touchstart','pointerdown','click','keydown'].forEach(type=>window.addEventListener(type,stopOnUserAction,{passive:true,capture:true}));
   tabbar.appendChild(preview);
-  window.addEventListener('load',()=>{setTimeout(()=>playReveal(0),1100);},{once:true});
-  if(document.readyState==='complete')setTimeout(()=>playReveal(0),1100);
+  window.addEventListener('load',()=>{setTimeout(()=>{if(animationEnabled)playReveal(0);},1100);},{once:true});
+  if(document.readyState==='complete')setTimeout(()=>{if(animationEnabled)playReveal(0);},1100);
  }
  shell.append(tabbar,panelLocal,panelRemote,panelSpot);local.parentNode.insertBefore(shell,local);panelLocal.appendChild(local);
  window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';});
