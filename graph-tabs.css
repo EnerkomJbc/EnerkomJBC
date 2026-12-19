@@ -1,0 +1,24 @@
+/* ENERKOM – společný přepínač grafových pohledů V82 */
+.shared-graph-switcher{width:100%;margin:20px 0 24px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);overflow:hidden;box-sizing:border-box}
+.shared-graph-tabs{display:flex;align-items:flex-end;gap:5px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
+.shared-graph-tab{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.shared-graph-tab:hover{background:#f7faf7}
+.shared-graph-tab[aria-selected="true"]{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
+.shared-graph-tab:focus-visible{outline:2px solid #5b7f5c;outline-offset:2px}
+.shared-graph-brand{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-weight:800;letter-spacing:-.6px}
+.shared-graph-brand-ecm{color:#283b2e;font-size:17px}
+.shared-graph-brand-ecm em{font-style:normal;color:#fff;background:#5b7f5c;border-radius:3px;padding:3px 5px;font-size:12px;letter-spacing:.1px}
+.shared-graph-brand-edc{color:#fff;background:#176b9b;border-radius:4px;padding:4px 7px;font-size:16px;letter-spacing:.5px;box-shadow:inset 0 -3px rgba(0,0,0,.12)}
+.shared-graph-panel{padding:12px;min-width:0;background:#fff}
+.shared-graph-panel[hidden]{display:none!important}
+.shared-graph-frame{display:block;width:100%;height:820px;border:0;background:#fff}
+.shared-graph-switcher .all-history-graph{margin:0}
+.shared-graph-switcher .hourly-year-graph{margin:0}
+@media(max-width:650px){.shared-graph-switcher{margin:14px 0 18px}.shared-graph-tabs{gap:3px;padding:7px 7px 0}.shared-graph-tab{gap:6px;min-height:44px;padding:8px 9px;font-size:12px;white-space:normal;flex:1;justify-content:center;text-align:left}.shared-graph-brand-ecm{font-size:14px}.shared-graph-brand-ecm em{font-size:10px}.shared-graph-brand-edc{font-size:13px}.shared-graph-panel{padding:7px}.shared-graph-frame{height:760px}}
+html.graph-embed,html.graph-embed body{margin:0!important;padding:0!important;background:#fff!important}
+html.graph-embed body{overflow-x:hidden}
+html.graph-embed .container{max-width:none!important;padding:0!important;margin:0!important}
+html.graph-embed .alokace-main,html.graph-embed .alokace-panel{max-width:none!important;margin:0!important;padding:0!important}
+html.graph-embed #all-history-graph-section,html.graph-embed #hourlyYearGraph{width:100%!important;max-width:none!important;box-sizing:border-box}
+html.graph-embed #all-history-graph-section{margin:0!important}
+html.graph-embed #hourlyYearGraph{margin:0!important}
