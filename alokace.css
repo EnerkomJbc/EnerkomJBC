@@ -449,11 +449,19 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   white-space:normal!important;
 }
 
-/* V82 – obě úrovně záhlaví vnořeného návrhu mají jednotných 11 px */
+/* V82 – kompaktní záhlaví vnořeného pracovního návrhu pod názvem FVE */
+#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead tr{
+  height:16px!important;
+}
 #proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead th{
-  padding:1px 3px!important;
+  box-sizing:border-box!important;
+  height:16px!important;
+  min-height:16px!important;
+  max-height:16px!important;
+  padding:0 3px!important;
   font-size:11px!important;
   line-height:1!important;
+  vertical-align:middle!important;
 }
 /* V67 – natvrdo poloviční výška odběrného řádku.
    Rozměry inputů a písma se nemění. Obsah přesahuje do prostoru pod řádkem. */
