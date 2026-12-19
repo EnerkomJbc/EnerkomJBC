@@ -3,7 +3,7 @@
 'use strict';
 const qs=new URLSearchParams(location.search);
 const embed=qs.get('graphView');
-const isAllocation=/\/alokace\.html$/i.test(location.pathname);
+const isAllocation=/\\/alokace\\.html$/i.test(location.pathname);
 const localType=isAllocation?'hourly':'monthly';
 const selectors={monthly:'#all-history-graph-section',hourly:'#hourlyYearGraph'};
 function isolateGraph(){
@@ -12,104 +12,98 @@ function isolateGraph(){
  document.documentElement.classList.add('graph-embed');
  root.classList.add('graph-embed-root');
  let node=root.parentElement;
- while(node&&node!==document.body){
-  node.classList.add('graph-embed-keep');
-  node=node.parentElement;
- }
- root.style.width='100%';
- root.style.maxWidth='none';
- const send=()=>{
-  const height=Math.ceil(Math.max(root.scrollHeight,root.getBoundingClientRect().height,document.documentElement.scrollHeight,document.body.scrollHeight)+24);
-  if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);
- };
- window.addEventListener('load',send);
- window.addEventListener('resize',send);
+ while(node&&node!==document.body){node.classList.add('graph-embed-keep');node=node.parentElement;}
+ root.style.width='100%';root.style.maxWidth='none';
+ const send=()=>{const height=Math.ceil(Math.max(root.scrollHeight,root.getBoundingClientRect().height,document.documentElement.scrollHeight,document.body.scrollHeight)+24);if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);};
+ window.addEventListener('load',send);window.addEventListener('resize',send);
  if('ResizeObserver'in window){const ro=new ResizeObserver(send);ro.observe(root);}
  new MutationObserver(send).observe(root,{childList:true,subtree:true,attributes:true});
- requestAnimationFrame(()=>requestAnimationFrame(send));
- setTimeout(send,700);
+ requestAnimationFrame(()=>requestAnimationFrame(send));setTimeout(send,700);
 }
 function initSwitcher(){
  if(embed==='monthly'||embed==='hourly'){isolateGraph();return;}
- const local=document.querySelector(selectors[localType]);
- if(!local)return;
- const shell=document.createElement('section');
- shell.className='shared-graph-switcher';
- shell.setAttribute('aria-label','Přepínání grafů');
- const tabs=document.createElement('div');
- tabs.className='shared-graph-tabs';
- tabs.setAttribute('role','tablist');
- tabs.setAttribute('aria-label','Datový pohled grafu');
- const panelLocal=document.createElement('div');
- panelLocal.className='shared-graph-panel';
- panelLocal.id='sharedGraphPanelLocal';
- panelLocal.setAttribute('role','tabpanel');
- const panelRemote=document.createElement('div');
- panelRemote.className='shared-graph-panel';
- panelRemote.id='sharedGraphPanelRemote';
- panelRemote.setAttribute('role','tabpanel');
- panelRemote.hidden=true;
+ const local=document.querySelector(selectors[localType]);if(!local)return;
+ const shell=document.createElement('section');shell.className='shared-graph-switcher';shell.setAttribute('aria-label','Přepínání grafů');
+ const tabs=document.createElement('div');tabs.className='shared-graph-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Datový pohled grafu');
+ const panelLocal=document.createElement('div');panelLocal.className='shared-graph-panel';panelLocal.id='sharedGraphPanelLocal';panelLocal.setAttribute('role','tabpanel');
+ const panelRemote=document.createElement('div');panelRemote.className='shared-graph-panel';panelRemote.id='sharedGraphPanelRemote';panelRemote.setAttribute('role','tabpanel');panelRemote.hidden=true;
+ const panelSpot=document.createElement('div');panelSpot.className='shared-graph-panel shared-spot-panel';panelSpot.id='sharedGraphPanelSpot';panelSpot.setAttribute('role','tabpanel');panelSpot.hidden=true;
  const remoteType=localType==='monthly'?'hourly':'monthly';
  const remoteUrl=remoteType==='hourly'?'hourly-graph.html?v=82-module-2':'index.html?graphView=monthly';
- const frame=document.createElement('iframe');
- frame.className='shared-graph-frame';
- frame.title=remoteType==='hourly'?'Hodinová data z EDC':'Měsíční data z ECM marfy';
- frame.loading='lazy';
- frame.referrerPolicy='same-origin';
+ const frame=document.createElement('iframe');frame.className='shared-graph-frame';frame.title=remoteType==='hourly'?'Hodinová data z EDC':'Měsíční data z ECM';frame.loading='lazy';frame.referrerPolicy='same-origin';
  frame.addEventListener('load',()=>{try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}});
  panelRemote.appendChild(frame);
+ const spotIntro=document.createElement('div');spotIntro.className='spot-preview-intro';
+ spotIntro.innerHTML='<div class="spot-preview-copy"><h2>Spotové ceny elektřiny</h2><p>Spotové ceny jsou plně zaimplementované do hodinového grafu v záložce <strong>Hodinová data z EDC</strong>. V grafu je lze zapnout tlačítkem <strong>✓ SPOT</strong> v legendě.</p><p>V nastavení grafu lze zapnout nebo vypnout <strong>DPH</strong> a nastavit obchodní <strong>paušál v Kč/MWh</strong>. Tyto volby se promítnou do zobrazené ceny SPOT. Ukázkový graf níže zobrazuje archivní denní průměry přímo z hodinového skladu ENERKOM, bez DPH a bez paušálu.</p></div><div class="spot-preview-toggle-wrap"><div class="spot-preview-toggle-label">Ukázka tlačítka v hodinovém grafu</div><button type="button" class="spot-preview-toggle spot-preview-ready" id="spotPreviewToggle" aria-pressed="true"><span class="spot-preview-check" aria-hidden="true">✓</span> SPOT</button><div class="spot-preview-status" id="spotPreviewToggleStatus">Zelená fajfka – ceny jsou načtené a SPOT je aktivní.</div></div>';
+ const chartCard=document.createElement('section');chartCard.className='spot-preview-chart-card';
+ chartCard.innerHTML='<div class="spot-preview-chart-head"><div><h3>SPOT ceny – posledních 30 dní</h3><p id="spotPreviewRange">Načítám období…</p></div><span class="spot-preview-unit">Kč/MWh</span></div><div id="spotPreviewChart" class="spot-preview-chart" role="img" aria-label="Graf denních průměrů spotových cen za posledních 30 dní"><div class="spot-preview-loading">Načítám ceny z hodinového skladu ENERKOM…</div></div><div class="spot-preview-source">Zdroj: vlastní archiv ENERKOM · hodinové a denní hodnoty uložené v DATA_WEB/HOURLY. Zobrazená křivka je denní průměr.</div>';
+ const stateLegend=document.createElement('div');stateLegend.className='spot-preview-state-legend';
+ stateLegend.innerHTML='<span><i class="spot-state-dot off">✓</i> Šedá – vypnuto</span><span><i class="spot-state-dot loading">✓</i> Žlutá – načítání</span><span><i class="spot-state-dot ready">✓</i> Zelená – načteno, aktivní</span><span><i class="spot-state-dot error">✓</i> Červená – chyba načtení</span>';
+ panelSpot.append(spotIntro,chartCard,stateLegend);
+ let spotLoaded=false,spotLoading=false;
+ async function loadSpotPreview(){
+  if(spotLoaded||spotLoading)return;spotLoading=true;
+  const host=panelSpot.querySelector('#spotPreviewChart'),range=panelSpot.querySelector('#spotPreviewRange');
+  try{
+   const end=new Date();end.setHours(0,0,0,0);const start=new Date(end);start.setDate(start.getDate()-29);
+   const months=new Set();for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))months.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
+   const dayValues=new Map();
+   const results=await Promise.all([...months].map(async ym=>{
+    const [year]=ym.split('-');const url=new URL('DATA_WEB/HOURLY/'+year+'/spot_'+ym+'.csv',document.baseURI);
+    const response=await fetch(url.href,{cache:'no-store'});if(!response.ok)throw Error('Archiv '+ym+' není dostupný (HTTP '+response.status+').');
+    const csv=(await response.text()).replace(/^\\uFEFF/,'');const lines=csv.trim().split(/\\r?\\n/);
+    if((lines[0]||'').replace(/\\r/g,'').trim()!=='"datetime","price_1h","price_1d"')throw Error('Neplatný formát souboru '+ym+'.');
+    for(let i=1;i<lines.length;i++){const cols=lines[i].replace(/\\r/g,'').replace(/^"|"$ /g,'').split('","');if(cols.length!==3)continue;const date=cols[0].slice(0,10),value=Number(cols[2]);if(cols[2]!==''&&Number.isFinite(value))dayValues.set(date,value*1000);}
+   }));
+   const points=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(dayValues.has(key))points.push({date:new Date(d),value:dayValues.get(key)});}
+   if(!points.length)throw Error('V hodinovém skladu nejsou pro posledních 30 dní dostupné denní ceny.');
+   range.textContent=start.toLocaleDateString('cs-CZ')+' – '+end.toLocaleDateString('cs-CZ')+' · '+points.length+' denních hodnot';
+   renderSpotPreview(host,points);spotLoaded=true;
+  }catch(e){host.innerHTML='<div class="spot-preview-error">Graf se nepodařilo načíst z hodinového skladu: '+escapeHtml(String(e&&e.message||e))+'</div>';range.textContent='Archivní data se nepodařilo načíst.';}
+  finally{spotLoading=false;}
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function renderSpotPreview(host,points){
+  const W=1100,H=390,L=78,R=24,T=22,B=62,pw=W-L-R,ph=H-T-B;
+  const values=points.map(p=>p.value),min=Math.min(0,...values),max=Math.max(...values),pad=Math.max(100,(max-min)*.12),lo=min-pad,hi=max+pad;
+  const x=i=>L+(points.length===1?pw/2:i*pw/(points.length-1)),y=v=>T+(hi-v)*ph/(hi-lo);
+  const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=hi-(hi-lo)*i/(ticks-1),yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e4e9e4"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#66736a" font-size="12">'+Math.round(v).toLocaleString('cs-CZ')+'</text>';}).join('');
+  const path=points.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p.value).toFixed(1)).join(' ');
+  const area=path+' L '+x(points.length-1)+' '+y(lo)+' L '+x(0)+' '+y(lo)+' Z';
+  const step=Math.max(1,Math.ceil(points.length/7));
+  const labels=points.map((p,i)=>i%step===0||i===points.length-1?'<text x="'+x(i)+'" y="'+(H-25)+'" text-anchor="middle" fill="#66736a" font-size="12">'+p.date.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric'})+'</text>':'').join('');
+  const dots=points.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p.value)+'" r="3.5" fill="#7651a8"><title>'+p.date.toLocaleDateString('cs-CZ')+' · '+Math.round(p.value).toLocaleString('cs-CZ')+' Kč/MWh</title></circle>').join('');
+  host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Denní průměr spotových cen v Kč za MWh">'+grid+'<path d="'+area+'" fill="#7651a8" opacity=".10"/><path d="'+path+'" fill="none" stroke="#7651a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
+ }
  const definitions=[
   {type:'monthly',label:'Měsíční data z',brand:'ecm',panel:localType==='monthly'?'local':'remote'},
-  {type:'hourly',label:'Hodinová data z',brand:'edc',panel:localType==='hourly'?'local':'remote'}
+  {type:'hourly',label:'Hodinová data z',brand:'edc',panel:localType==='hourly'?'local':'remote'},
+  {type:'spot',label:'SPOT ceny',brand:'ote',panel:'spot'}
  ];
  const buttons={};
  definitions.forEach(def=>{
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='shared-graph-tab';
-  button.id='sharedGraphTab-'+def.type;
-  button.setAttribute('role','tab');
-  button.setAttribute('aria-controls',def.panel==='local'?panelLocal.id:panelRemote.id);
-  button.setAttribute('aria-selected',String(def.type===localType));
-  button.tabIndex=def.type===localType?0:-1;
+  const button=document.createElement('button');button.type='button';button.className='shared-graph-tab';button.id='sharedGraphTab-'+def.type;button.setAttribute('role','tab');button.setAttribute('aria-controls',def.panel==='local'?panelLocal.id:def.panel==='spot'?panelSpot.id:panelRemote.id);
+  button.setAttribute('aria-selected',String(def.type===localType));button.tabIndex=def.type===localType?0:-1;
   const label=document.createElement('span');label.textContent=def.label;
-  const brand=document.createElement('span');brand.className='shared-graph-brand '+(def.brand==='ecm'?'shared-graph-brand-ecm':'shared-graph-brand-edc');
-  const logo=document.createElement('img');
-  logo.className='shared-graph-brand-logo';
-  logo.alt=def.brand==='ecm'?'ECM System Solutions':'EDC – Elektroenergetické datové centrum';
-  logo.src=def.brand==='ecm'
-   ?'https://www.ecmsystem.cz/assets/front/images/logos/ecm_logo.svg'
-   :'edc-logo.svg?v=82-vector-logo-2';
-  brand.appendChild(logo);
-  button.append(label,brand);
+  const brand=document.createElement('span');brand.className='shared-graph-brand shared-graph-brand-'+def.brand;
+  const logo=document.createElement('img');logo.className='shared-graph-brand-logo';logo.alt=def.brand==='ecm'?'ECM System Solutions':def.brand==='edc'?'EDC – Elektroenergetické datové centrum':'OTE – Operátor trhu s elektřinou';
+  logo.src=def.brand==='ecm'?'https://www.ecmsystem.cz/assets/front/images/logos/ecm_logo.svg':def.brand==='edc'?'edc-logo.svg?v=82-vector-logo-3':'https://www.ote-cr.cz/++resource++plone-logo.svg';
+  brand.appendChild(logo);button.append(label,brand);
   button.addEventListener('click',()=>select(def.type));
-  button.addEventListener('keydown',event=>{
-   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();select(def.type==='monthly'?'hourly':'monthly');buttons[def.type==='monthly'?'hourly':'monthly'].focus();}
-  });
-  buttons[def.type]=button;
-  tabs.appendChild(button);
+  button.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const order=['monthly','hourly','spot'],next=order[(order.indexOf(def.type)+(event.key==='ArrowRight'?1:2))%3];select(next);buttons[next].focus();}});
+  buttons[def.type]=button;tabs.appendChild(button);
  });
  function select(type){
-  const localActive=type===localType;
-  buttons.monthly.setAttribute('aria-selected',String(type==='monthly'));
-  buttons.hourly.setAttribute('aria-selected',String(type==='hourly'));
-  buttons.monthly.tabIndex=type==='monthly'?0:-1;
-  buttons.hourly.tabIndex=type==='hourly'?0:-1;
-  panelLocal.hidden=!localActive;
-  panelRemote.hidden=localActive;
-  if(!localActive&&!frame.src)frame.src=remoteUrl;
-  if(localActive){window.dispatchEvent(new Event('resize'));}
-  else{try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}}
+  const localActive=type===localType,spotActive=type==='spot';
+  for(const name of ['monthly','hourly','spot']){buttons[name].setAttribute('aria-selected',String(name===type));buttons[name].tabIndex=name===type?0:-1;}
+  panelLocal.hidden=!localActive;panelRemote.hidden=localActive||spotActive;panelSpot.hidden=!spotActive;
+  if(!localActive&&!spotActive&&!frame.src)frame.src=remoteUrl;
+  if(localActive)window.dispatchEvent(new Event('resize'));
+  else if(!spotActive){try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}}
+  if(spotActive){loadSpotPreview();const demo=panelSpot.querySelector('#spotPreviewToggle');if(demo&&!demo.dataset.bound){demo.dataset.bound='1';demo.addEventListener('click',()=>{const active=demo.getAttribute('aria-pressed')!=='true';demo.setAttribute('aria-pressed',String(active));demo.classList.toggle('spot-preview-ready',active);demo.classList.toggle('spot-preview-off',!active);panelSpot.querySelector('#spotPreviewToggleStatus').textContent=active?'Zelená fajfka – ceny jsou načtené a SPOT je aktivní.':'Šedá fajfka – SPOT je vypnutý.';});}}
  }
- shell.append(tabs,panelLocal,panelRemote);
- local.parentNode.insertBefore(shell,local);
- panelLocal.appendChild(local);
- window.addEventListener('message',event=>{
-  if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;
-  if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;
-  frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';
- });
+ shell.append(tabs,panelLocal,panelRemote,panelSpot);local.parentNode.insertBefore(shell,local);panelLocal.appendChild(local);
+ window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSwitcher,{once:true});
-else initSwitcher();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSwitcher,{once:true});else initSwitcher();
 })();

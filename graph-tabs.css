@@ -26,4 +26,38 @@ html.graph-embed #hourlyYearGraph{margin:0!important}
 /* Izolace vloženého grafu: skrývá i později vytvořené sourozenecké prvky stránky. */
 html.graph-embed body > :not(.graph-embed-keep):not(.graph-embed-root),
 html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-root){display:none!important}
-\n/* Značky v názvech obou datových záložek */\n.shared-graph-brand{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0}\n.shared-graph-brand-logo{display:block;width:auto;height:30px;max-width:118px;object-fit:contain}\n.shared-graph-brand-ecm,.shared-graph-brand-edc{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}\n@media(max-width:650px){.shared-graph-brand-logo{height:25px;max-width:92px}}\n
+
+
+/* Loga dodavatelů a provozovatele trhu v záložkách */
+.shared-graph-brand{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.shared-graph-brand-logo{display:block;width:auto;height:30px;max-width:118px;object-fit:contain}
+.shared-graph-brand-ecm,.shared-graph-brand-edc,.shared-graph-brand-ote{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+.shared-graph-brand-ote .shared-graph-brand-logo{max-width:72px}
+.spot-preview-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:20px 22px;background:#f7faf7;border:1px solid #dce6dc;border-radius:9px}
+.spot-preview-copy{min-width:0;max-width:850px}
+.spot-preview-copy h2{margin:0 0 10px;color:#294b31;font-size:21px}
+.spot-preview-copy p{margin:7px 0;color:#435247;font-size:14px;line-height:1.55}
+.spot-preview-toggle-wrap{flex:0 0 190px;padding:12px;background:#fff;border:1px solid #dce6dc;border-radius:8px;text-align:center}
+.spot-preview-toggle-label{font-size:12px;color:#66736a;font-weight:600;margin-bottom:9px}
+.spot-preview-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dcd5;border-radius:999px;background:#f3f5f3;color:#303a32;padding:8px 17px;font:700 14px inherit;cursor:pointer}
+.spot-preview-check{font-size:16px;font-weight:900;color:#555}
+.spot-preview-toggle.spot-preview-ready .spot-preview-check{color:#35a957}
+.spot-preview-toggle.spot-preview-off .spot-preview-check{color:#555}
+.spot-preview-status{margin-top:8px;color:#66736a;font-size:11px;line-height:1.35}
+.spot-preview-chart-card{margin-top:16px;padding:18px 20px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.spot-preview-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.spot-preview-chart-head h3{margin:0;color:#294b31;font-size:18px}
+.spot-preview-chart-head p{margin:4px 0 0;color:#6b756d;font-size:12px}
+.spot-preview-unit{color:#7651a8;font-size:13px;font-weight:700;white-space:nowrap}
+.spot-preview-chart{width:100%;min-height:250px}
+.spot-preview-chart svg{display:block;width:100%;height:auto;max-height:430px}
+.spot-preview-loading,.spot-preview-error{padding:42px 12px;text-align:center;color:#66736a;font-size:14px}
+.spot-preview-error{color:#b42318}
+.spot-preview-source{margin-top:7px;color:#7a847c;font-size:11px}
+.spot-preview-state-legend{display:flex;flex-wrap:wrap;gap:10px 20px;padding:13px 4px 2px;color:#657168;font-size:12px}
+.spot-preview-state-legend span{display:inline-flex;align-items:center;gap:6px}
+.spot-state-dot{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#555}
+.spot-state-dot.loading{background:#e3b323;color:#332800}
+.spot-state-dot.ready{background:#35a957}
+.spot-state-dot.error{background:#d94841}
+@media(max-width:700px){.shared-graph-brand-logo{height:25px;max-width:92px}.shared-graph-brand-ote .shared-graph-brand-logo{max-width:60px}.spot-preview-intro{display:block;padding:15px}.spot-preview-toggle-wrap{margin-top:14px;max-width:240px}.spot-preview-chart-card{padding:13px 10px}.spot-preview-chart-head h3{font-size:16px}.spot-preview-state-legend{gap:8px 12px}}
