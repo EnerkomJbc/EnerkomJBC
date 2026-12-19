@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 78" role="img" aria-labelledby="title desc">
+<title id="title">OTE – Operátor trhu s elektřinou</title>
+<desc id="desc">Modrý nápis OTE s tyrkysovou křivkou znázorňující amplitudu.</desc>
+<g fill="#004C97"><text x="2" y="65" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800" letter-spacing="-5">OTE</text></g>
+<path d="M168 43 H190 L201 27 L214 61 L228 8 L243 66 L256 35 L267 43 H305" fill="none" stroke="#00A9CE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
