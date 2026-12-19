@@ -215,6 +215,7 @@ function initSwitcher(){
   preview.appendChild(animationToggle);
   const stopOnUserAction=event=>{
    if(event.type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))return;
+   if(event.type==='keydown'&&event.target.closest('.graph-reveal-preview'))return;
    if(event.type==='pointerdown'&&event.target.closest('.graph-reveal-preview'))return;
    if(event.type==='click'&&event.target.closest('.graph-reveal-preview'))return;
    cancelReveal();
