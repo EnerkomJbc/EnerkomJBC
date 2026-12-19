@@ -771,13 +771,28 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
  .hourly-range-controls .hourly-custom-range input{width:108px}
 }
 
-/* V82 – ovládání celé obrazovky grafu */
+/* V82 – graf ve fullscreen využije celou dostupnou výšku viewportu */
 .hourly-chart-icon.hourly-fullscreen-toggle{margin-right:1px}
 .hourly-year-graph:fullscreen{
- width:100vw;height:100vh;max-height:100vh;overflow:auto;
- box-sizing:border-box;padding:18px;background:#fff;
+ display:flex;flex-direction:column;gap:8px;
+ width:100vw;height:100vh;min-height:0;max-height:100vh;overflow:hidden;
+ box-sizing:border-box;padding:14px 18px;background:#fff;
 }
-.hourly-year-graph:fullscreen .hourly-year-chart svg{height:min(68vh,720px)}
+.hourly-year-graph:fullscreen .hourly-year-head,
+.hourly-year-graph:fullscreen .hourly-metric-toolbar,
+.hourly-year-graph:fullscreen .hourly-data-controls-row{flex:0 0 auto}
+.hourly-year-graph:fullscreen .hourly-year-chart{
+ flex:1 1 auto;min-height:0;height:auto;overflow:hidden;
+}
+.hourly-year-graph:fullscreen .hourly-chart-stack,
+.hourly-year-graph:fullscreen .hourly-chart-stack>div{height:100%;min-height:0}
+.hourly-year-graph:fullscreen .hourly-year-chart svg{
+ width:100%;height:100%!important;min-height:0;max-height:none;
+}
+.hourly-year-graph:fullscreen .hourly-period-table-wrap{
+ flex:0 1 auto;max-height:18vh;overflow:auto;
+}
+.hourly-year-graph:fullscreen .hourly-year-status{flex:0 0 auto}
 .hourly-year-graph:fullscreen .hourly-year-head{position:relative}
 .hourly-chart-icon.hourly-fullscreen-toggle.active{background:#dcebdd;border-color:#789d7b;color:#23452a;opacity:1}
 .hourly-period-nav:disabled{opacity:.32!important;cursor:not-allowed!important;pointer-events:none}
