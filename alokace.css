@@ -702,21 +702,72 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 @media(max-width:760px){.is-alokace .header-home-btn{width:36px;height:36px}}
 .alokace-detail-row[hidden]{display:none!important}
 
-/* V82 – oddělená agregace a výběr časové osy */
-.hourly-range-controls{display:flex;align-items:flex-end;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0 12px;padding:12px 16px;background:#edf5ed;border:1px solid #c8dbc8;border-radius:9px}
-.hourly-range-control{display:flex;flex-direction:column;gap:5px;min-width:170px}
-.hourly-range-control label,.hourly-custom-range label{font-size:12px;font-weight:800;color:#315d37}
-.hourly-range-control select,.hourly-custom-range input{box-sizing:border-box;min-height:36px;padding:7px 10px;border:1px solid #b8cdb8;border-radius:6px;background:#fff;color:#294d2c;font:600 13px 'Segoe UI',Arial,sans-serif}
-.hourly-custom-range{display:flex;align-items:flex-end;gap:10px}
-.hourly-custom-range label{display:flex;flex-direction:column;gap:5px}
-.hourly-custom-range[hidden]{display:none!important}
-@media(max-width:620px){.hourly-range-controls{align-items:stretch;gap:9px;padding:10px}.hourly-range-control{min-width:100%;}.hourly-custom-range{width:100%;}.hourly-custom-range label{flex:1;min-width:0}.hourly-custom-range input{width:100%}}
-/* V82 – kompaktní plovoucí ovládání mezi obdobím a legendou */
-.hourly-year-graph{position:relative;}
-.hourly-range-controls{position:absolute;z-index:28;top:7px;left:50%;display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:4px 6px;background:rgba(237,245,237,.97);border:1px solid #c8dbc8;border-radius:8px;box-shadow:0 2px 7px rgba(15,23,42,.10);}
-.hourly-range-controls select{min-height:31px;max-width:175px;padding:5px 8px;border:1px solid #b8cdb8;border-radius:5px;background:#fff;color:#294d2c;font:600 12px 'Segoe UI',Arial,sans-serif;cursor:pointer;}
-.hourly-range-controls .hourly-custom-range{display:flex;align-items:center;gap:5px;}
-.hourly-range-controls .hourly-custom-range[hidden]{display:none!important;}
-.hourly-range-controls .hourly-custom-range label{display:flex;align-items:center;gap:4px;color:#315d37;font-size:11px;font-weight:700;white-space:nowrap;}
-.hourly-range-controls .hourly-custom-range input{width:125px;min-height:30px;padding:4px 5px;border:1px solid #b8cdb8;border-radius:5px;background:#fff;color:#294d2c;font:11px 'Segoe UI',Arial,sans-serif;}
-@media(max-width:850px){.hourly-range-controls{top:48px!important;left:12px!important;right:12px;width:auto;max-width:none;transform:none!important;flex-wrap:wrap;}.hourly-range-controls select{flex:1;min-width:120px;max-width:none;}}
+/* V82 – kompaktní a pevné plovoucí ovládání grafu */
+.hourly-year-graph{position:relative}
+.hourly-range-controls{
+ position:absolute;z-index:28;top:7px;left:50%;
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ width:max-content;max-width:calc(100% - 24px);margin:0;padding:4px 6px;
+ box-sizing:border-box;background:rgba(247,250,247,.97);
+ border:1px solid #cbd8cb;border-radius:8px;
+ box-shadow:0 2px 8px rgba(15,23,42,.12);
+}
+.hourly-range-controls select{
+ box-sizing:border-box;min-height:32px;max-width:175px;padding:5px 8px;
+ border:1px solid #cbd8cb;border-radius:6px;background:#fff;
+ color:#355b36;font:600 12px 'Segoe UI',Arial,sans-serif;cursor:pointer;
+}
+.hourly-range-controls .hourly-custom-range{
+ display:flex;align-items:center;gap:5px;margin:0;
+}
+.hourly-range-controls .hourly-custom-range[hidden]{display:none!important}
+.hourly-range-controls .hourly-custom-range input{
+ box-sizing:border-box;width:132px;min-width:0;min-height:32px;padding:4px 6px;
+ border:1px solid #cbd8cb;border-radius:6px;background:#fff;
+ color:#355b36;font:600 12px 'Segoe UI',Arial,sans-serif;
+}
+.hourly-period-panel{
+ display:flex;align-items:center;justify-content:flex-start;gap:8px;
+ flex-wrap:nowrap;min-height:34px;margin:0;padding:4px 7px;
+ box-sizing:border-box;background:rgba(247,250,247,.97);
+ border:1px solid #cbd8cb;border-radius:8px;
+ box-shadow:0 2px 8px rgba(15,23,42,.12);
+}
+.hourly-period-panel .hourly-drill-head{
+ display:flex;align-items:center;justify-content:flex-start;gap:6px;
+ min-width:0;margin:0;
+}
+.hourly-period-panel .hourly-drill-title{
+ color:#355b36;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.hourly-period-panel .hourly-period-range{
+ display:inline-flex;align-items:center;min-height:30px;
+ box-sizing:border-box;margin:0;padding:4px 7px;
+ border:1px solid #d5e4d5;border-radius:6px;background:#fff;
+ color:#355b36;font-size:11px;font-weight:600;white-space:nowrap;
+}
+.hourly-period-panel .hourly-drill-head button{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:30px;box-sizing:border-box;margin:0;padding:4px 8px;
+ border:1px solid #cbd8cb;border-radius:6px;background:#fff;
+ color:#355b36;font:600 12px 'Segoe UI',Arial,sans-serif;white-space:nowrap;
+}
+.hourly-period-panel .hourly-drill-head button[hidden]{display:none!important}
+.hourly-period-panel .hourly-period-nav{font-size:15px}
+.hourly-period-panel .hourly-drill-head button:hover,
+.hourly-range-controls select:hover{background:#f2f7f2;border-color:#91ad93}
+@media(max-width:850px){
+ .hourly-period-panel{gap:4px;padding:3px 5px}
+ .hourly-period-panel .hourly-drill-head{gap:4px}
+ .hourly-period-panel .hourly-drill-title{font-size:11px}
+ .hourly-period-panel .hourly-period-range{font-size:10px;padding:3px 5px}
+ .hourly-period-panel .hourly-drill-head button{min-height:29px;padding:3px 6px;font-size:11px}
+ .hourly-range-controls{gap:4px;padding:3px 4px}
+ .hourly-range-controls select{min-height:30px;max-width:145px;padding:4px 6px;font-size:11px}
+ .hourly-range-controls .hourly-custom-range input{width:112px;min-height:30px;font-size:11px}
+}
+@media(max-width:600px){
+ .hourly-period-panel{max-width:calc(100vw - 24px);overflow:visible}
+ .hourly-range-controls{max-width:calc(100% - 12px)}
+ .hourly-range-controls .hourly-custom-range input{width:108px}
+}

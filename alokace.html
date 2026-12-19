@@ -6,7 +6,7 @@
 <title>ALOKACE – ENERKOM Jablonecko, z.s.</title>
 
 
-<script id="v77-period-overlay-position">
+<script id="v82-fixed-graph-overlays">
 (function(){
  const init=()=>{
   const root=document.getElementById('hourlyYearGraph');
@@ -44,23 +44,6 @@
    const ro=new ResizeObserver(schedule);
    [root,chart,head,plot,controls].filter(Boolean).forEach(el=>ro.observe(el));
   }
-  const dragHead=panel.querySelector('.hourly-drill-head');let drag=null;
-  dragHead?.addEventListener('pointerdown',e=>{
-   if(e.target.closest('button'))return;
-   const pr=panel.getBoundingClientRect();
-   drag={x:e.clientX-pr.left,y:e.clientY-pr.top};
-   panel.classList.add('is-dragging');
-   dragHead.setPointerCapture(e.pointerId);
-  });
-  dragHead?.addEventListener('pointermove',e=>{
-   if(!drag)return;
-   const rr=root.getBoundingClientRect(),maxX=root.clientWidth-panel.offsetWidth,maxY=root.clientHeight-panel.offsetHeight;
-   panel.style.left=Math.max(0,Math.min(maxX,e.clientX-rr.left-drag.x))+'px';
-   panel.style.top=Math.max(0,Math.min(maxY,e.clientY-rr.top-drag.y))+'px';
-  });
-  const stop=()=>{drag=null;panel.classList.remove('is-dragging')};
-  dragHead?.addEventListener('pointerup',stop);
-  dragHead?.addEventListener('pointercancel',stop);
   const help=document.getElementById('hourlyGraphHelp');
   if(help)help.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.1-2 1.4-2 3"/><path d="M12 17.2h.01"/></svg>';
   const table=document.getElementById('hourlyPeriodTableToggle');
@@ -73,7 +56,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-shared-cleanup-2">
-<link rel="stylesheet" href="alokace.css?v=82-graph-aggregation-2">
+<link rel="stylesheet" href="alokace.css?v=82-graph-aggregation-3">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -199,7 +182,7 @@
  <select id="hourlyTimelinePreset" aria-label="Časové období">
   <option value="today">Dnes</option><option value="yesterday">Včera</option><option value="last7">Posledních 7 dní</option><option value="thisMonth">Tento měsíc</option><option value="lastMonth">Minulý měsíc</option><option value="thisYear" selected>Tento rok</option><option value="lastYear">Minulý rok</option><option value="custom">Vlastní</option>
  </select>
- <div class="hourly-custom-range" id="hourlyCustomRange" hidden><label>Od <input type="date" id="hourlyTimelineFrom"></label><label>Do <input type="date" id="hourlyTimelineTo"></label></div>
+ <div class="hourly-custom-range" id="hourlyCustomRange" hidden><input type="date" id="hourlyTimelineFrom" aria-label="Datum od"><input type="date" id="hourlyTimelineTo" aria-label="Datum do"></div>
 </div>
 <div class="hourly-plot-area">
 <div class="hourly-period-panel"><div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle" class="hourly-drill-title">Roční přehled</strong><div class="hourly-period-range" id="hourlyPeriodRange" aria-live="polite"></div><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div></div>
