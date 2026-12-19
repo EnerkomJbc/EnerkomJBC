@@ -133,21 +133,21 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .allocation-calc-table tbody td:nth-child(6){text-align:center!important}
 
 /* Verze 61 – editovatelná priorita pro návrh a užší pole kWh */
-.allocation-calc-table col.col-place{width:17%!important}
-.allocation-calc-table col.col-priority{width:4%!important}
-.allocation-calc-table col.col-set{width:5%!important}
-.allocation-calc-table col.col-actual{width:5%!important}
+.allocation-calc-table col.col-place{width:19%!important}
+.allocation-calc-table col.col-priority{width:5%!important}
+.allocation-calc-table col.col-set{width:6%!important}
+.allocation-calc-table col.col-actual{width:6%!important}
 .allocation-calc-table col.col-shared{width:7%!important}
 .allocation-calc-table col.col-consumption{width:8%!important}
 .allocation-calc-table col.col-priority-edit{width:6%!important}
 .allocation-calc-table col.col-adjusted{width:16%!important}
 .allocation-calc-table col.col-approx{width:7%!important}
-.allocation-calc-table col.col-final-kwh{width:15%!important}
+.allocation-calc-table col.col-final-kwh{width:10%!important}
 .allocation-calc-table col.col-final-pct{width:10%!important}
 .allocation-calc-table .allocation-priority-cell{text-align:center!important;padding:4px 3px!important}
 .allocation-calc-table .allocation-priority-override{width:64px!important;max-width:64px!important;min-width:64px!important;margin:0 auto!important;text-align:center!important;padding:4px 5px!important}
-.allocation-calc-table [data-final-kwh]{width:88px!important;max-width:88px!important;margin:0 auto!important}
-@media(max-width:1100px){.allocation-calc-table .allocation-priority-override{width:58px!important;max-width:58px!important;min-width:58px!important}.allocation-calc-table [data-final-kwh]{width:76px!important;max-width:76px!important}}
+.allocation-calc-table [data-final-kwh]{width:100%!important;max-width:72px!important;margin:0 auto!important}
+@media(max-width:1100px){.allocation-calc-table .allocation-priority-override{width:58px!important;max-width:58px!important;min-width:58px!important}.allocation-calc-table [data-final-kwh]{max-width:64px!important}}
 
 /* Priorita: jeden společný oddíl se dvěma sousedními poli */
 .allocation-calc-table thead tr:first-child th:nth-child(3){text-align:center!important}
