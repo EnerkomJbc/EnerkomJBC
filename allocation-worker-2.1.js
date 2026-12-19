@@ -132,8 +132,8 @@ function simulate(model,profile,pct,collect,windowed=false){
  const consumers=model.consumers.length,consumerOffsets=model.consumerOffsets,consumerLinks=model.consumerLinks,linkSource=model.linkSource;
  let total=0;
  for(let t=0;t<profile.rows;t++){
-  for(let s=0;s<S;s++)rp[s]=profile.P[t*S+s];
-  for(let i=0;i<L;i++)rc[i]=profile.C[t*L+i];
+  rp.set(profile.P.subarray(t*S,(t+1)*S));
+  rc.set(profile.C.subarray(t*L,(t+1)*L));
   for(let round=0;round<5;round++){
    used.fill(0);let shared=0;
    for(let c=0;c<consumers;c++){
