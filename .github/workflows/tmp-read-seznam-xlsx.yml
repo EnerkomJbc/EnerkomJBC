@@ -1,0 +1,16 @@
+name: Temporary XLSX reader
+on:
+  push:
+    branches:
+      - tmp/read-seznam-xlsx
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seznam-xlsx
+          path: GPT-data/seznam.cz.xlsx
+          if-no-files-found: error
+          retention-days: 1
