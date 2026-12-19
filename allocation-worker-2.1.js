@@ -97,9 +97,9 @@ function validSourceAllocation(ids,pct){
 function roundFinalPercents(model,continuous){
  const out=continuous.slice();
  for(const ids of model.bySource){
-  const minima=ids.filter(i=>continuous[i]<=MIN_LINK_PERCENT+1e-6);
+  const minima=ids.filter(i=>continuous[i]<=MIN_LINK_PERCENT+1e-6),minimaSet=new Set(minima);
   minima.forEach(i=>out[i]=MIN_LINK_PERCENT);
-  const others=ids.filter(i=>!minima.includes(i));
+  const others=ids.filter(i=>!minimaSet.has(i));
   const exactOther=others.reduce((a,i)=>a+continuous[i],0);
   const maxOther=100-2*minima.length;
   const targetOther=Math.min(Math.round(exactOther),maxOther);
