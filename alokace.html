@@ -12,6 +12,7 @@
   const root=document.getElementById('hourlyYearGraph');
   if(!root)return;
   const panel=root.querySelector('.hourly-period-panel');
+  const controls=root.querySelector('#hourlyRangeControls');
   const chart=root.querySelector('.hourly-year-chart');
   const head=root.querySelector('.hourly-year-head');
   const plot=root.querySelector('.hourly-plot-area');
@@ -19,8 +20,18 @@
   const place=()=>{
    const rr=root.getBoundingClientRect(),cr=chart.getBoundingClientRect();
    const left=window.matchMedia('(max-width:600px)').matches?58:82;
-   panel.style.setProperty('top',Math.max(0,cr.top-rr.top+5)+'px','important');
+   const top=Math.max(0,cr.top-rr.top+5);
+   panel.style.setProperty('top',top+'px','important');
    panel.style.setProperty('left',Math.max(0,cr.left-rr.left+left)+'px','important');
+   if(controls){
+    const legend=root.querySelector('.hourly-floating-legend');
+    const panelRight=left+panel.offsetWidth+12;
+    const legendLeft=legend?legend.getBoundingClientRect().left-rr.left-12:root.clientWidth-300;
+    const available=Math.max(0,legendLeft-panelRight);
+    controls.style.setProperty('top',top+'px','important');
+    controls.style.setProperty('left',(panelRight+available/2)+'px','important');
+    controls.style.setProperty('transform','translateX(-50%)','important');
+   }
   };
   const schedule=()=>requestAnimationFrame(place);
   schedule();
@@ -31,7 +42,7 @@
   observer.observe(chart,{childList:true,subtree:true});
   if('ResizeObserver' in window){
    const ro=new ResizeObserver(schedule);
-   [root,chart,head,plot].filter(Boolean).forEach(el=>ro.observe(el));
+   [root,chart,head,plot,controls].filter(Boolean).forEach(el=>ro.observe(el));
   }
   const dragHead=panel.querySelector('.hourly-drill-head');let drag=null;
   dragHead?.addEventListener('pointerdown',e=>{
@@ -183,11 +194,11 @@
    <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">±</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5" aria-label="Rozšíření solárního okna v hodinách"><span>h</span></div>
   </div>
 </div>
-<div class="hourly-range-controls" role="group" aria-label="Agregace dat a časová osa">
- <div class="hourly-range-control"><label for="hourlyAggregation">Součty za</label><select id="hourlyAggregation" class="hourly-aggregation-select" aria-label="Agregace dat"><option value="month">Měsíc</option><option value="day">Den</option><option value="hour">Hodinu</option></select></div>
- <div class="hourly-range-control hourly-timeline-control"><label for="hourlyTimelinePreset">Časová osa</label><select id="hourlyTimelinePreset" aria-label="Výběr časového období">
+<div class="hourly-range-controls" id="hourlyRangeControls" role="group" aria-label="Agregace a časové období">
+ <select id="hourlyAggregation" class="hourly-aggregation-select" aria-label="Agregace"><option value="month">Měsíc</option><option value="day">Den</option><option value="hour">Hodina</option></select>
+ <select id="hourlyTimelinePreset" aria-label="Časové období">
   <option value="today">Dnes</option><option value="yesterday">Včera</option><option value="last7">Posledních 7 dní</option><option value="thisMonth">Tento měsíc</option><option value="lastMonth">Minulý měsíc</option><option value="thisYear" selected>Tento rok</option><option value="lastYear">Minulý rok</option><option value="custom">Vlastní</option>
- </select></div>
+ </select>
  <div class="hourly-custom-range" id="hourlyCustomRange" hidden><label>Od <input type="date" id="hourlyTimelineFrom"></label><label>Do <input type="date" id="hourlyTimelineTo"></label></div>
 </div>
 <div class="hourly-plot-area">
@@ -1077,6 +1088,32 @@ function hourlyTimelineBounds(){
  }
  return {from:from&&fmt(from),to:to&&fmt(to)};
 }
+function hourlyFormatDateKey(key){
+ if(!key)return '';
+ const [y,m,d]=key.split('-');return Number(d)+'.'+Number(m)+'.'+y;
+}
+function hourlyTimelineShift(direction){
+ const bounds=hourlyTimelineBounds();
+ if(!bounds.from||!bounds.to)return;
+ const from=new Date(bounds.from+'T00:00:00'),to=new Date(bounds.to+'T00:00:00');
+ const preset=hourlyTimeline.preset;
+ if(preset==='today'||preset==='yesterday'||preset==='last7'){
+  const days=preset==='last7'?7:1;from.setDate(from.getDate()+direction*days);to.setDate(to.getDate()+direction*days);
+ }else if(preset==='thisMonth'||preset==='lastMonth'){
+  from.setMonth(from.getMonth()+direction);to.setMonth(to.getMonth()+direction);
+ }else if(preset==='thisYear'||preset==='lastYear'){
+  from.setFullYear(from.getFullYear()+direction);to.setFullYear(to.getFullYear()+direction);
+ }else{
+  const days=Math.max(1,Math.round((to-from)/86400000)+1);from.setDate(from.getDate()+direction*days);to.setDate(to.getDate()+direction*days);
+ }
+ const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ hourlyTimeline.preset='custom';hourlyTimeline.from=fmt(from);hourlyTimeline.to=fmt(to);
+ const presetSelect=$('hourlyTimelinePreset');if(presetSelect)presetSelect.value='custom';
+ const custom=$('hourlyCustomRange');if(custom)custom.hidden=false;
+ if($('hourlyTimelineFrom'))$('hourlyTimelineFrom').value=hourlyTimeline.from;
+ if($('hourlyTimelineTo'))$('hourlyTimelineTo').value=hourlyTimeline.to;
+ renderHourlyYearGraph();
+}
 function hourlyApplyTimeline(){
  const bounds=hourlyTimelineBounds();
  hourlyRows=hourlyBaseRows.filter(row=>{
@@ -1162,7 +1199,14 @@ function renderHourlyYearGraph(){
    '<div class="hourly-lines-layer" style="position:absolute;inset:0;display:'+(hourlyLineVisible?'block':'none')+';pointer-events:none">'+lineSvg+'</div></div>';
   renderHourlyFloatingLegend();
   renderHourlyPeriodTable(bins);
-  const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
+  const rangeLabel=$('hourlyPeriodRange');
+ if(rangeLabel){
+  rangeLabel.textContent=hourlyFormatDateKey(bounds.from)+' – '+hourlyFormatDateKey(bounds.to);
+  rangeLabel.className='hourly-period-range'+(hourlyRows.length?' complete':' partial');
+ }
+ const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
+ if(prev){prev.hidden=false;prev.disabled=false;prev.setAttribute('aria-label','Posunout časovou osu zpět');}
+ if(next){next.hidden=false;next.disabled=false;next.setAttribute('aria-label','Posunout časovou osu dopředu');}
  if(hourlyDrill.level==='month'){
   title.textContent='Roční přehled';
   // Rozsah a úplnost se vykreslují ve společném panelu nad grafem, nikoli uvnitř plochy grafu.
@@ -1329,8 +1373,8 @@ function initHourlyYearGraph(){
   }
   renderHourlyYearGraph();
  }));
- $('hourlyPeriodPrev')?.addEventListener('click',()=>hourlyShiftPeriod(-1));
- $('hourlyPeriodNext')?.addEventListener('click',()=>hourlyShiftPeriod(1));
+ $('hourlyPeriodPrev')?.addEventListener('click',()=>hourlyTimelineShift(-1));
+ $('hourlyPeriodNext')?.addEventListener('click',()=>hourlyTimelineShift(1));
  $('hourlyHelpClose')?.addEventListener('click',closeHourlyHelp);
  $('hourlyGraphHelp')?.addEventListener('click',()=>showHourlyHelp('graph'));
  $('hourlyPeriodTableToggle')?.addEventListener('click',()=>{
