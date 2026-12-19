@@ -1,11 +1,12 @@
 /* ENERKOM – společný přepínač grafových pohledů V82 */
+.shared-graph-brand{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-weight:800;letter-spacing:-.6px;justify-content:center;min-width:0;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
 .shared-graph-switcher{width:100%;margin:20px 0 24px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);overflow:visible;box-sizing:border-box}
 .shared-graph-tabs{display:flex;align-items:flex-end;gap:5px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
 .shared-graph-tab{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .shared-graph-tab:hover{background:#f7faf7}
 .shared-graph-tab[aria-selected="true"]{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
 .shared-graph-tab:focus-visible{outline:2px solid #5b7f5c;outline-offset:2px}
-.shared-graph-brand{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-weight:800;letter-spacing:-.6px}
+
 .shared-graph-brand-ecm{color:#283b2e;font-size:17px}
 .shared-graph-brand-ecm em{font-style:normal;color:#fff;background:#5b7f5c;border-radius:3px;padding:3px 5px;font-size:12px;letter-spacing:.1px}
 .shared-graph-brand-edc{color:#fff;background:#176b9b;border-radius:4px;padding:4px 7px;font-size:16px;letter-spacing:.5px;box-shadow:inset 0 -3px rgba(0,0,0,.12)}
@@ -29,7 +30,6 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 
 
 /* Loga dodavatelů a provozovatele trhu v záložkách */
-.shared-graph-brand{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
 .shared-graph-brand-logo{display:block;width:auto;height:30px;max-width:118px;object-fit:contain}
 .shared-graph-brand-enerkom .shared-graph-brand-logo{width:30px;height:30px;max-width:30px;object-fit:contain}
 .shared-graph-brand-ecm,.shared-graph-brand-edc,.shared-graph-brand-ote{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
@@ -38,7 +38,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .spot-preview-copy{min-width:0;max-width:850px}
 .spot-preview-copy h2{margin:0 0 10px;color:#294b31;font-size:21px}
 .spot-preview-copy p{margin:7px 0;color:#435247;font-size:14px;line-height:1.55}
-.spot-preview-toggle-wrap{flex:0 0 190px;padding:12px;background:#fff;border:1px solid #dce6dc;border-radius:8px;text-align:center}
+.spot-preview-toggle-wrap{flex:0 0 245px;padding:12px;background:#fff;border:1px solid #dce6dc;border-radius:8px;text-align:center}
 .spot-preview-toggle-label{font-size:12px;color:#66736a;font-weight:600;margin-bottom:9px}
 .spot-preview-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dcd5;border-radius:999px;background:#f3f5f3;color:#303a32;padding:8px 17px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .spot-preview-check{font-size:16px;font-weight:900;color:#555}
@@ -64,7 +64,6 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 @media(max-width:700px){.shared-graph-brand-logo{height:25px;max-width:92px}.shared-graph-brand-enerkom .shared-graph-brand-logo{width:25px;height:25px;max-width:25px}.shared-graph-brand-ote .shared-graph-brand-logo{max-width:92px;height:17px}.spot-preview-intro{display:block;padding:15px}.spot-preview-toggle-wrap{margin-top:14px;max-width:240px}.spot-preview-chart-card{padding:13px 10px}.spot-preview-chart-head h3{font-size:16px}.spot-preview-state-legend{gap:8px 12px}}
 
 /* V82 – legenda stavové fajfky SPOT patří přímo k ukázkovému tlačítku. */
-.spot-preview-toggle-wrap{flex-basis:245px}
 .spot-preview-check-help{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;padding-top:9px;border-top:1px solid #e7ece7;color:#58665b;font-size:11px;line-height:1.35;text-align:left}
 .spot-preview-check-help span{display:flex;align-items:center;gap:6px}
 .spot-preview-check-help i{font-style:normal;font-size:15px;font-weight:900;line-height:1}
