@@ -7,7 +7,7 @@ const isAllocation=location.pathname.endsWith('/alokace.html');
 const localType=isAllocation?'hourly':'monthly';
 const selectors={monthly:'#all-history-graph-section',hourly:'#hourlyYearGraph'};
 let cancelReveal=()=>{};
-let animationToggle=null,animationEnabled=true;
+let animationToggle=null,animationEnabled=true,revealStage=null;
 function isolateGraph(){
  const root=document.querySelector(selectors[embed]);
  if(!root)return;
@@ -152,7 +152,7 @@ function initSwitcher(){
   }
  }
  if(!isAllocation){
-  let activeAnimation=0,frameId=0,timerId=0,revealStage=null;
+  let activeAnimation=0,frameId=0,timerId=0;
   const cancelCurrentReveal=()=>{
    activeAnimation++;
    if(frameId)cancelAnimationFrame(frameId);
