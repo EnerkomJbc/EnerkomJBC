@@ -16,10 +16,19 @@ function isolateGraph(){
  root.style.width='100%';root.style.maxWidth='none';
  const table=document.querySelector('#hourlyPeriodTableWrap');
  document.documentElement.style.height='auto';document.body.style.height='auto';document.body.style.overflowY='visible';
- const send=()=>{const rect=root.getBoundingClientRect();const tableBottom=table?table.getBoundingClientRect().bottom+window.scrollY:0;const height=Math.ceil(Math.max(root.scrollHeight,rect.height,document.documentElement.scrollHeight,document.body.scrollHeight,tableBottom)+40);if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);};
+ let lastSentHeight=0;
+ const send=()=>{
+  const rootRect=root.getBoundingClientRect();
+  const tableBottom=table&&!table.hidden?table.getBoundingClientRect().bottom-rootRect.top:0;
+  const height=Math.ceil(Math.max(root.scrollHeight,rootRect.height,tableBottom)+32);
+  if(!Number.isFinite(height)||height<1||height>20000)return;
+  if(Math.abs(height-lastSentHeight)<2)return;
+  lastSentHeight=height;
+  if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);
+ };
  window.addEventListener('load',send);window.addEventListener('resize',send);
- if('ResizeObserver'in window){const ro=new ResizeObserver(send);[root,document.body,table].filter(Boolean).forEach(el=>ro.observe(el));}
- new MutationObserver(send).observe(root,{childList:true,subtree:true,attributes:true});
+ if('ResizeObserver'in window){const ro=new ResizeObserver(send);[root,table].filter(Boolean).forEach(el=>ro.observe(el));}
+ new MutationObserver(send).observe(root,{childList:true,subtree:true});
  document.getElementById('hourlyPeriodTableToggle')?.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(send)));
  requestAnimationFrame(()=>requestAnimationFrame(send));setTimeout(send,700);
 }
@@ -89,7 +98,7 @@ function initSwitcher(){
   const label=document.createElement('span');label.textContent=def.label;
   const brand=document.createElement('span');brand.className='shared-graph-brand shared-graph-brand-'+def.brand;
   const logo=document.createElement('img');logo.className='shared-graph-brand-logo';logo.alt=def.brand==='ecm'?'ECM System Solutions':def.brand==='edc'?'EDC – Elektroenergetické datové centrum':'OTE – Operátor trhu s elektřinou';
-  logo.src=def.brand==='ecm'?'assets/logo-marfy.svg?v=82-local-logos-1':def.brand==='edc'?'assets/logo-edc.svg?v=82-local-logos-1':'assets/logo-ote.svg?v=82-local-logos-3';
+  logo.src=def.brand==='ecm'?'assets/logo-marfy.svg?v=82-local-logos-1':def.brand==='edc'?'assets/logo-edc.svg?v=82-local-logos-1':'assets/logo-ote.svg?v=82-local-logos-4';
   brand.appendChild(logo);button.append(label,brand);
   button.addEventListener('click',()=>select(def.type));
   button.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const order=['monthly','hourly','spot'],next=order[(order.indexOf(def.type)+(event.key==='ArrowRight'?1:2))%3];select(next);buttons[next].focus();}});
