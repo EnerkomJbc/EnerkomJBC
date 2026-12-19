@@ -822,17 +822,22 @@ body{
 .story-intro .story-intro-detail{
   width:100%;
   max-width:none;
-  font-size:clamp(.72rem,1.35vw,1.22rem);
+  font-size:clamp(1rem,1.8vw,1.5rem);
   line-height:1.4;
   white-space:nowrap;
+}
+.story-intro .story-intro-detail{
+  font-size:clamp(.9rem,1.55vw,1.3rem);
 }
 @media(max-width:560px){
   .story-intro h1{
     font-size:clamp(1.485rem,6.6vw,1.98rem);
   }
-  .story-intro .story-intro-lead,
+  .story-intro .story-intro-lead{
+    font-size:clamp(.72rem,3.15vw,1rem);
+  }
   .story-intro .story-intro-detail{
-    font-size:clamp(.68rem,2.7vw,.88rem);
+    font-size:clamp(.66rem,2.65vw,.86rem);
   }
 }
 
