@@ -106,3 +106,9 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .graph-paper-roller:before{content:"";position:absolute;left:8px;right:8px;top:7px;height:5px;border-radius:50%;border-top:1px solid rgba(135,119,94,.55);border-bottom:1px solid rgba(255,255,255,.9);}
 .graph-paper-roller:after{content:"";position:absolute;left:-4px;right:-4px;top:7px;height:10px;border-left:3px solid #b8ad99;border-right:3px solid #b8ad99;border-radius:50%;opacity:.8;}
 @media(max-width:650px){.graph-paper-roller{left:7px;right:7px;height:23px;border-radius:12px}.graph-paper-roller:before{top:6px}}
+
+
+/* V82 – vodorovný papírový válec při odhalení grafu zprava doleva. */
+.graph-paper-roller.is-horizontal{top:12px;bottom:12px;left:auto;right:auto;width:26px;height:auto;border-radius:14px;background:linear-gradient(90deg,#fff 0%,#f5f1e8 28%,#d9d0c0 55%,#fdfbf6 82%,#e8e0d2 100%);box-shadow:5px 0 10px rgba(40,34,23,.22),1px 0 2px rgba(40,34,23,.18);}
+.graph-paper-roller.is-horizontal:before{left:7px;right:auto;top:8px;bottom:8px;width:5px;height:auto;border-top:0;border-bottom:0;border-left:1px solid rgba(135,119,94,.55);border-right:1px solid rgba(255,255,255,.9);}
+.graph-paper-roller.is-horizontal:after{left:7px;right:auto;top:-4px;bottom:-4px;width:10px;height:auto;border:0;border-top:3px solid #b8ad99;border-bottom:3px solid #b8ad99;border-radius:50%;}
