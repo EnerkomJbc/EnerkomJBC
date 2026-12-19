@@ -124,11 +124,12 @@ function initSwitcher(){
    {name:'Rychlé nahlédnutí',steps:[{to:285,duration:650,hold:2200},{to:0,duration:950,hold:0}]},
    {name:'Postupné odhalování',steps:[{to:95,duration:550,hold:450},{to:195,duration:550,hold:450},{to:295,duration:700,hold:1500},{to:0,duration:1200,hold:0}]},
    {name:'Pomalý průjezd',steps:[{to:330,duration:2600,hold:1800},{to:0,duration:2200,hold:0}]},
-   {name:'Dvojité nahlédnutí',steps:[{to:145,duration:850,hold:650},{to:265,duration:700,hold:1100},{to:125,duration:650,hold:650},{to:0,duration:950,hold:0}]}
+   {name:'Dvojité nahlédnutí',steps:[{to:145,duration:850,hold:650},{to:265,duration:700,hold:1100},{to:125,duration:650,hold:650},{to:0,duration:950,hold:0}]},
+   {name:'Rozložení papíru',steps:[]}
   ];
   let activeAnimation=0,frameId=0,timerId=0;
   const numberButtons=[];
-  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';if(revealStage._roller){revealStage._roller.classList.remove('is-horizontal');revealStage._roller.style.cssText='';}}};
+  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';if(revealStage._roller){revealStage._roller.classList.remove('is-horizontal','is-sheet');revealStage._roller.style.cssText='';}}};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   let revealStage=null;
   const setPaperPosition=(stage,value)=>{
@@ -162,6 +163,14 @@ function initSwitcher(){
      if(roller){roller.classList.add('is-horizontal');roller.style.top='12px';roller.style.bottom='12px';roller.style.width='26px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(width-13)+'px';roller.style.transform='translateX(0)';}
      const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 0 0 '+Math.max(0,width-v)+'px)';if(roller)roller.style.left=(width-v-13)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
      animate(0,width,750,()=>animate(width,0,750,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 0 100%)';if(roller){roller.classList.remove('is-horizontal');roller.style.cssText='';}}));
+     return;
+    }
+    if(index===5){
+     const width=stage.clientWidth,roller=stage._roller;
+     stage.style.clipPath='inset(0 100% 0 0)';
+     if(roller){roller.classList.add('is-sheet');roller.style.top='12px';roller.style.bottom='12px';roller.style.width='22px';roller.style.height='auto';roller.style.right='auto';roller.style.left='-11px';roller.style.transform='translateX(0)';}
+     const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 '+Math.max(0,width-v)+'px 0 0)';if(roller)roller.style.left=(v-11)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
+     animate(0,width,750,()=>animate(width,0,750,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 100% 0 0)';if(roller){roller.classList.remove('is-sheet');roller.style.cssText='';}}));
      return;
     }
     stage.style.clipPath='inset(0 0 100% 0)';
