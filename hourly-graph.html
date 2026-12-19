@@ -809,12 +809,18 @@ const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mo
 (function(){
   const root=document.getElementById('hourlyYearGraph');
   const table=document.getElementById('hourlyPeriodTableWrap');
-  let queued=false;
+  const note=document.getElementById('hourlyLayerNote');
+  let queued=false,lastHeight=0;
   const measure=()=>{
     queued=false;
-    const rootBottom=root?root.getBoundingClientRect().bottom+window.scrollY:0;
-    const tableBottom=table&&!table.hidden?table.getBoundingClientRect().bottom+window.scrollY:0;
-    const height=Math.ceil(Math.max(rootBottom,tableBottom,document.body.scrollHeight,document.documentElement.scrollHeight)+24);
+    if(!root)return;
+    const originTop=root.getBoundingClientRect().top+window.scrollY;
+    const bottomOf=el=>el&&!el.hidden?el.getBoundingClientRect().bottom+window.scrollY-originTop:0;
+    const contentBottom=Math.max(bottomOf(root),bottomOf(table),bottomOf(note));
+    const height=Math.ceil(contentBottom+24);
+    if(!Number.isFinite(height)||height<1||height>20000)return;
+    if(Math.abs(height-lastHeight)<2)return;
+    lastHeight=height;
     if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:'hourly',height},location.origin);
   };
   const schedule=()=>{
@@ -828,15 +834,16 @@ const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mo
   document.body.style.overflowY='visible';
   if('ResizeObserver'in window){
     const resizeObserver=new ResizeObserver(schedule);
-    [root,table,document.body].filter(Boolean).forEach(element=>resizeObserver.observe(element));
+    [root,table,note,document.getElementById('hourlyYearChart')].filter(Boolean).forEach(element=>resizeObserver.observe(element));
   }
-  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true});
+  [root,table,note].filter(Boolean).forEach(element=>{
+    new MutationObserver(schedule).observe(element,{subtree:true,childList:true});
+  });
   document.getElementById('hourlyPeriodTableToggle')?.addEventListener('click',schedule);
   window.addEventListener('load',schedule);
   window.addEventListener('resize',schedule);
   schedule();
   setTimeout(schedule,500);
-  setTimeout(schedule,1500);
 })();
 </script>
 
