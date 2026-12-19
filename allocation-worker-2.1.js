@@ -29,7 +29,8 @@ function parseProfile(item,model,adjustments){
   for(let i=0;i<model.links.length;i++)if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));
  }
  const days=new Set(rows.map(r=>r[dateKey])).size;
- return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length};
+ let missingSources=0,missingConsumers=0;for(let i=0;i<prodCols.length;i++)if(!prodCols[i])missingSources++;for(let i=0;i<consCols.length;i++)if(!consCols[i])missingConsumers++;
+ return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,shareAvailable:shareCols.map(Boolean),missingSources,missingConsumers};
 }
 function buildModel(config){
  const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),originalPercent:Math.max(0,num(x.originalPercent??x.percent)),name:x.name||"",sourceName:x.sourceName||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
@@ -47,8 +48,6 @@ function prepareSimulationIndex(model){
  model.consumerOffsets[C]=cursor;return model;
 }
 const MIN_LINK_PERCENT=1.9;
-function sourceMinimumCount(ids,pct){return ids.filter(i=>Math.abs(pct[i]-MIN_LINK_PERCENT)<1e-6).length}
-function sourceMaxSum(ids,pct){return 100-0.1*sourceMinimumCount(ids,pct)}
 function prepareInitialPercents(model){
  const p=model.links.map(l=>Math.max(MIN_LINK_PERCENT,l.percent));
  for(const ids of model.bySource){
