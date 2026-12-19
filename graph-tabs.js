@@ -20,7 +20,7 @@ function isolateGraph(){
  const send=()=>{
   const rootRect=root.getBoundingClientRect();
   const tableBottom=table&&!table.hidden?table.getBoundingClientRect().bottom-rootRect.top:0;
-  const height=Math.ceil(Math.max(root.scrollHeight,rootRect.height,tableBottom)+32);
+  const height=Math.ceil(Math.max(root.scrollHeight,tableBottom)+32);
   if(!Number.isFinite(height)||height<1||height>20000)return;
   if(Math.abs(height-lastSentHeight)<2)return;
   lastSentHeight=height;
