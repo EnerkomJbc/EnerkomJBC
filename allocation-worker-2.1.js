@@ -21,11 +21,12 @@ function parseProfile(item,model,adjustments){
  const ph=Object.keys(rows[0]),prodCols=model.sources.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-D")||null),consCols=model.consumers.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-O")||null);
  const sh=Object.keys(shares[0]),shareCols=model.links.map(l=>sh.find(h=>h.toUpperCase()===l.source+"-"+l.consumer)||null);
  const P=new Float64Array(rows.length*model.sources.length),C=new Float64Array(rows.length*model.links.length),actualPairs=new Float64Array(model.links.length);
- const scale=model.links.map(l=>{const key=l.source+"|"+l.consumer;return adjustments[key]===undefined?1:Math.max(0,Number(adjustments[key])||0)});
+ const scale=model.links.map(l=>{const key=l.source+"|"+l.consumer;return adjustments[key]===undefined?1:Math.max(0,Number(adjustments[key])||0)}),linkConsumers=model.links.map(l=>l.ci),sourceCount=model.sources.length,linkCount=model.links.length;
  for(let t=0;t<rows.length;t++){
-  for(let si=0;si<model.sources.length;si++)P[t*model.sources.length+si]=prodCols[si]?Math.max(0,num(rows[t][prodCols[si]])):0;
-  for(let i=0;i<model.links.length;i++){const ci=model.links[i].ci;C[t*model.links.length+i]=consCols[ci]?Math.max(0,-num(rows[t][consCols[ci]]))*scale[i]:0}
-  for(let i=0;i<model.links.length;i++)if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));
+  const sourceOffset=t*sourceCount,linkOffset=t*linkCount;
+  for(let si=0;si<sourceCount;si++)P[sourceOffset+si]=prodCols[si]?Math.max(0,num(rows[t][prodCols[si]])):0;
+  for(let i=0;i<linkCount;i++){const ci=linkConsumers[i];C[linkOffset+i]=consCols[ci]?Math.max(0,-num(rows[t][consCols[ci]]))*scale[i]:0}
+  for(let i=0;i<linkCount;i++)if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));
  }
  const days=new Set();for(let t=0;t<rows.length;t++)days.add(rows[t][dateKey]);
  let missingSources=0,missingConsumers=0;for(let i=0;i<prodCols.length;i++)if(!prodCols[i])missingSources++;for(let i=0;i<consCols.length;i++)if(!consCols[i])missingConsumers++;
@@ -177,10 +178,10 @@ async function runSingle(payload,windowed=false){
  const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,targetDays,true,windowed,sourceProductionBase);
  const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),linkConsumerSize=new Float64Array(model.links.length);
  profiles.forEach(p=>{
-  const sourceTotals=new Float64Array(model.sources.length);
+  const sourceTotals=new Float64Array(model.sources.length),profileDays=Math.max(1,p.days);
   for(let t=0;t<p.rows;t++){
    for(let si=0;si<model.sources.length;si++){const production=p.P[t*model.sources.length+si];if(!windowed||production>=0.08)sourceTotals[si]+=production}
-   for(let i=0;i<model.links.length;i++){const l=model.links[i];if(!windowed||p.P[t*model.sources.length+l.si]>=0.08)linkConsumerSize[i]+=p.weight*p.C[t*model.links.length+i]/Math.max(1,p.days)*targetDays}
+   for(let i=0;i<model.links.length;i++){const l=model.links[i];if(!windowed||p.P[t*model.sources.length+l.si]>=0.08)linkConsumerSize[i]+=p.weight*p.C[t*model.links.length+i]/profileDays*targetDays}
   }
   for(let i=0;i<model.links.length;i++)if(p.shareAvailable[i]){const l=model.links[i],production=sourceTotals[l.si];if(production>0){coefficient[i]+=p.weight*(p.actualPairs[i]/production);coefficientWeight[i]+=p.weight}}
  });
