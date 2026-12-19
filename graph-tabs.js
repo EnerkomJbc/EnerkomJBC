@@ -3,7 +3,7 @@
 'use strict';
 const qs=new URLSearchParams(location.search);
 const embed=qs.get('graphView');
-const isAllocation=/\\/alokace\\.html$/i.test(location.pathname);
+const isAllocation=location.pathname.endsWith('/alokace.html');
 const localType=isAllocation?'hourly':'monthly';
 const selectors={monthly:'#all-history-graph-section',hourly:'#hourlyYearGraph'};
 function isolateGraph(){
@@ -51,9 +51,9 @@ function initSwitcher(){
    const results=await Promise.all([...months].map(async ym=>{
     const [year]=ym.split('-');const url=new URL('DATA_WEB/HOURLY/'+year+'/spot_'+ym+'.csv',document.baseURI);
     const response=await fetch(url.href,{cache:'no-store'});if(!response.ok)throw Error('Archiv '+ym+' není dostupný (HTTP '+response.status+').');
-    const csv=(await response.text()).replace(/^\\uFEFF/,'');const lines=csv.trim().split(/\\r?\\n/);
-    if((lines[0]||'').replace(/\\r/g,'').trim()!=='"datetime","price_1h","price_1d"')throw Error('Neplatný formát souboru '+ym+'.');
-    for(let i=1;i<lines.length;i++){const cols=lines[i].replace(/\\r/g,'').replace(/^"|"$ /g,'').split('","');if(cols.length!==3)continue;const date=cols[0].slice(0,10),value=Number(cols[2]);if(cols[2]!==''&&Number.isFinite(value))dayValues.set(date,value*1000);}
+    const csvRaw=await response.text();const csv=csvRaw.charCodeAt(0)===65279?csvRaw.slice(1):csvRaw;const lines=csv.split(String.fromCharCode(10));
+    const header=(lines[0]||'').replace(String.fromCharCode(13),'').trim();if(header!=='\"datetime\",\"price_1h\",\"price_1d\"')throw Error('Neplatný formát souboru '+ym+'.');
+    for(let i=1;i<lines.length;i++){const raw=lines[i],clean=raw.endsWith(String.fromCharCode(13))?raw.slice(0,-1):raw;if(!clean)continue;const cols=clean.startsWith('\"')?clean.slice(1,-1).split('\",\"'):clean.split(',');if(cols.length!==3)continue;const date=cols[0].slice(0,10),value=Number(cols[2]);if(cols[2]!==''&&Number.isFinite(value))dayValues.set(date,value*1000);}
    }));
    const points=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(dayValues.has(key))points.push({date:new Date(d),value:dayValues.get(key)});}
    if(!points.length)throw Error('V hodinovém skladu nejsou pro posledních 30 dní dostupné denní ceny.');
