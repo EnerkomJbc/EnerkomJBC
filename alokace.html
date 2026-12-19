@@ -1083,6 +1083,7 @@ function renderHourlyYearGraph(){
  const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>k==='consumption'?visibleModes:(hourlyFilterMetrics[k]?visibleModes:['all']),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
  const label=x=>aggregation==='month'?monthNames[+x.key]:aggregation==='day'?(scope==='day'?x.key+'.':String(x.day)+'. '+String(x.month)+'.'):(scope==='hour'?String(x.key).padStart(2,'0')+':00':String(x.day)+'. '+String(x.month)+'. '+String(x.hour).padStart(2,'0')+':00');
  hourlyColorPreviewBin=bins[0]||null;
+ const showTick=i=>bins.length<=36||i%Math.ceil(bins.length/24)===0;
  const drill=x=>aggregation==='month'&&scope==='month'?'data-drill="month" data-month="'+x.key+'"':aggregation==='day'?'data-drill="day" data-month="'+x.month+'" data-day="'+x.day+'"':'';
  const gap=bins.length>1?Math.min(16,pw/(bins.length*4)):0,gw=(pw-gap*Math.max(0,bins.length-1))/Math.max(1,bins.length),cw=gw/Math.max(1,keys.length);
  const makeSvg=()=>{
@@ -1092,13 +1093,13 @@ function renderHourlyYearGraph(){
    keys.forEach((k,ki)=>{
     const cx=gx+gw/2+(ki-(keys.length-1)/2)*cw,outer=Math.max(3,cw-3);
     ['all','sun','fve'].forEach(m=>{if(!visibleModesFor(k).includes(m))return;const val=bin.sets[m][k]||0;if(val<=0)return;
-     const widths={all:1,sun:.80,fve:.60},barWidth=Math.max(2,outer*widths[m]),x=cx-barWidth/2,y=yAt(val),barHeight=base-y;
+     const widths={all:1,sun:.80,fve:.60},barWidth=Math.max(bins.length>120?.35:2,outer*widths[m]),x=cx-barWidth/2,y=yAt(val),barHeight=base-y;
      const cfg=hourlyColorSettings[hourlyColorKey(k,m)],fill=cfg.fill,fillOpacity=1,strokeColor=cfg.stroke,strokeWidth=1.6,dash=hourlyColorDash(cfg.style)?' stroke-dasharray="'+hourlyColorDash(cfg.style)+'"':'';
      z+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+barWidth.toFixed(2)+'" height="'+barHeight.toFixed(2)+'" rx="3.5" fill="'+fill+'" fill-opacity="'+fillOpacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWidth+'"'+(k==='production'?' filter="url(#hourlyProductionBarShadow)"':'')+dash+' vector-effect="non-scaling-stroke"><title>'+labels[k]+' · '+names[m]+': '+hourlyFormat(val)+' kWh</title></rect>';
     });
    });
    const attrs=drill(bin);if(attrs)z+='<rect '+attrs+' x="'+gx+'" y="'+top+'" width="'+gw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"><title>'+label(bin)+' – otevřít detail</title></rect>';
-   z+='<text x="'+(gx+gw/2)+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="14">'+label(bin)+'</text>';
+   if(showTick(i))z+='<text x="'+(gx+gw/2)+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="14">'+label(bin)+'</text>';
   });
   return z+'<text x="15" y="'+(top+ph/2)+'" transform="rotate(-90 15 '+(top+ph/2)+')" text-anchor="middle" fill="#718071" font-size="14">kWh</text></svg>';
  };
@@ -1109,11 +1110,11 @@ function renderHourlyYearGraph(){
    const pts=bins.map((x,i)=>[xAt(i),yAt(x.sets[m][k]),x.sets[m][k]]);if(!pts.length)return;
    const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' '),dash=m==='sun'?' stroke-dasharray="10 6"':m==='fve'?' stroke-dasharray="3 5"':'';
    lineSvg+='<path d="'+d+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(m==='all'?3.5:2.5)+'" stroke-linecap="round"'+dash+' opacity="'+(m==='all'?'.98':m==='sun'?'.88':'.78')+'" filter="url(#hourlySeriesShadow)"><title>'+labels[k]+' · '+names[m]+'</title></path>';
-   if(m==='all')pts.forEach((p,i)=>{const attrs=drill(bins[i]);lineSvg+='<circle '+attrs+' cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+colors[k]+'" stroke="#fff" stroke-width="1.8"><title>'+label(bins[i])+' · '+labels[k]+': '+hourlyFormat(p[2])+' kWh</title></circle>'});
+   if(m==='all'&&bins.length<=120)pts.forEach((p,i)=>{const attrs=drill(bins[i]);lineSvg+='<circle '+attrs+' cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+colors[k]+'" stroke="#fff" stroke-width="1.8"><title>'+label(bins[i])+' · '+labels[k]+': '+hourlyFormat(p[2])+' kWh</title></circle>'});
   }));
   if(!hourlyBarsVisible){
    for(let t=0;t<=4;t++){const val=max*t/4,y=yAt(val);lineSvg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e7ece7"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#718071" font-size="14">'+hourlyFormat(val)+'</text>'}
-   bins.forEach((x,i)=>lineSvg+='<text x="'+xAt(i)+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="14">'+label(x)+'</text>');
+   bins.forEach((x,i)=>{if(showTick(i))lineSvg+='<text x="'+xAt(i)+'" y="'+(h-19)+'" text-anchor="middle" fill="#526052" font-size="14">'+label(x)+'</text>'});
   }
   lineSvg+='</svg>';
   host.innerHTML='<div class="hourly-chart-stack" style="position:relative">'+
