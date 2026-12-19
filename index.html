@@ -217,6 +217,24 @@
         .view-btn.active { background: var(--brand-green); color: white; }
         .view-btn:hover:not(.active) { background: var(--brand-green-light); }
 
+        /* V82 – pohledy mapy používají stejný vzhled záložek jako společné grafy. */
+        .map-toolbar{justify-content:flex-start;align-items:flex-end;gap:8px;margin:0 0 15px;padding:0 12px;background:#eef3ee;border:1px solid #d5e2d5;border-radius:9px 9px 0 0;box-sizing:border-box}
+        .map-toolbar .view-switcher{align-items:flex-end;gap:5px;margin:0;padding:9px 0 0;min-width:0;flex:1 1 auto}
+        .map-toolbar .view-btn{min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-size:14px;font-weight:600;gap:10px;transition:background .15s,color .15s,border-color .15s}
+        .map-toolbar .view-btn:hover:not(.active){background:#f7faf7}
+        .map-toolbar .view-btn.active{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
+        .map-toolbar .view-btn:focus-visible{outline:2px solid #5b7f5c;outline-offset:2px}
+        .map-toolbar .map-settings-menu{align-self:center;margin:0 0 7px}
+        .map-toolbar .map-settings-toggle{min-height:38px;padding:7px 13px;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#355b3b}
+        .map-toolbar .map-settings-toggle:hover{background:#f7faf7}
+        @media(max-width:700px){
+          .map-toolbar{align-items:stretch;gap:6px;padding:0 7px}
+          .map-toolbar .view-switcher{max-width:none;overflow-x:auto;justify-content:flex-start;padding-top:7px}
+          .map-toolbar .view-btn{flex:0 0 auto;min-height:44px;padding:8px 10px;font-size:12px;gap:6px}
+          .map-toolbar .map-settings-menu{align-self:center;margin:0 0 6px}
+          .map-toolbar .map-settings-toggle{min-height:36px;padding:6px 9px}
+        }
+
         /* Plátna vizualizací */
         #network-container, #sankey-container, #geomap-container { background: white; height: 680px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: relative; width: 100%; overflow: hidden; }
         #network-container, #sankey-container { display: none; }
@@ -596,10 +614,10 @@ window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
 
     <!-- Přepínač pohledů -->
     <div class="map-toolbar">
-    <div class="view-switcher">
-        <button class="view-btn" id="btnViewNetwork" onclick="switchView('network')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5 16 4l9 5v10l-9 5-9-5zM7 8.5l9 5 9-4.5M16 13.5V24M3 27l6-3 6 3 6-3 8 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="8.5" r="2.3" fill="currentColor"/><circle cx="16" cy="13.5" r="2.3" fill="currentColor"/><circle cx="25" cy="9" r="2.3" fill="currentColor"/></svg><span>Síťová mapa (Uzly a šipky)</span></button>
-        <button class="view-btn" id="btnViewSankey" onclick="switchView('sankey')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h7l7 6h10M4 16h7l7 0h10M4 25h7l7-6h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m24 9 4 4-4 4M24 12l4 4-4 4M24 15l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sankey diagram (Toky kWh)</span></button>
-        <button class="view-btn active" id="btnViewGeomap" onclick="switchView('geomap')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 13c0 7-9 15-9 15S7 20 7 13a9 9 0 1 1 18 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Živá geografická mapa (Enerkom)</span></button>
+    <div class="view-switcher" role="tablist" aria-label="Pohled mapy">
+        <button type="button" role="tab" aria-selected="false" class="view-btn" id="btnViewNetwork" onclick="switchView('network')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5 16 4l9 5v10l-9 5-9-5zM7 8.5l9 5 9-4.5M16 13.5V24M3 27l6-3 6 3 6-3 8 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="8.5" r="2.3" fill="currentColor"/><circle cx="16" cy="13.5" r="2.3" fill="currentColor"/><circle cx="25" cy="9" r="2.3" fill="currentColor"/></svg><span>Síťová mapa (Uzly a šipky)</span></button>
+        <button type="button" role="tab" aria-selected="false" class="view-btn" id="btnViewSankey" onclick="switchView('sankey')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h7l7 6h10M4 16h7l7 0h10M4 25h7l7-6h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m24 9 4 4-4 4M24 12l4 4-4 4M24 15l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sankey diagram (Toky kWh)</span></button>
+        <button type="button" role="tab" aria-selected="true" class="view-btn active" id="btnViewGeomap" onclick="switchView('geomap')"><svg class="view-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 13c0 7-9 15-9 15S7 20 7 13a9 9 0 1 1 18 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Živá geografická mapa (Enerkom)</span></button>
     </div>
         <div class="map-settings-menu" id="mapSettingsMenu">
             <button type="button" class="view-btn map-settings-toggle" id="mapSettingsToggle" aria-expanded="false" aria-controls="mapSettingsPanel" title="Nastavení mapy" onclick="toggleMapSettings(event)">
@@ -1089,6 +1107,8 @@ const KML_POINTS = [
         btnNet.classList.remove('active');
         btnSan.classList.remove('active');
         btnMap.classList.remove('active');
+        const activeTab = {network:btnNet, sankey:btnSan, geomap:btnMap}[view];
+        [btnNet, btnSan, btnMap].forEach(button => button.setAttribute('aria-selected', String(button === activeTab)));
         resetBtn.style.display = 'none';
 
         if (view === 'network') {
