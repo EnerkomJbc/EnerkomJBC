@@ -19,7 +19,7 @@ function isolateGraph(){
  root.style.width='100%';
  root.style.maxWidth='none';
  const send=()=>{
-  const height=Math.ceil(Math.max(root.scrollHeight,root.getBoundingClientRect().height)+8);
+  const height=Math.ceil(Math.max(root.scrollHeight,root.getBoundingClientRect().height,document.documentElement.scrollHeight,document.body.scrollHeight)+24);
   if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);
  };
  window.addEventListener('load',send);
@@ -102,7 +102,7 @@ function initSwitcher(){
  window.addEventListener('message',event=>{
   if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;
   if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;
-  frame.style.height=Math.max(520,Math.min(2600,event.data.height))+'px';
+  frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSwitcher,{once:true});

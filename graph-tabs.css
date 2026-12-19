@@ -1,5 +1,5 @@
 /* ENERKOM – společný přepínač grafových pohledů V82 */
-.shared-graph-switcher{width:100%;margin:20px 0 24px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);overflow:hidden;box-sizing:border-box}
+.shared-graph-switcher{width:100%;margin:20px 0 24px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);overflow:visible;box-sizing:border-box}
 .shared-graph-tabs{display:flex;align-items:flex-end;gap:5px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
 .shared-graph-tab{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .shared-graph-tab:hover{background:#f7faf7}
@@ -26,3 +26,4 @@ html.graph-embed #hourlyYearGraph{margin:0!important}
 /* Izolace vloženého grafu: skrývá i později vytvořené sourozenecké prvky stránky. */
 html.graph-embed body > :not(.graph-embed-keep):not(.graph-embed-root),
 html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-root){display:none!important}
+\n/* Značky v názvech obou datových záložek */\n.shared-graph-brand{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0}\n.shared-graph-brand-logo{display:block;width:auto;height:30px;max-width:118px;object-fit:contain}\n.shared-graph-brand-ecm,.shared-graph-brand-edc{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}\n@media(max-width:650px){.shared-graph-brand-logo{height:25px;max-width:92px}}\n
