@@ -177,18 +177,21 @@ async function runSingle(payload,windowed=false){
  weights(profiles,payload.targetMonth);
  const targetDays=periodDays(payload.targetMonth),sourceCount=model.sources.length,linkCount=model.links.length,linkSource=model.linkSource;
  const sourceProductionBase=new Float64Array(sourceCount);
- for(const p of profiles){const factor=targetDays/Math.max(1,p.days);for(let t=0;t<p.rows;t++){const offset=t*sourceCount;for(let si=0;si<sourceCount;si++)sourceProductionBase[si]+=p.weight*p.P[offset+si]*factor}}
- const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,targetDays,true,windowed,sourceProductionBase);
  const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),linkConsumerSize=new Float64Array(model.links.length);
  profiles.forEach(p=>{
-  const sourceTotals=new Float64Array(sourceCount),profileDays=Math.max(1,p.days);
+  const sourceTotals=new Float64Array(sourceCount),profileDays=Math.max(1,p.days),factor=targetDays/profileDays;
   for(let t=0;t<p.rows;t++){
    const sourceOffset=t*sourceCount,linkOffset=t*linkCount;
-   for(let si=0;si<sourceCount;si++){const production=p.P[sourceOffset+si];if(!windowed||production>=0.08)sourceTotals[si]+=production}
+   for(let si=0;si<sourceCount;si++){
+    const production=p.P[sourceOffset+si];
+    sourceProductionBase[si]+=p.weight*production*factor;
+    if(!windowed||production>=0.08)sourceTotals[si]+=production;
+   }
    for(let i=0;i<linkCount;i++){const si=linkSource[i];if(!windowed||p.P[sourceOffset+si]>=0.08)linkConsumerSize[i]+=p.weight*p.C[linkOffset+i]/profileDays*targetDays}
   }
   for(let i=0;i<linkCount;i++)if(p.shareAvailable[i]){const production=sourceTotals[linkSource[i]];if(production>0){coefficient[i]+=p.weight*(p.actualPairs[i]/production);coefficientWeight[i]+=p.weight}}
  });
+ const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,targetDays,true,windowed,sourceProductionBase);
  const coefficientEstimated=new Array(model.links.length).fill(false);
  const known=[];for(let i=0;i<coefficient.length;i++)if(coefficientWeight[i]>0)known.push(coefficient[i]);
  known.sort((a,b)=>a-b);
