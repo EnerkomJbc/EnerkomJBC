@@ -77,3 +77,14 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 /* V82 – OTE logo v záložce zmenšeno, aby mělo podobnou vizuální váhu jako ostatní značky. */
 .shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:105px;height:19px;object-fit:contain}
 @media(max-width:700px){.shared-graph-brand-ote .shared-graph-brand-logo{max-width:92px;height:17px}}
+
+
+/* V82 – pět ručně spouštěných variant odhalení prvního grafu. */
+.shared-graph-tabbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
+.shared-graph-tabbar .shared-graph-tabs{padding:0;border:0;background:transparent;min-width:0}
+.graph-reveal-preview{display:flex;align-items:center;gap:5px;flex:0 0 auto;padding:0 0 7px}
+.graph-reveal-caption{margin-right:3px;color:#66736a;font-size:11px;font-weight:600;white-space:nowrap}
+.graph-reveal-number{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;padding:0;border:1px solid #bdcdbd;border-radius:5px;background:#fff;color:#355b36;font:700 12px/1 inherit;cursor:pointer}
+.graph-reveal-number:hover,.graph-reveal-number:focus-visible{background:#dcebdd;border-color:#789d7b;outline-offset:2px}
+@media(max-width:760px){.shared-graph-tabbar{align-items:center;flex-wrap:wrap;gap:5px;padding:7px 7px 0}.shared-graph-tabbar .shared-graph-tabs{width:100%;overflow-x:auto}.graph-reveal-preview{padding:0 0 7px;margin-left:auto}.graph-reveal-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.graph-reveal-number{transition:none}}
