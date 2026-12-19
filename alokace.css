@@ -823,3 +823,39 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-aggregation-select[hidden],
 .hourly-layer-note[hidden]
 {display:none}
+
+/* V82 – finální sjednocení hlavičky a zarovnání pracovní tabulky.
+   Selektory jsou navázané na skutečný kontejner #proposalTables. */
+#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead tr{
+  height:14px!important;
+}
+#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead th{
+  box-sizing:border-box!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  padding:0 3px!important;
+  font-size:11px!important;
+  line-height:11px!important;
+  vertical-align:middle!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+#proposalTables .allocation-calc-table thead th{
+  text-align:center!important;
+}
+#proposalTables .allocation-calc-table tbody td{
+  text-align:center!important;
+  vertical-align:middle!important;
+}
+#proposalTables .allocation-calc-table tbody td:first-child,
+#proposalTables .allocation-calc-table tbody td:first-child .allocation-consumer-detail{
+  text-align:left!important;
+}
+#proposalTables .allocation-calc-table tfoot td{
+  text-align:center!important;
+  vertical-align:middle!important;
+}
+#proposalTables .allocation-calc-table tfoot td:first-child{
+  text-align:left!important;
+}
