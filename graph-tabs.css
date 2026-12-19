@@ -46,7 +46,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .spot-preview-toggle.spot-preview-off .spot-preview-check{color:#555}
 .spot-preview-status{margin-top:8px;color:#66736a;font-size:11px;line-height:1.35}
 .spot-preview-chart-card{margin-top:16px;padding:18px 20px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-.spot-preview-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.spot-preview-chart-head{margin-bottom:8px}
 .spot-preview-chart-head h3{margin:0;color:#294b31;font-size:18px}
 .spot-preview-chart-head p{margin:4px 0 0;color:#6b756d;font-size:12px}
 .spot-preview-unit{color:#7651a8;font-size:13px;font-weight:700;white-space:nowrap}
