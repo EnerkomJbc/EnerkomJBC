@@ -996,7 +996,7 @@ function hourlyInclude(row,mode,variation,solarWindowCache){
   else title.hidden=true;
  }
  const aggregation=$('hourlyAggregation');
- if(aggregation){aggregation.hidden=hourlyDrill.level==='hour';aggregation.value=hourlyDrill.level==='month'?hourlyAggregation:(hourlyAggregation==='hour'?'hour':'day');}
+ if(aggregation){if(hourlyDrill.level==='hour'){aggregation.hidden=true;}else{aggregation.hidden=false;const options=hourlyDrill.level==='month'?[['month','Součty za měsíc'],['day','Součty za den'],['hour','Součty za hodinu']]:[['day','Součty za den'],['hour','Součty za hodinu']];const html=options.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');if(aggregation.innerHTML!==html)aggregation.innerHTML=html;aggregation.value=hourlyDrill.level==='month'?hourlyAggregation:(hourlyAggregation==='hour'?'hour':'day');}}
 }
 function renderHourlyPeriodTable(bins){
  const wrap=$('hourlyPeriodTableWrap');if(!wrap)return;
