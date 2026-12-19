@@ -131,6 +131,12 @@ function initSwitcher(){
   const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';}};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   let revealStage=null;
+  const setPaperPosition=(stage,value)=>{
+   const visible=Math.max(0,Math.min(stage.offsetHeight,value+22));
+   stage.dataset.reveal=String(value);
+   stage.style.clipPath='inset(0 0 '+Math.max(0,stage.offsetHeight-visible)+'px 0)';
+   if(stage._roller)stage._roller.style.transform='translateY('+Math.max(0,value-13)+'px)';
+  };
   function ensureRevealStage(){
    if(revealStage)return revealStage;
    revealStage=document.createElement('div');revealStage.className='graph-reveal-stage';revealStage.setAttribute('aria-hidden','true');
@@ -150,6 +156,7 @@ function initSwitcher(){
     stage.style.left='0px';stage.style.right='0px';stage.style.height=Math.max(520,frame.offsetHeight||820)+'px';
     stage.style.clipPath='inset(0 0 100% 0)';
     stage.classList.add('is-running');
+    setPaperPosition(stage,0);
     let current=0;
     const next=()=>{
      if(runId!==activeAnimation)return;
@@ -158,8 +165,8 @@ function initSwitcher(){
       const back=now=>{
        if(runId!==activeAnimation)return;
        const p=Math.min(1,(now-started)/duration),v=start*(1-ease(p));
-       stage.style.clipPath='inset(0 0 '+(100-v/Math.max(1,stage.offsetHeight)*100)+'% 0)';
-       if(p<1)frameId=requestAnimationFrame(back);else{frameId=0;stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 100% 0)';}
+       setPaperPosition(stage,v);
+       if(p<1)frameId=requestAnimationFrame(back);else{frameId=0;stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 100% 0)';if(stage._roller)stage._roller.style.transform='translateY(0)';}
       };
       frameId=requestAnimationFrame(back);return;
      }
@@ -167,8 +174,7 @@ function initSwitcher(){
      const tick=now=>{
       if(runId!==activeAnimation)return;
       const p=Math.min(1,(now-started)/step.duration),v=from+(to-from)*ease(p);
-      stage.dataset.reveal=String(v);
-      stage.style.clipPath='inset(0 0 '+(100-v/Math.max(1,stage.offsetHeight)*100)+'% 0)';
+      setPaperPosition(stage,v);
       if(p<1){frameId=requestAnimationFrame(tick);return;}
       frameId=0;
       if(step.hold)timerId=setTimeout(()=>{timerId=0;next();},step.hold);else next();
