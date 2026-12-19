@@ -77,14 +77,15 @@ function initSwitcher(){
   host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Denní průměr spotových cen v Kč za MWh">'+grid+'<path d="'+area+'" fill="#7651a8" opacity=".10"/><path d="'+path+'" fill="none" stroke="#7651a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
  }
  const definitions=[
-  {type:'monthly',label:'Měsíční data z',brand:'ecm',panel:localType==='monthly'?'local':'remote'},
-  {type:'hourly',label:'Hodinová data z',brand:'edc',panel:localType==='hourly'?'local':'remote'},
+  {type:'monthly',label:'a měsíční data z',brand:'ecm',panel:localType==='monthly'?'local':'remote'},
+  {type:'hourly',label:'a hodinová data z',brand:'edc',panel:localType==='hourly'?'local':'remote'},
   {type:'spot',label:'SPOT ceny',brand:'ote',panel:'spot'}
  ];
  const buttons={};
  definitions.forEach(def=>{
   const button=document.createElement('button');button.type='button';button.className='shared-graph-tab';button.id='sharedGraphTab-'+def.type;button.setAttribute('role','tab');button.setAttribute('aria-controls',def.panel==='local'?panelLocal.id:def.panel==='spot'?panelSpot.id:panelRemote.id);
   button.setAttribute('aria-selected',String(def.type===localType));button.tabIndex=def.type===localType?0:-1;
+  if(def.brand==='ecm'||def.brand==='edc'){const own=document.createElement('span');own.className='shared-graph-brand shared-graph-brand-enerkom';const ownLogo=document.createElement('img');ownLogo.className='shared-graph-brand-logo';ownLogo.src='DATA_WEB/pribeh/assets/ikona-budik.png';ownLogo.alt='Logo ENERKOM';own.appendChild(ownLogo);button.appendChild(own);}
   const label=document.createElement('span');label.textContent=def.label;
   const brand=document.createElement('span');brand.className='shared-graph-brand shared-graph-brand-'+def.brand;
   const logo=document.createElement('img');logo.className='shared-graph-brand-logo';logo.alt=def.brand==='ecm'?'ECM System Solutions':def.brand==='edc'?'EDC – Elektroenergetické datové centrum':'OTE – Operátor trhu s elektřinou';
