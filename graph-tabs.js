@@ -106,6 +106,8 @@ function initSwitcher(){
   buttons[def.type]=button;tabs.appendChild(button);
  });
  function select(type){
+  cancelReveal();
+  if(revealStage&&frame.parentElement===revealStage){panelRemote.appendChild(frame);revealStage.remove();revealStage=null;}
   const localActive=type===localType,spotActive=type==='spot';
   for(const name of ['monthly','hourly','spot']){buttons[name].setAttribute('aria-selected',String(name===type));buttons[name].tabIndex=name===type?0:-1;}
   panelLocal.hidden=!localActive;panelRemote.hidden=localActive||spotActive;panelSpot.hidden=!spotActive;
@@ -128,41 +130,62 @@ function initSwitcher(){
   const numberButtons=[];
   const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let revealStage=null;
+  function ensureRevealStage(){
+   if(revealStage)return revealStage;
+   revealStage=document.createElement('div');revealStage.className='graph-reveal-stage';revealStage.setAttribute('aria-hidden','true');
+   revealStage.appendChild(frame);shell.appendChild(revealStage);
+   if(!frame.src)frame.src=remoteUrl;
+   return revealStage;
+  }
   function playReveal(index){
    cancelReveal();
    numberButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));button.classList.toggle('is-selected',i===index);});
-   const runId=activeAnimation,origin=window.scrollY;
-   const graph=local.querySelector('#all-history-graph-section')||local.querySelector('.all-history-graph')||local;
-   const graphTop=graph.getBoundingClientRect().top+window.scrollY;
-   const anchor=Math.max(0,Math.round(graphTop-Math.min(100,window.innerHeight*.14)));
-   const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-   const maxPeek=Math.min(Math.max(320,runs[index].steps.reduce((m,s)=>Math.max(m,s.to),0)),Math.max(0,maxScroll-anchor),Math.max(220,window.innerHeight*.58));
-   if(maxScroll<1||maxPeek<35)return;
-   let current=0;
-   const next=()=>{
+   const runId=activeAnimation,stage=ensureRevealStage();
+   const revealHeight=Math.min(Math.max(260,window.innerHeight*.55),Math.max(300,window.innerHeight-180));
+   const place=()=>{
     if(runId!==activeAnimation)return;
-    if(current>=runs[index].steps.length){
-     const start=window.scrollY,started=performance.now(),duration=650;
-     const returnTick=now=>{
-      if(runId!==activeAnimation)return;
-      const progress=Math.min(1,(now-started)/duration);
-      window.scrollTo(0,start+(origin-start)*ease(progress));
-      if(progress<1)frameId=requestAnimationFrame(returnTick);else frameId=0;
-     };
-     frameId=requestAnimationFrame(returnTick);return;
-    }
-    const step=runs[index].steps[current++],start=window.scrollY,target=Math.min(maxScroll,anchor+Math.min(step.to,maxPeek)),started=performance.now();
-    const tick=now=>{
+    const rect=tabbar.getBoundingClientRect(),shellRect=shell.getBoundingClientRect();
+    stage.style.top=(rect.bottom-shellRect.top)+'px';
+    stage.style.left='0px';stage.style.right='0px';stage.style.height=Math.max(520,frame.offsetHeight||820)+'px';
+    stage.style.clipPath='inset(0 0 100% 0)';
+    stage.classList.add('is-running');
+    let current=0;
+    const next=()=>{
      if(runId!==activeAnimation)return;
-     const progress=Math.min(1,(now-started)/step.duration);
-     window.scrollTo(0,start+(target-start)*ease(progress));
-     if(progress<1){frameId=requestAnimationFrame(tick);return;}
-     frameId=0;
-     if(step.hold){timerId=setTimeout(()=>{timerId=0;next();},step.hold);}else next();
+     if(current>=runs[index].steps.length){
+      const start=parseFloat(stage.dataset.reveal||'0'),started=performance.now(),duration=750;
+      const back=now=>{
+       if(runId!==activeAnimation)return;
+       const p=Math.min(1,(now-started)/duration),v=start*(1-ease(p));
+       stage.style.clipPath='inset(0 0 '+(100-v/Math.max(1,stage.offsetHeight)*100)+'% 0)';
+       if(p<1)frameId=requestAnimationFrame(back);else{frameId=0;stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 100% 0)';}
+      };
+      frameId=requestAnimationFrame(back);return;
+     }
+     const step=runs[index].steps[current++],from=Number(stage.dataset.reveal||0),to=Math.min(revealHeight,step.to),started=performance.now();
+     const tick=now=>{
+      if(runId!==activeAnimation)return;
+      const p=Math.min(1,(now-started)/step.duration),v=from+(to-from)*ease(p);
+      stage.dataset.reveal=String(v);
+      stage.style.clipPath='inset(0 0 '+(100-v/Math.max(1,stage.offsetHeight)*100)+'% 0)';
+      if(p<1){frameId=requestAnimationFrame(tick);return;}
+      frameId=0;
+      if(step.hold)timerId=setTimeout(()=>{timerId=0;next();},step.hold);else next();
+     };
+     frameId=requestAnimationFrame(tick);
     };
-    frameId=requestAnimationFrame(tick);
+    next();
    };
-   next();
+   const waitForFrame=()=>{
+    if(runId!==activeAnimation)return;
+    if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){place();return;}
+    frame.addEventListener('load',place,{once:true});
+    if(!frame.src)frame.src=remoteUrl;
+    timerId=setTimeout(()=>{timerId=0;if(runId===activeAnimation)place();},6000);
+   };
+   stage.dataset.reveal='0';
+   waitForFrame();
   }
   runs.forEach((run,index)=>{const button=document.createElement('button');button.type='button';button.className='graph-reveal-number';button.textContent=String(index+1);button.title=run.name;button.setAttribute('aria-label','Spustit animaci '+(index+1)+': '+run.name);button.setAttribute('aria-pressed',String(index===0));if(index===0)button.classList.add('is-selected');button.addEventListener('click',()=>playReveal(index));numberButtons.push(button);preview.appendChild(button);});
   const stopOnUserAction=event=>{
