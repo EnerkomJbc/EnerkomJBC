@@ -268,7 +268,8 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 #hourlyYearGraph .hourly-period-table-toggle{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;padding:0;border:1px solid #cbdccb;border-radius:5px;background:#f7faf7;color:#355b36;font-size:17px;line-height:1;cursor:pointer}
 #hourlyYearGraph .hourly-period-table-toggle:hover{background:#e5f0e5;border-color:#9bb99e}
 #hourlyYearGraph .hourly-period-table-wrap{margin:8px 0 10px;padding:8px 10px;border:1px solid #dce8dc;border-radius:7px;background:#fff;overflow:auto}
-#hourlyYearGraph .hourly-period-table{width:100%;border-collapse:collapse;font-size:12px}
+#hourlyYearGraph .hourly-period-table{}
+#hourlyYearGraph .hourly-period-table,#allocationOutlierReviewMount .allocation-outlier-table{width:100%;border-collapse:collapse;font-size:12px}
 #hourlyYearGraph .hourly-period-table th,#hourlyYearGraph .hourly-period-table td{padding:6px 9px;border-bottom:1px solid #e8eee8;text-align:right;white-space:nowrap}
 #hourlyYearGraph .hourly-period-table th:first-child,#hourlyYearGraph .hourly-period-table td:first-child{text-align:left}
 #hourlyYearGraph .hourly-period-table th{background:#f1f6f1;color:#355b36;font-weight:700}
@@ -660,7 +661,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 #allocationOutlierReviewMount .allocation-outlier-summary h3{margin:0 0 5px;color:#294d2c;font-size:18px}
 #allocationOutlierReviewMount .outlier-intro{margin:0 0 11px;color:#64748b;font-size:12px;line-height:1.5}
 #allocationOutlierReviewMount .allocation-outlier-table-wrap{overflow-x:auto}
-#allocationOutlierReviewMount .allocation-outlier-table{width:100%;border-collapse:collapse;font-size:12px}
+#allocationOutlierReviewMount .allocation-outlier-table{}
 #allocationOutlierReviewMount .allocation-outlier-table th,#allocationOutlierReviewMount .allocation-outlier-table td{padding:7px 8px;border-bottom:1px solid #e5ebe5;text-align:left;white-space:nowrap;vertical-align:middle}
 #allocationOutlierReviewMount .allocation-outlier-table th{background:#f4f8f4;color:#475569;font-size:11px;font-weight:700}
 #allocationOutlierReviewMount .allocation-outlier-table td.outlier-value{text-align:right;font-variant-numeric:tabular-nums}
@@ -761,17 +762,17 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-period-panel .hourly-drill-title{
  color:#355b36;font-size:12px;font-weight:700;white-space:nowrap;
 }
-.hourly-period-panel .hourly-period-range{
+.hourly-period-panel .hourly-period-range,.hourly-period-panel .hourly-drill-head button{
  display:inline-flex;align-items:center;min-height:30px;
- box-sizing:border-box;margin:0;padding:4px 7px;
- border:1px solid #d5e4d5;border-radius:6px;background:#fff;
- color:#355b36;font-size:11px;font-weight:600;white-space:nowrap;
+ box-sizing:border-box;margin:0;border-radius:6px;background:#fff;
+ color:#355b36;white-space:nowrap;
+}
+.hourly-period-panel .hourly-period-range{
+ padding:4px 7px;border:1px solid #d5e4d5;font-size:11px;font-weight:600;
 }
 .hourly-period-panel .hourly-drill-head button{
- display:inline-flex;align-items:center;justify-content:center;
- min-height:30px;box-sizing:border-box;margin:0;padding:4px 8px;
- border:1px solid #cbd8cb;border-radius:6px;background:#fff;
- color:#355b36;font:600 12px 'Segoe UI',Arial,sans-serif;white-space:nowrap;
+ justify-content:center;padding:4px 8px;border:1px solid #cbd8cb;
+ font:600 12px 'Segoe UI',Arial,sans-serif;
 }
 .hourly-period-panel .hourly-drill-head button[hidden]{display:none!important}
 .hourly-period-panel .hourly-period-nav{font-size:15px}
