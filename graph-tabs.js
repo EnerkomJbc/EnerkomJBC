@@ -74,8 +74,13 @@ function initSwitcher(){
   button.tabIndex=def.type===localType?0:-1;
   const label=document.createElement('span');label.textContent=def.label;
   const brand=document.createElement('span');brand.className='shared-graph-brand '+(def.brand==='ecm'?'shared-graph-brand-ecm':'shared-graph-brand-edc');
-  if(def.brand==='ecm'){const ecm=document.createElement('b');ecm.textContent='ECM';const marfy=document.createElement('em');marfy.textContent='marfy';brand.append(ecm,marfy);}
-  else{brand.textContent='EDC';}
+  const logo=document.createElement('img');
+  logo.className='shared-graph-brand-logo';
+  logo.alt=def.brand==='ecm'?'ECM System Solutions':'EDC – Elektroenergetické datové centrum';
+  logo.src=def.brand==='ecm'
+   ?'https://www.ecmsystem.cz/assets/front/images/logos/ecm_logo.svg'
+   :'edc-logo.svg?v=82-vector-logo-2';
+  brand.appendChild(logo);
   button.append(label,brand);
   button.addEventListener('click',()=>select(def.type));
   button.addEventListener('keydown',event=>{
