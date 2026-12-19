@@ -1857,20 +1857,28 @@ function renderChangeSummary(){
  $('edcChangeSubtitle').textContent='Původní EDC vs. návrh · '+x.oldRelations+' → '+x.newRelations+' relací';
 }
 function buildReviewData(oldRows,newRows,targetMonth,report){
- const oldMap=new Map(),newMap=new Map(),metaByConsumer=new Map(),metaBySource=new Map();
+ const oldByConsumer=new Map(),plannedByConsumer=new Map(),metaByConsumer=new Map(),metaBySource=new Map();
  for(const x of (Array.isArray(allocationDetailBaseConfig)?allocationDetailBaseConfig:[])){
   if(x.consumer&&!metaByConsumer.has(x.consumer))metaByConsumer.set(x.consumer,x.name||x.consumer);
   if(x.source)metaBySource.set(x.source,x.sourceName||allocationSourceNames[x.source]||x.source);
  }
- for(const r of oldRows)for(const x of r.links)oldMap.set(r.consumer+'|'+x.ean,{consumer:r.consumer,source:x.ean,key:keyNum(x.key),priority:x.slot});
- for(const r of newRows)for(const x of r.links)newMap.set(r.consumer+'|'+x.ean,{consumer:r.consumer,source:x.ean,key:keyNum(x.key),priority:x.slot});
+ const addGrouped=(groups,rows)=>{
+  for(const r of rows)for(const x of r.links){
+   let bySource=groups.get(r.consumer);
+   if(!bySource){bySource=new Map();groups.set(r.consumer,bySource)}
+   bySource.set(x.ean,{consumer:r.consumer,source:x.ean,key:keyNum(x.key),priority:x.slot});
+  }
+ };
+ addGrouped(oldByConsumer,oldRows);addGrouped(plannedByConsumer,newRows);
  const consumers=[...new Set([...oldRows.map(r=>r.consumer),...newRows.map(r=>r.consumer)])].sort((a,b)=>a.localeCompare(b,'cs'));
  const items=consumers.map(consumer=>{
-  const old=[...oldMap.values()].filter(x=>x.consumer===consumer),planned=[...newMap.values()].filter(x=>x.consumer===consumer);
+  const old=[...(oldByConsumer.get(consumer)?.values()||[])],planned=[...(plannedByConsumer.get(consumer)?.values()||[])];
   const oldByPriority=new Map(old.map(x=>[x.priority,x])),plannedByPriority=new Map(planned.map(x=>[x.priority,x]));
+  const oldPriorityBySource=new Map(old.map(x=>[x.source,x.priority])),plannedPriorityBySource=new Map(planned.map(x=>[x.source,x.priority]));
   const slots=Array.from({length:5},(_,i)=>{
    const a=oldByPriority.get(i+1)||null,b=plannedByPriority.get(i+1)||null;
-   const moved=(a&&planned.some(x=>x.source===a.source&&x.priority!==a.priority))||(b&&old.some(x=>x.source===b.source&&x.priority!==b.priority));
+   const plannedPriority=a?plannedPriorityBySource.get(a.source):undefined,oldPriority=b?oldPriorityBySource.get(b.source):undefined;
+   const moved=(a&&plannedPriority!==undefined&&plannedPriority!==a.priority)||(b&&oldPriority!==undefined&&oldPriority!==b.priority);
    const state=!a&&!b?'empty':!a?'added':!b?'removed':a.source!==b.source||Math.abs(a.key-b.key)>0.0000005?'changed':'same';
    return {priority:i+1,old:a,planned:b,state:state==='same'&&moved?'changed':state};
   });
@@ -1954,7 +1962,13 @@ async function generateChanges(mode='changes',popup=null){
   }
   const edcPairs=new Set();
   for(const row of rows)for(const link of row.links){const pair=row.consumer+'|'+link.ean;if(edcPairs.has(pair))throw Error('EDC sestava obsahuje duplicitní vazbu '+link.ean+' → '+row.consumer+'.');edcPairs.add(pair)}
-  const finals=[...new Set([...rows.map(row=>row.consumer),...Array.from(reportMap.values(),v=>v.consumer)])].map(consumer=>({consumer,links:[...reportMap.values()].filter(v=>v.consumer===consumer).sort((a,b)=>a.priority-b.priority).map((v,i)=>({ean:v.source,key:fmtKey(v.percent/100),slot:i+1}))}));
+  const finalLinksByConsumer=new Map();
+  for(const value of reportMap.values()){
+   let links=finalLinksByConsumer.get(value.consumer);
+   if(!links){links=[];finalLinksByConsumer.set(value.consumer,links)}
+   links.push(value);
+  }
+  const finals=[...new Set([...rows.map(row=>row.consumer),...finalLinksByConsumer.keys()])].map(consumer=>({consumer,links:(finalLinksByConsumer.get(consumer)||[]).sort((a,b)=>a.priority-b.priority).map((v,i)=>({ean:v.source,key:fmtKey(v.percent/100),slot:i+1}))}));
   changeSummary=buildChangeSummary(rows,finals);
   comparisonReview=buildReviewData(rows,finals,targetMonth,report);
   if(mode==='review'){reviewIndex=0;reviewPopup=popup||reviewPopup;if(reviewPopup&&!reviewPopup.closed)renderReviewPopup();else{renderReview();$('edcReviewModal').classList.add('open');$('edcReviewModal').setAttribute('aria-hidden','false')}}
