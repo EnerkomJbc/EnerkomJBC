@@ -30,7 +30,7 @@ tr:hover td{background:#f4f8f4}/* ENERKOM – jednotné společné zápatí cel�
 .contact-link strong,.version-toggle strong{display:block;margin-bottom:3px;color:#334155;font-size:13px}
 .contact-link small,.version-toggle small{display:block;color:#64748b;font-size:12px}
 .version-toggle{width:100%;cursor:pointer}
-.version-toggle .version-chevron{margin-left:auto;width:17px;height:17px;transition:transform .2s}
+.version-toggle .version-chevron,.data-vision-toggle .vision-chevron{margin-left:auto;width:17px;height:17px;transition:transform .2s}
 .version-toggle[aria-expanded="true"] .version-chevron{transform:rotate(180deg)}
 .version-panel{scroll-margin-top:18px;display:none;margin-top:10px;padding:15px 18px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .version-panel.open{display:block}
@@ -38,7 +38,7 @@ tr:hover td{background:#f4f8f4}/* ENERKOM – jednotné společné zápatí cel�
 .data-vision-toggle{display:flex;align-items:center;gap:11px;width:100%;padding:13px 16px;border:0;background:#fff;color:#355b36;text-align:left;font:inherit;cursor:pointer}
 .data-vision-toggle:hover{background:#f2f7f2}
 .data-vision-toggle strong{color:#334155;font-size:14px}
-.data-vision-toggle .vision-chevron{width:17px;height:17px;margin-left:auto;transition:transform .2s}
+
 .data-vision-toggle[aria-expanded="true"] .vision-chevron{transform:rotate(180deg)}
 .data-vision-panel{display:none;padding:4px 18px 16px;color:#475569;font-size:13px;line-height:1.6}
 .data-vision-panel.open{display:block}
