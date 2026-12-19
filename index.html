@@ -196,23 +196,23 @@
         }
         
         /* Přepínač pohledů (Návrh 4 - zelený styl) */
-        .map-toolbar { position: relative; z-index: 4100; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; overflow: visible; }
-        .view-switcher { display: flex; justify-content: center; gap: 10px; margin-bottom: 0; flex-wrap: nowrap; overflow: visible; white-space: nowrap; }
+        .map-toolbar{position:relative;z-index:4100;display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;margin:0 0 15px;overflow:visible;padding:0 12px;background:#eef3ee;border:1px solid #d5e2d5;border-radius:9px 9px 0 0;box-sizing:border-box}
+        .map-toolbar .view-switcher{display:flex;justify-content:center;align-items:flex-end;gap:5px;margin:0;padding:9px 0 0;min-width:0;flex:1 1 auto;flex-wrap:nowrap;overflow:visible;white-space:nowrap}
         .map-settings-menu { position: relative; flex: 0 0 auto; }
         .map-settings-toggle { min-width: 48px; }
         .config-section { display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 4200; width: min(620px, calc(100vw - 40px)); box-sizing: border-box; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); border: 1px solid #d5dfd5; margin: 0; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; overflow: visible; white-space: normal; }
         .map-settings-menu.open .config-section { display: flex; }
         .config-section .config-group { flex: 0 0 auto; }
         .config-section #manualLimitsGroup { flex-wrap: wrap !important; white-space: normal; }
-        @media(max-width:700px) { .map-toolbar { justify-content: flex-start; } .view-switcher { justify-content: flex-start; overflow-x: auto; max-width: calc(100% - 58px); } .view-btn { padding: 8px 10px; font-size: 12px; } .config-section { right: 0; max-width: calc(100vw - 40px); } }
+        @media(max-width:700px) { .view-btn { padding: 8px 10px; font-size: 12px; } .config-section { right: 0; max-width: calc(100vw - 40px); } }
         .view-btn { padding: 10px 16px; border: 2px solid var(--brand-green); background: white; color: var(--brand-green-dark); border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; flex: 0 0 auto; }
         .view-icon { width: 21px; height: 21px; flex: 0 0 21px; }
         .view-btn.active { background: var(--brand-green); color: white; }
         .view-btn:hover:not(.active) { background: var(--brand-green-light); }
 
         /* V82 – pohledy mapy používají stejný vzhled záložek jako společné grafy. */
-        .map-toolbar{justify-content:flex-start;align-items:flex-end;gap:8px;margin:0 0 15px;padding:0 12px;background:#eef3ee;border:1px solid #d5e2d5;border-radius:9px 9px 0 0;box-sizing:border-box}
-        .map-toolbar .view-switcher{align-items:flex-end;gap:5px;margin:0;padding:9px 0 0;min-width:0;flex:1 1 auto}
+        
+        
         .map-toolbar .view-btn{min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-size:14px;font-weight:600;gap:10px;transition:background .15s,color .15s,border-color .15s}
         .map-toolbar .view-btn:hover:not(.active){background:#f7faf7}
         .map-toolbar .view-btn.active{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
