@@ -812,3 +812,26 @@ body{
     animation:none;
   }
 }
+
+
+/* V82 – úprava hlavního motta příběhu a vyrovnání délky všech tří řádků. */
+.story-intro h1{
+  font-size:clamp(1.815rem,3.3vw,2.695rem);
+}
+.story-intro .story-intro-lead,
+.story-intro .story-intro-detail{
+  width:100%;
+  max-width:none;
+  font-size:clamp(.72rem,1.35vw,1.22rem);
+  line-height:1.4;
+  white-space:nowrap;
+}
+@media(max-width:560px){
+  .story-intro h1{
+    font-size:clamp(1.485rem,6.6vw,1.98rem);
+  }
+  .story-intro .story-intro-lead,
+  .story-intro .story-intro-detail{
+    font-size:clamp(.68rem,2.7vw,.88rem);
+  }
+}
