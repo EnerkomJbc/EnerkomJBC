@@ -208,3 +208,9 @@ body.enerkom-story-open{overflow:hidden}
 
 /* V82 – společná konstrukce překryvných oken napříč stránkami */
 .cleanup-modal,.history-modal,.info-modal,.upload-info-modal,.allocation-progress-modal,.edc-change-modal,.allocation-vision-modal,.hourly-color-modal,.allocation-semaphore-modal,.hourly-help-modal,.allocation-analysis-modal,.edc-review-modal,#allocationStoreHistoryModal,.allocation-consumer-modal{position:fixed;inset:0;align-items:center;justify-content:center}
+
+/* V82 – sjednocený vzhled záložek mapy a sdílených grafů */
+.map-toolbar .view-btn,.shared-graph-tab{min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-size:14px;font-weight:600;gap:10px;transition:background .15s,color .15s,border-color .15s}
+.map-toolbar .view-btn.active,.shared-graph-tab[aria-selected="true"]{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
+.map-toolbar .view-btn:hover:not(.active),.shared-graph-tab:hover:not([aria-selected="true"]){background:#f7faf7}
+@media(max-width:700px){.map-toolbar .view-btn{flex:0 0 auto;min-height:44px;padding:8px 10px;font-size:12px;gap:6px}}
