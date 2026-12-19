@@ -186,6 +186,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-period-range.partial{border-color:#e6c99f;background:#fff8ed;color:#b96b20}
 @media(max-width:600px){.hourly-period-panel{align-items:flex-start;flex-direction:column;gap:7px}}
 .hourly-drill-head button{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 10px;color:#355b36;cursor:pointer}
+.hourly-aggregation-select{border:1px solid #cbd5cb;border-radius:5px;background:#f7faf7;padding:5px 9px;color:#355b36;font:inherit;font-size:12px;max-width:190px;cursor:pointer}.hourly-aggregation-select[hidden]{display:none}
 .hourly-legend-production{background:#25834b}.hourly-legend-sharing{background:#287fc2}.hourly-legend-consumption{background:#df8420}.hourly-metric-toggle[data-metric="production"].active{background:#e2f1e6;border-color:#25834b;color:#185b32}.hourly-metric-toggle[data-metric="sharing"].active{background:#e1effb;border-color:#287fc2;color:#174f82}.hourly-metric-toggle[data-metric="consumption"].active{background:#fff0dc;border-color:#df8420;color:#8c4a08}
 .hourly-layer-note{margin-top:5px;color:#718071;font-size:11px}
 .hourly-layer-note[hidden]{display:none}
