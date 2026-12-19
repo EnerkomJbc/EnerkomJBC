@@ -167,10 +167,10 @@ function initSwitcher(){
      return;
     }
     if(index===5||index===6){
-     const width=stage.clientWidth,roller=stage._roller,isDeep=index===6,half=isDeep?25:19;
+     const width=stage.clientWidth,roller=stage._roller,isDeep=index===6,half=isDeep?34:19;
      const paperClass=isDeep?'is-curled':'is-sheet';
      stage.style.clipPath='inset(0 100% 0 0)';
-     if(roller){roller.classList.add(paperClass);roller.style.top='12px';roller.style.bottom='12px';roller.style.width=(half*2)+'px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(-half)+'px';roller.style.transform=isDeep?'perspective(100px) rotateY(-38deg)':'perspective(110px) rotateY(-25deg)';}
+     if(roller){roller.classList.add(paperClass);roller.style.top='12px';roller.style.bottom='12px';roller.style.width=(half*2)+'px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(-half)+'px';roller.style.transform=isDeep?'perspective(78px) rotateY(-58deg)':'perspective(110px) rotateY(-25deg)';}
      const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 '+Math.max(0,width-v)+'px 0 0)';if(roller)roller.style.left=(v-half)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
      animate(0,width,2000,()=>animate(width,0,2000,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 100% 0 0)';if(roller){roller.classList.remove('is-sheet','is-curled');roller.style.cssText='';}}));
      return;
