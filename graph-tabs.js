@@ -140,7 +140,8 @@ function initSwitcher(){
   function ensureRevealStage(){
    if(revealStage)return revealStage;
    revealStage=document.createElement('div');revealStage.className='graph-reveal-stage';revealStage.setAttribute('aria-hidden','true');
-   revealStage.appendChild(frame);shell.appendChild(revealStage);
+   const roller=document.createElement('div');roller.className='graph-paper-roller';roller.setAttribute('aria-hidden','true');
+   revealStage.appendChild(frame);revealStage.appendChild(roller);revealStage._roller=roller;shell.appendChild(revealStage);
    if(!frame.src)frame.src=remoteUrl;
    return revealStage;
   }
