@@ -128,7 +128,7 @@ function initSwitcher(){
   ];
   let activeAnimation=0,frameId=0,timerId=0;
   const numberButtons=[];
-  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;};
+  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';}};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   let revealStage=null;
   function ensureRevealStage(){
