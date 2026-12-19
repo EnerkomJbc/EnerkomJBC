@@ -54,7 +54,8 @@ function prepareInitialPercents(model){
  for(const ids of model.bySource){
   let guard=0;
   while(guard++<ids.length+2){
-   const excess=ids.reduce((a,i)=>a+p[i],0)-sourceMaxSum(ids,p);
+   let sum=0,minima=0;for(let n=0;n<ids.length;n++){const value=p[ids[n]];sum+=value;if(Math.abs(value-MIN_LINK_PERCENT)<1e-6)minima++}
+   const excess=sum-(100-0.1*minima);
    if(excess<=1e-8)break;
    const donors=ids.filter(i=>p[i]>MIN_LINK_PERCENT+1e-8).sort((a,b)=>p[b]-p[a]);
    if(!donors.length)throw Error("U zdroje "+model.links[ids[0]].source.slice(-4)+" nelze dodržet minimum 1,9 % a limit součtu.");
@@ -199,8 +200,8 @@ async function runSingle(payload,windowed=false){
  const moveHistory=[],roundHistory=[];
  const tryBestMoveForSource=async(sourceIndex,step)=>{
   const ids=model.bySource[sourceIndex];if(ids.length<2)return false;
-  const efficiency=ids.map(i=>({i,e:(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[i],h:coefficient[i]}));
-  const donors=efficiency.filter(x=>current[x.i]-step>=MIN_LINK_PERCENT-1e-8),recipients=efficiency.filter(x=>current[x.i]+step<=100);
+  const donors=[],recipients=[];
+  for(const i of ids){const e=(currentEval.pairTotals[i]/Math.max(1,current[i]))*sizeFactor[i],h=coefficient[i];if(current[i]-step>=MIN_LINK_PERCENT-1e-8)donors.push({i,e,h});if(current[i]+step<=100)recipients.push({i,e,h})}
   const candidates=[];
   for(const d of donors)for(const r of recipients)if(d.i!==r.i)candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
   candidates.sort((x,y)=>y.gap-x.gap||y.hGap-x.hGap||x.from-y.from||x.to-y.to);
