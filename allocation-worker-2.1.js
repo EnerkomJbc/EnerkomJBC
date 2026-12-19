@@ -28,9 +28,10 @@ function parseProfile(item,model,adjustments){
   for(let i=0;i<model.links.length;i++){const ci=model.links[i].ci;C[t*model.links.length+i]=consCols[ci]?Math.max(0,-num(rows[t][consCols[ci]]))*scale[i]:0}
   for(let i=0;i<model.links.length;i++)if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));
  }
- const days=new Set(rows.map(r=>r[dateKey])).size;
+ const days=new Set();for(let t=0;t<rows.length;t++)days.add(rows[t][dateKey]);
  let missingSources=0,missingConsumers=0;for(let i=0;i<prodCols.length;i++)if(!prodCols[i])missingSources++;for(let i=0;i<consCols.length;i++)if(!consCols[i])missingConsumers++;
- return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,shareAvailable:shareCols.map(Boolean),missingSources,missingConsumers};
+ const shareAvailable=new Array(shareCols.length);for(let i=0;i<shareCols.length;i++)shareAvailable[i]=!!shareCols[i];
+ return {period:item.period,rows:rows.length,days:days.size,monthDays:periodDays(item.period),P,C,actualPairs,shareAvailable,missingSources,missingConsumers};
 }
 function buildModel(config){
  const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),originalPercent:Math.max(0,num(x.originalPercent??x.percent)),name:x.name||"",sourceName:x.sourceName||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
@@ -190,8 +191,11 @@ async function runSingle(payload,windowed=false){
  const globalMedian=known.length?known[Math.floor(known.length/2)]:0;
  for(let i=0;i<model.links.length;i++){
   if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
-  else{const sameSource=model.bySource[model.links[i].si].filter(j=>coefficientWeight[j]>0).map(j=>coefficient[j]).sort((a,b)=>a-b);coefficient[i]=sameSource.length?sameSource[Math.floor(sameSource.length/2)]:globalMedian;coefficientEstimated[i]=true}
  }
+ const sourceKnownValues=model.bySource.map(()=>[]);
+ for(let i=0;i<model.links.length;i++)if(coefficientWeight[i]>0)sourceKnownValues[model.links[i].si].push(coefficient[i]);
+ sourceKnownValues.forEach(values=>values.sort((a,b)=>a-b));
+ for(let i=0;i<model.links.length;i++)if(coefficientWeight[i]===0){const values=sourceKnownValues[model.links[i].si];coefficient[i]=values.length?values[Math.floor(values.length/2)]:globalMedian;coefficientEstimated[i]=true}
  const sizeBase=linkConsumerSize,sortedSizes=[];for(let i=0;i<sizeBase.length;i++)if(sizeBase[i]>0)sortedSizes.push(sizeBase[i]);sortedSizes.sort((a,b)=>a-b);const medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
  const sizeFactor=sizeBase.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
