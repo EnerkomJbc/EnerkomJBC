@@ -14,8 +14,10 @@ function canonical(v){const m=String(v||"").match(/\d{18}/);return m?m[0]:String
 function periodDays(p){const [y,m]=p.split("-").map(Number);return new Date(y,m,0).getDate()}
 function parseProfile(item,model,adjustments){
  const rows=csv(item.production),shares=csv(item.sharing);if(!rows.length||!shares.length)throw Error("Hodinová data "+item.period+" jsou prázdná.");
- const keys=rows.map(r=>[r[header(rows,x=>norm(x)==="datum")],r[header(rows,x=>norm(x)==="hodina")],r[header(rows,x=>norm(x)==="poradi")]].join("|"));
- const skeys=shares.map(r=>[r[header(shares,x=>norm(x)==="datum")],r[header(shares,x=>norm(x)==="hodina")],r[header(shares,x=>norm(x)==="poradi")]].join("|"));
+ const dateKey=header(rows,x=>norm(x)==="datum"),hourKey=header(rows,x=>norm(x)==="hodina"),orderKey=header(rows,x=>norm(x)==="poradi");
+ const shareDateKey=header(shares,x=>norm(x)==="datum"),shareHourKey=header(shares,x=>norm(x)==="hodina"),shareOrderKey=header(shares,x=>norm(x)==="poradi");
+ const keys=rows.map(r=>[r[dateKey],r[hourKey],r[orderKey]].join("|"));
+ const skeys=shares.map(r=>[r[shareDateKey],r[shareHourKey],r[shareOrderKey]].join("|"));
  if(keys.length!==skeys.length||keys.some((k,i)=>k!==skeys[i]))throw Error("Výroba a sdílení nemají shodné hodinové klíče v období "+item.period+".");
  const ph=Object.keys(rows[0]),prodCols=model.sources.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-D")||null),consCols=model.consumers.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-O")||null);
  const sh=Object.keys(shares[0]),shareCols=model.links.map(l=>sh.find(h=>h.toUpperCase()===l.source+"-"+l.consumer)||null);
