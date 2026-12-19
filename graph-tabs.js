@@ -14,10 +14,13 @@ function isolateGraph(){
  let node=root.parentElement;
  while(node&&node!==document.body){node.classList.add('graph-embed-keep');node=node.parentElement;}
  root.style.width='100%';root.style.maxWidth='none';
- const send=()=>{const height=Math.ceil(Math.max(root.scrollHeight,root.getBoundingClientRect().height,document.documentElement.scrollHeight,document.body.scrollHeight)+24);if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);};
+ const table=document.querySelector('#hourlyPeriodTableWrap');
+ document.documentElement.style.height='auto';document.body.style.height='auto';document.body.style.overflowY='visible';
+ const send=()=>{const rect=root.getBoundingClientRect();const tableBottom=table?table.getBoundingClientRect().bottom+window.scrollY:0;const height=Math.ceil(Math.max(root.scrollHeight,rect.height,document.documentElement.scrollHeight,document.body.scrollHeight,tableBottom)+40);if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:embed,height},location.origin);};
  window.addEventListener('load',send);window.addEventListener('resize',send);
- if('ResizeObserver'in window){const ro=new ResizeObserver(send);ro.observe(root);}
+ if('ResizeObserver'in window){const ro=new ResizeObserver(send);[root,document.body,table].filter(Boolean).forEach(el=>ro.observe(el));}
  new MutationObserver(send).observe(root,{childList:true,subtree:true,attributes:true});
+ document.getElementById('hourlyPeriodTableToggle')?.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(send)));
  requestAnimationFrame(()=>requestAnimationFrame(send));setTimeout(send,700);
 }
 function initSwitcher(){
@@ -34,12 +37,10 @@ function initSwitcher(){
  frame.addEventListener('load',()=>{try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}});
  panelRemote.appendChild(frame);
  const spotIntro=document.createElement('div');spotIntro.className='spot-preview-intro';
- spotIntro.innerHTML='<div class="spot-preview-copy"><h2>Spotové ceny elektřiny</h2><p>Spotové ceny jsou plně zaimplementované do hodinového grafu v záložce <strong>Hodinová data z EDC</strong>. V grafu je lze zapnout tlačítkem <strong>✓ SPOT</strong> v legendě.</p><p>V nastavení grafu lze zapnout nebo vypnout <strong>DPH</strong> a nastavit obchodní <strong>paušál v Kč/MWh</strong>. Tyto volby se promítnou do zobrazené ceny SPOT. Ukázkový graf níže zobrazuje archivní denní průměry přímo z hodinového skladu ENERKOM, bez DPH a bez paušálu.</p></div><div class="spot-preview-toggle-wrap"><div class="spot-preview-toggle-label">Ukázka tlačítka v hodinovém grafu</div><button type="button" class="spot-preview-toggle spot-preview-ready" id="spotPreviewToggle" aria-pressed="true"><span class="spot-preview-check" aria-hidden="true">✓</span> SPOT</button><div class="spot-preview-status" id="spotPreviewToggleStatus">Zelená fajfka – ceny jsou načtené a SPOT je aktivní.</div></div>';
+ spotIntro.innerHTML='<div class="spot-preview-copy"><h2>Spotové ceny elektřiny</h2><p>Spotové ceny jsou plně zaimplementované do hodinového grafu v záložce <strong>Hodinová data z EDC</strong>. V grafu je lze zapnout tlačítkem <strong>✓ SPOT</strong> v legendě.</p><p>V nastavení grafu lze zapnout nebo vypnout <strong>DPH</strong> a nastavit obchodní <strong>paušál v Kč/MWh</strong>. Tyto volby se promítnou do zobrazené ceny SPOT. Ukázkový graf níže zobrazuje archivní denní průměry přímo z hodinového skladu ENERKOM, bez DPH a bez paušálu.</p></div><div class="spot-preview-toggle-wrap"><div class="spot-preview-toggle-label">Ukázka tlačítka v hodinovém grafu</div><button type="button" class="spot-preview-toggle spot-preview-ready" id="spotPreviewToggle" aria-pressed="true"><span class="spot-preview-check" aria-hidden="true">✓</span> SPOT</button><div class="spot-preview-status" id="spotPreviewToggleStatus">Zelená fajfka – ceny jsou načtené a SPOT je aktivní.</div><div class="spot-preview-check-help"><span><i class="off">✓</i> šedá – vypnuto</span><span><i class="loading">✓</i> žlutá – načítání</span><span><i class="ready">✓</i> zelená – načteno, aktivní</span></div></div>';
  const chartCard=document.createElement('section');chartCard.className='spot-preview-chart-card';
  chartCard.innerHTML='<div class="spot-preview-chart-head"><div><h3>SPOT ceny – posledních 30 dní</h3><p id="spotPreviewRange">Načítám období…</p></div><span class="spot-preview-unit">Kč/MWh</span></div><div id="spotPreviewChart" class="spot-preview-chart" role="img" aria-label="Graf denních průměrů spotových cen za posledních 30 dní"><div class="spot-preview-loading">Načítám ceny z hodinového skladu ENERKOM…</div></div><div class="spot-preview-source">Zdroj: vlastní archiv ENERKOM · hodinové a denní hodnoty uložené v DATA_WEB/HOURLY. Zobrazená křivka je denní průměr.</div>';
- const stateLegend=document.createElement('div');stateLegend.className='spot-preview-state-legend';
- stateLegend.innerHTML='<span><i class="spot-state-dot off">✓</i> Šedá – vypnuto</span><span><i class="spot-state-dot loading">✓</i> Žlutá – načítání</span><span><i class="spot-state-dot ready">✓</i> Zelená – načteno, aktivní</span><span><i class="spot-state-dot error">✓</i> Červená – chyba načtení</span>';
- panelSpot.append(spotIntro,chartCard,stateLegend);
+ panelSpot.append(spotIntro,chartCard);
  let spotLoaded=false,spotLoading=false;
  async function loadSpotPreview(){
   if(spotLoaded||spotLoading)return;spotLoading=true;
