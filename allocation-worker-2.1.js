@@ -28,7 +28,7 @@ function parseProfile(item,model,adjustments){
   for(let i=0;i<model.links.length;i++){const ci=model.links[i].ci;C[t*model.links.length+i]=consCols[ci]?Math.max(0,-num(rows[t][consCols[ci]]))*scale[i]:0}
   for(let i=0;i<model.links.length;i++)if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));
  }
- const dateCol=header(rows,x=>norm(x)==="datum"),days=new Set(rows.map(r=>r[dateCol])).size;
+ const days=new Set(rows.map(r=>r[dateKey])).size;
  return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length};
 }
 function buildModel(config){
@@ -129,12 +129,12 @@ function weights(profiles,target){
  if(!sum)throw Error("Nelze stanovit váhy historických hodinových období.");
  profiles.forEach(p=>p.weight=p.raw/sum);
 }
-function evaluate(model,profiles,pct,targetDays,collect,windowed=false){
- let score=0,all=collect?new Float64Array(model.links.length):null,production=collect?new Float64Array(model.sources.length):null;
+function evaluate(model,profiles,pct,targetDays,collect,windowed=false,sourceProductionBase=null){
+ let score=0,all=collect?new Float64Array(model.links.length):null,production=collect?(sourceProductionBase?sourceProductionBase.slice():new Float64Array(model.sources.length)):null;
  for(const p of profiles){
   const factor=targetDays/Math.max(1,p.days),r=simulate(model,p,pct,collect,windowed);score+=p.weight*r.total*factor;
   if(collect){for(let i=0;i<all.length;i++)all[i]+=p.weight*r.pairTotals[i]*factor;
-   for(let t=0;t<p.rows;t++)for(let s=0;s<model.sources.length;s++)production[s]+=p.weight*p.P[t*model.sources.length+s]*factor}
+  }
  }
  return {score,pairTotals:all,sourceProduction:production};
 }
@@ -144,7 +144,9 @@ async function runSingle(payload,windowed=false){
  const profiles=(payload.history||[]).map(x=>parseProfile(x,model,adjustments));if(profiles.length!==6)throw Error("OPT-2.06 vyžaduje přesně šest dostupných hodinových období; načteno "+profiles.length+".");
  weights(profiles,payload.targetMonth);
  const targetDays=periodDays(payload.targetMonth);
- const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,targetDays,true,windowed);
+ const sourceProductionBase=new Float64Array(model.sources.length);
+ for(const p of profiles){const factor=targetDays/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let si=0;si<model.sources.length;si++)sourceProductionBase[si]+=p.weight*p.P[t*model.sources.length+si]*factor}
+ const pct=prepareInitialPercents(model),initial=evaluate(model,profiles,pct,targetDays,true,windowed,sourceProductionBase);
  const coefficient=new Float64Array(model.links.length),coefficientWeight=new Float64Array(model.links.length),linkConsumerSize=new Float64Array(model.links.length);
  profiles.forEach(p=>{
   const sourceTotals=new Float64Array(model.sources.length);
@@ -178,7 +180,7 @@ async function runSingle(payload,windowed=false){
    const test=evaluate(model,profiles,next,targetDays,false,windowed);evaluations++;
    if(test.score>currentEval.score+EPS){
     const before=currentEval.score,from=model.links[candidate.from],to=model.links[candidate.to],fromBefore=current[candidate.from],toBefore=current[candidate.to];
-    current=next;currentEval=evaluate(model,profiles,current,targetDays,true,windowed);moves++;
+    current=next;currentEval=evaluate(model,profiles,current,targetDays,true,windowed,sourceProductionBase);moves++;
     moveHistory.push({round:rounds,move:moves,source:from.source,sourceName:from.sourceName,fromConsumer:from.consumer,toConsumer:to.consumer,fromName:from.name||"",toName:to.name||"",step,fromBefore,fromAfter:current[candidate.from],toBefore,toAfter:current[candidate.to],beforeKwh:before,afterKwh:currentEval.score,gainKwh:currentEval.score-before});
     return true;
    }
@@ -203,7 +205,7 @@ async function runSingle(payload,windowed=false){
   }
   roundHistory.push({round,beforeKwh:roundStart,afterKwh:currentEval.score,gainKwh:currentEval.score-roundStart,moves:moves-roundMovesStart,totalMoves:moves,evaluations});
  }
- const finalPercents=roundFinalPercents(model,current),final=evaluate(model,profiles,finalPercents,targetDays,true,windowed),windowConsumption=new Float64Array(model.links.length);if(windowed){for(const p of profiles){const factor=p.weight*targetDays/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)windowConsumption[i]+=p.C[t*model.links.length+i]*factor}}}if(roundHistory.length){const last=roundHistory[roundHistory.length-1];last.continuousAfterKwh=last.afterKwh;last.roundingDeltaKwh=final.score-currentEval.score;last.afterKwh=final.score;last.gainKwh=final.score-last.beforeKwh;}
+ const finalPercents=roundFinalPercents(model,current),final=evaluate(model,profiles,finalPercents,targetDays,true,windowed,sourceProductionBase),windowConsumption=new Float64Array(model.links.length);if(windowed){for(const p of profiles){const factor=p.weight*targetDays/Math.max(1,p.days);for(let t=0;t<p.rows;t++)for(let i=0;i<model.links.length;i++){const l=model.links[i];if(p.P[t*model.sources.length+l.si]>=0.08)windowConsumption[i]+=p.C[t*model.links.length+i]*factor}}}if(roundHistory.length){const last=roundHistory[roundHistory.length-1];last.continuousAfterKwh=last.afterKwh;last.roundingDeltaKwh=final.score-currentEval.score;last.afterKwh=final.score;last.gainKwh=final.score-last.beforeKwh;}
  const values=model.links.map((l,i)=>({
   source:l.source,sourceName:l.sourceName,ean:l.consumer,name:l.name,priority:l.priority,currentPercent:pct[i],initialPercent:l.percent,originalPercent:l.originalPercent,continuousPercent:current[i],percent:finalPercents[i],
   simulatedKwh:final.pairTotals[i],windowConsumptionKwh:windowed?windowConsumption[i]:null,baselineSimulatedKwh:initial.pairTotals[i],deltaKwh:final.pairTotals[i]-initial.pairTotals[i],
