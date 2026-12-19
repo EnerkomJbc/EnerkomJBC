@@ -201,8 +201,10 @@ async function runSingle(payload,windowed=false){
   const candidates=[];
   for(const d of donors)for(const r of recipients)if(d.i!==r.i)candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
   candidates.sort((x,y)=>y.gap-x.gap||y.hGap-x.hGap||x.from-y.from||x.to-y.to);
+  const next=new Array(current.length);
   for(const candidate of candidates){
-   const next=current.slice();next[candidate.from]-=step;next[candidate.to]+=step;
+   for(let i=0;i<current.length;i++)next[i]=current[i];
+   next[candidate.from]-=step;next[candidate.to]+=step;
    if(!fitSourceLimit(ids,next,candidate.to)||!validSourceAllocation(ids,next))continue;
    const test=evaluate(model,profiles,next,targetDays,false,windowed);evaluations++;
    if(test.score>currentEval.score+EPS){
