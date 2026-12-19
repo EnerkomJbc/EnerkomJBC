@@ -183,8 +183,15 @@
    <div class="hourly-sun-setting" id="hourlySunSetting"><label for="hourlySunVariation">±</label><input id="hourlySunVariation" type="number" min="0" step="0.5" value="0.5" aria-label="Rozšíření solárního okna v hodinách"><span>h</span></div>
   </div>
 </div>
+<div class="hourly-range-controls" role="group" aria-label="Agregace dat a časová osa">
+ <div class="hourly-range-control"><label for="hourlyAggregation">Součty za</label><select id="hourlyAggregation" class="hourly-aggregation-select" aria-label="Agregace dat"><option value="month">Měsíc</option><option value="day">Den</option><option value="hour">Hodinu</option></select></div>
+ <div class="hourly-range-control hourly-timeline-control"><label for="hourlyTimelinePreset">Časová osa</label><select id="hourlyTimelinePreset" aria-label="Výběr časového období">
+  <option value="today">Dnes</option><option value="yesterday">Včera</option><option value="last7">Posledních 7 dní</option><option value="thisMonth">Tento měsíc</option><option value="lastMonth">Minulý měsíc</option><option value="thisYear" selected>Tento rok</option><option value="lastYear">Minulý rok</option><option value="custom">Vlastní</option>
+ </select></div>
+ <div class="hourly-custom-range" id="hourlyCustomRange" hidden><label>Od <input type="date" id="hourlyTimelineFrom"></label><label>Do <input type="date" id="hourlyTimelineTo"></label></div>
+</div>
 <div class="hourly-plot-area">
-<div class="hourly-period-panel"><div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle" class="hourly-drill-title">Roční přehled</strong><select id="hourlyAggregation" class="hourly-aggregation-select" aria-label="Podrobnost časového zobrazení"><option value="month">Součty za měsíc</option><option value="day">Součty za den</option><option value="hour">Součty za hodinu</option></select><div class="hourly-period-range" id="hourlyPeriodRange" aria-live="polite"></div><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div></div>
+<div class="hourly-period-panel"><div class="hourly-drill-head"><button type="button" id="hourlyDrillBack" hidden>← Zpět</button><button type="button" class="hourly-period-nav" id="hourlyPeriodPrev" aria-label="Předchozí období" hidden>←</button><strong id="hourlyDrillTitle" class="hourly-drill-title">Roční přehled</strong><div class="hourly-period-range" id="hourlyPeriodRange" aria-live="polite"></div><button type="button" class="hourly-period-nav" id="hourlyPeriodNext" aria-label="Následující období" hidden>→</button></div></div>
  <div class="hourly-year-chart" id="hourlyYearChart"><div class="hourly-year-loading">Načítám hodinová data EDC…</div></div>
 </div>
  <div class="hourly-period-table-wrap" id="hourlyPeriodTableWrap" hidden></div>
@@ -861,7 +868,8 @@ hourlyLoadColors();
 const HOURLY_YEAR=2026,HOURLY_MONTHS=[7,8,9,10,11,12];
 const HOURLY_BASE=DATA_BASE_URL+'DATA_WEB/HOURLY/2026/';
 const HOURLY_LAT=50.72,HOURLY_LON=15.17;
-let hourlyLayersVisible={all:true,sun:true,fve:true},hourlyChartStyle='bars',hourlyBarsVisible=true,hourlyLineVisible=true,hourlyRows=[],hourlyLoaded=false,hourlyLoadPromise=null,hourlyAllocationConsumptionCache=null;
+let hourlyLayersVisible={all:true,sun:true,fve:true},hourlyChartStyle='bars',hourlyBarsVisible=true,hourlyLineVisible=true,hourlyRows=[],hourlyBaseRows=[],hourlyLoaded=false,hourlyLoadPromise=null,hourlyAllocationConsumptionCache=null;
+let hourlyTimeline={preset:'thisYear',from:null,to:null};
 function hourlyNum(v){const n=Number(String(v??'').trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0}
 function hourlyDateParts(s){const m=String(s||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);return m?{d:+m[1],m:+m[2],y:+m[3]}:null}
 function hourlyUtcSun(dateParts,isSunrise){
@@ -917,7 +925,7 @@ async function loadHourlyYearData(){
   const lines=nameMapRes.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
   const splitLine=line=>{const out=[];let v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='\"'&&line[i+1]==='\"'&&q){v+='\"';i++}else if(c==='\"')q=!q;else if(c===';'&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
   lines.slice(1).forEach(line=>{const c=splitLine(line);if(c[0]&&c[3])hourlyConsumerNames[c[0]]=c[3];if(c[4]&&c[7])hourlySourceNames[c[4]]=c[7]});
-  hourlyRows=results.flat();hourlyAllocationConsumptionCache=null;hourlyLoaded=true;return hourlyRows;
+  hourlyRows=results.flat();hourlyBaseRows=hourlyRows.slice();hourlyAllocationConsumptionCache=null;hourlyLoaded=true;return hourlyRows;
  })();
  return hourlyLoadPromise;
 }
@@ -1053,8 +1061,40 @@ function renderHourlyFloatingLegend(){
  legend.querySelector('button')?.addEventListener('click',()=>{hourlyLegendExpanded=!hourlyLegendExpanded;renderHourlyFloatingLegend();});
  host.appendChild(legend);
 }
+function hourlyTimelineBounds(){
+ const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()),end=new Date(start);
+ const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ let from,to;
+ switch(hourlyTimeline.preset){
+  case 'today':from=start;to=new Date(start);break;
+  case 'yesterday':from=new Date(start);from.setDate(from.getDate()-1);to=new Date(from);break;
+  case 'last7':from=new Date(start);from.setDate(from.getDate()-6);to=new Date(start);break;
+  case 'thisMonth':from=new Date(now.getFullYear(),now.getMonth(),1);to=new Date(now.getFullYear(),now.getMonth()+1,0);break;
+  case 'lastMonth':from=new Date(now.getFullYear(),now.getMonth()-1,1);to=new Date(now.getFullYear(),now.getMonth(),0);break;
+  case 'lastYear':from=new Date(now.getFullYear()-1,0,1);to=new Date(now.getFullYear()-1,11,31);break;
+  case 'custom':from=hourlyTimeline.from?new Date(hourlyTimeline.from+'T00:00:00'):null;to=hourlyTimeline.to?new Date(hourlyTimeline.to+'T00:00:00'):null;break;
+  default:from=new Date(now.getFullYear(),0,1);to=new Date(now.getFullYear(),11,31);
+ }
+ return {from:from&&fmt(from),to:to&&fmt(to)};
+}
+function hourlyApplyTimeline(){
+ const bounds=hourlyTimelineBounds();
+ hourlyRows=hourlyBaseRows.filter(row=>{
+  const key=String(row.parts.y)+'-'+String(row.parts.m).padStart(2,'0')+'-'+String(row.parts.d).padStart(2,'0');
+  return (!bounds.from||key>=bounds.from)&&(!bounds.to||key<=bounds.to);
+ });
+ return bounds;
+}
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
+ const bounds=hourlyApplyTimeline();
+ if(!hourlyRows.length){
+  host.innerHTML='<div class="hourly-year-loading">Pro zvolené období nejsou v aktuálně načtených hodinových datech žádné záznamy.</div>';
+  renderHourlyPeriodTable([]);
+  const range=$('hourlyPeriodRange');if(range){range.textContent='Pro zvolené období nejsou dostupná data';range.className='hourly-period-range partial'}
+  const status=$('hourlyYearStatus');if(status)status.textContent='Bez dat pro vybranou časovou osu.';
+  return;
+ }
  const variation=Math.max(0,Number($('hourlySunVariation')?.value)||0);
  const names={all:'Celkem',sun:'Solární okno',fve:'Provoz FVE'},monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
  const keys=['production','consumption','sharing'].filter(k=>hourlyMetricVisible[k]),labels={production:'Výroba zdrojů',consumption:'Evidovaná spotřeba',sharing:'Sdílení'};
@@ -1128,8 +1168,8 @@ function renderHourlyYearGraph(){
   // Rozsah a úplnost se vykreslují ve společném panelu nad grafem, nikoli uvnitř plochy grafu.
   back.hidden=true;prev.hidden=true;next.hidden=true
  }
- else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' 2026 – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
- else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' 2026 – hodinový průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ds=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),di=ds.indexOf(hourlyDrill.day),ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),mi=ms.indexOf(hourlyDrill.month);prev.disabled=di>0?false:mi<=0;next.disabled=di>=0&&di<ds.length-1?false:mi<0||mi>=ms.length-1}
+ else if(hourlyDrill.level==='day'){title.textContent=monthNames[hourlyDrill.month]+' '+(hourlyRows[0]?.parts.y||HOURLY_YEAR)+' – denní průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),ix=ms.indexOf(hourlyDrill.month);prev.disabled=ix<=0;next.disabled=ix<0||ix>=ms.length-1}
+ else{title.textContent=String(hourlyDrill.day)+'. '+monthNames[hourlyDrill.month]+' '+(hourlyRows[0]?.parts.y||HOURLY_YEAR)+' – hodinový průběh';back.hidden=false;prev.hidden=false;next.hidden=false;const ds=[...new Set(hourlyRows.filter(r=>r.month===hourlyDrill.month).map(r=>r.parts.d))].sort((a,b)=>a-b),di=ds.indexOf(hourlyDrill.day),ms=[...new Set(hourlyRows.map(r=>r.month))].sort((a,b)=>a-b),mi=ms.indexOf(hourlyDrill.month);prev.disabled=di>0?false:mi<=0;next.disabled=di>=0&&di<ds.length-1?false:mi<0||mi>=ms.length-1}
  const titleOnGraph=$('hourlyDrillTitle');if(titleOnGraph)titleOnGraph.hidden=hourlyDrill.level!=='month';updateHourlyPeriodPanel();
  const panel=host.closest('.hourly-year-graph');if(panel)panel.classList.toggle('is-bar-view',hourlyBarsVisible);$('hourlySunSetting')?.classList.toggle('visible',hourlyBarsVisible||hourlyLayersVisible.sun);const note=$('hourlyLayerNote');if(note)note.hidden=hourlyChartStyle!=='bars';hourlyColorSvgPreview();
  $('hourlyYearStatus').textContent='';
@@ -1267,6 +1307,28 @@ function initHourlyYearGraph(){
  $('hourlyYearChart')?.addEventListener('click',e=>{const mark=e.target.closest('[data-drill]');if(!mark)return;if(mark.dataset.drill==='month'){hourlyDrill={level:'day',month:+mark.dataset.month,day:null};hourlyAggregation='day'}else if(mark.dataset.drill==='day'){hourlyDrill={level:'hour',month:+mark.dataset.month,day:+mark.dataset.day};hourlyAggregation='hour'}renderHourlyYearGraph()});
  $('hourlyDrillBack')?.addEventListener('click',()=>{if(hourlyDrill.level==='hour'){hourlyDrill={level:'day',month:hourlyDrill.month,day:null};hourlyAggregation='day'}else{hourlyDrill={level:'month',month:null,day:null};hourlyAggregation='month'}renderHourlyYearGraph()});
  $('hourlyAggregation')?.addEventListener('change',e=>{hourlyAggregation=e.target.value;renderHourlyYearGraph()});
+ $('hourlyTimelinePreset')?.addEventListener('change',e=>{
+  hourlyTimeline.preset=e.target.value;
+  const custom=$('hourlyCustomRange');if(custom)custom.hidden=hourlyTimeline.preset!=='custom';
+  hourlyDrill={level:'month',month:null,day:null};
+  const bounds=hourlyTimelineBounds();
+  if(hourlyTimeline.preset==='custom'){
+   const from=$('hourlyTimelineFrom'),to=$('hourlyTimelineTo');
+   if(from&&!from.value&&bounds.from)from.value=bounds.from;
+   if(to&&!to.value&&bounds.to)to.value=bounds.to;
+   hourlyTimeline.from=from?.value||null;hourlyTimeline.to=to?.value||null;
+  }
+  renderHourlyYearGraph();
+ });
+ ['hourlyTimelineFrom','hourlyTimelineTo'].forEach(id=>$(id)?.addEventListener('change',()=>{
+  hourlyTimeline.from=$('hourlyTimelineFrom')?.value||null;
+  hourlyTimeline.to=$('hourlyTimelineTo')?.value||null;
+  if(hourlyTimeline.from&&hourlyTimeline.to&&hourlyTimeline.from>hourlyTimeline.to){
+   const from=$('hourlyTimelineFrom'),to=$('hourlyTimelineTo'),swap=from.value;from.value=to.value;to.value=swap;
+   hourlyTimeline.from=from.value;hourlyTimeline.to=to.value;
+  }
+  renderHourlyYearGraph();
+ }));
  $('hourlyPeriodPrev')?.addEventListener('click',()=>hourlyShiftPeriod(-1));
  $('hourlyPeriodNext')?.addEventListener('click',()=>hourlyShiftPeriod(1));
  $('hourlyHelpClose')?.addEventListener('click',closeHourlyHelp);
