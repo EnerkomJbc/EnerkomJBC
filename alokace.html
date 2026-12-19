@@ -62,7 +62,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-shared-cleanup-2">
-<link rel="stylesheet" href="alokace.css?v=81-css-cleanup-33">
+<link rel="stylesheet" href="alokace.css?v=82-graph-aggregation-1">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -90,9 +90,9 @@
                 Vybrat Excel / CSV soubor
             </label>
             <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 81" aria-label="Historie dat, verze aplikace 81.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 82" aria-label="Historie dat, verze aplikace 82.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-                <span id="historyButtonLabel">Historie V81.<span id="pagesBuildHeader">…</span></span>
+                <span id="historyButtonLabel">Historie V82.<span id="pagesBuildHeader">…</span></span>
             </button>
             <button type="button" class="file-btn graph-btn" id="allHistoryGraphBtn" title="Přejít na souhrnný graf sdílení ENERKOM Jablonecko">
                 <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M 31 76 A 36 36 0 1 1 76 45" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="butt"/><path d="M 36 20 C 59 20 73 39 69 64 C 45 68 27 51 36 20 Z" fill="#ffffff"/><path d="M 40 26 C 50 40 58 51 66 61" fill="none" stroke="#5b7f5c" stroke-width="2.5" stroke-linecap="round"/><path d="M 49 39 L 60 36 M 54 47 L 64 45 M 45 33 L 42 43 M 52 44 L 48 54" fill="none" stroke="#5b7f5c" stroke-width="2" stroke-linecap="round"/><g transform="translate(28 62) rotate(42)"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffffff"/><rect x="-6" y="7" width="4" height="9" rx="1" fill="#dce8dc"/><rect x="3" y="7" width="4" height="9" rx="1" fill="#dce8dc"/></g></svg>
@@ -125,7 +125,7 @@
         </div>
     </header>
 
-<script src="shared-layout.js?v=81-shared-story-css-1"></script>
+<script src="shared-layout.js?v=82-version-1"></script>
 
 <main class="alokace-main">
 <section class="alokace-panel">
@@ -252,7 +252,7 @@
    <p>Při opravě výpočtového vzorce se zvýší interní verze výpočtu pracovního skladu. Tím se zneplatní dříve uložené odvozené hodnoty a sklad se sestaví znovu podle opraveného výpočtu.</p>
    <h3>7. Výsledek, historie a odpovědnost obsluhy</h3>
    <p>Po dokončení se zobrazí černý i modrý návrh, simulované kWh, souhrny kol a protokol přijatých přesunů. Auditní CSV report lze stáhnout také z centrální historie přepočtů na GitHubu. Každý úspěšný přepočet se ukládá do <strong>ALOKACE/aktualni.json</strong> a <strong>ALOKACE/historie.json</strong>. Aplikace sama nic nezapisuje do EDC; výsledky jsou pracovní návrh ke kontrole a ručnímu zadání.</p>
-   <p><strong>Verzování – nejvyšší priorita:</strong> hlavní aplikace i ALOKACE jsou ve verzi <strong>81</strong>; algoritmus je <strong>OPT-2.06</strong>. Aktuální úspěšný build celého webu se načítá automaticky ze společného zdroje v <strong>shared-layout.js</strong>. Build je globální číslo úspěšného nasazení GitHub Pages a při změně hlavní verze se neresetuje. Hlavní verzi lze změnit pouze po společném výslovném potvrzení. Úplná historie úspěšných buildů je vedena ve společném zápatí; zrušené a neúspěšné běhy se vynechávají.</p>
+   <p><strong>Verzování – nejvyšší priorita:</strong> hlavní aplikace i ALOKACE jsou ve verzi <strong>82</strong>; algoritmus je <strong>OPT-2.06</strong>. Aktuální úspěšný build celého webu se načítá automaticky ze společného zdroje v <strong>shared-layout.js</strong>. Build je globální číslo úspěšného nasazení GitHub Pages a při změně hlavní verze se neresetuje. Hlavní verzi lze změnit pouze po společném výslovném potvrzení. Úplná historie úspěšných buildů je vedena ve společném zápatí; zrušené a neúspěšné běhy se vynechávají.</p>
   </div>
  </section>
 </div><script>
