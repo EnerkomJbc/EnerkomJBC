@@ -17,6 +17,7 @@ function parseProfile(item,model,adjustments){
  const rows=csv(item.production),shares=csv(item.sharing);if(!rows.length||!shares.length)throw Error("Hodinová data "+item.period+" jsou prázdná.");
  const dateKey=header(rows,x=>norm(x)==="datum"),hourKey=header(rows,x=>norm(x)==="hodina"),orderKey=header(rows,x=>norm(x)==="poradi");
  const shareDateKey=header(shares,x=>norm(x)==="datum"),shareHourKey=header(shares,x=>norm(x)==="hodina"),shareOrderKey=header(shares,x=>norm(x)==="poradi");
+ if(!dateKey||!hourKey||!orderKey||!shareDateKey||!shareHourKey||!shareOrderKey)throw Error("Hodinová data "+item.period+" neobsahují povinné sloupce Datum, Hodina a Pořadí ve výrobě i sdílení.");
  if(rows.length!==shares.length)throw Error("Výroba a sdílení nemají shodné hodinové klíče v období "+item.period+".");
  for(let t=0;t<rows.length;t++)if([rows[t][dateKey],rows[t][hourKey],rows[t][orderKey]].join("|")!==[shares[t][shareDateKey],shares[t][shareHourKey],shares[t][shareOrderKey]].join("|"))throw Error("Výroba a sdílení nemají shodné hodinové klíče v období "+item.period+".");
  const productionHeaders=columnMap(rows),sharingHeaders=columnMap(shares);
