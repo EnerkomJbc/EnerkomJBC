@@ -805,10 +805,7 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-year-graph:fullscreen .hourly-year-status{flex:0 0 auto}
 .hourly-year-graph:fullscreen .hourly-year-head{position:relative}
 .hourly-chart-icon.hourly-fullscreen-toggle.active{background:#dcebdd;border-color:#789d7b;color:#23452a;opacity:1}
-.hourly-period-nav:disabled{opacity:.32!important;cursor:not-allowed!important;pointer-events:none}
-
-/* Společné skrytí prvků řízených atributem hidden */
-.allocation-history-toggle[hidden],
+.hourly-period-nav:disabled{opacity:.32!important;cursor:not-allowed!important;pointer-events:none}.allocation-history-toggle[hidden],
 .allocation-compare-blue[hidden],
 .hourly-aggregation-select[hidden],
 .hourly-layer-note[hidden]
