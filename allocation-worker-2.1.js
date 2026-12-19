@@ -151,7 +151,8 @@ function simulate(model,profile,pct,collect,windowed=false,scratch=null){
 }
 
 function weights(profiles,target){
- let sum=0;for(const p of profiles){const [y,m]=p.period.split("-").map(Number),[ty,tm]=target.split("-").map(Number),d=Math.abs((y*12+m)-(ty*12+tm));p.raw=(1/(1+d))*Math.pow(Math.min(1,p.days/p.monthDays),2);sum+=p.raw}
+ const [ty,tm]=target.split("-").map(Number),targetIndex=ty*12+tm;
+ let sum=0;for(const p of profiles){const [y,m]=p.period.split("-").map(Number),d=Math.abs((y*12+m)-targetIndex);p.raw=(1/(1+d))*Math.pow(Math.min(1,p.days/p.monthDays),2);sum+=p.raw}
  if(!sum)throw Error("Nelze stanovit váhy historických hodinových období.");
  profiles.forEach(p=>p.weight=p.raw/sum);
 }
