@@ -11,8 +11,8 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;font-
 body{overflow-x:hidden}
 .alokace-main,.alokace-panel{display:contents!important}
 #hourlyYearGraph{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;box-sizing:border-box}
-#hourlyYearGraph .hourly-period-table-wrap{overflow:visible!important;max-height:none!important;height:auto!important;width:100%!important}
-#hourlyYearGraph .hourly-period-table-wrap[hidden]{display:none!important}
+.hourly-period-table-wrap{overflow:visible!important;max-height:none!important;height:auto!important;width:100%!important}
+.hourly-period-table-wrap[hidden]{display:none!important}
 .hourly-color-modal{display:none!important}
 .hourly-color-modal.open{display:flex!important}
 </style>
@@ -804,5 +804,41 @@ const baseHelp=showHourlyHelp;showHourlyHelp=function(mode){baseHelp(mode);if(mo
  };
 })();
 </script>
+
+<script id="hourly-iframe-auto-height">
+(function(){
+  const root=document.getElementById('hourlyYearGraph');
+  const table=document.getElementById('hourlyPeriodTableWrap');
+  let queued=false;
+  const measure=()=>{
+    queued=false;
+    const rootBottom=root?root.getBoundingClientRect().bottom+window.scrollY:0;
+    const tableBottom=table&&!table.hidden?table.getBoundingClientRect().bottom+window.scrollY:0;
+    const height=Math.ceil(Math.max(rootBottom,tableBottom,document.body.scrollHeight,document.documentElement.scrollHeight)+24);
+    if(window.parent!==window)window.parent.postMessage({type:'enerkom-graph-height',view:'hourly',height},location.origin);
+  };
+  const schedule=()=>{
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(()=>requestAnimationFrame(measure));
+  };
+  document.documentElement.style.height='auto';
+  document.body.style.height='auto';
+  document.documentElement.style.overflowY='visible';
+  document.body.style.overflowY='visible';
+  if('ResizeObserver'in window){
+    const resizeObserver=new ResizeObserver(schedule);
+    [root,table,document.body].filter(Boolean).forEach(element=>resizeObserver.observe(element));
+  }
+  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true});
+  document.getElementById('hourlyPeriodTableToggle')?.addEventListener('click',schedule);
+  window.addEventListener('load',schedule);
+  window.addEventListener('resize',schedule);
+  schedule();
+  setTimeout(schedule,500);
+  setTimeout(schedule,1500);
+})();
+</script>
+
 </body>
 </html>
