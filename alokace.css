@@ -21,7 +21,8 @@
 .allocation-progress-modal.open,.edc-change-modal.open,.allocation-vision-modal.open,.hourly-color-modal.open,.allocation-semaphore-modal.open{display:flex}
 .allocation-progress-modal{z-index:7000;background:rgba(15,23,42,.62);padding:18px}
 
-.allocation-progress-dialog,.edc-change-dialog,.edc-review-dialog{display:flex;flex-direction:column;background:#fff;border-radius:13px;box-shadow:0 20px 60px rgba(0,0,0,.32);overflow:hidden}.allocation-progress-dialog{width:min(1040px,100%);max-height:92vh}.allocation-analysis-dialog,.hourly-help-dialog,.hourly-color-dialog{display:flex;flex-direction:column;overflow:hidden}
+.allocation-progress-dialog,.edc-change-dialog,.edc-review-dialog,.allocation-analysis-dialog,.hourly-help-dialog,.hourly-color-dialog{display:flex;flex-direction:column;overflow:hidden}
+.allocation-progress-dialog,.edc-change-dialog,.edc-review-dialog{background:#fff;border-radius:13px;box-shadow:0 20px 60px rgba(0,0,0,.32)}.allocation-progress-dialog{width:min(1040px,100%);max-height:92vh}
 /* V82 – společná konstrukce hlaviček dialogů */
 .allocation-progress-head,.allocation-analysis-head,.allocation-semaphore-head,.hourly-color-head{
   display:flex;
