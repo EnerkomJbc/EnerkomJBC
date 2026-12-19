@@ -204,7 +204,7 @@ async function runSingle(payload,windowed=false){
  const sizeFactor=sizeBase.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
  const EPS=0.000001,stepSizes=[5,2,1],maxRounds=Math.max(1,Math.min(3,Math.round(Number(payload.optimizationRounds)||3))),maxMovesPerSource=3;
- const moveHistory=[],roundHistory=[];
+ const moveHistory=[],roundHistory=[],candidatePercents=new Array(current.length);
  const tryBestMoveForSource=async(sourceIndex,step)=>{
   const ids=model.bySource[sourceIndex];if(ids.length<2)return false;
   const donors=[],recipients=[];
@@ -212,15 +212,14 @@ async function runSingle(payload,windowed=false){
   const candidates=[];
   for(const d of donors)for(const r of recipients)if(d.i!==r.i)candidates.push({from:d.i,to:r.i,gap:r.e-d.e,hGap:r.h-d.h});
   candidates.sort((x,y)=>y.gap-x.gap||y.hGap-x.hGap||x.from-y.from||x.to-y.to);
-  const next=new Array(current.length);
   for(const candidate of candidates){
-   for(let i=0;i<current.length;i++)next[i]=current[i];
-   next[candidate.from]-=step;next[candidate.to]+=step;
-   if(!fitSourceLimit(ids,next,candidate.to)||!validSourceAllocation(ids,next))continue;
-   const test=evaluate(model,profiles,next,targetDays,false,windowed);evaluations++;
+   for(let i=0;i<current.length;i++)candidatePercents[i]=current[i];
+   candidatePercents[candidate.from]-=step;candidatePercents[candidate.to]+=step;
+   if(!fitSourceLimit(ids,candidatePercents,candidate.to)||!validSourceAllocation(ids,candidatePercents))continue;
+   const test=evaluate(model,profiles,candidatePercents,targetDays,false,windowed);evaluations++;
    if(test.score>currentEval.score+EPS){
     const before=currentEval.score,from=model.links[candidate.from],to=model.links[candidate.to],fromBefore=current[candidate.from],toBefore=current[candidate.to];
-    current=next;currentEval=evaluate(model,profiles,current,targetDays,true,windowed,sourceProductionBase);moves++;
+    current=candidatePercents.slice();currentEval=evaluate(model,profiles,current,targetDays,true,windowed,sourceProductionBase);moves++;
     moveHistory.push({round:rounds,move:moves,source:from.source,sourceName:from.sourceName,fromConsumer:from.consumer,toConsumer:to.consumer,fromName:from.name||"",toName:to.name||"",step,fromBefore,fromAfter:current[candidate.from],toBefore,toAfter:current[candidate.to],beforeKwh:before,afterKwh:currentEval.score,gainKwh:currentEval.score-before});
     return true;
    }
