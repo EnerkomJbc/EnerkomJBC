@@ -186,12 +186,10 @@ async function runSingle(payload,windowed=false){
  });
  const coefficientEstimated=new Array(model.links.length).fill(false);
  const known=Array.from(coefficient).filter((v,i)=>coefficientWeight[i]>0).sort((a,b)=>a-b),globalMedian=known.length?known[Math.floor(known.length/2)]:0;
- for(let i=0;i<model.links.length;i++)if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
- const sourceMedian=model.bySource.map(ids=>{
-  const values=ids.filter(i=>coefficientWeight[i]>0).map(i=>coefficient[i]).sort((a,b)=>a-b);
-  return values.length?values[Math.floor(values.length/2)]:globalMedian;
- });
- for(let i=0;i<model.links.length;i++)if(coefficientWeight[i]===0){coefficient[i]=sourceMedian[model.links[i].si];coefficientEstimated[i]=true}
+ for(let i=0;i<model.links.length;i++){
+  if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
+  else{const sameSource=model.bySource[model.links[i].si].filter(j=>coefficientWeight[j]>0).map(j=>coefficient[j]).sort((a,b)=>a-b);coefficient[i]=sameSource.length?sameSource[Math.floor(sameSource.length/2)]:globalMedian;coefficientEstimated[i]=true}
+ }
  const sizeBase=linkConsumerSize,sortedSizes=Array.from(sizeBase).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
  const sizeFactor=sizeBase.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
