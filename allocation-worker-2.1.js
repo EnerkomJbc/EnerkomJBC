@@ -104,16 +104,27 @@ function roundFinalPercents(model,continuous){
 }
 function simulate(model,profile,pct,collect,windowed=false){
  const L=model.links.length,S=model.sources.length,pt=collect?new Float64Array(L):null;
- const rp=new Float64Array(S),rc=new Float64Array(L),used=new Float64Array(S);let total=0;
+ const rp=new Float64Array(S),rc=new Float64Array(L),used=new Float64Array(S);
+ let activeSources=null;
+ if(windowed){
+  activeSources=profile.windowActiveSources;
+  if(!activeSources){
+   activeSources=new Uint8Array(profile.rows*S);
+   for(let t=0;t<profile.rows;t++)for(let si=0;si<S;si++)activeSources[t*S+si]=profile.P[t*S+si]>=0.08?1:0;
+   profile.windowActiveSources=activeSources;
+  }
+ }
+ const consumers=model.consumers.length,consumerOffsets=model.consumerOffsets,consumerLinks=model.consumerLinks,linkSource=model.linkSource;
+ let total=0;
  for(let t=0;t<profile.rows;t++){
   for(let s=0;s<S;s++)rp[s]=profile.P[t*S+s];
   for(let i=0;i<L;i++)rc[i]=profile.C[t*L+i];
   for(let round=0;round<5;round++){
    used.fill(0);let shared=0;
-   for(let c=0;c<model.consumers.length;c++){
-    const start=model.consumerOffsets[c],end=model.consumerOffsets[c+1];
+   for(let c=0;c<consumers;c++){
+    const start=consumerOffsets[c],end=consumerOffsets[c+1];
     for(let pos=start;pos<end;pos++){
-     const li=model.consumerLinks[pos],si=model.linkSource[li];if(windowed&&profile.P[t*S+si]<0.08)continue;const raw=Math.min(rc[li],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
+     const li=consumerLinks[pos],si=linkSource[li];if(windowed&&!activeSources[t*S+si])continue;const raw=Math.min(rc[li],rp[si]*pct[li]/100),v=Math.floor((raw+1e-9)*100)/100;
      if(v>0){rc[li]-=v;used[si]+=v;shared+=v;if(pt)pt[li]+=v}
     }
    }
