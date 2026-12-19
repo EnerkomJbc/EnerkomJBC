@@ -71,14 +71,14 @@
 .alokace-chevron{display:inline-block;width:14px;color:#5b7f5c;font-size:19px;line-height:1}
 .alokace-detail-title{margin:0 0 9px;color:#355b36;font-weight:700}
 .alokace-detail-table{background:#fff;font-size:12px}
-.alokace-detail-table th,.alokace-detail-table td{padding:8px 9px;border:1px solid #e0e8e0;text-align:left;white-space:nowrap}
-.alokace-detail-table th{background:#edf4ed;color:#405642}
-.alokace-detail-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.alokace-detail-table th,.alokace-detail-table td{padding:8px 9px;border:1px solid #e0e8e0;text-align:center;white-space:nowrap;vertical-align:middle}
+.alokace-detail-table th{padding:3px 6px;background:#edf4ed;color:#405642;line-height:1.15;text-align:center}
+.alokace-detail-table td:first-child{text-align:left}.alokace-detail-table .num{text-align:center;font-variant-numeric:tabular-nums}
 .alokace-unavailable{color:#8b6b42;font-style:italic}
 .alokace-detail-total td{font-weight:800;background:#f0f6f0;border-top:2px solid #b9cfba;color:#294b2b}
 .alokace-detail-total td:first-child{text-align:left}
 
-@media(max-width:700px){.alokace-detail-table{font-size:11px}.alokace-detail-table th,.alokace-detail-table td{padding:7px 6px}}
+@media(max-width:700px){.alokace-detail-table{font-size:11px}.alokace-detail-table td{padding:6px 5px}.alokace-detail-table th{padding:3px 4px}}
 
 
 .allocation-vision-button:hover{background:#e8f1e8;border-color:#749c75}
@@ -823,39 +823,3 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 .hourly-aggregation-select[hidden],
 .hourly-layer-note[hidden]
 {display:none}
-
-/* V82 – finální sjednocení hlavičky a zarovnání pracovní tabulky.
-   Selektory jsou navázané na skutečný kontejner #proposalTables. */
-#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead tr{
-  height:14px!important;
-}
-#proposalTables .alokace-detail-wrap .alokace-detail-table.allocation-calc-table thead th{
-  box-sizing:border-box!important;
-  height:14px!important;
-  min-height:14px!important;
-  max-height:14px!important;
-  padding:0 3px!important;
-  font-size:11px!important;
-  line-height:11px!important;
-  vertical-align:middle!important;
-  white-space:nowrap!important;
-  text-align:center!important;
-}
-#proposalTables .allocation-calc-table thead th{
-  text-align:center!important;
-}
-#proposalTables .allocation-calc-table tbody td{
-  text-align:center!important;
-  vertical-align:middle!important;
-}
-#proposalTables .allocation-calc-table tbody td:first-child,
-#proposalTables .allocation-calc-table tbody td:first-child .allocation-consumer-detail{
-  text-align:left!important;
-}
-#proposalTables .allocation-calc-table tfoot td{
-  text-align:center!important;
-  vertical-align:middle!important;
-}
-#proposalTables .allocation-calc-table tfoot td:first-child{
-  text-align:left!important;
-}
