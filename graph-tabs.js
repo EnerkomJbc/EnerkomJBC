@@ -94,6 +94,7 @@ function initSwitcher(){
   {type:'spot',label:'SPOT ceny',brand:'ote',panel:'spot'}
  ];
  const buttons={};
+ let selectedType=localType;
  definitions.forEach(def=>{
   const button=document.createElement('button');button.type='button';button.className='shared-graph-tab';button.id='sharedGraphTab-'+def.type;button.setAttribute('role','tab');button.setAttribute('aria-controls',def.panel==='local'?panelLocal.id:def.panel==='spot'?panelSpot.id:panelRemote.id);
   button.setAttribute('aria-selected',String(def.type===localType));button.tabIndex=def.type===localType?0:-1;
@@ -108,6 +109,7 @@ function initSwitcher(){
   buttons[def.type]=button;tabs.appendChild(button);
  });
  function select(type){
+  selectedType=type;
   cancelReveal();
   if(animationToggle){
    animationEnabled=false;
@@ -151,7 +153,7 @@ function initSwitcher(){
    }
   }
  }
- if(!isAllocation){
+ {
   let activeAnimation=0,frameId=0,timerId=0;
   const cancelCurrentReveal=()=>{
    activeAnimation++;
@@ -192,22 +194,23 @@ function initSwitcher(){
     stage.style.height=Math.max(520,frame.offsetHeight||820)+'px';
     stage.classList.add('is-running');
     const width=stage.clientWidth,roller=stage._roller,half=50;
-    stage.style.clipPath='inset(0 0 0 100%)';
+    const fromRight=selectedType==='monthly';
+    stage.style.clipPath=fromRight?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
     if(roller){
      roller.classList.add('is-curled');
      roller.style.top='12px';roller.style.bottom='12px';
      roller.style.width=window.innerWidth<=650?'82px':'100px';
      roller.style.height='auto';roller.style.right='auto';
-     roller.style.left=(width-half)+'px';
-     roller.style.transform='perspective(58px) rotateY(-68deg)';
+     roller.style.left=(fromRight?width-half:-half)+'px';
+     roller.style.transform='perspective(58px) rotateY('+(fromRight?'-68deg':'68deg')+')';
     }
     const animate=(from,to,duration,done)=>{
      const started=performance.now();
      const tick=now=>{
       if(runId!==activeAnimation||!animationEnabled)return;
       const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);
-      stage.style.clipPath='inset(0 0 0 '+Math.max(0,width-v)+'px)';
-      if(roller)roller.style.left=(width-v-half)+'px';
+      stage.style.clipPath=fromRight?'inset(0 0 0 '+Math.max(0,width-v)+'px)':'inset(0 '+Math.max(0,width-v)+'px 0 0)';
+      if(roller)roller.style.left=(fromRight?width-v-half:v-half)+'px';
       if(p<1)frameId=requestAnimationFrame(tick);
       else{frameId=0;done&&done();}
      };
@@ -216,7 +219,7 @@ function initSwitcher(){
     animate(0,width,1500,()=>{
      animate(width,0,1500,()=>{
       stage.classList.remove('is-running');
-      stage.style.clipPath='inset(0 0 0 100%)';
+      stage.style.clipPath=fromRight?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
       if(roller){roller.classList.remove('is-curled');roller.style.cssText='';}
       timerId=setTimeout(()=>{
        timerId=0;
