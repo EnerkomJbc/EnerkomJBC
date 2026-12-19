@@ -31,6 +31,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 /* Loga dodavatelů a provozovatele trhu v záložkách */
 .shared-graph-brand{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
 .shared-graph-brand-logo{display:block;width:auto;height:30px;max-width:118px;object-fit:contain}
+.shared-graph-brand-enerkom .shared-graph-brand-logo{width:30px;height:30px;max-width:30px;object-fit:contain}
 .shared-graph-brand-ecm,.shared-graph-brand-edc,.shared-graph-brand-ote{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
 .shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:240px;height:56px;object-fit:contain}
 .spot-preview-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:20px 22px;background:#f7faf7;border:1px solid #dce6dc;border-radius:9px}
@@ -60,7 +61,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .spot-state-dot.loading{background:#e3b323;color:#332800}
 .spot-state-dot.ready{background:#35a957}
 .spot-state-dot.error{background:#d94841}
-@media(max-width:700px){.shared-graph-brand-logo{height:25px;max-width:92px}.shared-graph-brand-ote .shared-graph-brand-logo{max-width:210px;height:50px}.spot-preview-intro{display:block;padding:15px}.spot-preview-toggle-wrap{margin-top:14px;max-width:240px}.spot-preview-chart-card{padding:13px 10px}.spot-preview-chart-head h3{font-size:16px}.spot-preview-state-legend{gap:8px 12px}}
+@media(max-width:700px){.shared-graph-brand-logo{height:25px;max-width:92px}.shared-graph-brand-enerkom .shared-graph-brand-logo{width:25px;height:25px;max-width:25px}.shared-graph-brand-ote .shared-graph-brand-logo{max-width:210px;height:50px}.spot-preview-intro{display:block;padding:15px}.spot-preview-toggle-wrap{margin-top:14px;max-width:240px}.spot-preview-chart-card{padding:13px 10px}.spot-preview-chart-head h3{font-size:16px}.spot-preview-state-legend{gap:8px 12px}}
 
 /* V82 – legenda stavové fajfky SPOT patří přímo k ukázkovému tlačítku. */
 .spot-preview-toggle-wrap{flex-basis:245px}
