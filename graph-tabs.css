@@ -102,6 +102,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 
 /* V82 – papírový svitek při odhalování hodinového grafu EDC. */
 .graph-reveal-stage{background:#fff;}
+.graph-reveal-stage.is-running:after{content:"";position:absolute;z-index:7;inset:0;background:rgba(207,231,211,.24);pointer-events:none;}
 .graph-paper-roller{position:absolute;z-index:8;left:12px;right:12px;top:0;height:26px;box-sizing:border-box;border:1px solid #c9c0af;border-radius:14px;background:linear-gradient(180deg,#fff 0%,#f5f1e8 28%,#d9d0c0 55%,#fdfbf6 82%,#e8e0d2 100%);box-shadow:0 5px 10px rgba(40,34,23,.22),0 1px 2px rgba(40,34,23,.18);pointer-events:none;will-change:transform;}
 .graph-paper-roller:before{content:"";position:absolute;left:8px;right:8px;top:7px;height:5px;border-radius:50%;border-top:1px solid rgba(135,119,94,.55);border-bottom:1px solid rgba(255,255,255,.9);}
 .graph-paper-roller:after{content:"";position:absolute;left:-4px;right:-4px;top:7px;height:10px;border-left:3px solid #b8ad99;border-right:3px solid #b8ad99;border-radius:50%;opacity:.8;}
@@ -125,7 +126,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .graph-paper-roller.is-sheet{width:38px!important;border-radius:48% 8px 8px 48%;background:linear-gradient(90deg,#c9c0af 0%,#e5dece 17%,#fffdf7 42%,#f4efe4 67%,#c9beaa 100%);box-shadow:10px 0 18px rgba(40,34,23,.25),3px 0 5px rgba(40,34,23,.20);transform-origin:center;}
 
 /* V82 – varianta 7: výrazněji zatočený papírový svitek s hlubším stínem a obloukem. */
-.graph-paper-roller.is-curled{width:50px!important;border:1px solid #b9ad98;border-radius:50%;background:radial-gradient(ellipse at 28% 50%,#fffefa 0%,#f4eee1 27%,#d8cbb5 48%,#fffdf7 61%,#b7a88f 83%,#e9e0d1 100%);box-shadow:13px 0 22px rgba(40,34,23,.30),4px 0 8px rgba(40,34,23,.24),inset -5px 0 8px rgba(100,82,57,.22);transform-origin:center;overflow:visible;}
-.graph-paper-roller.is-curled:before{left:10px;right:10px;top:3px;bottom:3px;width:auto;height:auto;border:1px solid rgba(151,132,103,.55);border-radius:50%;background:radial-gradient(ellipse at 40% 50%,rgba(255,255,255,.95),rgba(213,199,176,.65) 65%,rgba(142,124,96,.28));}
+.graph-paper-roller.is-curled{width:68px!important;border:1px solid #a99a80;border-radius:50% / 22%;background:radial-gradient(ellipse at 20% 50%,#fffefa 0%,#f5efdf 17%,#c9b99d 34%,#fffdf6 47%,#d5c5a9 61%,#8f7c5e 78%,#e8dece 100%);box-shadow:18px 0 27px rgba(40,34,23,.34),6px 0 12px rgba(40,34,23,.26),inset -9px 0 13px rgba(80,63,40,.34),inset 5px 0 9px rgba(255,255,255,.82);transform-origin:center;overflow:visible;}
+.graph-paper-roller.is-curled:before{left:12px;right:12px;top:3px;bottom:3px;width:auto;height:auto;border:2px solid rgba(137,116,85,.62);border-radius:50%;background:radial-gradient(ellipse at 35% 50%,#fff 0%,rgba(246,239,222,.98) 24%,rgba(190,171,140,.9) 54%,rgba(116,96,68,.52) 76%,rgba(255,255,255,.86) 100%);box-shadow:inset 3px 0 5px rgba(255,255,255,.9),inset -4px 0 7px rgba(92,72,45,.28);}
 .graph-paper-roller.is-curled:after{left:auto;right:5px;top:4px;bottom:4px;width:7px;height:auto;border:0;border-left:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(127,108,80,.22);opacity:1;}
-@media(max-width:650px){.graph-paper-roller.is-sheet{width:32px!important}.graph-paper-roller.is-curled{width:42px!important}}
+@media(max-width:650px){.graph-paper-roller.is-sheet{width:32px!important}.graph-paper-roller.is-curled{width:56px!important}}
