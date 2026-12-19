@@ -77,7 +77,14 @@ function fitSourceLimit(ids,pct,preferredIndex=-1){
  return ids.reduce((a,i)=>a+pct[i],0)<=sourceMaxSum(ids,pct)+1e-7;
 }
 function validSourceAllocation(ids,pct){
- return ids.every(i=>pct[i]>=MIN_LINK_PERCENT-1e-8)&&ids.reduce((a,i)=>a+pct[i],0)<=sourceMaxSum(ids,pct)+1e-7;
+ let sum=0,minima=0;
+ for(let n=0;n<ids.length;n++){
+  const value=pct[ids[n]];
+  if(value<MIN_LINK_PERCENT-1e-8)return false;
+  sum+=value;
+  if(Math.abs(value-MIN_LINK_PERCENT)<1e-6)minima++;
+ }
+ return sum<=100-0.1*minima+1e-7;
 }
 function roundFinalPercents(model,continuous){
  const out=continuous.slice();
