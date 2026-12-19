@@ -73,6 +73,6 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .spot-preview-check-help i.ready{color:#35a957}
 @media(max-width:760px){.spot-preview-intro{flex-direction:column}.spot-preview-toggle-wrap{flex:0 1 auto;width:100%;box-sizing:border-box}}
 
-/* V82 – OTE logo opticky zvětšeno; původní mobilní limit 60 px byl příliš malý. */
-.shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:160px;height:30px;object-fit:contain}
-@media(max-width:700px){.shared-graph-brand-ote .shared-graph-brand-logo{max-width:145px;height:25px}}
+/* V82 – OTE logo v záložce zmenšeno, aby mělo podobnou vizuální váhu jako ostatní značky. */
+.shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:105px;height:19px;object-fit:contain}
+@media(max-width:700px){.shared-graph-brand-ote .shared-graph-brand-logo{max-width:92px;height:17px}}
