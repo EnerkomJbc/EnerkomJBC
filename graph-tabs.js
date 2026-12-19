@@ -10,13 +10,10 @@ function isolateGraph(){
  const root=document.querySelector(selectors[embed]);
  if(!root)return;
  document.documentElement.classList.add('graph-embed');
- let node=root;
+ root.classList.add('graph-embed-root');
+ let node=root.parentElement;
  while(node&&node!==document.body){
-  const parent=node.parentElement;
-  if(!parent)break;
-  Array.from(parent.children).forEach(sibling=>{
-   if(sibling!==node){sibling.hidden=true;sibling.style.setProperty('display','none','important');}
-  });
+  node.classList.add('graph-embed-keep');
   node=node.parentElement;
  }
  root.style.width='100%';
