@@ -54,10 +54,11 @@ function prepareInitialPercents(model){
  for(const ids of model.bySource){
   let guard=0;
   while(guard++<ids.length+2){
-   let sum=0,minima=0;for(let n=0;n<ids.length;n++){const value=p[ids[n]];sum+=value;if(Math.abs(value-MIN_LINK_PERCENT)<1e-6)minima++}
+   let sum=0,minima=0;const donors=[];
+   for(let n=0;n<ids.length;n++){const i=ids[n],value=p[i];sum+=value;if(Math.abs(value-MIN_LINK_PERCENT)<1e-6)minima++;if(value>MIN_LINK_PERCENT+1e-8)donors.push(i)}
    const excess=sum-(100-0.1*minima);
    if(excess<=1e-8)break;
-   const donors=ids.filter(i=>p[i]>MIN_LINK_PERCENT+1e-8).sort((a,b)=>p[b]-p[a]);
+   donors.sort((a,b)=>p[b]-p[a]);
    if(!donors.length)throw Error("U zdroje "+model.links[ids[0]].source.slice(-4)+" nelze dodržet minimum 1,9 % a limit součtu.");
    const i=donors[0],take=Math.min(excess,p[i]-MIN_LINK_PERCENT);p[i]-=take;
   }
