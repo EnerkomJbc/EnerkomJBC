@@ -67,14 +67,22 @@ function prepareInitialPercents(model){
 function fitSourceLimit(ids,pct,preferredIndex=-1){
  let guard=0;
  while(guard++<ids.length+2){
-  const excess=ids.reduce((a,i)=>a+pct[i],0)-sourceMaxSum(ids,pct);
+  let sum=0,minima=0;const order=[];
+  for(let n=0;n<ids.length;n++){
+   const i=ids[n],value=pct[i];sum+=value;
+   if(Math.abs(value-MIN_LINK_PERCENT)<1e-6)minima++;
+   if(value>MIN_LINK_PERCENT+1e-8)order.push(i);
+  }
+  const excess=sum-(100-0.1*minima);
   if(excess<=1e-8)return true;
-  const order=ids.filter(i=>pct[i]>MIN_LINK_PERCENT+1e-8).sort((a,b)=>(pct[b]-MIN_LINK_PERCENT)-(pct[a]-MIN_LINK_PERCENT));
+  order.sort((a,b)=>(pct[b]-MIN_LINK_PERCENT)-(pct[a]-MIN_LINK_PERCENT));
   if(preferredIndex>=0&&pct[preferredIndex]>MIN_LINK_PERCENT+1e-8){const at=order.indexOf(preferredIndex);if(at>=0)order.splice(at,1);order.unshift(preferredIndex)}
   if(!order.length)return false;
   const i=order[0],take=Math.min(excess,pct[i]-MIN_LINK_PERCENT);pct[i]-=take;
  }
- return ids.reduce((a,i)=>a+pct[i],0)<=sourceMaxSum(ids,pct)+1e-7;
+ let sum=0,minima=0;
+ for(let n=0;n<ids.length;n++){const value=pct[ids[n]];sum+=value;if(Math.abs(value-MIN_LINK_PERCENT)<1e-6)minima++}
+ return sum<=100-0.1*minima+1e-7;
 }
 function validSourceAllocation(ids,pct){
  let sum=0,minima=0;
