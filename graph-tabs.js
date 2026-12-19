@@ -89,7 +89,7 @@ function initSwitcher(){
   const label=document.createElement('span');label.textContent=def.label;
   const brand=document.createElement('span');brand.className='shared-graph-brand shared-graph-brand-'+def.brand;
   const logo=document.createElement('img');logo.className='shared-graph-brand-logo';logo.alt=def.brand==='ecm'?'ECM System Solutions':def.brand==='edc'?'EDC – Elektroenergetické datové centrum':'OTE – Operátor trhu s elektřinou';
-  logo.src=def.brand==='ecm'?'https://www.ecmsystem.cz/assets/front/images/logos/ecm_logo.svg':def.brand==='edc'?'edc-logo.svg?v=82-vector-logo-3':'https://www.ote-cr.cz/o-spolecnosti/files/ote_logo_slozka/ote-logo-rgb.svg';
+  logo.src=def.brand==='ecm'?'assets/logo-marfy.svg?v=82-local-logos-1':def.brand==='edc'?'assets/logo-edc.svg?v=82-local-logos-1':'assets/logo-ote.svg?v=82-local-logos-1';
   brand.appendChild(logo);button.append(label,brand);
   button.addEventListener('click',()=>select(def.type));
   button.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const order=['monthly','hourly','spot'],next=order[(order.indexOf(def.type)+(event.key==='ArrowRight'?1:2))%3];select(next);buttons[next].focus();}});
