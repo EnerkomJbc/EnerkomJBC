@@ -128,7 +128,7 @@ function initSwitcher(){
   ];
   let activeAnimation=0,frameId=0,timerId=0;
   const numberButtons=[];
-  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';}};
+  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;if(revealStage){revealStage.style.clipPath='inset(0 0 100% 0)';revealStage.classList.remove('is-running');revealStage.dataset.reveal='0';if(revealStage._roller){revealStage._roller.classList.remove('is-horizontal');revealStage._roller.style.cssText='';}}};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   let revealStage=null;
   const setPaperPosition=(stage,value)=>{
@@ -161,7 +161,7 @@ function initSwitcher(){
      stage.style.clipPath='inset(0 0 0 100%)';
      if(roller){roller.classList.add('is-horizontal');roller.style.top='12px';roller.style.bottom='12px';roller.style.width='26px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(width-13)+'px';roller.style.transform='translateX(0)';}
      const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 0 0 '+Math.max(0,width-v)+'px)';if(roller)roller.style.left=(width-v-13)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
-     animate(0,width,750,()=>animate(width,0,750,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 0 100%)';if(roller){roller.style.left=(width-13)+'px';roller.classList.remove('is-horizontal');roller.style.top='0';roller.style.bottom='auto';roller.style.width='';roller.style.height='';roller.style.right='12px';}}));
+     animate(0,width,750,()=>animate(width,0,750,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 0 100%)';if(roller){roller.classList.remove('is-horizontal');roller.style.cssText='';}}));
      return;
     }
     stage.style.clipPath='inset(0 0 100% 0)';
