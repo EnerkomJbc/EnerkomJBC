@@ -205,3 +205,6 @@ min-width:245px;
 #enerkomStoryFrame{display:block;width:100%;height:100%;border:0;background:#eef2ef}
 body.enerkom-story-open{overflow:hidden}
 @media(max-width:640px){#enerkomStoryModal{padding:0}#enerkomStoryFrameWrap{width:100%;height:100%;border-radius:0}}
+
+/* V82 – společná konstrukce překryvných oken napříč stránkami */
+.cleanup-modal,.history-modal,.info-modal,.upload-info-modal,.allocation-progress-modal,.edc-change-modal,.allocation-vision-modal,.hourly-color-modal,.allocation-semaphore-modal,.hourly-help-modal,.allocation-analysis-modal,.edc-review-modal,#allocationStoreHistoryModal,.allocation-consumer-modal{position:fixed;inset:0;align-items:center;justify-content:center}
