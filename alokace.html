@@ -302,6 +302,7 @@ const EAN_MASKING_ENABLED=true; // Vypnutí: změnit na false. Vizuální maska 
 function eanDisplay(value){const ean=String(value??'');if(!EAN_MASKING_ENABLED||!/^\d{18}$/.test(ean))return esc(ean);return esc(ean.slice(0,13))+'<span class="ean-blur" aria-label="posledních pět číslic skryto">'+esc(ean.slice(13))+'</span>'}
 function normHeader(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
 function numVal(v){let s=String(v??'').trim().replace(/[\s\u00a0]/g,'').replace(',','.').replace(/[^0-9+\-.]/g,'');let n=Number(s);return Number.isFinite(n)?n:0}
+function percentFromKey(v){return Math.round(Math.max(0,numVal(v))*100*1e8)/1e8}
 function canonicalEAN(v){let s=String(v??'').trim(),m=s.match(/(?:^|\D)(\d{18})(?:\D|$)/);if(m)return m[1];return s.replace(/\D/g,'')}
 function dateFromDMY(s){let m=String(s).match(/^(\d{2})-(\d{2})-(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]):null}
 function lastDay(y,m){return new Date(y,m,0).getDate()}
@@ -329,7 +330,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
  let structureRows=[];
  (Array.isArray(edcStructureTexts)?edcStructureTexts:[edcStructureTexts]).filter(Boolean).forEach(txt=>{const rows=parseCSV(txt);if(rows.length)structureRows.push(...rows)});
  const edcLinks=new Map();
- structureRows.forEach(r=>{const ce=canonicalEAN(r.EANo);if(!/^\d{18}$/.test(ce))return;const links=[];for(let i=1;i<=5;i++){const se=canonicalEAN(r['EANd'+i]);if(!/^\d{18}$/.test(se))continue;const key=numVal(r['AlokacniKlic'+i]);links.push({source:se,percent:Math.max(0,key*100),priority:i})}if(links.length)edcLinks.set(ce,links)});
+ structureRows.forEach(r=>{const ce=canonicalEAN(r.EANo);if(!/^\d{18}$/.test(ce))return;const links=[];for(let i=1;i<=5;i++){const se=canonicalEAN(r['EANd'+i]);if(!/^\d{18}$/.test(se))continue;const key=numVal(r['AlokacniKlic'+i]);links.push({source:se,percent:percentFromKey(key),priority:i})}if(links.length)edcLinks.set(ce,links)});
  if(period.current&&!edcLinks.size)throw Error('EDC sestava neobsahuje žádné platné vazby EANd → EANo.');
  const activeLinks=period.current&&edcLinks.size?[...edcLinks.entries()].flatMap(([ce,links])=>links.map(link=>({consumer:ce,source:link.source,priority:link.priority,percent:link.percent}))):cfgRows.map(r=>({consumer:canonicalEAN(r[consumerEAN]),source:canonicalEAN(r[eanSource]),priority:Math.max(1,Math.min(5,Math.round(numVal(r[priority])))),percent:Math.max(0,numVal(r[setPct]))})).filter(x=>x.consumer&&x.source);
  const marfyConsumers=new Set(cfgRows.map(r=>canonicalEAN(r[consumerEAN])).filter(Boolean));
@@ -2051,7 +2052,7 @@ function renderReviewPopup(){
  if(!reviewPopup||reviewPopup.closed||!comparisonReview||!comparisonReview.items.length)return;
  const item=comparisonReview.items[reviewIndex],total=comparisonReview.items.length;
  const labels={same:'BEZE ZMĚNY',changed:'ZMĚNA NASTAVENÍ',added:'NOVÉ NASTAVENÍ',removed:'ODBĚR V NÁVRHU VYŘAZEN'};
- const pctKey=x=>x?((x.key*100).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
+ const pctKey=x?((percentFromKey(x.key)).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
  const sourceCell=x=>x?'<span class="source-name">'+esc(comparisonReview.sourceNames[x.source]||allocationSourceNames[x.source]||x.source)+'</span><span class="source-ean">'+esc(x.source)+'</span>':'<span class="empty">—</span>';
  const rows=item.slots.map(x=>'<tr class="'+x.state+'"><td class="priority">'+x.priority+'</td><td>'+sourceCell(x.old)+'</td><td class="percent">'+pctKey(x.old)+'</td><td>'+sourceCell(x.planned)+'</td><td class="percent">'+pctKey(x.planned)+'</td><td><strong>'+({empty:'—',same:'Beze změny',changed:'Změna',added:'Nová vazba',removed:'Odebraná vazba'}[x.state])+'</strong></td></tr>').join('');
  const options=comparisonReview.items.map((x,i)=>'<option value="'+i+'"'+(i===reviewIndex?' selected':'')+'>'+(i+1)+'. '+esc(x.consumerName)+' · '+esc(x.consumer)+'</option>').join('');
@@ -2074,7 +2075,7 @@ function renderReview(){
  if(select.dataset.report!==String(comparisonReview.reportNumber)){select.innerHTML=comparisonReview.items.map((x,i)=>'<option value="'+i+'">'+(i+1)+'. '+x.consumerName+' · '+x.consumer+'</option>').join('');select.dataset.report=String(comparisonReview.reportNumber);}
  select.value=String(reviewIndex);
  const labels={same:'BEZE ZMĚNY',changed:'ZMĚNA NASTAVENÍ',added:'NOVÉ NASTAVENÍ',removed:'ODBĚR V NÁVRHU VYŘAZEN'};
- const pctKey=x=>x?((x.key*100).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
+ const pctKey=x?((percentFromKey(x.key)).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
  const sourceCell=x=>x?'<span class="review-name">'+esc(comparisonReview.sourceNames[x.source]||allocationSourceNames[x.source]||x.source)+'</span><span class="review-ean">'+esc(x.source)+'</span>':'<span class="review-empty">—</span>';
  const rows=item.slots.map(x=>'<tr class="'+x.state+'"><td>'+x.priority+'</td><td>'+sourceCell(x.old)+'</td><td>'+pctKey(x.old)+'</td><td>'+sourceCell(x.planned)+'</td><td>'+pctKey(x.planned)+'</td><td><strong>'+({empty:'—',same:'Beze změny',changed:'Změna',added:'Nová vazba',removed:'Odebraná vazba'}[x.state])+'</strong></td></tr>').join('');
  $('edcReviewTitle').textContent='Kontrola plánovaného nastavení odběrů · '+comparisonReview.targetMonth;
