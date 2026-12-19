@@ -155,8 +155,16 @@ function initSwitcher(){
     const rect=tabbar.getBoundingClientRect(),shellRect=shell.getBoundingClientRect();
     stage.style.top=(rect.bottom-shellRect.top)+'px';
     stage.style.left='0px';stage.style.right='0px';stage.style.height=Math.max(520,frame.offsetHeight||820)+'px';
-    stage.style.clipPath='inset(0 0 100% 0)';
     stage.classList.add('is-running');
+    if(index===0){
+     const width=stage.clientWidth,roller=stage._roller;
+     stage.style.clipPath='inset(0 0 0 100%)';
+     if(roller){roller.classList.add('is-horizontal');roller.style.top='12px';roller.style.bottom='12px';roller.style.width='26px';roller.style.height='auto';roller.style.right='auto';roller.style.left=(width-13)+'px';roller.style.transform='translateX(0)';}
+     const animate=(from,to,duration,done)=>{const started=performance.now();const tick=now=>{if(runId!==activeAnimation)return;const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);stage.style.clipPath='inset(0 0 0 '+Math.max(0,width-v)+'px)';if(roller)roller.style.left=(width-v-13)+'px';if(p<1)frameId=requestAnimationFrame(tick);else{frameId=0;done&&done();}};frameId=requestAnimationFrame(tick);};
+     animate(0,width,750,()=>animate(width,0,750,()=>{stage.classList.remove('is-running');stage.style.clipPath='inset(0 0 0 100%)';if(roller){roller.style.left=(width-13)+'px';roller.classList.remove('is-horizontal');roller.style.top='0';roller.style.bottom='auto';roller.style.width='';roller.style.height='';roller.style.right='12px';}}));
+     return;
+    }
+    stage.style.clipPath='inset(0 0 100% 0)';
     setPaperPosition(stage,0);
     let current=0;
     const next=()=>{
