@@ -21,15 +21,15 @@ function parseProfile(item,model,adjustments){
  if(keys.length!==skeys.length||keys.some((k,i)=>k!==skeys[i]))throw Error("Výroba a sdílení nemají shodné hodinové klíče v období "+item.period+".");
  const ph=Object.keys(rows[0]),prodCols=model.sources.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-D")||null),consCols=model.consumers.map(e=>ph.find(h=>h.toUpperCase()==="IN-"+e+"-O")||null);
  const sh=Object.keys(shares[0]),shareCols=model.links.map(l=>sh.find(h=>h.toUpperCase()===l.source+"-"+l.consumer)||null);
- const P=new Float64Array(rows.length*model.sources.length),C=new Float64Array(rows.length*model.links.length),actualPairs=new Float64Array(model.links.length),actualConsumer=new Float64Array(model.links.length);
+ const P=new Float64Array(rows.length*model.sources.length),C=new Float64Array(rows.length*model.links.length),actualPairs=new Float64Array(model.links.length);
  const scale=model.links.map(l=>{const key=l.source+"|"+l.consumer;return adjustments[key]===undefined?1:Math.max(0,Number(adjustments[key])||0)});
  for(let t=0;t<rows.length;t++){
   for(let si=0;si<model.sources.length;si++)P[t*model.sources.length+si]=prodCols[si]?Math.max(0,num(rows[t][prodCols[si]])):0;
   for(let i=0;i<model.links.length;i++){const ci=model.links[i].ci;C[t*model.links.length+i]=consCols[ci]?Math.max(0,-num(rows[t][consCols[ci]]))*scale[i]:0}
-  for(let i=0;i<model.links.length;i++){if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));actualConsumer[i]+=C[t*model.links.length+i]}
+  for(let i=0;i<model.links.length;i++)if(shareCols[i])actualPairs[i]+=Math.max(0,num(shares[t][shareCols[i]]));
  }
  const dateCol=header(rows,x=>norm(x)==="datum"),days=new Set(rows.map(r=>r[dateCol])).size;
- return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,actualConsumer,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length,keys};
+ return {period:item.period,rows:rows.length,days,monthDays:periodDays(item.period),P,C,actualPairs,shareAvailable:shareCols.map(Boolean),missingSources:prodCols.filter(x=>!x).length,missingConsumers:consCols.filter(x=>!x).length};
 }
 function buildModel(config){
  const links=config.map(x=>({source:canonical(x.source),consumer:canonical(x.consumer),priority:Math.max(1,Math.min(5,Math.round(num(x.priority)))),percent:Math.max(0,num(x.percent)),originalPercent:Math.max(0,num(x.originalPercent??x.percent)),name:x.name||"",sourceName:x.sourceName||""})).filter(x=>x.source.length===18&&x.consumer.length===18);
