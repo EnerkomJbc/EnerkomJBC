@@ -56,7 +56,7 @@
 
 
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=81-shared-cleanup-2">
-<link rel="stylesheet" href="alokace.css?v=82-graph-aggregation-3">
+<link rel="stylesheet" href="alokace.css?v=82-graph-aggregation-4">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -147,6 +147,9 @@
  <button type="button" id="hourlySpotToggle" class="hourly-spot-toggle" aria-pressed="false" title="Načíst spotové ceny elektřiny">SPOT</button><div class="spot-menu-settings" id="spotMenuSettings"><label class="spot-setting-toggle"><input type="checkbox" id="hourlySpotVat" checked> DPH</label><label class="spot-setting-fee">Paušál <input type="number" id="hourlySpotFee" value="0" min="-100000" max="100000" step="1" aria-label="Paušál dodavatele v Kč za MWh"> Kč/MWh</label></div>
  </div>
  <div class="hourly-chart-tools" role="group" aria-label="Typ grafu a barvy">
+ <button type="button" class="hourly-chart-icon hourly-fullscreen-toggle" id="hourlyGraphFullscreen" aria-pressed="false" aria-label="Zobrazit graf přes celou obrazovku" title="Zobrazit graf přes celou obrazovku">
+  <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10V4h6M18 4h6v6M24 18v6h-6M10 24H4v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4l7 7M24 4l-7 7M24 24l-7-7M4 24l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+ </button>
  <button type="button" class="hourly-chart-icon active" data-hourly-view="line" aria-pressed="true" aria-label="Spojnicový graf" title="Spojnicový graf">
   <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3v21h21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 18 5-6 5 3 7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="17" cy="15" r="1.8" fill="currentColor"/><circle cx="24" cy="6" r="1.8" fill="currentColor"/></svg>
  </button>
@@ -1075,27 +1078,54 @@ function hourlyFormatDateKey(key){
  if(!key)return '';
  const [y,m,d]=key.split('-');return Number(d)+'.'+Number(m)+'.'+y;
 }
-function hourlyTimelineShift(direction){
- const bounds=hourlyTimelineBounds();
- if(!bounds.from||!bounds.to)return;
- const from=new Date(bounds.from+'T00:00:00'),to=new Date(bounds.to+'T00:00:00');
- const preset=hourlyTimeline.preset;
+function hourlyShiftedBounds(direction){
+ const bounds=hourlyTimelineBounds();if(!bounds.from||!bounds.to)return null;
+ const from=new Date(bounds.from+'T00:00:00'),to=new Date(bounds.to+'T00:00:00'),preset=hourlyTimeline.preset;
  if(preset==='today'||preset==='yesterday'||preset==='last7'){
   const days=preset==='last7'?7:1;from.setDate(from.getDate()+direction*days);to.setDate(to.getDate()+direction*days);
  }else if(preset==='thisMonth'||preset==='lastMonth'){
-  from.setMonth(from.getMonth()+direction);to.setMonth(to.getMonth()+direction);
+  from.setDate(1);to.setDate(1);from.setMonth(from.getMonth()+direction);to.setMonth(to.getMonth()+direction+1);to.setDate(0);
  }else if(preset==='thisYear'||preset==='lastYear'){
   from.setFullYear(from.getFullYear()+direction);to.setFullYear(to.getFullYear()+direction);
  }else{
   const days=Math.max(1,Math.round((to-from)/86400000)+1);from.setDate(from.getDate()+direction*days);to.setDate(to.getDate()+direction*days);
  }
  const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
- hourlyTimeline.preset='custom';hourlyTimeline.from=fmt(from);hourlyTimeline.to=fmt(to);
+ return {from:fmt(from),to:fmt(to)};
+}
+function hourlyCanShift(direction){
+ const next=hourlyShiftedBounds(direction);if(!next||!hourlyBaseRows.length)return false;
+ const keys=hourlyBaseRows.map(r=>String(r.parts.y)+'-'+String(r.parts.m).padStart(2,'0')+'-'+String(r.parts.d).padStart(2,'0')).sort();
+ return next.to>=keys[0]&&next.from<=keys[keys.length-1];
+}
+function hourlyTimelineShift(direction){
+ const next=hourlyShiftedBounds(direction);if(!next||!hourlyCanShift(direction))return;
+ hourlyTimeline.preset='custom';hourlyTimeline.from=next.from;hourlyTimeline.to=next.to;
  const presetSelect=$('hourlyTimelinePreset');if(presetSelect)presetSelect.value='custom';
  const custom=$('hourlyCustomRange');if(custom)custom.hidden=false;
  if($('hourlyTimelineFrom'))$('hourlyTimelineFrom').value=hourlyTimeline.from;
  if($('hourlyTimelineTo'))$('hourlyTimelineTo').value=hourlyTimeline.to;
  renderHourlyYearGraph();
+}
+function hourlyTimelineIsComplete(bounds){
+ if(!bounds.from||!bounds.to)return false;
+ const today=new Date(),todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ if(bounds.to>=todayKey)return false;
+ const byDate=new Map();
+ hourlyBaseRows.forEach(row=>{
+  const key=String(row.parts.y)+'-'+String(row.parts.m).padStart(2,'0')+'-'+String(row.parts.d).padStart(2,'0');
+  if(key<bounds.from||key>bounds.to)return;
+  if(!byDate.has(key))byDate.set(key,new Set());
+  byDate.get(key).add(Number(row.hour));
+ });
+ const start=new Date(bounds.from+'T00:00:00'),end=new Date(bounds.to+'T00:00:00');
+ for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+  const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const expected=(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/3600000;
+  const hours=byDate.get(key);if(!hours||hours.size!==expected)return false;
+  for(let h=0;h<expected;h++)if(!hours.has(h))return false;
+ }
+ return true;
 }
 function hourlyApplyTimeline(){
  const bounds=hourlyTimelineBounds();
@@ -1111,7 +1141,8 @@ function renderHourlyYearGraph(){
  if(!hourlyRows.length){
   host.innerHTML='<div class="hourly-year-loading">Pro zvolené období nejsou v aktuálně načtených hodinových datech žádné záznamy.</div>';
   renderHourlyPeriodTable([]);
-  const range=$('hourlyPeriodRange');if(range){range.textContent='Pro zvolené období nejsou dostupná data';range.className='hourly-period-range partial'}
+  const range=$('hourlyPeriodRange');if(range){range.textContent=hourlyFormatDateKey(bounds.from)+' – '+hourlyFormatDateKey(bounds.to);range.className='hourly-period-range partial'}
+  const prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');if(prev){prev.hidden=false;prev.disabled=!hourlyCanShift(-1)}if(next){next.hidden=false;next.disabled=!hourlyCanShift(1)}
   const status=$('hourlyYearStatus');if(status)status.textContent='Bez dat pro vybranou časovou osu.';
   return;
  }
@@ -1185,11 +1216,11 @@ function renderHourlyYearGraph(){
   const rangeLabel=$('hourlyPeriodRange');
  if(rangeLabel){
   rangeLabel.textContent=hourlyFormatDateKey(bounds.from)+' – '+hourlyFormatDateKey(bounds.to);
-  rangeLabel.className='hourly-period-range'+(hourlyRows.length?' complete':' partial');
+  rangeLabel.className='hourly-period-range '+(hourlyTimelineIsComplete(bounds)?'complete':'partial');
  }
  const title=$('hourlyDrillTitle'),back=$('hourlyDrillBack'),prev=$('hourlyPeriodPrev'),next=$('hourlyPeriodNext');
- if(prev){prev.hidden=false;prev.disabled=false;prev.setAttribute('aria-label','Posunout časovou osu zpět');}
- if(next){next.hidden=false;next.disabled=false;next.setAttribute('aria-label','Posunout časovou osu dopředu');}
+ if(prev){prev.hidden=false;prev.disabled=!hourlyCanShift(-1);prev.setAttribute('aria-label','Posunout časovou osu zpět');}
+ if(next){next.hidden=false;next.disabled=!hourlyCanShift(1);next.setAttribute('aria-label','Posunout časovou osu dopředu');}
  if(hourlyDrill.level==='month'){
   title.textContent='Roční přehled';
   // Rozsah a úplnost se vykreslují ve společném panelu nad grafem, nikoli uvnitř plochy grafu.
@@ -1334,10 +1365,20 @@ function initHourlyYearGraph(){
  $('hourlyYearChart')?.addEventListener('click',e=>{const mark=e.target.closest('[data-drill]');if(!mark)return;if(mark.dataset.drill==='month'){hourlyDrill={level:'day',month:+mark.dataset.month,day:null};hourlyAggregation='day'}else if(mark.dataset.drill==='day'){hourlyDrill={level:'hour',month:+mark.dataset.month,day:+mark.dataset.day};hourlyAggregation='hour'}renderHourlyYearGraph()});
  $('hourlyDrillBack')?.addEventListener('click',()=>{if(hourlyDrill.level==='hour'){hourlyDrill={level:'day',month:hourlyDrill.month,day:null};hourlyAggregation='day'}else{hourlyDrill={level:'month',month:null,day:null};hourlyAggregation='month'}renderHourlyYearGraph()});
  $('hourlyAggregation')?.addEventListener('change',e=>{hourlyAggregation=e.target.value;renderHourlyYearGraph()});
+ $('hourlyGraphFullscreen')?.addEventListener('click',async()=>{
+  const target=$('hourlyYearGraph');if(!target)return;
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await target.requestFullscreen();}
+  catch(error){console.warn('Fullscreen grafu není dostupný:',error)}
+ });
+ document.addEventListener('fullscreenchange',()=>{
+  const button=$('hourlyGraphFullscreen'),active=document.fullscreenElement===$('hourlyYearGraph');
+  if(button){button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));button.title=active?'Zavřít zobrazení přes celou obrazovku':'Zobrazit graf přes celou obrazovku';button.setAttribute('aria-label',button.title)}
+ });
  $('hourlyTimelinePreset')?.addEventListener('change',e=>{
   hourlyTimeline.preset=e.target.value;
   const custom=$('hourlyCustomRange');if(custom)custom.hidden=hourlyTimeline.preset!=='custom';
   hourlyDrill={level:'month',month:null,day:null};
+  if(hourlyTimeline.preset==='last7')hourlyAggregation='day';
   const bounds=hourlyTimelineBounds();
   if(hourlyTimeline.preset==='custom'){
    const from=$('hourlyTimelineFrom'),to=$('hourlyTimelineTo');

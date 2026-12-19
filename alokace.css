@@ -771,3 +771,14 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
  .hourly-range-controls{max-width:calc(100% - 12px)}
  .hourly-range-controls .hourly-custom-range input{width:108px}
 }
+
+/* V82 – ovládání celé obrazovky grafu */
+.hourly-chart-icon.hourly-fullscreen-toggle{margin-right:1px}
+.hourly-year-graph:fullscreen{
+ width:100vw;height:100vh;max-height:100vh;overflow:auto;
+ box-sizing:border-box;padding:18px;background:#fff;
+}
+.hourly-year-graph:fullscreen .hourly-year-chart svg{height:min(68vh,720px)}
+.hourly-year-graph:fullscreen .hourly-year-head{position:relative}
+.hourly-chart-icon.hourly-fullscreen-toggle.active{background:#dcebdd;border-color:#789d7b;color:#23452a;opacity:1}
+.hourly-period-nav:disabled{opacity:.32!important;cursor:not-allowed!important;pointer-events:none}
