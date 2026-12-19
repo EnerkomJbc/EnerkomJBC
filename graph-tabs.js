@@ -37,6 +37,7 @@ function initSwitcher(){
  const local=document.querySelector(selectors[localType]);if(!local)return;
  const shell=document.createElement('section');shell.className='shared-graph-switcher';shell.setAttribute('aria-label','Přepínání grafů');
  const tabs=document.createElement('div');tabs.className='shared-graph-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Datový pohled grafu');
+ const tabbar=document.createElement('div');tabbar.className='shared-graph-tabbar';tabbar.appendChild(tabs);
  const panelLocal=document.createElement('div');panelLocal.className='shared-graph-panel';panelLocal.id='sharedGraphPanelLocal';panelLocal.setAttribute('role','tabpanel');
  const panelRemote=document.createElement('div');panelRemote.className='shared-graph-panel';panelRemote.id='sharedGraphPanelRemote';panelRemote.setAttribute('role','tabpanel');panelRemote.hidden=true;
  const panelSpot=document.createElement('div');panelSpot.className='shared-graph-panel shared-spot-panel';panelSpot.id='sharedGraphPanelSpot';panelSpot.setAttribute('role','tabpanel');panelSpot.hidden=true;
@@ -113,7 +114,52 @@ function initSwitcher(){
   else if(!spotActive){try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}}
   if(spotActive){loadSpotPreview();const demo=panelSpot.querySelector('#spotPreviewToggle');if(demo&&!demo.dataset.bound){demo.dataset.bound='1';demo.addEventListener('click',()=>{const active=demo.getAttribute('aria-pressed')!=='true';demo.setAttribute('aria-pressed',String(active));demo.classList.toggle('spot-preview-ready',active);demo.classList.toggle('spot-preview-off',!active);panelSpot.querySelector('#spotPreviewToggleStatus').textContent=active?'Zelená fajfka – ceny jsou načtené a SPOT je aktivní.':'Šedá fajfka – SPOT je vypnutý.';});}}
  }
- shell.append(tabs,panelLocal,panelRemote,panelSpot);local.parentNode.insertBefore(shell,local);panelLocal.appendChild(local);
+ if(!isAllocation){
+  const preview=document.createElement('div');preview.className='graph-reveal-preview';preview.setAttribute('aria-label','Ukázky animace odhalení grafu');
+  const caption=document.createElement('span');caption.className='graph-reveal-caption';caption.textContent='Animace';preview.appendChild(caption);
+  const runs=[
+   {name:'Plynulé odhalení',steps:[{to:210,duration:1500,hold:1200},{to:0,duration:1300,hold:0}]},
+   {name:'Rychlé nahlédnutí',steps:[{to:285,duration:650,hold:2200},{to:0,duration:950,hold:0}]},
+   {name:'Postupné odhalování',steps:[{to:95,duration:550,hold:450},{to:195,duration:550,hold:450},{to:295,duration:700,hold:1500},{to:0,duration:1200,hold:0}]},
+   {name:'Pomalý průjezd',steps:[{to:330,duration:2600,hold:1800},{to:0,duration:2200,hold:0}]},
+   {name:'Dvojité nahlédnutí',steps:[{to:145,duration:850,hold:650},{to:265,duration:700,hold:1100},{to:125,duration:650,hold:650},{to:0,duration:950,hold:0}]}
+  ];
+  let activeAnimation=0,frameId=0,timerId=0;
+  const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;};
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function playReveal(index){
+   cancelReveal();const runId=activeAnimation,origin=window.scrollY;
+   const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+   const maxPeek=Math.min(runs[index].steps.reduce((m,s)=>Math.max(m,s.to),0),maxScroll-origin,Math.max(150,window.innerHeight*.48));
+   if(maxPeek<35)return;
+   let current=0;
+   const next=()=>{
+    if(runId!==activeAnimation)return;
+    if(current>=runs[index].steps.length){window.scrollTo(0,origin);return;}
+    const step=runs[index].steps[current++],start=window.scrollY,target=origin+Math.min(step.to,maxPeek),started=performance.now();
+    const tick=now=>{
+     if(runId!==activeAnimation)return;
+     const progress=Math.min(1,(now-started)/step.duration);
+     window.scrollTo(0,start+(target-start)*ease(progress));
+     if(progress<1){frameId=requestAnimationFrame(tick);return;}
+     frameId=0;
+     if(step.hold){timerId=setTimeout(()=>{timerId=0;next();},step.hold);}else next();
+    };
+    frameId=requestAnimationFrame(tick);
+   };
+   next();
+  }
+  runs.forEach((run,index)=>{const button=document.createElement('button');button.type='button';button.className='graph-reveal-number';button.textContent=String(index+1);button.title=run.name;button.setAttribute('aria-label','Spustit animaci '+(index+1)+': '+run.name);button.addEventListener('click',()=>playReveal(index));preview.appendChild(button);});
+  const stopOnUserAction=event=>{
+   if(event.type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))return;
+   if(event.type==='pointerdown'&&event.target.closest('.graph-reveal-preview'))return;
+   if(event.type==='click'&&event.target.closest('.graph-reveal-preview'))return;
+   cancelReveal();
+  };
+  ['wheel','touchstart','pointerdown','click','keydown'].forEach(type=>window.addEventListener(type,stopOnUserAction,{passive:true,capture:true}));
+  tabbar.appendChild(preview);
+ }
+ shell.append(tabbar,panelLocal,panelRemote,panelSpot);local.parentNode.insertBefore(shell,local);panelLocal.appendChild(local);
  window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSwitcher,{once:true});else initSwitcher();
