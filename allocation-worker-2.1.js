@@ -192,7 +192,7 @@ async function runSingle(payload,windowed=false){
   if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
   else{const sameSource=model.bySource[model.links[i].si].filter(j=>coefficientWeight[j]>0).map(j=>coefficient[j]).sort((a,b)=>a-b);coefficient[i]=sameSource.length?sameSource[Math.floor(sameSource.length/2)]:globalMedian;coefficientEstimated[i]=true}
  }
- const sizeBase=linkConsumerSize,sortedSizes=Array.from(sizeBase).filter(x=>x>0).sort((a,b)=>a-b),medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
+ const sizeBase=linkConsumerSize,sortedSizes=[];for(let i=0;i<sizeBase.length;i++)if(sizeBase[i]>0)sortedSizes.push(sizeBase[i]);sortedSizes.sort((a,b)=>a-b);const medianSize=sortedSizes.length?sortedSizes[Math.floor(sortedSizes.length/2)]:1;
  const sizeFactor=sizeBase.map(x=>x>0?Math.pow(medianSize/x,0.02):1);
  let current=pct.slice(),currentEval=initial,moves=0,evaluations=0,rounds=0;
  const EPS=0.000001,stepSizes=[5,2,1],maxRounds=Math.max(1,Math.min(3,Math.round(Number(payload.optimizationRounds)||3))),maxMovesPerSource=3;
