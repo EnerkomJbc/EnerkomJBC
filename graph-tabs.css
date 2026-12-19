@@ -119,3 +119,13 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .graph-paper-roller.is-sheet:before{left:3px;right:3px;top:0;bottom:0;width:auto;height:auto;border:0;border-left:1px solid rgba(255,255,255,.95);border-right:1px solid rgba(150,137,113,.38);border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(190,180,159,.10));}
 .graph-paper-roller.is-sheet:after{left:auto;right:3px;top:0;bottom:0;width:2px;height:auto;border:0;border-radius:0;background:rgba(255,255,255,.85);opacity:.9;}
 @media(max-width:650px){.graph-paper-roller.is-sheet{top:7px;bottom:7px;width:19px}}
+
+
+/* V82 – varianta 6: pomalé rozložení papíru, výrazněji zakulacená hrana. */
+.graph-paper-roller.is-sheet{width:38px!important;border-radius:48% 8px 8px 48%;background:linear-gradient(90deg,#c9c0af 0%,#e5dece 17%,#fffdf7 42%,#f4efe4 67%,#c9beaa 100%);box-shadow:10px 0 18px rgba(40,34,23,.25),3px 0 5px rgba(40,34,23,.20);transform-origin:center;}
+
+/* V82 – varianta 7: výrazněji zatočený papírový svitek s hlubším stínem a obloukem. */
+.graph-paper-roller.is-curled{width:50px!important;border:1px solid #b9ad98;border-radius:50%;background:radial-gradient(ellipse at 28% 50%,#fffefa 0%,#f4eee1 27%,#d8cbb5 48%,#fffdf7 61%,#b7a88f 83%,#e9e0d1 100%);box-shadow:13px 0 22px rgba(40,34,23,.30),4px 0 8px rgba(40,34,23,.24),inset -5px 0 8px rgba(100,82,57,.22);transform-origin:center;overflow:visible;}
+.graph-paper-roller.is-curled:before{left:10px;right:10px;top:3px;bottom:3px;width:auto;height:auto;border:1px solid rgba(151,132,103,.55);border-radius:50%;background:radial-gradient(ellipse at 40% 50%,rgba(255,255,255,.95),rgba(213,199,176,.65) 65%,rgba(142,124,96,.28));}
+.graph-paper-roller.is-curled:after{left:auto;right:5px;top:4px;bottom:4px;width:7px;height:auto;border:0;border-left:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(127,108,80,.22);opacity:1;}
+@media(max-width:650px){.graph-paper-roller.is-sheet{width:32px!important}.graph-paper-roller.is-curled{width:42px!important}}
