@@ -185,7 +185,9 @@ async function runSingle(payload,windowed=false){
   for(let i=0;i<model.links.length;i++)if(p.shareAvailable[i]){const l=model.links[i],production=sourceTotals[l.si];if(production>0){coefficient[i]+=p.weight*(p.actualPairs[i]/production);coefficientWeight[i]+=p.weight}}
  });
  const coefficientEstimated=new Array(model.links.length).fill(false);
- const known=Array.from(coefficient).filter((v,i)=>coefficientWeight[i]>0).sort((a,b)=>a-b),globalMedian=known.length?known[Math.floor(known.length/2)]:0;
+ const known=[];for(let i=0;i<coefficient.length;i++)if(coefficientWeight[i]>0)known.push(coefficient[i]);
+ known.sort((a,b)=>a-b);
+ const globalMedian=known.length?known[Math.floor(known.length/2)]:0;
  for(let i=0;i<model.links.length;i++){
   if(coefficientWeight[i]>0)coefficient[i]/=coefficientWeight[i];
   else{const sameSource=model.bySource[model.links[i].si].filter(j=>coefficientWeight[j]>0).map(j=>coefficient[j]).sort((a,b)=>a-b);coefficient[i]=sameSource.length?sameSource[Math.floor(sameSource.length/2)]:globalMedian;coefficientEstimated[i]=true}
