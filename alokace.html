@@ -1933,6 +1933,8 @@ async function generateChanges(mode='changes',popup=null){
   const snap=snapshots[0];if(!snap)throw Error('Pro období '+targetMonth+' není v DATA_WEB dostupný úplný export odběrných EAN.');
   const deltas=files.filter(x=>x.type==='edc_sestava'&&!/^Export-odberovych-EAN/i.test(x.name)&&String(x.period||'')>String(snap.period||'')&&String(x.period||'')<=targetMonth).sort((a,b)=>String(a.period||'').localeCompare(String(b.period||''))||String(a.uploaded_at||'').localeCompare(String(b.uploaded_at||'')));
   let rows=parse(await readCsv(snap.path));
+  const rowIndexByGroupConsumer=new Map();
+  rows.forEach((row,index)=>{const key=JSON.stringify([groupKey(row.group),row.consumer]);if(!rowIndexByGroupConsumer.has(key))rowIndexByGroupConsumer.set(key,index)});
   const monthEnd=Date.UTC(Number(targetMonth.slice(0,4)),Number(targetMonth.slice(5,7)),0);
   for(const d of deltas){
    const changes=parse(await readCsv(d.path));
@@ -1941,8 +1943,9 @@ async function generateChanges(mode='changes',popup=null){
     const effectiveFrom=dateValue(change.from),effectiveTo=dateValue(change.to);
     if(effectiveFrom>period.date&&effectiveFrom<=monthEnd)throw Error('Změna odběru '+change.consumer+' nabývá účinnosti až '+change.from+' uvnitř cílového měsíce. Jednotnou měsíční sestavu nelze bezpečně vytvořit.');
     if(effectiveFrom>monthEnd||effectiveTo<period.date)continue;
-    const i=rows.findIndex(x=>x.consumer===change.consumer&&groupKey(x.group)===groupKey(change.group));
-    if(i<0){rows.push(change);continue}
+    const rowKey=JSON.stringify([groupKey(change.group),change.consumer]);
+    let i=rowIndexByGroupConsumer.get(rowKey);
+    if(i===undefined){i=rows.length;rows.push(change);rowIndexByGroupConsumer.set(rowKey,i);continue}
     const current=rows[i],merged=new Map(current.links.map(link=>[link.ean,{...link}]));
     for(const changedLink of change.links)merged.set(changedLink.ean,{...changedLink});
     rows[i]={...current,links:[...merged.values()]};
