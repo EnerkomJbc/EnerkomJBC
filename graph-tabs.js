@@ -132,14 +132,26 @@ function initSwitcher(){
    cancelReveal();
    numberButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));button.classList.toggle('is-selected',i===index);});
    const runId=activeAnimation,origin=window.scrollY;
+   const graph=local.querySelector('#all-history-graph-section')||local.querySelector('.all-history-graph')||local;
+   const graphTop=graph.getBoundingClientRect().top+window.scrollY;
+   const anchor=Math.max(0,Math.round(graphTop-Math.min(100,window.innerHeight*.14)));
    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-   const maxPeek=Math.min(Math.max(320,runs[index].steps.reduce((m,s)=>Math.max(m,s.to),0)),Math.max(0,maxScroll-origin),Math.max(220,window.innerHeight*.58));
-   if(maxPeek<35)return;
+   const maxPeek=Math.min(Math.max(320,runs[index].steps.reduce((m,s)=>Math.max(m,s.to),0)),Math.max(0,maxScroll-anchor),Math.max(220,window.innerHeight*.58));
+   if(maxScroll<1||maxPeek<35)return;
    let current=0;
    const next=()=>{
     if(runId!==activeAnimation)return;
-    if(current>=runs[index].steps.length){window.scrollTo(0,origin);return;}
-    const step=runs[index].steps[current++],start=window.scrollY,target=origin+Math.min(step.to,maxPeek),started=performance.now();
+    if(current>=runs[index].steps.length){
+     const start=window.scrollY,started=performance.now(),duration=650;
+     const returnTick=now=>{
+      if(runId!==activeAnimation)return;
+      const progress=Math.min(1,(now-started)/duration);
+      window.scrollTo(0,start+(origin-start)*ease(progress));
+      if(progress<1)frameId=requestAnimationFrame(returnTick);else frameId=0;
+     };
+     frameId=requestAnimationFrame(returnTick);return;
+    }
+    const step=runs[index].steps[current++],start=window.scrollY,target=Math.min(maxScroll,anchor+Math.min(step.to,maxPeek)),started=performance.now();
     const tick=now=>{
      if(runId!==activeAnimation)return;
      const progress=Math.min(1,(now-started)/step.duration);
