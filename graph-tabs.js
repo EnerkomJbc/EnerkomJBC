@@ -125,12 +125,15 @@ function initSwitcher(){
    {name:'Dvojité nahlédnutí',steps:[{to:145,duration:850,hold:650},{to:265,duration:700,hold:1100},{to:125,duration:650,hold:650},{to:0,duration:950,hold:0}]}
   ];
   let activeAnimation=0,frameId=0,timerId=0;
+  const numberButtons=[];
   const cancelReveal=()=>{activeAnimation++;if(frameId)cancelAnimationFrame(frameId);if(timerId)clearTimeout(timerId);frameId=0;timerId=0;};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function playReveal(index){
-   cancelReveal();const runId=activeAnimation,origin=window.scrollY;
+   cancelReveal();
+   numberButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));button.classList.toggle('is-selected',i===index);});
+   const runId=activeAnimation,origin=window.scrollY;
    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-   const maxPeek=Math.min(runs[index].steps.reduce((m,s)=>Math.max(m,s.to),0),maxScroll-origin,Math.max(150,window.innerHeight*.48));
+   const maxPeek=Math.min(Math.max(320,runs[index].steps.reduce((m,s)=>Math.max(m,s.to),0)),Math.max(0,maxScroll-origin),Math.max(220,window.innerHeight*.58));
    if(maxPeek<35)return;
    let current=0;
    const next=()=>{
@@ -149,7 +152,7 @@ function initSwitcher(){
    };
    next();
   }
-  runs.forEach((run,index)=>{const button=document.createElement('button');button.type='button';button.className='graph-reveal-number';button.textContent=String(index+1);button.title=run.name;button.setAttribute('aria-label','Spustit animaci '+(index+1)+': '+run.name);button.addEventListener('click',()=>playReveal(index));preview.appendChild(button);});
+  runs.forEach((run,index)=>{const button=document.createElement('button');button.type='button';button.className='graph-reveal-number';button.textContent=String(index+1);button.title=run.name;button.setAttribute('aria-label','Spustit animaci '+(index+1)+': '+run.name);button.setAttribute('aria-pressed',String(index===0));if(index===0)button.classList.add('is-selected');button.addEventListener('click',()=>playReveal(index));numberButtons.push(button);preview.appendChild(button);});
   const stopOnUserAction=event=>{
    if(event.type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))return;
    if(event.type==='pointerdown'&&event.target.closest('.graph-reveal-preview'))return;
@@ -158,6 +161,8 @@ function initSwitcher(){
   };
   ['wheel','touchstart','pointerdown','click','keydown'].forEach(type=>window.addEventListener(type,stopOnUserAction,{passive:true,capture:true}));
   tabbar.appendChild(preview);
+  window.addEventListener('load',()=>{setTimeout(()=>playReveal(0),1100);},{once:true});
+  if(document.readyState==='complete')setTimeout(()=>playReveal(0),1100);
  }
  shell.append(tabbar,panelLocal,panelRemote,panelSpot);local.parentNode.insertBefore(shell,local);panelLocal.appendChild(local);
  window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';});
