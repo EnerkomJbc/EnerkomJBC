@@ -50,7 +50,7 @@ function initSwitcher(){
  panelRemote.setAttribute('role','tabpanel');
  panelRemote.hidden=true;
  const remoteType=localType==='monthly'?'hourly':'monthly';
- const remoteUrl=remoteType==='hourly'?'alokace.html?graphView=hourly':'index.html?graphView=monthly';
+ const remoteUrl=remoteType==='hourly'?'hourly-graph.html':'index.html?graphView=monthly';
  const frame=document.createElement('iframe');
  frame.className='shared-graph-frame';
  frame.title=remoteType==='hourly'?'Hodinová data z EDC':'Měsíční data z ECM marfy';
