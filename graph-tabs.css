@@ -112,3 +112,10 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .graph-paper-roller.is-horizontal{top:12px;bottom:12px;left:auto;right:auto;width:26px;height:auto;border-radius:14px;background:linear-gradient(90deg,#fff 0%,#f5f1e8 28%,#d9d0c0 55%,#fdfbf6 82%,#e8e0d2 100%);box-shadow:5px 0 10px rgba(40,34,23,.22),1px 0 2px rgba(40,34,23,.18);}
 .graph-paper-roller.is-horizontal:before{left:7px;right:auto;top:8px;bottom:8px;width:5px;height:auto;border-top:0;border-bottom:0;border-left:1px solid rgba(135,119,94,.55);border-right:1px solid rgba(255,255,255,.9);}
 .graph-paper-roller.is-horizontal:after{left:7px;right:auto;top:-4px;bottom:-4px;width:10px;height:auto;border:0;border-top:3px solid #b8ad99;border-bottom:3px solid #b8ad99;border-radius:50%;}
+
+
+/* V82 – varianta 6: rozložení papírového archu zleva doprava. */
+.graph-paper-roller.is-sheet{top:12px;bottom:12px;left:auto;right:auto;width:22px;height:auto;border-radius:2px;background:linear-gradient(90deg,#f8f6ef 0%,#fffdf7 38%,#e7e1d3 72%,#c9c0af 100%);box-shadow:7px 0 13px rgba(40,34,23,.20),2px 0 3px rgba(40,34,23,.14);border:1px solid rgba(164,153,132,.65);}
+.graph-paper-roller.is-sheet:before{left:3px;right:3px;top:0;bottom:0;width:auto;height:auto;border:0;border-left:1px solid rgba(255,255,255,.95);border-right:1px solid rgba(150,137,113,.38);border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(190,180,159,.10));}
+.graph-paper-roller.is-sheet:after{left:auto;right:3px;top:0;bottom:0;width:2px;height:auto;border:0;border-radius:0;background:rgba(255,255,255,.85);opacity:.9;}
+@media(max-width:650px){.graph-paper-roller.is-sheet{top:7px;bottom:7px;width:19px}}
