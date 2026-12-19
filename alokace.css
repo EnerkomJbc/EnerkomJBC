@@ -450,16 +450,14 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   white-space:normal!important;
 }
 
-/* V82 – první úroveň záhlaví hlavní tabulky je kompaktnější */
-#proposalTables .allocation-calc-table thead tr:first-child>th{
-  padding-top:2px!important;
-  padding-bottom:2px!important;
+/* V82 – kompaktní záhlaví vnořeného pracovního návrhu pod názvem FVE */
+#proposalTables .alokace-detail-wrap .allocation-calc-table thead th{
+  padding:1px 3px!important;
+  font-size:11.5px!important;
+  line-height:1!important;
 }
-/* V82 – druhá úroveň záhlaví odběrných míst je nižší a jemnější */
-#proposalTables .allocation-calc-table thead tr:nth-child(2)>th{
-  padding:2px 3px!important;
-  font-size:12.2px!important;
-  line-height:1.05!important;
+#proposalTables .alokace-detail-wrap .allocation-calc-table thead tr:nth-child(2)>th{
+  font-size:10.8px!important;
 }
 /* V67 – natvrdo poloviční výška odběrného řádku.
    Rozměry inputů a písma se nemění. Obsah přesahuje do prostoru pod řádkem. */
