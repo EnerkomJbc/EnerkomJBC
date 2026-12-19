@@ -109,6 +109,7 @@ function initSwitcher(){
   buttons[def.type]=button;tabs.appendChild(button);
  });
  function select(type){
+  const previousType=selectedType;
   selectedType=type;
   cancelReveal();
   if(animationToggle){
@@ -138,6 +139,17 @@ function initSwitcher(){
   if(!localActive&&!spotActive&&!frame.src)frame.src=remoteUrl;
   if(localActive)window.dispatchEvent(new Event('resize'));
   else if(!spotActive){try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}}
+  if((type==='monthly'||type==='hourly')&&previousType!==type&&(previousType==='monthly'||previousType==='hourly')){
+   const grow=()=>{
+    if(type===localType)window.dispatchEvent(new Event('enerkom-graph-grow'));
+    else{
+     const send=()=>{try{frame.contentWindow.postMessage({type:'enerkom-graph-grow'},location.origin);}catch(e){}};
+     if(frame.contentDocument&&frame.contentDocument.readyState==='complete')send();
+     else frame.addEventListener('load',send,{once:true});
+    }
+   };
+   requestAnimationFrame(()=>requestAnimationFrame(grow));
+  }
   if(spotActive){
    loadSpotPreview();
    const demo=panelSpot.querySelector('#spotPreviewToggle');
