@@ -997,7 +997,6 @@ function hourlyInclude(row,mode,variation,solarWindowCache){
  }
  const aggregation=$('hourlyAggregation');
  if(aggregation){aggregation.hidden=hourlyDrill.level==='hour';aggregation.value=hourlyDrill.level==='month'?hourlyAggregation:(hourlyAggregation==='hour'?'hour':'day');}
- }
 }
 function renderHourlyPeriodTable(bins){
  const wrap=$('hourlyPeriodTableWrap');if(!wrap)return;
@@ -1005,9 +1004,9 @@ function renderHourlyPeriodTable(bins){
  window.__hourlyPeriodBins=data;
  const fmt=v=>Number(v||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
  const monthNames=['','leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
- const periodLabel=bin=>hourlyDrill.level==='month'?monthNames[Number(bin.key)]:
-  hourlyDrill.level==='day'?String(bin.key)+'. '+monthNames[hourlyDrill.month]:
-  String(bin.key).padStart(2,'0')+':00';
+ const periodLabel=bin=>hourlyDrill.level==='hour'?String(bin.key).padStart(2,'0')+':00':
+  hourlyDrill.level==='month'?(hourlyAggregation==='month'?monthNames[Number(bin.key)]:hourlyAggregation==='day'?String(bin.day)+'. '+monthNames[bin.month]:String(bin.day)+'. '+monthNames[bin.month]+' '+String(bin.hour).padStart(2,'0')+':00'):
+  hourlyAggregation==='hour'?String(bin.day)+'. '+monthNames[bin.month]+' '+String(bin.hour).padStart(2,'0')+':00':String(bin.key)+'. '+monthNames[hourlyDrill.month];
  const metrics=[['production','Výroba'],['consumption','Spotřeba'],['sharing','Sdílení']];
  const modes=[['all','Celkem'],['sun','Solární okno'],['fve','Provoz FVE']];
  const columns=[{key:'period',label:'Období',value:bin=>periodLabel(bin)}];
@@ -1080,7 +1079,7 @@ function renderHourlyYearGraph(){
   if(hourlyFilterMetrics.production)activeSources.forEach(id=>{bin.sets.fve.production+=(row.productionBySource[id]||0)});
   if(hourlyFilterMetrics.sharing)activeSources.forEach(id=>{bin.sets.fve.sharing+=(sharingByActiveSource.get(id)||0)});
  });
- let bins=[...binsMap.values()].sort((x,y)=>+x.key- +y.key);
+ let bins=[...binsMap.values()].sort((x,y)=>aggregation==='month'?Number(x.key)-Number(y.key):String(x.key).localeCompare(String(y.key),'cs'));
  const visibleModes=['all','sun','fve'].filter(mode=>hourlyLayersVisible[mode]),visibleModesFor=k=>k==='consumption'?visibleModes:(hourlyFilterMetrics[k]?visibleModes:['all']),values=bins.flatMap(x=>keys.flatMap(k=>visibleModesFor(k).map(m=>x.sets[m][k]))),max=Math.max(1,...values),w=1400,h=390,left=78,right=28,top=30,bottom=58,ph=h-top-bottom,pw=w-left-right,yAt=v=>top+ph-Math.max(0,v)/max*ph;
  const label=x=>aggregation==='month'?monthNames[+x.key]:aggregation==='day'?(scope==='day'?x.key+'.':String(x.day)+'. '+String(x.month)+'.'):(scope==='hour'?String(x.key).padStart(2,'0')+':00':String(x.day)+'. '+String(x.month)+'. '+String(x.hour).padStart(2,'0')+':00');
  hourlyColorPreviewBin=bins[0]||null;
