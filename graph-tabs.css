@@ -22,6 +22,7 @@ html.graph-embed .alokace-main,html.graph-embed .alokace-panel{max-width:none!im
 html.graph-embed #all-history-graph-section,html.graph-embed #hourlyYearGraph{width:100%!important;max-width:none!important;box-sizing:border-box}
 html.graph-embed #all-history-graph-section{margin:0!important}
 html.graph-embed #hourlyYearGraph{margin:0!important}
+html.graph-embed #hourlyYearGraph{min-height:0!important;height:auto!important;}
 
 /* Izolace vloženého grafu: skrývá i později vytvořené sourozenecké prvky stránky. */
 html.graph-embed body > :not(.graph-embed-keep):not(.graph-embed-root),
