@@ -117,9 +117,9 @@ function roundFinalPercents(model,continuous){
  }
  return out;
 }
-function simulate(model,profile,pct,collect,windowed=false){
+function simulate(model,profile,pct,collect,windowed=false,scratch=null){
  const L=model.links.length,S=model.sources.length,pt=collect?new Float64Array(L):null;
- const rp=new Float64Array(S),rc=new Float64Array(L),used=new Float64Array(S);
+ const rp=scratch?scratch.rp:new Float64Array(S),rc=scratch?scratch.rc:new Float64Array(L),used=scratch?scratch.used:new Float64Array(S);
  let activeSources=null;
  if(windowed){
   activeSources=profile.windowActiveSources;
@@ -157,8 +157,9 @@ function weights(profiles,target){
 }
 function evaluate(model,profiles,pct,targetDays,collect,windowed=false,sourceProductionBase=null){
  let score=0,all=collect?new Float64Array(model.links.length):null,production=collect?(sourceProductionBase?sourceProductionBase.slice():new Float64Array(model.sources.length)):null;
+ const scratch={rp:new Float64Array(model.sources.length),rc:new Float64Array(model.links.length),used:new Float64Array(model.sources.length)};
  for(const p of profiles){
-  const factor=targetDays/Math.max(1,p.days),r=simulate(model,p,pct,collect,windowed);score+=p.weight*r.total*factor;
+  const factor=targetDays/Math.max(1,p.days),r=simulate(model,p,pct,collect,windowed,scratch);score+=p.weight*r.total*factor;
   if(collect){for(let i=0;i<all.length;i++)all[i]+=p.weight*r.pairTotals[i]*factor;
   }
  }
