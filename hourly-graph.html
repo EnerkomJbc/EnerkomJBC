@@ -429,6 +429,31 @@ function hourlyApplyTimeline(){
  });
  return bounds;
 }
+let hourlyGrowNextRender=false;
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-grow')return;
+ hourlyGrowNextRender=true;
+ if(hourlyLoaded)renderHourlyYearGraph();
+});
+function animateHourlyGraphGrowth(host){
+ if(!host||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const bars=host.querySelectorAll('.hourly-bars-layer rect');
+ const lines=host.querySelectorAll('.hourly-lines-layer path');
+ const dots=host.querySelectorAll('.hourly-lines-layer circle');
+ bars.forEach(el=>{
+  el.style.transformBox='fill-box';el.style.transformOrigin='center bottom';
+  el.style.transition='none';el.style.transform='scaleY(0)';
+ });
+ lines.forEach(el=>{
+  try{const length=el.getTotalLength();el.style.strokeDasharray=length+' '+length;el.style.strokeDashoffset=String(length);el.style.transition='none';}catch(e){}
+ });
+ dots.forEach(el=>{el.style.opacity='0';el.style.transform='scale(.55)';el.style.transformOrigin='center';el.style.transition='none';});
+ requestAnimationFrame(()=>{
+  bars.forEach(el=>{el.style.transition='transform 1250ms cubic-bezier(.22,.72,.24,1)';el.style.transform='scaleY(1)';});
+  lines.forEach(el=>{el.style.transition='stroke-dashoffset 1450ms cubic-bezier(.22,.72,.24,1)';el.style.strokeDashoffset='0';});
+  dots.forEach(el=>{el.style.transition='opacity 450ms ease 650ms, transform 450ms ease 650ms';el.style.opacity='1';el.style.transform='scale(1)';});
+ });
+}
 function renderHourlyYearGraph(){
  const host=$('hourlyYearChart');if(!host||!hourlyLoaded)return;
  const bounds=hourlyApplyTimeline();
@@ -505,6 +530,7 @@ function renderHourlyYearGraph(){
   host.innerHTML='<div class="hourly-chart-stack" style="position:relative">'+
    '<div class="hourly-bars-layer" style="visibility:'+(hourlyBarsVisible?'visible':'hidden')+'">'+barSvg+'</div>'+
    '<div class="hourly-lines-layer" style="position:absolute;inset:0;display:'+(hourlyLineVisible?'block':'none')+';pointer-events:none">'+lineSvg+'</div></div>';
+  if(hourlyGrowNextRender){hourlyGrowNextRender=false;animateHourlyGraphGrowth(host);}
   renderHourlyFloatingLegend();
   renderHourlyPeriodTable(bins);
   const rangeLabel=$('hourlyPeriodRange');
