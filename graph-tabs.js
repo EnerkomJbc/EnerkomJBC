@@ -173,13 +173,19 @@ function initSwitcher(){
    revealStage=document.createElement('div');
    revealStage.className='graph-reveal-stage';
    revealStage.setAttribute('aria-hidden','true');
+   const revealFrame=document.createElement('iframe');
+   revealFrame.className='shared-graph-frame';
+   revealFrame.title=selectedType==='hourly'?'Měsíční data z ECM':'Hodinová data z EDC';
+   revealFrame.loading='eager';
+   revealFrame.referrerPolicy='same-origin';
+   revealFrame.src=selectedType==='hourly'?'index.html?graphView=monthly':'hourly-graph.html?v=82-module-4';
    const roller=document.createElement('div');
    roller.className='graph-paper-roller';
    roller.setAttribute('aria-hidden','true');
-   revealStage.append(frame,roller);
+   revealStage.append(revealFrame,roller);
    revealStage._roller=roller;
+   revealStage._frame=revealFrame;
    shell.appendChild(revealStage);
-   if(!frame.src)frame.src=remoteUrl;
    return revealStage;
   }
   function playReveal(){
@@ -191,7 +197,7 @@ function initSwitcher(){
     const rect=tabbar.getBoundingClientRect(),shellRect=shell.getBoundingClientRect();
     stage.style.top=(rect.bottom-shellRect.top)+'px';
     stage.style.left='0';stage.style.right='0';
-    stage.style.height=Math.max(520,frame.offsetHeight||820)+'px';
+    stage.style.height=Math.max(520,stage._frame.offsetHeight||820)+'px';
     stage.classList.add('is-running');
     const width=stage.clientWidth,roller=stage._roller,half=50;
     const fromRight=selectedType==='monthly';
@@ -228,11 +234,11 @@ function initSwitcher(){
      });
     });
    };
-   if(frame.contentDocument&&frame.contentDocument.readyState==='complete')place();
+   if(stage._frame.contentDocument&&stage._frame.contentDocument.readyState==='complete')place();
    else{
     let placed=false;
     const onLoad=()=>{if(placed)return;placed=true;if(timerId)clearTimeout(timerId);timerId=0;place();};
-    frame.addEventListener('load',onLoad,{once:true});
+    stage._frame.addEventListener('load',onLoad,{once:true});
     timerId=setTimeout(()=>{timerId=0;if(!placed){placed=true;place();}},6000);
    }
   }
