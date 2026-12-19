@@ -88,3 +88,7 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 .graph-reveal-number:hover,.graph-reveal-number:focus-visible{background:#dcebdd;border-color:#789d7b;outline-offset:2px}
 @media(max-width:760px){.shared-graph-tabbar{align-items:center;flex-wrap:wrap;gap:5px;padding:7px 7px 0}.shared-graph-tabbar .shared-graph-tabs{width:100%;overflow-x:auto}.graph-reveal-preview{padding:0 0 7px;margin-left:auto}.graph-reveal-caption{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.graph-reveal-number{transition:none}}
+
+/* Aktivně zvolená ukázka animace. */
+.graph-reveal-number.is-selected,.graph-reveal-number[aria-pressed="true"]{background:#dcebdd;border:2px solid #477b4c;color:#214d29;box-shadow:inset 0 0 0 1px rgba(71,123,76,.12)}
+.graph-reveal-number.is-selected:hover,.graph-reveal-number[aria-pressed="true"]:hover{background:#cfe3d0}
