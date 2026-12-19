@@ -455,7 +455,7 @@
         .upload-info-compare-row .upload-month-chip:not(.complete){border-color:#e1e5e1;background:#f1f3f5;color:#7b8580}
         .upload-info-compare-mark{font-size:15px;font-weight:900;line-height:1}
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=83-members-2"><link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=83-members-3"><link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
 </head>
 <body>
 <header id="sharedSiteHeader" class="brand-header">
@@ -478,11 +478,7 @@
 </svg>
         </div>
         <div class="header-upload">
-            <label for="fileInput" class="file-btn" title="Nahrát Excel nebo CSV soubor">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/><path d="M9 16h6"/></svg>
-                Vybrat Excel / CSV soubor
-            </label>
-            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
+            
             <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 83" aria-label="Historie dat, verze aplikace 82.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
                 <span id="historyButtonLabel">Historie V83.<span id="pagesBuildHeader">…</span></span>
@@ -498,6 +494,8 @@
                 </button>
                 <div class="header-menu-popover header-data-popover" id="headerDataPopover" role="menu">
                     <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/alokace.html">⚡ ALOKACE</a>
+                    <label for="fileInput" class="header-menu-item header-upload-menu-item" role="menuitem">▤ Vybrat Excel / CSV soubor</label>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
                     <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD – aktuálnost dat</button>
                     <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
                     <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
@@ -505,16 +503,7 @@
             </div>
             <button type="button" class="file-btn graph-btn" id="headerCleanupData" title="Zpracovat soubory ve složce Upload">🧹 ÚKLID DAT</button>
 
-            <div class="member-access-controls" aria-label="Přístup do kartotéky">
-                <button type="button" class="member-access-button" id="headerMemberLogin" title="Přihlášení do kartotéky" aria-label="Přihlášení do kartotéky">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.1 3.4-6.2 8-6.2s7.3 2.1 8 6.2"/></svg>
-                    <span id="headerMemberLoginLabel">Přihlášení</span>
-                </button>
-                <a class="member-access-button member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    <span>Členové</span>
-                </a>
-            </div>
+            <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste">Členové</a>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Informace a odkazy">☰</button>
                 <div class="header-menu-popover" id="headerMenuPopover" role="menu">
@@ -524,12 +513,12 @@
                     <button type="button" class="header-menu-item" id="headerEditGuidance" role="menuitem">▤ Pokyny pro úpravy</button>
                 </div>
             </div>
-            
+            <button type="button" class="member-access-button" id="headerMemberLogin" data-state="logged-out" title="Přihlášení do kartotéky" aria-label="Přihlášení do kartotéky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.1 3.4-6.2 8-6.2s7.3 2.1 8 6.2"/></svg></button>
         </div>
     </header>
 
-<script src="shared-layout.js?v=83-members-2"></script>
-<script src="member-access.js?v=83-members-1"></script>
+<script src="shared-layout.js?v=83-members-3"></script>
+<script src="member-access.js?v=83-members-2"></script>
 <div class="container">
     <!-- Návrh 1 + Návrh 4: Firemní hlavička s logem vlevo a tlačítkem nahrání vpravo -->
     
