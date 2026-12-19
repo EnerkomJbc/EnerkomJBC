@@ -214,3 +214,8 @@ body.enerkom-story-open{overflow:hidden}
 .map-toolbar .view-btn.active,.shared-graph-tab[aria-selected="true"]{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
 .map-toolbar .view-btn:hover:not(.active),.shared-graph-tab:hover:not([aria-selected="true"]){background:#f7faf7}
 @media(max-width:700px){.map-toolbar .view-btn{flex:0 0 auto;min-height:44px;padding:8px 10px;font-size:12px;gap:6px}}
+
+/* V82 – sdílené rozvržení drobných informačních hlaviček a metadat */
+.startup-progress-meta,.allocation-progress-meta{display:flex;justify-content:space-between;gap:10px;color:#64748b;font-size:12px}
+.upload-info-currentness-header,#allocationStoreHistoryModal .store-history-head,.spot-preview-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.history-group-count,.hourly-filter-summary{color:#64748b;font-size:12px;font-weight:500;white-space:nowrap}
