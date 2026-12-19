@@ -144,14 +144,18 @@ padding: 8px 9px; font-size: 11px;
 
 }
 
-/* Přístup do pilotní kartotéky členů V83 */
-.member-access-controls{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-.member-access-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid #cbd9cb;border-radius:7px;background:#fff;color:#355b36;text-decoration:none;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-.member-access-button svg{width:18px;height:18px;flex:0 0 auto}
-.member-access-button:hover{background:#f1f7f1;border-color:#749c75}
-.member-access-link[aria-disabled="true"]{opacity:.42;cursor:not-allowed;pointer-events:none;background:#f3f5f3;color:#68756a;border-color:#dce3dc}
+/* Přístup do pilotní kartotéky V83 – ovládání v jedné výšce s hlavičkou */
+.member-access-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;min-height:42px;padding:0;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#68756a;text-decoration:none;font:inherit;cursor:pointer}
+.member-access-button svg{width:20px;height:20px;display:block}
+.member-access-button[data-state="logged-in"]{color:#238044;border-color:#a9d2b5;background:#f0f8f2}
+.member-access-button[data-state="logged-out"]{color:#7b8580}
+.member-access-button:hover{background:#edf5ee;border-color:#749c75}
+.member-access-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:42px;height:42px;box-sizing:border-box;padding:0 14px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#355b36;text-decoration:none;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.member-access-link[aria-disabled="true"]{opacity:.48;cursor:not-allowed;pointer-events:none;background:#f3f5f3;color:#68756a;border-color:#dce3dc}
 .member-access-link[aria-disabled="false"]{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
 .member-access-link[aria-disabled="false"]:hover{background:#466947;border-color:#466947}
+.header-upload-menu-item{cursor:pointer}
+.header-upload-menu-item:hover{background:#f1f7f1}
 .member-access-dialog-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.48)}
 .member-access-dialog-backdrop.open{display:flex}
 .member-access-dialog{width:min(390px,100%);padding:24px;background:#fff;border:1px solid #d5e2d5;border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.25)}
@@ -163,9 +167,9 @@ padding: 8px 9px; font-size: 11px;
 .member-access-error{min-height:18px;margin-top:7px;color:#b42318;font-size:12px}
 .member-access-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .member-access-actions button{padding:9px 14px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#355b36;font:inherit;font-weight:700;cursor:pointer}
-.member-access-actions button[type="submit"]{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
-@media(max-width:900px){.member-access-button{padding:8px 9px;font-size:11px}.member-access-button span{display:none}.member-access-button svg{width:19px;height:19px}}
-@media(max-width:600px){.member-access-controls{gap:5px}.member-access-button{min-height:38px;padding:7px}.member-access-button span{display:none}}
+.member-access-actions button[type="submit"],.member-access-actions button.primary{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
+@media(max-width:900px){.member-access-button,.member-access-link{height:38px;min-height:38px;padding:0 10px}.member-access-button{width:38px;padding:0}}
+@media(max-width:600px){.member-access-button,.member-access-link{height:36px;min-height:36px}.member-access-link{padding:0 9px;font-size:11px}}
 
 .header-menu-wrap {
 position:relative; display:flex; align-items:center;
