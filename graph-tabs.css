@@ -74,5 +74,5 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 @media(max-width:760px){.spot-preview-intro{flex-direction:column}.spot-preview-toggle-wrap{flex:0 1 auto;width:100%;box-sizing:border-box}}
 
 /* V82 – OTE logo opticky zvětšeno; původní mobilní limit 60 px byl příliš malý. */
-.shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:190px;height:44px;object-fit:contain}
+.shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:160px;height:30px;object-fit:contain}
 @media(max-width:700px){.shared-graph-brand-ote .shared-graph-brand-logo{max-width:145px;height:25px}}
