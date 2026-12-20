@@ -94,13 +94,12 @@ const go=(action)=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1
 const bindHeaderDropdown=(wrapId,buttonId,popoverId)=>{
   const wrap=document.getElementById(wrapId),button=document.getElementById(buttonId),popover=document.getElementById(popoverId);
   if(!wrap||!button||!popover)return;
-  button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const open=!popover.classList.contains('open');document.querySelectorAll('.header-menu-popover.open').forEach(menu=>menu.classList.remove('open'));popover.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));});
+  button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();document.querySelectorAll('.header-menu-popover.open').forEach(menu=>{if(menu!==popover)menu.classList.remove('open');});popover.classList.add('open');button.setAttribute('aria-expanded','true');});
   document.addEventListener('click',event=>{if(!wrap.contains(event.target)){popover.classList.remove('open');button.setAttribute('aria-expanded','false');}});
 };
 const bindHoverDropdown=(wrapId,popoverId)=>{
  const wrap=document.getElementById(wrapId),popover=document.getElementById(popoverId);
  if(!wrap||!popover)return;
- const close=()=>popover.classList.remove('open');
  const trigger=wrap.querySelector('[aria-expanded]');
  const open=()=>{popover.classList.add('open');if(trigger)trigger.setAttribute('aria-expanded','true');};
  const close=()=>{popover.classList.remove('open');if(trigger)trigger.setAttribute('aria-expanded','false');};
