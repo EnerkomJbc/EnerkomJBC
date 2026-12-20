@@ -2092,16 +2092,34 @@ function renderReviewPopup(){
  const rank=new Map(comparisonReview.items.map((item,index)=>[item.consumer,index]));
  const sourceLoadBase=new Map();
  for(const v of [...x.changed,...x.unchanged,...x.removed])sourceLoadBase.set(v.source,(sourceLoadBase.get(v.source)||0)+v.key);
- const readyNow=v=>v.delta<=0.0000005||(sourceLoadBase.get(v.source)||0)+[...changes].filter(z=>reviewDone.has(z.doneKey)&&z.source===v.source).reduce((sum,z)=>sum+z.delta,0)+v.delta<=1.0000001;
  const initialSort=(a,b)=>reviewSortMode==='consumer'
    ? rank.get(a.consumer)-rank.get(b.consumer)||originalOrder(a,b)
    : originalOrder(a,b);
- // Frontu sestavíme pouze při otevření přehledu nebo při výslovném přepnutí řazení.
- // Po klikání na "Změněno" už se pořadí nikdy znovu neoptimalizuje.
+ // Tři průchody: 1) odběry, které samy pouze uvolňují kapacitu;
+ // 2) celé odběry, které se stanou proveditelnými po těchto uvolněních;
+ // 3) optimalizace zbývajících odběrů podle kapacitního přínosu.
+ // Výsledek se uloží do fronty a při odškrtávání se už nikdy nepřepočítává.
  if(!reviewInitialQueue.length||reviewQueueMode!==reviewSortMode){
-   const readyRows=changes.filter(v=>readyNow(v)).sort(initialSort);
-   const waitingRows=changes.filter(v=>!readyNow(v)).sort(initialSort);
-   reviewInitialQueue=[...readyRows,...waitingRows].map(v=>v.doneKey);
+   if(reviewSortMode!=='consumer'){
+     const readyRows=changes.filter(v=>v.delta<=0.0000005).sort(originalOrder);
+     const waitingRows=changes.filter(v=>v.delta>0.0000005).sort(originalOrder);
+     reviewInitialQueue=[...readyRows,...waitingRows].map(v=>v.doneKey);
+   }else{
+     const groups=new Map();
+     for(const v of changes){if(!groups.has(v.consumer))groups.set(v.consumer,[]);groups.get(v.consumer).push(v);}
+     const loads=new Map(sourceLoadBase),remaining=new Map([...groups].map(([key,rows])=>[key,rows.slice()]));
+     const netBySource=rows=>{const net=new Map();for(const v of rows)net.set(v.source,(net.get(v.source)||0)+v.delta);return net};
+     const canComplete=rows=>{for(const [source,delta] of netBySource(rows)){if((loads.get(source)||0)+delta>1.0000001)return false;}return true};
+     const applyGroup=rows=>{for(const [source,delta] of netBySource(rows))loads.set(source,(loads.get(source)||0)+delta)};
+     const pass1=[],pass2=[],pass3=[];
+     for(const [consumer,rows] of remaining){const net=netBySource(rows);if([...net.values()].every(delta=>delta<=0.0000005)&&canComplete(rows)){pass1.push(consumer);applyGroup(rows);remaining.delete(consumer);}}
+     let progressed=true;
+     while(progressed){progressed=false;for(const [consumer,rows] of [...remaining]){if(canComplete(rows)){pass2.push(consumer);applyGroup(rows);remaining.delete(consumer);progressed=true;}}}
+     const score=rows=>{const net=netBySource(rows);let release=0,overload=0;for(const [source,delta] of net){const load=loads.get(source)||0;release+=Math.max(0,-delta);overload+=Math.max(0,load+delta-1.0000001);}return {release,overload}};
+     while(remaining.size){let best=null;for(const [consumer,rows] of remaining){const z=score(rows),candidate={consumer,rows,...z};if(!best||candidate.overload<best.overload-1e-9||Math.abs(candidate.overload-best.overload)<=1e-9&&candidate.release>best.release+1e-9||Math.abs(candidate.overload-best.overload)<=1e-9&&Math.abs(candidate.release-best.release)<=1e-9&&(rank.get(consumer)??9999)<(rank.get(best.consumer)??9999))best=candidate;}pass3.push(best.consumer);applyGroup(best.rows);remaining.delete(best.consumer);}
+     const orderedConsumers=[...pass1,...pass2,...pass3];
+     reviewInitialQueue=orderedConsumers.flatMap(consumer=>(groups.get(consumer)||[]).slice().sort((a,b)=>a.delta-b.delta||a.priority-b.priority||a.source.localeCompare(b.source,'cs')).map(v=>v.doneKey));
+   }
    reviewQueueOrder=reviewInitialQueue.slice();
    reviewQueueMode=reviewSortMode;
  }
