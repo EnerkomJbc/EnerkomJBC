@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/kartoteka-inspect.yml'
+      - 'clenove/import/excel-mapping.json'
   workflow_dispatch:
 permissions:
   contents: write
