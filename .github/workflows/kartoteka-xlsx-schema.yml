@@ -1,0 +1,34 @@
+name: Kartoteka XLSX schema inspection
+on:
+  push:
+    paths:
+      - ".github/workflows/kartoteka-xlsx-schema.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - name: Inspect table schema only
+        run: |
+          python - <<'PY'
+          import openpyxl, re, json
+          p = "GPT-data/seznam.cz.xlsx"
+          wb = openpyxl.load_workbook(p, read_only=False, data_only=True)
+          ws = wb["List1"]
+          print("SHEET_DIMENSIONS", ws.max_row, ws.max_column)
+          blocked = re.compile(r"hesl|password|passwd|login|uživatel|username|token|secret|edc.*(přih|login)|marfy.*(přih|login)", re.I)
+          for name, table in ws.tables.items():
+              cols = []
+              for col in table.tableColumns:
+                  label = str(col.name or "")
+                  cols.append("[SKRYTO]" if blocked.search(label) else label)
+              print("TABLE", name, table.ref, json.dumps(cols, ensure_ascii=False))
+          print("INSPECTION_OK")
+          PY
