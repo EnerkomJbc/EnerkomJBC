@@ -110,7 +110,7 @@ jobs:
                   def words(value):
                       folded=unicodedata.normalize("NFKD",str(value or "").casefold())
                       folded="".join(c for c in folded if not unicodedata.combining(c))
-                      return {t for t in re.findall(r"[a-z0-9]+",folded) if len(t)>=4 or (t.isdigit() and len(t)<=2)}
+                      return {t for t in re.findall(r"[a-z]+",folded) if len(t)>=4}
                   stop_words={"odber","odbery","vlastni","vl","fve","zdroj","zdroje","vlastniho","misto","mista"}
                   note_tokens=words(own_note)-stop_words
                   candidates=set()
