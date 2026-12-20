@@ -1,0 +1,44 @@
+name: Kartoteka – kontrola struktury zdroje
+on:
+  push:
+    paths:
+      - 'GPT-data/seznam.cz.xlsx'
+      - '.github/workflows/kartoteka-inspect.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - name: Zjistit pouze hlavičky
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          from openpyxl import load_workbook
+          path = Path("GPT-data/seznam.cz.xlsx")
+          wb = load_workbook(path, read_only=True, data_only=True)
+          result = {"source": str(path), "sheets": []}
+          for ws in wb.worksheets:
+              headers = []
+              for cell in ws[1]:
+                  value = cell.value
+                  if value is not None:
+                      headers.append({"column": cell.column_letter, "label": str(value).strip()})
+              result["sheets"].append({"name": ws.title, "max_row": ws.max_row, "max_column": ws.max_column, "headers": headers})
+          Path("clenove/import/workbook-headers.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Struktura sešitu načtena; do výstupu byly zapsány pouze názvy sloupců a rozměry listů.")
+          PY
+      - name: Uložit kontrolní strukturu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clenove/import/workbook-headers.json
+          git diff --cached --quiet || git commit -m "Kartotéka: načtení struktury zdrojového Excelu"
+          git push
