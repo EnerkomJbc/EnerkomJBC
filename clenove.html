@@ -123,7 +123,8 @@
    field(fields,"Platnost do",item.validTo);
    field(fields,"Člen",(item.memberIds||[item.memberId]).filter(Boolean).map(id=>byId(data.members,id)).filter(Boolean).map(m=>m.name).join(", "));
    field(fields,"Energetické místo",site?site.name:"");
-   field(fields,"Adresa místa",site?site.address:"");\n   field(fields,"Vlastník zdroje",item.ownerName);
+   field(fields,"Adresa místa",site?site.address:"");
+   field(fields,"Vlastník zdroje",item.ownerName);
    detail.append(fields);
    showAttributes(detail,item.customAttributes);
   }
