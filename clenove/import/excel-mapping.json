@@ -52,5 +52,6 @@
     "Ověřit vazby a duplicity EAN.",
     "Zachovat platnosti a historické vazby; nepřepisovat historii.",
     "Před zápisem skutečných záznamů ověřit, že cílové úložiště odpovídá dohodnutému režimu."
-  ]
+  ],
+  "importRevision": 2
 }
