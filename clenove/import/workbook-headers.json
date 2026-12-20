@@ -1,0 +1,11 @@
+{
+  "source": "GPT-data/seznam.cz.xlsx",
+  "sheets": [
+    {
+      "name": "List1",
+      "max_row": 123,
+      "max_column": 110,
+      "headers": []
+    }
+  ]
+}
