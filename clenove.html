@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Členové – ENERKOM Jablonecko, z.s.</title>
-<link rel="stylesheet" href="shared-layout.css?v=83-menu-icons-16-2">
+<link rel="stylesheet" href="shared-layout.css?v=83-menu-hover-1">
 <style>
 .members-page{max-width:1440px;margin:0 auto;padding:104px 12px 20px}
 .members-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
@@ -59,8 +59,25 @@
  </div>
  <p class="members-source-note">Zdroj: výchozí evidence ENERKOM. Historické vazby a měřicí místa se doplňují podle dostupných podkladů.</p>
 </main>
-<script src="shared-layout.js?v=83-shared-header-3"></script>
-<script src="member-access.js?v=83-header-5"></script>
+<div class="info-modal" id="gdprModal" role="dialog" aria-modal="true" aria-labelledby="gdprTitle">
+  <div class="info-dialog">
+    <button type="button" class="info-close" data-close-info aria-label="Zavřít">×</button>
+    <h2 id="gdprTitle">Souhlas se zpracováním a zveřejněním osobních údajů</h2>
+    <h3>Předmět a rozsah souhlasu</h3>
+    <p><strong>1. Zveřejňované údaje:</strong> Já, výše uvedený/á subjekt údajů, tímto uděluji Správci svobodný, konkrétní, informovaný a jednoznačný souhlas se zpracováním a zveřejněním následujících osobních údajů o mém zapojeném odběrném nebo výrobním místě:</p>
+    <ul>
+      <li>adresa odběrného / výrobního místa (ulice a číslo popisné) a zobrazení jeho polohy v mapě,</li>
+      <li>úplný identifikační kód odběrného / výrobního místa (EAN),</li>
+      <li>souhrnné měsíční údaje o množství vyrobené, odebrané a sdílené elektřiny a vazbách sdílení v rámci skupiny.</li>
+    </ul>
+    <p><strong>2. Místo a způsob zveřejnění (veřejná a členská sekce):</strong> Beru na vědomí, že výše uvedené údaje jsou zveřejňovány na webových stránkách a v aplikaci Správce (<a href="https://www.enerkom-jablonecko.org/" target="_blank" rel="noopener noreferrer">www.enerkom-jablonecko.org</a> a <a href="https://enerkomjbc.github.io/EnerkomJBC/" target="_blank" rel="noopener noreferrer">enerkomjbc.github.io/EnerkomJBC/</a>) ve dvou úrovních:</p>
+    <p><strong>Veřejná část webu:</strong> Zobrazení adresy místa, polohy v mapě, úplného kódu EAN a měsíčních souhrnných přehledů sdílení pro širokou veřejnost za účelem transparentní prezentace výsledků a propagace komunitní energetiky.</p>
+    <p><strong>Členská sekce (přístupná po přihlášení účtem registrovaným členům):</strong> Zpřístupnění rozšířených přehledů, detailnějších statistik a možnosti stažení zdrojových datových sestav (např. ve formátu CSV nebo ZIP) pro vnitřní potřeby a kontrolu sdílení v rámci komunity.</p>
+    <p><strong>3. Doba zpracování a poučení o právech:</strong> Tento souhlas uděluji dobrovolně na dobu mého zapojení do sdílení elektřiny v rámci spolku ENERKOM Jablonecko, z.s., nejdéle však do jeho odvolání. Beru na vědomí, že udělení souhlasu není podmínkou členství ve spolku ani účasti na sdílení elektřiny. Souhlas mohu kdykoliv bezplatně odvolat zasláním oznámení na e-mail <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a>; odvoláním souhlasu není dotčena zákonnost zpracování před jeho odvoláním. Dále mám právo požadovat od Správce přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz/" target="_blank" rel="noopener noreferrer">www.uoou.cz</a>).</p>
+  </div>
+</div>
+<script src="shared-layout.js?v=83-menu-hover-1"></script>
+<script src="member-access.js?v=83-menu-hover-1"></script>
 <script>
 (function(){
  "use strict";
