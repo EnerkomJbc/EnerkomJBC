@@ -46,10 +46,10 @@
 </head>
 <body>
 <main class="members-page">
- <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové, energetická místa a odběrné EAN z výchozí evidence.</p></div></div>
+ <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><strong>Členové a energetická místa</strong><span id="membersTreeCount">Načítám…</span></div>
+   <div class="members-panel-head"><strong>Členové a jejich odběrná a výrobní místa</strong><span id="membersTreeCount">Načítám…</span></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -96,7 +96,7 @@
   const heading=kind==="member"?"Člen":kind==="site"?"Energetické místo":"EAN";
   detailTitle.textContent=heading;
   detail.append(make("h2","members-detail-title",kind==="ean"?item.ean:item.name));
-  detail.append(make("p","members-detail-kind",kind==="member"?(item.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"):kind==="site"?"Energetické místo":"Odběrné místo · "+(item.direction||"")));
+  detail.append(make("p","members-detail-kind",kind==="member"?(item.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"):kind==="site"?"Fyzické místo":(item.direction==="výroba"?"Výrobní zdroj · dodávkový EANd":"Odběrné místo · odběrový EANo")));
   const fields=make("div","members-fields");
   if(kind==="member"){
    field(fields,"Typ",item.kind==="firma"?"Firma":"Osoba");
@@ -123,7 +123,7 @@
    field(fields,"Platnost do",item.validTo);
    field(fields,"Člen",member?member.name:"");
    field(fields,"Energetické místo",site?site.name:"");
-   field(fields,"Adresa místa",site?site.address:"");
+   field(fields,"Adresa místa",site?site.address:"");\n   field(fields,"Vlastník zdroje",item.ownerName);
    detail.append(fields);
    showAttributes(detail,item.customAttributes);
   }
@@ -146,7 +146,7 @@
  function renderTree(){
   tree.replaceChildren();
   const eanCount=data.eans.length;
-  count.textContent=data.members.length+" členů · "+eanCount+" EAN";
+  count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd";
   if(!data.members.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   data.members.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
    const memberEans=data.eans.filter(e=>e.memberId===member.id);
@@ -154,18 +154,18 @@
    const siteNodes=siteIds.map(siteId=>{
     const site=byId(data.sites,siteId);if(!site)return null;
     const siteEans=memberEans.filter(e=>e.energySiteId===siteId);
-    const eanNodes=siteEans.map(e=>node(e.ean,"ean",e,[]));
+    const eanNodes=siteEans.map(e=>node(e.ean+" · "+(e.direction==="výroba"?"výroba / EANd":"spotřeba / EANo"),"ean",e,[]));
     return node((site.name||"Energetické místo")+(site.address?" · "+site.address:""),"site",site,eanNodes);
    }).filter(Boolean);
    tree.append(node(member.name,"member",member,siteNodes));
   });
  }
  Promise.all([
-  fetch("clenove/data/clenove.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
-  fetch("clenove/data/energeticka-mista.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
-  fetch("clenove/data/merici-mista.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("merici-mista.json");return r.json();}),
-  fetch("clenove/data/eany.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
-  fetch("clenove/data/historie-vazeb.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("historie-vazeb.json");return r.json();})
+  fetch("clenove/data/clenove.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
+  fetch("clenove/data/energeticka-mista.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
+  fetch("clenove/data/merici-mista.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("merici-mista.json");return r.json();}),
+  fetch("clenove/data/eany.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
+  fetch("clenove/data/historie-vazeb.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("historie-vazeb.json");return r.json();})
  ]).then(([members,sites,meters,eans,relationships])=>{
   data={members,sites,meters,eans,relationships};renderTree();
  }).catch(error=>{
