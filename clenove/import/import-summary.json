@@ -3,9 +3,9 @@
   "members": 33,
   "consumptionEANo": 36,
   "productionEANd": 10,
-  "unassignedProductionEANd": 0,
+  "unassignedProductionEANd": 2,
   "energySites": 38,
   "meteringPoints": 0,
-  "relationships": 138,
+  "relationships": 132,
   "status": "imported"
 }

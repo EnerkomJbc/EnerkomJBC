@@ -3716,10 +3716,8 @@
     "direction": "výroba",
     "validFrom": "2025-01-07",
     "validTo": null,
-    "memberId": "member-01e080a766dc",
-    "memberIds": [
-      "member-01e080a766dc"
-    ],
+    "memberId": null,
+    "memberIds": [],
     "energySiteId": "site-4e7e1c6f1265",
     "meteringPointId": null,
     "ownerName": "Jan Bejdák",
@@ -3803,10 +3801,8 @@
     "direction": "výroba",
     "validFrom": "2025-01-08",
     "validTo": null,
-    "memberId": "member-01e080a766dc",
-    "memberIds": [
-      "member-01e080a766dc"
-    ],
+    "memberId": null,
+    "memberIds": [],
     "energySiteId": "site-2cdbf1135068",
     "meteringPointId": null,
     "ownerName": "Jan Bejdák",
