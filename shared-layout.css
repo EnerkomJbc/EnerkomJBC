@@ -252,9 +252,11 @@ body.enerkom-story-open{overflow:hidden}
 .history-group-count,.hourly-filter-summary{color:#64748b;font-size:12px;font-weight:500;white-space:nowrap}
 
 /* Společná hover navigace pro INDEX, ALOKACE a ČLENOVÉ. */
-.header-primary-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.header-primary-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-height:40px;box-sizing:border-box;padding:0 12px;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none}
 .header-members-wrap,.header-allocation-wrap{position:relative}
 .header-members-popover{min-width:220px}
+#headerDataWrap:hover>#headerDataPopover,
+#headerDataWrap:focus-within>#headerDataPopover,
 .header-members-wrap:hover>.header-menu-popover,
 .header-members-wrap:focus-within>.header-menu-popover,
 .header-allocation-wrap:hover>.header-menu-popover,

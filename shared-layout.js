@@ -101,11 +101,16 @@ const bindHoverDropdown=(wrapId,popoverId)=>{
  const wrap=document.getElementById(wrapId),popover=document.getElementById(popoverId);
  if(!wrap||!popover)return;
  const close=()=>popover.classList.remove('open');
- wrap.addEventListener('mouseenter',()=>popover.classList.add('open'));
+ const trigger=wrap.querySelector('[aria-expanded]');
+ const open=()=>{popover.classList.add('open');if(trigger)trigger.setAttribute('aria-expanded','true');};
+ const close=()=>{popover.classList.remove('open');if(trigger)trigger.setAttribute('aria-expanded','false');};
+ wrap.addEventListener('mouseenter',open);
  wrap.addEventListener('mouseleave',close);
- wrap.addEventListener('focusin',()=>popover.classList.add('open'));
+ wrap.addEventListener('focusin',open);
  wrap.addEventListener('focusout',event=>{if(!wrap.contains(event.relatedTarget))close();});
 };
+bindHeaderDropdown('headerDataWrap','headerDataButton','headerDataPopover');
+bindHoverDropdown('headerDataWrap','headerDataPopover');
 bindHoverDropdown('headerAllocationWrap','headerAllocationPopover');
 bindHoverDropdown('headerMembersWrap','headerMembersPopover');
 
@@ -190,10 +195,10 @@ const updatePagesBuildInfo=async()=>{
     const version69Range=document.getElementById('version69BuildRange');if(version69Range)version69Range.textContent='Build 734-770';
   };
   let cached=null;
-  try{cached=JSON.parse(sessionStorage.getItem('enerkom-pages-build-cache-v7')||'null');}catch(_){}
-  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<30000&&cached.run){
-    apply(cached.run);return;
-  }
+  try{cached=JSON.parse(localStorage.getItem('enerkom-pages-build-cache-v8')||'null');}catch(_){}
+  if(!cached){try{cached=JSON.parse(sessionStorage.getItem('enerkom-pages-build-cache-v8')||'null');}catch(_){}}
+  if(cached&&cached.run)apply(cached.run);
+  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<30000&&cached.run)return;
   try{
     const response=await fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/actions/workflows/424370783/runs?per_page=100&page=1',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
     if(!response.ok)throw new Error('GitHub API '+response.status);
@@ -202,14 +207,16 @@ const updatePagesBuildInfo=async()=>{
     const run=successfulRuns.slice().sort((a,b)=>Number(b.run_number)-Number(a.run_number))[0];
     if(!run)throw new Error('Úspěšné Pages nasazení této verze nebylo nalezeno');
     apply(run);
-    try{sessionStorage.setItem('enerkom-pages-build-cache-v7',JSON.stringify({savedAt:Date.now(),run}));}catch(_){}
+    const buildCache=JSON.stringify({savedAt:Date.now(),run});
+    try{localStorage.setItem('enerkom-pages-build-cache-v8',buildCache);}catch(_){}
+    try{sessionStorage.setItem('enerkom-pages-build-cache-v8',buildCache);}catch(_){}
   }catch(error){
     if(cached&&cached.run){apply(cached.run);}
     else{
-      if(headerBuild)headerBuild.textContent='?';
-      if(buildLogNumber)buildLogNumber.textContent='?';
-      if(footerBuild)footerBuild.textContent='V'+APP_VERSION+' | build se nepodařilo načíst';
-      if(historyRange)historyRange.textContent='Build ?-?';
+      if(headerBuild)headerBuild.textContent='čeká';
+      if(buildLogNumber)buildLogNumber.textContent='čeká';
+      if(footerBuild)footerBuild.textContent='V'+APP_VERSION+' | číslo buildu zatím není dostupné';
+      if(historyRange)historyRange.textContent='Build se načítá';
     }
     console.warn('ENERKOM: historii GitHub Pages buildů se nepodařilo načíst.',error);
   }

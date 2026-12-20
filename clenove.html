@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Členové – ENERKOM Jablonecko, z.s.</title>
-<link rel="stylesheet" href="shared-layout.css?v=83-menu-hover-3">
+<link rel="stylesheet" href="shared-layout.css?v=83-menu-data-hover-2">
 <style>
 .members-page{max-width:1440px;margin:0 auto;padding:104px 12px 20px}
 .members-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
@@ -13,35 +13,36 @@
 .members-workspace{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
 .members-tree-panel,.members-detail-panel{background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.045);overflow:hidden}
 .members-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #e5ece5;background:#f7faf7}
-.members-panel-head strong{color:#334155;font-size:14px}
-.members-panel-head span{color:#64748b;font-size:12px}
-.members-tree{padding:8px;max-height:calc(100vh - 230px);overflow:auto}
+.members-panel-head strong{color:#334155;font-size:15px}
+.members-panel-head span{color:#64748b;font-size:15px}
+.members-tree{padding:8px}
 .members-tree-node{display:flex;align-items:center;gap:3px;min-height:34px}
 .members-tree-toggle,.members-tree-select{border:0;background:transparent;color:#334155;font:inherit;cursor:pointer}
 .members-tree-toggle{width:26px;height:28px;display:grid;place-items:center;border-radius:5px;color:#64748b;flex:0 0 26px}
 .members-tree-toggle:hover,.members-tree-select:hover{background:#edf5ee}
 .members-tree-toggle:disabled{opacity:.2;cursor:default}
-.members-tree-select{flex:1;min-width:0;text-align:left;padding:7px 8px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.members-tree-select{flex:1;min-width:0;text-align:left;padding:7px 8px;border-radius:6px;font-size:15px;overflow-wrap:anywhere}
 .members-tree-select[aria-current="true"]{background:#e8f1e8;color:#244b29;font-weight:600}
 .members-tree-children{padding-left:22px}
-.members-tree-empty{padding:18px;color:#64748b;font-size:13px;line-height:1.5}
+.members-tree-empty{padding:18px;color:#64748b;font-size:15px;line-height:1.5}
 .members-detail-content{padding:18px}
-.members-detail-placeholder{min-height:260px;display:grid;place-items:center;text-align:center;color:#64748b;font-size:14px}
+.members-detail-placeholder{min-height:260px;display:grid;place-items:center;text-align:center;color:#64748b;font-size:15px}
 .members-detail-placeholder svg{width:42px;height:42px;margin-bottom:10px;color:#8aa58b}
 .members-detail-title{margin:0 0 5px;color:#294d2c;font-size:20px;overflow-wrap:anywhere}
-.members-detail-kind{margin:0 0 18px;color:#64748b;font-size:12px}
+.members-detail-kind{margin:0 0 18px;color:#64748b;font-size:15px}
 .members-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border-top:1px solid #e5ece5}
 .members-field{padding:11px 0;border-bottom:1px solid #edf1ed;min-width:0}
-.members-field-label{display:block;color:#64748b;font-size:11px;margin-bottom:4px}
-.members-field-value{color:#26352a;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
-.members-section-title{margin:22px 0 8px;color:#334155;font-size:14px}
-.members-attributes{width:100%;border-collapse:collapse;font-size:12px}
+.members-field-label{display:block;color:#64748b;font-size:15px;margin-bottom:4px}
+.members-field-value{color:#26352a;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.members-section-title{margin:22px 0 8px;color:#334155;font-size:15px}
+.members-attributes{width:100%;border-collapse:collapse;font-size:15px}
 .members-attributes th,.members-attributes td{padding:8px 9px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}
 .members-attributes th{color:#64748b;font-weight:600;background:#f7faf7}
-.members-loading{padding:18px;color:#64748b;font-size:13px}
-.members-error{padding:18px;color:#9b2c2c;font-size:13px}
+.members-loading{padding:18px;color:#64748b;font-size:15px}
+.members-error{padding:18px;color:#9b2c2c;font-size:15px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
-@media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-tree{max-height:42vh}.members-fields{grid-template-columns:1fr}}
+@media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-fields{grid-template-columns:1fr}}
+.members-tree-collapse{display:inline-flex;align-items:center;gap:9px;padding:2px 0;border:0;background:transparent;color:#64748b;font:inherit;cursor:pointer}.members-tree-collapse:hover{color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><strong>Členové a jejich odběrná a výrobní místa</strong><span id="membersTreeCount">Načítám…</span></div>
+   <div class="members-panel-head"><strong>Členové a jejich odběrná a výrobní místa</strong><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Sbalit seznam členů"><span id="membersTreeCount">Načítám…</span><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -76,13 +77,16 @@
     <p><strong>3. Doba zpracování a poučení o právech:</strong> Tento souhlas uděluji dobrovolně na dobu mého zapojení do sdílení elektřiny v rámci spolku ENERKOM Jablonecko, z.s., nejdéle však do jeho odvolání. Beru na vědomí, že udělení souhlasu není podmínkou členství ve spolku ani účasti na sdílení elektřiny. Souhlas mohu kdykoliv bezplatně odvolat zasláním oznámení na e-mail <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a>; odvoláním souhlasu není dotčena zákonnost zpracování před jeho odvoláním. Dále mám právo požadovat od Správce přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz/" target="_blank" rel="noopener noreferrer">www.uoou.cz</a>).</p>
   </div>
 </div>
-<script src="shared-layout.js?v=83-menu-hover-1"></script>
+<script src="shared-layout.js?v=83-menu-data-hover-2"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 <script>
 (function(){
  "use strict";
  const tree=document.getElementById("membersTree");
  const count=document.getElementById("membersTreeCount");
+ const treeCollapse=document.getElementById("membersTreeCollapse");
+ const treeCollapseArrow=document.getElementById("membersTreeCollapseArrow");
+ treeCollapse.addEventListener("click",()=>{const expanded=treeCollapse.getAttribute("aria-expanded")==="true";tree.hidden=expanded;treeCollapse.setAttribute("aria-expanded",String(!expanded));treeCollapseArrow.textContent=expanded?"▾":"▴";treeCollapse.setAttribute("aria-label",expanded?"Rozbalit seznam členů":"Sbalit seznam členů");});
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],meters:[],eans:[],relationships:[]};
@@ -163,7 +167,6 @@
  }
  function renderTree(){
   tree.replaceChildren();
-  const eanCount=data.eans.length;
   count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd";
   if(!data.members.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   data.members.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
