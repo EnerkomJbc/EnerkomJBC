@@ -1995,7 +1995,7 @@ function renderReviewPopup(){
  if(!reviewPopup||reviewPopup.closed||!comparisonReview||!comparisonReview.items.length)return;
  const item=comparisonReview.items[reviewIndex],total=comparisonReview.items.length;
  const labels={same:'BEZE ZMĚNY',changed:'ZMĚNA NASTAVENÍ',added:'NOVÉ NASTAVENÍ',removed:'ODBĚR V NÁVRHU VYŘAZEN'};
- const pctKey=x?((percentFromKey(x.key)).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
+ const pctKey=x=>x?((percentFromKey(x.key)).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
  const sourceCell=x=>x?'<span class="source-name">'+esc(comparisonReview.sourceNames[x.source]||allocationSourceNames[x.source]||x.source)+'</span><span class="source-ean">'+esc(x.source)+'</span>':'<span class="empty">—</span>';
  const rows=item.slots.map(x=>'<tr class="'+x.state+'"><td class="priority">'+x.priority+'</td><td>'+sourceCell(x.old)+'</td><td class="percent">'+pctKey(x.old)+'</td><td>'+sourceCell(x.planned)+'</td><td class="percent">'+pctKey(x.planned)+'</td><td><strong>'+({empty:'—',same:'Beze změny',changed:'Změna',added:'Nová vazba',removed:'Odebraná vazba'}[x.state])+'</strong></td></tr>').join('');
  const options=comparisonReview.items.map((x,i)=>'<option value="'+i+'"'+(i===reviewIndex?' selected':'')+'>'+(i+1)+'. '+esc(x.consumerName)+' · '+esc(x.consumer)+'</option>').join('');
@@ -2017,7 +2017,7 @@ function renderReview(){
  if(select.dataset.report!==String(comparisonReview.reportNumber)){select.innerHTML=comparisonReview.items.map((x,i)=>'<option value="'+i+'">'+(i+1)+'. '+x.consumerName+' · '+x.consumer+'</option>').join('');select.dataset.report=String(comparisonReview.reportNumber);}
  select.value=String(reviewIndex);
  const labels={same:'BEZE ZMĚNY',changed:'ZMĚNA NASTAVENÍ',added:'NOVÉ NASTAVENÍ',removed:'ODBĚR V NÁVRHU VYŘAZEN'};
- const pctKey=x?((percentFromKey(x.key)).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
+ const pctKey=x=>x?((percentFromKey(x.key)).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:4})+' %'):'—';
  const sourceCell=x=>x?'<span class="review-name">'+esc(comparisonReview.sourceNames[x.source]||allocationSourceNames[x.source]||x.source)+'</span><span class="review-ean">'+esc(x.source)+'</span>':'<span class="review-empty">—</span>';
  const rows=item.slots.map(x=>'<tr class="'+x.state+'"><td>'+x.priority+'</td><td>'+sourceCell(x.old)+'</td><td>'+pctKey(x.old)+'</td><td>'+sourceCell(x.planned)+'</td><td>'+pctKey(x.planned)+'</td><td><strong>'+({empty:'—',same:'Beze změny',changed:'Změna',added:'Nová vazba',removed:'Odebraná vazba'}[x.state])+'</strong></td></tr>').join('');
  $('edcReviewTitle').textContent='Kontrola plánovaného nastavení odběrů · '+comparisonReview.targetMonth;
