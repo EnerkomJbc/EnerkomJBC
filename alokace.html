@@ -58,11 +58,27 @@
 <link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=83-menu-data-hover-3">
 <link rel="stylesheet" href="alokace.css?v=83-subheader-compact-1">
 <link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
+<style id="edc-archive-v84-style">
+.edc-archive-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid #dce5dc;border-radius:7px;background:#f7faf7}
+.edc-archive-toolbar label{font-size:13px;font-weight:700;color:#405447}
+.edc-archive-toolbar select{min-width:190px;max-width:100%;padding:8px 10px;border:1px solid #cbd8cc;border-radius:6px;background:#fff;color:#26352a;font:inherit}
+.edc-export-archive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.edc-export-archive-actions button{min-height:36px;padding:8px 12px;border:1px solid #b9cbb9;border-radius:6px;background:#f4f8f4;color:#315d37;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.edc-export-archive-actions button:hover:not(:disabled){background:#e9f1e9}
+.edc-export-archive-actions button:disabled{opacity:.45;cursor:not-allowed}
+.edc-export-archive-actions #edcExportConfirmFinal:not(:disabled){background:#e7f2e8;border-color:#82ad88;color:#205d2b}
+.edc-export-archive-actions #edcExportArchiveHelp{margin-left:auto;background:#fff;color:#46564b}
+.edc-export-archive-help{margin:10px 0 12px;padding:13px 15px;border:1px solid #dce5dc;border-radius:7px;background:#fbfcfb;color:#35463a;font-size:13px;line-height:1.5}
+.edc-export-archive-help h3{margin:0 0 8px;font-size:15px}
+.edc-export-archive-help p{margin:6px 0}
+.edc-export-archive-help .edc-archive-warning{margin-top:10px;padding:9px 11px;border-left:4px solid #c78b25;background:#fff8e9;color:#754d0b;font-weight:800}
+@media(max-width:600px){.edc-archive-toolbar{align-items:stretch}.edc-archive-toolbar label{flex-basis:100%}.edc-archive-toolbar select{width:100%}.edc-export-archive-actions button{flex:1 1 45%}.edc-export-archive-actions #edcExportArchiveHelp{margin-left:0}}
+</style>
 </head>
 <body>
 
 
-<script src="shared-layout.js?v=83-menu-data-hover-3"></script>
+<script src="shared-layout.js?v=84-edc-archive-1"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 
 <main class="alokace-main">
@@ -72,7 +88,26 @@
 
 <section class="edc-export-panel" id="edcExportPanel" aria-labelledby="edcExportTitle">
  <div class="edc-export-head"><div><h2 id="edcExportTitle">Export EDC</h2><p id="edcExportPeriodLabel">Kompletní sestava skupiny ENERKOM podle vybraného období.</p></div></div>
- <div class="edc-export-controls"><label for="edcExportReportSelect">Dokončený přepočet – zdroj modrých FINÁL hodnot celé skupiny</label><select id="edcExportReportSelect"><option value="">Načítám uložené přepočty…</option></select><div class="edc-export-actions"><button type="button" id="edcExportGenerate" disabled>PŘIPRAVIT SESTAVU</button><button type="button" id="edcExportChangesOpen" disabled>POPIS ZMĚN</button><button type="button" id="edcExportReviewOpen" disabled aria-label="Přehled odběrů – aktuální a plánované nastavení" title="Přehled aktuálního a plánovaného nastavení"><span aria-hidden="true">☰</span> PŘEHLED ODBĚRŮ</button></div></div>
+ <div class="edc-archive-toolbar">
+  <label for="edcExportSourceSelect">Zdroj přepočtu</label>
+  <select id="edcExportSourceSelect"><option value="work">Pracovní přepočty</option><option value="archive">Archiv EDC</option></select>
+  <label for="edcExportPeriodSelect" id="edcExportPeriodSelectLabel" hidden>Období</label>
+  <select id="edcExportPeriodSelect" hidden aria-label="Období archivu EDC"></select>
+ </div>
+ <div class="edc-export-controls"><label for="edcExportReportSelect">Dokončený přepočet – zdroj modrých FINÁL hodnot celé skupiny</label><select id="edcExportReportSelect"><option value="">Načítám uložené přepočty…</option></select><div class="edc-export-actions"><button type="button" id="edcExportGenerate" disabled>PŘIPRAVIT SESTAVU</button><button type="button" id="edcExportChangesOpen" disabled>POPIS ZMĚN</button><button type="button" id="edcExportReviewOpen" disabled aria-label="Přehled odběrů – aktuální a plánované nastavení" title="Přehled aktuálního a plánovaného nastavení"><span aria-hidden="true">☰</span> PŘEHLED ODBĚRŮ</button></div>
+ <div class="edc-export-archive-actions">
+  <button type="button" id="edcExportSaveCandidate" disabled>ULOŽIT DO ARCHIVU</button>
+  <button type="button" id="edcExportConfirmFinal" disabled>POTVRDIT JAKO FINÁL</button>
+  <button type="button" id="edcExportArchiveHelp" aria-expanded="false">? NÁPOVĚDA</button>
+ </div>
+ <div class="edc-export-archive-help" id="edcExportArchiveHelpPanel" hidden>
+  <h3>Jak funguje archiv EDC</h3>
+  <p><strong>Pracovní přepočty</strong> jsou průběžné výsledky OPT. Automatická historie nadále uchovává poslední tři přepočty; nové běhy ji mohou průběžně přepisovat.</p>
+  <p><strong>Uložit do archivu</strong> vytvoří samostatnou úplnou kopii vybraného OPT včetně modrých FINÁL hodnot a podkladů. V archivu může být pro stejné období více kandidátů. Další pracovní přepočty archiv nemění.</p>
+  <p><strong>Potvrdit jako finál</strong> označí vybraného kandidáta za jediný finál daného období. Po potvrzení se ostatní kandidáti stejného období odstraní. Pokud již finál existuje, aplikace před jeho nahrazením vyžádá výslovné potvrzení.</p>
+  <p><strong>Příprava exportu</strong>, Popis změn i Přehled odběrů vždy pracují s právě vybraným OPT – ať je zdrojem pracovní historie, kandidát nebo finál v archivu.</p>
+  <p class="edc-archive-warning">Uložený kandidát ještě není finál. Finálem se stává až po ručním potvrzení uživatelem.</p>
+ </div></div>
  <div class="edc-export-explainer">Z vybraného přepočtu se použijí modré FINÁL hodnoty pro všechna odběrná místa a všechny vazby skupiny ENERKOM. Pokud již uplynul termín EDC pro změny daného období, lze uložený přepočet pouze načíst a prohlížet; příprava importních CSV je uzamčena. Pro kontrolu použijte POPIS ZMĚN nebo PŘEHLED ODBĚRŮ.</div>
  <div class="edc-export-status" id="edcExportStatus" role="status" aria-live="polite">Načítám historii uložených přepočtů.</div>
  <div class="edc-export-downloads" id="edcExportDownloads" hidden><div><strong>Kompletní nulovací CSV</strong><span>Všechna odběrná místa a všechny vazby</span><button type="button" id="edcExportDownloadZero" disabled>Stáhnout nulovací CSV</button></div><div><strong>Kompletní změnový CSV</strong><span>Nové klíče pro celou sestavu</span><button type="button" id="edcExportDownloadChange" disabled>Stáhnout změnový CSV</button></div></div>
@@ -1904,16 +1939,62 @@ let zeroCsv='',finalCsv='',zeroName='',finalName='',changeSummary=null,compariso
 const $=id=>document.getElementById(id);
 function status(message,type){const n=$('edcExportStatus');n.textContent=message;n.className='edc-export-status'+(type?' '+type:'')}
 function edcDeadlinePassed(targetMonth){return targetMonth==='2027-01'&&Date.now()>=new Date(2026,11,17).getTime()}
-let edcSavedReports=[];
-function reports(){return edcSavedReports.filter(r=>Number(r.reportNumber)>0&&r.targetMonth&&Array.isArray(r.values)&&Array.isArray(r.windowedResult&&r.windowedResult.values)&&r.windowedResult.values.length).slice().sort((a,b)=>String(b.timestamp||'').localeCompare(String(a.timestamp||''))||Number(b.reportNumber)-Number(a.reportNumber))}
+let edcSavedReports=[],edcWorkingReports=[],edcArchive={version:1,periods:{}},edcSourceMode='work';
+const EDC_ARCHIVE_RAW_URL=ALLOCATION_RAW_BASE+'ALOKACE/EDC_ARCHIV/index.json';
+function reports(){return edcSavedReports.filter(r=>Number(r.reportNumber)>0&&r.targetMonth&&Array.isArray(r.values)&&Array.isArray(r.windowedResult&&r.windowedResult.values)&&r.windowedResult.values.length).slice().sort((a,b)=>{
+ if(edcSourceMode==='archive'&&a.__edcArchiveType!==b.__edcArchiveType){if(a.__edcArchiveType==='final')return -1;if(b.__edcArchiveType==='final')return 1;}
+ return String(b.timestamp||'').localeCompare(String(a.timestamp||''))||Number(b.reportNumber)-Number(a.reportNumber)
+})}
+async function loadEdcArchive(){
+ const response=await fetch(EDC_ARCHIVE_RAW_URL+'?v='+Date.now(),{cache:'no-store'});
+ if(response.status===404)return {version:1,periods:{}};
+ if(!response.ok)throw Error('Archiv EDC – HTTP '+response.status);
+ const data=await response.json();
+ if(!data||typeof data.periods!=='object'||!data.periods)throw Error('Archiv EDC nemá očekávanou strukturu.');
+ return data;
+}
+function archivePeriodKeys(){return Object.keys(edcArchive.periods||{}).sort((a,b)=>b.localeCompare(a))}
+function archiveReportsForPeriod(month){
+ const period=edcArchive.periods?.[month]||{},items=[];
+ if(period.final?.record)items.push({...period.final.record,__edcArchiveType:'final',__edcArchiveEntry:period.final});
+ (Array.isArray(period.candidates)?period.candidates:[]).forEach(item=>{if(item?.record)items.push({...item.record,__edcArchiveType:'candidate',__edcArchiveEntry:item})});
+ return items;
+}
+function renderArchivePeriods(preferred){
+ const select=$('edcExportPeriodSelect'),keys=archivePeriodKeys();
+ select.innerHTML=keys.length?keys.map(month=>'<option value="'+month+'">'+month+'</option>').join(''):'<option value="">Archiv je zatím prázdný</option>';
+ if(keys.length)select.value=keys.includes(preferred)?preferred:keys[0];
+ return select.value;
+}
+function updateArchiveActionButtons(){
+ const selected=reports().find(r=>Number(r.reportNumber)===Number($('edcExportReportSelect')?.value));
+ const save=$('edcExportSaveCandidate'),confirm=$('edcExportConfirmFinal');
+ if(save)save.disabled=edcSourceMode!=='work'||!selected;
+ if(confirm)confirm.disabled=edcSourceMode!=='archive'||!selected||selected.__edcArchiveType!=='candidate';
+}
+function setEdcSource(mode,preferredMonth){
+ edcSourceMode=mode==='archive'?'archive':'work';
+ $('edcExportSourceSelect').value=edcSourceMode;
+ const archiveMode=edcSourceMode==='archive';
+ $('edcExportPeriodSelect').hidden=!archiveMode;
+ $('edcExportPeriodSelectLabel').hidden=!archiveMode;
+ if(archiveMode){
+  const month=renderArchivePeriods(preferredMonth);
+  edcSavedReports=month?archiveReportsForPeriod(month):[];
+ }else edcSavedReports=edcWorkingReports.slice();
+ renderReports();
+}
 function renderReports(){
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate'),rs=reports();
- if(!rs.length){s.innerHTML='<option value="">Žádné uložené přepočty s modrými FINÁL hodnotami</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true;status('V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}
- s.innerHTML=rs.map(r=>'<option value="'+String(r.reportNumber)+'">'+String(r.when||r.timestamp||'')+' · '+String(r.targetMonth)+' · přepočet #'+String(r.reportNumber).padStart(3,'0')+(edcDeadlinePassed(String(r.targetMonth))?' · POUZE PROHLÍŽENÍ':'')+'</option>').join('');
+ if(!rs.length){s.innerHTML='<option value="">'+(edcSourceMode==='archive'?'Pro toto období nejsou v archivu žádní kandidáti ani finál.':'Žádné uložené přepočty s modrými FINÁL hodnotami')+'</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true;$('edcExportSaveCandidate').disabled=true;$('edcExportConfirmFinal').disabled=true;status(edcSourceMode==='archive'?'Pro vybrané období zatím není uložen kandidát ani finál.':'V historii nejsou dostupné dokončené přepočty s modrými FINÁL hodnotami.','error');return}
+ s.innerHTML=rs.map(r=>'<option value="'+String(r.reportNumber)+'">'+(r.__edcArchiveType==='final'?'FINÁL · ':r.__edcArchiveType==='candidate'?'KANDIDÁT · ':'')+String(r.when||r.timestamp||r.__edcArchiveEntry?.savedAt||'')+' · '+String(r.targetMonth)+' · přepočet #'+String(r.reportNumber).padStart(3,'0')+(edcDeadlinePassed(String(r.targetMonth))?' · POUZE PROHLÍŽENÍ':'')+'</option>').join('');
  const selected=rs[0],closed=edcDeadlinePassed(String(selected.targetMonth));b.disabled=closed;$('edcExportChangesOpen').disabled=false;$('edcExportReviewOpen').disabled=false;
- $('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+selected.targetMonth+(closed?' · uzavřený termín EDC – pouze prohlížení':'.');
- if(closed)status('Termín EDC pro změny období '+selected.targetMonth+' již uplynul. Uložený přepočet lze načíst a prohlížet přes POPIS ZMĚN a PŘEHLED ODBĚRŮ; příprava importních CSV je uzamčena.','error');
- else status('Načteno '+rs.length+' uložených přepočtů. Vyber přepočet pro kompletní sestavu skupiny ENERKOM.');
+ $('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+selected.targetMonth+(selected.__edcArchiveType==='final'?' · ARCHIVNÍ FINÁL':selected.__edcArchiveType==='candidate'?' · ARCHIVNÍ KANDIDÁT':'')+(closed?' · uzavřený termín EDC – pouze prohlížení':'.');
+ if(selected.__edcArchiveType==='candidate')status('Vybrán archivní kandidát OPT #'+selected.reportNumber+'. Kandidát ještě není finál. Potvrzení finálu je samostatný ruční krok.');
+ else if(selected.__edcArchiveType==='final')status('Vybrán potvrzený finál OPT #'+selected.reportNumber+' pro období '+selected.targetMonth+'.');
+ else if(closed)status('Termín EDC pro změny období '+selected.targetMonth+' již uplynul. Uložený přepočet lze načíst a prohlížet; příprava importních CSV je uzamčena.','error');
+ else status('Načteno '+rs.length+' pracovních přepočtů. Vyber OPT pro kompletní sestavu skupiny ENERKOM.');
+ updateArchiveActionButtons();
 }
 function loadFiles(){return new Promise(function(resolve,reject){loadFileList(function(r){if(r&&r.ok)resolve(r.files);else reject(new Error(r&&r.error||'Seznam DATA_WEB se nepodařilo načíst.'))})})}
 function readCsv(path){return new Promise(function(resolve,reject){loadCSV(path,function(r){if(r&&r.ok)resolve(r.content);else reject(new Error(r&&r.error||'Soubor '+path+' se nepodařilo načíst.'))})})}
@@ -2147,19 +2228,77 @@ async function generate(){
  }catch(e){status('Export zastaven: '+(e.message||String(e)),'error')}
  finally{b.disabled=edcDeadlinePassed(String(report.targetMonth||''));b.textContent='PŘIPRAVIT SESTAVU'}
 }
+async function postEdcArchive(payload){
+ const response=await fetch(ALLOCATION_WRITE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+ const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(_){throw Error('Zapisovací brána vrátila nečitelnou odpověď: '+raw.slice(0,250))}
+ if(!response.ok||!data.ok)throw Error(data.error||('Zapisovací brána HTTP '+response.status));
+ return data;
+}
+async function saveSelectedCandidate(){
+ const report=reports().find(r=>Number(r.reportNumber)===Number($('edcExportReportSelect').value));
+ if(edcSourceMode!=='work'||!report){status('Vyber pracovní přepočet, který chceš uložit do archivu.','error');return}
+ const button=$('edcExportSaveCandidate');button.disabled=true;button.textContent='UKLÁDÁM…';
+ try{
+  status('Ukládám úplnou samostatnou kopii OPT #'+report.reportNumber+' do archivu EDC…');
+  await postEdcArchive({archiveOperation:'saveCandidate',record:edcWorkingReports.find(x=>Number(x.reportNumber)===Number(report.reportNumber))});
+  edcArchive=await loadEdcArchive();
+  setEdcSource('archive',String(report.targetMonth));
+  const saved=reports().find(x=>Number(x.reportNumber)===Number(report.reportNumber));
+  if(saved)$('edcExportReportSelect').value=String(saved.reportNumber);
+  updateArchiveActionButtons();
+  status('OPT #'+report.reportNumber+' byl uložen jako kandidát pro období '+report.targetMonth+'. Zatím není finál; ten se potvrzuje samostatně.');
+ }catch(error){status('Kandidáta se nepodařilo uložit: '+(error.message||String(error)),'error')}
+ finally{button.textContent='ULOŽIT DO ARCHIVU';updateArchiveActionButtons()}
+}
+async function confirmSelectedFinal(){
+ const candidate=reports().find(r=>Number(r.reportNumber)===Number($('edcExportReportSelect').value));
+ if(edcSourceMode!=='archive'||!candidate||candidate.__edcArchiveType!=='candidate'){status('Vyber kandidáta v archivu EDC.','error');return}
+ const month=String(candidate.targetMonth),existing=edcArchive.periods?.[month]?.final;
+ const prompt=existing
+  ?'Pro období '+month+' už existuje finál OPT #'+existing.reportNumber+'.\n\nOpravdu chceš tento finál nahradit kandidátem OPT #'+candidate.reportNumber+'? Původní finál bude nahrazen a ostatní kandidáti období budou odstraněni.'
+  :'Opravdu potvrdit OPT #'+candidate.reportNumber+' jako jediný finál pro období '+month+'? Ostatní kandidáti tohoto období budou odstraněni.';
+ if(!window.confirm(prompt))return;
+ const button=$('edcExportConfirmFinal');button.disabled=true;button.textContent='POTVRZUJI…';
+ try{
+  status('Potvrzuji OPT #'+candidate.reportNumber+' jako finál pro '+month+'…');
+  const payload={archiveOperation:'confirmFinal',targetMonth:month,candidateId:candidate.__edcArchiveEntry.candidateId};
+  if(existing)payload.replaceFinal=true;
+  await postEdcArchive(payload);
+  edcArchive=await loadEdcArchive();
+  setEdcSource('archive',month);
+  status('OPT #'+candidate.reportNumber+' je potvrzený jediný finál pro období '+month+'. Ostatní kandidáti tohoto období byly odstraněni.','success');
+ }catch(error){status('Finál se nepodařilo potvrdit: '+(error.message||String(error)),'error')}
+ finally{button.textContent='POTVRDIT JAKO FINÁL';updateArchiveActionButtons()}
+}
 function download(text,name){const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function init(){
+ const sourceSelect=$('edcExportSourceSelect'),periodSelect=$('edcExportPeriodSelect');
+ sourceSelect.addEventListener('change',()=>setEdcSource(sourceSelect.value));
+ periodSelect.addEventListener('change',()=>{edcSavedReports=archiveReportsForPeriod(periodSelect.value);renderReports()});
+ $('edcExportSaveCandidate').addEventListener('click',saveSelectedCandidate);
+ $('edcExportConfirmFinal').addEventListener('click',confirmSelectedFinal);
+ $('edcExportArchiveHelp').addEventListener('click',()=>{const panel=$('edcExportArchiveHelpPanel'),open=panel.hidden;panel.hidden=!open;$('edcExportArchiveHelp').setAttribute('aria-expanded',String(open));});
+
  const s=$('edcExportReportSelect'),b=$('edcExportGenerate');if(!s||!b)return;
- s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;changeSummary=null;comparisonReview=null;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));const closed=!!r&&edcDeadlinePassed(String(r.targetMonth));b.disabled=!r||closed;$('edcExportChangesOpen').disabled=!r;$('edcExportReviewOpen').disabled=!r;if(r){$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+(closed?' · uzavřený termín EDC – pouze prohlížení':'.');if(closed)status('Termín EDC pro změny období '+r.targetMonth+' již uplynul. Přepočet lze načíst a prohlížet; exportní CSV již nelze připravit.','error');else status('Vybrán přepočet #'+String(r.reportNumber).padStart(3,'0')+'. Pro přípravu exportu spusťte PŘIPRAVIT SESTAVU.')}});
+ s.addEventListener('change',()=>{$('edcExportDownloads').hidden=true;changeSummary=null;comparisonReview=null;zeroCsv='';finalCsv='';const r=reports().find(x=>Number(x.reportNumber)===Number(s.value));const closed=!!r&&edcDeadlinePassed(String(r.targetMonth));b.disabled=!r||closed;$('edcExportChangesOpen').disabled=!r;$('edcExportReviewOpen').disabled=!r;updateArchiveActionButtons();if(r){$('edcExportPeriodLabel').textContent='Kompletní sestava ENERKOM · období '+r.targetMonth+(closed?' · uzavřený termín EDC – pouze prohlížení':'.');if(closed)status('Termín EDC pro změny období '+r.targetMonth+' již uplynul. Přepočet lze načíst a prohlížet; exportní CSV již nelze připravit.','error');else status('Vybrán přepočet #'+String(r.reportNumber).padStart(3,'0')+'. Pro přípravu exportu spusťte PŘIPRAVIT SESTAVU.')}});
  b.addEventListener('click',generate);
  $('edcExportChangesOpen').addEventListener('click',()=>generateChanges('changes'));$('edcExportReviewOpen').addEventListener('click',()=>{const popup=window.open('','enerkom-edc-review','popup=yes,width=1600,height=1000,resizable=yes,scrollbars=yes');if(!popup){status('Prohlížeč zablokoval samostatné okno. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.','error');return}reviewPopup=popup;popup.document.open();popup.document.write('<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Kontrola odběrů</title></head><body style="font:16px Arial;padding:30px">Načítám aktuální EDC sestavu a připravuji přehled odběrů…</body></html>');popup.document.close();generateChanges('review',popup)});
  const closeReview=()=>{$('edcReviewModal').classList.remove('open');$('edcReviewModal').setAttribute('aria-hidden','true')};$('edcReviewClose').addEventListener('click',closeReview);$('edcReviewModal').addEventListener('click',e=>{if(e.target===$('edcReviewModal'))closeReview()});$('edcReviewPrev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);renderReview()});$('edcReviewNext').addEventListener('click',()=>{reviewIndex=Math.min(comparisonReview.items.length-1,reviewIndex+1);renderReview()});$('edcReviewConsumer').addEventListener('change',e=>{reviewIndex=Number(e.target.value)||0;renderReview()});
  const closeChanges=()=>{$('edcChangeModal').classList.remove('open');$('edcChangeModal').setAttribute('aria-hidden','true')};$('edcChangeClose').addEventListener('click',closeChanges);$('edcChangeModal').addEventListener('click',e=>{if(e.target===$('edcChangeModal'))closeChanges()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeChanges();closeReview()}});
  $('edcExportDownloadZero').addEventListener('click',()=>{if(zeroCsv)download(zeroCsv,zeroName)});
  $('edcExportDownloadChange').addEventListener('click',()=>{if(finalCsv)download(finalCsv,finalName)});
-  // Export EDC používá přesně stejný archiv a stejnou adresu jako horní historie přepočtů.
-  status('Načítám uložené přepočty z archivu…');
-  fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/historie.json?v='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');edcSavedReports=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
+  status('Načítám pracovní přepočty a archiv EDC…');
+  Promise.all([
+   fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/historie.json?v='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}),
+   loadEdcArchive()
+  ]).then(([history,archive])=>{
+   if(!Array.isArray(history))throw Error('Pracovní historie nemá očekávaný formát seznamu.');
+   edcWorkingReports=history;edcArchive=archive;setEdcSource('work');
+  }).catch(e=>{
+   status('Pracovní historii nebo archiv EDC se nepodařilo načíst: '+(e.message||String(e)),'error');
+   $('edcExportReportSelect').innerHTML='<option value="">Data se nepodařilo načíst</option>';
+   b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true;
+  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();</script>
