@@ -44,14 +44,21 @@ const HEADER=`<header id="sharedSiteHeader" class="brand-header">
                 </div>
             </div>
             <div class="header-data-wrap header-allocation-wrap" id="headerAllocationWrap">
-                <button type="button" class="file-btn graph-btn data-btn" id="headerAllocationButton" aria-label="Otevřít nabídku alokací" aria-expanded="false" aria-controls="headerAllocationPopover" title="Alokace a související nástroje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>ALOKACE</button>
+                <a class="file-btn graph-btn data-btn header-primary-link" id="headerAllocationButton" href="alokace.html" title="Přejít na alokace nebo zobrazit další nástroje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>ALOKACE</a>
                 <div class="header-menu-popover header-data-popover" id="headerAllocationPopover" role="menu">
                     <a class="header-menu-item" role="menuitem" href="alokace.html"><span class="header-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg></span>Alokace</a>
                     <button type="button" class="header-menu-item" id="headerCleanupDataAllocation" role="menuitem"><span class="header-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 9-9M8 16l-4-4 9-9 4 4zM14 6l4 4M17 3l4 4"/></svg></span>Úklid dat</button>
                     <a class="header-menu-item" role="menuitem" href="index.html?open=infoupload"><span class="header-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="16" r="1.5"/></svg></span>InfoUPLOAD – semafor dat</a>
                 </div>
             </div>
-            <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"/><path d="M16 4.9a3.3 3.3 0 0 1 0 6.2M17 14.8c2.6.4 4.1 2.1 4.5 5.2"/></svg>ČLENOVÉ</a>
+            <div class="header-data-wrap header-members-wrap" id="headerMembersWrap">
+                <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"/><path d="M16 4.9a3.3 3.3 0 0 1 0 6.2M17 14.8c2.6.4 4.1 2.1 4.5 5.2"/></svg>ČLENOVÉ</a>
+                <div class="header-menu-popover header-members-popover" id="headerMembersPopover" role="menu">
+                    <a class="header-menu-item member-subitem" data-member-route="catalog" role="menuitem" href="clenove.html" aria-disabled="true" tabindex="-1"><span class="header-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Kartotéka</a>
+                    <span class="header-menu-item is-planned" aria-disabled="true"><span class="header-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M5 4h14v16H5z"/><path d="M8 11h8M8 15h5"/></svg></span>Cenové skupiny</span>
+                    <span class="header-menu-item is-planned" aria-disabled="true"><span class="header-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span>Fakturace</span>
+                </div>
+            </div>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Informace a odkazy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
                 <div class="header-menu-popover" id="headerMenuPopover" role="menu">
@@ -90,8 +97,18 @@ const bindHeaderDropdown=(wrapId,buttonId,popoverId)=>{
   button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const open=!popover.classList.contains('open');document.querySelectorAll('.header-menu-popover.open').forEach(menu=>menu.classList.remove('open'));popover.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));});
   document.addEventListener('click',event=>{if(!wrap.contains(event.target)){popover.classList.remove('open');button.setAttribute('aria-expanded','false');}});
 };
-bindHeaderDropdown('headerAllocationWrap','headerAllocationButton','headerAllocationPopover');
-if(path.endsWith('clenove.html')) bindHeaderDropdown('headerDataWrap','headerDataButton','headerDataPopover');
+const bindHoverDropdown=(wrapId,popoverId)=>{
+ const wrap=document.getElementById(wrapId),popover=document.getElementById(popoverId);
+ if(!wrap||!popover)return;
+ const close=()=>popover.classList.remove('open');
+ wrap.addEventListener('mouseenter',()=>popover.classList.add('open'));
+ wrap.addEventListener('mouseleave',close);
+ wrap.addEventListener('focusin',()=>popover.classList.add('open'));
+ wrap.addEventListener('focusout',event=>{if(!wrap.contains(event.relatedTarget))close();});
+};
+bindHoverDropdown('headerAllocationWrap','headerAllocationPopover');
+bindHoverDropdown('headerMembersWrap','headerMembersPopover');
+
 document.getElementById('headerCleanupDataAllocation')?.addEventListener('click',()=>go('cleanup'));
 if(path.endsWith('clenove.html')){
   document.getElementById('headerCleanupData')?.addEventListener('click',()=>go('cleanup'));
