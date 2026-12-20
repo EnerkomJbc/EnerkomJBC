@@ -7,6 +7,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet" />
   <title>ENERKOM Jablonecko – Energie, která roste s námi</title>
+  <style>
+    .story-region-word { display: inline-block; transition: opacity 220ms ease; }
+    .story-region-word.is-changing { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .story-region-word { transition: none; } }
+  </style>
   <link rel="stylesheet" href="style.css?v=82-story-intro-1" />
 </head>
 <body>
@@ -64,7 +69,7 @@
       <!-- Hlavní motto příběhu komunity -->
       <section class="story-intro" aria-label="Představení komunity">
         <h1>ENERGIE, KTERÁ NÁS SPOJUJE</h1>
-        <p class="story-intro-lead">Příběh sdílené energie co zůstala doma – na Jablonecku.</p>
+        <p class="story-intro-lead">Příběh sdílené energie co zůstala doma – na <span class="story-region-word" id="story-region-word">Jablonecku</span>.</p>
         <p class="story-intro-detail">Propojujeme ty, kteří elektřinu vyrábějí, s těmi, kteří ji právě potřebují.</p>
       </section>
 
@@ -567,6 +572,20 @@
     // Nejdřív načteme předpočítaný stav z JSON na GitHubu; data.js zůstává okamžitou zálohou.
     // Animace tak vždy startuje už se stejnými hodnotami, jaké zobrazuje INDEX.
     nactiAktualniStatistiky().then(() => startAnimation(400));
+
+    // V úvodním mottu se čistě vizuálně střídají názvy regionů každou sekundu.
+    const storyRegionWord = document.getElementById("story-region-word");
+    if (storyRegionWord) {
+      let showJablonecko = true;
+      setInterval(() => {
+        storyRegionWord.classList.add("is-changing");
+        setTimeout(() => {
+          showJablonecko = !showJablonecko;
+          storyRegionWord.textContent = showJablonecko ? "Jablonecku" : "Liberecku";
+          storyRegionWord.classList.remove("is-changing");
+        }, 220);
+      }, 1000);
+    }
 
     // 6. Ovládání 2 ikonek v pravém horním rohu
     const btnReplay = document.getElementById("btn-replay");
