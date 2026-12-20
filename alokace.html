@@ -2160,7 +2160,7 @@ function init(){
  $('edcExportDownloadChange').addEventListener('click',()=>{if(finalCsv)download(finalCsv,finalName)});
   // Export EDC používá přesně stejný archiv a stejnou adresu jako horní historie přepočtů.
   status('Načítám uložené přepočty z archivu…');
-  fetch(ALLOCATION_RAW_BASE+ALLOCATION_HISTORY_PATH+'?v='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');edcSavedReports=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
+  fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/historie.json?v='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');edcSavedReports=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();</script>
