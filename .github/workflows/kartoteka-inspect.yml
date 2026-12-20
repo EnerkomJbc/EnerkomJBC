@@ -99,6 +99,21 @@ jobs:
               if not mid and address:
                   candidates={e["memberId"] for e in eans.values() if e.get("memberId") and norm(sites[e["energySiteId"]].get("address"))==norm(address)}
                   if len(candidates)==1:mid=next(iter(candidates))
+              # Vlastní odběry uvedené u zdroje (sloupec P) propojí výrobnu s členem,
+              # jehož odběrné místo je v této poznámce výslovně pojmenované.
+              if not mid:
+                  own_note=clean(ws[f"P{rn}"].value) or ""
+                  note_tokens={t for t in re.findall(r"[a-z0-9]+",norm(own_note)) if len(t)>=4 or t.isdigit()}
+                  candidates=set()
+                  if note_tokens:
+                      for ce in eans.values():
+                          if ce.get("direction")!="spotřeba" or not ce.get("memberId"):continue
+                          cs=sites[ce["energySiteId"]]
+                          site_text=" ".join([cs.get("name") or "",cs.get("address") or ""])
+                          site_tokens={t for t in re.findall(r"[a-z0-9]+",norm(site_text)) if len(t)>=4 or t.isdigit()}
+                          if note_tokens & site_tokens:
+                              candidates.add(ce["memberId"])
+                  if len(candidates)==1:mid=next(iter(candidates))
               sid=site_for(mid or ident("unassigned",owner),label,address,rn)
               eid="ean-"+digits
               ean_obj={"id":eid,"ean":digits,"direction":"výroba","validFrom":valid_from,"validTo":None,"memberId":mid,"energySiteId":sid,"meteringPointId":None,"ownerName":owner,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
@@ -121,9 +136,8 @@ jobs:
           write("historie-vazeb.json",list(relationships.values()))
           summary={"source":source,"members":len(members),"consumptionEANo":sum(e["direction"]=="spotřeba" for e in eans.values()),"productionEANd":sum(e["direction"]=="výroba" for e in eans.values()),"unassignedProductionEANd":len(unmatched),"energySites":len(sites),"meteringPoints":0,"relationships":len(relationships),"status":"imported"}
           Path("clenove/import/import-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          Path("clenove/import/unassigned-production.json").write_text(json.dumps(unmatched,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print("Import:",json.dumps(summary,ensure_ascii=False))
-          if unmatched:print("Nepřiřazené výrobní zdroje:",json.dumps(unmatched,ensure_ascii=False))
+          if unmatched:print("Počet nepřiřazených výrobních zdrojů:",len(unmatched))
           PY
       - name: Uložit import do repozitáře
         run: |
@@ -131,4 +145,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clenove/data/*.json clenove/import/*.json
           git diff --cached --quiet || git commit -m "Kartotéka: sjednotit odběrné a výrobní EAN pod členy"
+          git pull --rebase origin main
           git push
