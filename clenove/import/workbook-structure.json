@@ -1,0 +1,3157 @@
+{
+  "sheet": "List1",
+  "dimensions": "A2:DF123",
+  "member_rows": [
+    {
+      "row": 3,
+      "group": "Skupiny",
+      "name": "Jméno",
+      "owner": "Vlastník"
+    },
+    {
+      "row": 4,
+      "group": "23155",
+      "name": "Janov",
+      "owner": "Filip Provazník"
+    },
+    {
+      "row": 5,
+      "group": "22032",
+      "name": "Palackého",
+      "owner": "Filip Provazník"
+    },
+    {
+      "row": 6,
+      "group": "36406",
+      "name": "EnerkomJBC-01",
+      "owner": "Enerkom Jablonecko"
+    },
+    {
+      "row": 8,
+      "group": "Celkem",
+      "name": null,
+      "owner": "3"
+    }
+  ],
+  "source_tables": [
+    {
+      "row": 10,
+      "headers": [
+        {
+          "column": "C",
+          "label": "Odběr EANo - spotřeby"
+        },
+        {
+          "column": "H",
+          "label": "vzorec"
+        },
+        {
+          "column": "I",
+          "label": "seznam"
+        },
+        {
+          "column": "J",
+          "label": "seznam"
+        },
+        {
+          "column": "K",
+          "label": "poslední známá"
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "headers": [
+        {
+          "column": "D",
+          "label": "v EDC od"
+        },
+        {
+          "column": "E",
+          "label": "EANo"
+        },
+        {
+          "column": "F",
+          "label": "Člen - jméno"
+        },
+        {
+          "column": "G",
+          "label": "Místo odběru"
+        },
+        {
+          "column": "H",
+          "label": "Výběr NICK (jméno + místo odběru)"
+        },
+        {
+          "column": "I",
+          "label": "Fakturační skupina"
+        },
+        {
+          "column": "J",
+          "label": "akt.skupina"
+        },
+        {
+          "column": "K",
+          "label": "mapa"
+        },
+        {
+          "column": "L",
+          "label": "pass ECM"
+        },
+        {
+          "column": "M",
+          "label": "pass EDC"
+        },
+        {
+          "column": "N",
+          "label": "email"
+        },
+        {
+          "column": "O",
+          "label": "poznámka"
+        },
+        {
+          "column": "P",
+          "label": "Cena VT s DPH"
+        },
+        {
+          "column": "Q",
+          "label": "Datum"
+        },
+        {
+          "column": "R",
+          "label": "Dadavatel"
+        },
+        {
+          "column": "S",
+          "label": "Provize"
+        },
+        {
+          "column": "T",
+          "label": "VS"
+        },
+        {
+          "column": "U",
+          "label": "Návaznosti2"
+        },
+        {
+          "column": "V",
+          "label": "Adresa"
+        },
+        {
+          "column": "W",
+          "label": "ORP ENERKOM"
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "headers": [
+        {
+          "column": "C",
+          "label": "odpojeno III/26"
+        },
+        {
+          "column": "E",
+          "label": "859182400402025958"
+        },
+        {
+          "column": "F",
+          "label": "Veronika Bláhová"
+        },
+        {
+          "column": "G",
+          "label": "odběr Palackého_31"
+        },
+        {
+          "column": "H",
+          "label": "Veronika Bláhová-Palackého_31"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "ver.blahu@post.cz"
+        },
+        {
+          "column": "R",
+          "label": "D25d / MND"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "ukončeno duben 2026"
+        },
+        {
+          "column": "V",
+          "label": "Palackého 1102/31, 466 01 Jablonec nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400402360967"
+        },
+        {
+          "column": "F",
+          "label": "DaFiNa"
+        },
+        {
+          "column": "G",
+          "label": "odběr Janov_1132"
+        },
+        {
+          "column": "H",
+          "label": "DaFiNa -Janov_1132"
+        },
+        {
+          "column": "I",
+          "label": "FS-4 DaFiNa"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "M",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "dafina.janov@gmail.com"
+        },
+        {
+          "column": "R",
+          "label": "D57d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Dafina"
+        },
+        {
+          "column": "V",
+          "label": "Janov nad Nisou ev. č. 1132, 468 11 Janov nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 14,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400407747534"
+        },
+        {
+          "column": "F",
+          "label": "Filip Provazník 2025"
+        },
+        {
+          "column": "G",
+          "label": "odběr Palackého_29"
+        },
+        {
+          "column": "H",
+          "label": "Filip Provazník 2025-Palackého_29"
+        },
+        {
+          "column": "I",
+          "label": "FS-1 Fila"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "M",
+          "label": "Edc-cr2025"
+        },
+        {
+          "column": "N",
+          "label": "filip.provaznik@seznam.cz"
+        },
+        {
+          "column": "R",
+          "label": "D25d / Energie2"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Palackého"
+        },
+        {
+          "column": "V",
+          "label": "Palackého 2345/29, 466 01 Jablonec nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400402472967"
+        },
+        {
+          "column": "F",
+          "label": "František Přichystal"
+        },
+        {
+          "column": "G",
+          "label": "odběr Mlýnská_8"
+        },
+        {
+          "column": "H",
+          "label": "František Přichystal-Mlýnská_8"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "mlynska8@volny.cz"
+        },
+        {
+          "column": "R",
+          "label": "D25d / Energie2"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Dafina"
+        },
+        {
+          "column": "V",
+          "label": "Mlýnská 896/8, 466 01 Jablonec nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 16,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400403274478"
+        },
+        {
+          "column": "F",
+          "label": "Jaroslav Gřešula"
+        },
+        {
+          "column": "G",
+          "label": "odběr Malá_460"
+        },
+        {
+          "column": "H",
+          "label": "Jaroslav Gřešula-Malá_460"
+        },
+        {
+          "column": "I",
+          "label": "FS-3 Pajant"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "p.gresula-greko@seznam.cz / alkoholikchevy@gmail.com"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj  Pajant"
+        },
+        {
+          "column": "V",
+          "label": "Malá 460, 463 12 Liberec XXV-Vesec"
+        },
+        {
+          "column": "W",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400402472660"
+        },
+        {
+          "column": "F",
+          "label": "Karel Kominík"
+        },
+        {
+          "column": "G",
+          "label": "odběr Palackého_27"
+        },
+        {
+          "column": "H",
+          "label": "Karel Kominík-Palackého_27"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "kominik.karel@email.cz"
+        },
+        {
+          "column": "R",
+          "label": "D57d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Palackého 2397/27, 466 01 Jablonec nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400402144550"
+        },
+        {
+          "column": "F",
+          "label": "Ludmila Provazníková"
+        },
+        {
+          "column": "G",
+          "label": "odběr Okružní_6"
+        },
+        {
+          "column": "H",
+          "label": "Ludmila Provazníková-Okružní_6"
+        },
+        {
+          "column": "I",
+          "label": "FS-1 Fila"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "provaznikova.ludmila@seznam.cz"
+        },
+        {
+          "column": "R",
+          "label": "D02d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Palackého"
+        },
+        {
+          "column": "V",
+          "label": "Okružní 3347/6, 466 01 Jablonec nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400304423630"
+        },
+        {
+          "column": "F",
+          "label": "Petr Smrček"
+        },
+        {
+          "column": "G",
+          "label": "odběr Stoupající_26"
+        },
+        {
+          "column": "H",
+          "label": "Petr Smrček-Stoupající_26"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "psmrczech@gmail.com"
+        },
+        {
+          "column": "R",
+          "label": "D02d / PRE"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Dafina"
+        },
+        {
+          "column": "V",
+          "label": "Stoupající 801/26, 190 00 Praha 9 - Prosek"
+        },
+        {
+          "column": "W",
+          "label": "Hlavní město Praha"
+        }
+      ]
+    },
+    {
+      "row": 20,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400400721692"
+        },
+        {
+          "column": "F",
+          "label": "Veronika Schierova"
+        },
+        {
+          "column": "G",
+          "label": "odběr Kokonínská_65"
+        },
+        {
+          "column": "H",
+          "label": "Veronika Schierova-Kokonínská_65"
+        },
+        {
+          "column": "I",
+          "label": "FS-1 Fila"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "veronika.schierova@alutex.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Palackého"
+        },
+        {
+          "column": "V",
+          "label": "Kokonínská 233/65, 466 06 Jablonec nad Nisou - Vrkoslavice"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401769136"
+        },
+        {
+          "column": "F",
+          "label": "Tomáš Wierczek"
+        },
+        {
+          "column": "G",
+          "label": "odběr Maršovice_133"
+        },
+        {
+          "column": "H",
+          "label": "Tomáš Wierczek-Maršovice_133"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "tomas.wz@seznam.cz"
+        },
+        {
+          "column": "R",
+          "label": "D25d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Maršovice 133, 468 01 Maršovice"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400403067063"
+        },
+        {
+          "column": "F",
+          "label": "Jan Hojda"
+        },
+        {
+          "column": "G",
+          "label": "odběr Družby_83"
+        },
+        {
+          "column": "H",
+          "label": "Jan Hojda-Družby_83"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "jan.hojda@gmail.com"
+        },
+        {
+          "column": "R",
+          "label": "D25d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Družby 83, 460 10 Liberec XX-Ostašov"
+        },
+        {
+          "column": "W",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 23,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401748117"
+        },
+        {
+          "column": "F",
+          "label": "Růžena Kozlovska"
+        },
+        {
+          "column": "G",
+          "label": "odběr V.Hamry_614"
+        },
+        {
+          "column": "H",
+          "label": "Růžena Kozlovska-V.Hamry_614"
+        },
+        {
+          "column": "I",
+          "label": "FS-2 Bejdys"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "drevob@seznam.cz"
+        },
+        {
+          "column": "O",
+          "label": "bejdys sestra"
+        },
+        {
+          "column": "S",
+          "label": "Jenda"
+        },
+        {
+          "column": "U",
+          "label": "vlastní 2 zdroje Bejdys"
+        },
+        {
+          "column": "V",
+          "label": "Velké Hamry 614, 468 45 Velké Hamry"
+        },
+        {
+          "column": "W",
+          "label": "Tanvald"
+        }
+      ]
+    },
+    {
+      "row": 24,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400407995423"
+        },
+        {
+          "column": "F",
+          "label": "Greko-Vratislavice"
+        },
+        {
+          "column": "G",
+          "label": "odběr Dlouhomostecká_1147"
+        },
+        {
+          "column": "H",
+          "label": "Greko-Vratislavice-Dlouhomostecká_1147"
+        },
+        {
+          "column": "I",
+          "label": "FS-5 GREKO"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "info@greko-elektro.cz"
+        },
+        {
+          "column": "R",
+          "label": "C45d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Dlouhomostecká 1147, 463 11 Liberec XXX-Vratislavice nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 25,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401761437"
+        },
+        {
+          "column": "F",
+          "label": "Lachmanová-Smržovka"
+        },
+        {
+          "column": "G",
+          "label": "odběr Hlavní č.e.24"
+        },
+        {
+          "column": "H",
+          "label": "Lachmanová-Smržovka-Hlavní č.e.24"
+        },
+        {
+          "column": "I",
+          "label": "FS-6 Lachmanová"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "lachmanovamark@volny.cz"
+        },
+        {
+          "column": "R",
+          "label": "D57d / Centropol"
+        },
+        {
+          "column": "S",
+          "label": "Martin"
+        },
+        {
+          "column": "U",
+          "label": "2 odběry, má vlastní FS"
+        },
+        {
+          "column": "V",
+          "label": "Hlavní ev. č. 24, 468 51 Smržovka"
+        },
+        {
+          "column": "W",
+          "label": "Tanvald"
+        }
+      ]
+    },
+    {
+      "row": 26,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401581226"
+        },
+        {
+          "column": "F",
+          "label": "Lachmanová-Tanvald"
+        },
+        {
+          "column": "G",
+          "label": "odběr K Dubu_482"
+        },
+        {
+          "column": "H",
+          "label": "Lachmanová-Tanvald-K Dubu_482"
+        },
+        {
+          "column": "I",
+          "label": "FS-6 Lachmanová"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "lachmanovamark@volny.cz"
+        },
+        {
+          "column": "R",
+          "label": "D57d / Centropol"
+        },
+        {
+          "column": "S",
+          "label": "Martin"
+        },
+        {
+          "column": "U",
+          "label": "2 odběry, má vlastní FS"
+        },
+        {
+          "column": "V",
+          "label": "K Dubu 482, 468 41 Tanvald"
+        },
+        {
+          "column": "W",
+          "label": "Tanvald"
+        }
+      ]
+    },
+    {
+      "row": 27,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401749442"
+        },
+        {
+          "column": "F",
+          "label": "Vladimíra Bejdáková"
+        },
+        {
+          "column": "G",
+          "label": "odběr V.Hamry_609"
+        },
+        {
+          "column": "H",
+          "label": "Vladimíra Bejdáková-V.Hamry_609"
+        },
+        {
+          "column": "I",
+          "label": "FS-2 Bejdys"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "drevob@seznam.cz"
+        },
+        {
+          "column": "O",
+          "label": "bejdys sestra"
+        },
+        {
+          "column": "S",
+          "label": "Jenda"
+        },
+        {
+          "column": "U",
+          "label": "vlastní 2 zdroje Bejdys"
+        },
+        {
+          "column": "V",
+          "label": "Velké Hamry 609, 468 45 Velké Hamry"
+        },
+        {
+          "column": "W",
+          "label": "Tanvald"
+        }
+      ]
+    },
+    {
+      "row": 28,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401313001"
+        },
+        {
+          "column": "F",
+          "label": "Stanislav Vaistauer"
+        },
+        {
+          "column": "G",
+          "label": "odběr Jindřichov_115"
+        },
+        {
+          "column": "H",
+          "label": "Stanislav Vaistauer-Jindřichov_115"
+        },
+        {
+          "column": "I",
+          "label": "FS-10 Standa"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "EDC"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "info@pilaservis.cz"
+        },
+        {
+          "column": "R",
+          "label": "D25d / ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "2 odběry, má vlastní FS"
+        },
+        {
+          "column": "V",
+          "label": "Jindřichov 115, 466 02 Lučany nad Nisou - Jindřichov"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 29,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401762090"
+        },
+        {
+          "column": "F",
+          "label": "Karin Dotisková"
+        },
+        {
+          "column": "G",
+          "label": "odběr Krásná_51"
+        },
+        {
+          "column": "H",
+          "label": "Karin Dotisková-Krásná_51"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "EDC"
+        },
+        {
+          "column": "N",
+          "label": "KarinUlrychova@seznam.cz"
+        },
+        {
+          "column": "O",
+          "label": "Marek Dotisk"
+        },
+        {
+          "column": "R",
+          "label": "ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Krásná 51, 468 21 Pěnčín - Krásná"
+        },
+        {
+          "column": "W",
+          "label": "Železný Brod"
+        }
+      ]
+    },
+    {
+      "row": 30,
+      "headers": [
+        {
+          "column": "B",
+          "label": "převod od Wojty k 1.4."
+        },
+        {
+          "column": "E",
+          "label": "859182400408314322"
+        },
+        {
+          "column": "F",
+          "label": "Petr Vojtěch"
+        },
+        {
+          "column": "G",
+          "label": "odběr Alšovice_245"
+        },
+        {
+          "column": "H",
+          "label": "Petr Vojtěch-Alšovice_245"
+        },
+        {
+          "column": "I",
+          "label": "FS-7 Wojta"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "p.vojtech@email.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Alšovice"
+        },
+        {
+          "column": "V",
+          "label": "Alšovice 245, 468 21 Pěnčín - Alšovice"
+        },
+        {
+          "column": "W",
+          "label": "Železný Brod"
+        }
+      ]
+    },
+    {
+      "row": 31,
+      "headers": [
+        {
+          "column": "B",
+          "label": "převod od Wojty k 1.4."
+        },
+        {
+          "column": "E",
+          "label": "859182400701191712"
+        },
+        {
+          "column": "F",
+          "label": "Petr Vojtěch"
+        },
+        {
+          "column": "G",
+          "label": "odběr Smrčí_46"
+        },
+        {
+          "column": "H",
+          "label": "Petr Vojtěch-Smrčí_46"
+        },
+        {
+          "column": "I",
+          "label": "FS-7 Wojta"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "ANO"
+        },
+        {
+          "column": "N",
+          "label": "p.vojtech@email.cz"
+        },
+        {
+          "column": "O",
+          "label": "Emílie Turociová"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Alšovice"
+        },
+        {
+          "column": "V",
+          "label": "Smrčí 46, 513 01 Záhoří - Smrčí"
+        },
+        {
+          "column": "W",
+          "label": "Semily"
+        }
+      ]
+    },
+    {
+      "row": 32,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400400035621"
+        },
+        {
+          "column": "F",
+          "label": "Darina Jelínková"
+        },
+        {
+          "column": "G",
+          "label": "odběr V Pastvinách_2"
+        },
+        {
+          "column": "H",
+          "label": "Darina Jelínková-V Pastvinách_2"
+        },
+        {
+          "column": "I",
+          "label": "FS-9 Srnec"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "EDC"
+        },
+        {
+          "column": "N",
+          "label": "prvnipomoc@seznam.cz"
+        },
+        {
+          "column": "O",
+          "label": "mamka Srnečka"
+        },
+        {
+          "column": "R",
+          "label": "ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Srnec"
+        },
+        {
+          "column": "V",
+          "label": "V Pastvinách 4868/2, 468 04 Jablonec nad Nisou - Proseč nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 33,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400408434037"
+        },
+        {
+          "column": "F",
+          "label": "Jiří Jelínek"
+        },
+        {
+          "column": "G",
+          "label": "odběr Jabloňová_306"
+        },
+        {
+          "column": "H",
+          "label": "Jiří Jelínek-Jabloňová_306"
+        },
+        {
+          "column": "I",
+          "label": "FS-9 Srnec"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "prvnipomoc@seznam.cz"
+        },
+        {
+          "column": "O",
+          "label": "vlastní spotřeba k FVE"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Srnec"
+        },
+        {
+          "column": "V",
+          "label": "Jabloňová 306, 463 12 Šimonovice - Minkovice"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 34,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400408075667"
+        },
+        {
+          "column": "F",
+          "label": "Jan Hanzl"
+        },
+        {
+          "column": "G",
+          "label": "odběr Pražského povstání_58"
+        },
+        {
+          "column": "H",
+          "label": "Jan Hanzl-Pražského povstání_58"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "hanzl.honza@gmail.com"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Pražského povstání 324/58, 466 04 Jablonec nad Nisou - Mšeno nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400408295843"
+        },
+        {
+          "column": "F",
+          "label": "Stanislav Vaistauer"
+        },
+        {
+          "column": "G",
+          "label": "odběr Vysoká_69"
+        },
+        {
+          "column": "H",
+          "label": "Stanislav Vaistauer-Vysoká_69"
+        },
+        {
+          "column": "I",
+          "label": "FS-10 Standa"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "info@pilaservis.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "2 odběry, má vlastní FS"
+        },
+        {
+          "column": "V",
+          "label": "Vysoká 5339/69, 466 02 Jablonec nad Nisou - Jablonecké Paseky"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 36,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400407495473"
+        },
+        {
+          "column": "F",
+          "label": "Jan Jelínek"
+        },
+        {
+          "column": "G",
+          "label": "odběr Lučany nad Nisou 775"
+        },
+        {
+          "column": "H",
+          "label": "Jan Jelínek-Lučany nad Nisou 775"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "N",
+          "label": "johnyjelinek@seznam.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Lučany nad Nisou 775, 468 71 Lučany nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 37,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400400204102"
+        },
+        {
+          "column": "F",
+          "label": "Jitka Brodská"
+        },
+        {
+          "column": "G",
+          "label": "odběr Březnická_574"
+        },
+        {
+          "column": "H",
+          "label": "Jitka Brodská-Březnická_574"
+        },
+        {
+          "column": "I",
+          "label": "FS-12 Jitka"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Jitule77-"
+        },
+        {
+          "column": "N",
+          "label": "judy.ford@volny.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Březnická a palackého"
+        },
+        {
+          "column": "V",
+          "label": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov"
+        },
+        {
+          "column": "W",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 38,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401418218"
+        },
+        {
+          "column": "F",
+          "label": "Tomáš Hofman"
+        },
+        {
+          "column": "G",
+          "label": "odběr Bedřichov_53"
+        },
+        {
+          "column": "H",
+          "label": "Tomáš Hofman-Bedřichov_53"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "hofino@seznam.cz"
+        },
+        {
+          "column": "S",
+          "label": "Jenda"
+        },
+        {
+          "column": "V",
+          "label": "Bedřichov 53, 468 12 Bedřichov"
+        }
+      ]
+    },
+    {
+      "row": 39,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400408872754"
+        },
+        {
+          "column": "F",
+          "label": "SteelForm"
+        },
+        {
+          "column": "G",
+          "label": "odběr Milířská_406"
+        },
+        {
+          "column": "H",
+          "label": "SteelForm-Milířská_406"
+        },
+        {
+          "column": "I",
+          "label": "FS-11 Steel"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "gabriela.kirchhofova@steelform.cz"
+        },
+        {
+          "column": "O",
+          "label": "vlastní spotřeba k FVE"
+        },
+        {
+          "column": "S",
+          "label": "Martin"
+        },
+        {
+          "column": "U",
+          "label": "2 odběry, má vlastní FS"
+        },
+        {
+          "column": "V",
+          "label": "Milířská 406, 463 12 Jeřmanice"
+        },
+        {
+          "column": "W",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 40,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400407782252"
+        },
+        {
+          "column": "F",
+          "label": "Zdeněk Mulač"
+        },
+        {
+          "column": "G",
+          "label": "odběr Zapadlá_1720"
+        },
+        {
+          "column": "H",
+          "label": "Zdeněk Mulač-Zapadlá_1720"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "zpilot@seznam.cz"
+        },
+        {
+          "column": "S",
+          "label": "Martin"
+        },
+        {
+          "column": "U",
+          "label": "vlastní odběr ze STEEL"
+        },
+        {
+          "column": "V",
+          "label": "Zapadlá 1720, 463 11 Liberec XXX-Vratislavice nad Nisou"
+        },
+        {
+          "column": "W",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 41,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401619509"
+        },
+        {
+          "column": "F",
+          "label": "Martin Kvapil"
+        },
+        {
+          "column": "G",
+          "label": "odběr Pulečný_88"
+        },
+        {
+          "column": "H",
+          "label": "Martin Kvapil-Pulečný_88"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "martin.kvapil1@gmail.com"
+        },
+        {
+          "column": "R",
+          "label": "D02d/ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní zdroj Palackého"
+        },
+        {
+          "column": "V",
+          "label": "Pulečný 88, 468 02 Pulečný"
+        }
+      ]
+    },
+    {
+      "row": 42,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401618885"
+        },
+        {
+          "column": "F",
+          "label": "Ivana Černá"
+        },
+        {
+          "column": "G",
+          "label": "odběr Pulečný_137"
+        },
+        {
+          "column": "H",
+          "label": "Ivana Černá-Pulečný_137"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "ivana.weishauptova@centrum.cz"
+        },
+        {
+          "column": "R",
+          "label": "D45D/ČEZ"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Pulečný 137, 468 02 Pulečný"
+        }
+      ]
+    },
+    {
+      "row": 43,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400401901765"
+        },
+        {
+          "column": "F",
+          "label": "Radim Musil"
+        },
+        {
+          "column": "G",
+          "label": "odběr Nad Školkou_4895"
+        },
+        {
+          "column": "H",
+          "label": "Radim Musil-Nad Školkou_4895"
+        },
+        {
+          "column": "I",
+          "label": "FS-13 Haďák"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "hadak1977@gmail.com"
+        },
+        {
+          "column": "R",
+          "label": "D02d/PRE"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlasní zdroj haďák domů"
+        },
+        {
+          "column": "V",
+          "label": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 44,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400402472950"
+        },
+        {
+          "column": "F",
+          "label": "JALIS"
+        },
+        {
+          "column": "G",
+          "label": "odběr Mlýnská"
+        },
+        {
+          "column": "H",
+          "label": "JALIS-Mlýnská"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "info@jalis.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "bez odběru,jen z Janova za 0"
+        },
+        {
+          "column": "V",
+          "label": "Mlýnská 896/8, 466 01 Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 45,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400610978060"
+        },
+        {
+          "column": "F",
+          "label": "Jiří Fiala"
+        },
+        {
+          "column": "G",
+          "label": "odběr Na Radouči 1503"
+        },
+        {
+          "column": "H",
+          "label": "Jiří Fiala-Na Radouči 1503"
+        },
+        {
+          "column": "I",
+          "label": "bez FS"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "jozcu@seznam.cz"
+        },
+        {
+          "column": "R",
+          "label": "D57d/PRE"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "V",
+          "label": "Na Radouči 1503, 293 01 Mladá Boleslav II"
+        }
+      ]
+    },
+    {
+      "row": 46,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400400730571"
+        },
+        {
+          "column": "F",
+          "label": "Radim Musil"
+        },
+        {
+          "column": "G",
+          "label": "odběr Růžová_15"
+        },
+        {
+          "column": "H",
+          "label": "Radim Musil-Růžová_15"
+        },
+        {
+          "column": "I",
+          "label": "FS-13 Haďák"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "N",
+          "label": "hadak1977@gmail.com"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní odběr haďák mamka"
+        },
+        {
+          "column": "V",
+          "label": "Růžová 1234/15, 466 01 Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 47,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400408264436"
+        },
+        {
+          "column": "F",
+          "label": "Lenka Křenovská"
+        },
+        {
+          "column": "G",
+          "label": "odběr Doubí_129"
+        },
+        {
+          "column": "H",
+          "label": "Lenka Křenovská-Doubí_129"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "N",
+          "label": "krepka@post.cz"
+        },
+        {
+          "column": "S",
+          "label": "Filip"
+        },
+        {
+          "column": "U",
+          "label": "vlastní odběr od Pajanta"
+        },
+        {
+          "column": "V",
+          "label": "Doubí 129, 463 45 Čtveřín - Doubí"
+        }
+      ]
+    },
+    {
+      "row": 52,
+      "headers": [
+        {
+          "column": "C",
+          "label": "Dodávka EANd - výroba"
+        },
+        {
+          "column": "H",
+          "label": "vzorec"
+        },
+        {
+          "column": "I",
+          "label": "seznam"
+        },
+        {
+          "column": "J",
+          "label": "seznam"
+        }
+      ]
+    },
+    {
+      "row": 53,
+      "headers": [
+        {
+          "column": "D",
+          "label": "v EDC od"
+        },
+        {
+          "column": "E",
+          "label": "EANd"
+        },
+        {
+          "column": "F",
+          "label": "Označení FVE"
+        },
+        {
+          "column": "G",
+          "label": "Člen-majitel"
+        },
+        {
+          "column": "H",
+          "label": "Zdroj"
+        },
+        {
+          "column": "I",
+          "label": "Faktur.sk"
+        },
+        {
+          "column": "J",
+          "label": "Aktual.sk"
+        },
+        {
+          "column": "K",
+          "label": "pass ECM"
+        },
+        {
+          "column": "L",
+          "label": "pass EDC"
+        },
+        {
+          "column": "M",
+          "label": "login email"
+        },
+        {
+          "column": "N",
+          "label": "Provize"
+        },
+        {
+          "column": "O",
+          "label": "VS"
+        },
+        {
+          "column": "P",
+          "label": "Sloupec1"
+        },
+        {
+          "column": "Q",
+          "label": "Adresa"
+        },
+        {
+          "column": "S",
+          "label": "ORP"
+        }
+      ]
+    },
+    {
+      "row": 54,
+      "headers": [
+        {
+          "column": "A",
+          "label": "F"
+        },
+        {
+          "column": "E",
+          "label": "859182400407773137"
+        },
+        {
+          "column": "F",
+          "label": "FVE Jbc,Palackého_29 (EANd 3137)"
+        },
+        {
+          "column": "G",
+          "label": "Filip Provazník"
+        },
+        {
+          "column": "H",
+          "label": "Jbc,Palackého_29 (EANd 3137)"
+        },
+        {
+          "column": "I",
+          "label": "FS-1 Fila"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "L",
+          "label": "Edc-cr2025"
+        },
+        {
+          "column": "M",
+          "label": "filip.provaznik@seznam.cz"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "3 vl.odběry Filip, Mamka, Verča"
+        },
+        {
+          "column": "Q",
+          "label": "Palackého 2345/29, 466 01 Jablonec nad Nisou"
+        },
+        {
+          "column": "S",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 55,
+      "headers": [
+        {
+          "column": "A",
+          "label": "F"
+        },
+        {
+          "column": "E",
+          "label": "859182400409087119"
+        },
+        {
+          "column": "F",
+          "label": "FVE Lbc, KeKarlovu_92 (EANd 7119)"
+        },
+        {
+          "column": "G",
+          "label": "Pavel Gřešula"
+        },
+        {
+          "column": "H",
+          "label": "Lbc, KeKarlovu_92 (EANd 7119)"
+        },
+        {
+          "column": "I",
+          "label": "FS-3 Pajant"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Edc2025_greko"
+        },
+        {
+          "column": "M",
+          "label": "filip.provaznik@gmail.com"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "vl.odběr Malá 460"
+        },
+        {
+          "column": "Q",
+          "label": "Ke Karlovu 92, 460 01 Liberec XXXIII-Machnín"
+        },
+        {
+          "column": "S",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 56,
+      "headers": [
+        {
+          "column": "A",
+          "label": "F"
+        },
+        {
+          "column": "E",
+          "label": "859182400409410382"
+        },
+        {
+          "column": "F",
+          "label": "FVE Janov_1132 (EANd 0382)"
+        },
+        {
+          "column": "G",
+          "label": "Filip Provazník"
+        },
+        {
+          "column": "H",
+          "label": "Janov_1132 (EANd 0382)"
+        },
+        {
+          "column": "I",
+          "label": "FS-4 DaFiNa"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "L",
+          "label": "Edc-cr2025"
+        },
+        {
+          "column": "M",
+          "label": "dafina.janov@gmail.com / filip.provaznik@seznam.cz"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "vl.odběr Fanda, Smeča, DaFiNa"
+        },
+        {
+          "column": "Q",
+          "label": "Janov nad Nisou ev. č. 1132, 468 11 Janov nad Nisou"
+        },
+        {
+          "column": "S",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 57,
+      "headers": [
+        {
+          "column": "A",
+          "label": "B"
+        },
+        {
+          "column": "E",
+          "label": "859182400409509710"
+        },
+        {
+          "column": "F",
+          "label": "FVE Antonínov (EANd 9710)"
+        },
+        {
+          "column": "G",
+          "label": "Jan Bejdák"
+        },
+        {
+          "column": "H",
+          "label": "Antonínov (EANd 9710)"
+        },
+        {
+          "column": "I",
+          "label": "FS-2 Bejdys"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Smrzovka11."
+        },
+        {
+          "column": "M",
+          "label": "drevob@seznam.cz"
+        },
+        {
+          "column": "N",
+          "label": "Jenda"
+        },
+        {
+          "column": "P",
+          "label": "2 vl.odběry V.Hamry"
+        },
+        {
+          "column": "Q",
+          "label": "Antonínov 10, 468 44 Josefův Důl - Antonínov"
+        },
+        {
+          "column": "S",
+          "label": "Tanvald"
+        }
+      ]
+    },
+    {
+      "row": 58,
+      "headers": [
+        {
+          "column": "A",
+          "label": "B"
+        },
+        {
+          "column": "E",
+          "label": "859182400409369109"
+        },
+        {
+          "column": "F",
+          "label": "FVE Rádlo_433 (EANd 9109)"
+        },
+        {
+          "column": "G",
+          "label": "Jan Bejdák"
+        },
+        {
+          "column": "H",
+          "label": "Rádlo_433 (EANd 9109)"
+        },
+        {
+          "column": "I",
+          "label": "FS-2 Bejdys"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "Smrzovka11."
+        },
+        {
+          "column": "M",
+          "label": "drevob@seznam.cz"
+        },
+        {
+          "column": "N",
+          "label": "Jenda"
+        },
+        {
+          "column": "P",
+          "label": "2 vl.odběry V.Hamry"
+        },
+        {
+          "column": "Q",
+          "label": "Rádlo 433, 468 03 Rádlo"
+        },
+        {
+          "column": "S",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 59,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400409109149"
+        },
+        {
+          "column": "F",
+          "label": "FVE Alšovice_245 (EANd 9149)"
+        },
+        {
+          "column": "G",
+          "label": "Petr Vojtěch"
+        },
+        {
+          "column": "H",
+          "label": "Alšovice_245 (EANd 9149)"
+        },
+        {
+          "column": "I",
+          "label": "FS-7 Wojta"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "L",
+          "label": "EDCWojta@001"
+        },
+        {
+          "column": "M",
+          "label": "p.vojtech@email.cz"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "2 vl.odběry Wojtta, Smrčí"
+        },
+        {
+          "column": "Q",
+          "label": "Alšovice 245, 468 21 Pěnčín - Alšovice"
+        },
+        {
+          "column": "S",
+          "label": "Železný Brod"
+        }
+      ]
+    },
+    {
+      "row": 60,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400409166289"
+        },
+        {
+          "column": "F",
+          "label": "FVE Lbc, Jabloňová_306 (EANd 6289)"
+        },
+        {
+          "column": "G",
+          "label": "Jiří Jelínek"
+        },
+        {
+          "column": "H",
+          "label": "Lbc, Jabloňová_306 (EANd 6289)"
+        },
+        {
+          "column": "I",
+          "label": "FS-9 Srnec"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "Marfy_2025"
+        },
+        {
+          "column": "L",
+          "label": "SilneHeslo258+"
+        },
+        {
+          "column": "M",
+          "label": "prvnipomoc@seznam.cz"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "2 vl.odběry Srnec, Darina"
+        },
+        {
+          "column": "Q",
+          "label": "Jabloňová 306, 463 12 Šimonovice - Minkovice"
+        },
+        {
+          "column": "S",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 61,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400408872747"
+        },
+        {
+          "column": "F",
+          "label": "FVE SteelForm Milířská_406 (EANd 2747)"
+        },
+        {
+          "column": "G",
+          "label": "Zdeněk Mulač"
+        },
+        {
+          "column": "H",
+          "label": "SteelForm Milířská_406 (EANd 2747)"
+        },
+        {
+          "column": "I",
+          "label": "FS-11 Steel"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "L",
+          "label": "Edc-cr2026"
+        },
+        {
+          "column": "M",
+          "label": "gabriela.kirchhofova@steelform.cz"
+        },
+        {
+          "column": "N",
+          "label": "Martin"
+        },
+        {
+          "column": "P",
+          "label": "vl.odběr Milířská a Zapadlá"
+        },
+        {
+          "column": "Q",
+          "label": "Milířská 406, 463 12 Jeřmanice"
+        },
+        {
+          "column": "S",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 62,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400409417916"
+        },
+        {
+          "column": "F",
+          "label": "FVE Březnická_574 (EANd 7916)"
+        },
+        {
+          "column": "G",
+          "label": "Jitka Brodská"
+        },
+        {
+          "column": "H",
+          "label": "Březnická_574 (EANd 7916)"
+        },
+        {
+          "column": "I",
+          "label": "FS-12 Jitka"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "Jitule77-"
+        },
+        {
+          "column": "L",
+          "label": "Edc-cr2026"
+        },
+        {
+          "column": "M",
+          "label": "judy.ford@volny.cz"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "vl.odběr Březnická"
+        },
+        {
+          "column": "Q",
+          "label": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov"
+        },
+        {
+          "column": "S",
+          "label": "Liberec"
+        }
+      ]
+    },
+    {
+      "row": 63,
+      "headers": [
+        {
+          "column": "E",
+          "label": "859182400409088024"
+        },
+        {
+          "column": "F",
+          "label": "FVE Nad Školkou_4895 (EANd 8024)"
+        },
+        {
+          "column": "G",
+          "label": "Radim Musil"
+        },
+        {
+          "column": "H",
+          "label": "Nad Školkou_4895 (EANd 8024)"
+        },
+        {
+          "column": "I",
+          "label": "FS-13 Haďák"
+        },
+        {
+          "column": "J",
+          "label": "EnerkomJBC-01"
+        },
+        {
+          "column": "K",
+          "label": "Marfy_2026"
+        },
+        {
+          "column": "L",
+          "label": "Edc-cr2026"
+        },
+        {
+          "column": "M",
+          "label": "hadak1977@gmail.com"
+        },
+        {
+          "column": "N",
+          "label": "Filip"
+        },
+        {
+          "column": "P",
+          "label": "vl.odběr Nad Školkou"
+        },
+        {
+          "column": "Q",
+          "label": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou"
+        },
+        {
+          "column": "S",
+          "label": "Jablonec nad Nisou"
+        }
+      ]
+    },
+    {
+      "row": 103,
+      "headers": [
+        {
+          "column": "D",
+          "label": "EANo"
+        },
+        {
+          "column": "E",
+          "label": "Člen - jméno"
+        },
+        {
+          "column": "F",
+          "label": "Místo odběru"
+        },
+        {
+          "column": "G",
+          "label": "Výběr NICK (jméno + místo odběru)"
+        },
+        {
+          "column": "H",
+          "label": "Fakturační skupina"
+        },
+        {
+          "column": "I",
+          "label": "akt.skupina"
+        }
+      ]
+    },
+    {
+      "row": 104,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400402472660"
+        },
+        {
+          "column": "E",
+          "label": "Karel Kominík"
+        },
+        {
+          "column": "F",
+          "label": "odběr Palackého_27"
+        },
+        {
+          "column": "G",
+          "label": "Karel Kominík-Palackého_27"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 105,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400402025958"
+        },
+        {
+          "column": "E",
+          "label": "Veronika Bláhová"
+        },
+        {
+          "column": "F",
+          "label": "odběr Palackého_31"
+        },
+        {
+          "column": "G",
+          "label": "Veronika Bláhová-Palackého_31"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 106,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400401769136"
+        },
+        {
+          "column": "E",
+          "label": "Tomáš Wierczek"
+        },
+        {
+          "column": "F",
+          "label": "odběr Maršovice_133"
+        },
+        {
+          "column": "G",
+          "label": "Tomáš Wierczek-Maršovice_133"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 107,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400403067063"
+        },
+        {
+          "column": "E",
+          "label": "Jan Hojda"
+        },
+        {
+          "column": "F",
+          "label": "odběr Družby_83"
+        },
+        {
+          "column": "G",
+          "label": "Jan Hojda-Družby_83"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 108,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400401762090"
+        },
+        {
+          "column": "E",
+          "label": "Karin Dotisková"
+        },
+        {
+          "column": "F",
+          "label": "odběr Krásná_51"
+        },
+        {
+          "column": "G",
+          "label": "Karin Dotisková-Krásná_51"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 109,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400408075667"
+        },
+        {
+          "column": "E",
+          "label": "Jan Hanzl"
+        },
+        {
+          "column": "F",
+          "label": "odběr Pražského povstání_58"
+        },
+        {
+          "column": "G",
+          "label": "Jan Hanzl-Pražského povstání_58"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 110,
+      "headers": [
+        {
+          "column": "D",
+          "label": "859182400407495473"
+        },
+        {
+          "column": "E",
+          "label": "Jan Jelínek"
+        },
+        {
+          "column": "F",
+          "label": "odběr Lučany nad Nisou 775"
+        },
+        {
+          "column": "G",
+          "label": "Jan Jelínek-Lučany nad Nisou 775"
+        },
+        {
+          "column": "H",
+          "label": "bez FS"
+        },
+        {
+          "column": "I",
+          "label": "EnerkomJBC-01"
+        }
+      ]
+    },
+    {
+      "row": 114,
+      "headers": [
+        {
+          "column": "C",
+          "label": "Cenová povaha odběru 1Q/2026"
+        }
+      ]
+    },
+    {
+      "row": 115,
+      "headers": [
+        {
+          "column": "E",
+          "label": "EANo"
+        },
+        {
+          "column": "F",
+          "label": "EANd"
+        },
+        {
+          "column": "H",
+          "label": "Popis rozdělení"
+        },
+        {
+          "column": "M",
+          "label": "Marže EnerkomJBC"
+        }
+      ]
+    },
+    {
+      "row": 117,
+      "headers": [
+        {
+          "column": "D",
+          "label": "I"
+        },
+        {
+          "column": "H",
+          "label": "vlastní spotřeba I - do 30% alokace"
+        }
+      ]
+    },
+    {
+      "row": 118,
+      "headers": [
+        {
+          "column": "D",
+          "label": "II"
+        },
+        {
+          "column": "H",
+          "label": "vl. spotřeba II - od 30% do 60% alokace - pouze ECM"
+        }
+      ]
+    },
+    {
+      "row": 119,
+      "headers": [
+        {
+          "column": "D",
+          "label": "III"
+        },
+        {
+          "column": "H",
+          "label": "vl. spotřeba III - nad 60% EnerkomJbc 0,5Kč+ ECM Marfy 0,5Kč"
+        }
+      ]
+    },
+    {
+      "row": 120,
+      "headers": [
+        {
+          "column": "D",
+          "label": "IV"
+        },
+        {
+          "column": "H",
+          "label": "EnerkomJbc 0,5Kč+ ECM Marfy 0,5Kč + Výroba 50%  0,4Kč"
+        }
+      ]
+    },
+    {
+      "row": 121,
+      "headers": [
+        {
+          "column": "D",
+          "label": "V"
+        },
+        {
+          "column": "H",
+          "label": "EnerkomJbc 0,5Kč+ ECM Marfy 0,5Kč + Výroba 0,8Kč"
+        }
+      ]
+    },
+    {
+      "row": 122,
+      "headers": [
+        {
+          "column": "D",
+          "label": "VI"
+        },
+        {
+          "column": "H",
+          "label": "*LEX martina Enerk. 0,5Kč+ ECM Marfy 0,45 Kč + Výroba 0,85Kč"
+        }
+      ]
+    },
+    {
+      "row": 123,
+      "headers": [
+        {
+          "column": "M",
+          "label": "*LEX_PPAS - jedná se o zdroje s výkupem r.2026 od PPAS za 850Kč/mWh"
+        }
+      ]
+    }
+  ]
+}
