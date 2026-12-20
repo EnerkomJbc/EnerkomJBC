@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet" />
   <title>ENERKOM Jablonecko – Energie, která roste s námi</title>
   <style>
-    .story-region-word { display: inline-block; transition: opacity 220ms ease; }
+    .story-region-word { display: inline-block; width: 5.8em; text-align: left; vertical-align: baseline; transition: opacity 1s ease-in-out; }
     .story-region-word.is-changing { opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .story-region-word { transition: none; } }
   </style>
@@ -573,18 +573,21 @@
     // Animace tak vždy startuje už se stejnými hodnotami, jaké zobrazuje INDEX.
     nactiAktualniStatistiky().then(() => startAnimation(400));
 
-    // V úvodním mottu se čistě vizuálně střídají názvy regionů každou sekundu.
+    // Jablonecku 2 s, prolínání 1 s, Liberecku 1 s, prolínání 1 s.
     const storyRegionWord = document.getElementById("story-region-word");
     if (storyRegionWord) {
-      let showJablonecko = true;
-      setInterval(() => {
-        storyRegionWord.classList.add("is-changing");
+      const fadeMs = 1000;
+      function showNextStoryRegion(word, visibleMs, nextWord, nextVisibleMs) {
         setTimeout(() => {
-          showJablonecko = !showJablonecko;
-          storyRegionWord.textContent = showJablonecko ? "Jablonecku" : "Liberecku";
-          storyRegionWord.classList.remove("is-changing");
-        }, 220);
-      }, 1000);
+          storyRegionWord.classList.add("is-changing");
+          setTimeout(() => {
+            storyRegionWord.textContent = nextWord;
+            storyRegionWord.classList.remove("is-changing");
+            showNextStoryRegion(nextWord, nextVisibleMs, word, visibleMs);
+          }, fadeMs);
+        }, visibleMs);
+      }
+      showNextStoryRegion("Jablonecku", 2000, "Liberecku", 1000);
     }
 
     // 6. Ovládání 2 ikonek v pravém horním rohu
