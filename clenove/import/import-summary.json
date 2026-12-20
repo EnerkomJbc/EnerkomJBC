@@ -1,0 +1,14 @@
+{
+  "source": "GPT-data/seznam.cz.xlsx",
+  "members": 43,
+  "energySites": 44,
+  "meteringPoints": 0,
+  "eans": 46,
+  "relationships": 138,
+  "importedRows": 46,
+  "excludedCredentialColumns": [
+    "G:I on row 3",
+    "L:M on row 11+"
+  ],
+  "status": "imported"
+}

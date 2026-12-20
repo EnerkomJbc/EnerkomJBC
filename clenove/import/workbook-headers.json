@@ -35,6 +35,31 @@
           ]
         },
         {
+          "row": 10,
+          "headers": [
+            {
+              "column": "C",
+              "label": "Odběr EANo - spotřeby"
+            },
+            {
+              "column": "H",
+              "label": "vzorec"
+            },
+            {
+              "column": "I",
+              "label": "seznam"
+            },
+            {
+              "column": "J",
+              "label": "seznam"
+            },
+            {
+              "column": "K",
+              "label": "poslední známá"
+            }
+          ]
+        },
+        {
           "row": 11,
           "headers": [
             {

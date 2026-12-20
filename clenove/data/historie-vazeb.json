@@ -1,0 +1,1382 @@
+[
+  {
+    "id": "rel-cf2dbaef3d5f",
+    "fromEntity": "member-ceb306251f25",
+    "toEntity": "site-ad865d889dec",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-a3a901c34adf",
+    "fromEntity": "member-ceb306251f25",
+    "toEntity": "ean-859182400402025958",
+    "role": "člen – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-8bd473c32019",
+    "fromEntity": "site-ad865d889dec",
+    "toEntity": "ean-859182400402025958",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-b988983ebd45",
+    "fromEntity": "member-01e080a766dc",
+    "toEntity": "site-87ba6a17c4ae",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-632d6b19cb1d",
+    "fromEntity": "member-01e080a766dc",
+    "toEntity": "ean-859182400402360967",
+    "role": "člen – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-c9e0476a118b",
+    "fromEntity": "site-87ba6a17c4ae",
+    "toEntity": "ean-859182400402360967",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-806dfdea0f34",
+    "fromEntity": "member-361e60494232",
+    "toEntity": "site-8d089972d478",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-d48f08b31b26",
+    "fromEntity": "member-361e60494232",
+    "toEntity": "ean-859182400407747534",
+    "role": "člen – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-614a20e99022",
+    "fromEntity": "site-8d089972d478",
+    "toEntity": "ean-859182400407747534",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-4a24e13afa7c",
+    "fromEntity": "member-7248cdba8f24",
+    "toEntity": "site-7281b84128be",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-433bda8f8599",
+    "fromEntity": "member-7248cdba8f24",
+    "toEntity": "ean-859182400402472967",
+    "role": "člen – EAN",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-98563f3dc029",
+    "fromEntity": "site-7281b84128be",
+    "toEntity": "ean-859182400402472967",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-29a4496dc5c3",
+    "fromEntity": "member-3232cb690daa",
+    "toEntity": "site-882e621f215d",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-11-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-d31e9a071559",
+    "fromEntity": "member-3232cb690daa",
+    "toEntity": "ean-859182400403274478",
+    "role": "člen – EAN",
+    "validFrom": "2025-11-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bfd90cd861cf",
+    "fromEntity": "site-882e621f215d",
+    "toEntity": "ean-859182400403274478",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-11-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-7be6950d6ca4",
+    "fromEntity": "member-9eb7c51204a0",
+    "toEntity": "site-212bb5e6b063",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-cdd9d93be192",
+    "fromEntity": "member-9eb7c51204a0",
+    "toEntity": "ean-859182400402472660",
+    "role": "člen – EAN",
+    "validFrom": "2025-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e1529407553f",
+    "fromEntity": "site-212bb5e6b063",
+    "toEntity": "ean-859182400402472660",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-7be512f235eb",
+    "fromEntity": "member-546de9acf1ef",
+    "toEntity": "site-0d346a96eb5b",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e5605c5f3aa8",
+    "fromEntity": "member-546de9acf1ef",
+    "toEntity": "ean-859182400402144550",
+    "role": "člen – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-22c6f3224de4",
+    "fromEntity": "site-0d346a96eb5b",
+    "toEntity": "ean-859182400402144550",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e29a65fc5b8f",
+    "fromEntity": "member-ece0901f35f5",
+    "toEntity": "site-c67174a9f7fc",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-b65074cd2abc",
+    "fromEntity": "member-ece0901f35f5",
+    "toEntity": "ean-859182400304423630",
+    "role": "člen – EAN",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-4dda072a0f49",
+    "fromEntity": "site-c67174a9f7fc",
+    "toEntity": "ean-859182400304423630",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-b68158df2087",
+    "fromEntity": "member-248f504135ae",
+    "toEntity": "site-ab95a164b0c8",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-b83c6f994960",
+    "fromEntity": "member-248f504135ae",
+    "toEntity": "ean-859182400400721692",
+    "role": "člen – EAN",
+    "validFrom": "2025-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-ef6c53878b7e",
+    "fromEntity": "site-ab95a164b0c8",
+    "toEntity": "ean-859182400400721692",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-4511ad2243b4",
+    "fromEntity": "member-bd7efe631a3f",
+    "toEntity": "site-a78937ddd163",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e27e3915efed",
+    "fromEntity": "member-bd7efe631a3f",
+    "toEntity": "ean-859182400401769136",
+    "role": "člen – EAN",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-a918f461aa88",
+    "fromEntity": "site-a78937ddd163",
+    "toEntity": "ean-859182400401769136",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0e8e82bd40c1",
+    "fromEntity": "member-36b3f6349abb",
+    "toEntity": "site-3bef78d28b13",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-5038ad4ba5d4",
+    "fromEntity": "member-36b3f6349abb",
+    "toEntity": "ean-859182400403067063",
+    "role": "člen – EAN",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-077b7b0fbdf7",
+    "fromEntity": "site-3bef78d28b13",
+    "toEntity": "ean-859182400403067063",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e56390436c78",
+    "fromEntity": "member-edf28eaef361",
+    "toEntity": "site-cdf7964416e9",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-08c78ad7fa97",
+    "fromEntity": "member-edf28eaef361",
+    "toEntity": "ean-859182400401748117",
+    "role": "člen – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-001cb47495af",
+    "fromEntity": "site-cdf7964416e9",
+    "toEntity": "ean-859182400401748117",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9212613496a7",
+    "fromEntity": "member-741345340720",
+    "toEntity": "site-41a928623dca",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-baa00a6f40cb",
+    "fromEntity": "member-741345340720",
+    "toEntity": "ean-859182400407995423",
+    "role": "člen – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-345d45019329",
+    "fromEntity": "site-41a928623dca",
+    "toEntity": "ean-859182400407995423",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9cefc9a9f92f",
+    "fromEntity": "member-9817bd953ab2",
+    "toEntity": "site-812531805a0c",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-fdc04f127c5a",
+    "fromEntity": "member-9817bd953ab2",
+    "toEntity": "ean-859182400401761437",
+    "role": "člen – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-99dccb26c238",
+    "fromEntity": "site-812531805a0c",
+    "toEntity": "ean-859182400401761437",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-19d61683025a",
+    "fromEntity": "member-bdb132a50d9a",
+    "toEntity": "site-c925835b2261",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-5875bdd87d6b",
+    "fromEntity": "member-bdb132a50d9a",
+    "toEntity": "ean-859182400401581226",
+    "role": "člen – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-32efea714f58",
+    "fromEntity": "site-c925835b2261",
+    "toEntity": "ean-859182400401581226",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-c2875e637362",
+    "fromEntity": "member-f2a2b8b90bf5",
+    "toEntity": "site-9902c797fcb1",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-682901003a0d",
+    "fromEntity": "member-f2a2b8b90bf5",
+    "toEntity": "ean-859182400401749442",
+    "role": "člen – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-93da73cfd019",
+    "fromEntity": "site-9902c797fcb1",
+    "toEntity": "ean-859182400401749442",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-ecf8fc97ac38",
+    "fromEntity": "member-1cda3da77777",
+    "toEntity": "site-d517fb68d11a",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-da4491373f1b",
+    "fromEntity": "member-1cda3da77777",
+    "toEntity": "ean-859182400401313001",
+    "role": "člen – EAN",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bc338a821c62",
+    "fromEntity": "site-d517fb68d11a",
+    "toEntity": "ean-859182400401313001",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-ae829936b9c9",
+    "fromEntity": "member-1b8aba83695c",
+    "toEntity": "site-a520ffa454cb",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-3a91df794abf",
+    "fromEntity": "member-1b8aba83695c",
+    "toEntity": "ean-859182400401762090",
+    "role": "člen – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-71e13d30ea8c",
+    "fromEntity": "site-a520ffa454cb",
+    "toEntity": "ean-859182400401762090",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6fd79a56fd7d",
+    "fromEntity": "member-45a5f481e209",
+    "toEntity": "site-25a125d3b16e",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-d6d6efcda526",
+    "fromEntity": "member-45a5f481e209",
+    "toEntity": "ean-859182400408314322",
+    "role": "člen – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-7dbeb39483ce",
+    "fromEntity": "site-25a125d3b16e",
+    "toEntity": "ean-859182400408314322",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-b795019321d0",
+    "fromEntity": "member-45a5f481e209",
+    "toEntity": "site-e9c16266579c",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bb1e44f42dfd",
+    "fromEntity": "member-45a5f481e209",
+    "toEntity": "ean-859182400701191712",
+    "role": "člen – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e4e2eaff130d",
+    "fromEntity": "site-e9c16266579c",
+    "toEntity": "ean-859182400701191712",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-200e1c177dd2",
+    "fromEntity": "member-f6b091635ed8",
+    "toEntity": "site-1644d289095c",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-8923dbf093d9",
+    "fromEntity": "member-f6b091635ed8",
+    "toEntity": "ean-859182400400035621",
+    "role": "člen – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e706a05a80b8",
+    "fromEntity": "site-1644d289095c",
+    "toEntity": "ean-859182400400035621",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bcf94b46fe62",
+    "fromEntity": "member-a718866f611f",
+    "toEntity": "site-93a792479730",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6a1658e72c88",
+    "fromEntity": "member-a718866f611f",
+    "toEntity": "ean-859182400408434037",
+    "role": "člen – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9f900c3b8819",
+    "fromEntity": "site-93a792479730",
+    "toEntity": "ean-859182400408434037",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-335df177f0f1",
+    "fromEntity": "member-6d22ab705adb",
+    "toEntity": "site-70aaa2f83e9b",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e5a1e69b21f0",
+    "fromEntity": "member-6d22ab705adb",
+    "toEntity": "ean-859182400408075667",
+    "role": "člen – EAN",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6d2d88ebd8f0",
+    "fromEntity": "site-70aaa2f83e9b",
+    "toEntity": "ean-859182400408075667",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0e5241c7d391",
+    "fromEntity": "member-1cda3da77777",
+    "toEntity": "site-0bd4bebb46b6",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-4df229998498",
+    "fromEntity": "member-1cda3da77777",
+    "toEntity": "ean-859182400408295843",
+    "role": "člen – EAN",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-796dc172d697",
+    "fromEntity": "site-0bd4bebb46b6",
+    "toEntity": "ean-859182400408295843",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-c8559354f96d",
+    "fromEntity": "member-ab93986014db",
+    "toEntity": "site-b192f091bd7f",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6b5fc3c168c5",
+    "fromEntity": "member-ab93986014db",
+    "toEntity": "ean-859182400407495473",
+    "role": "člen – EAN",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-3428a8e984a7",
+    "fromEntity": "site-b192f091bd7f",
+    "toEntity": "ean-859182400407495473",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-34e910ee4a98",
+    "fromEntity": "member-c8282dd04d76",
+    "toEntity": "site-d996cd8ee950",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-909fb59f3107",
+    "fromEntity": "member-c8282dd04d76",
+    "toEntity": "ean-859182400400204102",
+    "role": "člen – EAN",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-018cf3d5cf79",
+    "fromEntity": "site-d996cd8ee950",
+    "toEntity": "ean-859182400400204102",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-4640fa2769fd",
+    "fromEntity": "member-3ae9eb291bd3",
+    "toEntity": "site-5a81effd7779",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-3bce08a5606b",
+    "fromEntity": "member-3ae9eb291bd3",
+    "toEntity": "ean-859182400401418218",
+    "role": "člen – EAN",
+    "validFrom": "2026-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bc7145ce2fa8",
+    "fromEntity": "site-5a81effd7779",
+    "toEntity": "ean-859182400401418218",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-07-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6fcd9290db47",
+    "fromEntity": "member-69c79db65161",
+    "toEntity": "site-72d492f78aeb",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-005cba95e9e6",
+    "fromEntity": "member-69c79db65161",
+    "toEntity": "ean-859182400408872754",
+    "role": "člen – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bd28c2271af7",
+    "fromEntity": "site-72d492f78aeb",
+    "toEntity": "ean-859182400408872754",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-60b15797c7da",
+    "fromEntity": "member-55024f2abd98",
+    "toEntity": "site-7619c0f23cc1",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9198cf61f4dd",
+    "fromEntity": "member-55024f2abd98",
+    "toEntity": "ean-859182400407782252",
+    "role": "člen – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-58dffdd40143",
+    "fromEntity": "site-7619c0f23cc1",
+    "toEntity": "ean-859182400407782252",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-abb77a20fbc0",
+    "fromEntity": "member-3682a7cceca0",
+    "toEntity": "site-53f342be9973",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-3a7ba63ee9d6",
+    "fromEntity": "member-3682a7cceca0",
+    "toEntity": "ean-859182400401619509",
+    "role": "člen – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-11c13e7b71c2",
+    "fromEntity": "site-53f342be9973",
+    "toEntity": "ean-859182400401619509",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-753d471a398b",
+    "fromEntity": "member-f31a423ebfa9",
+    "toEntity": "site-2dc0653ac1a0",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-baa22641e10b",
+    "fromEntity": "member-f31a423ebfa9",
+    "toEntity": "ean-859182400401618885",
+    "role": "člen – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9b38dd8693ab",
+    "fromEntity": "site-2dc0653ac1a0",
+    "toEntity": "ean-859182400401618885",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-fd1dc9073c03",
+    "fromEntity": "member-9735397f48cf",
+    "toEntity": "site-cdcba0036f84",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e5eb71532824",
+    "fromEntity": "member-9735397f48cf",
+    "toEntity": "ean-859182400401901765",
+    "role": "člen – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-f5912bd4988c",
+    "fromEntity": "site-cdcba0036f84",
+    "toEntity": "ean-859182400401901765",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-59dadf7a33d4",
+    "fromEntity": "member-183d14a4f29b",
+    "toEntity": "site-bc2f47994883",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-d019f73182c9",
+    "fromEntity": "member-183d14a4f29b",
+    "toEntity": "ean-859182400402472950",
+    "role": "člen – EAN",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-d1dedaeb31cc",
+    "fromEntity": "site-bc2f47994883",
+    "toEntity": "ean-859182400402472950",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-2fb79d20ee16",
+    "fromEntity": "member-d721e785e421",
+    "toEntity": "site-245205d607f8",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-af25a463570a",
+    "fromEntity": "member-d721e785e421",
+    "toEntity": "ean-859182400610978060",
+    "role": "člen – EAN",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e70689ac5fd1",
+    "fromEntity": "site-245205d607f8",
+    "toEntity": "ean-859182400610978060",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-a73310542da3",
+    "fromEntity": "member-9735397f48cf",
+    "toEntity": "site-38840446edf2",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-11-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-2b540e9e7b7d",
+    "fromEntity": "member-9735397f48cf",
+    "toEntity": "ean-859182400400730571",
+    "role": "člen – EAN",
+    "validFrom": "2026-11-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-db60c8c250a0",
+    "fromEntity": "site-38840446edf2",
+    "toEntity": "ean-859182400400730571",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-11-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-43b1641990ca",
+    "fromEntity": "member-555a9be0eac0",
+    "toEntity": "site-99c845bfafb4",
+    "role": "člen – energetické místo",
+    "validFrom": "2027-01-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-f66d94b2c7cb",
+    "fromEntity": "member-555a9be0eac0",
+    "toEntity": "ean-859182400408264436",
+    "role": "člen – EAN",
+    "validFrom": "2027-01-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-c5a4544a672c",
+    "fromEntity": "site-99c845bfafb4",
+    "toEntity": "ean-859182400408264436",
+    "role": "energetické místo – EAN",
+    "validFrom": "2027-01-01",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-791018b33a61",
+    "fromEntity": "member-19f7aa1f7df1",
+    "toEntity": "site-8a7872b2b485",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-952445b72801",
+    "fromEntity": "member-19f7aa1f7df1",
+    "toEntity": "ean-859182400407773137",
+    "role": "člen – EAN",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-7e9948f0b9c2",
+    "fromEntity": "site-8a7872b2b485",
+    "toEntity": "ean-859182400407773137",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0fb052b5b143",
+    "fromEntity": "member-a1cde4fe547a",
+    "toEntity": "site-5ef03c545de1",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-08-05",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-f1cead89c09a",
+    "fromEntity": "member-a1cde4fe547a",
+    "toEntity": "ean-859182400409087119",
+    "role": "člen – EAN",
+    "validFrom": "2025-08-05",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0edf1ad1b1c3",
+    "fromEntity": "site-5ef03c545de1",
+    "toEntity": "ean-859182400409087119",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-08-05",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9d3784b7c425",
+    "fromEntity": "member-0ccb98ceb943",
+    "toEntity": "site-8a7872b2b485",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e32a53c5eac7",
+    "fromEntity": "member-0ccb98ceb943",
+    "toEntity": "ean-859182400409410382",
+    "role": "člen – EAN",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-67566857e421",
+    "fromEntity": "site-8a7872b2b485",
+    "toEntity": "ean-859182400409410382",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-a7c7512aef16",
+    "fromEntity": "member-a4ad494c4d5d",
+    "toEntity": "site-7a685a1470f2",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-01-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e86be3ddcc2a",
+    "fromEntity": "member-a4ad494c4d5d",
+    "toEntity": "ean-859182400409509710",
+    "role": "člen – EAN",
+    "validFrom": "2025-01-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-455325ed7923",
+    "fromEntity": "site-7a685a1470f2",
+    "toEntity": "ean-859182400409509710",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-01-07",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-547da7a0adcc",
+    "fromEntity": "member-0b2d668e49c1",
+    "toEntity": "site-7a685a1470f2",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-01-08",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-20a0aacf8eba",
+    "fromEntity": "member-0b2d668e49c1",
+    "toEntity": "ean-859182400409369109",
+    "role": "člen – EAN",
+    "validFrom": "2025-01-08",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-baf81598ea8f",
+    "fromEntity": "site-7a685a1470f2",
+    "toEntity": "ean-859182400409369109",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-01-08",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9167e2bd605b",
+    "fromEntity": "member-a1455b710996",
+    "toEntity": "site-63b38484e5eb",
+    "role": "člen – energetické místo",
+    "validFrom": "2025-01-30",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-f29f304cb0ce",
+    "fromEntity": "member-a1455b710996",
+    "toEntity": "ean-859182400409109149",
+    "role": "člen – EAN",
+    "validFrom": "2025-01-30",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-7b4c0cbfbcf2",
+    "fromEntity": "site-63b38484e5eb",
+    "toEntity": "ean-859182400409109149",
+    "role": "energetické místo – EAN",
+    "validFrom": "2025-01-30",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6049b19f2d35",
+    "fromEntity": "member-96baadf2b615",
+    "toEntity": "site-61b2ee4a3aa3",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-03-24",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-6c688ce01456",
+    "fromEntity": "member-96baadf2b615",
+    "toEntity": "ean-859182400409166289",
+    "role": "člen – EAN",
+    "validFrom": "2026-03-24",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-e27463bcee0b",
+    "fromEntity": "site-61b2ee4a3aa3",
+    "toEntity": "ean-859182400409166289",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-03-24",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-c9c2f4522450",
+    "fromEntity": "member-673b865708d4",
+    "toEntity": "site-cadf08c0c470",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-06-19",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-bc66422a9328",
+    "fromEntity": "member-673b865708d4",
+    "toEntity": "ean-859182400408872747",
+    "role": "člen – EAN",
+    "validFrom": "2026-06-19",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-9d65d5cf4274",
+    "fromEntity": "site-cadf08c0c470",
+    "toEntity": "ean-859182400408872747",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-06-19",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0cbc770db91f",
+    "fromEntity": "member-b6167f5db259",
+    "toEntity": "site-cf8926189b37",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-07-03",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-22864193740a",
+    "fromEntity": "member-b6167f5db259",
+    "toEntity": "ean-859182400409417916",
+    "role": "člen – EAN",
+    "validFrom": "2026-07-03",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0620871550fe",
+    "fromEntity": "site-cf8926189b37",
+    "toEntity": "ean-859182400409417916",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-07-03",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-1675d3bd5658",
+    "fromEntity": "member-787e98ecb85e",
+    "toEntity": "site-9502da2bbeba",
+    "role": "člen – energetické místo",
+    "validFrom": "2026-07-16",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-0aad8b1c0038",
+    "fromEntity": "member-787e98ecb85e",
+    "toEntity": "ean-859182400409088024",
+    "role": "člen – EAN",
+    "validFrom": "2026-07-16",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  },
+  {
+    "id": "rel-8837e0626425",
+    "fromEntity": "site-9502da2bbeba",
+    "toEntity": "ean-859182400409088024",
+    "role": "energetické místo – EAN",
+    "validFrom": "2026-07-16",
+    "validTo": null,
+    "recordedAt": "2026-12-20T01:16:57Z",
+    "source": "Excel"
+  }
+]

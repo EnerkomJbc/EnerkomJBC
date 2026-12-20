@@ -1,0 +1,1120 @@
+[
+  {
+    "id": "member-ceb306251f25",
+    "kind": "osoba",
+    "name": "Veronika Bláhová",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "ver.blahu@post.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 12
+    }
+  },
+  {
+    "id": "member-01e080a766dc",
+    "kind": "osoba",
+    "name": "DaFiNa",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "dafina.janov@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 13
+    }
+  },
+  {
+    "id": "member-361e60494232",
+    "kind": "osoba",
+    "name": "Filip Provazník 2025",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "filip.provaznik@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 14
+    }
+  },
+  {
+    "id": "member-7248cdba8f24",
+    "kind": "osoba",
+    "name": "František Přichystal",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "mlynska8@volny.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 15
+    }
+  },
+  {
+    "id": "member-3232cb690daa",
+    "kind": "osoba",
+    "name": "Jaroslav Gřešula",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "p.gresula-greko@seznam.cz / alkoholikchevy@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 16
+    }
+  },
+  {
+    "id": "member-9eb7c51204a0",
+    "kind": "osoba",
+    "name": "Karel Kominík",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "kominik.karel@email.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 17
+    }
+  },
+  {
+    "id": "member-546de9acf1ef",
+    "kind": "osoba",
+    "name": "Ludmila Provazníková",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "provaznikova.ludmila@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 18
+    }
+  },
+  {
+    "id": "member-ece0901f35f5",
+    "kind": "osoba",
+    "name": "Petr Smrček",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "psmrczech@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 19
+    }
+  },
+  {
+    "id": "member-248f504135ae",
+    "kind": "osoba",
+    "name": "Veronika Schierova",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "veronika.schierova@alutex.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 20
+    }
+  },
+  {
+    "id": "member-bd7efe631a3f",
+    "kind": "osoba",
+    "name": "Tomáš Wierczek",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "tomas.wz@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 21
+    }
+  },
+  {
+    "id": "member-36b3f6349abb",
+    "kind": "osoba",
+    "name": "Jan Hojda",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "jan.hojda@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 22
+    }
+  },
+  {
+    "id": "member-edf28eaef361",
+    "kind": "osoba",
+    "name": "Růžena Kozlovska",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "drevob@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 23
+    }
+  },
+  {
+    "id": "member-741345340720",
+    "kind": "osoba",
+    "name": "Greko-Vratislavice",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "info@greko-elektro.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 24
+    }
+  },
+  {
+    "id": "member-9817bd953ab2",
+    "kind": "osoba",
+    "name": "Lachmanová-Smržovka",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "lachmanovamark@volny.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 25
+    }
+  },
+  {
+    "id": "member-bdb132a50d9a",
+    "kind": "osoba",
+    "name": "Lachmanová-Tanvald",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "lachmanovamark@volny.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 26
+    }
+  },
+  {
+    "id": "member-f2a2b8b90bf5",
+    "kind": "osoba",
+    "name": "Vladimíra Bejdáková",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "drevob@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 27
+    }
+  },
+  {
+    "id": "member-1cda3da77777",
+    "kind": "osoba",
+    "name": "Stanislav Vaistauer",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "info@pilaservis.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 28
+    }
+  },
+  {
+    "id": "member-1b8aba83695c",
+    "kind": "osoba",
+    "name": "Karin Dotisková",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "KarinUlrychova@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 29
+    }
+  },
+  {
+    "id": "member-45a5f481e209",
+    "kind": "osoba",
+    "name": "Petr Vojtěch",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "p.vojtech@email.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 30
+    }
+  },
+  {
+    "id": "member-f6b091635ed8",
+    "kind": "osoba",
+    "name": "Darina Jelínková",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "prvnipomoc@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 32
+    }
+  },
+  {
+    "id": "member-a718866f611f",
+    "kind": "osoba",
+    "name": "Jiří Jelínek",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "prvnipomoc@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 33
+    }
+  },
+  {
+    "id": "member-6d22ab705adb",
+    "kind": "osoba",
+    "name": "Jan Hanzl",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "hanzl.honza@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 34
+    }
+  },
+  {
+    "id": "member-ab93986014db",
+    "kind": "osoba",
+    "name": "Jan Jelínek",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "johnyjelinek@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 36
+    }
+  },
+  {
+    "id": "member-c8282dd04d76",
+    "kind": "osoba",
+    "name": "Jitka Brodská",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "judy.ford@volny.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 37
+    }
+  },
+  {
+    "id": "member-3ae9eb291bd3",
+    "kind": "osoba",
+    "name": "Tomáš Hofman",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "hofino@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 38
+    }
+  },
+  {
+    "id": "member-69c79db65161",
+    "kind": "osoba",
+    "name": "SteelForm",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "gabriela.kirchhofova@steelform.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 39
+    }
+  },
+  {
+    "id": "member-55024f2abd98",
+    "kind": "osoba",
+    "name": "Zdeněk Mulač",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "zpilot@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 40
+    }
+  },
+  {
+    "id": "member-3682a7cceca0",
+    "kind": "osoba",
+    "name": "Martin Kvapil",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "martin.kvapil1@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 41
+    }
+  },
+  {
+    "id": "member-f31a423ebfa9",
+    "kind": "osoba",
+    "name": "Ivana Černá",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "ivana.weishauptova@centrum.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 42
+    }
+  },
+  {
+    "id": "member-9735397f48cf",
+    "kind": "osoba",
+    "name": "Radim Musil",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "hadak1977@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 43
+    }
+  },
+  {
+    "id": "member-183d14a4f29b",
+    "kind": "osoba",
+    "name": "JALIS",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "info@jalis.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 44
+    }
+  },
+  {
+    "id": "member-d721e785e421",
+    "kind": "osoba",
+    "name": "Jiří Fiala",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "jozcu@seznam.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 45
+    }
+  },
+  {
+    "id": "member-555a9be0eac0",
+    "kind": "osoba",
+    "name": "Lenka Křenovská",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "krepka@post.cz"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 47
+    }
+  },
+  {
+    "id": "member-19f7aa1f7df1",
+    "kind": "osoba",
+    "name": "FVE Jbc,Palackého_29 (EANd 3137)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 54
+    }
+  },
+  {
+    "id": "member-a1cde4fe547a",
+    "kind": "osoba",
+    "name": "FVE Lbc, KeKarlovu_92 (EANd 7119)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 55
+    }
+  },
+  {
+    "id": "member-0ccb98ceb943",
+    "kind": "osoba",
+    "name": "FVE Janov_1132 (EANd 0382)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 56
+    }
+  },
+  {
+    "id": "member-a4ad494c4d5d",
+    "kind": "osoba",
+    "name": "FVE Antonínov (EANd 9710)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Jenda"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 57
+    }
+  },
+  {
+    "id": "member-0b2d668e49c1",
+    "kind": "osoba",
+    "name": "FVE Rádlo_433 (EANd 9109)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Jenda"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 58
+    }
+  },
+  {
+    "id": "member-a1455b710996",
+    "kind": "osoba",
+    "name": "FVE Alšovice_245 (EANd 9149)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 59
+    }
+  },
+  {
+    "id": "member-96baadf2b615",
+    "kind": "osoba",
+    "name": "FVE Lbc, Jabloňová_306 (EANd 6289)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 60
+    }
+  },
+  {
+    "id": "member-673b865708d4",
+    "kind": "osoba",
+    "name": "FVE SteelForm Milířská_406 (EANd 2747)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Martin"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 61
+    }
+  },
+  {
+    "id": "member-b6167f5db259",
+    "kind": "osoba",
+    "name": "FVE Březnická_574 (EANd 7916)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 62
+    }
+  },
+  {
+    "id": "member-787e98ecb85e",
+    "kind": "osoba",
+    "name": "FVE Nad Školkou_4895 (EANd 8024)",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "Filip"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 63
+    }
+  }
+]

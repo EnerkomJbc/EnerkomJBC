@@ -1,0 +1,530 @@
+[
+  {
+    "id": "site-ad865d889dec",
+    "name": "odběr Palackého_31",
+    "address": "Palackého 1102/31, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 12
+    }
+  },
+  {
+    "id": "site-87ba6a17c4ae",
+    "name": "odběr Janov_1132",
+    "address": "Janov nad Nisou ev. č. 1132, 468 11 Janov nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 13
+    }
+  },
+  {
+    "id": "site-8d089972d478",
+    "name": "odběr Palackého_29",
+    "address": "Palackého 2345/29, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 14
+    }
+  },
+  {
+    "id": "site-7281b84128be",
+    "name": "odběr Mlýnská_8",
+    "address": "Mlýnská 896/8, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 15
+    }
+  },
+  {
+    "id": "site-882e621f215d",
+    "name": "odběr Malá_460",
+    "address": "Malá 460, 463 12 Liberec XXV-Vesec",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 16
+    }
+  },
+  {
+    "id": "site-212bb5e6b063",
+    "name": "odběr Palackého_27",
+    "address": "Palackého 2397/27, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 17
+    }
+  },
+  {
+    "id": "site-0d346a96eb5b",
+    "name": "odběr Okružní_6",
+    "address": "Okružní 3347/6, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 18
+    }
+  },
+  {
+    "id": "site-c67174a9f7fc",
+    "name": "odběr Stoupající_26",
+    "address": "Stoupající 801/26, 190 00 Praha 9 - Prosek",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 19
+    }
+  },
+  {
+    "id": "site-ab95a164b0c8",
+    "name": "odběr Kokonínská_65",
+    "address": "Kokonínská 233/65, 466 06 Jablonec nad Nisou - Vrkoslavice",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 20
+    }
+  },
+  {
+    "id": "site-a78937ddd163",
+    "name": "odběr Maršovice_133",
+    "address": "Maršovice 133, 468 01 Maršovice",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 21
+    }
+  },
+  {
+    "id": "site-3bef78d28b13",
+    "name": "odběr Družby_83",
+    "address": "Družby 83, 460 10 Liberec XX-Ostašov",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 22
+    }
+  },
+  {
+    "id": "site-cdf7964416e9",
+    "name": "odběr V.Hamry_614",
+    "address": "Velké Hamry 614, 468 45 Velké Hamry",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 23
+    }
+  },
+  {
+    "id": "site-41a928623dca",
+    "name": "odběr Dlouhomostecká_1147",
+    "address": "Dlouhomostecká 1147, 463 11 Liberec XXX-Vratislavice nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 24
+    }
+  },
+  {
+    "id": "site-812531805a0c",
+    "name": "odběr Hlavní č.e.24",
+    "address": "Hlavní ev. č. 24, 468 51 Smržovka",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 25
+    }
+  },
+  {
+    "id": "site-c925835b2261",
+    "name": "odběr K Dubu_482",
+    "address": "K Dubu 482, 468 41 Tanvald",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 26
+    }
+  },
+  {
+    "id": "site-9902c797fcb1",
+    "name": "odběr V.Hamry_609",
+    "address": "Velké Hamry 609, 468 45 Velké Hamry",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 27
+    }
+  },
+  {
+    "id": "site-d517fb68d11a",
+    "name": "odběr Jindřichov_115",
+    "address": "Jindřichov 115, 466 02 Lučany nad Nisou - Jindřichov",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 28
+    }
+  },
+  {
+    "id": "site-a520ffa454cb",
+    "name": "odběr Krásná_51",
+    "address": "Krásná 51, 468 21 Pěnčín - Krásná",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 29
+    }
+  },
+  {
+    "id": "site-25a125d3b16e",
+    "name": "odběr Alšovice_245",
+    "address": "Alšovice 245, 468 21 Pěnčín - Alšovice",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 30
+    }
+  },
+  {
+    "id": "site-e9c16266579c",
+    "name": "odběr Smrčí_46",
+    "address": "Smrčí 46, 513 01 Záhoří - Smrčí",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 31
+    }
+  },
+  {
+    "id": "site-1644d289095c",
+    "name": "odběr V Pastvinách_2",
+    "address": "V Pastvinách 4868/2, 468 04 Jablonec nad Nisou - Proseč nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 32
+    }
+  },
+  {
+    "id": "site-93a792479730",
+    "name": "odběr Jabloňová_306",
+    "address": "Jabloňová 306, 463 12 Šimonovice - Minkovice",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 33
+    }
+  },
+  {
+    "id": "site-70aaa2f83e9b",
+    "name": "odběr Pražského povstání_58",
+    "address": "Pražského povstání 324/58, 466 04 Jablonec nad Nisou - Mšeno nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 34
+    }
+  },
+  {
+    "id": "site-0bd4bebb46b6",
+    "name": "odběr Vysoká_69",
+    "address": "Vysoká 5339/69, 466 02 Jablonec nad Nisou - Jablonecké Paseky",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 35
+    }
+  },
+  {
+    "id": "site-b192f091bd7f",
+    "name": "odběr Lučany nad Nisou 775",
+    "address": "Lučany nad Nisou 775, 468 71 Lučany nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 36
+    }
+  },
+  {
+    "id": "site-d996cd8ee950",
+    "name": "odběr Březnická_574",
+    "address": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 37
+    }
+  },
+  {
+    "id": "site-5a81effd7779",
+    "name": "odběr Bedřichov_53",
+    "address": "Bedřichov 53, 468 12 Bedřichov",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 38
+    }
+  },
+  {
+    "id": "site-72d492f78aeb",
+    "name": "odběr Milířská_406",
+    "address": "Milířská 406, 463 12 Jeřmanice",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 39
+    }
+  },
+  {
+    "id": "site-7619c0f23cc1",
+    "name": "odběr Zapadlá_1720",
+    "address": "Zapadlá 1720, 463 11 Liberec XXX-Vratislavice nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 40
+    }
+  },
+  {
+    "id": "site-53f342be9973",
+    "name": "odběr Pulečný_88",
+    "address": "Pulečný 88, 468 02 Pulečný",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 41
+    }
+  },
+  {
+    "id": "site-2dc0653ac1a0",
+    "name": "odběr Pulečný_137",
+    "address": "Pulečný 137, 468 02 Pulečný",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 42
+    }
+  },
+  {
+    "id": "site-cdcba0036f84",
+    "name": "odběr Nad Školkou_4895",
+    "address": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 43
+    }
+  },
+  {
+    "id": "site-bc2f47994883",
+    "name": "odběr Mlýnská",
+    "address": "Mlýnská 896/8, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 44
+    }
+  },
+  {
+    "id": "site-245205d607f8",
+    "name": "odběr Na Radouči 1503",
+    "address": "Na Radouči 1503, 293 01 Mladá Boleslav II",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 45
+    }
+  },
+  {
+    "id": "site-38840446edf2",
+    "name": "odběr Růžová_15",
+    "address": "Růžová 1234/15, 466 01 Jablonec nad Nisou",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 46
+    }
+  },
+  {
+    "id": "site-99c845bfafb4",
+    "name": "odběr Doubí_129",
+    "address": "Doubí 129, 463 45 Čtveřín - Doubí",
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 47
+    }
+  },
+  {
+    "id": "site-8a7872b2b485",
+    "name": "Filip Provazník",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 54
+    }
+  },
+  {
+    "id": "site-5ef03c545de1",
+    "name": "Pavel Gřešula",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 55
+    }
+  },
+  {
+    "id": "site-7a685a1470f2",
+    "name": "Jan Bejdák",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 57
+    }
+  },
+  {
+    "id": "site-63b38484e5eb",
+    "name": "Petr Vojtěch",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 59
+    }
+  },
+  {
+    "id": "site-61b2ee4a3aa3",
+    "name": "Jiří Jelínek",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 60
+    }
+  },
+  {
+    "id": "site-cadf08c0c470",
+    "name": "Zdeněk Mulač",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 61
+    }
+  },
+  {
+    "id": "site-cf8926189b37",
+    "name": "Jitka Brodská",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 62
+    }
+  },
+  {
+    "id": "site-9502da2bbeba",
+    "name": "Radim Musil",
+    "address": null,
+    "description": null,
+    "customAttributes": [],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "firstRow": 63
+    }
+  }
+]
