@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "sourceFile": "GPT-data/seznam.cz.xlsx",
+  "sourceSheet": "List1",
+  "status": "mapping-to-be-verified-against-workbook",
+  "rules": [
+    {
+      "target": "member",
+      "description": "Identita člena – osoba nebo firma, jméno/název, IČO/DIČ, fakturační adresa a kontakty."
+    },
+    {
+      "target": "energySite",
+      "description": "Fyzická adresa a označení energetického/odběrného místa; neslučovat automaticky s adresou člena."
+    },
+    {
+      "target": "meteringPoint",
+      "description": "Měřicí místo a elektroměrový rozvaděč; může sdružovat výrobní i spotřební EAN."
+    },
+    {
+      "target": "ean",
+      "description": "EAN, směr výroba/spotřeba a časová platnost."
+    },
+    {
+      "target": "relationship",
+      "description": "Vazby mezi členem, místem, měřicím bodem a EANem včetně platnosti."
+    },
+    {
+      "target": "customAttributes",
+      "description": "Ostatní evidenční a provozní hodnoty zachovat jako rozšiřitelné atributy s jednotkou, původem a datem zjištění."
+    }
+  ],
+  "excludedData": {
+    "description": "Přihlašovací údaje a tajné hodnoty se z Excelu nepřenášejí.",
+    "patterns": [
+      "heslo",
+      "password",
+      "login",
+      "přihlašovací jméno",
+      "username",
+      "access token",
+      "api key"
+    ]
+  },
+  "credentials": {
+    "target": "member.credentials",
+    "mode": "create-empty-fields-only",
+    "valuesImported": false,
+    "storage": "private-secret-store"
+  },
+  "validationRequired": [
+    "Ověřit přesné názvy sloupců v aktuálním Excelu.",
+    "Ověřit vazby a duplicity EAN.",
+    "Zachovat platnosti a historické vazby; nepřepisovat historii.",
+    "Před zápisem skutečných záznamů ověřit, že cílové úložiště odpovídá dohodnutému režimu."
+  ]
+}
