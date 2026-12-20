@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  inspect:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,13 +15,50 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pdfplumber
-      - name: Inspect safe columns and table row coordinates
+      - name: Extract non-credential fields into temporary JSON
         run: |
           python - <<'PY'
-          import pdfplumber
-          with pdfplumber.open('GPT-data/seznam.cz.pdf') as pdf:
-              p=pdf.pages[0]
-              words=p.extract_words(x_tolerance=1,y_tolerance=2)
-              for w in sorted([w for w in words if 98 < w['top'] < 105 and w['x0'] < 310],key=lambda z:z['x0']):
-                  print(round(w['x0'],1),round(w['x1'],1),round(w['top'],1),w['text'])
+          import pdfplumber,json,re
+          p='GPT-data/seznam.cz.pdf'
+          out={'source':p,'consumption':[],'generation':[]}
+          with pdfplumber.open(p) as pdf:
+              page=pdf.pages[0]
+              words=page.extract_words(x_tolerance=1,y_tolerance=2,keep_blank_chars=False)
+              def rows(y0,y1,cols):
+                  selected=[w for w in words if y0 <= w['top'] < y1]
+                  groups=[]
+                  for w in sorted(selected,key=lambda z:(z['top'],z['x0'])):
+                      if not groups or w['top']-groups[-1]['top']>1.8:
+                          groups.append({'top':w['top'],'words':[]})
+                      groups[-1]['words'].append(w)
+                  result=[]
+                  for g in groups:
+                      row={}
+                      for key,(a,b) in cols.items():
+                          vals=[w['text'] for w in sorted(g['words'],key=lambda z:z['x0']) if a <= (w['x0']+w['x1'])/2 < b]
+                          row[key]=' '.join(vals).strip()
+                      digits=re.sub(r'\D','',row.get('ean',''))
+                      if len(digits)==18:
+                          row['ean']=digits
+                          result.append(row)
+                  return result
+              # Coordinates calibrated against the printed table; credential columns are deliberately omitted.
+              out['consumption']=rows(99,228,{
+                'validFrom':(22,43),'ean':(43,71),'name':(71,126),'site':(126,161),
+                'displayName':(161,207),'billingGroup':(207,235),'activeGroup':(235,260),
+                'price':(420,438),'priceDate':(438,460),'supplier':(460,485),'vs':(495,515),'address':(515,550)
+              })
+              out['generation']=rows(250,340,{
+                'validFrom':(22,43),'ean':(43,75),'name':(75,135),'source':(135,180),
+                'billingGroup':(180,220),'activeGroup':(220,260),'vs':(480,515),'address':(515,570)
+              })
+          print('COUNTS',len(out['consumption']),len(out['generation']))
+          print('CONSUMPTION_PREVIEW',json.dumps(out['consumption'][:2],ensure_ascii=False))
+          print('GENERATION_PREVIEW',json.dumps(out['generation'][:2],ensure_ascii=False))
+          with open('kartoteka-extract.json','w',encoding='utf-8') as f: json.dump(out,f,ensure_ascii=False,indent=2)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kartoteka-extract-temp
+          path: kartoteka-extract.json
+          retention-days: 1
