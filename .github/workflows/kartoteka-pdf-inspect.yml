@@ -1,0 +1,45 @@
+name: Kartoteka - bezpečné načtení zdrojového PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/kartoteka-pdf-inspect.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+      - name: Extract PDF text and tables
+        run: |
+          python -m pip install --quiet pdfplumber
+          python - <<'PY'
+          import json, pdfplumber, pathlib
+          src = pathlib.Path("GPT-data/seznam.cz.pdf")
+          if not src.exists():
+              raise SystemExit("Source PDF not found")
+          pages = []
+          with pdfplumber.open(src) as pdf:
+              for i, page in enumerate(pdf.pages, 1):
+                  pages.append({
+                      "page": i,
+                      "width": page.width,
+                      "height": page.height,
+                      "text": page.extract_text(layout=True) or "",
+                      "tables": page.extract_tables() or []
+                  })
+          out = pathlib.Path("kartoteka-pdf-inspection.json")
+          out.write_text(json.dumps({"page_count": len(pages), "pages": pages}, ensure_ascii=False), encoding="utf-8")
+          print(f"Extracted {len(pages)} pages; details stored only in private workflow artifact.")
+          PY
+      - name: Store private inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kartoteka-pdf-inspection
+          path: kartoteka-pdf-inspection.json
+          retention-days: 1
