@@ -121,7 +121,7 @@
    field(fields,"Směr",item.direction);
    field(fields,"Platnost od",item.validFrom);
    field(fields,"Platnost do",item.validTo);
-   field(fields,"Člen",member?member.name:"");
+   field(fields,"Člen",(item.memberIds||[item.memberId]).filter(Boolean).map(id=>byId(data.members,id)).filter(Boolean).map(m=>m.name).join(", "));
    field(fields,"Energetické místo",site?site.name:"");
    field(fields,"Adresa místa",site?site.address:"");\n   field(fields,"Vlastník zdroje",item.ownerName);
    detail.append(fields);
@@ -149,7 +149,7 @@
   count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd";
   if(!data.members.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   data.members.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
-   const memberEans=data.eans.filter(e=>e.memberId===member.id);
+   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
    const siteIds=[...new Set(memberEans.map(e=>e.energySiteId).filter(Boolean))];
    const siteNodes=siteIds.map(siteId=>{
     const site=byId(data.sites,siteId);if(!site)return null;
