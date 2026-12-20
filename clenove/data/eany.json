@@ -3456,6 +3456,9 @@
     "validFrom": "2025-05-07",
     "validTo": null,
     "memberId": "member-88be2a25154e",
+    "memberIds": [
+      "member-88be2a25154e"
+    ],
     "energySiteId": "site-e8b28c0a44ee",
     "meteringPointId": null,
     "ownerName": "Filip Provazník",
@@ -3539,7 +3542,10 @@
     "direction": "výroba",
     "validFrom": "2025-08-05",
     "validTo": null,
-    "memberId": null,
+    "memberId": "member-86fa6b4f5146",
+    "memberIds": [
+      "member-86fa6b4f5146"
+    ],
     "energySiteId": "site-11a8ee281a30",
     "meteringPointId": null,
     "ownerName": "Pavel Gřešula",
@@ -3624,6 +3630,9 @@
     "validFrom": "2025-05-07",
     "validTo": null,
     "memberId": "member-01e080a766dc",
+    "memberIds": [
+      "member-01e080a766dc"
+    ],
     "energySiteId": "site-2c2c541cb026",
     "meteringPointId": null,
     "ownerName": "Filip Provazník",
@@ -3707,7 +3716,10 @@
     "direction": "výroba",
     "validFrom": "2025-01-07",
     "validTo": null,
-    "memberId": null,
+    "memberId": "member-01e080a766dc",
+    "memberIds": [
+      "member-01e080a766dc"
+    ],
     "energySiteId": "site-4e7e1c6f1265",
     "meteringPointId": null,
     "ownerName": "Jan Bejdák",
@@ -3791,7 +3803,10 @@
     "direction": "výroba",
     "validFrom": "2025-01-08",
     "validTo": null,
-    "memberId": null,
+    "memberId": "member-01e080a766dc",
+    "memberIds": [
+      "member-01e080a766dc"
+    ],
     "energySiteId": "site-2cdbf1135068",
     "meteringPointId": null,
     "ownerName": "Jan Bejdák",
@@ -3876,6 +3891,9 @@
     "validFrom": "2025-01-30",
     "validTo": null,
     "memberId": "member-59d449cb9848",
+    "memberIds": [
+      "member-59d449cb9848"
+    ],
     "energySiteId": "site-ad745f8c9e18",
     "meteringPointId": null,
     "ownerName": "Petr Vojtěch",
@@ -3960,6 +3978,9 @@
     "validFrom": "2026-03-24",
     "validTo": null,
     "memberId": "member-e2a9702167de",
+    "memberIds": [
+      "member-e2a9702167de"
+    ],
     "energySiteId": "site-274532b47039",
     "meteringPointId": null,
     "ownerName": "Jiří Jelínek",
@@ -4044,6 +4065,9 @@
     "validFrom": "2026-06-19",
     "validTo": null,
     "memberId": "member-17af839fda00",
+    "memberIds": [
+      "member-17af839fda00"
+    ],
     "energySiteId": "site-8659476ab270",
     "meteringPointId": null,
     "ownerName": "Zdeněk Mulač",
@@ -4128,6 +4152,9 @@
     "validFrom": "2026-07-03",
     "validTo": null,
     "memberId": "member-32fd1548689e",
+    "memberIds": [
+      "member-32fd1548689e"
+    ],
     "energySiteId": "site-d7dff606a8a8",
     "meteringPointId": null,
     "ownerName": "Jitka Brodská",
@@ -4212,6 +4239,9 @@
     "validFrom": "2026-07-16",
     "validTo": null,
     "memberId": "member-d125e4a55a42",
+    "memberIds": [
+      "member-d125e4a55a42"
+    ],
     "energySiteId": "site-5fcfecba64f7",
     "meteringPointId": null,
     "ownerName": "Radim Musil",
