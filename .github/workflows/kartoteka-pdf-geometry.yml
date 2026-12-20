@@ -1,4 +1,4 @@
-name: Kartoteka PDF geometry check
+name: Kartoteka PDF data extraction
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  inspect:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,27 +15,43 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pdfplumber
-      - name: Inspect table grid only
+      - name: Extract non-credential fields into temporary JSON
         run: |
           python - <<'PY'
-          import pdfplumber, collections
-          with pdfplumber.open('GPT-data/seznam.cz.pdf') as pdf:
-              p=pdf.pages[0]
-              print('PAGE',round(p.width,2),round(p.height,2))
-              vs=collections.Counter()
-              hs=collections.Counter()
-              for x in p.lines:
-                  if abs(x['x1']-x['x0']) < 1:
-                      vs[round((x['x0']+x['x1'])/2,1)] += 1
-                  if abs(x['top']-x['bottom']) < 1:
-                      hs[round((x['top']+x['bottom'])/2,1)] += 1
-              print('VERTICAL_GRID',sorted(vs.items()))
-              print('HORIZONTAL_GRID',sorted(hs.items()))
-              # Print header labels only, never cell contents.
-              words=p.extract_words()
-              for top in sorted(set(round(w['top'],1) for w in words)):
-                  row=[w for w in words if abs(w['top']-top)<0.6]
-                  txt=' '.join(w['text'] for w in sorted(row,key=lambda z:z['x0']))
-                  if any(k in txt.lower() for k in ['eano','ean d','odběr','dodávka','cena vt','člen','fakturační skupina']):
-                      print('HEADER',top,txt[:500])
+          import pdfplumber,json,re
+          from collections import defaultdict
+          p='GPT-data/seznam.cz.pdf'
+          out={'source':'GPT-data/seznam.cz.pdf','extraction':'PDF text positions; credential columns excluded','consumption':[],'generation':[]}
+          with pdfplumber.open(p) as pdf:
+              page=pdf.pages[0]
+              words=page.extract_words(x_tolerance=1,y_tolerance=2,keep_blank_chars=False)
+              def extract_rows(y0,y1,cols):
+                  selected=[w for w in words if y0 <= w['top'] < y1]
+                  groups=[]
+                  for w in sorted(selected,key=lambda z:(z['top'],z['x0'])):
+                      if not groups or w['top']-groups[-1]['top']>1.8:
+                          groups.append({'top':w['top'],'words':[]})
+                      groups[-1]['words'].append(w)
+                  rows=[]
+                  for g in groups:
+                      row={}
+                      for key,(a,b) in cols.items():
+                          vals=[w['text'] for w in sorted(g['words'],key=lambda z:z['x0']) if a <= (w['x0']+w['x1'])/2 < b]
+                          row[key]=' '.join(vals).strip()
+                      if row.get('ean','').isdigit() and len(row['ean'])>=18:
+                          rows.append(row)
+                  return rows
+              ccols={'validFrom':(25,50),'ean':(50,81),'name':(81,143),'site':(143,184),'displayName':(184,235),'billingGroup':(235,265),'activeGroup':(265,295),'price':(428,445),'priceDate':(445,467),'supplier':(467,489),'vs':(501,517),'address':(548,571)}
+              out['consumption']=extract_rows(99,228,ccols)
+              gcols={'validFrom':(25,50),'ean':(50,82),'name':(82,150),'source':(150,195),'billingGroup':(195,230),'activeGroup':(230,270),'vs':(480,515),'address':(515,572)}
+              out['generation']=extract_rows(247,339,gcols)
+          print('COUNTS',len(out['consumption']),len(out['generation']))
+          print('CONSUMPTION_PREVIEW',json.dumps(out['consumption'][:3],ensure_ascii=False))
+          print('GENERATION_PREVIEW',json.dumps(out['generation'][:3],ensure_ascii=False))
+          with open('kartoteka-extract.json','w',encoding='utf-8') as f: json.dump(out,f,ensure_ascii=False,indent=2)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kartoteka-extract-temp
+          path: kartoteka-extract.json
+          retention-days: 1
