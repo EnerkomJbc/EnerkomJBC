@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -513,6 +513,17 @@
       "status": "current",
       "last_confirmed_at": "2026-12-13T21:44:13.020Z",
       "uploaded_at": "2026-12-13T21:44:13.020Z"
+    },
+    {
+      "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2027-01.csv",
+      "path": "DATA_WEB/2027/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2027-01.csv",
+      "source": "MARFY",
+      "type": "marfy_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2027-01",
+      "status": "current",
+      "last_confirmed_at": "2026-12-20T18:48:23.206Z",
+      "uploaded_at": "2026-12-20T18:48:23.206Z"
     }
   ],
   "purged_paths": [
