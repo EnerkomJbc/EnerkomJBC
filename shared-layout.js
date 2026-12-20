@@ -21,7 +21,7 @@ const HEADER=`<header id="sharedSiteHeader" class="brand-header">
         </div>
         <div class="header-upload">
             
-            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 83" aria-label="Historie dat, verze aplikace 82.">
+            <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 83" aria-label="Historie dat, verze aplikace 83.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
                 <span id="historyButtonLabel">Historie V83.<span id="pagesBuildHeader">…</span></span>
             </button>
@@ -35,17 +35,23 @@ const HEADER=`<header id="sharedSiteHeader" class="brand-header">
                     DATA
                 </button>
                 <div class="header-menu-popover header-data-popover" id="headerDataPopover" role="menu">
-                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/alokace.html">⚡ ALOKACE</a>
                     <label for="fileInput" class="header-menu-item header-upload-menu-item" role="menuitem">▤ Vybrat Excel / CSV soubor</label>
                     <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
                     <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD – aktuálnost dat</button>
+                    <button type="button" class="header-menu-item" id="headerCleanupData" role="menuitem">🧹 Úklid dat</button>
                     <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
                     <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
                 </div>
             </div>
-            <button type="button" class="file-btn graph-btn" id="headerCleanupData" title="Zpracovat soubory ve složce Upload">🧹 ÚKLID DAT</button>
-
-            <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste">Členové</a>
+            <div class="header-data-wrap header-allocation-wrap" id="headerAllocationWrap">
+                <button type="button" class="file-btn graph-btn data-btn" id="headerAllocationButton" aria-label="Otevřít nabídku alokací" aria-expanded="false" aria-controls="headerAllocationPopover" title="Alokace a související nástroje">ALOKACE</button>
+                <div class="header-menu-popover header-data-popover" id="headerAllocationPopover" role="menu">
+                    <a class="header-menu-item" role="menuitem" href="alokace.html">⚡ Alokace</a>
+                    <button type="button" class="header-menu-item" id="headerCleanupDataAllocation" role="menuitem">🧹 Úklid dat</button>
+                    <a class="header-menu-item" role="menuitem" href="index.html?open=infoupload">▤ InfoUPLOAD – semafor dat</a>
+                </div>
+            </div>
+            <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste">ČLENOVÉ</a>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Informace a odkazy">☰</button>
                 <div class="header-menu-popover" id="headerMenuPopover" role="menu">
@@ -75,6 +81,18 @@ if(isAlokace){
   }
 }
 const go=(action)=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}location.href='index.html?open='+encodeURIComponent(action);};
+const bindHeaderDropdown=(wrapId,buttonId,popoverId)=>{
+  const wrap=document.getElementById(wrapId),button=document.getElementById(buttonId),popover=document.getElementById(popoverId);
+  if(!wrap||!button||!popover)return;
+  button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const open=!popover.classList.contains('open');document.querySelectorAll('.header-menu-popover.open').forEach(menu=>menu.classList.remove('open'));popover.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));});
+  document.addEventListener('click',event=>{if(!wrap.contains(event.target)){popover.classList.remove('open');button.setAttribute('aria-expanded','false');}});
+};
+bindHeaderDropdown('headerAllocationWrap','headerAllocationButton','headerAllocationPopover');
+document.getElementById('headerCleanupDataAllocation')?.addEventListener('click',()=>go('cleanup'));
+if(path.endsWith('clenove.html')){
+  document.getElementById('headerCleanupData')?.addEventListener('click',()=>go('cleanup'));
+  document.getElementById('headerInfoUpload')?.addEventListener('click',()=>go('infoupload'));
+}
 if(isAlokace){const homeLink=document.querySelector('.header-home-btn');if(homeLink)homeLink.addEventListener('click',()=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}});}
 if(isAlokace){
   const headerRoutes={
@@ -122,7 +140,7 @@ if(isAlokace){
 }
 
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
-const APP_VERSION=82;
+const APP_VERSION=83;
 const APP_VERSION_PREVIOUS_BUILD_END=1666;
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
