@@ -3,9 +3,280 @@
   "sheets": [
     {
       "name": "List1",
-      "max_row": 123,
-      "max_column": 110,
-      "headers": []
+      "dimensions": "A1:DF123",
+      "merged_ranges": [],
+      "candidate_header_rows": [
+        {
+          "row": 3,
+          "candidate_labels": [
+            {
+              "column": "E",
+              "label": "Jméno"
+            },
+            {
+              "column": "F",
+              "label": "Vlastník"
+            },
+            {
+              "column": "H",
+              "label": "email login EDC"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "candidate_labels": [
+            {
+              "column": "C",
+              "label": "Odběr EANo - spotřeby"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "candidate_labels": [
+            {
+              "column": "E",
+              "label": "EANo"
+            },
+            {
+              "column": "F",
+              "label": "Člen - jméno"
+            },
+            {
+              "column": "G",
+              "label": "Místo odběru"
+            },
+            {
+              "column": "H",
+              "label": "Výběr NICK (jméno + místo odběru)"
+            },
+            {
+              "column": "I",
+              "label": "Fakturační skupina"
+            },
+            {
+              "column": "J",
+              "label": "akt.skupina"
+            },
+            {
+              "column": "N",
+              "label": "email"
+            },
+            {
+              "column": "O",
+              "label": "poznámka"
+            },
+            {
+              "column": "P",
+              "label": "Cena VT s DPH"
+            },
+            {
+              "column": "Q",
+              "label": "Datum"
+            },
+            {
+              "column": "V",
+              "label": "Adresa"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Palackého_31"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Janov_1132"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Palackého_29"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Mlýnská_8"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Malá_460"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Palackého_27"
+            },
+            {
+              "column": "N",
+              "label": "kominik.karel@email.cz"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Okružní_6"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Stoupající_26"
+            },
+            {
+              "column": "W",
+              "label": "Hlavní město Praha"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Kokonínská_65"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Maršovice_133"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Družby_83"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr V.Hamry_614"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Dlouhomostecká_1147"
+            }
+          ]
+        },
+        {
+          "row": 25,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Hlavní č.e.24"
+            },
+            {
+              "column": "U",
+              "label": "2 odběry, má vlastní FS"
+            }
+          ]
+        },
+        {
+          "row": 26,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr K Dubu_482"
+            },
+            {
+              "column": "U",
+              "label": "2 odběry, má vlastní FS"
+            }
+          ]
+        },
+        {
+          "row": 27,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr V.Hamry_609"
+            }
+          ]
+        },
+        {
+          "row": 28,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Jindřichov_115"
+            },
+            {
+              "column": "U",
+              "label": "2 odběry, má vlastní FS"
+            }
+          ]
+        },
+        {
+          "row": 29,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Krásná_51"
+            }
+          ]
+        },
+        {
+          "row": 30,
+          "candidate_labels": [
+            {
+              "column": "G",
+              "label": "odběr Alšovice_245"
+            },
+            {
+              "column": "N",
+              "label": "p.vojtech@email.cz"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
