@@ -264,3 +264,7 @@ body.enerkom-story-open{overflow:hidden}
 .header-members-wrap .member-subitem[aria-disabled="true"]{color:#929b93;cursor:not-allowed;opacity:.72}
 .header-members-wrap .member-subitem[aria-disabled="false"]{color:#355b36;opacity:1;cursor:pointer}
 .header-members-wrap .member-subitem[aria-disabled="false"]:hover{background:#dfe8df}
+
+/* Informační modální okna sdílená napříč stránkami. */
+.info-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:2147482000;box-sizing:border-box}
+.info-modal[style*="display: flex"]{display:flex}
