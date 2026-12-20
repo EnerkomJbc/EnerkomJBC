@@ -3717,7 +3717,10 @@
     "validFrom": "2025-01-07",
     "validTo": null,
     "memberId": null,
-    "memberIds": [],
+    "memberIds": [
+      "member-433a65fa4bf1",
+      "member-c39ad89c13d1"
+    ],
     "energySiteId": "site-4e7e1c6f1265",
     "meteringPointId": null,
     "ownerName": "Jan Bejdák",
@@ -3802,7 +3805,10 @@
     "validFrom": "2025-01-08",
     "validTo": null,
     "memberId": null,
-    "memberIds": [],
+    "memberIds": [
+      "member-433a65fa4bf1",
+      "member-c39ad89c13d1"
+    ],
     "energySiteId": "site-2cdbf1135068",
     "meteringPointId": null,
     "ownerName": "Jan Bejdák",
