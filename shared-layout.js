@@ -88,6 +88,7 @@ const bindHeaderDropdown=(wrapId,buttonId,popoverId)=>{
   document.addEventListener('click',event=>{if(!wrap.contains(event.target)){popover.classList.remove('open');button.setAttribute('aria-expanded','false');}});
 };
 bindHeaderDropdown('headerAllocationWrap','headerAllocationButton','headerAllocationPopover');
+if(path.endsWith('clenove.html')) bindHeaderDropdown('headerDataWrap','headerDataButton','headerDataPopover');
 document.getElementById('headerCleanupDataAllocation')?.addEventListener('click',()=>go('cleanup'));
 if(path.endsWith('clenove.html')){
   document.getElementById('headerCleanupData')?.addEventListener('click',()=>go('cleanup'));
