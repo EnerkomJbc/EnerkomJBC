@@ -107,14 +107,15 @@ jobs:
                       folded=unicodedata.normalize("NFKD",str(value or "").casefold())
                       folded="".join(c for c in folded if not unicodedata.combining(c))
                       return {t for t in re.findall(r"[a-z0-9]+",folded) if len(t)>=4 or t.isdigit()}
-                  note_tokens=words(own_note)
+                  stop_words={"odber","odbery","vlastni","vl","fve","zdroj","zdroje","vlastniho","misto","mista"}
+                  note_tokens=words(own_note)-stop_words
                   candidates=set()
                   if note_tokens:
                       for ce in eans.values():
                           if ce.get("direction")!="spotřeba" or not ce.get("memberId"):continue
                           cs=sites[ce["energySiteId"]]
                           site_text=" ".join([cs.get("name") or "",cs.get("address") or ""])
-                          site_tokens=words(site_text)
+                          site_tokens=words(site_text)-stop_words
                           if note_tokens & site_tokens:
                               candidates.add(ce["memberId"])
                   if len(candidates)==1:mid=next(iter(candidates))
