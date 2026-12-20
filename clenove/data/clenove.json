@@ -1,6 +1,6 @@
 [
   {
-    "id": "member-ceb306251f25",
+    "id": "member-dd4b747b770d",
     "kind": "osoba",
     "name": "Veronika Bláhová",
     "firstName": null,
@@ -52,7 +52,7 @@
     }
   },
   {
-    "id": "member-361e60494232",
+    "id": "member-88be2a25154e",
     "kind": "osoba",
     "name": "Filip Provazník 2025",
     "firstName": null,
@@ -78,7 +78,7 @@
     }
   },
   {
-    "id": "member-7248cdba8f24",
+    "id": "member-ec787c63dec8",
     "kind": "osoba",
     "name": "František Přichystal",
     "firstName": null,
@@ -104,7 +104,7 @@
     }
   },
   {
-    "id": "member-3232cb690daa",
+    "id": "member-86fa6b4f5146",
     "kind": "osoba",
     "name": "Jaroslav Gřešula",
     "firstName": null,
@@ -130,7 +130,7 @@
     }
   },
   {
-    "id": "member-9eb7c51204a0",
+    "id": "member-0de79a2b69e4",
     "kind": "osoba",
     "name": "Karel Kominík",
     "firstName": null,
@@ -156,7 +156,7 @@
     }
   },
   {
-    "id": "member-546de9acf1ef",
+    "id": "member-9f2e569e4bb4",
     "kind": "osoba",
     "name": "Ludmila Provazníková",
     "firstName": null,
@@ -182,7 +182,7 @@
     }
   },
   {
-    "id": "member-ece0901f35f5",
+    "id": "member-7e6ac0952e9a",
     "kind": "osoba",
     "name": "Petr Smrček",
     "firstName": null,
@@ -208,7 +208,7 @@
     }
   },
   {
-    "id": "member-248f504135ae",
+    "id": "member-5440f5775096",
     "kind": "osoba",
     "name": "Veronika Schierova",
     "firstName": null,
@@ -234,7 +234,7 @@
     }
   },
   {
-    "id": "member-bd7efe631a3f",
+    "id": "member-c73a8ced317c",
     "kind": "osoba",
     "name": "Tomáš Wierczek",
     "firstName": null,
@@ -260,7 +260,7 @@
     }
   },
   {
-    "id": "member-36b3f6349abb",
+    "id": "member-249664f725d0",
     "kind": "osoba",
     "name": "Jan Hojda",
     "firstName": null,
@@ -286,7 +286,7 @@
     }
   },
   {
-    "id": "member-edf28eaef361",
+    "id": "member-433a65fa4bf1",
     "kind": "osoba",
     "name": "Růžena Kozlovska",
     "firstName": null,
@@ -312,7 +312,7 @@
     }
   },
   {
-    "id": "member-741345340720",
+    "id": "member-70aab52a4d99",
     "kind": "osoba",
     "name": "Greko-Vratislavice",
     "firstName": null,
@@ -338,7 +338,7 @@
     }
   },
   {
-    "id": "member-9817bd953ab2",
+    "id": "member-cab360efbe7f",
     "kind": "osoba",
     "name": "Lachmanová-Smržovka",
     "firstName": null,
@@ -364,7 +364,7 @@
     }
   },
   {
-    "id": "member-bdb132a50d9a",
+    "id": "member-10769ef08d98",
     "kind": "osoba",
     "name": "Lachmanová-Tanvald",
     "firstName": null,
@@ -390,7 +390,7 @@
     }
   },
   {
-    "id": "member-f2a2b8b90bf5",
+    "id": "member-c39ad89c13d1",
     "kind": "osoba",
     "name": "Vladimíra Bejdáková",
     "firstName": null,
@@ -416,7 +416,7 @@
     }
   },
   {
-    "id": "member-1cda3da77777",
+    "id": "member-2a1f95556312",
     "kind": "osoba",
     "name": "Stanislav Vaistauer",
     "firstName": null,
@@ -442,7 +442,7 @@
     }
   },
   {
-    "id": "member-1b8aba83695c",
+    "id": "member-7c995933988b",
     "kind": "osoba",
     "name": "Karin Dotisková",
     "firstName": null,
@@ -468,7 +468,7 @@
     }
   },
   {
-    "id": "member-45a5f481e209",
+    "id": "member-59d449cb9848",
     "kind": "osoba",
     "name": "Petr Vojtěch",
     "firstName": null,
@@ -494,7 +494,7 @@
     }
   },
   {
-    "id": "member-f6b091635ed8",
+    "id": "member-b4df1a2af624",
     "kind": "osoba",
     "name": "Darina Jelínková",
     "firstName": null,
@@ -520,7 +520,7 @@
     }
   },
   {
-    "id": "member-a718866f611f",
+    "id": "member-e2a9702167de",
     "kind": "osoba",
     "name": "Jiří Jelínek",
     "firstName": null,
@@ -546,7 +546,7 @@
     }
   },
   {
-    "id": "member-6d22ab705adb",
+    "id": "member-b5271a09cfd7",
     "kind": "osoba",
     "name": "Jan Hanzl",
     "firstName": null,
@@ -572,7 +572,7 @@
     }
   },
   {
-    "id": "member-ab93986014db",
+    "id": "member-6a32c158916b",
     "kind": "osoba",
     "name": "Jan Jelínek",
     "firstName": null,
@@ -598,7 +598,7 @@
     }
   },
   {
-    "id": "member-c8282dd04d76",
+    "id": "member-32fd1548689e",
     "kind": "osoba",
     "name": "Jitka Brodská",
     "firstName": null,
@@ -624,7 +624,7 @@
     }
   },
   {
-    "id": "member-3ae9eb291bd3",
+    "id": "member-520b2bbee380",
     "kind": "osoba",
     "name": "Tomáš Hofman",
     "firstName": null,
@@ -676,7 +676,7 @@
     }
   },
   {
-    "id": "member-55024f2abd98",
+    "id": "member-17af839fda00",
     "kind": "osoba",
     "name": "Zdeněk Mulač",
     "firstName": null,
@@ -702,7 +702,7 @@
     }
   },
   {
-    "id": "member-3682a7cceca0",
+    "id": "member-eee91c6ff4c9",
     "kind": "osoba",
     "name": "Martin Kvapil",
     "firstName": null,
@@ -728,7 +728,7 @@
     }
   },
   {
-    "id": "member-f31a423ebfa9",
+    "id": "member-70b5b6a81b3f",
     "kind": "osoba",
     "name": "Ivana Černá",
     "firstName": null,
@@ -754,7 +754,7 @@
     }
   },
   {
-    "id": "member-9735397f48cf",
+    "id": "member-d125e4a55a42",
     "kind": "osoba",
     "name": "Radim Musil",
     "firstName": null,
@@ -806,7 +806,7 @@
     }
   },
   {
-    "id": "member-d721e785e421",
+    "id": "member-96ede74ce966",
     "kind": "osoba",
     "name": "Jiří Fiala",
     "firstName": null,
@@ -832,7 +832,7 @@
     }
   },
   {
-    "id": "member-555a9be0eac0",
+    "id": "member-b6be41d56dcc",
     "kind": "osoba",
     "name": "Lenka Křenovská",
     "firstName": null,
@@ -855,266 +855,6 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 47
-    }
-  },
-  {
-    "id": "member-19f7aa1f7df1",
-    "kind": "osoba",
-    "name": "FVE Jbc,Palackého_29 (EANd 3137)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 54
-    }
-  },
-  {
-    "id": "member-a1cde4fe547a",
-    "kind": "osoba",
-    "name": "FVE Lbc, KeKarlovu_92 (EANd 7119)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 55
-    }
-  },
-  {
-    "id": "member-0ccb98ceb943",
-    "kind": "osoba",
-    "name": "FVE Janov_1132 (EANd 0382)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 56
-    }
-  },
-  {
-    "id": "member-a4ad494c4d5d",
-    "kind": "osoba",
-    "name": "FVE Antonínov (EANd 9710)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Jenda"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 57
-    }
-  },
-  {
-    "id": "member-0b2d668e49c1",
-    "kind": "osoba",
-    "name": "FVE Rádlo_433 (EANd 9109)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Jenda"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 58
-    }
-  },
-  {
-    "id": "member-a1455b710996",
-    "kind": "osoba",
-    "name": "FVE Alšovice_245 (EANd 9149)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 59
-    }
-  },
-  {
-    "id": "member-96baadf2b615",
-    "kind": "osoba",
-    "name": "FVE Lbc, Jabloňová_306 (EANd 6289)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 60
-    }
-  },
-  {
-    "id": "member-673b865708d4",
-    "kind": "osoba",
-    "name": "FVE SteelForm Milířská_406 (EANd 2747)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Martin"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 61
-    }
-  },
-  {
-    "id": "member-b6167f5db259",
-    "kind": "osoba",
-    "name": "FVE Březnická_574 (EANd 7916)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 62
-    }
-  },
-  {
-    "id": "member-787e98ecb85e",
-    "kind": "osoba",
-    "name": "FVE Nad Školkou_4895 (EANd 8024)",
-    "firstName": null,
-    "lastName": null,
-    "companyName": null,
-    "ico": null,
-    "dic": null,
-    "birthDate": null,
-    "address": null,
-    "contacts": [
-      {
-        "type": "email",
-        "label": "E-mail",
-        "value": "Filip"
-      }
-    ],
-    "customAttributes": [],
-    "credentials": [],
-    "source": {
-      "file": "GPT-data/seznam.cz.xlsx",
-      "sheet": "List1",
-      "firstRow": 63
     }
   }
 ]
