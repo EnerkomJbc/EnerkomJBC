@@ -459,9 +459,18 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
   text-align:center!important;
   white-space:normal!important;
 }
-#proposalTables .allocation-calc-table thead tr:nth-child(2) th{
-  padding:1px 4px!important;
-  line-height:1.02!important;
+#proposalTables .allocation-calc-table thead .allocation-subhead-row th{
+  box-sizing:border-box!important;
+  height:20px!important;
+  min-height:20px!important;
+  max-height:20px!important;
+  padding:2px 3px!important;
+  font-size:11.5px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  vertical-align:middle!important;
 }
 
 /* V67 – natvrdo poloviční výška odběrného řádku.
