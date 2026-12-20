@@ -50,7 +50,7 @@ jobs:
               if len(ean_digits) not in (13, 18):
                   continue
               member_id = ident("member", member_name)
-              is_company = bool(re.search(r"(s\\.?r\\.?o\\.?|a\\.?s\\.?|z\\.?s\\.?|spolek|družstvo|\bfirm)", member_name, re.I))
+              is_company = bool(re.search(r"(s[.]?r[.]?o[.]?|a[.]?s[.]?|z[.]?s[.]?|spolek|družstvo|firma)", member_name, re.I))
               email = clean(ws[f"N{rn}"].value)
               if member_id not in members:
                   members[member_id] = {"id":member_id,"kind":"firma" if is_company else "osoba","name":member_name,"firstName":None,"lastName":None,"companyName":member_name if is_company else None,"ico":None,"dic":None,"birthDate":None,"address":None,"contacts":[],"customAttributes":[],"credentials":[],"source":{"file":source,"sheet":ws.title,"firstRow":rn}}
