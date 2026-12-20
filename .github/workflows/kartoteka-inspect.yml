@@ -1,4 +1,7 @@
 name: Kartotéka – nový import členů a EAN
+concurrency:
+  group: kartoteka-import-main
+  cancel-in-progress: false
 on:
   push:
     paths:
@@ -129,6 +132,8 @@ jobs:
                           if "vlastní 2 zdroje" not in evidence.casefold() or "sestra" not in evidence.casefold():
                               shared_ok=False
                       if shared_ok:member_ids=sorted(candidates)
+                      if "hamry" in own_note.casefold():
+                          print("Párování Hamry:",json.dumps({"row":rn,"candidates":sorted(candidates),"shared_ok":shared_ok,"evidence":[{"member":candidate,"text":" ".join(str(a.get("value") or "") for ce in eans.values() if ce.get("direction")=="spotřeba" and ce.get("memberId")==candidate for a in ce.get("customAttributes",[]))} for candidate in candidates]},ensure_ascii=False))
               if mid:member_ids=[mid]
               sid=site_for((member_ids[0] if member_ids else ident("unassigned",owner)),label,address,rn)
               eid="ean-"+digits
@@ -162,5 +167,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clenove/data/*.json clenove/import/*.json
           git diff --cached --quiet || git commit -m "Kartotéka: sjednotit odběrné a výrobní EAN pod členy"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push
