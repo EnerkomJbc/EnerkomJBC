@@ -15,17 +15,27 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pdfplumber
-      - name: Inspect geometry only (never print cell text)
+      - name: Inspect table grid only
         run: |
           python - <<'PY'
-          import pdfplumber
-          p='GPT-data/seznam.cz.pdf'
-          with pdfplumber.open(p) as pdf:
-              for i,page in enumerate(pdf.pages):
-                  words=page.extract_words()
-                  print('PAGE',i+1,'SIZE',round(page.width,2),round(page.height,2),'WORDS',len(words))
-                  ys=sorted(set(round(w['top'],1) for w in words))
-                  print('Y_LINES',','.join(map(str,ys[:180])))
-                  xs=sorted(set(round(w['x0'],1) for w in words))
-                  print('X_STARTS',','.join(map(str,xs[:220])))
+          import pdfplumber, collections
+          with pdfplumber.open('GPT-data/seznam.cz.pdf') as pdf:
+              p=pdf.pages[0]
+              print('PAGE',round(p.width,2),round(p.height,2))
+              vs=collections.Counter()
+              hs=collections.Counter()
+              for x in p.lines:
+                  if abs(x['x1']-x['x0']) < 1:
+                      vs[round((x['x0']+x['x1'])/2,1)] += 1
+                  if abs(x['top']-x['bottom']) < 1:
+                      hs[round((x['top']+x['bottom'])/2,1)] += 1
+              print('VERTICAL_GRID',sorted(vs.items()))
+              print('HORIZONTAL_GRID',sorted(hs.items()))
+              # Print header labels only, never cell contents.
+              words=p.extract_words()
+              for top in sorted(set(round(w['top'],1) for w in words)):
+                  row=[w for w in words if abs(w['top']-top)<0.6]
+                  txt=' '.join(w['text'] for w in sorted(row,key=lambda z:z['x0']))
+                  if any(k in txt.lower() for k in ['eano','ean d','odběr','dodávka','cena vt','člen','fakturační skupina']):
+                      print('HEADER',top,txt[:500])
           PY
