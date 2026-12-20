@@ -146,6 +146,7 @@ if(isAlokace){
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
 const APP_VERSION=83;
 const APP_VERSION_PREVIOUS_BUILD_END=1944;
+const APP_VERSION_CURRENT_BUILD_START=1945;
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
   const footerBuild=document.getElementById('appBuildInfo');
@@ -155,14 +156,14 @@ const updatePagesBuildInfo=async()=>{
   const previousHistoryRange=document.getElementById('version81BuildRange');
   const previousPreviousHistoryRange=document.getElementById('version80BuildRange');
   const olderHistoryRange=document.getElementById('version79BuildRange');
-  const apply=(run,versionStart)=>{
+  const apply=(run)=>{
     const build=String(run.run_number);
     const deployedAt=new Date(run.updated_at||run.created_at);
     const stamp=Number.isNaN(deployedAt.getTime())?'':[String(deployedAt.getDate()).padStart(2,'0'),String(deployedAt.getMonth()+1).padStart(2,'0'),String(deployedAt.getFullYear()).slice(-2)].join('.')+' '+String(deployedAt.getHours()).padStart(2,'0')+':'+String(deployedAt.getMinutes()).padStart(2,'0');
     if(headerBuild)headerBuild.textContent=build;
     if(buildLogNumber)buildLogNumber.textContent=build;
     if(footerBuild)footerBuild.textContent='V'+APP_VERSION+' | build '+build+(stamp?' | '+stamp:'');
-    if(historyRange)historyRange.textContent='Build '+versionStart+'-'+build;
+    if(historyRange)historyRange.textContent='Build '+APP_VERSION_CURRENT_BUILD_START+'-'+build;
     if(version82HistoryRange)version82HistoryRange.textContent='Build 1750-1944';
     if(previousHistoryRange)previousHistoryRange.textContent='Build 1471-1666';
     if(previousPreviousHistoryRange)previousPreviousHistoryRange.textContent='Build 1328-1467';
@@ -172,22 +173,21 @@ const updatePagesBuildInfo=async()=>{
     const version69Range=document.getElementById('version69BuildRange');if(version69Range)version69Range.textContent='Build 734-770';
   };
   let cached=null;
-  try{cached=JSON.parse(sessionStorage.getItem('enerkom-pages-build-cache-v6')||'null');}catch(_){}
-  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<30000&&cached.run&&cached.versionStart){
-    apply(cached.run,cached.versionStart);return;
+  try{cached=JSON.parse(sessionStorage.getItem('enerkom-pages-build-cache-v7')||'null');}catch(_){}
+  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<30000&&cached.run){
+    apply(cached.run);return;
   }
   try{
-    const response=await fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/actions/runs?per_page=100&page=1',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
+    const response=await fetch('https://api.github.com/repos/EnerkomJbc/EnerkomJBC/actions/workflows/424370783/runs?per_page=100&page=1',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
     if(!response.ok)throw new Error('GitHub API '+response.status);
     const data=await response.json();
     const successfulRuns=(data.workflow_runs||[]).filter(item=>item.path==='dynamic/pages/pages-build-deployment'&&item.status==='completed'&&item.conclusion==='success'&&Number(item.run_number)>APP_VERSION_PREVIOUS_BUILD_END);
     const run=successfulRuns.slice().sort((a,b)=>Number(b.run_number)-Number(a.run_number))[0];
-    const versionStart=successfulRuns.slice().sort((a,b)=>Number(a.run_number)-Number(b.run_number))[0]?.run_number;
-    if(!run||!versionStart)throw new Error('Úspěšné Pages nasazení této verze nebylo nalezeno');
-    apply(run,versionStart);
-    try{sessionStorage.setItem('enerkom-pages-build-cache-v6',JSON.stringify({savedAt:Date.now(),run,versionStart}));}catch(_){}
+    if(!run)throw new Error('Úspěšné Pages nasazení této verze nebylo nalezeno');
+    apply(run);
+    try{sessionStorage.setItem('enerkom-pages-build-cache-v7',JSON.stringify({savedAt:Date.now(),run}));}catch(_){}
   }catch(error){
-    if(cached&&cached.run&&cached.versionStart){apply(cached.run,cached.versionStart);}
+    if(cached&&cached.run){apply(cached.run);}
     else{
       if(headerBuild)headerBuild.textContent='?';
       if(buildLogNumber)buildLogNumber.textContent='?';
