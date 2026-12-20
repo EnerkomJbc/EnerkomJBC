@@ -493,17 +493,23 @@
                     DATA
                 </button>
                 <div class="header-menu-popover header-data-popover" id="headerDataPopover" role="menu">
-                    <a class="header-menu-item" role="menuitem" href="https://enerkomjbc.github.io/EnerkomJBC/alokace.html">⚡ ALOKACE</a>
                     <label for="fileInput" class="header-menu-item header-upload-menu-item" role="menuitem">▤ Vybrat Excel / CSV soubor</label>
                     <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
                     <button type="button" class="header-menu-item" id="headerInfoUpload" role="menuitem">▤ InfoUPLOAD – aktuálnost dat</button>
+                    <button type="button" class="header-menu-item" id="headerCleanupData" role="menuitem">🧹 Úklid dat</button>
                     <a class="header-menu-item" role="menuitem" href="https://github.com/EnerkomJbc/EnerkomJBC/tree/main/DATA_WEB" target="_blank" rel="noopener noreferrer">▤ Datové úložiště CSV – GitHub</a>
                     <button type="button" class="header-menu-item" id="headerDownloadDataZip" role="menuitem">⬇ Stáhnout DATA_WEB (ZIP)</button>
                 </div>
             </div>
-            <button type="button" class="file-btn graph-btn" id="headerCleanupData" title="Zpracovat soubory ve složce Upload">🧹 ÚKLID DAT</button>
-
-            <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste">Členové</a>
+            <div class="header-data-wrap header-allocation-wrap" id="headerAllocationWrap">
+                <button type="button" class="file-btn graph-btn data-btn" id="headerAllocationButton" aria-label="Otevřít nabídku alokací" aria-expanded="false" aria-controls="headerAllocationPopover" title="Alokace a související nástroje">ALOKACE</button>
+                <div class="header-menu-popover header-data-popover" id="headerAllocationPopover" role="menu">
+                    <a class="header-menu-item" role="menuitem" href="alokace.html">⚡ Alokace</a>
+                    <button type="button" class="header-menu-item" id="headerCleanupDataAllocation" role="menuitem">🧹 Úklid dat</button>
+                    <a class="header-menu-item" role="menuitem" href="index.html?open=infoupload">▤ InfoUPLOAD – semafor dat</a>
+                </div>
+            </div>
+            <a class="member-access-link" id="headerMembersLink" href="clenove.html" aria-disabled="true" tabindex="-1" title="Kartotéka členů – nejprve se přihlaste">ČLENOVÉ</a>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="headerMenuPopover" title="Informace a odkazy">☰</button>
                 <div class="header-menu-popover" id="headerMenuPopover" role="menu">
