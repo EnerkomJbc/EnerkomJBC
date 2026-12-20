@@ -1,8 +1,7 @@
-name: Kartoteka – kontrola struktury zdroje
+name: Kartotéka – kontrola struktury zdroje
 on:
   push:
     paths:
-      - 'GPT-data/seznam.cz.xlsx'
       - '.github/workflows/kartoteka-inspect.yml'
   workflow_dispatch:
 permissions:
@@ -16,31 +15,31 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl
-      - name: Zjistit pouze hlavičky
+      - name: Najít záhlaví bez výpisu osobních údajů
         run: |
           python - <<'PY'
           import json, re
           from pathlib import Path
           from openpyxl import load_workbook
-          path = Path("GPT-data/seznam.cz.xlsx")
-          wb = load_workbook(path, read_only=True, data_only=True)
-          result = {"source": str(path), "sheets": []}
+          wb = load_workbook("GPT-data/seznam.cz.xlsx", read_only=False, data_only=True)
+          patterns = re.compile(r"(člen|jméno|příjmen|firma|název|ean|adresa|město|obec|psč|ič|dič|odběr|výrob|měř|elektrom|fve|dodavatel|cena|sazba|tarif|skupina|variabil|poznám|datum|vlastník|provozovatel|typ|telefon|e.?mail)", re.I)
+          out = {"source":"GPT-data/seznam.cz.xlsx","sheets":[]}
           for ws in wb.worksheets:
-              headers = []
-              for cell in ws[1]:
-                  value = cell.value
-                  if value is not None:
-                      headers.append({"column": cell.column_letter, "label": str(value).strip()})
-              result["sheets"].append({"name": ws.title, "max_row": ws.max_row, "max_column": ws.max_column, "headers": headers})
-          Path("clenove/import/workbook-headers.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print("Struktura sešitu načtena; do výstupu byly zapsány pouze názvy sloupců a rozměry listů.")
+              rows=[]
+              for row in ws.iter_rows(min_row=1,max_row=min(ws.max_row,30)):
+                  hits=[]
+                  for c in row:
+                      if isinstance(c.value,str) and patterns.search(c.value.strip()):
+                          hits.append({"column":c.column_letter,"label":c.value.strip()[:100]})
+                  if hits: rows.append({"row":row[0].row,"candidate_labels":hits})
+              out["sheets"].append({"name":ws.title,"dimensions":ws.calculate_dimension(),"merged_ranges":[str(x) for x in list(ws.merged_cells.ranges)[:30]],"candidate_header_rows":rows})
+          Path("clenove/import/workbook-headers.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Dokončeno: uložen pouze seznam rozpoznaných názvů polí a rozměry listů.")
           PY
       - name: Uložit kontrolní strukturu
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clenove/import/workbook-headers.json
-          git diff --cached --quiet || git commit -m "Kartotéka: načtení struktury zdrojového Excelu"
+          git diff --cached --quiet || git commit -m "Kartotéka: rozpoznání záhlaví zdrojového Excelu"
           git push
-
-# Trigger inspection on the default branch.
