@@ -76,7 +76,9 @@ const path=location.pathname.toLowerCase();
 const isSubpage=path.endsWith('/alokace.html')||path.endsWith('alokace.html')||path.endsWith('/clenove.html')||path.endsWith('clenove.html');
 
 const isAlokace=path.endsWith('/alokace.html') || path.endsWith('alokace.html');
+const isClenove=path.endsWith('/clenove.html') || path.endsWith('clenove.html');
 if(isAlokace) document.body.classList.add('is-alokace');
+if(isClenove) document.body.classList.add('is-clenove');
 if(!document.getElementById('sharedSiteHeader')&&!document.querySelector('.brand-header')) document.body.insertAdjacentHTML('afterbegin',HEADER);
 if(isSubpage) document.querySelector('.brand-header')?.classList.add('is-subpage');
 if(isAlokace){

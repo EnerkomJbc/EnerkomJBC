@@ -93,7 +93,10 @@ position: fixed;
 height: 54px; width: auto;
 }.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
 .file-btn {
-background: var(--brand-green); color: white; padding: 11px 20px; border: none; border-radius: 6px; font-family:inherit; font-size:16px; font-weight:700; line-height:1.2; cursor: pointer; transition: background 0.2s; box-shadow: 0 2px 4px rgba(116,156,117,0.3);
+display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;padding:0 12px;
+background:var(--brand-green);color:#fff;border:1px solid transparent;border-radius:6px;
+font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;
+transition:background .2s,border-color .2s;box-shadow:0 2px 4px rgba(116,156,117,.3);
 }
 .file-btn:hover {
 background: var(--brand-green-dark);
@@ -120,9 +123,7 @@ gap: 10px; padding: 9px 14px;
 .header-logo svg {
 height: 46px;
 }.header-upload{gap:7px}
-.file-btn {
-padding: 9px 12px; font-size: 12px;
-}
+
 
 }
 @media(max-width:600px){
@@ -135,9 +136,7 @@ height: 40px;
 .header-upload {
 gap: 6px;
 }
-.file-btn {
-padding: 8px 9px; font-size: 11px;
-}
+
 
 }
 
@@ -166,8 +165,8 @@ padding: 8px 9px; font-size: 11px;
 .member-access-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .member-access-actions button{padding:9px 14px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#355b36;font:inherit;font-weight:700;cursor:pointer}
 .member-access-actions button[type="submit"],.member-access-actions button.primary{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
-@media(max-width:900px){.member-access-button{height:38px;min-height:38px;width:38px;padding:0} .member-access-link{height:32px;min-height:32px;padding:0 10px;font-size:13px} .header-menu-item{font-size:14px}}
-@media(max-width:600px){.member-access-button{height:36px;min-height:36px;width:36px} .member-access-link{height:30px;min-height:30px;padding:0 9px;font-size:12px} .header-menu-item{font-size:13px}}
+@media(max-width:900px){.file-btn,.member-access-link{padding:0 10px;font-size:13px}.header-menu-item{font-size:14px}}
+@media(max-width:600px){.file-btn,.member-access-link{padding:0 9px;font-size:12px}.header-menu-item{font-size:13px}}
 
 .header-menu-wrap {
 position:relative; display:flex; align-items:center;
@@ -253,6 +252,8 @@ body.enerkom-story-open{overflow:hidden}
 
 /* Společná hover navigace pro INDEX, ALOKACE a ČLENOVÉ. */
 .header-primary-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-height:40px;box-sizing:border-box;padding:0 12px;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none}
+body.is-alokace #headerAllocationButton{border:2px solid #244b2c}
+body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .header-members-wrap,.header-allocation-wrap{position:relative}
 .header-members-popover{min-width:220px}
 #headerDataWrap:hover>#headerDataPopover,
