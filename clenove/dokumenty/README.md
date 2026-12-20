@@ -1,5 +1,5 @@
 # Dokumenty kartotéky
 
-Plánované kategorie: `faktury/`, `smlouvy/`, `fotografie/`, `ostatni/`.
+Kategorie připravené pro budoucí evidenci: `faktury/`, `smlouvy/`, `fotografie/`, `ostatni/`.
 
-Skutečné dokumenty se neukládají do veřejného repozitáře. Až bude připraveno neveřejné úložiště, každá karta člena zobrazí seznam dokumentů podle těchto kategorií.
+**Aktuální stav:** dokumentové úložiště není připojeno a dokumentová část kartotéky není aktivní. Skutečné faktury, smlouvy, soukromé fotografie a další neveřejné dokumenty se nesmějí ukládat do veřejného repozitáře GitHub Pages. Zpřístupnění dokumentů vyžaduje samostatné neveřejné úložiště a odpovídající autorizaci.

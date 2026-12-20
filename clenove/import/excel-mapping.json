@@ -2,7 +2,7 @@
   "version": "1.0",
   "sourceFile": "GPT-data/seznam.cz.xlsx",
   "sourceSheet": "List1",
-  "status": "mapping-to-be-verified-against-workbook",
+  "status": "reference-only; executable mapping is defined in kartoteka-inspect workflow",
   "rules": [
     {
       "target": "member",
@@ -48,10 +48,11 @@
     "storage": "private-secret-store"
   },
   "validationRequired": [
-    "Ověřit přesné názvy sloupců v aktuálním Excelu.",
-    "Ověřit vazby a duplicity EAN.",
-    "Zachovat platnosti a historické vazby; nepřepisovat historii.",
-    "Před zápisem skutečných záznamů ověřit, že cílové úložiště odpovídá dohodnutému režimu."
+    "Při změně zdrojového Excelu ověřit názvy a pozice použitých sloupců v importním workflow.",
+    "Při každém importu kontrolovat duplicity EAN, přiřazení výrobních EANd a úplnost vazeb.",
+    "Zachovat platnosti a historii vazeb; minulost nepřepisovat.",
+    "Přihlašovací údaje a tajné hodnoty nikdy nepřenášet."
   ],
-  "importRevision": 2
+  "importRevision": 3,
+  "importWorkflow": ".github/workflows/kartoteka-inspect.yml"
 }
