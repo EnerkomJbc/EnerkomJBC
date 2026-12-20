@@ -106,7 +106,7 @@ jobs:
                   def words(value):
                       folded=unicodedata.normalize("NFKD",str(value or "").casefold())
                       folded="".join(c for c in folded if not unicodedata.combining(c))
-                      return {t for t in re.findall(r"[a-z0-9]+",folded) if len(t)>=4 or t.isdigit()}
+                      return {t for t in re.findall(r"[a-z0-9]+",folded) if len(t)>=4 or (t.isdigit() and len(t)<=2)}
                   stop_words={"odber","odbery","vlastni","vl","fve","zdroj","zdroje","vlastniho","misto","mista"}
                   note_tokens=words(own_note)-stop_words
                   candidates=set()
@@ -119,16 +119,28 @@ jobs:
                           if note_tokens & site_tokens:
                               candidates.add(ce["memberId"])
                   if len(candidates)==1:mid=next(iter(candidates))
-              sid=site_for(mid or ident("unassigned",owner),label,address,rn)
+                  elif len(candidates)==2 and "2" in own_note:
+                      # Dvě spotřební karty výslovně uvádějí stejné dva vlastní zdroje a stejnou rodinnou skupinu.
+                      shared_ok=True
+                      for candidate in candidates:
+                          related=[ce for ce in eans.values() if ce.get("direction")=="spotřeba" and ce.get("memberId")==candidate]
+                          evidence=" ".join(str(a.get("value") or "") for ce in related for a in ce.get("customAttributes",[]))
+                          if "vlastní 2 zdroje" not in evidence.casefold() or "sestra" not in evidence.casefold():
+                              shared_ok=False
+                      if shared_ok:member_ids=sorted(candidates)
+              if mid:member_ids=[mid]
+              else:member_ids=locals().get("member_ids",[]) if 'member_ids' in locals() else []
+              sid=site_for((member_ids[0] if member_ids else ident("unassigned",owner)),label,address,rn)
               eid="ean-"+digits
-              ean_obj={"id":eid,"ean":digits,"direction":"výroba","validFrom":valid_from,"validTo":None,"memberId":mid,"energySiteId":sid,"meteringPointId":None,"ownerName":owner,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
+              ean_obj={"id":eid,"ean":digits,"direction":"výroba","validFrom":valid_from,"validTo":None,"memberId":member_ids[0] if len(member_ids)==1 else None,"memberIds":member_ids,"energySiteId":sid,"meteringPointId":None,"ownerName":owner,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
               for key,label_,col,unit in [("billingGroup","Fakturační skupina","I",None),("activeGroup","Aktuální skupina","J",None),("commission","Provize","N",None),("variableSymbol","Variabilní symbol","O",None),("note","Poznámka / vlastní odběry","P",None),("orp","ORP","S",None)]:
                   a=attr(key,label_,clean(ws[f"{col}{rn}"].value),unit,valid_from)
                   if a:ean_obj["customAttributes"].append(a)
               eans[eid]=ean_obj
-              if mid:
-                  add_relationship(mid,sid,"člen – fyzické místo",valid_from)
-                  add_relationship(mid,eid,"člen – výrobní EANd",valid_from)
+              if member_ids:
+                  for linked_mid in member_ids:
+                      add_relationship(linked_mid,sid,"člen – fyzické místo",valid_from)
+                      add_relationship(linked_mid,eid,"člen – výrobní EANd",valid_from)
                   add_relationship(sid,eid,"fyzické místo – výrobní EANd",valid_from)
               else:
                   unmatched.append({"ean":digits,"owner":owner,"address":address,"row":rn})
