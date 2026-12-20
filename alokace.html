@@ -1935,7 +1935,7 @@ loadPeriods();
 <div id="allocationStoreHistoryModal" aria-hidden="true"><div class="store-history-dialog" role="dialog" aria-modal="true" aria-labelledby="allocationStoreHistoryTitle"><div class="store-history-head"><h2 id="allocationStoreHistoryTitle">Historie pracovního skladu</h2><button type="button" id="allocationStoreHistoryClose" class="allocation-store-history-close">Zavřít</button></div><p>Průběh pracovní relace: nulový sklad → načtení dat → náhrada → RESET → návrat do nuly. Archiv dokončených OPT přepočtů je oddělený.</p><div id="allocationStoreHistoryEntries"></div></div></div><script id="allocation-store-history-v2">(function(){const modal=document.getElementById('allocationStoreHistoryModal'),entries=document.getElementById('allocationStoreHistoryEntries');const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));function render(){const logs=(allocationStorePhaseLog||[]).slice(-10).reverse();entries.innerHTML=logs.length?logs.map(x=>'<details class="store-history-entry"><summary><span class="store-history-date">'+esc(new Date(x.timestamp).toLocaleString('cs-CZ'))+'</span><strong>'+esc(x.title)+'</strong></summary><p>'+esc(x.summary)+'</p><pre>'+esc(JSON.stringify(x.details||{},null,2))+'</pre></details>').join(''):'Zatím nejsou zaznamenané žádné fáze.'}function open(){render();modal.classList.add('open');modal.setAttribute('aria-hidden','false')}function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}document.addEventListener('click',e=>{if(e.target.closest('#allocationStoreHistory'))open()});document.getElementById('allocationStoreHistoryClose')?.addEventListener('click',close);modal?.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('enerkom-store-phase-updated',()=>{if(modal?.classList.contains('open'))render()})})();</script><script id="edc-export-v73-full">(function(){
 'use strict';
 const GROUP='0000036406',TO='31.12.9999';
-let zeroCsv='',finalCsv='',zeroName='',finalName='',changeSummary=null,comparisonReview=null,reviewIndex=0,reviewPopup=null,reviewTab='summary',reviewDone=new Set(),reviewSortMode='capacity';
+let zeroCsv='',finalCsv='',zeroName='',finalName='',changeSummary=null,comparisonReview=null,reviewIndex=0,reviewPopup=null,reviewTab='summary',reviewDone=new Set(),reviewSortMode='capacity',reviewInitialQueue=[],reviewQueueOrder=[],reviewQueueMode='';
 const $=id=>document.getElementById(id);
 function status(message,type){const n=$('edcExportStatus');n.textContent=message;n.className='edc-export-status'+(type?' '+type:'')}
 function edcDeadlinePassed(targetMonth){return targetMonth==='2027-01'&&Date.now()>=new Date(2026,11,17).getTime()}
@@ -2089,23 +2089,27 @@ function renderReviewPopup(){
  const changes=[...x.changed.map(v=>({...v,k:'Změna',t:'changed',newK:v.newKey,newP:v.newPriority})),...x.added.map(v=>({...v,k:'Nová relace',t:'added',newK:v.key,newP:v.priority})),...x.removed.map(v=>({...v,k:'Odebraná relace',t:'removed',newK:null,newP:null}))].map(v=>({...v,delta:(v.t==='removed'?0:v.newK)-(v.t==='added'?0:v.key),doneKey:v.t+'|'+v.consumer+'|'+v.source}));
  const originalOrder=(a,b)=>{const ad=a.delta<-.0000005?0:a.delta>.0000005?2:1,bd=b.delta<-.0000005?0:b.delta>.0000005?2:1;return ad-bd||(ad===0?a.delta-b.delta:ad===2?b.delta-a.delta:0)||a.source.localeCompare(b.source,'cs')||a.consumer.localeCompare(b.consumer,'cs')||a.priority-b.priority};
  let orderedChanges;
- if(reviewSortMode==='consumer'){
-  const sourceLoad=new Map();
-  for(const v of [...x.changed,...x.unchanged,...x.removed])sourceLoad.set(v.source,(sourceLoad.get(v.source)||0)+v.key);
-  for(const v of changes)if(reviewDone.has(v.doneKey))sourceLoad.set(v.source,(sourceLoad.get(v.source)||0)+v.delta);
-  const pending=changes.filter(v=>!reviewDone.has(v.doneKey));
-  const ready=v=>v.delta<=0.0000005||(sourceLoad.get(v.source)||0)+v.delta<=1.0000001;
-  // Pořadí odběrů je pořadí MARFY sestavy. Nejdřív ukaž jen proveditelné změny,
-  // poté odlož změny čekající na uvolnění kapacity; hotové relace jsou vždy úplně dole.
-  const rank=new Map(comparisonReview.items.map((item,index)=>[item.consumer,index]));
-  const pendingRows=pending.filter(ready).sort((a,b)=>rank.get(a.consumer)-rank.get(b.consumer)||originalOrder(a,b));
-  const waitingRows=pending.filter(v=>!ready(v)).sort((a,b)=>rank.get(a.consumer)-rank.get(b.consumer)||originalOrder(a,b));
-  const doneRows=changes.filter(v=>reviewDone.has(v.doneKey)).sort((a,b)=>rank.get(a.consumer)-rank.get(b.consumer)||originalOrder(a,b));
-  orderedChanges=[...pendingRows,...waitingRows,...doneRows];
- }else{
-  const pendingChanges=changes.filter(v=>!reviewDone.has(v.doneKey)),doneChanges=changes.filter(v=>reviewDone.has(v.doneKey));
-  orderedChanges=[...pendingChanges.sort(originalOrder),...doneChanges.sort(originalOrder)];
+ const rank=new Map(comparisonReview.items.map((item,index)=>[item.consumer,index]));
+ const sourceLoadBase=new Map();
+ for(const v of [...x.changed,...x.unchanged,...x.removed])sourceLoadBase.set(v.source,(sourceLoadBase.get(v.source)||0)+v.key);
+ const readyNow=v=>v.delta<=0.0000005||(sourceLoadBase.get(v.source)||0)+[...changes].filter(z=>reviewDone.has(z.doneKey)&&z.source===v.source).reduce((sum,z)=>sum+z.delta,0)+v.delta<=1.0000001;
+ const initialSort=(a,b)=>reviewSortMode==='consumer'
+   ? rank.get(a.consumer)-rank.get(b.consumer)||originalOrder(a,b)
+   : originalOrder(a,b);
+ // Frontu sestavíme pouze při otevření přehledu nebo při výslovném přepnutí řazení.
+ // Po klikání na "Změněno" už se pořadí nikdy znovu neoptimalizuje.
+ if(!reviewInitialQueue.length||reviewQueueMode!==reviewSortMode){
+   const readyRows=changes.filter(v=>readyNow(v)).sort(initialSort);
+   const waitingRows=changes.filter(v=>!readyNow(v)).sort(initialSort);
+   reviewInitialQueue=[...readyRows,...waitingRows].map(v=>v.doneKey);
+   reviewQueueOrder=reviewInitialQueue.slice();
+   reviewQueueMode=reviewSortMode;
  }
+ const knownKeys=new Set(changes.map(v=>v.doneKey));
+ reviewQueueOrder=reviewQueueOrder.filter(k=>knownKeys.has(k));
+ for(const v of changes)if(!reviewQueueOrder.includes(v.doneKey))reviewQueueOrder.push(v.doneKey);
+ const changeByKey=new Map(changes.map(v=>[v.doneKey,v]));
+ orderedChanges=reviewQueueOrder.map(k=>changeByKey.get(k)).filter(Boolean);
  const doneCount=changes.filter(v=>reviewDone.has(v.doneKey)).length,remainingCount=count-doneCount;
  const changeRows=orderedChanges.map(v=>{const done=reviewDone.has(v.doneKey);let blocked=false;if(reviewSortMode==='consumer'&&!done&&v.delta>0.0000005){let load=0;for(const z of [...x.changed,...x.unchanged,...x.removed])if(z.source===v.source)load+=z.key;for(const z of changes)if(reviewDone.has(z.doneKey)&&z.source===v.source)load+=z.delta;blocked=load+v.delta>1.0000001}const priorityChanged=v.t==='changed'&&Number(v.priority)!==Number(v.newP);return '<tr class="'+v.t+(done?' done':'')+(blocked?' blocked':'')+'"><td><strong>'+esc(comparisonReview.consumerNames[v.consumer]||v.consumer)+'</strong><small class="change-kind">'+v.k+'</small></td><td><strong>'+esc(comparisonReview.consumerSiteNames[v.consumer]||v.consumer)+'</strong><small class="ean">'+esc(v.consumer)+'</small></td><td><strong>'+esc(comparisonReview.sourceNames[v.source]||allocationSourceNames[v.source]||v.source)+'</strong><small class="ean">'+esc(v.source)+'</small></td><td>'+(v.t==='added'?'—':pct(v.key))+'</td><td>'+(v.t==='removed'?'—':pct(v.newK))+'</td><td class="priority-cell '+(priorityChanged?'priority-old changed':'same')+'">'+(v.t==='added'?'—':v.priority)+'</td><td class="priority-cell '+(priorityChanged?'priority-new changed':'same')+'">'+(v.t==='removed'?'—':v.newP)+'</td><td>'+(blocked?'<span class="wait">Čeká na uvolnění kapacity</span>':'')+'<button class="donebtn '+(done?'checked':'')+'" data-done="'+esc(v.doneKey)+'" '+(blocked&&!done?'disabled title="Nejdřív je potřeba uvolnit kapacitu na tomto zdroji."':'')+'>'+(done?'✓ Změněno':blocked?'Čeká na kapacitu':'Změněno')+'</button></td></tr>'}).join('');
  const slots=item.slots.map(v=>'<tr class="'+v.state+'"><td>'+v.priority+'</td><td>'+src(v.old)+'</td><td>'+pct(v.old?.key)+'</td><td>'+src(v.planned)+'</td><td>'+pct(v.planned?.key)+'</td><td>'+({empty:'—',same:'Beze změny',changed:'Změna',added:'Nová vazba',removed:'Odebraná vazba'}[v.state])+'</td></tr>').join('');
@@ -2115,7 +2119,7 @@ function renderReviewPopup(){
  w.document.open();w.document.write(html);w.document.close();
  w.document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{reviewTab=btn.dataset.tab;renderReviewPopup()}));
  w.document.querySelectorAll('[data-sort]').forEach(btn=>btn.addEventListener('click',()=>{reviewSortMode=btn.dataset.sort;renderReviewPopup()}));
- w.document.querySelectorAll('[data-done]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.done;if(reviewDone.has(key))reviewDone.delete(key);else reviewDone.add(key);renderReviewPopup()}));
+ w.document.querySelectorAll('[data-done]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.done;if(reviewDone.has(key)){reviewDone.delete(key);reviewQueueOrder=[...reviewInitialQueue.filter(k=>!reviewDone.has(k)),...reviewQueueOrder.filter(k=>reviewDone.has(k))]}else{reviewDone.add(key);reviewQueueOrder=reviewQueueOrder.filter(k=>k!==key);reviewQueueOrder.push(key)}renderReviewPopup()}));
  w.document.getElementById('prev')?.addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);renderReviewPopup()});
  w.document.getElementById('next')?.addEventListener('click',()=>{reviewIndex=Math.min(comparisonReview.items.length-1,reviewIndex+1);renderReviewPopup()});
  w.document.getElementById('consumer')?.addEventListener('change',e=>{reviewIndex=Number(e.target.value)||0;renderReviewPopup()});
@@ -2188,7 +2192,7 @@ async function generateChanges(mode='changes',popup=null){
   }
   const finals=[...new Set([...rows.map(row=>row.consumer),...finalLinksByConsumer.keys()])].map(consumer=>({consumer,links:(finalLinksByConsumer.get(consumer)||[]).sort((a,b)=>a.priority-b.priority).map((v,i)=>({ean:v.source,key:fmtKey(v.percent/100),slot:i+1}))}));
   changeSummary=buildChangeSummary(rows,finals);
-  const reviewDirectory=await loadReviewDirectory();comparisonReview=buildReviewData(rows,finals,targetMonth,report,reviewDirectory);comparisonReview.comparisonMonth=comparisonMonth;reviewTab='summary';reviewDone=new Set();
+  const reviewDirectory=await loadReviewDirectory();comparisonReview=buildReviewData(rows,finals,targetMonth,report,reviewDirectory);comparisonReview.comparisonMonth=comparisonMonth;reviewTab='summary';reviewDone=new Set();reviewInitialQueue=[];reviewQueueOrder=[];reviewQueueMode='';
   if(mode==='review'){reviewIndex=0;reviewPopup=popup||reviewPopup;if(reviewPopup&&!reviewPopup.closed)renderReviewPopup();else{renderReview();$('edcReviewModal').classList.add('open');$('edcReviewModal').setAttribute('aria-hidden','false')}}
   else{renderChangeSummary();$('edcChangeModal').classList.add('open');$('edcChangeModal').setAttribute('aria-hidden','false')}
   status('Porovnání hotovo: '+changeSummary.changed.length+' měněných, '+changeSummary.unchanged.length+' beze změny, '+changeSummary.added.length+' nových a '+changeSummary.removed.length+' odebraných relací.','success');
