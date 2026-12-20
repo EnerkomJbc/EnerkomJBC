@@ -90,6 +90,7 @@ jobs:
           for rn in range(54,103):
               ean=clean(ws[f"E{rn}"].value);owner=clean(ws[f"G{rn}"].value)
               if not ean or not owner:continue
+              member_ids=[]
               digits=re.sub(r"\D","",ean)
               if len(digits) not in (13,18):continue
               valid_from=clean(ws[f"D{rn}"].value)
