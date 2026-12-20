@@ -2158,8 +2158,10 @@ function init(){
  const closeChanges=()=>{$('edcChangeModal').classList.remove('open');$('edcChangeModal').setAttribute('aria-hidden','true')};$('edcChangeClose').addEventListener('click',closeChanges);$('edcChangeModal').addEventListener('click',e=>{if(e.target===$('edcChangeModal'))closeChanges()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeChanges();closeReview()}});
  $('edcExportDownloadZero').addEventListener('click',()=>{if(zeroCsv)download(zeroCsv,zeroName)});
  $('edcExportDownloadChange').addEventListener('click',()=>{if(finalCsv)download(finalCsv,finalName)});
-  // Archiv přepočtů načítáme nezávisle na pracovním skladu: chyba v aktualni.json nesmí zablokovat seznam uložených OPT reportů.
-  fetch('https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/ALOKACE/historie.json?edc='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');edcSavedReports=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
+  // Archiv přepočtů načítáme ze stejného originu GitHub Pages. Přímý raw.githubusercontent.com může v některých prohlížečích / sítích selhat a ponechat seznam prázdný.
+  status('Načítám uložené přepočty z archivu…');
+  const historyUrl=new URL('ALOKACE/historie.json',window.location.href);historyUrl.searchParams.set('edc',String(Date.now()));
+  fetch(historyUrl.href,{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('ALOKACE/historie.json – HTTP '+response.status);return response.json()}).then(history=>{if(!Array.isArray(history))throw Error('Archiv přepočtů nemá očekávaný formát seznamu.');edcSavedReports=history;renderReports()}).catch(e=>{status('Seznam uložených přepočtů se nepodařilo načíst: '+(e.message||String(e)),'error');$('edcExportReportSelect').innerHTML='<option value="">Historii přepočtů se nepodařilo načíst</option>';b.disabled=true;$('edcExportChangesOpen').disabled=true;$('edcExportReviewOpen').disabled=true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();</script>
