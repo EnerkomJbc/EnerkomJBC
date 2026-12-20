@@ -42,3 +42,5 @@ jobs:
           git add clenove/import/workbook-headers.json
           git diff --cached --quiet || git commit -m "Kartotéka: načtení struktury zdrojového Excelu"
           git push
+
+# Trigger inspection on the default branch.
