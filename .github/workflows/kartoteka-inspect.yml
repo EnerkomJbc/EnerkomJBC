@@ -15,31 +15,31 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl
-      - name: Najít záhlaví bez výpisu osobních údajů
+      - name: Zjistit záhlaví tabulek
         run: |
           python - <<'PY'
-          import json, re
+          import json
           from pathlib import Path
           from openpyxl import load_workbook
-          wb = load_workbook("GPT-data/seznam.cz.xlsx", read_only=False, data_only=True)
-          patterns = re.compile(r"(člen|jméno|příjmen|firma|název|ean|adresa|město|obec|psč|ič|dič|odběr|výrob|měř|elektrom|fve|dodavatel|cena|sazba|tarif|skupina|variabil|poznám|datum|vlastník|provozovatel|typ|telefon|e.?mail)", re.I)
+          wb = load_workbook("GPT-data/seznam.cz.xlsx", read_only=True, data_only=True)
           out = {"source":"GPT-data/seznam.cz.xlsx","sheets":[]}
           for ws in wb.worksheets:
               rows=[]
-              for row in ws.iter_rows(min_row=1,max_row=min(ws.max_row,30)):
-                  hits=[]
-                  for c in row:
-                      if isinstance(c.value,str) and patterns.search(c.value.strip()):
-                          hits.append({"column":c.column_letter,"label":c.value.strip()[:100]})
-                  if hits: rows.append({"row":row[0].row,"candidate_labels":hits})
-              out["sheets"].append({"name":ws.title,"dimensions":ws.calculate_dimension(),"merged_ranges":[str(x) for x in list(ws.merged_cells.ranges)[:30]],"candidate_header_rows":rows})
+              for rn in (3, 11):
+                  cells=[]
+                  for row in ws.iter_rows(min_row=rn,max_row=rn):
+                      for c in row:
+                          if isinstance(c.value,str) and c.value.strip():
+                              cells.append({"column":c.column_letter,"label":c.value.strip()[:120]})
+                  if cells: rows.append({"row":rn,"headers":cells})
+              out["sheets"].append({"name":ws.title,"dimensions":ws.calculate_dimension(),"header_rows":rows})
           Path("clenove/import/workbook-headers.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print("Dokončeno: uložen pouze seznam rozpoznaných názvů polí a rozměry listů.")
+          print("Načtena pouze záhlaví řádků 3 a 11; žádné datové řádky se nevypisují.")
           PY
       - name: Uložit kontrolní strukturu
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clenove/import/workbook-headers.json
-          git diff --cached --quiet || git commit -m "Kartotéka: rozpoznání záhlaví zdrojového Excelu"
+          git diff --cached --quiet || git commit -m "Kartotéka: zpřesnění záhlaví zdrojového Excelu"
           git push
