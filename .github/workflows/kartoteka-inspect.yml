@@ -1,4 +1,4 @@
-name: Kartotéka – kontrola struktury zdroje
+name: Kartotéka – import zdrojového Excelu
 on:
   push:
     paths:
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 jobs:
-  inspect:
+  import:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,31 +15,96 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl
-      - name: Zjistit záhlaví tabulek
+      - name: Importovat běžná evidenční data
         run: |
           python - <<'PY'
-          import json
+          import json, re, hashlib, unicodedata
           from pathlib import Path
+          from datetime import date, datetime
           from openpyxl import load_workbook
-          wb = load_workbook("GPT-data/seznam.cz.xlsx", read_only=True, data_only=True)
-          out = {"source":"GPT-data/seznam.cz.xlsx","sheets":[]}
-          for ws in wb.worksheets:
-              rows=[]
-              for rn in (3, 11):
-                  cells=[]
-                  for row in ws.iter_rows(min_row=rn,max_row=rn):
-                      for c in row:
-                          if isinstance(c.value,str) and c.value.strip():
-                              cells.append({"column":c.column_letter,"label":c.value.strip()[:120]})
-                  if cells: rows.append({"row":rn,"headers":cells})
-              out["sheets"].append({"name":ws.title,"dimensions":ws.calculate_dimension(),"header_rows":rows})
-          Path("clenove/import/workbook-headers.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print("Načtena pouze záhlaví řádků 3 a 11; žádné datové řádky se nevypisují.")
+          source = "GPT-data/seznam.cz.xlsx"
+          wb = load_workbook(source, read_only=False, data_only=True)
+          ws = wb["List1"]
+          def clean(v):
+              if v is None: return None
+              if isinstance(v, datetime): return v.date().isoformat()
+              if isinstance(v, date): return v.isoformat()
+              if isinstance(v, float) and v.is_integer(): return str(int(v))
+              s = str(v).strip()
+              return s or None
+          def ident(prefix, value):
+              raw = unicodedata.normalize("NFKC", str(value)).casefold().encode("utf-8")
+              return prefix + "-" + hashlib.sha1(raw).hexdigest()[:12]
+          def attr(key, label, value, unit=None, valid_from=None):
+              if value is None: return None
+              return {"key":key,"label":label,"value":value,"unit":unit,"validFrom":valid_from,"validTo":None,"observedAt":date.today().isoformat(),"source":"Excel","documentRef":None}
+          members, sites, eans = {}, {}, {}
+          relationships = {}
+          for rn in range(12, ws.max_row + 1):
+              ean = clean(ws[f"E{rn}"].value)
+              member_name = clean(ws[f"F{rn}"].value)
+              site_name = clean(ws[f"G{rn}"].value)
+              if not ean or not member_name:
+                  continue
+              ean_digits = re.sub(r"\D", "", ean)
+              if len(ean_digits) not in (13, 18):
+                  continue
+              member_id = ident("member", member_name)
+              is_company = bool(re.search(r"(s\\.?r\\.?o\\.?|a\\.?s\\.?|z\\.?s\\.?|spolek|družstvo|\bfirm)", member_name, re.I))
+              email = clean(ws[f"N{rn}"].value)
+              if member_id not in members:
+                  members[member_id] = {"id":member_id,"kind":"firma" if is_company else "osoba","name":member_name,"firstName":None,"lastName":None,"companyName":member_name if is_company else None,"ico":None,"dic":None,"birthDate":None,"address":None,"contacts":[],"customAttributes":[],"credentials":[],"source":{"file":source,"sheet":ws.title,"firstRow":rn}}
+              if email and not any(c.get("value","").casefold()==email.casefold() for c in members[member_id]["contacts"]):
+                  members[member_id]["contacts"].append({"type":"email","label":"E-mail","value":email})
+              site_id = ident("site", (site_name or "Místo bez názvu") + "|" + (clean(ws[f"V{rn}"].value) or ""))
+              if site_id not in sites:
+                  sites[site_id] = {"id":site_id,"name":site_name or "Místo bez názvu","address":clean(ws[f"V{rn}"].value),"description":None,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"firstRow":rn}}
+              valid_from = clean(ws[f"D{rn}"].value)
+              ean_id = "ean-" + ean_digits
+              if ean_id not in eans:
+                  eans[ean_id] = {"id":ean_id,"ean":ean_digits,"direction":"spotřeba","validFrom":valid_from,"validTo":None,"memberId":member_id,"energySiteId":site_id,"meteringPointId":None,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
+              def add_attr(key,label,col,unit=None):
+                  value=clean(ws[f"{col}{rn}"].value)
+                  item=attr(key,label,value,unit,valid_from)
+                  if item and item not in eans[ean_id]["customAttributes"]:
+                      eans[ean_id]["customAttributes"].append(item)
+              add_attr("billingGroup","Fakturační skupina","I")
+              add_attr("activeGroup","Aktuální skupina","J")
+              add_attr("note","Poznámka","O")
+              add_attr("priceVT","Cena VT s DPH","P","Kč/MWh")
+              add_attr("priceDate","Datum ceny","Q")
+              add_attr("supplier","Dodavatel","R")
+              add_attr("commission","Provize","S")
+              add_attr("variableSymbol","Variabilní symbol","T")
+              add_attr("links","Návaznosti","U")
+              add_attr("orp","ORP ENERKOM","W")
+              for frm,to,role in ((member_id,site_id,"člen – energetické místo"),(member_id,ean_id,"člen – EAN"),(site_id,ean_id,"energetické místo – EAN")):
+                  key=(frm,to,role)
+                  relationships[key]={"id":ident("rel","|".join(key)),"fromEntity":frm,"toEntity":to,"role":role,"validFrom":valid_from,"validTo":None,"recordedAt":datetime.utcnow().replace(microsecond=0).isoformat()+"Z","source":"Excel"}
+          outdir=Path("clenove/data"); outdir.mkdir(parents=True,exist_ok=True)
+          def write(name,data):
+              (outdir/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          write("clenove.json",list(members.values()))
+          write("energeticka-mista.json",list(sites.values()))
+          write("merici-mista.json",[])
+          write("eany.json",list(eans.values()))
+          write("historie-vazeb.json",list(relationships.values()))
+          headers={"source":source,"sheets":[{"name":ws.title,"dimensions":ws.calculate_dimension(),"header_rows":[]}]}
+          for rn in (3,10,11):
+              cells=[]
+              for c in ws[rn]:
+                  if isinstance(c.value,str) and c.value.strip():
+                      cells.append({"column":c.column_letter,"label":c.value.strip()[:120]})
+              if cells: headers["sheets"][0]["header_rows"].append({"row":rn,"headers":cells})
+          Path("clenove/import/workbook-headers.json").write_text(json.dumps(headers,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          summary={"source":source,"members":len(members),"energySites":len(sites),"meteringPoints":0,"eans":len(eans),"relationships":len(relationships),"importedRows":len(eans),"excludedCredentialColumns":["G:I on row 3","L:M on row 11+"],"status":"imported"}
+          Path("clenove/import/import-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Import dokončen:",json.dumps({k:v for k,v in summary.items() if k not in ("source","excludedCredentialColumns")},ensure_ascii=False))
           PY
-      - name: Uložit kontrolní strukturu
+      - name: Uložit import do repozitáře
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add clenove/import/workbook-headers.json
-          git diff --cached --quiet || git commit -m "Kartotéka: zpřesnění záhlaví zdrojového Excelu"
+          git add clenove/data/*.json clenove/import/*.json
+          git diff --cached --quiet || git commit -m "Kartotéka: import členů a odběrných EAN z Excelu"
           git push
