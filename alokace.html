@@ -1957,7 +1957,8 @@ function archivePeriodKeys(){return Object.keys(edcArchive.periods||{}).sort((a,
 function archiveReportsForPeriod(month){
  const period=edcArchive.periods?.[month]||{},items=[];
  if(period.final?.record)items.push({...period.final.record,__edcArchiveType:'final',__edcArchiveEntry:period.final});
- (Array.isArray(period.candidates)?period.candidates:[]).forEach(item=>{if(item?.record)items.push({...item.record,__edcArchiveType:'candidate',__edcArchiveEntry:item})});
+ const candidateEntries=Array.isArray(period.candidates)?period.candidates:Object.values(period.candidates||{});
+ candidateEntries.forEach(item=>{if(item?.record)items.push({...item.record,__edcArchiveType:'candidate',__edcArchiveEntry:item})});
  return items;
 }
 function renderArchivePeriods(preferred){
@@ -2261,7 +2262,7 @@ async function confirmSelectedFinal(){
  const button=$('edcExportConfirmFinal');button.disabled=true;button.textContent='POTVRZUJI…';
  try{
   status('Potvrzuji OPT #'+candidate.reportNumber+' jako finál pro '+month+'…');
-  const payload={archiveOperation:'confirmFinal',targetMonth:month,candidateId:candidate.__edcArchiveEntry.candidateId};
+  const payload={archiveOperation:'confirmFinal',targetMonth:month,reportNumber:Number(candidate.reportNumber)};
   if(existing)payload.replaceFinal=true;
   await postEdcArchive(payload);
   edcArchive=await loadEdcArchive();
