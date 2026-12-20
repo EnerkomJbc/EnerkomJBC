@@ -103,14 +103,18 @@ jobs:
               # jehož odběrné místo je v této poznámce výslovně pojmenované.
               if not mid:
                   own_note=clean(ws[f"P{rn}"].value) or ""
-                  note_tokens={t for t in re.findall(r"[a-z0-9]+",norm(own_note)) if len(t)>=4 or t.isdigit()}
+                  def words(value):
+                      folded=unicodedata.normalize("NFKD",str(value or "").casefold())
+                      folded="".join(c for c in folded if not unicodedata.combining(c))
+                      return {t for t in re.findall(r"[a-z0-9]+",folded) if len(t)>=4 or t.isdigit()}
+                  note_tokens=words(own_note)
                   candidates=set()
                   if note_tokens:
                       for ce in eans.values():
                           if ce.get("direction")!="spotřeba" or not ce.get("memberId"):continue
                           cs=sites[ce["energySiteId"]]
                           site_text=" ".join([cs.get("name") or "",cs.get("address") or ""])
-                          site_tokens={t for t in re.findall(r"[a-z0-9]+",norm(site_text)) if len(t)>=4 or t.isdigit()}
+                          site_tokens=words(site_text)
                           if note_tokens & site_tokens:
                               candidates.add(ce["memberId"])
                   if len(candidates)==1:mid=next(iter(candidates))
