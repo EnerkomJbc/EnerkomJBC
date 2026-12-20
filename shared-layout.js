@@ -1,7 +1,6 @@
 (function(){
 'use strict';
 const HEADER=`<header id="sharedSiteHeader" class="brand-header">
-        <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
         <div class="header-logo" id="enerkomStoryLogo" role="button" tabindex="0" aria-label="Otevřít příběh ENERKOM Jablonecko" title="Příběh ENERKOM Jablonecko">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 95" width="380" height="95">
   <g transform="translate(8, 5)">
@@ -20,6 +19,7 @@ const HEADER=`<header id="sharedSiteHeader" class="brand-header">
 </svg>
         </div>
         <div class="header-upload">
+            <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
             
             <button type="button" class="file-btn history-btn" id="historyBtn" title="Historie dat – verze aplikace 83" aria-label="Historie dat, verze aplikace 83.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
@@ -139,7 +139,7 @@ if(isAlokace){
       suppressAutoStory=sessionStorage.getItem('enerkom-suppress-index-story')==='1';
       sessionStorage.removeItem('enerkom-suppress-index-story');
     }catch(_){}
-    if(!isAlokace&&!suppressAutoStory) openStory();
+    if(!isSubpage&&!suppressAutoStory) openStory();
   }
 }
 
