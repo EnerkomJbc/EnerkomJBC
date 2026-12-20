@@ -14,35 +14,166 @@
 .members-tree-panel,.members-detail-panel{background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.045);overflow:hidden}
 .members-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #e5ece5;background:#f7faf7}
 .members-panel-head strong{color:#334155;font-size:14px}
-.members-tree{padding:8px}
-.members-tree-item{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border:0;border-radius:6px;background:transparent;color:#334155;text-align:left;font:inherit;font-size:13px;cursor:pointer}
-.members-tree-item:hover,.members-tree-item[aria-current="true"]{background:#edf5ee}
-.members-tree-item svg{width:17px;height:17px;flex:0 0 auto}
+.members-panel-head span{color:#64748b;font-size:12px}
+.members-tree{padding:8px;max-height:calc(100vh - 230px);overflow:auto}
+.members-tree-node{display:flex;align-items:center;gap:3px;min-height:34px}
+.members-tree-toggle,.members-tree-select{border:0;background:transparent;color:#334155;font:inherit;cursor:pointer}
+.members-tree-toggle{width:26px;height:28px;display:grid;place-items:center;border-radius:5px;color:#64748b;flex:0 0 26px}
+.members-tree-toggle:hover,.members-tree-select:hover{background:#edf5ee}
+.members-tree-toggle:disabled{opacity:.2;cursor:default}
+.members-tree-select{flex:1;min-width:0;text-align:left;padding:7px 8px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.members-tree-select[aria-current="true"]{background:#e8f1e8;color:#244b29;font-weight:600}
 .members-tree-children{padding-left:22px}
 .members-tree-empty{padding:18px;color:#64748b;font-size:13px;line-height:1.5}
 .members-detail-content{padding:18px}
 .members-detail-placeholder{min-height:260px;display:grid;place-items:center;text-align:center;color:#64748b;font-size:14px}
 .members-detail-placeholder svg{width:42px;height:42px;margin-bottom:10px;color:#8aa58b}
-.members-pilot-note{margin-top:16px;padding:12px 14px;border-left:3px solid #749c75;background:#f5f8f5;color:#526052;font-size:12px;line-height:1.5}
-@media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}}
+.members-detail-title{margin:0 0 5px;color:#294d2c;font-size:20px;overflow-wrap:anywhere}
+.members-detail-kind{margin:0 0 18px;color:#64748b;font-size:12px}
+.members-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border-top:1px solid #e5ece5}
+.members-field{padding:11px 0;border-bottom:1px solid #edf1ed;min-width:0}
+.members-field-label{display:block;color:#64748b;font-size:11px;margin-bottom:4px}
+.members-field-value{color:#26352a;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.members-section-title{margin:22px 0 8px;color:#334155;font-size:14px}
+.members-attributes{width:100%;border-collapse:collapse;font-size:12px}
+.members-attributes th,.members-attributes td{padding:8px 9px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}
+.members-attributes th{color:#64748b;font-weight:600;background:#f7faf7}
+.members-loading{padding:18px;color:#64748b;font-size:13px}
+.members-error{padding:18px;color:#9b2c2c;font-size:13px}
+.members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
+@media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-tree{max-height:42vh}.members-fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main class="members-page">
- <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Pilotní evidence členů a jejich energetických míst.</p></div></div>
+ <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové, energetická místa a odběrné EAN z výchozí evidence.</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><strong>Členové a energetická místa</strong><span id="membersTreeCount">Pilot</span></div>
-   <div class="members-tree" id="membersTree"><div class="members-tree-empty">Základní strom kartotéky připravujeme. Dalším krokem bude bezpečné načtení členů a EANů z výchozí evidence.</div></div>
+   <div class="members-panel-head"><strong>Členové a energetická místa</strong><span id="membersTreeCount">Načítám…</span></div>
+   <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
    <div class="members-panel-head"><strong id="membersDetailTitle">Detail záznamu</strong></div>
-   <div class="members-detail-content"><div class="members-detail-placeholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.1 3.4-6.2 8-6.2s7.3 2.1 8 6.2"/></svg><div>Vyber člena, energetické místo nebo EAN ve stromu.</div></div></div></div>
+   <div class="members-detail-content" id="membersDetail"><div class="members-detail-placeholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.1 3.4-6.2 8-6.2s7.3 2.1 8 6.2"/></svg><div>Vyber člena, energetické místo nebo EAN ve stromu.</div></div></div></div>
   </section>
  </div>
- <div class="members-pilot-note">Pilot V83: stránka je oddělená od provozních datových a alokačních funkcí. Osobní dokumenty a soubory nebudou ukládány do veřejného repozitáře; jejich úložiště se doplní samostatně.</div>
+ <p class="members-source-note">Zdroj: výchozí evidence ENERKOM. Historické vazby a měřicí místa se doplňují podle dostupných podkladů.</p>
 </main>
-<script src="shared-layout.js?v=83-members-3"></script>
+<script src="shared-layout.js?v=83-members-4"></script>
 <script src="member-access.js?v=83-members-2"></script>
+<script>
+(function(){
+ "use strict";
+ const tree=document.getElementById("membersTree");
+ const count=document.getElementById("membersTreeCount");
+ const detail=document.getElementById("membersDetail");
+ const detailTitle=document.getElementById("membersDetailTitle");
+ let data={members:[],sites:[],meters:[],eans:[],relationships:[]};
+ let selected=null;
+ const byId=(items,id)=>items.find(x=>x.id===id);
+ const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=String(text);return el;};
+ function field(parent,label,value){
+  if(value===null||value===undefined||value==="")return;
+  const item=make("div","members-field");
+  item.append(make("span","members-field-label",label),make("div","members-field-value",value));
+  parent.append(item);
+ }
+ function showAttributes(parent,attrs){
+  if(!Array.isArray(attrs)||!attrs.length)return;
+  parent.append(make("h3","members-section-title","Evidované údaje"));
+  const table=make("table","members-attributes"),thead=make("thead"),tr=make("tr");
+  ["Položka","Hodnota","Platnost od","Zdroj"].forEach(x=>tr.append(make("th","",x)));
+  thead.append(tr);table.append(thead);
+  const tbody=make("tbody");
+  attrs.forEach(a=>{const row=make("tr");[a.label||a.key,[a.value,a.unit].filter(Boolean).join(" "),a.validFrom||"—",a.source||"—"].forEach(v=>row.append(make("td","",v)));tbody.append(row);});
+  table.append(tbody);parent.append(table);
+ }
+ function renderDetail(kind,id){
+  selected={kind,id};
+  const item=byId(data[{member:"members",site:"sites",ean:"eans"}[kind]],id);
+  if(!item)return;
+  detail.replaceChildren();
+  const heading=kind==="member"?"Člen":kind==="site"?"Energetické místo":"EAN";
+  detailTitle.textContent=heading;
+  detail.append(make("h2","members-detail-title",kind==="ean"?item.ean:item.name));
+  detail.append(make("p","members-detail-kind",kind==="member"?(item.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"):kind==="site"?"Energetické místo":"Odběrné místo · "+(item.direction||"")));
+  const fields=make("div","members-fields");
+  if(kind==="member"){
+   field(fields,"Typ",item.kind==="firma"?"Firma":"Osoba");
+   field(fields,"Jméno / název",item.name);
+   field(fields,"Adresa člena",item.address);
+   field(fields,"E-mail",(item.contacts||[]).filter(c=>c.type==="email").map(c=>c.value).join(", "));
+   field(fields,"IČO",item.ico);field(fields,"DIČ",item.dic);
+   detail.append(fields);
+   showAttributes(detail,item.customAttributes);
+  }else if(kind==="site"){
+   field(fields,"Název místa",item.name);
+   field(fields,"Adresa",item.address);
+   field(fields,"Popis",item.description);
+   const related=data.eans.filter(e=>e.energySiteId===id);
+   field(fields,"Počet EAN",related.length);
+   detail.append(fields);
+   if(related.length){detail.append(make("h3","members-section-title","Přiřazené EAN"));const list=make("div","members-tree");related.forEach(e=>{const b=make("button","members-tree-select",e.ean);b.type="button";b.addEventListener("click",()=>renderDetail("ean",e.id));list.append(b);});detail.append(list);}
+   showAttributes(detail,item.customAttributes);
+  }else{
+   const member=byId(data.members,item.memberId),site=byId(data.sites,item.energySiteId);
+   field(fields,"EAN",item.ean);
+   field(fields,"Směr",item.direction);
+   field(fields,"Platnost od",item.validFrom);
+   field(fields,"Platnost do",item.validTo);
+   field(fields,"Člen",member?member.name:"");
+   field(fields,"Energetické místo",site?site.name:"");
+   field(fields,"Adresa místa",site?site.address:"");
+   detail.append(fields);
+   showAttributes(detail,item.customAttributes);
+  }
+  detail.append(make("p","members-source-note","Zdrojový záznam: "+(item.source?.file||"evidence Excel")+(item.source?.row?" · řádek "+item.source.row:"")));
+  tree.querySelectorAll(".members-tree-select").forEach(b=>b.setAttribute("aria-current",b.dataset.kind===kind&&b.dataset.id===id?"true":"false"));
+ }
+ function node(label,kind,item,children){
+  const wrap=make("div","members-tree-entry");
+  const row=make("div","members-tree-node");
+  const toggle=make("button","members-tree-toggle",children.length?"›":"·");
+  toggle.type="button";toggle.disabled=!children.length;toggle.setAttribute("aria-label",children.length?"Rozbalit nebo sbalit":"Bez podřízených záznamů");
+  const button=make("button","members-tree-select",label);button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
+  button.addEventListener("click",()=>renderDetail(kind,item.id));
+  const childBox=make("div","members-tree-children");childBox.hidden=true;
+  children.forEach(child=>childBox.append(child));
+  toggle.addEventListener("click",()=>{childBox.hidden=!childBox.hidden;toggle.textContent=childBox.hidden?"›":"⌄";toggle.setAttribute("aria-label",childBox.hidden?"Rozbalit":"Sbalit");});
+  row.append(toggle,button);wrap.append(row);if(children.length)wrap.append(childBox);
+  return wrap;
+ }
+ function renderTree(){
+  tree.replaceChildren();
+  const eanCount=data.eans.length;
+  count.textContent=data.members.length+" členů · "+eanCount+" EAN";
+  if(!data.members.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
+  data.members.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
+   const memberEans=data.eans.filter(e=>e.memberId===member.id);
+   const siteIds=[...new Set(memberEans.map(e=>e.energySiteId).filter(Boolean))];
+   const siteNodes=siteIds.map(siteId=>{
+    const site=byId(data.sites,siteId);if(!site)return null;
+    const siteEans=memberEans.filter(e=>e.energySiteId===siteId);
+    const eanNodes=siteEans.map(e=>node(e.ean,"ean",e,[]));
+    return node((site.name||"Energetické místo")+(site.address?" · "+site.address:""),"site",site,eanNodes);
+   }).filter(Boolean);
+   tree.append(node(member.name,"member",member,siteNodes));
+  });
+ }
+ Promise.all([
+  fetch("clenove/data/clenove.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
+  fetch("clenove/data/energeticka-mista.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
+  fetch("clenove/data/merici-mista.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("merici-mista.json");return r.json();}),
+  fetch("clenove/data/eany.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
+  fetch("clenove/data/historie-vazeb.json?v=83-import-1").then(r=>{if(!r.ok)throw Error("historie-vazeb.json");return r.json();})
+ ]).then(([members,sites,meters,eans,relationships])=>{
+  data={members,sites,meters,eans,relationships};renderTree();
+ }).catch(error=>{
+  count.textContent="Chyba načtení";
+  tree.replaceChildren(make("div","members-error","Data kartotéky se nepodařilo načíst. Zkontroluj nasazení GitHub Pages."));
+  console.error("Kartotéka:",error);
+ });
+})();
+</script>
 </body>
 </html>
