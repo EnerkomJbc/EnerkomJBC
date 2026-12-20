@@ -18,34 +18,27 @@ jobs:
       - name: Zjistit strukturu tabulek bez citlivých hodnot
         run: |
           python - <<'PY'
-          import json, re
+          import json
           from pathlib import Path
           from openpyxl import load_workbook
-          wb=load_workbook("GPT-data/seznam.cz.xlsx",data_only=True,read_only=True)
+          wb=load_workbook("GPT-data/seznam.cz.xlsx",data_only=True,read_only=False)
           ws=wb["List1"]
-          out={"sheet":ws.title,"dimensions":ws.calculate_dimension(),"member_candidates":[],"table_headers":[],"map_source_model":[]}
-          for r in range(1,ws.max_row+1):
-              vals=[ws.cell(r,c).value for c in range(1,ws.max_column+1)]
-              texts=[str(v).strip() for v in vals if isinstance(v,str) and v.strip()]
-              if r<=9:
-                  row={}
-                  for col in ("D","E","F"):
-                      v=ws[f"{col}{r}"].value
-                      if v is not None and col!="F":
-                          row[col]=str(v).strip()[:120]
-                      elif v is not None and col=="F":
-                          row[col]="[vyplněno]"
-                  if row: out["member_candidates"].append({"row":r,"cells":row})
-              hits=[t for t in texts if re.search(r"EAN|výrob|dodáv|odběr|zdroj|FVE|člen|místo|měř|elektrom",t,re.I)]
-              if len(hits)>=2 or (len(hits)>=1 and any(x in " ".join(texts).lower() for x in ["ean","výrob","dodáv","odběr"])):
-                  out["table_headers"].append({"row":r,"labels":[{"column":ws.cell(r,c).column_letter,"label":str(ws.cell(r,c).value).strip()[:120]} for c in range(1,ws.max_column+1) if isinstance(ws.cell(r,c).value,str) and ws.cell(r,c).value.strip()]})
-              if r>=10:
-                  for c in range(1,ws.max_column+1):
-                      v=ws.cell(r,c).value
-                      if isinstance(v,str) and re.search(r"^\s*(výroba|dodávka|odběr|spotřeba|zdroj|EANd|EANo)",v,re.I):
-                          out["map_source_model"].append({"row":r,"column":ws.cell(r,c).column_letter,"label":v.strip()[:120]})
+          out={"sheet":ws.title,"dimensions":ws.calculate_dimension(),"member_rows":[],"source_tables":[]}
+          # První tabulka členů: pouze její tři evidenční sloupce, nikdy přístupové údaje.
+          for r in range(2,10):
+              group=ws[f"D{r}"].value
+              name=ws[f"E{r}"].value
+              owner=ws[f"F{r}"].value
+              if any(v is not None for v in (group,name,owner)):
+                  out["member_rows"].append({"row":r,"group":str(group).strip() if group is not None else None,"name":str(name).strip() if name is not None else None,"owner":str(owner).strip() if owner is not None else None})
+          # Jen záhlaví dalších tabulek, žádné hodnoty řádků.
+          for r in range(1,124):
+              labels=[{"column":ws.cell(r,c).column_letter,"label":str(ws.cell(r,c).value).strip()[:120]} for c in range(1,ws.max_column+1) if isinstance(ws.cell(r,c).value,str) and ws.cell(r,c).value.strip()]
+              joined=" ".join(x["label"].lower() for x in labels)
+              if any(k in joined for k in ("ean","výrob","dodáv","odběr","spotřeb","zdroj","fve","měř")):
+                  out["source_tables"].append({"row":r,"headers":labels})
           Path("clenove/import/workbook-structure.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(json.dumps({"dimensions":out["dimensions"],"member_candidate_rows":len(out["member_candidates"]),"table_header_rows":[x["row"] for x in out["table_headers"]],"map_source_labels":len(out["map_source_model"])},ensure_ascii=False))
+          print(json.dumps({"dimensions":out["dimensions"],"member_rows":len(out["member_rows"]),"source_table_header_rows":[x["row"] for x in out["source_tables"]]},ensure_ascii=False))
           PY
       - name: Uložit bezpečný popis struktury
         run: |
