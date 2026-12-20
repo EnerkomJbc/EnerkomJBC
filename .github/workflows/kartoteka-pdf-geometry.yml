@@ -42,15 +42,15 @@ jobs:
                           row['ean']=digits
                           result.append(row)
                   return result
-              # Coordinates calibrated against the printed table; credential columns are deliberately omitted.
+              # Source columns calibrated from the PDF's actual word coordinates.
               out['consumption']=rows(99,228,{
-                'validFrom':(22,43),'ean':(43,71),'name':(71,126),'site':(126,161),
-                'displayName':(161,207),'billingGroup':(207,235),'activeGroup':(235,260),
-                'price':(420,438),'priceDate':(438,460),'supplier':(460,485),'vs':(495,515),'address':(515,550)
+                'validFrom':(94,121),'ean':(121,145),'name':(145,178),'site':(178,208),
+                'displayName':(208,245),'billingGroup':(245,268),'activeGroup':(268,290),
+                'price':(430,450),'priceDate':(450,475),'supplier':(475,500),'vs':(540,565),'address':(565,595)
               })
               out['generation']=rows(250,340,{
-                'validFrom':(22,43),'ean':(43,75),'name':(75,135),'source':(135,180),
-                'billingGroup':(180,220),'activeGroup':(220,260),'vs':(480,515),'address':(515,570)
+                'validFrom':(94,121),'ean':(121,150),'name':(150,205),'source':(205,250),
+                'billingGroup':(250,285),'activeGroup':(285,320),'vs':(540,565),'address':(565,595)
               })
           print('COUNTS',len(out['consumption']),len(out['generation']))
           print('CONSUMPTION_PREVIEW',json.dumps(out['consumption'][:2],ensure_ascii=False))
