@@ -129,7 +129,6 @@ jobs:
                               shared_ok=False
                       if shared_ok:member_ids=sorted(candidates)
               if mid:member_ids=[mid]
-              else:member_ids=locals().get("member_ids",[]) if 'member_ids' in locals() else []
               sid=site_for((member_ids[0] if member_ids else ident("unassigned",owner)),label,address,rn)
               eid="ean-"+digits
               ean_obj={"id":eid,"ean":digits,"direction":"výroba","validFrom":valid_from,"validTo":None,"memberId":member_ids[0] if len(member_ids)==1 else None,"memberIds":member_ids,"energySiteId":sid,"meteringPointId":None,"ownerName":owner,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
