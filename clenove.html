@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Členové – ENERKOM Jablonecko, z.s.</title>
-<link rel="stylesheet" href="shared-layout.css?v=83-menu-data-hover-3">
+<link rel="stylesheet" href="shared-layout.css?v=85-members-tree-1">
 <style>
 .members-page{max-width:1440px;margin:0 auto;padding:104px 12px 20px}
 .members-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
@@ -42,7 +42,7 @@
 .members-error{padding:18px;color:#9b2c2c;font-size:15px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
 @media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-fields{grid-template-columns:1fr}}
-.members-tree-collapse{display:inline-flex;align-items:center;gap:9px;padding:2px 0;border:0;background:transparent;color:#64748b;font:inherit;cursor:pointer}.members-tree-collapse:hover{color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
+.members-tree-controls{display:flex;align-items:center;gap:12px;min-width:0}.members-tree-controls>span{color:#64748b;font-size:15px;white-space:nowrap}.members-tree-global{width:30px;height:30px;display:grid;place-items:center;padding:4px;border:0;border-radius:5px;background:transparent;color:#64748b;cursor:pointer}.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-global svg{width:20px;height:20px}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:26px;height:30px;padding:2px 0;border:0;border-radius:5px;background:transparent;color:#64748b;font:inherit;cursor:pointer}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 </style>
@@ -52,7 +52,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><strong>Členové a jejich odběrná a výrobní místa</strong><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span id="membersTreeCount">Načítám…</span><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Otevřít energetická místa u všech členů" title="Globálně rozbalit strom na 2. úroveň"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5M4 12h5M4 19h5M9 5l3 3-3 3M9 12l3 3-3 3M15 5h5M15 12h5M15 19h5"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -79,7 +79,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     <p><strong>3. Doba zpracování a poučení o právech:</strong> Tento souhlas uděluji dobrovolně na dobu mého zapojení do sdílení elektřiny v rámci spolku ENERKOM Jablonecko, z.s., nejdéle však do jeho odvolání. Beru na vědomí, že udělení souhlasu není podmínkou členství ve spolku ani účasti na sdílení elektřiny. Souhlas mohu kdykoliv bezplatně odvolat zasláním oznámení na e-mail <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a>; odvoláním souhlasu není dotčena zákonnost zpracování před jeho odvoláním. Dále mám právo požadovat od Správce přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz/" target="_blank" rel="noopener noreferrer">www.uoou.cz</a>).</p>
   </div>
 </div>
-<script src="shared-layout.js?v=84-edc-archive-1"></script>
+<script src="shared-layout.js?v=85-members-tree-1"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 <script>
 (function(){
@@ -88,6 +88,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const count=document.getElementById("membersTreeCount");
  const treeCollapse=document.getElementById("membersTreeCollapse");
  const treeCollapseArrow=document.getElementById("membersTreeCollapseArrow");
+ const treeLevels=document.getElementById("membersTreeLevels");
+ let globalTreeLevel=0;
  function sizeCompactTree(){
   if(!tree.classList.contains("is-compact"))return;
   const panel=tree.closest(".members-tree-panel");
@@ -189,14 +191,34 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const button=make("button","members-tree-select",label);button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
   button.addEventListener("click",()=>renderDetail(kind,item.id));
   const childBox=make("div","members-tree-children");childBox.hidden=true;
+  childBox.dataset.depth=kind==="member"?"2":kind==="site"?"3":"0";
   children.forEach(child=>childBox.append(child));
   toggle.addEventListener("click",()=>{childBox.hidden=!childBox.hidden;toggle.textContent=childBox.hidden?"›":"⌄";toggle.setAttribute("aria-label",childBox.hidden?"Rozbalit":"Sbalit");});
   row.append(toggle,button);wrap.append(row);if(children.length)wrap.append(childBox);
   return wrap;
  }
+ function applyGlobalTreeLevel(level){
+  globalTreeLevel=level;
+  tree.querySelectorAll(".members-tree-children[data-depth]").forEach(box=>{
+   const open=Number(box.dataset.depth)<=level;
+   box.hidden=!open;
+   const toggle=box.previousElementSibling?.querySelector(".members-tree-toggle");
+   if(toggle){toggle.textContent=open?"⌄":"›";toggle.setAttribute("aria-label",open?"Sbalit":"Rozbalit");}
+  });
+  const labels=[
+   ["Otevřít energetická místa u všech členů","Globálně rozbalit strom na 2. úroveň"],
+   ["Otevřít všechny EAN u energetických míst","Globálně rozbalit strom na 3. úroveň"],
+   ["Sbalit všechna energetická místa a EAN","Globálně sbalit celý strom"]
+  ];
+  const next=(level+1)%3;
+  treeLevels.setAttribute("aria-label",labels[next][0]);
+  treeLevels.title=labels[next][1];
+  treeLevels.dataset.level=String(level);
+ }
+ treeLevels.addEventListener("click",()=>applyGlobalTreeLevel((globalTreeLevel+1)%3));
  function renderTree(){
   tree.replaceChildren();
-  count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd";
+  count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
   if(!data.members.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   data.members.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
    const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
@@ -215,7 +237,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   fetch("clenove/data/energeticka-mista.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
   fetch("clenove/data/eany.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
  ]).then(([members,sites,eans])=>{
-  data={members,sites,eans};renderTree();
+  data={members,sites,eans};renderTree();applyGlobalTreeLevel(0);
  }).catch(error=>{
   count.textContent="Chyba načtení";
   tree.replaceChildren(make("div","members-error","Data kartotéky se nepodařilo načíst. Zkontroluj nasazení GitHub Pages."));
