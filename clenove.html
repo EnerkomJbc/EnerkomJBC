@@ -702,8 +702,15 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    try{
     if(restoring){
      const expected=preferenceData.testBackup.preferences;
-     await sendPreferenceAction({action:"restorePreferencesAfterTest"},latest=>
-      !latest.testBackup&&JSON.stringify(latest.preferences)===JSON.stringify(expected),testStatus);
+     await sendPreferenceAction({action:"restorePreferencesAfterTest"},latest=>{
+      if(latest.testBackup||latest.preferences.length!==expected.length)return false;
+      const fields=["id","consumerEanId","sourceEanId","relation","percent"];
+      const byId=new Map(latest.preferences.map(item=>[item.id,item]));
+      return expected.every(item=>{
+       const actual=byId.get(item.id);
+       return !!actual&&fields.every(field=>String(actual[field]??"")===String(item[field]??""));
+      });
+     },testStatus);
     }else{
      const expectedCount=preferenceData.preferences.length;
      await sendPreferenceAction({action:"zeroPreferencesForTest"},latest=>
