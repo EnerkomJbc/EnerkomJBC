@@ -605,7 +605,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   memberEans.forEach(ean=>{
    const site=byId(data.sites,ean.energySiteId);
    const name=eanDisplayName(ean,site);
-   const label=(ean.direction==="výroba"?"Zdroj · ":"")+name;
+   const label=name;
    addTab(ean.id,label,ean.direction);
   });
   detail.append(tabs,panel);
