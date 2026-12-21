@@ -1,42 +1,46 @@
 {
   "schemaVersion": 1,
   "notes": {},
-  "preferences": [
-    {
-      "id": "pref-filip-ludmila-0382",
-      "consumerEanId": "ean-859182400402144550",
-      "sourceEanId": "ean-859182400409410382",
-      "relation": "Syn",
-      "percent": 6,
-      "createdAt": "2026-12-21T00:00:00Z",
-      "updatedAt": "2026-12-21T19:03:05.580Z"
-    },
-    {
-      "id": "pref-filip-ludmila-3137",
-      "consumerEanId": "ean-859182400402144550",
-      "sourceEanId": "ean-859182400407773137",
-      "relation": "Syn",
-      "percent": 3,
-      "createdAt": "2026-12-21T00:00:00Z",
-      "updatedAt": "2026-12-21T19:08:59.711Z"
-    },
-    {
-      "id": "pref-musil-ilonka",
-      "consumerEanId": "ean-859182400400730571",
-      "sourceEanId": "ean-859182400409088024",
-      "relation": "Syn",
-      "percent": 6,
-      "createdAt": "2026-12-21T00:00:00Z",
-      "updatedAt": "2026-12-21T19:04:34.251Z"
-    },
-    {
-      "id": "pref-mxxnavty-k12kbb",
-      "createdAt": "2026-12-21T19:05:51.723Z",
-      "consumerEanId": "ean-859182400701191712",
-      "sourceEanId": "ean-859182400409109149",
-      "relation": "",
-      "percent": 4,
-      "updatedAt": "2026-12-21T19:29:53.409Z"
-    }
-  ]
+  "preferences": [],
+  "testBackup": {
+    "createdAt": "2026-12-21T19:42:51.055Z",
+    "preferences": [
+      {
+        "id": "pref-filip-ludmila-0382",
+        "consumerEanId": "ean-859182400402144550",
+        "sourceEanId": "ean-859182400409410382",
+        "relation": "Syn",
+        "percent": 6,
+        "createdAt": "2026-12-21T00:00:00Z",
+        "updatedAt": "2026-12-21T19:03:05.580Z"
+      },
+      {
+        "id": "pref-filip-ludmila-3137",
+        "consumerEanId": "ean-859182400402144550",
+        "sourceEanId": "ean-859182400407773137",
+        "relation": "Syn",
+        "percent": 3,
+        "createdAt": "2026-12-21T00:00:00Z",
+        "updatedAt": "2026-12-21T19:08:59.711Z"
+      },
+      {
+        "id": "pref-musil-ilonka",
+        "consumerEanId": "ean-859182400400730571",
+        "sourceEanId": "ean-859182400409088024",
+        "relation": "Syn",
+        "percent": 6,
+        "createdAt": "2026-12-21T00:00:00Z",
+        "updatedAt": "2026-12-21T19:04:34.251Z"
+      },
+      {
+        "id": "pref-mxxnavty-k12kbb",
+        "createdAt": "2026-12-21T19:05:51.723Z",
+        "consumerEanId": "ean-859182400701191712",
+        "sourceEanId": "ean-859182400409109149",
+        "relation": "",
+        "percent": 4,
+        "updatedAt": "2026-12-21T19:29:53.409Z"
+      }
+    ]
+  }
 }
