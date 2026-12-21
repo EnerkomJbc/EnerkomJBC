@@ -918,5 +918,21 @@
     },
     "aliasName": "Pavel Gřešula",
     "active": true
+  },
+  {
+    "id": "member-jan-bejdak",
+    "kind": "osoba",
+    "name": "Jan Bejdák",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "aliasName": "Jan Bejdák"
   }
 ]
