@@ -584,13 +584,13 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     }
    }
   }
-  const addTab=(id,label,kind)=>{
+  const addTab=(id,label,kind,ownerDiff)=>{
    const button=make("button","members-record-tab","");
    button.type="button";button.dataset.tabId=id;button.dataset.kind=kind;
    if(ownerDiff)button.append(ownerPersonIcon(false));
    if(kind==="výroba"||kind==="spotřeba"){
     button.append(socketIcon(kind==="výroba"?"#269b72":"#ed963b",kind==="výroba"?"production":"consumption"));
-    const tabLabel=make("span","members-record-tab-label",kind==="výroba"?"FVE "+label:label);
+    const tabLabel=make("span","members-record-tab-label",label);
     button.append(tabLabel);
    }else button.textContent=label;
    if(kind==="spotřeba")button.classList.add("members-record-tab-consumption");
