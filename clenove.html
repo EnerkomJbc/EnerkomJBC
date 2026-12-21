@@ -511,7 +511,158 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    }
    return String(source["Místo odběru"]||site?.name||ean.ean).replace(/^odběr\s*/i,"").trim();
   }
-  function renderEanSubtabs(ean,member,parent,isProduction){
+ 
+ const canEditPreferences=()=>activeRole==="ADMIN"||activeRole==="ADMIN-KARTOTEKA";
+ const preferenceEanLabel=ean=>{
+  const site=byId(data.sites,ean.energySiteId);
+  return eanDisplayName(ean,site)+" · "+(ean.direction==="výroba"?"EANd ":"EANo ")+String(ean.ean||"").slice(-6);
+ };
+ async function sendPreferenceAction(payload,verify){
+  if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-kartotéka.");
+  await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
+  for(let attempt=0;attempt<24;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,3000));
+   const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now(),{cache:"no-store"});
+   if(!response.ok)throw new Error("Centrální zvyhodneni.json nelze ověřit (HTTP "+response.status+").");
+   const latest=await response.json();
+   if(!latest||!Array.isArray(latest.preferences)||!latest.notes)throw new Error("zvyhodneni.json má neočekávanou strukturu.");
+   if(verify(latest)){preferenceData=latest;return latest;}
+  }
+  throw new Error("Zápis nebyl do 72 sekund potvrzen v centrálním zvyhodneni.json.");
+ }
+ function renderEanPreferences(ean,isProduction,parent){
+  const editable=canEditPreferences();
+  const noteSection=make("section","members-preference-section");
+  noteSection.append(make("h3","","Poznámka"));
+  const note=make("textarea","members-preference-note");
+  note.value=String(preferenceData.notes?.[ean.id]||"");
+  note.placeholder="Volná poznámka k návaznostem tohoto EAN…";
+  note.readOnly=!editable;
+  noteSection.append(note);
+  if(editable){
+   const noteSave=make("button","members-preference-note-save","Uložit poznámku");
+   noteSave.type="button";
+   const noteStatus=make("p","members-preference-status","");
+   noteSave.addEventListener("click",async()=>{
+    if(!canEditPreferences()){noteStatus.textContent="Nemáte oprávnění měnit návaznosti.";return;}
+    noteSave.disabled=true;noteStatus.textContent="Ukládám poznámku…";
+    try{
+     const value=note.value.trim();
+     await sendPreferenceAction({action:"savePreferenceNote",eanId:ean.id,note:value},latest=>(latest.notes?.[ean.id]||"")===value);
+     noteStatus.textContent="Poznámka byla uložena.";
+    }catch(error){noteStatus.textContent="Uložení se nepodařilo: "+String(error.message||error);}
+    finally{noteSave.disabled=false;}
+   });
+   noteSection.append(noteSave,noteStatus);
+  }else noteSection.append(make("p","members-preference-status","Pouze pro čtení – změny může provádět ADMIN nebo ADMIN-kartotéka."));
+  parent.append(noteSection);
+
+  const section=make("section","members-preference-section");
+  section.append(make("h3","","Zvýhodnění pro Aproximaci II"));
+  const rows=make("div","");
+  const related=preferenceData.preferences.filter(item=>isProduction?item.sourceEanId===ean.id:item.consumerEanId===ean.id);
+  if(!related.length)rows.append(make("p","members-preference-muted","Zatím není nastavena žádná zvýhodňovací relace."));
+  related.forEach(item=>{
+   const other=byId(data.eans,isProduction?item.consumerEanId:item.sourceEanId);
+   const row=make("div","members-preference-row");
+   row.append(make("span","",other?preferenceEanLabel(other):"EAN nenalezen"));
+   row.append(make("span","members-preference-muted",item.relation||"Bez popisu relace"));
+   row.append(make("strong","",Number(item.percent).toLocaleString("cs-CZ")+" %"));
+   if(editable){
+    const actions=make("div","members-preference-actions");
+    const edit=make("button","","Upravit");edit.type="button";
+    edit.addEventListener("click",()=>{formSelect.value=isProduction?item.consumerEanId:item.sourceEanId;relationInput.value=item.relation||"";percentInput.value=String(item.percent);editingId=item.id;submit.textContent="Uložit změnu";formStatus.textContent="Upravujete existující relaci.";});
+    const remove=make("button","danger","Smazat");remove.type="button";
+    remove.addEventListener("click",async()=>{
+     if(!canEditPreferences())return;
+     if(!confirm("Opravdu odstranit toto zvýhodnění?"))return;
+     remove.disabled=true;formStatus.textContent="Odstraňuji zvýhodnění…";
+     try{
+      await sendPreferenceAction({action:"deletePreference",preferenceId:item.id},latest=>!latest.preferences.some(p=>p.id===item.id));
+      renderMemberWorkspace(currentMemberId,ean.id);
+     }catch(error){formStatus.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
+    });
+    actions.append(edit,remove);row.append(actions);
+   }
+   rows.append(row);
+  });
+  section.append(rows);
+  if(isProduction){
+   const total=related.reduce((sum,item)=>sum+(Number(item.percent)||0),0);
+   section.append(make("p","members-preference-total","Rozdané zvýhodnění z tohoto zdroje: "+total.toLocaleString("cs-CZ")+" % z 100 %"));
+  }
+  if(editable){
+   const form=make("div","members-preference-form");
+   const selectLabel=make("label","","");
+   selectLabel.append(make("span","","Vyber "+(isProduction?"odběrný EAN":"výrobní EAN")));
+   const formSelect=make("select");
+   const options=data.eans.filter(item=>item.direction===(isProduction?"spotřeba":"výroba"));
+   formSelect.append(new Option("Vyber EAN…",""));
+   options.forEach(option=>formSelect.append(new Option(preferenceEanLabel(option),option.id)));
+   selectLabel.append(formSelect);
+   const relationLabel=make("label","","Popis relace");
+   const relationInput=make("input");relationInput.type="text";relationInput.maxLength=160;relationInput.placeholder="např. syn, mamka, soused";
+   relationLabel.append(relationInput);
+   const percentLabel=make("label","","Zvýhodnění (%)");
+   const percentInput=make("input");percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.01";percentInput.value="5";
+   percentLabel.append(percentInput);
+   const submit=make("button","","Přidat relaci");submit.type="button";
+   const cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
+   const formStatus=make("p","members-preference-status","");
+   let editingId="";
+   cancel.addEventListener("click",()=>{editingId="";formSelect.value="";relationInput.value="";percentInput.value="5";submit.textContent="Přidat relaci";cancel.hidden=true;formStatus.textContent="";});
+   submit.addEventListener("click",async()=>{
+    if(!canEditPreferences()){formStatus.textContent="Nemáte oprávnění měnit návaznosti.";return;}
+    const otherId=formSelect.value,percent=Number(percentInput.value),relation=relationInput.value.trim();
+    if(!otherId){formStatus.textContent="Vyberte druhý EAN.";return;}
+    if(!Number.isFinite(percent)||percent<=0||percent>100){formStatus.textContent="Zadejte procento větší než 0 a nejvýše 100.";return;}
+    const consumerEanId=isProduction?otherId:ean.id,sourceEanId=isProduction?ean.id:otherId;
+    const id=editingId||("pref-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8));
+    submit.disabled=true;formStatus.textContent="Ukládám zvýhodnění…";
+    try{
+     await sendPreferenceAction({action:"savePreference",preference:{id,consumerEanId,sourceEanId,relation,percent}},latest=>{
+      const saved=latest.preferences.find(p=>p.id===id);
+      return !!saved&&saved.consumerEanId===consumerEanId&&saved.sourceEanId===sourceEanId&&Number(saved.percent)===percent&&String(saved.relation||"")===relation;
+     });
+     renderMemberWorkspace(currentMemberId,ean.id);
+    }catch(error){formStatus.textContent="Uložení se nepodařilo: "+String(error.message||error);}
+    finally{submit.disabled=false;}
+   });
+   form.append(selectLabel,relationLabel,percentLabel,submit,cancel);
+   section.append(form,formStatus);
+   const editObserver=()=>{cancel.hidden=!editingId;};
+   form.addEventListener("click",editObserver);
+  }else section.append(make("p","members-preference-status","Nastavené relace jsou pouze ke čtení. Přidání, úpravy a mazání jsou dostupné jen rolím ADMIN a ADMIN-kartotéka."));
+  parent.append(section);
+ }
+ const preferenceSummaryOpen=document.getElementById("membersPreferenceSummaryOpen");
+ preferenceSummaryOpen.addEventListener("click",()=>{
+  const overlay=make("div","members-modal-overlay");
+  overlay.style.cssText="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48)";
+  const box=make("div","members-preference-summary");
+  const heading=make("div","");
+  const title=make("h2","","Soupiska zvýhodnění");
+  const close=make("button","members-heading-action","Zavřít");close.type="button";close.addEventListener("click",()=>overlay.remove());
+  heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
+  heading.append(title,close);box.append(heading);
+  box.append(make("p","members-preference-status","Přehled všech aktivních zvýhodňovacích relací pro Aproximaci II."));
+  const table=make("table",""),thead=make("thead"),headRow=make("tr");
+  ["Výrobní zdroj","Odběrné místo","Relace","Zvýhodnění"].forEach(label=>headRow.append(make("th","",label)));
+  thead.append(headRow);table.append(thead);
+  const tbody=make("tbody");
+  preferenceData.preferences.forEach(item=>{
+   const source=byId(data.eans,item.sourceEanId),consumer=byId(data.eans,item.consumerEanId),row=make("tr");
+   [source?preferenceEanLabel(source):"EAN nenalezen",consumer?preferenceEanLabel(consumer):"EAN nenalezen",item.relation||"—",Number(item.percent).toLocaleString("cs-CZ")+" %"].forEach(value=>row.append(make("td","",value)));
+   tbody.append(row);
+  });
+  if(!preferenceData.preferences.length){const row=make("tr");row.append(make("td","","Žádná zvýhodnění nejsou nastavena."));tbody.append(row);}
+  table.append(tbody);box.append(table);
+  if(!canEditPreferences())box.append(make("p","members-preference-status","Soupiska je otevřena pouze pro čtení."));
+  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+  overlay.append(box);document.body.append(overlay);
+ });
+
+ function renderEanSubtabs(ean,member,parent,isProduction){
   const site=byId(data.sites,ean.energySiteId);
   const ownerId=ownerMemberIdFor(ean)||member.id;
   const owner=ownerId?byId(data.members,ownerId):null;
@@ -836,10 +987,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
   fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
   fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
-  fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json");return r.json();})
- ]).then(([members,sites,eans,loadedPermissions])=>{
+  fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json");return r.json();}),
+  fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("zvyhodneni.json");return r.json();})
+ ]).then(([members,sites,eans,loadedPermissions,loadedPreferences])=>{
   if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
-  permissions=loadedPermissions;
+  if(!loadedPreferences||!Array.isArray(loadedPreferences.preferences)||!loadedPreferences.notes)throw Error("zvyhodneni.json má neočekávanou strukturu.");
+  permissions=loadedPermissions;preferenceData=loadedPreferences;
   data={members,sites,eans};renderTree();applyGlobalTreeLevel(0);
  }).catch(error=>{
   count.textContent="Chyba načtení";
