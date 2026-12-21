@@ -284,14 +284,16 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    });
    const results=make("div","");
    results.append(summary);
-   results.append(checkEanList("Pouze v kartotéce",onlyRegister,ean=>{const item=register.get(ean);return item?.direction==="výroba"?"EANd":item?.direction==="spotřeba"?"EANo":"";}));
-   results.append(checkEanList("Pouze v EDC",onlyEdc,ean=>kindFrom(edc,ean)));
-   results.append(checkEanList("Pouze v MARFY",onlyMarfy,ean=>kindFrom(marfy,ean)));
+   results.append(checkEanList("V kartotéce, chybí v EDC i MARFY",onlyRegister,ean=>{const item=register.get(ean);return item?.direction==="výroba"?"EANd":item?.direction==="spotřeba"?"EANo":"";}));
+   results.append(checkEanList("V EDC, chybí v kartotéce",onlyEdc,ean=>kindFrom(edc,ean)));
+   results.append(checkEanList("V MARFY, chybí v kartotéce",onlyMarfy,ean=>kindFrom(marfy,ean)));
    const edcOnly=[...edcSet].filter(ean=>!marfySet.has(ean));
    const marfyOnly=[...marfySet].filter(ean=>!edcSet.has(ean));
    if(edcOnly.length||marfyOnly.length){
     const note=make("p","members-check-sources","Rozdíl mezi samotným EDC a MARFY: "+edcOnly.length+" pouze v EDC, "+marfyOnly.length+" pouze v MARFY.");
     results.append(note);
+    results.append(checkEanList("Rozdíl EDC / MARFY – pouze v EDC",edcOnly,ean=>kindFrom(edc,ean)));
+    results.append(checkEanList("Rozdíl EDC / MARFY – pouze v MARFY",marfyOnly,ean=>kindFrom(marfy,ean)));
    }
    const stamp=file=>file.last_confirmed_at||file.uploaded_at||file.confirmed_at||"čas nepotvrzen";
    const sourceNote=make("p","members-check-sources","Použité soubory: EDC "+edcFile.name+" ("+stamp(edcFile)+") · MARFY "+marfyFile.name+" ("+stamp(marfyFile)+").");
