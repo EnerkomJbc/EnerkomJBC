@@ -473,6 +473,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   showAttributes(parent,member.customAttributes);
   parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
+  function ownerSameLocation(ownerId,member,owner,site){
+   if(ownerId!==member.id)return false;
+   const memberAddress=String(owner?.address||"").trim().toLocaleLowerCase("cs");
+   const siteAddress=String(site?.address||"").trim().toLocaleLowerCase("cs");
+   return !memberAddress||!siteAddress||memberAddress===siteAddress;
+  }
   function eanDisplayName(ean,site){
    const source=ean.sourceData||{};
    if(ean.direction==="výroba"){
@@ -519,7 +525,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      ownerField.append(make("span","members-field-label","Majitel EAN"));
      const ownerValue=make("div","members-field-value");
      ownerValue.style.display="flex";ownerValue.style.alignItems="center";ownerValue.style.gap="9px";
-     ownerValue.append(ownerPersonIcon(ownerId===member.id),make("span","",memberDisplayName(owner)||owner.name||""));
+     ownerValue.append(ownerPersonIcon(ownerSameLocation(ownerId,member,owner,site)),make("span","",memberDisplayName(owner)||owner.name||""));
      ownerField.append(ownerValue);fields.append(ownerField);
      field(fields,"Adresa",owner.address||site?.address||ean.sourceData?.Adresa||"");
      field(fields,"Vztah k členovi",ean.ownerRelation||(ownerId===member.id?"Sám sobě":""));
@@ -538,7 +544,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   definitions.forEach(item=>{
    const button=make("button","members-ean-subtab","");
    button.type="button";button.dataset.tabId=item.id;button.setAttribute("role","tab");
-   if(item.id==="owner"&&owner)button.append(ownerPersonIcon(ownerId===member.id));
+   if(item.id==="owner"&&owner)button.append(ownerPersonIcon(ownerSameLocation(ownerId,member,owner,site)));
    button.append(make("span","",item.label));
    button.setAttribute("aria-selected",item.id==="basic"?"true":"false");
    button.tabIndex=item.id==="basic"?0:-1;
@@ -614,14 +620,15 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const owner=byId(data.members,ownerId);
    const ownerDiff=ownerId!==member.id&&!!owner;
    const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
+   const ownerDisplayMark=ean.ownerDisplayLabel||ownerFirstName;
    const button=make("button","members-record-tab","");
    button.type="button";button.dataset.tabId=ean.id;button.dataset.kind=ean.direction;
    if(ean.direction==="výroba"||ean.direction==="spotřeba"){
     button.append(socketIcon(ean.direction==="výroba"?"#269b72":"#ed963b",ean.direction==="výroba"?"production":"consumption"));
     const tabLabel=make("span","members-record-tab-label",label);
-    if(ean.direction==="spotřeba"&&ownerFirstName){
+    if(ean.direction==="spotřeba"&&ownerDisplayMark){
      tabLabel.append(document.createTextNode(" "));
-     tabLabel.append(make("span","members-tree-owner-name",ownerFirstName));
+     tabLabel.append(make("span","members-tree-owner-name",ownerDisplayMark));
     }
     button.append(tabLabel);
    }else button.textContent=buttonLabel;
@@ -808,11 +815,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     const owner=byId(data.members,ownerId);
     const ownerDiff=ownerId!==member.id&&!!owner;
     const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
+    const ownerDisplayMark=ean.ownerDisplayLabel||ownerFirstName;
     const socketName=isProduction
      ?(source["Označení FVE"]||("FVE "+base+" (EANd "+shortEan(e.ean)+")"))+" · Výrobní"
      :"odběr "+base;
     const socketNode=node(socketName,"site",site||{id:e.energySiteId,name:socketName},[],isProduction?"production":"consumption");
-    return node(eanName,"ean",e,[socketNode],isProduction?"production":"consumption",null,ownerFirstName);
+    return node(eanName,"ean",e,[socketNode],isProduction?"production":"consumption",null,ownerDisplayMark);
    });
    const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
    const memberConsumptionCount=new Set(memberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
