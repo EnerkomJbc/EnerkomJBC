@@ -2092,9 +2092,6 @@ function renderReviewPopup(){
  const rank=new Map(comparisonReview.items.map((item,index)=>[item.consumer,index]));
  const sourceLoadBase=new Map();
  for(const v of [...x.changed,...x.unchanged,...x.removed])sourceLoadBase.set(v.source,(sourceLoadBase.get(v.source)||0)+v.key);
- const initialSort=(a,b)=>reviewSortMode==='consumer'
-   ? rank.get(a.consumer)-rank.get(b.consumer)||originalOrder(a,b)
-   : originalOrder(a,b);
  // Tři průchody: 1) odběry, které samy pouze uvolňují kapacitu;
  // 2) celé odběry, které se stanou proveditelnými po těchto uvolněních;
  // 3) optimalizace zbývajících odběrů podle kapacitního přínosu.
