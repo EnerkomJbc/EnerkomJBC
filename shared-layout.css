@@ -89,9 +89,7 @@ position: fixed;
             overflow: visible;
 }/* Logo otevírá společný příběh ENERKOMu. */
 .header-logo{display:flex;align-items:center;flex:0 0 auto;margin:0;cursor:pointer;border-radius:5px;outline-offset:5px}
-.header-logo svg {
-height: 54px; width: auto;
-}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
+.header-logo img{display:block;height:54px;width:auto;max-width:100%;object-fit:contain;}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
 .file-btn {
 display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;padding:0 12px;
 background:var(--brand-green);color:#fff;border:1px solid transparent;border-radius:6px;
@@ -120,9 +118,7 @@ background:#466947;
 .brand-header {
 gap: 10px; padding: 9px 14px;
 }
-.header-logo svg {
-height: 46px;
-}.header-upload{gap:7px}
+.header-logo img{height:46px;}.header-upload{gap:7px}
 
 
 }
@@ -130,9 +126,7 @@ height: 46px;
 .brand-header {
 gap: 8px;
 }
-.header-logo svg {
-height: 40px;
-}
+.header-logo img{height:40px;}
 .header-upload {
 gap: 6px;
 }
