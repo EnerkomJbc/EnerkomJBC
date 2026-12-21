@@ -119,7 +119,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  "use strict";
  const principlesOpen=document.getElementById("membersPrinciplesOpen");
  const eanCheckOpen=document.getElementById("membersEanCheckOpen");
- const closeMemberModals=()=>document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal").forEach(modal=>modal.style.display="none");
+ const closeMemberModals=()=>document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal,#gdprModal").forEach(modal=>modal.style.display="none");
  const openMemberModal=id=>{closeMemberModals();const modal=document.getElementById(id);if(modal)modal.style.display="flex";};
  principlesOpen.addEventListener("click",()=>openMemberModal("membersPrinciplesModal"));
  
@@ -265,8 +265,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  }
  eanCheckOpen.addEventListener("click",()=>{openMemberModal("membersEanCheckModal");runEanCheck();});
 
- document.querySelectorAll("#membersPrinciplesModal [data-members-modal-close],#membersEanCheckModal [data-members-modal-close]").forEach(button=>button.addEventListener("click",closeMemberModals));
- document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)closeMemberModals();}));
+ document.querySelectorAll("#membersPrinciplesModal [data-members-modal-close],#membersEanCheckModal [data-members-modal-close],#gdprModal [data-close-info]").forEach(button=>button.addEventListener("click",closeMemberModals));
+ document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal,#gdprModal").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)closeMemberModals();}));
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMemberModals();});
  const tree=document.getElementById("membersTree");
  const count=document.getElementById("membersTreeCount");
