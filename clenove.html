@@ -442,7 +442,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    siteIds.forEach(siteId=>{
     const site=byId(data.sites,siteId);if(!site)return;
     const siteEans=memberEans.filter(e=>e.energySiteId===siteId);
-    const displayName=(site.name||"Energetické místo").replace(/^odběr\\s*/i,"").replace(/\\s*\\/.*$/,"").replace(/\\s*\\(EANd.*$/i,"").trim();
+    const displayName=(site.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
     const address=site.address||"";
     const producers=siteEans.filter(e=>e.direction==="výroba");
     const consumers=siteEans.filter(e=>e.direction==="spotřeba");
