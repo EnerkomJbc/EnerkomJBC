@@ -365,6 +365,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const MEMBERS_JSON_URL="https://enerkomjbc.github.io/EnerkomJBC/DATA_WEB/CLENOVE/clenove.json";
  const memberDisplayName=member=>String(member.aliasName||member.name||"");
  const byId=(items,id)=>items.find(x=>x.id===id);
+ const ownerMemberIdFor=ean=>{
+  if(ean.ownerMemberId)return ean.ownerMemberId;
+  const ownerName=String(ean.ownerName||"").trim().toLocaleLowerCase("cs");
+  const owner=ownerName&&data.members.find(member=>[member.name,member.aliasName].some(name=>String(name||"").trim().toLocaleLowerCase("cs")===ownerName));
+  return owner?.id||ean.memberId;
+ };
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=String(text);return el;};
  function field(parent,label,value){
   if(value===null||value===undefined||value==="")return;
@@ -486,7 +492,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   }
   function renderEanSubtabs(ean,member,parent,isProduction){
   const site=byId(data.sites,ean.energySiteId);
-  const ownerId=ean.ownerMemberId||ean.memberId||member.id;
+  const ownerId=ownerMemberIdFor(ean)||member.id;
   const owner=ownerId?byId(data.members,ownerId):null;
   const tabs=make("div","members-ean-subtabs");
   tabs.setAttribute("role","tablist");
@@ -595,7 +601,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   memberEans.forEach(ean=>{
    const site=byId(data.sites,ean.energySiteId);
    const label=eanDisplayName(ean,site);
-   const ownerId=ean.ownerMemberId||ean.memberId||member.id;
+   const ownerId=ownerMemberIdFor(ean)||member.id;
    const owner=byId(data.members,ownerId);
    const ownerDiff=ownerId!==member.id&&!!owner;
    const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
@@ -789,7 +795,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     const source=e.sourceData||{};
     const base=cleanSiteName(site);
     const eanName=eanDisplayName(e,site)||(isProduction?("FVE, "+base+" (EANd "+shortEan(e.ean)+")"):base);
-    const ownerId=e.ownerMemberId||e.memberId||member.id;
+    const ownerId=ownerMemberIdFor(e)||member.id;
     const owner=byId(data.members,ownerId);
     const ownerDiff=ownerId!==member.id&&!!owner;
     const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
