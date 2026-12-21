@@ -92,9 +92,9 @@ position: fixed;
 .header-logo img{display:block;height:54px;width:auto;max-width:100%;object-fit:contain;}
 .header-wordmark{display:flex;flex-direction:column;justify-content:center;gap:1px;color:#749c75;font-family:'Audiowide',sans-serif;font-weight:400;line-height:1.04;white-space:nowrap;letter-spacing:.35px}
 .header-wordmark span:first-child{font-size:19px}
-.header-wordmark span:last-child{font-size:14px;color:#1e293b;letter-spacing:.15px}
-@media(max-width:900px){.header-wordmark span:first-child{font-size:16px}.header-wordmark span:last-child{font-size:12px}}
-@media(max-width:600px){.header-logo img{height:40px}.header-wordmark span:first-child{font-size:13px}.header-wordmark span:last-child{font-size:10px}}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
+.header-wordmark span:last-child{font-size:17px;color:#1e293b;letter-spacing:.15px}
+@media(max-width:900px){.header-wordmark span:first-child{font-size:16px}.header-wordmark span:last-child{font-size:14px}}
+@media(max-width:600px){.header-logo img{height:40px}.header-wordmark span:first-child{font-size:13px}.header-wordmark span:last-child{font-size:12px}}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
 .file-btn {
 display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;padding:0 12px;
 background:var(--brand-green);color:#fff;border:1px solid transparent;border-radius:6px;
@@ -272,11 +272,11 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .info-modal[style*="display: flex"]{display:flex}
 
 /* V85 – oříznutí průhledných okrajů loga bez změny zdrojového PNG. */
-.header-logo .logo-crop{display:block;position:relative;flex:0 0 42px;width:42px;height:42px;overflow:hidden}
-.header-logo .logo-crop img{display:block;width:50px;height:50px;max-width:none;object-fit:contain;transform:translate(-4px,-4px)}
+.header-logo .logo-crop{display:block;position:relative;flex:0 0 50px;width:50px;height:50px;overflow:visible}
+.header-logo .logo-crop img{display:block;width:50px;height:50px;max-width:none;object-fit:contain;transform:none}
 .map-watermark{gap:8px}
-.map-watermark .map-logo-crop{display:block;position:relative;flex:0 0 42px;width:42px;height:42px;overflow:hidden}
-.map-watermark .map-logo-crop img{display:block;width:50px;height:50px;max-width:none;object-fit:contain;transform:translate(-4px,-4px)}
+.map-watermark .map-logo-crop{display:block;position:relative;flex:0 0 50px;width:50px;height:50px;overflow:visible}
+.map-watermark .map-logo-crop img{display:block;width:50px;height:50px;max-width:none;object-fit:contain;transform:none}
 .map-watermark-wordmark{display:flex;flex-direction:column;justify-content:center;gap:1px;color:#749c75;font-family:'Audiowide',sans-serif;font-weight:400;line-height:1.04;white-space:nowrap;letter-spacing:.2px}
 .map-watermark-wordmark span:first-child{font-size:12px}
-.map-watermark-wordmark span:last-child{font-size:9px;color:#1e293b;letter-spacing:.1px}
+.map-watermark-wordmark span:last-child{font-size:11px;color:#1e293b;letter-spacing:.1px}
