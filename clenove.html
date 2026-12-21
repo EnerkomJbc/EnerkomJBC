@@ -815,7 +815,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     const owner=byId(data.members,ownerId);
     const ownerDiff=ownerId!==member.id&&!!owner;
     const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
-    const ownerDisplayMark=ean.ownerDisplayLabel||ownerFirstName;
+    const ownerDisplayMark=e.ownerDisplayLabel||ownerFirstName;
     const socketName=isProduction
      ?(source["Označení FVE"]||("FVE "+base+" (EANd "+shortEan(e.ean)+")"))+" · Výrobní"
      :"odběr "+base;
