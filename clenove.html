@@ -237,7 +237,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(kind)row.append(make("span","members-check-kind",kind));
    const record=data.eans.find(item=>String(item.ean)===ean);
    if(record){
-    const memberNames=(record.memberIds||[record.memberId]).filter(Boolean).map(id=>byId(data.members,id)).filter(Boolean).map(member=>memberDisplayName(member)||member.name);
+    const billingMember=byId(data.members,record.memberId);
+     const memberNames=billingMember?[memberDisplayName(billingMember)||billingMember.name]:[];
     const site=byId(data.sites,record.energySiteId);
     const detail=[...new Set(memberNames),site?.name].filter(Boolean).join(" · ");
     if(detail)row.append(make("span","members-check-detail",detail));
@@ -554,7 +555,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   currentMemberId=memberId;
   const member=byId(data.members,memberId);
   if(!member){detail.replaceChildren(make("div","members-error","Člen nebyl nalezen v načtené evidenci (ID: "+String(memberId||"—")+")."));return;}
-  const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
+  const memberEans=data.eans.filter(e=>e.memberId===member.id);
   detail.replaceChildren();
   detailTitle.textContent=memberDisplayName(member)||member.name||"Člen";
   const tabs=make("div","members-record-tabs");
@@ -632,14 +633,14 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   if(kind==="ean"){
    const ean=byId(data.eans,id);
    if(ean){
-    const memberId=ean.memberId||(Array.isArray(ean.memberIds)?ean.memberIds[0]:null);
+    const memberId=ean.memberId;
     if(memberId){renderMemberWorkspace(memberId,ean.id);return;}
    }
   }
   if(kind==="site"){
    const ean=byId(data.eans,relatedEanId)||data.eans.find(item=>item.energySiteId===id);
    if(ean&&ean.energySiteId===id){
-    const memberId=ean.memberId||(Array.isArray(ean.memberIds)?ean.memberIds[0]:null);
+    const memberId=ean.memberId;
     if(memberId){renderMemberWorkspace(memberId,ean.id);return;}
    }
   }
@@ -781,7 +782,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
   visibleMembers.slice().sort((a,b)=>Number(a.active===false)-Number(b.active===false)||(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
-   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
+   const memberEans=data.eans.filter(e=>e.memberId===member.id);
    const eanNodes=memberEans.map(e=>{
     const site=byId(data.sites,e.energySiteId);
     const isProduction=e.direction==="výroba";
