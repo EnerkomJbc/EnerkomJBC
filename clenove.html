@@ -517,17 +517,19 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      eanHeading.append(make("h2","members-detail-title",site?.name||ean.ean));
      eanHeading.append(make("p","members-detail-kind",isProduction?"Výrobní zdroj · EANd":"Odběrné místo · EANo"));
      eanHeader.append(eanHeading);
-     const owner=ean.ownerMemberId?byId(data.members,ean.ownerMemberId):null;
+     const ownerId=ean.ownerMemberId||(!isProduction?ean.memberId:null);
+     const owner=ownerId?byId(data.members,ownerId):null;
      if(owner){
       const ownerBlock=make("div","members-ean-owner");
-      const samePerson=ean.ownerMemberId===member.id;
+      const samePerson=ownerId===member.id;
       ownerBlock.append(ownerPersonIcon(samePerson));
       const ownerText=make("div","members-ean-owner-text");
       ownerText.append(make("div","members-ean-owner-label","Majitel EAN"));
       ownerText.append(make("div","members-ean-owner-name",memberDisplayName(owner)||owner.name||""));
       const ownerAddress=site?.address||ean.sourceData?.Adresa||"";
       if(ownerAddress)ownerText.append(make("div","members-ean-owner-address",ownerAddress));
-      if(ean.ownerRelation)ownerText.append(make("div","members-ean-owner-relation","Vztah k členovi: "+ean.ownerRelation));
+      const ownerRelation=ean.ownerRelation||(samePerson?"Sám sobě":"");
+      if(ownerRelation)ownerText.append(make("div","members-ean-owner-relation","Vztah k členovi: "+ownerRelation));
       ownerBlock.append(ownerText);
       eanHeader.append(ownerBlock);
      }
