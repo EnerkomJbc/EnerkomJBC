@@ -622,7 +622,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    button.setAttribute("aria-current",selectedMember||selectedEan?"true":"false");
   });
  }
- function renderDetail(kind,id){
+ function renderDetail(kind,id,relatedEanId){
   if(kind==="member"){renderMemberWorkspace(id,null);return;}
   if(kind==="ean"){
    const ean=byId(data.eans,id);
@@ -632,8 +632,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    }
   }
   if(kind==="site"){
-   const ean=data.eans.find(item=>item.energySiteId===id);
-   if(ean){
+   const ean=byId(data.eans,relatedEanId)||data.eans.find(item=>item.energySiteId===id);
+   if(ean&&ean.energySiteId===id){
     const memberId=ean.memberId||(Array.isArray(ean.memberIds)?ean.memberIds[0]:null);
     if(memberId){renderMemberWorkspace(memberId,ean.id);return;}
    }
@@ -704,7 +704,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   }
   return svg;
  }
- function node(label,kind,item,children,variant,memberCounts,ownerFirstName){
+ function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId){
   const wrap=make("div","members-tree-entry");
   const row=make("div","members-tree-node"+(variant?" members-tree-node-"+variant:""));
   const toggle=make("button","members-tree-toggle",children.length?"›":"·");
@@ -721,7 +721,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const color=variant==="production"?"#269b72":"#ed963b";
    button.append(socketIcon(color,variant),make("span","members-tree-label",label));
   }
-  button.addEventListener("click",()=>{try{renderDetail(kind,item.id);}catch(error){detail.replaceChildren(make("div","members-error","Detail se nepodařilo vykreslit: "+String(error&&error.message||error)));console.error("Kartotéka – vykreslení detailu:",error);}});
+  button.addEventListener("click",()=>{try{renderDetail(kind,item.id,relatedEanId);}catch(error){detail.replaceChildren(make("div","members-error","Detail se nepodařilo vykreslit: "+String(error&&error.message||error)));console.error("Kartotéka – vykreslení detailu:",error);}});
   const childBox=make("div","members-tree-children");childBox.hidden=true;
   childBox.dataset.depth=kind==="member"?"2":kind==="ean"?"3":"0";
   children.forEach(child=>childBox.append(child));
@@ -791,7 +791,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     const socketName=isProduction
      ?(source["Označení FVE"]||("FVE "+base+" (EANd "+shortEan(e.ean)+")"))+" · Výrobní"
      :"odběr "+base;
-    const socketNode=node(socketName,"site",site||{id:e.energySiteId,name:socketName},[],isProduction?"production":"consumption");
+    const socketNode=node(socketName,"site",site||{id:e.energySiteId,name:socketName},[],isProduction?"production":"consumption",null,null,e.id);
     return node(eanName,"ean",e,[socketNode],isProduction?"production":"consumption",null,ownerDisplayMark);
    });
    const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
