@@ -46,6 +46,12 @@ function doPost(e) {
     } else if (action === 'savePreferenceNote') {
       requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
       result = savePreferenceNote_(body.eanId, body.note);
+    } else if (action === 'zeroPreferencesForTest') {
+      requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
+      result = zeroPreferencesForTest_();
+    } else if (action === 'restorePreferencesAfterTest') {
+      requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
+      result = restorePreferencesAfterTest_();
     } else {
       throw new Error('Neznámá operace.');
     }
@@ -169,6 +175,44 @@ function deletePreference_(preferenceId) {
     githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: zrušení zvýhodnění ' + preferenceId);
     return { deleted: preferenceId };
+  });
+}
+
+function zeroPreferencesForTest_() {
+  return withLock_(function () {
+    const file = githubGet_(CFG.preferencesPath);
+    const data = JSON.parse(file.text);
+    if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
+    if (data.testBackup && Array.isArray(data.testBackup.preferences)) {
+      throw new Error('Testovací nulování už je aktivní. Nejprve obnovte původní soupisku.');
+    }
+    if (!data.preferences.length) throw new Error('Soupiska už je prázdná; není co dočasně nulovat.');
+    data.testBackup = {
+      createdAt: new Date().toISOString(),
+      preferences: data.preferences
+    };
+    const count = data.preferences.length;
+    data.preferences = [];
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+      file.sha, 'Kartotéka: dočasné nulování zvýhodnění pro TEST');
+    return { zeroed: true, count: count };
+  });
+}
+
+function restorePreferencesAfterTest_() {
+  return withLock_(function () {
+    const file = githubGet_(CFG.preferencesPath);
+    const data = JSON.parse(file.text);
+    if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
+    if (!data.testBackup || !Array.isArray(data.testBackup.preferences)) {
+      throw new Error('Záloha testovací soupisky nebyla nalezena.');
+    }
+    const restored = data.testBackup.preferences;
+    data.preferences = restored;
+    delete data.testBackup;
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+      file.sha, 'Kartotéka: obnovení zvýhodnění po TESTU');
+    return { restored: true, count: restored.length };
   });
 }
 
