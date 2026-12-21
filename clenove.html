@@ -84,7 +84,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-preference-form label{display:grid;gap:4px;color:#64748b;font-size:11px}
 .members-preference-form input,.members-preference-form select{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:13px}
 .members-preference-note-save{margin-top:8px}
-.members-preference-status{margin:8px 0 0;color:#64748b;font-size:12px;line-height:1.45}
+.members-preference-status{margin:8px 0 0;color:#64748b;font-size:12px;line-height:1.45}.members-preference-status.is-saving{display:flex;align-items:center;gap:9px;color:#315d37;font-weight:600}.members-preference-spinner{width:17px;height:17px;flex:0 0 17px;border:2px solid #cbdccf;border-top-color:#2f7b3b;border-radius:50%;animation:membersPreferenceSpin .75s linear infinite}@keyframes membersPreferenceSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.members-preference-spinner{animation-duration:2s}}
 .members-preference-total{margin:8px 0 0;color:#334155;font-size:12px;font-weight:650}
 .members-preference-summary{width:min(980px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
 .members-preference-summary h2{margin:0 0 6px;color:#294d2c}.members-preference-summary table{width:100%;border-collapse:collapse;font-size:13px}.members-preference-summary th,.members-preference-summary td{padding:8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}.members-preference-summary th{background:#f7faf7;color:#64748b}
@@ -517,10 +517,13 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const site=byId(data.sites,ean.energySiteId);
   return eanDisplayName(ean,site)+" · "+(ean.direction==="výroba"?"EANd ":"EANo ")+String(ean.ean||"").slice(-6);
  };
- async function sendPreferenceAction(payload,verify){
+ function setPreferenceSavingStatus(node,message){if(!node)return;node.classList.add("is-saving");node.replaceChildren();const spinner=make("span","members-preference-spinner");spinner.setAttribute("aria-hidden","true");node.append(spinner,document.createTextNode(message));node.setAttribute("role","status");node.setAttribute("aria-live","polite");}
+ async function sendPreferenceAction(payload,verify,statusNode){
   if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-kartotéka.");
+  setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
   for(let attempt=0;attempt<24;attempt++){
+   setPreferenceSavingStatus(statusNode,"Čekám na potvrzení zápisu… ("+(attempt+1)+"/24)");
    await new Promise(resolve=>setTimeout(resolve,3000));
    const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now(),{cache:"no-store"});
    if(!response.ok)throw new Error("Centrální zvyhodneni.json nelze ověřit (HTTP "+response.status+").");
@@ -548,7 +551,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     noteSave.disabled=true;noteStatus.textContent="Ukládám poznámku…";
     try{
      const value=note.value.trim();
-     await sendPreferenceAction({action:"savePreferenceNote",eanId:ean.id,note:value},latest=>(latest.notes?.[ean.id]||"")===value);
+     await sendPreferenceAction({action:"savePreferenceNote",eanId:ean.id,note:value},latest=>(latest.notes?.[ean.id]||"")===value,noteStatus);
      noteStatus.textContent="Poznámka byla uložena.";
     }catch(error){noteStatus.textContent="Uložení se nepodařilo: "+String(error.message||error);}
     finally{noteSave.disabled=false;}
@@ -579,7 +582,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      if(!confirm("Opravdu odstranit toto zvýhodnění?"))return;
      remove.disabled=true;formStatus.textContent="Odstraňuji zvýhodnění…";
      try{
-      await sendPreferenceAction({action:"deletePreference",preferenceId:item.id},latest=>!latest.preferences.some(p=>p.id===item.id));
+      await sendPreferenceAction({action:"deletePreference",preferenceId:item.id},latest=>!latest.preferences.some(p=>p.id===item.id),formStatus);
       renderMemberWorkspace(currentMemberId,ean.id);
      }catch(error){formStatus.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
     });
@@ -624,7 +627,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      await sendPreferenceAction({action:"savePreference",preference:{id,consumerEanId,sourceEanId,relation,percent}},latest=>{
       const saved=latest.preferences.find(p=>p.id===id);
       return !!saved&&saved.consumerEanId===consumerEanId&&saved.sourceEanId===sourceEanId&&Number(saved.percent)===percent&&String(saved.relation||"")===relation;
-     });
+     },formStatus);
      renderMemberWorkspace(currentMemberId,ean.id);
     }catch(error){formStatus.textContent="Uložení se nepodařilo: "+String(error.message||error);}
     finally{submit.disabled=false;}
@@ -700,7 +703,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
       if(!canEditPreferences()||!confirm("Opravdu odstranit toto zvýhodnění?"))return;
       remove.disabled=true;status.textContent="Odstraňuji zvýhodnění…";
       try{
-       await sendPreferenceAction({action:"deletePreference",preferenceId:item.id},latest=>!latest.preferences.some(p=>p.id===item.id));
+       await sendPreferenceAction({action:"deletePreference",preferenceId:item.id},latest=>!latest.preferences.some(p=>p.id===item.id),status);
        if(editingId===item.id)reset();status.textContent="Zvýhodnění bylo odstraněno.";renderRows();
       }catch(error){status.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
      });
@@ -723,7 +726,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      await sendPreferenceAction({action:"savePreference",preference:{id,sourceEanId,consumerEanId,relation,percent}},latest=>{
       const saved=latest.preferences.find(p=>p.id===id);
       return !!saved&&saved.sourceEanId===sourceEanId&&saved.consumerEanId===consumerEanId&&Number(saved.percent)===percent&&String(saved.relation||"")===relation;
-     });
+     },status);
      reset();status.textContent="Zvýhodnění bylo uloženo.";renderRows();
     }catch(error){status.textContent="Uložení se nepodařilo: "+String(error.message||error);}
     finally{submit.disabled=false;}
