@@ -3897,7 +3897,9 @@
       "Provize": "Filip",
       "Návaznosti2": "vlastní odběr haďák mamka",
       "Adresa": "Růžová 1234/15, 466 01 Jablonec nad Nisou"
-    }
+    },
+    "ownerMemberId": "member-ilonka-musil",
+    "ownerRelation": "Matka"
   },
   {
     "id": "ean-859182400408264436",
