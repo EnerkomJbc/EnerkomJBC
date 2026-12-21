@@ -8,7 +8,7 @@
 <style>
 .members-page{max-width:1440px;margin:0 auto;padding:104px 12px 20px}
 .members-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
-.members-heading h1{margin:0;color:#294d2c;font-size:24px}
+.members-heading h1{margin:0;color:#294d2c;font-size:24px}.members-heading-action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;font:600 13px inherit;cursor:pointer;white-space:nowrap}.members-heading-action:hover{background:#f2f7f2}
 .members-subtitle{margin:5px 0 0;color:#64748b;font-size:13px}
 .members-workspace{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
 .members-tree-panel,.members-detail-panel{background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.045);overflow:hidden}
@@ -42,17 +42,17 @@
 .members-error{padding:18px;color:#9b2c2c;font-size:15px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
 @media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-fields{grid-template-columns:1fr}}
-.members-tree-controls{display:flex;align-items:center;gap:12px;min-width:0}.members-tree-controls>span{color:#475569;font-size:15px;font-weight:650;white-space:nowrap}.members-tree-global{width:30px;height:30px;display:grid;place-items:center;padding:4px;border:0;border-radius:5px;background:transparent;color:#64748b;cursor:pointer}.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-global svg{width:20px;height:20px}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:26px;height:30px;padding:2px 0;border:0;border-radius:5px;background:transparent;color:#64748b;font:inherit;cursor:pointer}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
+.members-tree-controls{display:flex;align-items:center;gap:8px;min-width:0}.members-tree-controls>span{color:#475569;font-size:15px;font-weight:650;white-space:nowrap}.members-tree-global,.members-tree-audit{width:32px;height:32px;min-width:32px;display:grid;place-items:center;padding:4px;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#526b55;cursor:pointer;box-sizing:border-box}.members-tree-audit:hover,.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-audit svg,.members-tree-global svg{width:19px;height:19px}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:2px 0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#64748b;font:inherit;cursor:pointer;box-sizing:border-box}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
 <main class="members-page">
- <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div></div>
+ <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Otevřít energetická místa u všech členů" title="Globální ovládání stromu: šipka nahoru sbalí, šipka dolů rozbalí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Budoucí kontrola EAN" title="Budoucí kontrola EAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Otevřít energetická místa u všech členů" title="Globální ovládání stromu: šipka nahoru sbalí, šipka dolů rozbalí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 8l-5-5m13 13 5 5M16 8l5-5M8 16l-5 5"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -62,6 +62,34 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  </div>
  <p class="members-source-note">Zdroj: výchozí evidence ENERKOM. Historické vazby a měřicí místa se doplňují podle dostupných podkladů.</p>
 </main>
+
+<div class="info-modal" id="membersPrinciplesModal" role="dialog" aria-modal="true" aria-labelledby="membersPrinciplesTitle">
+ <div class="info-dialog">
+  <button type="button" class="info-close" data-members-modal-close aria-label="Zavřít">×</button>
+  <h2 id="membersPrinciplesTitle">Popis a princip kartotéky</h2>
+  <p>Toto okno je pracovní dokumentace kartotéky. Budeme zde postupně zapisovat její principy, pravidla, plánované funkce i dlouhodobé vize. Text bude sloužit jako společné zadání pro další rozvoj.</p>
+  <h3>Plánovaná struktura DATA_WEB/</h3>
+  <p><strong>Společná datová vrstva webu</strong></p>
+  <h3>CLENOVE/ – hlavní evidence kartotéky</h3>
+  <ul>
+   <li><strong>clenove.json</strong> – členové</li>
+   <li><strong>energeticka-mista.json</strong> – odběrná a výrobní místa</li>
+   <li><strong>eany.json</strong> – evidence EAN</li>
+   <li><strong>vazby.json</strong> – vazby členů na místa</li>
+   <li><strong>historie.json</strong> – historie změn</li>
+  </ul>
+  <h3>EDC/ – podklady získané z EDC</h3>
+  <h3>MARFY/ – podklady získané z MARFY</h3>
+  <h3>HOURLY/ – již existující hodinová data</h3>
+  <h3>pribeh/ – již existující data příběhu</h3>
+ </div>
+</div>
+<div class="info-modal" id="membersEanCheckModal" role="dialog" aria-modal="true" aria-labelledby="membersEanCheckTitle">
+ <div class="info-dialog">
+  <button type="button" class="info-close" data-members-modal-close aria-label="Zavřít">×</button>
+  <h2 id="membersEanCheckTitle">Místo pro budoucí kontrolu</h2>
+ </div>
+</div>
 <div class="info-modal" id="gdprModal" role="dialog" aria-modal="true" aria-labelledby="gdprTitle">
   <div class="info-dialog">
     <button type="button" class="info-close" data-close-info aria-label="Zavřít">×</button>
@@ -84,6 +112,15 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 <script>
 (function(){
  "use strict";
+ const principlesOpen=document.getElementById("membersPrinciplesOpen");
+ const eanCheckOpen=document.getElementById("membersEanCheckOpen");
+ const closeMemberModals=()=>document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal").forEach(modal=>modal.style.display="none");
+ const openMemberModal=id=>{closeMemberModals();const modal=document.getElementById(id);if(modal)modal.style.display="flex";};
+ principlesOpen.addEventListener("click",()=>openMemberModal("membersPrinciplesModal"));
+ eanCheckOpen.addEventListener("click",()=>openMemberModal("membersEanCheckModal"));
+ document.querySelectorAll("#membersPrinciplesModal [data-members-modal-close],#membersEanCheckModal [data-members-modal-close]").forEach(button=>button.addEventListener("click",closeMemberModals));
+ document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)closeMemberModals();}));
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMemberModals();});
  const tree=document.getElementById("membersTree");
  const count=document.getElementById("membersTreeCount");
  const treeCollapse=document.getElementById("membersTreeCollapse");
