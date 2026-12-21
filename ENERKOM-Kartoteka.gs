@@ -151,7 +151,7 @@ function savePreference_(input) {
     record.relation = relation;
     record.percent = percent;
     record.updatedAt = now;
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: úprava zvýhodnění ' + id);
     return { preference: record, sourceTotal: total };
   });
@@ -166,7 +166,7 @@ function deletePreference_(preferenceId) {
     const before = data.preferences.length;
     data.preferences = data.preferences.filter(function (item) { return item.id !== preferenceId; });
     if (data.preferences.length === before) throw new Error('Zvýhodnění nebylo nalezeno.');
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: zrušení zvýhodnění ' + preferenceId);
     return { deleted: preferenceId };
   });
@@ -181,7 +181,7 @@ function savePreferenceNote_(eanId, note) {
     if (!data || !Array.isArray(data.preferences) || !data.notes) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
     if (note.trim()) data.notes[eanId] = note.trim();
     else delete data.notes[eanId];
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: poznámka návazností EAN ' + eanId);
     return { eanId: eanId, note: note.trim() };
   });
