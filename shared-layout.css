@@ -89,7 +89,12 @@ position: fixed;
             overflow: visible;
 }/* Logo otevírá společný příběh ENERKOMu. */
 .header-logo{display:flex;align-items:center;flex:0 0 auto;margin:0;cursor:pointer;border-radius:5px;outline-offset:5px}
-.header-logo img{display:block;height:54px;width:auto;max-width:100%;object-fit:contain;}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
+.header-logo img{display:block;height:54px;width:auto;max-width:100%;object-fit:contain;}
+.header-wordmark{display:flex;flex-direction:column;justify-content:center;gap:1px;color:#749c75;font-family:'Audiowide',sans-serif;font-weight:400;line-height:1.04;white-space:nowrap;letter-spacing:.35px}
+.header-wordmark span:first-child{font-size:19px}
+.header-wordmark span:last-child{font-size:14px;color:#1e293b;letter-spacing:.15px}
+@media(max-width:900px){.header-wordmark span:first-child{font-size:16px}.header-wordmark span:last-child{font-size:12px}}
+@media(max-width:600px){.header-logo img{height:40px}.header-wordmark span:first-child{font-size:13px}.header-wordmark span:last-child{font-size:10px}}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
 .file-btn {
 display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;padding:0 12px;
 background:var(--brand-green);color:#fff;border:1px solid transparent;border-radius:6px;
