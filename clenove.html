@@ -536,8 +536,10 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    }
   }
   definitions.forEach(item=>{
-   const button=make("button","members-ean-subtab",item.label);
+   const button=make("button","members-ean-subtab","");
    button.type="button";button.dataset.tabId=item.id;button.setAttribute("role","tab");
+   if(item.id==="owner"&&owner)button.append(ownerPersonIcon(ownerId===member.id));
+   button.append(make("span","",item.label));
    button.setAttribute("aria-selected",item.id==="basic"?"true":"false");
    button.tabIndex=item.id==="basic"?0:-1;
    button.addEventListener("click",()=>activate(item.id));
@@ -612,10 +614,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const owner=byId(data.members,ownerId);
    const ownerDiff=ownerId!==member.id&&!!owner;
    const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
-   const buttonLabel=ean.direction==="spotřeba"&&ownerFirstName?label+" "+ownerFirstName:label;
    const button=make("button","members-record-tab","");
    button.type="button";button.dataset.tabId=ean.id;button.dataset.kind=ean.direction;
-   if(ownerDiff)button.append(ownerPersonIcon(false));
    if(ean.direction==="výroba"||ean.direction==="spotřeba"){
     button.append(socketIcon(ean.direction==="výroba"?"#269b72":"#ed963b",ean.direction==="výroba"?"production":"consumption"));
     const tabLabel=make("span","members-record-tab-label",label);
