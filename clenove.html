@@ -475,8 +475,11 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  }
   function eanDisplayName(ean,site){
    const source=ean.sourceData||{};
-   if(ean.direction==="výroba")return source["Označení FVE"]||site?.name||ean.ean;
-   return String(source["Místo odběru"]||site?.name||ean.ean).replace(/^odběr\\s*/i,"").trim();
+   if(ean.direction==="výroba"){
+    const name=String(source["Označení FVE"]||site?.name||ean.ean).trim();
+    return name.replace(/^(?:FVE[\s,·-]*){2,}/i,"FVE ").trim();
+   }
+   return String(source["Místo odběru"]||site?.name||ean.ean).replace(/^odběr\s*/i,"").trim();
   }
   function renderEanSubtabs(ean,member,parent,isProduction){
   const site=byId(data.sites,ean.energySiteId);
@@ -604,8 +607,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   addTab("member","Člen","member");
   memberEans.forEach(ean=>{
    const site=byId(data.sites,ean.energySiteId);
-   const name=eanDisplayName(ean,site);
-   const label=name;
+   const label=eanDisplayName(ean,site);
    const ownerId=ean.ownerMemberId||ean.memberId||member.id;
    const owner=byId(data.members,ownerId);
    addTab(ean.id,label,ean.direction,ownerId!==member.id&&!!owner);
@@ -780,9 +782,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     const isProduction=e.direction==="výroba";
     const source=e.sourceData||{};
     const base=cleanSiteName(site);
-    const eanName=isProduction
-     ?(source["Označení FVE"]||("FVE, "+base+" (EANd "+shortEan(e.ean)+")"))
-     :(source["Místo odběru"]||base).replace(/^odběr\s*/i,"");
+    const eanName=eanDisplayName(e,site)||(isProduction?("FVE, "+base+" (EANd "+shortEan(e.ean)+")"):base);
     const ownerId=e.ownerMemberId||e.memberId||member.id;
     const owner=byId(data.members,ownerId);
     const ownerDiff=ownerId!==member.id&&!!owner;
