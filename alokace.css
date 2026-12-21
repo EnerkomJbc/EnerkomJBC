@@ -421,7 +421,6 @@ body.allocation-page-wide .alokace-main{width:100%;max-width:none;margin-left:0;
 }
 @media(max-width:850px){
  #hourlyYearGraph>.hourly-year-head>.hourly-data-controls-row{grid-template-columns:minmax(0,1fr)!important}
- #hourlyYearGraph .hourly-filter-section .hourly-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #hourlyYearGraph .hourly-window-inline{flex-wrap:wrap!important}
  #hourlyYearGraph .hourly-window-inline .hourly-mode{flex:1 1 30%!important}
 }
