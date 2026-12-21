@@ -88,12 +88,15 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   <ul>
    <li><strong>clenove.json</strong> – členové a jejich kontaktní údaje</li>
    <li><strong>energeticka-mista.json</strong> – odběrná a výrobní místa</li>
-   <li><strong>eany.json</strong> – evidence EAN včetně doplňujících údajů ze zdrojového seznamu; přístupová hesla se nepřenášejí</li>
+   <li><strong>eany.json</strong> – evidence EAN včetně doplňujících údajů ze zdrojového seznamu; přístupové údaje do MARFY zde nejsou ukládány</li>
    <li><strong>vazby.json</strong> – aktuální unikátní vazby členů, míst a EAN</li>
    <li><strong>historie.json</strong> – skutečné změny evidence; nezačíná uměle vytvořenou historií z jednorázového importu</li>
    <li><strong>pravidla.json</strong> – skupiny, cenová pravidla a zachované výběrové seznamy</li>
   </ul>
-  <h3>EDC/ – podklady získané z EDC</h3>
+  <h3>Plánovaná funkce – přístup do MARFY</h3>
+   <p>Do budoucna chceme u každého člena evidovat přihlašovací údaje do MARFY: login a heslo. Tyto údaje mají být dostupné ADMINOVI v kartotéce, přičemž heslo bude možné zobrazit nebo skrýt pomocí ikony oka. Evidence má sloužit k přehledu o přístupech členů do MARFY; jejich přístup je určen pouze k nahlížení.</p>
+   <p><strong>Stav:</strong> jde o plán, nikoli o již vytvořenou funkci. Login ani hesla se nyní v kartotéce neevidují. Před realizací bude navrženo zabezpečené šifrované ukládání mimo veřejné JSON soubory na GitHubu a ověřování oprávnění ADMIN.</p>
+   <h3>EDC/ – podklady získané z EDC</h3>
   <h3>MARFY/ – podklady získané z MARFY</h3>
   <h3>HOURLY/ – již existující hodinová data</h3>
   <h3>pribeh/ – již existující data příběhu</h3>
