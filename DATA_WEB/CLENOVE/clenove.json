@@ -540,7 +540,8 @@
       "sheet": "List1",
       "firstRow": 32
     },
-    "aliasName": "Darina Jelínková"
+    "aliasName": "Darina Jelínková",
+    "showInMainList": false
   },
   {
     "id": "member-e2a9702167de",
