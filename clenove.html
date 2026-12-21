@@ -71,11 +71,29 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-permissions-save{margin-top:10px;padding:8px 12px;border:1px solid #9db59f;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .members-permissions-save:disabled{opacity:.55;cursor:wait}
 .members-permissions-note{margin:8px 0 0;color:#64748b;font-size:11px;line-height:1.45}
+.members-preference-section{margin-top:12px;padding:13px;border:1px solid #d5e2d5;border-radius:8px;background:#fbfdfb}
+.members-preference-section h3{margin:0 0 9px;color:#334155;font-size:14px}
+.members-preference-note{width:100%;min-height:82px;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:13px;resize:vertical}
+.members-preference-row{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(100px,1fr) 76px auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e8eee8;font-size:13px}
+.members-preference-row:last-child{border-bottom:0}
+.members-preference-muted{color:#64748b;font-size:12px}
+.members-preference-actions{display:flex;gap:5px}
+.members-preference-actions button,.members-preference-form button,.members-preference-note-save{padding:7px 9px;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#315d37;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.members-preference-actions button.danger{color:#9b2c2c;border-color:#e4b7b7}
+.members-preference-form{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(120px,1fr) 82px auto auto;gap:8px;align-items:end;margin-top:12px;padding-top:11px;border-top:1px solid #dfe8df}
+.members-preference-form label{display:grid;gap:4px;color:#64748b;font-size:11px}
+.members-preference-form input,.members-preference-form select{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:13px}
+.members-preference-note-save{margin-top:8px}
+.members-preference-status{margin:8px 0 0;color:#64748b;font-size:12px;line-height:1.45}
+.members-preference-total{margin:8px 0 0;color:#334155;font-size:12px;font-weight:650}
+.members-preference-summary{width:min(980px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.members-preference-summary h2{margin:0 0 6px;color:#294d2c}.members-preference-summary table{width:100%;border-collapse:collapse;font-size:13px}.members-preference-summary th,.members-preference-summary td{padding:8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}.members-preference-summary th{background:#f7faf7;color:#64748b}
+@media(max-width:720px){.members-preference-row,.members-preference-form{grid-template-columns:1fr 1fr}.members-preference-actions{grid-column:1/-1}.members-preference-summary{padding:14px}}
 </style>
 </head>
 <body>
 <main class="members-page">
- <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><div class="members-heading-tools"><button class="members-role-toggle" id="membersRoleAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN" title="ADMIN – nejvyšší simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg><span class="role-state-dot" hidden></span></button><button class="members-role-toggle" id="membersRoleCatalogAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN-kartotéka" title="ADMIN-kartotéka – omezená simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="M9 12h6"/></svg><span class="role-state-dot" hidden></span></button><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button><p class="members-role-status" id="membersRoleStatus" aria-live="polite">Simulace rolí: žádná role není aktivní</p></div></div>
+ <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><div class="members-heading-tools"><button class="members-role-toggle" id="membersRoleAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN" title="ADMIN – nejvyšší simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg><span class="role-state-dot" hidden></span></button><button class="members-heading-action" id="membersPreferenceSummaryOpen" type="button">Soupiska zvýhodnění</button><button class="members-role-toggle" id="membersRoleCatalogAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN-kartotéka" title="ADMIN-kartotéka – omezená simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="M9 12h6"/></svg><span class="role-state-dot" hidden></span></button><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button><p class="members-role-status" id="membersRoleStatus" aria-live="polite">Simulace rolí: žádná role není aktivní</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
    <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
@@ -357,12 +375,15 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
  let permissions={schemaVersion:1,members:[]};
+ let preferenceData={schemaVersion:1,notes:{},preferences:[]};
  let currentMemberId="";
  const PERMISSIONS_JSON_URL="DATA_WEB/CLENOVE/opravneni.json";
  const PERMISSIONS_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/opravneni.json";
  const memberRolesFor=memberId=>permissions.members.find(item=>item.memberId===memberId)?.roles||[];
  const KARTOTEKA_ENDPOINT="https://script.google.com/macros/s/AKfycbxv_e24U6npEcQOS0b9PNAzZ2MqXA1Kv_wcEH7m0afOl-yVXe2C4DI1O5RrKrLCtlDN/exec";
  const MEMBERS_JSON_URL="https://enerkomjbc.github.io/EnerkomJBC/DATA_WEB/CLENOVE/clenove.json";
+ const PREFERENCES_JSON_URL="DATA_WEB/CLENOVE/zvyhodneni.json";
+ const PREFERENCES_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/zvyhodneni.json";
  const memberDisplayName=member=>String(member.aliasName||member.name||"");
  const byId=(items,id)=>items.find(x=>x.id===id);
  const ownerMemberIdFor=ean=>{
@@ -541,7 +562,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    }else if(active.id==="history"){
     content.append(make("p","members-detail-kind","Historie zatím není k dispozici."));
    }else if(active.id==="links"){
-    content.append(make("p","members-detail-kind","Návaznosti zatím nejsou k dispozici."));
+    renderEanPreferences(ean,isProduction,content);
    }
   }
   definitions.forEach(item=>{
