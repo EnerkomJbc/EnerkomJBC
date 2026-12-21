@@ -24,8 +24,9 @@
       "consumerEanId": "ean-859182400400730571",
       "sourceEanId": "ean-859182400409088024",
       "relation": "Syn",
-      "percent": 5,
-      "createdAt": "2026-12-21T00:00:00Z"
+      "percent": 4,
+      "createdAt": "2026-12-21T00:00:00Z",
+      "updatedAt": "2026-12-21T19:03:37.610Z"
     }
   ]
 }
