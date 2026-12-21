@@ -2,7 +2,7 @@
 'use strict';
 const HEADER=`<header id="sharedSiteHeader" class="brand-header">
         <div class="header-logo" id="enerkomStoryLogo" role="button" tabindex="0" aria-label="Otevřít příběh ENERKOM Jablonecko" title="Příběh ENERKOM Jablonecko">
-            <img src="DATA_WEB/pribeh/assets/ikona-budik.png" alt="ENERKOM Jablonecko">
+            <span class="logo-crop"><img src="DATA_WEB/pribeh/assets/ikona-budik.png" alt="ENERKOM Jablonecko"></span>
             <span class="header-wordmark" aria-label="ENERKOM Jablonecko"><span>ENERKOM</span><span>Jablonecko</span></span>
         </div>
         <div class="header-upload">
