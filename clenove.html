@@ -52,6 +52,14 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-record-tabs{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:8px 12px 0;margin:0;background:#f5f8f5;border-bottom:1px solid #b9cbb9;scrollbar-width:none}
 .members-record-tabs::-webkit-scrollbar{display:none}.members-record-tab{position:relative;flex:0 0 auto;max-width:260px;padding:9px 13px 10px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.members-record-tab[aria-selected="true"]{z-index:1;margin-bottom:-1px;padding-bottom:11px;border-color:#a9bea9;background:#fff;color:#244b29}.members-record-card{min-width:0;padding:18px;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 9px 9px;background:#fff}.members-detail-content{padding:0}.members-detail-content:empty{display:none}.members-alias-editor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:12px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8}.members-alias-editor label{font-size:13px;color:#526452;font-weight:650}.members-alias-editor input{flex:1 1 220px;min-width:140px;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:14px}.members-alias-editor button{padding:8px 12px;border:1px solid #9db59f;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.members-alias-note{flex-basis:100%;margin:0;color:#64748b;font-size:11px}.members-card-person{display:flex;align-items:center;gap:12px;margin:0 0 16px}.members-card-person svg{width:44px;height:36px;flex:0 0 44px}.members-inactive-label{margin-top:4px;color:#7b8490;font-size:12px;font-weight:650}
 .members-ean-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #e5ece5}
+ .members-ean-subtabs{display:flex;gap:5px;flex-wrap:wrap;margin:0;background:#f5f8f5;border:1px solid #cbd8cb;border-bottom:0;border-radius:8px 8px 0 0;padding:10px 12px 0}
+ .members-ean-subtab{padding:9px 13px;border:1px solid #cbd8cb;border-bottom:0;border-radius:7px 7px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+ .members-ean-subtab[aria-selected="true"]{background:#fff;color:#244b29;border-color:#a9bea9;box-shadow:inset 0 2px 0 #6e9a72}
+ .members-ean-subpanel{min-width:0;padding:18px;border:1px solid #b9cbb9;border-radius:0 0 8px 8px;background:#fff}
+ .members-ean-subpanel .members-fields{margin-top:0}
+ .members-ean-owner-panel{display:flex;align-items:flex-start;gap:12px;max-width:560px;padding:8px 2px}
+ .members-ean-owner-panel .members-ean-owner-icon{width:38px;height:38px;flex-basis:38px}
+ @media(max-width:520px){.members-ean-subtabs{gap:3px;padding:7px 7px 0}.members-ean-subtab{padding:8px 9px;font-size:12px}.members-ean-subpanel{padding:12px}}
 .members-ean-heading{min-width:0;flex:1}
 .members-ean-heading .members-detail-kind{margin-bottom:0}
 .members-ean-owner{display:flex;align-items:center;gap:9px;flex:0 1 330px;min-width:220px;padding:5px 0}
@@ -464,7 +472,57 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   showAttributes(parent,member.customAttributes);
   parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
- function renderEnergyCard(ean,parent){
+  function renderConsumptionEanTabs(ean,member,parent){
+  const site=byId(data.sites,ean.energySiteId);
+  const ownerId=ean.ownerMemberId||ean.memberId;
+  const owner=ownerId?byId(data.members,ownerId):null;
+  const tabs=make("div","members-ean-subtabs");
+  tabs.setAttribute("role","tablist");
+  tabs.setAttribute("aria-label","Informace o odběrném místě");
+  const content=make("div","members-ean-subpanel");
+  const definitions=[{id:"place",label:"Odběrné místo"},{id:"owner",label:"Majitel EAN"},{id:"attributes",label:"Evidované údaje"}];
+  function activate(tabId){
+   const active=definitions.find(item=>item.id===tabId)||definitions[0];
+   tabs.replaceChildren();
+   [active,...definitions.filter(item=>item.id!==active.id)].forEach(item=>{
+    const button=make("button","members-ean-subtab",item.label);
+    button.type="button";button.setAttribute("role","tab");
+    button.setAttribute("aria-selected",item.id===active.id?"true":"false");
+    button.addEventListener("click",()=>activate(item.id));
+    tabs.append(button);
+   });
+   content.replaceChildren();
+   if(active.id==="place"){
+    const fields=make("div","members-fields");
+    field(fields,"Název místa",site?.name||ean.sourceData?.["Místo odběru"]||"");
+    field(fields,"Číslo EAN",ean.ean);
+    field(fields,"Platnost od",ean.validFrom);
+    field(fields,"Adresa",site?.address||ean.sourceData?.Adresa||"");
+    content.append(fields);
+   }else if(active.id==="owner"){
+    if(owner){
+     const ownerBlock=make("div","members-ean-owner-panel");
+     const samePerson=ownerId===member.id;
+     ownerBlock.append(ownerPersonIcon(samePerson));
+     const info=make("div","members-ean-owner-text");
+     info.append(make("div","members-ean-owner-label","Majitel EAN"));
+     info.append(make("div","members-ean-owner-name",memberDisplayName(owner)||owner.name||""));
+     const address=owner.address||site?.address||ean.sourceData?.Adresa||"";
+     if(address)info.append(make("div","members-ean-owner-address",address));
+     const relation=ean.ownerRelation||(samePerson?"Sám sobě":"");
+     if(relation)info.append(make("div","members-ean-owner-relation","Vztah k členovi: "+relation));
+     ownerBlock.append(info);content.append(ownerBlock);
+    }else content.append(make("p","members-detail-kind","Majitel EAN není v evidenci přiřazen."));
+   }else{
+    showAttributes(content,site?.customAttributes);
+    showAttributes(content,ean.customAttributes);
+    content.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
+   }
+  }
+  parent.append(tabs,content);
+  activate("place");
+ }
+function renderEnergyCard(ean,parent){
   parent=parent||detail;
   const fields=make("div","members-fields");
   const site=byId(data.sites,ean.energySiteId);
@@ -517,24 +575,27 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      eanHeading.append(make("h2","members-detail-title",site?.name||ean.ean));
      eanHeading.append(make("p","members-detail-kind",isProduction?"Výrobní zdroj · EANd":"Odběrné místo · EANo"));
      eanHeader.append(eanHeading);
-     const ownerId=ean.ownerMemberId||(!isProduction?ean.memberId:null);
-     const owner=ownerId?byId(data.members,ownerId):null;
-     if(owner){
-      const ownerBlock=make("div","members-ean-owner");
-      const samePerson=ownerId===member.id;
-      ownerBlock.append(ownerPersonIcon(samePerson));
-      const ownerText=make("div","members-ean-owner-text");
-      ownerText.append(make("div","members-ean-owner-label","Majitel EAN"));
-      ownerText.append(make("div","members-ean-owner-name",memberDisplayName(owner)||owner.name||""));
-      const ownerAddress=site?.address||ean.sourceData?.Adresa||"";
-      if(ownerAddress)ownerText.append(make("div","members-ean-owner-address",ownerAddress));
-      const ownerRelation=ean.ownerRelation||(samePerson?"Sám sobě":"");
-      if(ownerRelation)ownerText.append(make("div","members-ean-owner-relation","Vztah k členovi: "+ownerRelation));
-      ownerBlock.append(ownerText);
-      eanHeader.append(ownerBlock);
-     }
      panel.append(eanHeader);
-     renderEnergyCard(ean,panel);
+     if(!isProduction){
+      renderConsumptionEanTabs(ean,member,panel);
+     }else{
+      const ownerId=ean.ownerMemberId||null;
+      const owner=ownerId?byId(data.members,ownerId):null;
+      if(owner){
+       const ownerBlock=make("div","members-ean-owner");
+       const samePerson=ownerId===member.id;
+       ownerBlock.append(ownerPersonIcon(samePerson));
+       const ownerText=make("div","members-ean-owner-text");
+       ownerText.append(make("div","members-ean-owner-label","Majitel EAN"));
+       ownerText.append(make("div","members-ean-owner-name",memberDisplayName(owner)||owner.name||""));
+       const ownerAddress=owner.address||site?.address||ean.sourceData?.Adresa||"";
+       if(ownerAddress)ownerText.append(make("div","members-ean-owner-address",ownerAddress));
+       if(ean.ownerRelation)ownerText.append(make("div","members-ean-owner-relation","Vztah k členovi: "+ean.ownerRelation));
+       ownerBlock.append(ownerText);
+       eanHeader.append(ownerBlock);
+      }
+      renderEnergyCard(ean,panel);
+     }
     }
    }
   }
