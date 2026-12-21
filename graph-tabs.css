@@ -24,7 +24,8 @@ html.graph-embed #all-history-graph-section,html.graph-embed #hourlyYearGraph{wi
 html.graph-embed #all-history-graph-section{margin:0!important}
 html.graph-embed #hourlyYearGraph{margin:0!important;min-height:0!important;height:auto!important;}
 
-/* Izolace vloženého grafu: skrývá i později vytvořené sourozenecké prvky stránky. */
+/* Izolace vloženého grafu: mimo grafovou větev nesmí zůstat viditelná hlavička ani jiný obsah stránky. */
+html.graph-embed .graph-embed-away{display:none!important}
 html.graph-embed body > :not(.graph-embed-keep):not(.graph-embed-root),
 html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-root){display:none!important}
 
