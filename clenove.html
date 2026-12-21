@@ -564,6 +564,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     people.push({x:11,color},{x:29,color});
    }else people.push({x:20,color});
   }
+  if(active===false)people.forEach(person=>{person.color="#9ca3af";});
   people.forEach(person=>{
    const head=document.createElementNS(ns,"circle");
    head.setAttribute("cx",String(person.x));head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill","none");head.setAttribute("stroke",person.color);head.setAttribute("stroke-width","2");
@@ -572,7 +573,6 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    body.setAttribute("fill","none");body.setAttribute("stroke",person.color);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
    svg.append(head,body);
   });
-  if(active===false)people.forEach(person=>{person.color="#9ca3af";});
   return svg;
  }
  function mapPinIcon(color){
