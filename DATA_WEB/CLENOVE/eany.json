@@ -4711,13 +4711,13 @@
     "direction": "výroba",
     "validFrom": "2026-06-19",
     "validTo": null,
-    "memberId": "member-17af839fda00",
+    "memberId": "member-69c79db65161",
     "memberIds": [
-      "member-17af839fda00"
+      "member-69c79db65161"
     ],
     "energySiteId": "site-8659476ab270",
     "meteringPointId": null,
-    "ownerName": "Zdeněk Mulač",
+    "ownerName": "SteelForm Technology s.r.o.",
     "customAttributes": [
       {
         "key": "billingGroup",
@@ -4803,7 +4803,8 @@
       "Sloupec1": "vl.odběr Milířská a Zapadlá",
       "Adresa": "Milířská 406, 463 12 Jeřmanice",
       "ORP": "Liberec"
-    }
+    },
+    "ownerMemberId": "member-69c79db65161"
   },
   {
     "id": "ean-859182400409417916",
