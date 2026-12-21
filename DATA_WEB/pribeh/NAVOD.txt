@@ -13,6 +13,6 @@ NÁVOD K ÚPRAVĚ WEBOVÉ PREZENTACE ENERKOM JABLONECKO
    - Otevřete soubor "data.js" v Poznámkovém bloku nebo jiném textovém editoru.
    - Přepište libovolná čísla ve spodní zelené liště (zdroje, odběrná místa, MWh, členové), milníky (včetně textu "44 členů / 12,31MWh") nebo hlavní nadpis.
    - V části "budik" můžete nastavit:
-     * cilovyStupen: číslo 1 až 5 (odpovídá 5 ryskám na budíku i 5 bodům na prohnuté ose).
-     * dobaPohybuMs: rychlost vyjetí ručičky a vybarvení osy v milisekundách (např. 3600 = 3,6 sekundy).
+     * cilovyStupen: číslo 1 až 6 (odpovídá počtu milníků na budíku i bodům na prohnuté ose).
+     * dobaPohybuMs: rychlost vyjetí ručičky a vybarvení osy v milisekundách (8000 = 8 sekund).
      * kmitaniStupne: jak moc se ručička na konci jemně chvěje/kmitá.
