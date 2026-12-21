@@ -4,7 +4,7 @@
 const WEB_DATA = {
   budik: {
     cilovyStupen: "posledni",
-    dobaPohybuMs: 3600,
+    dobaPohybuMs: 8000,
     kmitaniStupne: 1.6
   },
   odkazPoZavreni: "",
