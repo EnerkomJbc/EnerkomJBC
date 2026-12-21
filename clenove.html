@@ -291,9 +291,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   });
  }
  Promise.all([
-  fetch("clenove/data/clenove.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
-  fetch("clenove/data/energeticka-mista.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
-  fetch("clenove/data/eany.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
  ]).then(([members,sites,eans])=>{
   data={members,sites,eans};renderTree();applyGlobalTreeLevel(0);
  }).catch(error=>{
