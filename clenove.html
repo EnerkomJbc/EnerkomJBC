@@ -175,7 +175,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   roleCatalogAdmin.setAttribute("aria-pressed",String(catalogOn));
   roleAdmin.querySelector(".role-state-dot").hidden=!adminOn;
   roleCatalogAdmin.querySelector(".role-state-dot").hidden=!catalogOn;
-  roleStatus.textContent=adminOn?"Aktivní simulace: ADMIN – všechna připravovaná oprávnění":catalogOn?"Aktivní simulace: ADMIN-kartotéka – správa aliasů":"Simulace rolí: žádná role není aktivní";
+  roleStatus.textContent=adminOn?"Aktivní simulace: ADMIN – všechna připravovaná oprávnění":catalogOn?"Aktivní simulace: ADMIN-kartotéka – správa kartotéky a zvýhodnění":"Simulace rolí: žádná role není aktivní";
   document.documentElement.dataset.membersRole=activeRole||"NONE";
   if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
  }
