@@ -567,6 +567,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    body.setAttribute("fill","none");body.setAttribute("stroke",person.color);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
    svg.append(head,body);
   });
+  if(active===false)people.forEach(person=>{person.color="#9ca3af";});
   return svg;
  }
  function mapPinIcon(color){
@@ -599,7 +600,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   toggle.type="button";toggle.disabled=!children.length;toggle.setAttribute("aria-label",children.length?"Rozbalit nebo sbalit":"Bez podřízených záznamů");
   const button=make("button","members-tree-select","");button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
   if(kind==="member"){
-   button.append(memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0),make("span","members-tree-label",label));
+   button.append(memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false),make("span","members-tree-label",label));
   }else if(kind==="ean"){
    const color=item.direction==="výroba"?"#269b72":"#ed963b";
    button.append(mapPinIcon(color),make("span","members-tree-label members-tree-ean-label",label));
