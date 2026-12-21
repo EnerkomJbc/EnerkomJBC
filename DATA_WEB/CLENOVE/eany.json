@@ -1,0 +1,4998 @@
+[
+  {
+    "id": "ean-859182400402025958",
+    "ean": "859182400402025958",
+    "direction": "spotřeba",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "memberId": "member-dd4b747b770d",
+    "energySiteId": "site-d8f92309a681",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.1699988",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-01-29",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D25d / MND",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2004",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "ukončeno duben 2026",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 12
+    },
+    "sourceData": {
+      "EANo": "859182400402025958",
+      "Člen - jméno": "Veronika Bláhová",
+      "Místo odběru": "odběr Palackého_31",
+      "Výběr NICK (jméno + místo odběru)": "Veronika Bláhová-Palackého_31",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "ver.blahu@post.cz",
+      "Dadavatel": "D25d / MND",
+      "Provize": "Filip",
+      "Návaznosti2": "ukončeno duben 2026",
+      "Adresa": "Palackého 1102/31, 466 01 Jablonec nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    },
+    "sourceMarkers": [
+      {
+        "column": "C",
+        "value": "odpojeno III/26"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400402360967",
+    "ean": "859182400402360967",
+    "direction": "spotřeba",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "memberId": "member-01e080a766dc",
+    "energySiteId": "site-2c2c541cb026",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-4 DaFiNa",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.4362472",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-10-12",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D57d / ČEZ",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2006",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Dafina",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 13
+    },
+    "sourceData": {
+      "EANo": "859182400402360967",
+      "Člen - jméno": "DaFiNa",
+      "Místo odběru": "odběr Janov_1132",
+      "Výběr NICK (jméno + místo odběru)": "DaFiNa -Janov_1132",
+      "Fakturační skupina": "FS-4 DaFiNa",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "dafina.janov@gmail.com",
+      "Dadavatel": "D57d / ČEZ",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Dafina",
+      "Adresa": "Janov nad Nisou ev. č. 1132, 468 11 Janov nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400407747534",
+    "ean": "859182400407747534",
+    "direction": "spotřeba",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "memberId": "member-88be2a25154e",
+    "energySiteId": "site-e8b28c0a44ee",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-1 Fila",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.5271500000000002",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-01-31",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D25d / Energie2",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2001",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Palackého",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 14
+    },
+    "sourceData": {
+      "EANo": "859182400407747534",
+      "Člen - jméno": "Filip Provazník 2025",
+      "Místo odběru": "odběr Palackého_29",
+      "Výběr NICK (jméno + místo odběru)": "Filip Provazník 2025-Palackého_29",
+      "Fakturační skupina": "FS-1 Fila",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "filip.provaznik@seznam.cz",
+      "Dadavatel": "D25d / Energie2",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Palackého",
+      "Adresa": "Palackého 2345/29, 466 01 Jablonec nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400402472967",
+    "ean": "859182400402472967",
+    "direction": "spotřeba",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "memberId": "member-ec787c63dec8",
+    "energySiteId": "site-e2f09521533b",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.8279",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-01-13",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D25d / Energie2",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2007",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Dafina",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 15
+    },
+    "sourceData": {
+      "EANo": "859182400402472967",
+      "Člen - jméno": "František Přichystal",
+      "Místo odběru": "odběr Mlýnská_8",
+      "Výběr NICK (jméno + místo odběru)": "František Přichystal-Mlýnská_8",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "mlynska8@volny.cz",
+      "Dadavatel": "D25d / Energie2",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Dafina",
+      "Adresa": "Mlýnská 896/8, 466 01 Jablonec nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400403274478",
+    "ean": "859182400403274478",
+    "direction": "spotřeba",
+    "validFrom": "2025-11-01",
+    "validTo": null,
+    "memberId": "member-86fa6b4f5146",
+    "energySiteId": "site-6965925a25ad",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-3 Pajant",
+        "unit": null,
+        "validFrom": "2025-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2009",
+        "unit": null,
+        "validFrom": "2025-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj  Pajant",
+        "unit": null,
+        "validFrom": "2025-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2025-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 16
+    },
+    "sourceData": {
+      "EANo": "859182400403274478",
+      "Člen - jméno": "Jaroslav Gřešula",
+      "Místo odběru": "odběr Malá_460",
+      "Výběr NICK (jméno + místo odběru)": "Jaroslav Gřešula-Malá_460",
+      "Fakturační skupina": "FS-3 Pajant",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "p.gresula-greko@seznam.cz / alkoholikchevy@gmail.com",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj  Pajant",
+      "Adresa": "Malá 460, 463 12 Liberec XXV-Vesec",
+      "ORP ENERKOM": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400402472660",
+    "ean": "859182400402472660",
+    "direction": "spotřeba",
+    "validFrom": "2025-08-01",
+    "validTo": null,
+    "memberId": "member-0de79a2b69e4",
+    "energySiteId": "site-adde81b12788",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.1900001",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-01-29",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D57d / ČEZ",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2005",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 17
+    },
+    "sourceData": {
+      "EANo": "859182400402472660",
+      "Člen - jméno": "Karel Kominík",
+      "Místo odběru": "odběr Palackého_27",
+      "Výběr NICK (jméno + místo odběru)": "Karel Kominík-Palackého_27",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "kominik.karel@email.cz",
+      "Dadavatel": "D57d / ČEZ",
+      "Provize": "Filip",
+      "Adresa": "Palackého 2397/27, 466 01 Jablonec nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400402144550",
+    "ean": "859182400402144550",
+    "direction": "spotřeba",
+    "validFrom": "2025-06-01",
+    "validTo": null,
+    "memberId": "member-9f2e569e4bb4",
+    "energySiteId": "site-67da6976ee44",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-1 Fila",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.2955",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-12-31",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D02d / ČEZ",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2002",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Palackého",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 18
+    },
+    "sourceData": {
+      "EANo": "859182400402144550",
+      "Člen - jméno": "Ludmila Provazníková",
+      "Místo odběru": "odběr Okružní_6",
+      "Výběr NICK (jméno + místo odběru)": "Ludmila Provazníková-Okružní_6",
+      "Fakturační skupina": "FS-1 Fila",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "provaznikova.ludmila@seznam.cz",
+      "Dadavatel": "D02d / ČEZ",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Palackého",
+      "Adresa": "Okružní 3347/6, 466 01 Jablonec nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400304423630",
+    "ean": "859182400304423630",
+    "direction": "spotřeba",
+    "validFrom": "2025-07-01",
+    "validTo": null,
+    "memberId": "member-7e6ac0952e9a",
+    "energySiteId": "site-981962392f23",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.1944",
+        "unit": "Kč/MWh",
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-11-30",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D02d / PRE",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2008",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Dafina",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Hlavní město Praha",
+        "unit": null,
+        "validFrom": "2025-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 19
+    },
+    "sourceData": {
+      "EANo": "859182400304423630",
+      "Člen - jméno": "Petr Smrček",
+      "Místo odběru": "odběr Stoupající_26",
+      "Výběr NICK (jméno + místo odběru)": "Petr Smrček-Stoupající_26",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "psmrczech@gmail.com",
+      "Dadavatel": "D02d / PRE",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Dafina",
+      "Adresa": "Stoupající 801/26, 190 00 Praha 9 - Prosek",
+      "ORP ENERKOM": "Hlavní město Praha"
+    }
+  },
+  {
+    "id": "ean-859182400400721692",
+    "ean": "859182400400721692",
+    "direction": "spotřeba",
+    "validFrom": "2025-10-01",
+    "validTo": null,
+    "memberId": "member-5440f5775096",
+    "energySiteId": "site-051b6903f0ca",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-1 Fila",
+        "unit": null,
+        "validFrom": "2025-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2003",
+        "unit": null,
+        "validFrom": "2025-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Palackého",
+        "unit": null,
+        "validFrom": "2025-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 20
+    },
+    "sourceData": {
+      "EANo": "859182400400721692",
+      "Člen - jméno": "Veronika Schierova",
+      "Místo odběru": "odběr Kokonínská_65",
+      "Výběr NICK (jméno + místo odběru)": "Veronika Schierova-Kokonínská_65",
+      "Fakturační skupina": "FS-1 Fila",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "veronika.schierova@alutex.cz",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Palackého",
+      "Adresa": "Kokonínská 233/65, 466 06 Jablonec nad Nisou - Vrkoslavice",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400401769136",
+    "ean": "859182400401769136",
+    "direction": "spotřeba",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "memberId": "member-c73a8ced317c",
+    "energySiteId": "site-e5a849ca2745",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.706899999999999",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-04-08",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D25d / ČEZ",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2010",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 21
+    },
+    "sourceData": {
+      "EANo": "859182400401769136",
+      "Člen - jméno": "Tomáš Wierczek",
+      "Místo odběru": "odběr Maršovice_133",
+      "Výběr NICK (jméno + místo odběru)": "Tomáš Wierczek-Maršovice_133",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "tomas.wz@seznam.cz",
+      "Dadavatel": "D25d / ČEZ",
+      "Provize": "Filip",
+      "Adresa": "Maršovice 133, 468 01 Maršovice",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400403067063",
+    "ean": "859182400403067063",
+    "direction": "spotřeba",
+    "validFrom": "2026-02-01",
+    "validTo": null,
+    "memberId": "member-249664f725d0",
+    "energySiteId": "site-85976b6186ed",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.095003",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-10-08",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D25d / ČEZ",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2011",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-02-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 22
+    },
+    "sourceData": {
+      "EANo": "859182400403067063",
+      "Člen - jméno": "Jan Hojda",
+      "Místo odběru": "odběr Družby_83",
+      "Výběr NICK (jméno + místo odběru)": "Jan Hojda-Družby_83",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "jan.hojda@gmail.com",
+      "Dadavatel": "D25d / ČEZ",
+      "Provize": "Filip",
+      "Adresa": "Družby 83, 460 10 Liberec XX-Ostašov",
+      "ORP ENERKOM": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400401748117",
+    "ean": "859182400401748117",
+    "direction": "spotřeba",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "memberId": "member-433a65fa4bf1",
+    "energySiteId": "site-63c2cc7386df",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-2 Bejdys",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "bejdys sestra",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Jenda",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2013",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní 2 zdroje Bejdys",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Tanvald",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 23
+    },
+    "sourceData": {
+      "EANo": "859182400401748117",
+      "Člen - jméno": "Růžena Kozlovska",
+      "Místo odběru": "odběr V.Hamry_614",
+      "Výběr NICK (jméno + místo odběru)": "Růžena Kozlovska-V.Hamry_614",
+      "Fakturační skupina": "FS-2 Bejdys",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "drevob@seznam.cz",
+      "poznámka": "bejdys sestra",
+      "Provize": "Jenda",
+      "Návaznosti2": "vlastní 2 zdroje Bejdys",
+      "Adresa": "Velké Hamry 614, 468 45 Velké Hamry",
+      "ORP ENERKOM": "Tanvald"
+    }
+  },
+  {
+    "id": "ean-859182400407995423",
+    "ean": "859182400407995423",
+    "direction": "spotřeba",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "memberId": "member-70aab52a4d99",
+    "energySiteId": "site-40262e31d17e",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-5 GREKO",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.2100014",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-02-05",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "C45d / ČEZ",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2012",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 24
+    },
+    "sourceData": {
+      "EANo": "859182400407995423",
+      "Člen - jméno": "Greko-Vratislavice",
+      "Místo odběru": "odběr Dlouhomostecká_1147",
+      "Výběr NICK (jméno + místo odběru)": "Greko-Vratislavice-Dlouhomostecká_1147",
+      "Fakturační skupina": "FS-5 GREKO",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "info@greko-elektro.cz",
+      "Dadavatel": "C45d / ČEZ",
+      "Provize": "Filip",
+      "Adresa": "Dlouhomostecká 1147, 463 11 Liberec XXX-Vratislavice nad Nisou",
+      "ORP ENERKOM": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400401761437",
+    "ean": "859182400401761437",
+    "direction": "spotřeba",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "memberId": "member-cab360efbe7f",
+    "energySiteId": "site-d6e0740630cc",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-6 Lachmanová",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.280673",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-02-25",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D57d / Centropol",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Martin",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2015",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "2 odběry, má vlastní FS",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Tanvald",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 25
+    },
+    "sourceData": {
+      "EANo": "859182400401761437",
+      "Člen - jméno": "Lachmanová-Smržovka",
+      "Místo odběru": "odběr Hlavní č.e.24",
+      "Výběr NICK (jméno + místo odběru)": "Lachmanová-Smržovka-Hlavní č.e.24",
+      "Fakturační skupina": "FS-6 Lachmanová",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "lachmanovamark@volny.cz",
+      "Dadavatel": "D57d / Centropol",
+      "Provize": "Martin",
+      "Návaznosti2": "2 odběry, má vlastní FS",
+      "Adresa": "Hlavní ev. č. 24, 468 51 Smržovka",
+      "ORP ENERKOM": "Tanvald"
+    }
+  },
+  {
+    "id": "ean-859182400401581226",
+    "ean": "859182400401581226",
+    "direction": "spotřeba",
+    "validFrom": "2026-03-01",
+    "validTo": null,
+    "memberId": "member-10769ef08d98",
+    "energySiteId": "site-f93e78db93f9",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-6 Lachmanová",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.48",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-03-09",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D57d / Centropol",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Martin",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2016",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "2 odběry, má vlastní FS",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Tanvald",
+        "unit": null,
+        "validFrom": "2026-03-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 26
+    },
+    "sourceData": {
+      "EANo": "859182400401581226",
+      "Člen - jméno": "Lachmanová-Tanvald",
+      "Místo odběru": "odběr K Dubu_482",
+      "Výběr NICK (jméno + místo odběru)": "Lachmanová-Tanvald-K Dubu_482",
+      "Fakturační skupina": "FS-6 Lachmanová",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "lachmanovamark@volny.cz",
+      "Dadavatel": "D57d / Centropol",
+      "Provize": "Martin",
+      "Návaznosti2": "2 odběry, má vlastní FS",
+      "Adresa": "K Dubu 482, 468 41 Tanvald",
+      "ORP ENERKOM": "Tanvald"
+    }
+  },
+  {
+    "id": "ean-859182400401749442",
+    "ean": "859182400401749442",
+    "direction": "spotřeba",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "memberId": "member-c39ad89c13d1",
+    "energySiteId": "site-b946d0f91b80",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-2 Bejdys",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "bejdys sestra",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Jenda",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2014",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní 2 zdroje Bejdys",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Tanvald",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 27
+    },
+    "sourceData": {
+      "EANo": "859182400401749442",
+      "Člen - jméno": "Vladimíra Bejdáková",
+      "Místo odběru": "odběr V.Hamry_609",
+      "Výběr NICK (jméno + místo odběru)": "Vladimíra Bejdáková-V.Hamry_609",
+      "Fakturační skupina": "FS-2 Bejdys",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "drevob@seznam.cz",
+      "poznámka": "bejdys sestra",
+      "Provize": "Jenda",
+      "Návaznosti2": "vlastní 2 zdroje Bejdys",
+      "Adresa": "Velké Hamry 609, 468 45 Velké Hamry",
+      "ORP ENERKOM": "Tanvald"
+    }
+  },
+  {
+    "id": "ean-859182400401313001",
+    "ean": "859182400401313001",
+    "direction": "spotřeba",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "memberId": "member-2a1f95556312",
+    "energySiteId": "site-967047770255",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-10 Standa",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.1340089000000004",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-07-25",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D25d / ČEZ",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2022",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "2 odběry, má vlastní FS",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 28
+    },
+    "sourceData": {
+      "EANo": "859182400401313001",
+      "Člen - jméno": "Stanislav Vaistauer",
+      "Místo odběru": "odběr Jindřichov_115",
+      "Výběr NICK (jméno + místo odběru)": "Stanislav Vaistauer-Jindřichov_115",
+      "Fakturační skupina": "FS-10 Standa",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "EDC",
+      "email": "info@pilaservis.cz",
+      "Dadavatel": "D25d / ČEZ",
+      "Provize": "Filip",
+      "Návaznosti2": "2 odběry, má vlastní FS",
+      "Adresa": "Jindřichov 115, 466 02 Lučany nad Nisou - Jindřichov",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400401762090",
+    "ean": "859182400401762090",
+    "direction": "spotřeba",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "memberId": "member-7c995933988b",
+    "energySiteId": "site-0f4d1c3f655e",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "Marek Dotisk",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "ČEZ",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2021",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Železný Brod",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 29
+    },
+    "sourceData": {
+      "EANo": "859182400401762090",
+      "Člen - jméno": "Karin Dotisková",
+      "Místo odběru": "odběr Krásná_51",
+      "Výběr NICK (jméno + místo odběru)": "Karin Dotisková-Krásná_51",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "EDC",
+      "email": "KarinUlrychova@seznam.cz",
+      "poznámka": "Marek Dotisk",
+      "Dadavatel": "ČEZ",
+      "Provize": "Filip",
+      "Adresa": "Krásná 51, 468 21 Pěnčín - Krásná",
+      "ORP ENERKOM": "Železný Brod"
+    }
+  },
+  {
+    "id": "ean-859182400408314322",
+    "ean": "859182400408314322",
+    "direction": "spotřeba",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "memberId": "member-59d449cb9848",
+    "energySiteId": "site-ad745f8c9e18",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-7 Wojta",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2019",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Alšovice",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Železný Brod",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 30
+    },
+    "sourceData": {
+      "EANo": "859182400408314322",
+      "Člen - jméno": "Petr Vojtěch",
+      "Místo odběru": "odběr Alšovice_245",
+      "Výběr NICK (jméno + místo odběru)": "Petr Vojtěch-Alšovice_245",
+      "Fakturační skupina": "FS-7 Wojta",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "p.vojtech@email.cz",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Alšovice",
+      "Adresa": "Alšovice 245, 468 21 Pěnčín - Alšovice",
+      "ORP ENERKOM": "Železný Brod"
+    },
+    "sourceMarkers": [
+      {
+        "column": "B",
+        "value": "převod od Wojty k 1.4."
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400701191712",
+    "ean": "859182400701191712",
+    "direction": "spotřeba",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "memberId": "member-59d449cb9848",
+    "energySiteId": "site-d70fd79157fc",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-7 Wojta",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "Emílie Turociová",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2020",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Alšovice",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Semily",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 31
+    },
+    "sourceData": {
+      "EANo": "859182400701191712",
+      "Člen - jméno": "Petr Vojtěch",
+      "Místo odběru": "odběr Smrčí_46",
+      "Výběr NICK (jméno + místo odběru)": "Petr Vojtěch-Smrčí_46",
+      "Fakturační skupina": "FS-7 Wojta",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "ANO",
+      "email": "p.vojtech@email.cz",
+      "poznámka": "Emílie Turociová",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Alšovice",
+      "Adresa": "Smrčí 46, 513 01 Záhoří - Smrčí",
+      "ORP ENERKOM": "Semily"
+    },
+    "sourceMarkers": [
+      {
+        "column": "B",
+        "value": "převod od Wojty k 1.4."
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400400035621",
+    "ean": "859182400400035621",
+    "direction": "spotřeba",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "memberId": "member-b4df1a2af624",
+    "energySiteId": "site-c242f91cd15c",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-9 Srnec",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "mamka Srnečka",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "ČEZ",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2018",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Srnec",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 32
+    },
+    "sourceData": {
+      "EANo": "859182400400035621",
+      "Člen - jméno": "Darina Jelínková",
+      "Místo odběru": "odběr V Pastvinách_2",
+      "Výběr NICK (jméno + místo odběru)": "Darina Jelínková-V Pastvinách_2",
+      "Fakturační skupina": "FS-9 Srnec",
+      "akt.skupina": "EnerkomJBC-01",
+      "mapa": "EDC",
+      "email": "prvnipomoc@seznam.cz",
+      "poznámka": "mamka Srnečka",
+      "Dadavatel": "ČEZ",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Srnec",
+      "Adresa": "V Pastvinách 4868/2, 468 04 Jablonec nad Nisou - Proseč nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400408434037",
+    "ean": "859182400408434037",
+    "direction": "spotřeba",
+    "validFrom": "2026-04-01",
+    "validTo": null,
+    "memberId": "member-e2a9702167de",
+    "energySiteId": "site-274532b47039",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-9 Srnec",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "vlastní spotřeba k FVE",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2017",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Srnec",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 33
+    },
+    "sourceData": {
+      "EANo": "859182400408434037",
+      "Člen - jméno": "Jiří Jelínek",
+      "Místo odběru": "odběr Jabloňová_306",
+      "Výběr NICK (jméno + místo odběru)": "Jiří Jelínek-Jabloňová_306",
+      "Fakturační skupina": "FS-9 Srnec",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "prvnipomoc@seznam.cz",
+      "poznámka": "vlastní spotřeba k FVE",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Srnec",
+      "Adresa": "Jabloňová 306, 463 12 Šimonovice - Minkovice",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400408075667",
+    "ean": "859182400408075667",
+    "direction": "spotřeba",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "memberId": "member-b5271a09cfd7",
+    "energySiteId": "site-6da84caa5224",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2024",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 34
+    },
+    "sourceData": {
+      "EANo": "859182400408075667",
+      "Člen - jméno": "Jan Hanzl",
+      "Místo odběru": "odběr Pražského povstání_58",
+      "Výběr NICK (jméno + místo odběru)": "Jan Hanzl-Pražského povstání_58",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "hanzl.honza@gmail.com",
+      "Provize": "Filip",
+      "Adresa": "Pražského povstání 324/58, 466 04 Jablonec nad Nisou - Mšeno nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400408295843",
+    "ean": "859182400408295843",
+    "direction": "spotřeba",
+    "validFrom": "2026-05-01",
+    "validTo": null,
+    "memberId": "member-2a1f95556312",
+    "energySiteId": "site-6c4e01c05024",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-10 Standa",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2023",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "2 odběry, má vlastní FS",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-05-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 35
+    },
+    "sourceData": {
+      "EANo": "859182400408295843",
+      "Člen - jméno": "Stanislav Vaistauer",
+      "Místo odběru": "odběr Vysoká_69",
+      "Výběr NICK (jméno + místo odběru)": "Stanislav Vaistauer-Vysoká_69",
+      "Fakturační skupina": "FS-10 Standa",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "info@pilaservis.cz",
+      "Provize": "Filip",
+      "Návaznosti2": "2 odběry, má vlastní FS",
+      "Adresa": "Vysoká 5339/69, 466 02 Jablonec nad Nisou - Jablonecké Paseky",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400407495473",
+    "ean": "859182400407495473",
+    "direction": "spotřeba",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "memberId": "member-6a32c158916b",
+    "energySiteId": "site-7df06a6075e2",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2025",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 36
+    },
+    "sourceData": {
+      "EANo": "859182400407495473",
+      "Člen - jméno": "Jan Jelínek",
+      "Místo odběru": "odběr Lučany nad Nisou 775",
+      "Výběr NICK (jméno + místo odběru)": "Jan Jelínek-Lučany nad Nisou 775",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "johnyjelinek@seznam.cz",
+      "Provize": "Filip",
+      "Adresa": "Lučany nad Nisou 775, 468 71 Lučany nad Nisou",
+      "ORP ENERKOM": "Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400400204102",
+    "ean": "859182400400204102",
+    "direction": "spotřeba",
+    "validFrom": "2026-06-01",
+    "validTo": null,
+    "memberId": "member-32fd1548689e",
+    "energySiteId": "site-d7dff606a8a8",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-12 Jitka",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2026",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Březnická a palackého",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-06-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 37
+    },
+    "sourceData": {
+      "EANo": "859182400400204102",
+      "Člen - jméno": "Jitka Brodská",
+      "Místo odběru": "odběr Březnická_574",
+      "Výběr NICK (jméno + místo odběru)": "Jitka Brodská-Březnická_574",
+      "Fakturační skupina": "FS-12 Jitka",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "judy.ford@volny.cz",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Březnická a palackého",
+      "Adresa": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov",
+      "ORP ENERKOM": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400401418218",
+    "ean": "859182400401418218",
+    "direction": "spotřeba",
+    "validFrom": "2026-07-01",
+    "validTo": null,
+    "memberId": "member-520b2bbee380",
+    "energySiteId": "site-d364e3c4ba51",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Jenda",
+        "unit": null,
+        "validFrom": "2026-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2027",
+        "unit": null,
+        "validFrom": "2026-07-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 38
+    },
+    "sourceData": {
+      "EANo": "859182400401418218",
+      "Člen - jméno": "Tomáš Hofman",
+      "Místo odběru": "odběr Bedřichov_53",
+      "Výběr NICK (jméno + místo odběru)": "Tomáš Hofman-Bedřichov_53",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "hofino@seznam.cz",
+      "Provize": "Jenda",
+      "Adresa": "Bedřichov 53, 468 12 Bedřichov"
+    }
+  },
+  {
+    "id": "ean-859182400408872754",
+    "ean": "859182400408872754",
+    "direction": "spotřeba",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "memberId": "member-69c79db65161",
+    "energySiteId": "site-8659476ab270",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-11 Steel",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka",
+        "value": "vlastní spotřeba k FVE",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-06-19",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Martin",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2028",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "2 odběry, má vlastní FS",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 39
+    },
+    "sourceData": {
+      "EANo": "859182400408872754",
+      "Člen - jméno": "SteelForm",
+      "Místo odběru": "odběr Milířská_406",
+      "Výběr NICK (jméno + místo odběru)": "SteelForm-Milířská_406",
+      "Fakturační skupina": "FS-11 Steel",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "gabriela.kirchhofova@steelform.cz",
+      "poznámka": "vlastní spotřeba k FVE",
+      "Provize": "Martin",
+      "Návaznosti2": "2 odběry, má vlastní FS",
+      "Adresa": "Milířská 406, 463 12 Jeřmanice",
+      "ORP ENERKOM": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400407782252",
+    "ean": "859182400407782252",
+    "direction": "spotřeba",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "memberId": "member-17af839fda00",
+    "energySiteId": "site-efc8fe871027",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Martin",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2029",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní odběr ze STEEL",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP ENERKOM",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 40
+    },
+    "sourceData": {
+      "EANo": "859182400407782252",
+      "Člen - jméno": "Zdeněk Mulač",
+      "Místo odběru": "odběr Zapadlá_1720",
+      "Výběr NICK (jméno + místo odběru)": "Zdeněk Mulač-Zapadlá_1720",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "zpilot@seznam.cz",
+      "Provize": "Martin",
+      "Návaznosti2": "vlastní odběr ze STEEL",
+      "Adresa": "Zapadlá 1720, 463 11 Liberec XXX-Vratislavice nad Nisou",
+      "ORP ENERKOM": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400401619509",
+    "ean": "859182400401619509",
+    "direction": "spotřeba",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "memberId": "member-eee91c6ff4c9",
+    "energySiteId": "site-66a1670fc585",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.9",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-05-14",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D02d/ČEZ",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2030",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní zdroj Palackého",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 41
+    },
+    "sourceData": {
+      "EANo": "859182400401619509",
+      "Člen - jméno": "Martin Kvapil",
+      "Místo odběru": "odběr Pulečný_88",
+      "Výběr NICK (jméno + místo odběru)": "Martin Kvapil-Pulečný_88",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "martin.kvapil1@gmail.com",
+      "Dadavatel": "D02d/ČEZ",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní zdroj Palackého",
+      "Adresa": "Pulečný 88, 468 02 Pulečný"
+    }
+  },
+  {
+    "id": "ean-859182400401618885",
+    "ean": "859182400401618885",
+    "direction": "spotřeba",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "memberId": "member-70b5b6a81b3f",
+    "energySiteId": "site-8a9bc67a377b",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.66",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-05-14",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D45D/ČEZ",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2031",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 42
+    },
+    "sourceData": {
+      "EANo": "859182400401618885",
+      "Člen - jméno": "Ivana Černá",
+      "Místo odběru": "odběr Pulečný_137",
+      "Výběr NICK (jméno + místo odběru)": "Ivana Černá-Pulečný_137",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "ivana.weishauptova@centrum.cz",
+      "Dadavatel": "D45D/ČEZ",
+      "Provize": "Filip",
+      "Adresa": "Pulečný 137, 468 02 Pulečný"
+    }
+  },
+  {
+    "id": "ean-859182400401901765",
+    "ean": "859182400401901765",
+    "direction": "spotřeba",
+    "validFrom": "2026-08-01",
+    "validTo": null,
+    "memberId": "member-d125e4a55a42",
+    "energySiteId": "site-5fcfecba64f7",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-13 Haďák",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "3.54",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2026-05-31",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D02d/PRE",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2032",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlasní zdroj haďák domů",
+        "unit": null,
+        "validFrom": "2026-08-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 43
+    },
+    "sourceData": {
+      "EANo": "859182400401901765",
+      "Člen - jméno": "Radim Musil",
+      "Místo odběru": "odběr Nad Školkou_4895",
+      "Výběr NICK (jméno + místo odběru)": "Radim Musil-Nad Školkou_4895",
+      "Fakturační skupina": "FS-13 Haďák",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "hadak1977@gmail.com",
+      "Dadavatel": "D02d/PRE",
+      "Provize": "Filip",
+      "Návaznosti2": "vlasní zdroj haďák domů",
+      "Adresa": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400402472950",
+    "ean": "859182400402472950",
+    "direction": "spotřeba",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "memberId": "member-183d14a4f29b",
+    "energySiteId": "site-e2f09521533b",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2033",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "bez odběru,jen z Janova za 0",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 44
+    },
+    "sourceData": {
+      "EANo": "859182400402472950",
+      "Člen - jméno": "JALIS",
+      "Místo odběru": "odběr Mlýnská",
+      "Výběr NICK (jméno + místo odběru)": "JALIS-Mlýnská",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "info@jalis.cz",
+      "Provize": "Filip",
+      "Návaznosti2": "bez odběru,jen z Janova za 0",
+      "Adresa": "Mlýnská 896/8, 466 01 Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400610978060",
+    "ean": "859182400610978060",
+    "direction": "spotřeba",
+    "validFrom": "2026-10-01",
+    "validTo": null,
+    "memberId": "member-96ede74ce966",
+    "energySiteId": "site-3660f94654f3",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "bez FS",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceVT",
+        "label": "Cena VT s DPH",
+        "value": "4.3084107000000005",
+        "unit": "Kč/MWh",
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "priceDate",
+        "label": "Datum ceny",
+        "value": "2025-12-08",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "supplier",
+        "label": "Dodavatel",
+        "value": "D57d/PRE",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2034",
+        "unit": null,
+        "validFrom": "2026-10-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 45
+    },
+    "sourceData": {
+      "EANo": "859182400610978060",
+      "Člen - jméno": "Jiří Fiala",
+      "Místo odběru": "odběr Na Radouči 1503",
+      "Výběr NICK (jméno + místo odběru)": "Jiří Fiala-Na Radouči 1503",
+      "Fakturační skupina": "bez FS",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "jozcu@seznam.cz",
+      "Dadavatel": "D57d/PRE",
+      "Provize": "Filip",
+      "Adresa": "Na Radouči 1503, 293 01 Mladá Boleslav II"
+    }
+  },
+  {
+    "id": "ean-859182400400730571",
+    "ean": "859182400400730571",
+    "direction": "spotřeba",
+    "validFrom": "2026-11-01",
+    "validTo": null,
+    "memberId": "member-d125e4a55a42",
+    "energySiteId": "site-0bc8254f071c",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-13 Haďák",
+        "unit": null,
+        "validFrom": "2026-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2035",
+        "unit": null,
+        "validFrom": "2026-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní odběr haďák mamka",
+        "unit": null,
+        "validFrom": "2026-11-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 46
+    },
+    "sourceData": {
+      "EANo": "859182400400730571",
+      "Člen - jméno": "Radim Musil",
+      "Místo odběru": "odběr Růžová_15",
+      "Výběr NICK (jméno + místo odběru)": "Radim Musil-Růžová_15",
+      "Fakturační skupina": "FS-13 Haďák",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "hadak1977@gmail.com",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní odběr haďák mamka",
+      "Adresa": "Růžová 1234/15, 466 01 Jablonec nad Nisou"
+    }
+  },
+  {
+    "id": "ean-859182400408264436",
+    "ean": "859182400408264436",
+    "direction": "spotřeba",
+    "validFrom": "2027-01-01",
+    "validTo": null,
+    "memberId": "member-b6be41d56dcc",
+    "energySiteId": "site-cb21ed46b9f6",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2027-01-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2027-01-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "2036",
+        "unit": null,
+        "validFrom": "2027-01-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "links",
+        "label": "Návaznosti",
+        "value": "vlastní odběr od Pajanta",
+        "unit": null,
+        "validFrom": "2027-01-01",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 47
+    },
+    "sourceData": {
+      "EANo": "859182400408264436",
+      "Člen - jméno": "Lenka Křenovská",
+      "Místo odběru": "odběr Doubí_129",
+      "Výběr NICK (jméno + místo odběru)": "Lenka Křenovská-Doubí_129",
+      "akt.skupina": "EnerkomJBC-01",
+      "email": "krepka@post.cz",
+      "Provize": "Filip",
+      "Návaznosti2": "vlastní odběr od Pajanta",
+      "Adresa": "Doubí 129, 463 45 Čtveřín - Doubí"
+    }
+  },
+  {
+    "id": "ean-859182400407773137",
+    "ean": "859182400407773137",
+    "direction": "výroba",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "memberId": "member-88be2a25154e",
+    "memberIds": [
+      "member-88be2a25154e"
+    ],
+    "energySiteId": "site-e8b28c0a44ee",
+    "meteringPointId": null,
+    "ownerName": "Filip Provazník",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-1 Fila",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1001",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "3 vl.odběry Filip, Mamka, Verča",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 54
+    },
+    "sourceData": {
+      "EANd": "859182400407773137",
+      "Označení FVE": "FVE Jbc,Palackého_29 (EANd 3137)",
+      "Člen-majitel": "Filip Provazník",
+      "Zdroj": "Jbc,Palackého_29 (EANd 3137)",
+      "Faktur.sk": "FS-1 Fila",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "filip.provaznik@seznam.cz",
+      "Provize": "Filip",
+      "Sloupec1": "3 vl.odběry Filip, Mamka, Verča",
+      "Adresa": "Palackého 2345/29, 466 01 Jablonec nad Nisou",
+      "ORP": "Jablonec nad Nisou"
+    },
+    "sourceMarkers": [
+      {
+        "column": "A",
+        "value": "F"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400409087119",
+    "ean": "859182400409087119",
+    "direction": "výroba",
+    "validFrom": "2025-08-05",
+    "validTo": null,
+    "memberId": "member-86fa6b4f5146",
+    "memberIds": [
+      "member-86fa6b4f5146"
+    ],
+    "energySiteId": "site-11a8ee281a30",
+    "meteringPointId": null,
+    "ownerName": "Pavel Gřešula",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-3 Pajant",
+        "unit": null,
+        "validFrom": "2025-08-05",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-08-05",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-08-05",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1003",
+        "unit": null,
+        "validFrom": "2025-08-05",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "vl.odběr Malá 460",
+        "unit": null,
+        "validFrom": "2025-08-05",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2025-08-05",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 55
+    },
+    "sourceData": {
+      "EANd": "859182400409087119",
+      "Označení FVE": "FVE Lbc, KeKarlovu_92 (EANd 7119)",
+      "Člen-majitel": "Pavel Gřešula",
+      "Zdroj": "Lbc, KeKarlovu_92 (EANd 7119)",
+      "Faktur.sk": "FS-3 Pajant",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "filip.provaznik@gmail.com",
+      "Provize": "Filip",
+      "Sloupec1": "vl.odběr Malá 460",
+      "Adresa": "Ke Karlovu 92, 460 01 Liberec XXXIII-Machnín",
+      "ORP": "Liberec"
+    },
+    "sourceMarkers": [
+      {
+        "column": "A",
+        "value": "F"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400409410382",
+    "ean": "859182400409410382",
+    "direction": "výroba",
+    "validFrom": "2025-05-07",
+    "validTo": null,
+    "memberId": "member-01e080a766dc",
+    "memberIds": [
+      "member-01e080a766dc"
+    ],
+    "energySiteId": "site-2c2c541cb026",
+    "meteringPointId": null,
+    "ownerName": "Filip Provazník",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-4 DaFiNa",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1002",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "vl.odběr Fanda, Smeča, DaFiNa",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-05-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 56
+    },
+    "sourceData": {
+      "EANd": "859182400409410382",
+      "Označení FVE": "FVE Janov_1132 (EANd 0382)",
+      "Člen-majitel": "Filip Provazník",
+      "Zdroj": "Janov_1132 (EANd 0382)",
+      "Faktur.sk": "FS-4 DaFiNa",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "dafina.janov@gmail.com / filip.provaznik@seznam.cz",
+      "Provize": "Filip",
+      "Sloupec1": "vl.odběr Fanda, Smeča, DaFiNa",
+      "Adresa": "Janov nad Nisou ev. č. 1132, 468 11 Janov nad Nisou",
+      "ORP": "Jablonec nad Nisou"
+    },
+    "sourceMarkers": [
+      {
+        "column": "A",
+        "value": "F"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400409509710",
+    "ean": "859182400409509710",
+    "direction": "výroba",
+    "validFrom": "2025-01-07",
+    "validTo": null,
+    "memberId": null,
+    "memberIds": [
+      "member-433a65fa4bf1",
+      "member-c39ad89c13d1"
+    ],
+    "energySiteId": "site-4e7e1c6f1265",
+    "meteringPointId": null,
+    "ownerName": "Jan Bejdák",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-2 Bejdys",
+        "unit": null,
+        "validFrom": "2025-01-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-01-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Jenda",
+        "unit": null,
+        "validFrom": "2025-01-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1004",
+        "unit": null,
+        "validFrom": "2025-01-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "2 vl.odběry V.Hamry",
+        "unit": null,
+        "validFrom": "2025-01-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Tanvald",
+        "unit": null,
+        "validFrom": "2025-01-07",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 57
+    },
+    "sourceData": {
+      "EANd": "859182400409509710",
+      "Označení FVE": "FVE Antonínov (EANd 9710)",
+      "Člen-majitel": "Jan Bejdák",
+      "Zdroj": "Antonínov (EANd 9710)",
+      "Faktur.sk": "FS-2 Bejdys",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "drevob@seznam.cz",
+      "Provize": "Jenda",
+      "Sloupec1": "2 vl.odběry V.Hamry",
+      "Adresa": "Antonínov 10, 468 44 Josefův Důl - Antonínov",
+      "ORP": "Tanvald"
+    },
+    "sourceMarkers": [
+      {
+        "column": "A",
+        "value": "B"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400409369109",
+    "ean": "859182400409369109",
+    "direction": "výroba",
+    "validFrom": "2025-01-08",
+    "validTo": null,
+    "memberId": null,
+    "memberIds": [
+      "member-433a65fa4bf1",
+      "member-c39ad89c13d1"
+    ],
+    "energySiteId": "site-2cdbf1135068",
+    "meteringPointId": null,
+    "ownerName": "Jan Bejdák",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-2 Bejdys",
+        "unit": null,
+        "validFrom": "2025-01-08",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-01-08",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Jenda",
+        "unit": null,
+        "validFrom": "2025-01-08",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1005",
+        "unit": null,
+        "validFrom": "2025-01-08",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "2 vl.odběry V.Hamry",
+        "unit": null,
+        "validFrom": "2025-01-08",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2025-01-08",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 58
+    },
+    "sourceData": {
+      "EANd": "859182400409369109",
+      "Označení FVE": "FVE Rádlo_433 (EANd 9109)",
+      "Člen-majitel": "Jan Bejdák",
+      "Zdroj": "Rádlo_433 (EANd 9109)",
+      "Faktur.sk": "FS-2 Bejdys",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "drevob@seznam.cz",
+      "Provize": "Jenda",
+      "Sloupec1": "2 vl.odběry V.Hamry",
+      "Adresa": "Rádlo 433, 468 03 Rádlo",
+      "ORP": "Jablonec nad Nisou"
+    },
+    "sourceMarkers": [
+      {
+        "column": "A",
+        "value": "B"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400409109149",
+    "ean": "859182400409109149",
+    "direction": "výroba",
+    "validFrom": "2025-01-30",
+    "validTo": null,
+    "memberId": "member-59d449cb9848",
+    "memberIds": [
+      "member-59d449cb9848"
+    ],
+    "energySiteId": "site-ad745f8c9e18",
+    "meteringPointId": null,
+    "ownerName": "Petr Vojtěch",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-7 Wojta",
+        "unit": null,
+        "validFrom": "2025-01-30",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2025-01-30",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2025-01-30",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1006",
+        "unit": null,
+        "validFrom": "2025-01-30",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "2 vl.odběry Wojtta, Smrčí",
+        "unit": null,
+        "validFrom": "2025-01-30",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Železný Brod",
+        "unit": null,
+        "validFrom": "2025-01-30",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 59
+    },
+    "sourceData": {
+      "EANd": "859182400409109149",
+      "Označení FVE": "FVE Alšovice_245 (EANd 9149)",
+      "Člen-majitel": "Petr Vojtěch",
+      "Zdroj": "Alšovice_245 (EANd 9149)",
+      "Faktur.sk": "FS-7 Wojta",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "p.vojtech@email.cz",
+      "Provize": "Filip",
+      "Sloupec1": "2 vl.odběry Wojtta, Smrčí",
+      "Adresa": "Alšovice 245, 468 21 Pěnčín - Alšovice",
+      "ORP": "Železný Brod"
+    }
+  },
+  {
+    "id": "ean-859182400409166289",
+    "ean": "859182400409166289",
+    "direction": "výroba",
+    "validFrom": "2026-03-24",
+    "validTo": null,
+    "memberId": "member-e2a9702167de",
+    "memberIds": [
+      "member-e2a9702167de"
+    ],
+    "energySiteId": "site-274532b47039",
+    "meteringPointId": null,
+    "ownerName": "Jiří Jelínek",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-9 Srnec",
+        "unit": null,
+        "validFrom": "2026-03-24",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-03-24",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-03-24",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1007",
+        "unit": null,
+        "validFrom": "2026-03-24",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "2 vl.odběry Srnec, Darina",
+        "unit": null,
+        "validFrom": "2026-03-24",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-03-24",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 60
+    },
+    "sourceData": {
+      "EANd": "859182400409166289",
+      "Označení FVE": "FVE Lbc, Jabloňová_306 (EANd 6289)",
+      "Člen-majitel": "Jiří Jelínek",
+      "Zdroj": "Lbc, Jabloňová_306 (EANd 6289)",
+      "Faktur.sk": "FS-9 Srnec",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "prvnipomoc@seznam.cz",
+      "Provize": "Filip",
+      "Sloupec1": "2 vl.odběry Srnec, Darina",
+      "Adresa": "Jabloňová 306, 463 12 Šimonovice - Minkovice",
+      "ORP": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400408872747",
+    "ean": "859182400408872747",
+    "direction": "výroba",
+    "validFrom": "2026-06-19",
+    "validTo": null,
+    "memberId": "member-17af839fda00",
+    "memberIds": [
+      "member-17af839fda00"
+    ],
+    "energySiteId": "site-8659476ab270",
+    "meteringPointId": null,
+    "ownerName": "Zdeněk Mulač",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-11 Steel",
+        "unit": null,
+        "validFrom": "2026-06-19",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-06-19",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Martin",
+        "unit": null,
+        "validFrom": "2026-06-19",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1008",
+        "unit": null,
+        "validFrom": "2026-06-19",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "vl.odběr Milířská a Zapadlá",
+        "unit": null,
+        "validFrom": "2026-06-19",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-06-19",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 61
+    },
+    "sourceData": {
+      "EANd": "859182400408872747",
+      "Označení FVE": "FVE SteelForm Milířská_406 (EANd 2747)",
+      "Člen-majitel": "Zdeněk Mulač",
+      "Zdroj": "SteelForm Milířská_406 (EANd 2747)",
+      "Faktur.sk": "FS-11 Steel",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "gabriela.kirchhofova@steelform.cz",
+      "Provize": "Martin",
+      "Sloupec1": "vl.odběr Milířská a Zapadlá",
+      "Adresa": "Milířská 406, 463 12 Jeřmanice",
+      "ORP": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400409417916",
+    "ean": "859182400409417916",
+    "direction": "výroba",
+    "validFrom": "2026-07-03",
+    "validTo": null,
+    "memberId": "member-32fd1548689e",
+    "memberIds": [
+      "member-32fd1548689e"
+    ],
+    "energySiteId": "site-d7dff606a8a8",
+    "meteringPointId": null,
+    "ownerName": "Jitka Brodská",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-12 Jitka",
+        "unit": null,
+        "validFrom": "2026-07-03",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-07-03",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-07-03",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1009",
+        "unit": null,
+        "validFrom": "2026-07-03",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "vl.odběr Březnická",
+        "unit": null,
+        "validFrom": "2026-07-03",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Liberec",
+        "unit": null,
+        "validFrom": "2026-07-03",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 62
+    },
+    "sourceData": {
+      "EANd": "859182400409417916",
+      "Označení FVE": "FVE Březnická_574 (EANd 7916)",
+      "Člen-majitel": "Jitka Brodská",
+      "Zdroj": "Březnická_574 (EANd 7916)",
+      "Faktur.sk": "FS-12 Jitka",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "judy.ford@volny.cz",
+      "Provize": "Filip",
+      "Sloupec1": "vl.odběr Březnická",
+      "Adresa": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov",
+      "ORP": "Liberec"
+    }
+  },
+  {
+    "id": "ean-859182400409088024",
+    "ean": "859182400409088024",
+    "direction": "výroba",
+    "validFrom": "2026-07-16",
+    "validTo": null,
+    "memberId": "member-d125e4a55a42",
+    "memberIds": [
+      "member-d125e4a55a42"
+    ],
+    "energySiteId": "site-5fcfecba64f7",
+    "meteringPointId": null,
+    "ownerName": "Radim Musil",
+    "customAttributes": [
+      {
+        "key": "billingGroup",
+        "label": "Fakturační skupina",
+        "value": "FS-13 Haďák",
+        "unit": null,
+        "validFrom": "2026-07-16",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "activeGroup",
+        "label": "Aktuální skupina",
+        "value": "EnerkomJBC-01",
+        "unit": null,
+        "validFrom": "2026-07-16",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "commission",
+        "label": "Provize",
+        "value": "Filip",
+        "unit": null,
+        "validFrom": "2026-07-16",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "variableSymbol",
+        "label": "Variabilní symbol",
+        "value": "1010",
+        "unit": null,
+        "validFrom": "2026-07-16",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "note",
+        "label": "Poznámka / vlastní odběry",
+        "value": "vl.odběr Nad Školkou",
+        "unit": null,
+        "validFrom": "2026-07-16",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      },
+      {
+        "key": "orp",
+        "label": "ORP",
+        "value": "Jablonec nad Nisou",
+        "unit": null,
+        "validFrom": "2026-07-16",
+        "validTo": null,
+        "observedAt": "2026-12-20",
+        "source": "Excel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "GPT-data/seznam.cz.xlsx",
+      "sheet": "List1",
+      "row": 63
+    },
+    "sourceData": {
+      "EANd": "859182400409088024",
+      "Označení FVE": "FVE Nad Školkou_4895 (EANd 8024)",
+      "Člen-majitel": "Radim Musil",
+      "Zdroj": "Nad Školkou_4895 (EANd 8024)",
+      "Faktur.sk": "FS-13 Haďák",
+      "Aktual.sk": "EnerkomJBC-01",
+      "login email": "hadak1977@gmail.com",
+      "Provize": "Filip",
+      "Sloupec1": "vl.odběr Nad Školkou",
+      "Adresa": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou",
+      "ORP": "Jablonec nad Nisou"
+    }
+  }
+]

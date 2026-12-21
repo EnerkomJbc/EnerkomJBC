@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "code": "23155",
+      "name": "Janov",
+      "owner": "Filip Provazník",
+      "sourceRow": 4
+    },
+    {
+      "code": "22032",
+      "name": "Palackého",
+      "owner": "Filip Provazník",
+      "sourceRow": 5
+    },
+    {
+      "code": "36406",
+      "name": "EnerkomJBC-01",
+      "owner": "Enerkom Jablonecko",
+      "sourceRow": 6
+    }
+  ],
+  "pricingRules": [
+    {
+      "code": "I",
+      "description": "vlastní spotřeba I - do 30% alokace",
+      "sourceRow": 117
+    },
+    {
+      "code": "II",
+      "description": "vl. spotřeba II - od 30% do 60% alokace - pouze ECM",
+      "sourceRow": 118
+    },
+    {
+      "code": "III",
+      "description": "vl. spotřeba III - nad 60% EnerkomJbc 0,5Kč+ ECM Marfy 0,5Kč",
+      "sourceRow": 119
+    },
+    {
+      "code": "IV",
+      "description": "EnerkomJbc 0,5Kč+ ECM Marfy 0,5Kč + Výroba 50%  0,4Kč",
+      "sourceRow": 120
+    },
+    {
+      "code": "V",
+      "description": "EnerkomJbc 0,5Kč+ ECM Marfy 0,5Kč + Výroba 0,8Kč",
+      "sourceRow": 121
+    },
+    {
+      "code": "VI",
+      "description": "*LEX martina Enerk. 0,5Kč+ ECM Marfy 0,45 Kč + Výroba 0,85Kč",
+      "sourceRow": 122
+    },
+    {
+      "code": "*LEX_PPAS - jedná se o zdroje s výkupem r.2026 od PPAS za 850Kč/mWh",
+      "description": "",
+      "sourceRow": 123
+    }
+  ],
+  "pricingNote": "*LEX_PPAS - jedná se o zdroje s výkupem r.2026 od PPAS za 850Kč/mWh",
+  "savedViews": [
+    {
+      "id": "excel-selected-eano",
+      "name": "Výběr EANo z původního seznamu",
+      "records": [
+        {
+          "ean": "Karel Kominík",
+          "memberName": "odběr Palackého_27",
+          "siteName": "Karel Kominík-Palackého_27",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 104
+        },
+        {
+          "ean": "Veronika Bláhová",
+          "memberName": "odběr Palackého_31",
+          "siteName": "Veronika Bláhová-Palackého_31",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 105
+        },
+        {
+          "ean": "Tomáš Wierczek",
+          "memberName": "odběr Maršovice_133",
+          "siteName": "Tomáš Wierczek-Maršovice_133",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 106
+        },
+        {
+          "ean": "Jan Hojda",
+          "memberName": "odběr Družby_83",
+          "siteName": "Jan Hojda-Družby_83",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 107
+        },
+        {
+          "ean": "Karin Dotisková",
+          "memberName": "odběr Krásná_51",
+          "siteName": "Karin Dotisková-Krásná_51",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 108
+        },
+        {
+          "ean": "Jan Hanzl",
+          "memberName": "odběr Pražského povstání_58",
+          "siteName": "Jan Hanzl-Pražského povstání_58",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 109
+        },
+        {
+          "ean": "Jan Jelínek",
+          "memberName": "odběr Lučany nad Nisou 775",
+          "siteName": "Jan Jelínek-Lučany nad Nisou 775",
+          "displayName": "bez FS",
+          "billingGroup": "EnerkomJBC-01",
+          "activeGroup": null,
+          "sourceRow": 110
+        }
+      ]
+    }
+  ]
+}
