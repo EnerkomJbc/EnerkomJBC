@@ -43,6 +43,8 @@
 .members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
 @media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-fields{grid-template-columns:1fr}}
 .members-tree-collapse{display:inline-flex;align-items:center;gap:9px;padding:2px 0;border:0;background:transparent;color:#64748b;font:inherit;cursor:pointer}.members-tree-collapse:hover{color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
+body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
+#membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -86,7 +88,36 @@
  const count=document.getElementById("membersTreeCount");
  const treeCollapse=document.getElementById("membersTreeCollapse");
  const treeCollapseArrow=document.getElementById("membersTreeCollapseArrow");
- treeCollapse.addEventListener("click",()=>{const expanded=treeCollapse.getAttribute("aria-expanded")==="true";tree.hidden=expanded;treeCollapse.setAttribute("aria-expanded",String(!expanded));treeCollapseArrow.textContent=expanded?"▾":"▴";treeCollapse.setAttribute("aria-label",expanded?"Rozbalit seznam členů":"Sbalit seznam členů");});
+ function sizeCompactTree(){
+  if(!tree.classList.contains("is-compact"))return;
+  const panel=tree.closest(".members-tree-panel");
+  const panelHead=panel?.querySelector(".members-panel-head");
+  const footer=document.querySelector(".contact-footer");
+  if(!panel||!panelHead||!footer)return;
+  const footerTop=footer.getBoundingClientRect().top;
+  const treeTop=panel.getBoundingClientRect().top+panelHead.getBoundingClientRect().height;
+  const available=Math.floor(footerTop-treeTop-16);
+  tree.style.maxHeight=Math.max(120,available)+"px";
+ }
+ treeCollapse.addEventListener("click",()=>{
+  const expanded=treeCollapse.getAttribute("aria-expanded")==="true";
+  if(expanded){
+   document.body.classList.add("members-compact-mode");
+   tree.classList.add("is-compact");
+   treeCollapse.setAttribute("aria-expanded","false");
+   treeCollapseArrow.textContent="▾";
+   treeCollapse.setAttribute("aria-label","Rozbalit celý seznam členů");
+   requestAnimationFrame(sizeCompactTree);
+  }else{
+   document.body.classList.remove("members-compact-mode");
+   tree.classList.remove("is-compact");
+   tree.style.maxHeight="";
+   treeCollapse.setAttribute("aria-expanded","true");
+   treeCollapseArrow.textContent="▴";
+   treeCollapse.setAttribute("aria-label","Zmenšit seznam členů");
+  }
+ });
+ window.addEventListener("resize",sizeCompactTree);
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
