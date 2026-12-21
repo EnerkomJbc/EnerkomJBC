@@ -46,6 +46,9 @@
 .members-check-intro{margin:8px 0 14px;color:#64748b;font-size:13px;line-height:1.5}.members-check-status{padding:10px 12px;border:1px solid #d5e2d5;border-radius:7px;background:#f7faf7;color:#475569;font-size:13px}.members-check-status.error{border-color:#e4b7b7;background:#fff7f7;color:#9b2c2c}.members-check-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.members-check-stat{padding:10px;border:1px solid #e5ece5;border-radius:7px;background:#fff}.members-check-stat strong{display:block;color:#294d2c;font-size:21px}.members-check-stat span{display:block;margin-top:3px;color:#64748b;font-size:11px}.members-check-sources{margin:10px 0;color:#64748b;font-size:11px;line-height:1.5}.members-check-section{margin-top:14px}.members-check-section h3{margin:0 0 7px;color:#334155;font-size:14px}.members-check-list{margin:0;padding:0;list-style:none;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}.members-check-list li{padding:8px 10px;border-bottom:1px solid #edf1ed;font-size:12px;overflow-wrap:anywhere}.members-check-list li:last-child{border-bottom:0}.members-check-list .members-check-empty{color:#64748b}.members-check-ean{font-weight:650;color:#26352a;font-variant-numeric:tabular-nums}.members-check-kind{margin-left:7px;color:#64748b}.members-check-detail{display:block;margin-top:3px;color:#64748b;font-size:11px}@media(max-width:520px){.members-check-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
+
+/* Strom kartotéky – vizuální hierarchie podle seznamu MARFY; data zůstávají beze změny */
+.members-tree-entry{min-width:0}.members-tree-node{gap:2px;min-height:36px}.members-tree-children{padding-left:25px;border-left:1px solid #e4ebe4;margin-left:12px}.members-tree-select{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-symbol{width:21px;height:21px;flex:0 0 21px;display:inline-grid;place-items:center;border-radius:5px;font-size:12px;font-weight:750;line-height:1}.members-tree-symbol-member{color:#527a55;background:#eaf2ea;font-size:10px}.members-tree-symbol-production{color:#9a6a16;background:#fff4d9}.members-tree-symbol-consumption{color:#47724b;background:#eaf3eb;font-size:16px}.members-tree-symbol-ean{color:#64748b;background:#f0f3f5;font-size:10px;border:1px solid #dce3e7}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}.members-tree-select[aria-current="true"] .members-tree-symbol{outline:1px solid currentColor;outline-offset:1px}
 </style>
 </head>
 <body>
@@ -367,12 +370,19 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   detail.append(make("p","members-source-note","Zdrojový záznam: "+(item.source?.file||"evidence Excel")+(item.source?.row?" · řádek "+item.source.row:"")));
   tree.querySelectorAll(".members-tree-select").forEach(b=>b.setAttribute("aria-current",b.dataset.kind===kind&&b.dataset.id===id?"true":"false"));
  }
- function node(label,kind,item,children){
+ function node(label,kind,item,children,variant){
   const wrap=make("div","members-tree-entry");
-  const row=make("div","members-tree-node");
+  const row=make("div","members-tree-node"+(variant?" members-tree-node-"+variant:""));
   const toggle=make("button","members-tree-toggle",children.length?"›":"·");
   toggle.type="button";toggle.disabled=!children.length;toggle.setAttribute("aria-label",children.length?"Rozbalit nebo sbalit":"Bez podřízených záznamů");
-  const button=make("button","members-tree-select",label);button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
+  const button=make("button","members-tree-select","");button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
+  if(kind==="member"){
+   button.append(make("span","members-tree-symbol members-tree-symbol-member","●"),make("span","members-tree-label",label));
+  }else if(kind==="site"){
+   button.append(make("span","members-tree-symbol "+(variant==="production"?"members-tree-symbol-production":"members-tree-symbol-consumption"),variant==="production"?"☀":"⌂"),make("span","members-tree-label",label));
+  }else{
+   button.append(make("span","members-tree-symbol members-tree-symbol-ean",variant==="production"?"D":"O"),make("span","members-tree-label",label));
+  }
   button.addEventListener("click",()=>renderDetail(kind,item.id));
   const childBox=make("div","members-tree-children");childBox.hidden=true;
   childBox.dataset.depth=kind==="member"?"2":kind==="site"?"3":"0";
@@ -428,13 +438,24 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   data.members.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
    const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
    const siteIds=[...new Set(memberEans.map(e=>e.energySiteId).filter(Boolean))];
-   const siteNodes=siteIds.map(siteId=>{
-    const site=byId(data.sites,siteId);if(!site)return null;
+   const siteNodes=[];
+   siteIds.forEach(siteId=>{
+    const site=byId(data.sites,siteId);if(!site)return;
     const siteEans=memberEans.filter(e=>e.energySiteId===siteId);
-    const eanNodes=siteEans.map(e=>node(e.ean+" · "+(e.direction==="výroba"?"výroba / EANd":"spotřeba / EANo"),"ean",e,[]));
-    return node((site.name||"Energetické místo")+(site.address?" · "+site.address:""),"site",site,eanNodes);
-   }).filter(Boolean);
-   tree.append(node(member.name,"member",member,siteNodes));
+    const displayName=(site.name||"Energetické místo").replace(/^odběr\\s*/i,"").replace(/\\s*\\/.*$/,"").replace(/\\s*\\(EANd.*$/i,"").trim();
+    const address=site.address||"";
+    const producers=siteEans.filter(e=>e.direction==="výroba");
+    const consumers=siteEans.filter(e=>e.direction==="spotřeba");
+    if(producers.length){
+     const eanNodes=producers.map(e=>node(e.ean+" · EANd","ean",e,[]));
+     siteNodes.push(node("FVE, "+displayName+(address?" · "+address:""),"site",site,eanNodes,"production"));
+    }
+    if(consumers.length){
+     const eanNodes=consumers.map(e=>node(e.ean+" · EANo","ean",e,[]));
+     siteNodes.push(node(displayName+(address?" · "+address:""),"site",site,eanNodes,"consumption"));
+    }
+   });
+   tree.append(node(member.name,"member",member,siteNodes,"member"));
   });
  }
  Promise.all([
