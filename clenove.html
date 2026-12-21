@@ -211,8 +211,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    ["Sbalit všechna energetická místa a EAN","Globálně sbalit celý strom"]
   ];
   const next=(level+1)%3;
-  treeLevels.setAttribute("aria-label",labels[next][0]);
-  treeLevels.title=labels[next][1];
+  treeLevels.setAttribute("aria-label",labels[level][0]);
+  treeLevels.title=labels[level][1];
   treeLevels.dataset.level=String(level);
  }
  treeLevels.addEventListener("click",()=>applyGlobalTreeLevel((globalTreeLevel+1)%3));
