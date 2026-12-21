@@ -27,6 +27,15 @@
       "percent": 6,
       "createdAt": "2026-12-21T00:00:00Z",
       "updatedAt": "2026-12-21T19:04:34.251Z"
+    },
+    {
+      "id": "pref-mxxnavty-k12kbb",
+      "createdAt": "2026-12-21T19:05:51.723Z",
+      "consumerEanId": "ean-859182400701191712",
+      "sourceEanId": "ean-859182400409109149",
+      "relation": "",
+      "percent": 5,
+      "updatedAt": "2026-12-21T19:05:51.723Z"
     }
   ]
 }
