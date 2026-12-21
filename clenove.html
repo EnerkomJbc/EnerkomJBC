@@ -549,7 +549,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  function renderMemberWorkspace(memberId,activeEanId){
   currentMemberId=memberId;
   const member=byId(data.members,memberId);
-  if(!member)return;
+  if(!member){detail.replaceChildren(make("div","members-error","Člen nebyl nalezen v načtené evidenci (ID: "+String(memberId||"—")+")."));return;}
   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
   detail.replaceChildren();
   detailTitle.textContent=memberDisplayName(member)||member.name||"Člen";
@@ -720,7 +720,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(ownerFirstName){labelNode.append(document.createTextNode(" "));labelNode.append(make("span","members-tree-owner-name",ownerFirstName));}
    button.append(socketIcon(color,variant),labelNode);
   }
-  button.addEventListener("click",()=>renderDetail(kind,item.id));
+  button.addEventListener("click",()=>{try{renderDetail(kind,item.id);}catch(error){detail.replaceChildren(make("div","members-error","Detail se nepodařilo vykreslit: "+String(error&&error.message||error)));console.error("Kartotéka – vykreslení detailu:",error);}});
   const childBox=make("div","members-tree-children");childBox.hidden=true;
   childBox.dataset.depth=kind==="member"?"2":kind==="ean"?"3":"0";
   children.forEach(child=>childBox.append(child));
