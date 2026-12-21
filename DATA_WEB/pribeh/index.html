@@ -13,7 +13,7 @@
     .story-region-word span.is-visible { opacity: 1; }
     @media (prefers-reduced-motion: reduce) { .story-region-word span { transition: none; } }
   </style>
-  <link rel="stylesheet" href="style.css?v=82-story-intro-1" />
+  <link rel="stylesheet" href="style.css?v=story-clean-start-20261221" />
 </head>
 <body>
 
@@ -395,7 +395,7 @@
     const targetAngle = stepAngles[targetStepIndex];
     const targetAxisFraction = stepFractions[targetStepIndex];
 
-    const duration = WEB_DATA.budik.dobaPohybuMs;
+    const duration = Math.max(1000, Number(WEB_DATA.budik.dobaPohybuMs) || 8000);
     const flutterAmp = WEB_DATA.budik.kmitaniStupne;
 
     let startTime = null;
@@ -484,7 +484,7 @@
 
     // Plynulý průjezd milníky bez zastavení: před bodem zpomalí a za bodem zrychlí.
     // Celková délka animace zůstává 8 sekund.
-    const mainAnimationDuration = 8000;
+    const mainAnimationDuration = duration;
 
     function smoothstep(edge0, edge1, value) {
       const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
@@ -570,9 +570,10 @@
       }, delayMs);
     }
 
-    // Nejdřív načteme předpočítaný stav z JSON na GitHubu; data.js zůstává okamžitou zálohou.
-    // Animace tak vždy startuje už se stejnými hodnotami, jaké zobrazuje INDEX.
-    nactiAktualniStatistiky().then(() => startAnimation(400));
+    // Animace začne z okamžitě dostupných záložních dat. Aktuální JSON se načítá souběžně
+    // a případná novější čísla se bezpečně promítnou do právě probíhající animace.
+    startAnimation(400);
+    nactiAktualniStatistiky();
 
     // Dvě překryté varianty slova se prolínají současně, bez prázdného okamžiku.
     // Jablonecku 2 s, přechod 1 s, Liberecku 1 s, přechod 1 s.
