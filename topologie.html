@@ -50,8 +50,22 @@
 .file-group p{margin:0 0 7px;color:#64748b;font-size:12px;line-height:1.5}
 .file-chip{display:block;margin:5px 0;padding:6px 8px;border-radius:5px;background:#f6f9f6;color:#425647;font-size:11px;overflow-wrap:anywhere}
 .topology-footnote{margin:14px 0 0;color:#7b8790;font-size:11px;line-height:1.5}
+.gas-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gas-item{border:1px solid #dce6dc;border-radius:8px;padding:13px;background:#fff;min-width:0}
+.gas-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid #edf1ed}
+.gas-item-head strong{display:block;color:#294d2c;font-size:14px;margin-bottom:4px}
+.gas-item-head p{margin:0;color:#64748b;font-size:12px;line-height:1.45}
+.gas-status{display:inline-flex;align-items:center;white-space:nowrap;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:700}
+.gas-status-live{background:#eaf4ea;color:#35633a}
+.gas-status-plan{background:#fff5df;color:#8a641c}
+.gas-item dl{margin:8px 0 0}
+.gas-item dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid #f0f3f0}
+.gas-item dl div:last-child{border-bottom:0}
+.gas-item dt{color:#526357;font-size:11px;font-weight:700}
+.gas-item dd{margin:0;color:#64748b;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.gas-relations{margin-top:14px;padding:12px;border:1px dashed #cbd9cb;border-radius:8px;color:#526357;font-size:12px;line-height:1.6}
 @media(max-width:900px){.topology-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.entity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.file-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.topology-page{padding:92px 9px 28px}.topology-head{align-items:flex-start;flex-direction:column}.topology-state{white-space:normal}.topology-flow,.entity-grid,.catalog-grid,.file-groups{grid-template-columns:1fr}.topology-panel{padding:12px}.topology-tab{flex:1 1 auto;padding:9px 8px}}
+@media(max-width:600px){.topology-page{padding:92px 9px 28px}.topology-head{align-items:flex-start;flex-direction:column}.topology-state{white-space:normal}.topology-flow,.entity-grid,.catalog-grid,.file-groups,.gas-list{grid-template-columns:1fr}.topology-panel{padding:12px}.topology-tab{flex:1 1 auto;padding:9px 8px}}
 </style>
 </head>
 <body>
@@ -66,6 +80,7 @@
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-pages">HTML stránky</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-code">Skripty a styly</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-storage">Datová úložiště</button>
+  <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-gas">Google Apps Script</button>
  </nav>
  <section class="topology-panel is-active" id="topology-flow" role="tabpanel">
   <h2>Datové propojení</h2>
@@ -147,6 +162,26 @@
    <article class="file-group"><h3>DATA_WEB/pribeh/</h3><p>Prezentační data a podklady pro příběh.</p><span class="file-chip"><code>aktualni-stav.json</code></span><span class="file-chip"><code>index.html</code> · samostatný pohled</span></article>
   </div>
   <p class="topology-footnote">Stav seznamu souborů odpovídá načtené větvi main při přípravě této stránky. Nové soubory se mohou průběžně přidávat; tento přehled je proto dokumentací struktury, nikoli automaticky generovaným živým inventářem.</p>
+ </section>
+ <section class="topology-panel" id="topology-gas" role="tabpanel" hidden>
+  <h2>Google Apps Script – evidence služeb a napojení</h2>
+  <p class="topology-intro">Přehled samostatných serverových projektů Google Apps Script. Záznamy rozlišují skutečně nasazené služby, připravované služby a vazby, které zatím nejsou ověřené v aktuálním zdrojovém kódu. Samotný JavaScript vložený v HTML sem nepatří.</p>
+  <div class="gas-list">
+   <article class="gas-item">
+    <div class="gas-item-head"><div><strong>ENERKOM – hlavní Apps Script</strong><p>Hlavní provozní Apps Script ENERKOM.</p></div><span class="gas-status gas-status-live">Existující služba</span></div>
+    <dl><div><dt>Nasazení</dt><dd>Samostatný projekt Google Apps Script; přesné ID nasazení a URL nejsou v repozitáři evidovány.</dd></div><div><dt>Volající stránky / procesy</dt><dd>Přesné seznamy volajících míst je nutné ověřit v aktuálním zdrojovém kódu a konfiguraci. Zatím je zde neoznačujeme jako potvrzené.</dd></div><div><dt>Data</dt><dd>Provozní datové operace ENERKOM; konkrétní čtené a zapisované cesty doplníme podle zdrojového kódu.</dd></div></dl>
+   </article>
+   <article class="gas-item">
+    <div class="gas-item-head"><div><strong>ENERKOM – SPOT</strong><p>Samostatná služba pro aktualizaci archivu spotových cen.</p></div><span class="gas-status gas-status-live">Nasazeno · V78</span></div>
+    <dl><div><dt>Nasazení</dt><dd>Google Apps Script „ENERKOM – SPOT“, nasazení pro přístup „kdokoliv“; evidovaný build 1208.</dd></div><div><dt>Volající stránky / procesy</dt><dd>Graf SPOT a semafor při požadavku na aktualizaci archivu. Přesné URL volání a konkrétní funkce doplníme z nasazeného zdroje.</dd></div><div><dt>Data</dt><dd><code>DATA_WEB/SPOT/{rok}/spot_RRRR-MM.csv</code> – archiv spotových cen.</dd></div></dl>
+   </article>
+   <article class="gas-item">
+    <div class="gas-item-head"><div><strong>ENERKOM – Kartotéka</strong><p>Samostatný server pro centrální správu kartotéky.</p></div><span class="gas-status gas-status-plan">Připravuje se</span></div>
+    <dl><div><dt>Plánované volání</dt><dd><code>clenove.html</code> – požadavek na změnu aliasu podle stabilního ID člena.</dd></div><div><dt>Plánovaný zápis</dt><dd><code>DATA_WEB/CLENOVE/clenove.json</code> – změna výhradně pole <code>aliasName</code> u určeného člena; později také evidence rolí.</dd></div><div><dt>Stav</dt><dd>Projekt zatím není vytvořen ani nasazen. Zdroj a endpoint se doplní až po skutečném vytvoření a nasazení.</dd></div></dl>
+   </article>
+  </div>
+  <div class="gas-relations"><strong>Pravidlo evidence:</strong> Každé volání musí mít doloženého volajícího, cílový Apps Script, účel, čtená/zapisovaná data a stav nasazení. Neověřená vazba se označí jako neověřená – nebude se odvozovat pouze z názvu projektu.</div>
+  <p class="topology-footnote">Tento přehled je nyní dokumentační. Není automaticky synchronizován s Google účtem; po změně nasazení nebo endpointu se musí evidence aktualizovat.</p>
  </section>
 </main>
 <script>
