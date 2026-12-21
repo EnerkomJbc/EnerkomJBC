@@ -2543,6 +2543,20 @@ historyStatus.textContent = 'Načítám seznam období…';
         tableWrap.innerHTML = `<table><thead><tr><th>Období a rozpad podle skupin</th><th>Celkem sdíleno</th><th>Počet skupin</th><th>Zdrojů</th><th>Odběrných míst</th><th>Počet záznamů</th></tr></thead><tbody>${rowHtml}</tbody></table>`;
         const chart = window.echarts ? (echarts.getInstanceByDom(chartElement) || echarts.init(chartElement)) : null;
         if (!chart) { chartElement.textContent = 'Knihovnu grafu se nepodařilo načíst.'; return; }
+        const graphRevealMode = new URLSearchParams(location.search).get('graphReveal') === '1';
+        const monthlyEmbedMode = new URLSearchParams(location.search).get('graphView') === 'monthly';
+        if (monthlyEmbedMode && !chartElement.dataset.revealReadyListener) {
+            const signalReady = () => {
+                chart.off('finished', signalReady);
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    if (chartElement.dataset.revealReady === '1') return;
+                    chartElement.dataset.revealReady = '1';
+                    if (window.parent !== window) window.parent.postMessage({ type: 'enerkom-graph-ready', view: 'monthly' }, location.origin);
+                }));
+            };
+            chart.on('finished', signalReady);
+            chartElement.dataset.revealReadyListener = '1';
+        }
         const palette = ['#5470c6','#91cc75','#fac858','#ee6666','#73c0de','#3ba272','#fc8452','#9a60b4','#ea7ccc','#6e7074','#546fc6','#c4ccd3'];
         let series = [];
         if (allHistoryChartMode === 'total') {
@@ -2554,7 +2568,7 @@ historyStatus.textContent = 'Načítám seznam období…';
             series = names.map(name => ({ name, type: 'bar', stack: 'sharing', itemStyle: { color: ({ 'JANOV': '#5470c6', 'PALACKÉHO': '#91cc75', 'ENERKOM JBC 01': '#fac858' })[name.split(' · ')[0]] || '#91a3a1' }, emphasis: { focus: 'series' }, data: visible.map(item => Number(((item[field] || {})[name] || 0).toFixed(3))) }));
         }
         chart.setOption({
-            color: palette, animation: true, animationDuration: 1350, animationDurationUpdate: 0, animationEasing: 'cubicOut',
+            color: palette, animation: !graphRevealMode, animationDuration: graphRevealMode ? 0 : 1350, animationDurationUpdate: 0, animationEasing: 'cubicOut',
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => { const active = params.filter(item => Number(item.value) > 0); const title = params[0]?.axisValueLabel || ''; return [title, ...active.map(item => `${item.marker}${item.seriesName}: <strong>${format(item.value)} kWh</strong>`)].join('<br/>'); } },
             legend: { type: 'scroll', top: 0, left: 8, right: 8, pageTextStyle: { color: '#64748b' } },
             grid: { left: 76, right: 28, top: 55, bottom: 58 },
@@ -2562,16 +2576,6 @@ historyStatus.textContent = 'Načítám seznam období…';
             yAxis: { type: 'value', name: 'kWh', min: 0, axisLabel: { formatter: value => Number(value).toLocaleString('cs-CZ') } },
             series
         }, true);
-        if (!chartElement.dataset.growthListener) {
-            window.addEventListener('enerkom-graph-grow', () => {
-                const activeChart = window.echarts && echarts.getInstanceByDom(chartElement);
-                if (!activeChart) return;
-                const currentOption = activeChart.getOption();
-                activeChart.clear();
-                activeChart.setOption(currentOption, true);
-            });
-            chartElement.dataset.growthListener = '1';
-        }
         chart.off('click');
         chart.on('click', params => {
             if (params.componentType === 'series' && Number.isInteger(params.dataIndex)) selectPeriodAtIndex(params.dataIndex);
@@ -3919,6 +3923,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
-<script src="graph-tabs.js?v=82-growth-1"></script>
+<script src="graph-tabs.js?v=84-reveal-ready-1"></script>
 </body>
 </html>
