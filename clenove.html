@@ -43,6 +43,7 @@
 .members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
 @media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-fields{grid-template-columns:1fr}}
 .members-tree-controls{display:flex;align-items:center;gap:8px;min-width:0;position:relative}.members-tree-controls>span{color:#475569;font-size:15px;font-weight:650;white-space:nowrap}.members-tree-global,.members-tree-audit{width:32px;height:32px;min-width:32px;display:grid;place-items:center;padding:4px;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#526b55;cursor:pointer;box-sizing:border-box}.members-tree-audit:hover,.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-audit svg,.members-tree-global svg{width:19px;height:19px}.members-tree-level-menu{position:absolute;top:calc(100% + 6px);right:40px;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border:1px solid #d5e2d5;border-radius:8px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}.members-tree-level-menu[hidden]{display:none}.members-tree-level-option{min-width:38px;padding:7px 9px;border:1px solid transparent;border-radius:5px;background:#f7faf7;color:#334155;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}.members-tree-level-option:hover{background:#edf5ee}.members-tree-level-option[aria-pressed="true"]{border-color:#9bb99d;background:#e8f1e8;color:#244b29}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:2px 0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#64748b;font:inherit;cursor:pointer;box-sizing:border-box}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
+.members-check-intro{margin:8px 0 14px;color:#64748b;font-size:13px;line-height:1.5}.members-check-status{padding:10px 12px;border:1px solid #d5e2d5;border-radius:7px;background:#f7faf7;color:#475569;font-size:13px}.members-check-status.error{border-color:#e4b7b7;background:#fff7f7;color:#9b2c2c}.members-check-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.members-check-stat{padding:10px;border:1px solid #e5ece5;border-radius:7px;background:#fff}.members-check-stat strong{display:block;color:#294d2c;font-size:21px}.members-check-stat span{display:block;margin-top:3px;color:#64748b;font-size:11px}.members-check-sources{margin:10px 0;color:#64748b;font-size:11px;line-height:1.5}.members-check-section{margin-top:14px}.members-check-section h3{margin:0 0 7px;color:#334155;font-size:14px}.members-check-list{margin:0;padding:0;list-style:none;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}.members-check-list li{padding:8px 10px;border-bottom:1px solid #edf1ed;font-size:12px;overflow-wrap:anywhere}.members-check-list li:last-child{border-bottom:0}.members-check-list .members-check-empty{color:#64748b}.members-check-ean{font-weight:650;color:#26352a;font-variant-numeric:tabular-nums}.members-check-kind{margin-left:7px;color:#64748b}.members-check-detail{display:block;margin-top:3px;color:#64748b;font-size:11px}@media(max-width:520px){.members-check-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 </style>
@@ -52,7 +53,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Budoucí kontrola EAN" title="Budoucí kontrola EAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -88,7 +89,10 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 <div class="info-modal" id="membersEanCheckModal" role="dialog" aria-modal="true" aria-labelledby="membersEanCheckTitle">
  <div class="info-dialog">
   <button type="button" class="info-close" data-members-modal-close aria-label="Zavřít">×</button>
-  <h2 id="membersEanCheckTitle">Místo pro budoucí kontrolu</h2>
+  <h2 id="membersEanCheckTitle">Kontrola EANů v kartotéce, EDC a MARFY</h2>
+  <p class="members-check-intro">Kontrola vždy používá nejnovější platné sestavy skupiny EnerkomJBC_01 podle InfoUPLOAD a aktuální evidenci kartotéky. Data se pouze porovnají, nic se automaticky nemění.</p>
+  <div id="membersEanCheckStatus" class="members-check-status" role="status">Kontrola se spustí po otevření tohoto okna.</div>
+  <div id="membersEanCheckResults" class="members-check-results"></div>
  </div>
 </div>
 <div class="info-modal" id="gdprModal" role="dialog" aria-modal="true" aria-labelledby="gdprTitle">
@@ -118,7 +122,149 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const closeMemberModals=()=>document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal").forEach(modal=>modal.style.display="none");
  const openMemberModal=id=>{closeMemberModals();const modal=document.getElementById(id);if(modal)modal.style.display="flex";};
  principlesOpen.addEventListener("click",()=>openMemberModal("membersPrinciplesModal"));
- eanCheckOpen.addEventListener("click",()=>openMemberModal("membersEanCheckModal"));
+ 
+ const eanCheckStatus=document.getElementById("membersEanCheckStatus");
+ const eanCheckResults=document.getElementById("membersEanCheckResults");
+ let eanCheckRequest=0;
+ function parseSemicolonCsv(text){
+  const rows=[];let row=[],value="",quoted=false;
+  text=String(text||"").replace(/^\\uFEFF/,"");
+  for(let i=0;i<text.length;i++){
+   const char=text[i];
+   if(char==='"'&&quoted&&text[i+1]==='"'){value+='"';i++;}
+   else if(char==='"')quoted=!quoted;
+   else if(char===";"&&!quoted){row.push(value);value="";}
+   else if((char==="\\n"||char==="\\r")&&!quoted){
+    if(char==="\\r"&&text[i+1]==="\\n")i++;
+    row.push(value);if(row.some(cell=>cell.trim()!==""))rows.push(row);
+    row=[];value="";
+   }else value+=char;
+  }
+  row.push(value);if(row.some(cell=>cell.trim()!==""))rows.push(row);
+  return rows;
+ }
+ function latestUploadFile(files,type){
+  return files.filter(file=>file&&file.type===type&&file.group==="EnerkomJBC_01"&&file.status==="current")
+   .sort((a,b)=>String(b.period||"").localeCompare(String(a.period||""))||
+    String(b.last_confirmed_at||b.uploaded_at||b.confirmed_at||"").localeCompare(String(a.last_confirmed_at||a.uploaded_at||a.confirmed_at||"")))[0]||null;
+ }
+ function addEan(target,ean,direction){
+  const value=String(ean||"").trim();
+  if(!/^\\d{18}$/.test(value))return;
+  if(!target.has(value))target.set(value,new Set());
+  if(direction)target.get(value).add(direction);
+ }
+ function eanSetFromEdc(rows){
+  if(rows.length<2)throw new Error("EDC sestava neobsahuje datové řádky.");
+  const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
+  const consumerIndex=headers.indexOf("eano");
+  const producerIndexes=headers.map((value,index)=>/^eand\\d+$/.test(value)?index:-1).filter(index=>index>=0);
+  if(consumerIndex<0||!producerIndexes.length)throw new Error("V EDC sestavě nebyly rozpoznány sloupce EANo a EANd.");
+  const found=new Map();
+  rows.slice(1).forEach(row=>{
+   addEan(found,row[consumerIndex],"spotřeba");
+   producerIndexes.forEach(index=>addEan(found,row[index],"výroba"));
+  });
+  return found;
+ }
+ function eanSetFromMarfy(rows){
+  if(rows.length<2)throw new Error("MARFY sestava neobsahuje datové řádky.");
+  const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
+  const eanIndexes=headers.map((value,index)=>value==="ean"?index:-1).filter(index=>index>=0);
+  if(eanIndexes.length<2)throw new Error("V MARFY sestavě nebyly rozpoznány oba sloupce EAN.");
+  const found=new Map();
+  rows.slice(1).forEach(row=>{
+   addEan(found,row[eanIndexes[0]],"spotřeba");
+   addEan(found,row[eanIndexes[1]],"výroba");
+  });
+  return found;
+ }
+ function checkEanList(title,items,kindLabel){
+  const section=make("section","members-check-section");
+  section.append(make("h3","",title+" · "+items.length));
+  const list=make("ul","members-check-list");
+  if(!items.length){list.append(make("li","members-check-empty","Žádné rozdíly."));}
+  else items.sort((a,b)=>a.localeCompare(b,"cs")).forEach(ean=>{
+   const row=make("li","");
+   const label=make("span","members-check-ean",ean);
+   const kind=kindLabel(ean);
+   row.append(label);
+   if(kind)row.append(make("span","members-check-kind",kind));
+   const record=data.eans.find(item=>String(item.ean)===ean);
+   if(record){
+    const memberNames=(record.memberIds||[record.memberId]).filter(Boolean).map(id=>byId(data.members,id)).filter(Boolean).map(member=>member.name);
+    const site=byId(data.sites,record.energySiteId);
+    const detail=[...new Set(memberNames),site?.name].filter(Boolean).join(" · ");
+    if(detail)row.append(make("span","members-check-detail",detail));
+   }
+   list.append(row);
+  });
+  section.append(list);return section;
+ }
+ async function runEanCheck(){
+  const request=++eanCheckRequest;
+  eanCheckStatus.className="members-check-status";
+  eanCheckStatus.textContent="Načítám aktuální seznam souborů z InfoUPLOAD…";
+  eanCheckResults.replaceChildren();
+  try{
+   const base="https://enerkomjbc.github.io/EnerkomJBC/";
+   const manifestResponse=await fetch(base+"DATA_WEB/manifest.json?v="+Date.now(),{cache:"no-store"});
+   if(!manifestResponse.ok)throw new Error("Manifest InfoUPLOAD se nepodařilo načíst (HTTP "+manifestResponse.status+").");
+   const manifest=await manifestResponse.json();
+   if(!Array.isArray(manifest.files))throw new Error("Manifest InfoUPLOAD neobsahuje seznam souborů.");
+   const edcFile=latestUploadFile(manifest.files,"edc_sestava");
+   const marfyFile=latestUploadFile(manifest.files,"marfy_sestava");
+   if(!edcFile||!marfyFile)throw new Error("V InfoUPLOAD chybí aktuální sestava "+(!edcFile?"EDC":"")+( !edcFile&&!marfyFile?" a ":"")+(!marfyFile?"MARFY":"")+".");
+   eanCheckStatus.textContent="Načítám nejnovější sestavu EDC a MARFY…";
+   const [edcResponse,marfyResponse]=await Promise.all([
+    fetch(base+edcFile.path+"?v="+Date.now(),{cache:"no-store"}),
+    fetch(base+marfyFile.path+"?v="+Date.now(),{cache:"no-store"})
+   ]);
+   if(!edcResponse.ok)throw new Error("EDC sestavu se nepodařilo načíst (HTTP "+edcResponse.status+").");
+   if(!marfyResponse.ok)throw new Error("MARFY sestavu se nepodařilo načíst (HTTP "+marfyResponse.status+").");
+   const [edcText,marfyText]=await Promise.all([edcResponse.text(),marfyResponse.text()]);
+   const edc=eanSetFromEdc(parseSemicolonCsv(edcText));
+   const marfy=eanSetFromMarfy(parseSemicolonCsv(marfyText));
+   const register=new Map(data.eans.map(item=>[String(item.ean),item]));
+   const registerSet=new Set(register.keys());
+   const edcSet=new Set(edc.keys()),marfySet=new Set(marfy.keys());
+   const allThree=[...registerSet].filter(ean=>edcSet.has(ean)&&marfySet.has(ean));
+   const onlyRegister=[...registerSet].filter(ean=>!edcSet.has(ean)&&!marfySet.has(ean));
+   const onlyEdc=[...edcSet].filter(ean=>!registerSet.has(ean));
+   const onlyMarfy=[...marfySet].filter(ean=>!registerSet.has(ean));
+   const kindFrom=(map,ean)=>[...(map.get(ean)||[])].map(value=>value==="spotřeba"?"EANo": "EANd").join(" / ");
+   const summary=make("div","members-check-summary");
+   [[registerSet.size,"Kartotéka"],[edcSet.size,"EDC"],[marfySet.size,"MARFY"],[allThree.length,"Ve všech třech"]].forEach(([value,label])=>{
+    const stat=make("div","members-check-stat");stat.append(make("strong","",value),make("span","",label));summary.append(stat);
+   });
+   const results=make("div","");
+   results.append(summary);
+   results.append(checkEanList("Pouze v kartotéce",onlyRegister,ean=>{const item=register.get(ean);return item?.direction==="výroba"?"EANd":item?.direction==="spotřeba"?"EANo":"";}));
+   results.append(checkEanList("Pouze v EDC",onlyEdc,ean=>kindFrom(edc,ean)));
+   results.append(checkEanList("Pouze v MARFY",onlyMarfy,ean=>kindFrom(marfy,ean)));
+   const edcOnly=[...edcSet].filter(ean=>!marfySet.has(ean));
+   const marfyOnly=[...marfySet].filter(ean=>!edcSet.has(ean));
+   if(edcOnly.length||marfyOnly.length){
+    const note=make("p","members-check-sources","Rozdíl mezi samotným EDC a MARFY: "+edcOnly.length+" pouze v EDC, "+marfyOnly.length+" pouze v MARFY.");
+    results.append(note);
+   }
+   const stamp=file=>file.last_confirmed_at||file.uploaded_at||file.confirmed_at||"čas nepotvrzen";
+   const sourceNote=make("p","members-check-sources","Použité soubory: EDC "+edcFile.name+" ("+stamp(edcFile)+") · MARFY "+marfyFile.name+" ("+stamp(marfyFile)+").");
+   results.append(sourceNote);
+   if(request!==eanCheckRequest)return;
+   eanCheckResults.replaceChildren(results);
+   eanCheckStatus.textContent=onlyRegister.length||onlyEdc.length||onlyMarfy.length
+    ?"Kontrola dokončena. Byly nalezeny rozdíly; žádná data nebyla změněna."
+    :"Kontrola dokončena. Všechny EANy se shodují.";
+  }catch(error){
+   if(request!==eanCheckRequest)return;
+   eanCheckStatus.className="members-check-status error";
+   eanCheckStatus.textContent="Kontrolu se nepodařilo dokončit: "+error.message;
+   console.error("Kontrola EAN:",error);
+  }
+ }
+ eanCheckOpen.addEventListener("click",()=>{openMemberModal("membersEanCheckModal");runEanCheck();});
+
  document.querySelectorAll("#membersPrinciplesModal [data-members-modal-close],#membersEanCheckModal [data-members-modal-close]").forEach(button=>button.addEventListener("click",closeMemberModals));
  document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)closeMemberModals();}));
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMemberModals();});
