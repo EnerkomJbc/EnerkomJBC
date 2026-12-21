@@ -49,7 +49,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 
 /* Strom kartotéky – vizuální hierarchie podle seznamu MARFY; data zůstávají beze změny */
 .members-tree-entry{min-width:0}.members-tree-node{gap:2px;min-height:36px}.members-tree-children{padding-left:25px;border-left:1px solid #e4ebe4;margin-left:12px}.members-tree-select{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-symbol{width:21px;height:21px;flex:0 0 21px;display:inline-grid;place-items:center;border-radius:5px;font-size:12px;font-weight:750;line-height:1}.members-tree-symbol-member{color:#527a55;background:#eaf2ea;font-size:10px}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-symbol-production{color:#269b72;background:transparent}.members-tree-symbol-consumption{color:#ed963b;background:transparent}.members-tree-symbol-ean{color:#64748b;background:#f0f3f5;font-size:10px;border:1px solid #dce3e7}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-ean .members-tree-label{font-weight:600}.members-tree-node-site .members-tree-label{font-weight:500}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}.members-tree-select[aria-current="true"] .members-tree-symbol{outline:1px solid currentColor;outline-offset:1px}
-.members-record-tabs{display:flex;gap:5px;overflow-x:auto;padding:0 0 10px;margin-bottom:14px;border-bottom:1px solid #e5ece5;scrollbar-width:thin}.members-record-tab{flex:0 0 auto;max-width:260px;padding:8px 11px;border:1px solid #d5e2d5;border-radius:7px;background:#f7faf7;color:#475569;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.members-record-tab[aria-selected="true"]{border-color:#8eae91;background:#e8f1e8;color:#244b29}.members-record-card{min-width:0}.members-detail-content:empty{display:none}
+.members-record-tabs{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:8px 12px 0;margin:0;background:#f5f8f5;border-bottom:1px solid #b9cbb9;scrollbar-width:thin}.members-record-tab{position:relative;flex:0 0 auto;max-width:260px;padding:9px 13px 10px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.members-record-tab[aria-selected="true"]{z-index:1;margin-bottom:-1px;padding-bottom:11px;border-color:#a9bea9;background:#fff;color:#244b29}.members-record-card{min-width:0;padding:18px;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 9px 9px;background:#fff}.members-detail-content{padding:0}.members-detail-content:empty{display:none}.members-alias-editor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:12px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8}.members-alias-editor label{font-size:13px;color:#526452;font-weight:650}.members-alias-editor input{flex:1 1 220px;min-width:140px;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:14px}.members-alias-editor button{padding:8px 12px;border:1px solid #9db59f;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.members-alias-note{flex-basis:100%;margin:0;color:#64748b;font-size:11px}.members-card-person{display:flex;align-items:center;gap:12px;margin:0 0 16px}.members-card-person svg{width:44px;height:36px;flex:0 0 44px}
 </style>
 </head>
 <body>
@@ -57,11 +57,11 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="false" aria-controls="membersTree" aria-label="Rozbalit celý seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▾</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
-   <div class="members-panel-head"><strong id="membersDetailTitle">Detail záznamu</strong></div>
+   <div class="members-panel-head"><strong id="membersDetailTitle">Kartotéka člena</strong></div>
    <div class="members-detail-content" id="membersDetail"><div class="members-detail-placeholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.1 3.4-6.2 8-6.2s7.3 2.1 8 6.2"/></svg><div>Vyber člena, energetické místo nebo EAN ve stromu.</div></div></div></div>
   </section>
  </div>
@@ -311,6 +311,10 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
+ const aliasStorageKey="enerkom-clenove-aliases-v1";
+ let savedAliases={};
+ try{savedAliases=JSON.parse(localStorage.getItem(aliasStorageKey)||"{}")||{};}catch(_){savedAliases={};}
+ const memberDisplayName=member=>String(savedAliases[member.id]??member.aliasName??member.name??"");
  const byId=(items,id)=>items.find(x=>x.id===id);
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=String(text);return el;};
  function field(parent,label,value){
@@ -331,9 +335,28 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  }
  function renderMemberCard(member,parent){
   parent=parent||detail;
+  const editor=make("div","members-alias-editor");
+  const label=make("label","","Zobrazované jméno");
+  const input=make("input");input.type="text";input.value=memberDisplayName(member);input.maxLength=120;
+  label.htmlFor="memberAliasName";
+  input.id="memberAliasName";
+  const save=make("button","","Uložit alias");save.type="button";
+  const note=make("p","members-alias-note","Alias se nyní ukládá v tomto prohlížeči; původní jméno v evidenci zůstává beze změny.");
+  save.addEventListener("click",()=>{
+   const value=input.value.trim();
+   savedAliases[member.id]=value;
+   try{localStorage.setItem(aliasStorageKey,JSON.stringify(savedAliases));}catch(_){}
+   member.aliasName=value;
+   detailTitle.textContent=value||member.name||"Člen";
+   note.textContent="Alias uložen v tomto prohlížeči.";
+   renderTree();
+   renderMemberWorkspace(member.id,null);
+  });
+  editor.append(label,input,save,note);
+  parent.append(editor);
   const fields=make("div","members-fields");
   field(fields,"Typ",member.kind==="firma"?"Firma":"Osoba");
-  field(fields,"Jméno / název",member.name);
+  field(fields,"Původní jméno (MARFY / Excel)",member.name);
   field(fields,"Adresa člena",member.address);
   field(fields,"E-mail",(member.contacts||[]).filter(c=>c.type==="email").map(c=>c.value).join(", "));
   field(fields,"IČO",member.ico);field(fields,"DIČ",member.dic);
@@ -363,7 +386,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   if(!member)return;
   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
   detail.replaceChildren();
-  detailTitle.textContent=member.name||"Člen";
+  detailTitle.textContent=memberDisplayName(member)||member.name||"Člen";
   const tabs=make("div","members-record-tabs");
   tabs.setAttribute("role","tablist");
   tabs.setAttribute("aria-label","Karty člena");
@@ -376,7 +399,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    });
    panel.replaceChildren();
    if(tabId==="member"){
-    panel.append(make("h2","members-detail-title",member.name));
+    const person=make("div","members-card-person");
+    person.append(memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length),make("div","members-card-person-name",memberDisplayName(member)||member.name));
+    panel.append(person);
     panel.append(make("p","members-detail-kind",member.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"));
     renderMemberCard(member,panel);
    }else{
@@ -449,10 +474,10 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   }
   people.forEach(person=>{
    const head=document.createElementNS(ns,"circle");
-   head.setAttribute("cx",String(person.x));head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill",person.color);
+   head.setAttribute("cx",String(person.x));head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill","none");head.setAttribute("stroke",person.color);head.setAttribute("stroke-width","2");
    const body=document.createElementNS(ns,"path");
    body.setAttribute("d",person.x===20?"M7 28c.5-8 4.5-12 13-12s12.5 4 13 12Z":(person.x===11?"M1 28c.4-7.5 3.5-11.5 10-11.5S20.6 20.5 21 28Z":"M19 28c.4-7.5 3.5-11.5 10-11.5S39.6 20.5 40 28Z"));
-   body.setAttribute("fill",person.color);
+   body.setAttribute("fill","none");body.setAttribute("stroke",person.color);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
    svg.append(head,body);
   });
   return svg;
@@ -567,7 +592,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    });
    const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
    const memberConsumptionCount=new Set(memberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
-   tree.append(node(member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
+   tree.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
   });
  }
  Promise.all([
