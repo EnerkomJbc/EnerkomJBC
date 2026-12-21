@@ -937,5 +937,27 @@
     "customAttributes": [],
     "credentials": [],
     "aliasName": "Jan Bejdák"
+  },
+  {
+    "id": "member-ilonka-musil",
+    "kind": "osoba",
+    "name": "Ilonka Musilová",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": "Růžová 1234/15, 466 01 Jablonec nad Nisou",
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "ručně doplněno",
+      "sheet": null,
+      "firstRow": null
+    },
+    "aliasName": "Ilonka Musilová",
+    "showInMainList": false
   }
 ]
