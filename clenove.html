@@ -474,7 +474,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const normalizeAddress=value=>String(value||"").toLocaleLowerCase("cs").trim().replace(/[–—−]/g,"-").replace(/\s*-\s*/g,"-").replace(/[.,]/g,"").replace(/\s+/g," ");
    const memberAddress=normalizeAddress(owner?.address);
    const siteAddress=normalizeAddress(site?.address);
-   return !memberAddress||!siteAddress||memberAddress===siteAddress;
+   return !!memberAddress&&!!siteAddress&&memberAddress===siteAddress;
   }
   function eanDisplayName(ean,site){
    const source=ean.sourceData||{};
