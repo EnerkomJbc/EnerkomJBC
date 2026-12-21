@@ -2044,7 +2044,7 @@ function renderChangeSummary(){
 }
 let reviewDirectoryPromise=null;
 async function loadReviewDirectory(){
- if(!reviewDirectoryPromise)reviewDirectoryPromise=Promise.all(['clenove/data/eany.json','clenove/data/energeticka-mista.json','clenove/data/clenove.json'].map(path=>fetch(ALLOCATION_RAW_BASE+path+'?v=2026-12-20',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Kartotéka – '+path+' HTTP '+response.status);return response.json()}))).then(([eans,sites,members])=>{if(!Array.isArray(eans)||!Array.isArray(sites)||!Array.isArray(members))throw Error('Kartotéka nemá očekávanou strukturu.');return {eans:Object.fromEntries(eans.map(x=>[String(x.ean),x])),sites:Object.fromEntries(sites.map(x=>[x.id,x])),members:Object.fromEntries(members.map(x=>[x.id,x]))}}).catch(error=>{reviewDirectoryPromise=null;throw error});
+ if(!reviewDirectoryPromise)reviewDirectoryPromise=Promise.all(['DATA_WEB/CLENOVE/eany.json','DATA_WEB/CLENOVE/energeticka-mista.json','DATA_WEB/CLENOVE/clenove.json'].map(path=>fetch(ALLOCATION_RAW_BASE+path+'?v=2026-12-20',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Kartotéka – '+path+' HTTP '+response.status);return response.json()}))).then(([eans,sites,members])=>{if(!Array.isArray(eans)||!Array.isArray(sites)||!Array.isArray(members))throw Error('Kartotéka nemá očekávanou strukturu.');return {eans:Object.fromEntries(eans.map(x=>[String(x.ean),x])),sites:Object.fromEntries(sites.map(x=>[x.id,x])),members:Object.fromEntries(members.map(x=>[x.id,x]))}}).catch(error=>{reviewDirectoryPromise=null;throw error});
  return reviewDirectoryPromise;
 }
 function buildReviewData(oldRows,newRows,targetMonth,report,directory){
