@@ -68,15 +68,16 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   <button type="button" class="info-close" data-members-modal-close aria-label="Zavřít">×</button>
   <h2 id="membersPrinciplesTitle">Popis a princip kartotéky</h2>
   <p>Toto okno je pracovní dokumentace kartotéky. Budeme zde postupně zapisovat její principy, pravidla, plánované funkce i dlouhodobé vize. Text bude sloužit jako společné zadání pro další rozvoj.</p>
-  <h3>Plánovaná struktura DATA_WEB/</h3>
-  <p><strong>Společná datová vrstva webu</strong></p>
+  <h3>Pracovní struktura DATA_WEB/</h3>
+  <p><strong>Společná datová vrstva webu</strong> – centrální evidence, ze které čerpá kartotéka i Alokace. Struktura se může dále vyvíjet bez závislosti na původním Excelu.</p>
   <h3>CLENOVE/ – hlavní evidence kartotéky</h3>
   <ul>
-   <li><strong>clenove.json</strong> – členové</li>
+   <li><strong>clenove.json</strong> – členové a jejich kontaktní údaje</li>
    <li><strong>energeticka-mista.json</strong> – odběrná a výrobní místa</li>
-   <li><strong>eany.json</strong> – evidence EAN</li>
-   <li><strong>vazby.json</strong> – vazby členů na místa</li>
-   <li><strong>historie.json</strong> – historie změn</li>
+   <li><strong>eany.json</strong> – evidence EAN včetně doplňujících údajů ze zdrojového seznamu; přístupová hesla se nepřenášejí</li>
+   <li><strong>vazby.json</strong> – aktuální unikátní vazby členů, míst a EAN</li>
+   <li><strong>historie.json</strong> – skutečné změny evidence; nezačíná uměle vytvořenou historií z jednorázového importu</li>
+   <li><strong>pravidla.json</strong> – skupiny, cenová pravidla a zachované výběrové seznamy</li>
   </ul>
   <h3>EDC/ – podklady získané z EDC</h3>
   <h3>MARFY/ – podklady získané z MARFY</h3>
