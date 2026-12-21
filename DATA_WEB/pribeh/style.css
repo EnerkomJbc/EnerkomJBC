@@ -484,361 +484,89 @@ body {
   }
 }
 
-
-/* V80 – rozložení příběhu: ovládání v pravém horním rohu a statistiky jako spodní pás přes celou kartu. */
-.header-section{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;min-height:44px;padding-right:112px}
-.top-right-controls{position:absolute;top:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:10px;z-index:5}
-.background-layer{inset:0 0 104px 0}
-.background-overlay{inset:0 0 104px 0}
-.content-wrapper{padding-bottom:18px}
-.stats-bar{position:relative;z-index:3;width:100%;flex:0 0 auto;box-sizing:border-box;margin:0;border-radius:0 0 24px 24px;padding:18px 24px;background:#0d4624;box-shadow:none}
-.presentation-card{overflow:hidden}
-@media(max-width:960px){
-  .header-section{display:flex;justify-content:flex-start;padding-right:100px;min-height:42px}
-  .top-right-controls{top:0;right:0}
-  .background-layer,.background-overlay{bottom:170px}
-  .stats-bar{border-radius:0 0 20px 20px}
+/* Výsledné rozložení prezentace – sjednocené po předchozích etapách. */
+html, body { width:100%; height:100%; min-height:100%; margin:0; padding:0; }
+body { background:transparent; align-items:stretch; justify-content:stretch; overflow:hidden; }
+.presentation-card {
+  width:100%; max-width:none; height:100vh; height:100dvh; min-height:0;
+  margin:0; border:19px solid #fff; border-radius:0; box-shadow:none; overflow:hidden;
 }
-@media(max-width:560px){
-  .header-section{padding-right:92px}
-  .top-right-controls{gap:6px}
-  .icon-btn{width:36px;height:36px}
-  .stats-bar{padding:16px 14px}
+.background-layer, .background-overlay { inset:0 0 104px 0; }
+.header-section {
+  position:relative; display:flex; align-items:flex-start; justify-content:flex-start;
+  min-height:44px; padding-right:112px;
 }
-
-
-/* V80 – klidné přechody pěti milníků bez blikání a poskakování karet. */
-.milestone-card{
-  transition:background-color .42s ease,border-color .42s ease,color .42s ease;
-  transform:none;
-  box-shadow:0 5px 14px rgba(0,0,0,.08);
-  will-change:auto;
+.top-right-controls {
+  position:absolute; top:0; right:0; display:flex; justify-content:flex-end;
+  align-items:center; gap:10px; z-index:5;
 }
-.milestone-card.state-active,
-.milestone-card.state-upcoming,
-.milestone-card.state-passed{
-  transform:none;
-  box-shadow:0 5px 14px rgba(0,0,0,.08);
+.content-wrapper { padding-bottom:112px; }
+.gauge-section { max-width:672px; margin:0 auto; }
+.gauge-svg defs #gaugeGlass stop { stop-opacity:.62; }
+.gauge-svg > path:first-of-type { stroke:rgba(255,255,255,.88); stroke-width:5; }
+.milestones-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.milestone-card {
+  transition:none; transform:none; box-shadow:0 5px 16px rgba(13,59,34,.12);
+  backdrop-filter:blur(14px) saturate(115%);
+  -webkit-backdrop-filter:blur(14px) saturate(115%);
 }
-.milestone-card:hover{
-  transform:none;
+.milestone-card.state-upcoming { background:rgba(241,246,242,.70); border:1px solid rgba(255,255,255,.78); }
+.milestone-card.state-active { background:rgba(218,244,184,.72); border:1px solid rgba(255,255,255,.82); }
+.milestone-card.state-passed { background:rgba(255,255,255,.68); border:1px solid rgba(255,255,255,.82); }
+.milestone-card:hover { transform:none; }
+.timeline-section { margin-top:18px; }
+.stats-bar {
+  position:absolute; left:0; right:0; bottom:0; z-index:6; width:auto;
+  min-height:92px; margin:0; padding:18px 24px; border-radius:0 0 24px 24px;
+  background:#0d4624; box-shadow:none;
 }
-@media(prefers-reduced-motion:reduce){
-  .milestone-card{transition:none!important}
+.story-intro { width:100%; text-align:center; padding:2px 12px 0; color:#103b22; }
+.story-intro h1 {
+  margin:0 0 7px; color:#0e4425; font-family:'Audiowide',Arial,sans-serif;
+  font-size:clamp(1.815rem,3.3vw,2.695rem); font-weight:400; line-height:1.12; letter-spacing:0;
 }
-
-
-/* V80 – šedá a zelená jsou plně neprůhledné; bílá zůstává lehce průhledná.
-   Karty mění stav pouze při překročení milníku, bez průběžného blikání. */
-.milestone-card.state-upcoming{
-  background:#e8ece9!important;
-  border:1px solid #cdd6d0!important;
+.story-intro p {
+  margin:0 auto; max-width:900px; line-height:1.4;
+  font-size:clamp(.88rem,1.15vw,1.04rem); font-weight:500; color:#203b2b;
 }
-.milestone-card.state-active{
-  background:#c9ef9a!important;
-  border:1px solid #96cf2b!important;
-}
-.milestone-card.state-passed{
-  background:rgba(255,255,255,.30)!important;
-  border:1px solid rgba(255,255,255,.70)!important;
-}
-.milestone-card{
-  transition:none!important;
-  transform:none!important;
-  box-shadow:0 5px 14px rgba(0,0,0,.08)!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-.milestone-card:hover{
-  transform:none!important;
-}
-
-
-/* V80 – jednotná 80% průhlednost ciferníku a všech oken milníků. */
-.milestone-card.state-upcoming{
-  background:rgba(232,236,233,.20)!important;
-  border:1px solid rgba(205,214,208,.20)!important;
-}
-.milestone-card.state-active{
-  background:rgba(201,239,154,.20)!important;
-  border:1px solid rgba(150,207,43,.20)!important;
-}
-.milestone-card.state-passed{
-  background:rgba(255,255,255,.20)!important;
-  border:1px solid rgba(255,255,255,.20)!important;
-}
-
-
-/* V80 – grafika vyplní celé kompaktní plovoucí okno bez bílého okraje kolem. */
-html,body{
-  width:100%;
-  height:100%;
-  min-height:100%;
-  margin:0;
-  padding:0;
-}
-body{
-  background:transparent!important;
-  align-items:stretch;
-  justify-content:stretch;
-  overflow:hidden;
-}
-.presentation-card{
-  width:100%;
-  height:100%;
-  min-height:100%;
-  max-width:none;
-  margin:0;
-  border-radius:0;
-  box-shadow:none;
-}
-/* Všechny tři stavy karet i ciferník mají 80% průhlednost. */
-.milestone-card.state-upcoming,
-.milestone-card.state-active,
-.milestone-card.state-passed{
-  border-width:1px!important;
-}
-
-
-/* V80 – časová osa se přizpůsobuje počtu milníků; lze přidávat další bez změny animace. */
-.milestones-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));}
-
-
-/* V80 – vizuální doladění plovoucího příběhu podle zadání 18. 12. 2026. */
-/* Jemný bílý rám plovoucího okna, šířka přibližně 0,5 cm. */
-.presentation-card{
-  border:19px solid #fff;
-  border-radius:0;
-}
-
-/* Ciferník je o 20 % větší a jeho skleněná plocha má 90% průhlednost. */
-.gauge-section{
-  max-width:840px;
-  margin:0 auto 0 auto;
-}
-.gauge-svg{
-  width:100%;
-}
-.gauge-svg defs #gaugeGlass stop{
-  stop-opacity:.10;
-}
-
-/* Pět oken milníků: 90% průhlednost pozadí, text zůstává plně čitelný. */
-.milestone-card.state-upcoming{
-  background:rgba(232,236,233,.10)!important;
-  border:1px solid rgba(205,214,208,.10)!important;
-}
-.milestone-card.state-active{
-  background:rgba(201,239,154,.10)!important;
-  border:1px solid rgba(150,207,43,.10)!important;
-}
-.milestone-card.state-passed{
-  background:rgba(255,255,255,.10)!important;
-  border:1px solid rgba(255,255,255,.10)!important;
-}
-
-/* Milníky jsou níže, těsně nad spodním panelem statistik. */
-.timeline-section{
-  margin-top:18px;
-}
-@media(max-width:960px){
-  .gauge-section{
-    max-width:840px;
-    margin-bottom:0;
-  }
-  .timeline-section{
-    margin-top:14px;
-  }
-}
-@media(max-width:560px){
-  .presentation-card{
-    border-width:12px;
-  }
-  .gauge-section{
-    max-width:100%;
-  }
-  .timeline-section{
-    margin-top:12px;
-  }
-}
-
-
-/* V80 – motto nad ciferníkem a efekt mléčného skla pro ciferník i pět milníků. */
-.story-intro{
-  width:100%;
-  text-align:center;
-  padding:2px 12px 0;
-  color:#103b22;
-}
-.story-intro h1{
-  margin:0 0 7px;
-  color:#0e4425;
-  font-size:clamp(1.65rem,3vw,2.45rem);
-  line-height:1.12;
-  font-weight:850;
-  letter-spacing:.015em;
-}
-.story-intro p{
-  margin:0 auto;
-  max-width:900px;
-  line-height:1.4;
-  font-size:clamp(.88rem,1.15vw,1.04rem);
-  font-weight:500;
-  color:#203b2b;
-}
-.story-intro .story-intro-detail{
-  margin-top:3px;
-  font-size:clamp(.84rem,1.05vw,.98rem);
-}
-
-/* Sklo ciferníku: výraznější mléčný zákal místo téměř neviditelné výplně. */
-.gauge-svg defs #gaugeGlass stop{
-  stop-opacity:.62;
-}
-.gauge-svg > path:first-of-type{
-  stroke:rgba(255,255,255,.88);
-  stroke-width:5;
-}
-
-/* Karty zůstávají průsvitné, ale mají světlou mléčnou vrstvu a jemné rozostření. */
-.milestone-card{
-  backdrop-filter:blur(14px) saturate(115%)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(115%)!important;
-  box-shadow:0 5px 16px rgba(13,59,34,.12)!important;
-}
-.milestone-card.state-upcoming{
-  background:rgba(241,246,242,.70)!important;
-  border:1px solid rgba(255,255,255,.78)!important;
-}
-.milestone-card.state-active{
-  background:rgba(218,244,184,.72)!important;
-  border:1px solid rgba(255,255,255,.82)!important;
-}
-.milestone-card.state-passed{
-  background:rgba(255,255,255,.68)!important;
-  border:1px solid rgba(255,255,255,.82)!important;
-}
-@media(max-width:560px){
-  .story-intro{padding:0 2px}
-  .story-intro h1{font-size:clamp(1.35rem,6vw,1.8rem)}
-  .story-intro p{font-size:.82rem}
-}
-
-
-/* V80 – ciferník zpět o 20 % menší; uvolní prostor pro spodní tmavě zelený panel. */
-.gauge-section{
-  max-width:672px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-@media(max-width:560px){
-  .gauge-section{max-width:100%!important}
-}
-
-
-/* V80 – spodní tmavě zelený panel musí být vždy viditelný uvnitř okna příběhu. */
-.presentation-card{
-  position:relative!important;
-  height:100vh!important;
-  height:100dvh!important;
-  min-height:0!important;
-}
-.content-wrapper{
-  padding-bottom:112px!important;
-}
-.stats-bar{
-  position:absolute!important;
-  left:0!important;
-  right:0!important;
-  bottom:0!important;
-  width:auto!important;
-  z-index:6!important;
-  min-height:92px;
-  background:#0d4624!important;
-}
-@media(max-width:960px){
-  .content-wrapper{padding-bottom:166px!important}
-  .stats-bar{min-height:146px}
-}
-@media(max-width:560px){
-  .content-wrapper{padding-bottom:292px!important}
-  .stats-bar{min-height:272px}
-}
-
-
-/* V80 – Audiowide pouze pro hlavní slogan; swap zajistí okamžitý náhradní font. */
-.story-intro h1{
-  font-family:'Audiowide','Arial',sans-serif;
-  font-weight:400;
-  letter-spacing:0;
-}
-
-
-/* V80 – Audiowide také pro tučné názvy milníků. Tenké datum zůstává beze změny. */
-.milestone-title{
-  font-family:'Audiowide','Arial',sans-serif;
-  font-weight:400;
-  letter-spacing:0;
-}
-
-
-/* V80 – oba úvodní texty mají stejnou velikost a při otevření se jemně vynoří. */
-.story-intro .story-intro-lead,
-.story-intro .story-intro-detail{
-  font-size:clamp(.88rem,1.15vw,1.04rem);
-  line-height:1.4;
-  opacity:0;
-  transform:translateY(14px);
+.story-intro .story-intro-lead, .story-intro .story-intro-detail {
+  width:100%; max-width:none; font-size:clamp(1rem,1.8vw,1.5rem); line-height:1.4;
+  white-space:nowrap; opacity:0; transform:translateY(14px);
   animation:storyTextReveal .85s cubic-bezier(.22,.75,.25,1) forwards;
 }
-.story-intro .story-intro-lead{
-  animation-delay:.25s;
+.story-intro .story-intro-lead { animation-delay:.25s; }
+.story-intro .story-intro-detail { margin-top:3px; font-size:clamp(.9rem,1.55vw,1.3rem); animation-delay:.55s; }
+.milestone-title { font-family:'Audiowide',Arial,sans-serif; font-weight:400; letter-spacing:0; }
+@keyframes storyTextReveal { to { opacity:1; transform:translateY(0); } }
+@media (max-width:960px) {
+  .header-section { padding-right:100px; min-height:42px; }
+  .background-layer, .background-overlay { bottom:170px; }
+  .content-wrapper { padding-bottom:166px; }
+  .gauge-section { max-width:672px; margin-bottom:0; }
+  .timeline-section { margin-top:14px; }
+  .stats-bar { min-height:146px; border-radius:0 0 20px 20px; }
 }
-.story-intro .story-intro-detail{
-  margin-top:3px;
-  animation-delay:.55s;
+@media (max-width:560px) {
+  .presentation-card { border-width:12px; }
+  .header-section { padding-right:92px; }
+  .top-right-controls { gap:6px; }
+  .icon-btn { width:36px; height:36px; }
+  .content-wrapper { padding:20px 16px 292px; }
+  .brand-logo { margin-top:28px; }
+  .gauge-section { max-width:100%; }
+  .gauge-center-logo { width:82px; height:82px; bottom:42px; }
+  .timeline-section { margin-top:12px; }
+  .milestones-grid { grid-template-columns:1fr; }
+  .stats-bar { min-height:272px; padding:16px 14px; grid-template-columns:1fr; }
+  .stat-item { justify-content:flex-start; padding-left:24px; }
+  .stat-item::after { display:none; }
+  .story-intro { padding:0 2px; }
+  .story-intro h1 { font-size:clamp(1.485rem,6.6vw,1.98rem); }
+  .story-intro .story-intro-lead { font-size:clamp(.72rem,3.15vw,1rem); }
+  .story-intro .story-intro-detail { font-size:clamp(.66rem,2.65vw,.86rem); }
 }
-@keyframes storyTextReveal{
-  to{
-    opacity:1;
-    transform:translateY(0);
+@media (prefers-reduced-motion:reduce) {
+  .story-region-word span, .story-intro .story-intro-lead, .story-intro .story-intro-detail {
+    transition:none; animation:none; opacity:1; transform:none;
   }
 }
-@media(prefers-reduced-motion:reduce){
-  .story-intro .story-intro-lead,
-  .story-intro .story-intro-detail{
-    opacity:1;
-    transform:none;
-    animation:none;
-  }
-}
-
-
-/* V82 – úprava hlavního motta příběhu a vyrovnání délky všech tří řádků. */
-.story-intro h1{
-  font-size:clamp(1.815rem,3.3vw,2.695rem);
-}
-.story-intro .story-intro-lead,
-.story-intro .story-intro-detail{
-  width:100%;
-  max-width:none;
-  font-size:clamp(1rem,1.8vw,1.5rem);
-  line-height:1.4;
-  white-space:nowrap;
-}
-.story-intro .story-intro-detail{
-  font-size:clamp(.9rem,1.55vw,1.3rem);
-}
-@media(max-width:560px){
-  .story-intro h1{
-    font-size:clamp(1.485rem,6.6vw,1.98rem);
-  }
-  .story-intro .story-intro-lead{
-    font-size:clamp(.72rem,3.15vw,1rem);
-  }
-  .story-intro .story-intro-detail{
-    font-size:clamp(.66rem,2.65vw,.86rem);
-  }
-}
-
-/* Nasazovací balíček příběhu V82 – finální společný build. */
