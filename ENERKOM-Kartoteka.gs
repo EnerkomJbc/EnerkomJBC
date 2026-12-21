@@ -132,6 +132,9 @@ function savePreference_(input) {
     const file = githubGet_(CFG.preferencesPath);
     const data = JSON.parse(file.text);
     if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
+    if (data.testBackup && Array.isArray(data.testBackup.preferences)) {
+      throw new Error('Během testovacího nulování nelze měnit relace. Nejprve obnovte původní soupisku.');
+    }
     const consumerFile = githubGet_('DATA_WEB/CLENOVE/eany.json');
     const eans = JSON.parse(consumerFile.text);
     const consumer = eans.find(function (item) { return item.id === consumerEanId; });
@@ -169,6 +172,9 @@ function deletePreference_(preferenceId) {
     const file = githubGet_(CFG.preferencesPath);
     const data = JSON.parse(file.text);
     if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
+    if (data.testBackup && Array.isArray(data.testBackup.preferences)) {
+      throw new Error('Během testovacího nulování nelze měnit relace. Nejprve obnovte původní soupisku.');
+    }
     const before = data.preferences.length;
     data.preferences = data.preferences.filter(function (item) { return item.id !== preferenceId; });
     if (data.preferences.length === before) throw new Error('Zvýhodnění nebylo nalezeno.');
