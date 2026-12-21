@@ -42,7 +42,7 @@
 .members-error{padding:18px;color:#9b2c2c;font-size:15px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:11px}
 @media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:21px}.members-fields{grid-template-columns:1fr}}
-.members-tree-controls{display:flex;align-items:center;gap:8px;min-width:0}.members-tree-controls>span{color:#475569;font-size:15px;font-weight:650;white-space:nowrap}.members-tree-global,.members-tree-audit{width:32px;height:32px;min-width:32px;display:grid;place-items:center;padding:4px;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#526b55;cursor:pointer;box-sizing:border-box}.members-tree-audit:hover,.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-audit svg,.members-tree-global svg{width:19px;height:19px}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:2px 0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#64748b;font:inherit;cursor:pointer;box-sizing:border-box}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
+.members-tree-controls{display:flex;align-items:center;gap:8px;min-width:0;position:relative}.members-tree-controls>span{color:#475569;font-size:15px;font-weight:650;white-space:nowrap}.members-tree-global,.members-tree-audit{width:32px;height:32px;min-width:32px;display:grid;place-items:center;padding:4px;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#526b55;cursor:pointer;box-sizing:border-box}.members-tree-audit:hover,.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-audit svg,.members-tree-global svg{width:19px;height:19px}.members-tree-level-menu{position:absolute;top:calc(100% + 6px);right:40px;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border:1px solid #d5e2d5;border-radius:8px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}.members-tree-level-menu[hidden]{display:none}.members-tree-level-option{min-width:38px;padding:7px 9px;border:1px solid transparent;border-radius:5px;background:#f7faf7;color:#334155;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}.members-tree-level-option:hover{background:#edf5ee}.members-tree-level-option[aria-pressed="true"]{border-color:#9bb99d;background:#e8f1e8;color:#244b29}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:2px 0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#64748b;font:inherit;cursor:pointer;box-sizing:border-box}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:18px;line-height:1;color:#48694c}
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 </style>
@@ -52,7 +52,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Budoucí kontrola EAN" title="Budoucí kontrola EAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Otevřít energetická místa u všech členů" title="Globální ovládání stromu: šipka nahoru sbalí, šipka dolů rozbalí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V9"/><path d="m9 12 3 3 3-3"/><path d="m9 12 3-3 3 3"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Budoucí kontrola EAN" title="Budoucí kontrola EAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Otevřít energetická místa u všech členů" title="Globální ovládání stromu: šipka nahoru sbalí, šipka dolů rozbalí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -234,6 +234,22 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   row.append(toggle,button);wrap.append(row);if(children.length)wrap.append(childBox);
   return wrap;
  }
+ const treeLevelMenu=make("div","members-tree-level-menu");
+ treeLevelMenu.hidden=true;
+ treeLevelMenu.setAttribute("role","group");
+ treeLevelMenu.setAttribute("aria-label","Zvolit úroveň zobrazení seznamu");
+ ["1","2","3"].forEach((label,index)=>{
+  const option=make("button","members-tree-level-option","Úroveň "+label);
+  option.type="button";
+  option.setAttribute("aria-pressed",index===0?"true":"false");
+  option.addEventListener("click",()=>{
+   applyGlobalTreeLevel(index);
+   treeLevelMenu.hidden=true;
+   treeLevels.setAttribute("aria-expanded","false");
+  });
+  treeLevelMenu.append(option);
+ });
+ treeLevels.insertAdjacentElement("afterend",treeLevelMenu);
  function applyGlobalTreeLevel(level){
   globalTreeLevel=level;
   tree.querySelectorAll(".members-tree-children[data-depth]").forEach(box=>{
@@ -242,17 +258,22 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const toggle=box.previousElementSibling?.querySelector(".members-tree-toggle");
    if(toggle){toggle.textContent=open?"⌄":"›";toggle.setAttribute("aria-label",open?"Sbalit":"Rozbalit");}
   });
-  const labels=[
-   ["Otevřít energetická místa u všech členů","Globálně rozbalit strom na 2. úroveň"],
-   ["Otevřít všechny EAN u energetických míst","Globálně rozbalit strom na 3. úroveň"],
-   ["Sbalit všechna energetická místa a EAN","Globálně sbalit celý strom"]
-  ];
-  const next=(level+1)%3;
-  treeLevels.setAttribute("aria-label",labels[level][0]);
-  treeLevels.title=labels[level][1];
-  treeLevels.dataset.level=String(level);
+  treeLevelMenu.querySelectorAll(".members-tree-level-option").forEach((option,index)=>option.setAttribute("aria-pressed",index===level?"true":"false"));
+  treeLevels.dataset.level=String(level+1);
+  treeLevels.title="Zvolit úroveň zobrazení; aktuálně úroveň "+(level+1);
  }
- treeLevels.addEventListener("click",()=>applyGlobalTreeLevel((globalTreeLevel+1)%3));
+ treeLevels.setAttribute("aria-haspopup","true");
+ treeLevels.setAttribute("aria-expanded","false");
+ treeLevels.addEventListener("click",()=>{
+  treeLevelMenu.hidden=!treeLevelMenu.hidden;
+  treeLevels.setAttribute("aria-expanded",treeLevelMenu.hidden?"false":"true");
+ });
+ document.addEventListener("click",event=>{
+  if(!treeLevels.contains(event.target)&&!treeLevelMenu.contains(event.target)){
+   treeLevelMenu.hidden=true;
+   treeLevels.setAttribute("aria-expanded","false");
+  }
+ });
  function renderTree(){
   tree.replaceChildren();
   count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
