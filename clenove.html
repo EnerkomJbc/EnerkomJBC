@@ -472,6 +472,11 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   showAttributes(parent,member.customAttributes);
   parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
+  function eanDisplayName(ean,site){
+   const source=ean.sourceData||{};
+   if(ean.direction==="výroba")return source["Označení FVE"]||site?.name||ean.ean;
+   return site?.name||source["Místo odběru"]||ean.ean;
+  }
   function renderEanSubtabs(ean,member,parent,isProduction){
   const site=byId(data.sites,ean.energySiteId);
   const ownerId=ean.ownerMemberId||ean.memberId||member.id;
@@ -497,7 +502,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    content.replaceChildren();
    if(active.id==="basic"){
     const fields=make("div","members-fields");
-    field(fields,"Název místa",site?.name||ean.sourceData?.["Místo odběru"]||ean.sourceData?.["Označení FVE"]||"");
+    field(fields,"Název místa",eanDisplayName(ean,site));
     field(fields,"Číslo EAN",ean.ean);
     field(fields,"Platnost od",ean.validFrom);
     if(isProduction)field(fields,"Platnost do",ean.validTo);
@@ -565,7 +570,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      const site=byId(data.sites,ean.energySiteId);
      const eanHeader=make("div","members-ean-header");
      const eanHeading=make("div","members-ean-heading");
-     eanHeading.append(make("h2","members-detail-title",site?.name||ean.ean));
+     eanHeading.append(make("h2","members-detail-title",eanDisplayName(ean,site)));
      eanHeading.append(make("p","members-detail-kind",isProduction?"Výrobní zdroj · EANd":"Odběrné místo · EANo"));
      eanHeader.append(eanHeading);
      panel.append(eanHeader);
@@ -587,7 +592,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   addTab("member","Člen","member");
   memberEans.forEach(ean=>{
    const site=byId(data.sites,ean.energySiteId);
-   const name=site?.name||ean.ean;
+   const name=eanDisplayName(ean,site);
    const label=(ean.direction==="výroba"?"Zdroj · ":"")+name;
    addTab(ean.id,label,ean.direction);
   });
