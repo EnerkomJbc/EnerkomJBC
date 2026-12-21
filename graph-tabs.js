@@ -13,8 +13,25 @@ function isolateGraph(){
  if(!root)return;
  document.documentElement.classList.add('graph-embed');
  root.classList.add('graph-embed-root');
- let node=root.parentElement;
- while(node&&node!==document.body){node.classList.add('graph-embed-keep');node=node.parentElement;}
+ const isolateOutsideGraph=()=>{
+  let branch=root;
+  while(branch&&branch.parentElement&&branch.parentElement!==document.body){
+   const parent=branch.parentElement;
+   for(const sibling of parent.children){
+    if(sibling!==branch)sibling.classList.add('graph-embed-away');
+   }
+   parent.classList.add('graph-embed-keep');
+   branch=parent;
+  }
+  if(branch&&branch.parentElement===document.body){
+   for(const sibling of document.body.children){
+    if(sibling!==branch)sibling.classList.add('graph-embed-away');
+   }
+  }
+ };
+ isolateOutsideGraph();
+ const isolationObserver=new MutationObserver(isolateOutsideGraph);
+ isolationObserver.observe(document.body,{childList:true,subtree:true});
  root.style.width='100%';root.style.maxWidth='none';
  const table=document.querySelector('#hourlyPeriodTableWrap');
  document.documentElement.style.height='auto';document.body.style.height='auto';document.body.style.overflowY='visible';
