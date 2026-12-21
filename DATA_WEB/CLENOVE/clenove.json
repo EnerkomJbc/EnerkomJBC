@@ -24,7 +24,8 @@
       "sheet": "List1",
       "firstRow": 12
     },
-    "aliasName": "Veronika Bláhová"
+    "aliasName": "Veronika Bláhová",
+    "active": false
   },
   {
     "id": "member-01e080a766dc",
@@ -122,7 +123,7 @@
       {
         "type": "email",
         "label": "E-mail",
-        "value": "p.gresula-greko@seznam.cz / alkoholikchevy@gmail.com"
+        "value": "p.gresula-greko@seznam.cz"
       }
     ],
     "customAttributes": [],
@@ -889,5 +890,33 @@
       "firstRow": 47
     },
     "aliasName": "Lenka Křenovská"
+  },
+  {
+    "id": "member-eed63ddb3e3e",
+    "kind": "osoba",
+    "name": "Pavel Gřešula",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [
+      {
+        "type": "email",
+        "label": "E-mail",
+        "value": "alkoholikchevy@gmail.com"
+      }
+    ],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "GPT-data/seznam-v97.xls",
+      "sheet": "Dodávka EANd - výroba",
+      "firstRow": 55
+    },
+    "aliasName": "Pavel Gřešula",
+    "active": true
   }
 ]
