@@ -8,9 +8,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet" />
   <title>ENERKOM Jablonecko – Energie, která roste s námi</title>
   <style>
-    .story-region-word { display: inline-block; width: 5.8em; text-align: left; vertical-align: baseline; transition: opacity 1s ease-in-out; }
-    .story-region-word.is-changing { opacity: 0; }
-    @media (prefers-reduced-motion: reduce) { .story-region-word { transition: none; } }
+    .story-region-word { display: inline-block; position: relative; width: 5.8em; height: 1.4em; text-align: left; vertical-align: baseline; }
+    .story-region-word span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity 1s ease-in-out; }
+    .story-region-word span.is-visible { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .story-region-word span { transition: none; } }
   </style>
   <link rel="stylesheet" href="style.css?v=82-story-intro-1" />
 </head>
@@ -69,7 +70,7 @@
       <!-- Hlavní motto příběhu komunity -->
       <section class="story-intro" aria-label="Představení komunity">
         <h1>ENERGIE, KTERÁ NÁS SPOJUJE</h1>
-        <p class="story-intro-lead">Příběh sdílené energie co zůstala doma – na <span class="story-region-word" id="story-region-word">Jablonecku</span></p>
+        <p class="story-intro-lead">Příběh sdílené energie co zůstala doma – na <span class="story-region-word" id="story-region-word"><span class="is-visible">Jablonecku</span><span>Liberecku</span></span></p>
         <p class="story-intro-detail">Propojujeme ty, kteří elektřinu vyrábějí, s těmi, kteří ji právě potřebují</p>
       </section>
 
@@ -573,21 +574,21 @@
     // Animace tak vždy startuje už se stejnými hodnotami, jaké zobrazuje INDEX.
     nactiAktualniStatistiky().then(() => startAnimation(400));
 
-    // Jablonecku 2 s, prolínání 1 s, Liberecku 1 s, prolínání 1 s.
+    // Dvě překryté varianty slova se prolínají současně, bez prázdného okamžiku.
+    // Jablonecku 2 s, přechod 1 s, Liberecku 1 s, přechod 1 s.
     const storyRegionWord = document.getElementById("story-region-word");
     if (storyRegionWord) {
-      const fadeMs = 1000;
-      function showNextStoryRegion(word, visibleMs, nextWord, nextVisibleMs) {
+      const regionWords = storyRegionWord.querySelectorAll("span");
+      let showingFirst = true;
+      function alternateStoryRegion(visibleMs) {
         setTimeout(() => {
-          storyRegionWord.classList.add("is-changing");
-          setTimeout(() => {
-            storyRegionWord.textContent = nextWord;
-            storyRegionWord.classList.remove("is-changing");
-            showNextStoryRegion(nextWord, nextVisibleMs, word, visibleMs);
-          }, fadeMs);
+          showingFirst = !showingFirst;
+          regionWords[0].classList.toggle("is-visible", showingFirst);
+          regionWords[1].classList.toggle("is-visible", !showingFirst);
+          alternateStoryRegion(showingFirst ? 2000 : 1000);
         }, visibleMs);
       }
-      showNextStoryRegion("Jablonecku", 2000, "Liberecku", 1000);
+      alternateStoryRegion(2000);
     }
 
     // 6. Ovládání 2 ikonek v pravém horním rohu
