@@ -135,6 +135,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   roleCatalogAdmin.querySelector(".role-state-dot").hidden=!catalogOn;
   roleStatus.textContent=adminOn?"Aktivní simulace: ADMIN – všechna připravovaná oprávnění":catalogOn?"Aktivní simulace: ADMIN-kartotéka – správa aliasů":"Simulace rolí: žádná role není aktivní";
   document.documentElement.dataset.membersRole=activeRole||"NONE";
+  if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
  }
  roleAdmin.addEventListener("click",()=>setRole("ADMIN"));
  roleCatalogAdmin.addEventListener("click",()=>setRole("ADMIN-KARTOTEKA"));
@@ -327,10 +328,10 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
- const aliasStorageKey="enerkom-clenove-aliases-v1";
- let savedAliases={};
- try{savedAliases=JSON.parse(localStorage.getItem(aliasStorageKey)||"{}")||{};}catch(_){savedAliases={};}
- const memberDisplayName=member=>String(savedAliases[member.id]??member.aliasName??member.name??"");
+ let currentMemberId="";
+ const KARTOTEKA_ENDPOINT="https://script.google.com/macros/s/AKfycbxv_e24U6npEcQOS0b9PNAzZ2MqXA1Kv_wcEH7m0afOl-yVXe2C4DI1O5RrKrLCtlDN/exec";
+ const MEMBERS_JSON_URL="https://enerkomjbc.github.io/EnerkomJBC/DATA_WEB/CLENOVE/clenove.json";
+ const memberDisplayName=member=>String(member.aliasName||member.name||"");
  const byId=(items,id)=>items.find(x=>x.id===id);
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=String(text);return el;};
  function field(parent,label,value){
@@ -351,25 +352,42 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  }
  function renderMemberCard(member,parent){
   parent=parent||detail;
-  const editor=make("div","members-alias-editor");
-  const label=make("label","","Zobrazované jméno");
-  const input=make("input");input.type="text";input.value=memberDisplayName(member);input.maxLength=120;
-  label.htmlFor="memberAliasName";
-  input.id="memberAliasName";
-  const save=make("button","","Uložit alias");save.type="button";
-  const note=make("p","members-alias-note","Alias se nyní ukládá v tomto prohlížeči; původní jméno v evidenci zůstává beze změny.");
-  save.addEventListener("click",()=>{
-   const value=input.value.trim();
-   savedAliases[member.id]=value;
-   try{localStorage.setItem(aliasStorageKey,JSON.stringify(savedAliases));}catch(_){}
-   member.aliasName=value;
-   detailTitle.textContent=value||member.name||"Člen";
-   note.textContent="Alias uložen v tomto prohlížeči.";
-   renderTree();
-   renderMemberWorkspace(member.id,null);
-  });
-  editor.append(label,input,save,note);
-  parent.append(editor);
+  if(activeRole==="ADMIN"||activeRole==="ADMIN-KARTOTEKA"){
+   const editor=make("div","members-alias-editor");
+   const label=make("label","","Zobrazované jméno");
+   const input=make("input");input.type="text";input.value=memberDisplayName(member);input.maxLength=120;
+   label.htmlFor="memberAliasName";
+   input.id="memberAliasName";
+   const save=make("button","","Uložit alias");save.type="button";
+   const note=make("p","members-alias-note","Změna se uloží do centrální evidence členů na GitHubu. Původní jméno zůstává beze změny.");
+   save.addEventListener("click",async()=>{
+    const value=input.value.trim();
+    const roleAtSave=activeRole;
+    if(roleAtSave!=="ADMIN"&&roleAtSave!=="ADMIN-KARTOTEKA"){note.textContent="Ukládání není povoleno: není aktivní oprávněná role.";return;}
+    save.disabled=true;input.disabled=true;note.textContent="Odesílám změnu do centrální evidence…";
+    try{
+     await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveAlias",role:roleAtSave,memberId:member.id,aliasName:value})});
+     let confirmed=false;
+     for(let attempt=0;attempt<24;attempt++){
+      await new Promise(resolve=>setTimeout(resolve,5000));
+      const response=await fetch(MEMBERS_JSON_URL+"?verify="+Date.now(),{cache:"no-store"});
+      if(!response.ok)throw new Error("Centrální JSON nelze ověřit (HTTP "+response.status+").");
+      const latest=await response.json();
+      const latestMember=Array.isArray(latest)?latest.find(item=>item.id===member.id):null;
+      if(latestMember&&String(latestMember.aliasName??"")===value){confirmed=true;break;}
+     }
+     if(!confirmed)throw new Error("Zápis nebyl do 120 sekund potvrzen v centrálním clenove.json. Lokální náhrada nebyla použita.");
+     member.aliasName=value;
+     note.textContent="Uložení potvrzeno: alias je zapsán v centrálním clenove.json.";
+     renderTree();
+     renderMemberWorkspace(member.id,null);
+    }catch(error){
+     note.textContent="Uložení se nepodařilo potvrdit: "+String(error&&error.message||error);
+    }finally{save.disabled=false;input.disabled=false;}
+   });
+   editor.append(label,input,save,note);
+   parent.append(editor);
+  }
   const fields=make("div","members-fields");
   field(fields,"Typ",member.kind==="firma"?"Firma":"Osoba");
   field(fields,"Původní jméno (MARFY / Excel)",member.name);
@@ -398,6 +416,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   parent.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
  }
  function renderMemberWorkspace(memberId,activeEanId){
+  currentMemberId=memberId;
   const member=byId(data.members,memberId);
   if(!member)return;
   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
