@@ -504,7 +504,7 @@ body { background:transparent; align-items:stretch; justify-content:stretch; ove
 .gauge-section { max-width:672px; margin:0 auto; }
 .gauge-svg defs #gaugeGlass stop { stop-opacity:.62; }
 .gauge-svg > path:first-of-type { stroke:rgba(255,255,255,.88); stroke-width:5; }
-.milestones-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.milestones-grid { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); }
 .milestone-card {
   transition:none; transform:none; box-shadow:0 5px 16px rgba(13,59,34,.12);
   backdrop-filter:blur(14px) saturate(115%);
