@@ -265,7 +265,9 @@
       "Návaznosti2": "vlastní zdroj Dafina",
       "Adresa": "Janov nad Nisou ev. č. 1132, 468 11 Janov nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "ownerMemberId": "member-88be2a25154e",
+    "ownerName": "Filip Provazník"
   },
   {
     "id": "ean-859182400407747534",
@@ -4101,7 +4103,7 @@
     "validTo": null,
     "memberId": "member-eed63ddb3e3e",
     "memberIds": [
-      "member-86fa6b4f5146"
+      "member-eed63ddb3e3e"
     ],
     "energySiteId": "site-11a8ee281a30",
     "meteringPointId": null,
@@ -4197,7 +4199,8 @@
         "column": "A",
         "value": "F"
       }
-    ]
+    ],
+    "ownerMemberId": "member-eed63ddb3e3e"
   },
   {
     "id": "ean-859182400409410382",
@@ -4303,7 +4306,8 @@
         "column": "A",
         "value": "F"
       }
-    ]
+    ],
+    "ownerMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400409509710",
