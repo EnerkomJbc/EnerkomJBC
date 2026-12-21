@@ -89,8 +89,7 @@
  treeCollapse.addEventListener("click",()=>{const expanded=treeCollapse.getAttribute("aria-expanded")==="true";tree.hidden=expanded;treeCollapse.setAttribute("aria-expanded",String(!expanded));treeCollapseArrow.textContent=expanded?"▾":"▴";treeCollapse.setAttribute("aria-label",expanded?"Rozbalit seznam členů":"Sbalit seznam členů");});
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
- let data={members:[],sites:[],meters:[],eans:[],relationships:[]};
- let selected=null;
+ let data={members:[],sites:[],eans:[]};
  const byId=(items,id)=>items.find(x=>x.id===id);
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=String(text);return el;};
  function field(parent,label,value){
@@ -110,7 +109,6 @@
   table.append(tbody);parent.append(table);
  }
  function renderDetail(kind,id){
-  selected={kind,id};
   const item=byId(data[{member:"members",site:"sites",ean:"eans"}[kind]],id);
   if(!item)return;
   detail.replaceChildren();
@@ -184,11 +182,9 @@
  Promise.all([
   fetch("clenove/data/clenove.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
   fetch("clenove/data/energeticka-mista.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
-  fetch("clenove/data/merici-mista.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("merici-mista.json");return r.json();}),
   fetch("clenove/data/eany.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
-  fetch("clenove/data/historie-vazeb.json?v=83-import-2").then(r=>{if(!r.ok)throw Error("historie-vazeb.json");return r.json();})
- ]).then(([members,sites,meters,eans,relationships])=>{
-  data={members,sites,meters,eans,relationships};renderTree();
+ ]).then(([members,sites,eans])=>{
+  data={members,sites,eans};renderTree();
  }).catch(error=>{
   count.textContent="Chyba načtení";
   tree.replaceChildren(make("div","members-error","Data kartotéky se nepodařilo načíst. Zkontroluj nasazení GitHub Pages."));
