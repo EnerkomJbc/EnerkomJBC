@@ -57,7 +57,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><button class="members-heading-action" id="membersPrinciplesOpen" type="button">Popis a princip kartotéky</button></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="false" aria-controls="membersTree" aria-label="Rozbalit celý seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▾</span></button></div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-audit" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></button><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -196,7 +196,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(kind)row.append(make("span","members-check-kind",kind));
    const record=data.eans.find(item=>String(item.ean)===ean);
    if(record){
-    const memberNames=(record.memberIds||[record.memberId]).filter(Boolean).map(id=>byId(data.members,id)).filter(Boolean).map(member=>member.name);
+    const memberNames=(record.memberIds||[record.memberId]).filter(Boolean).map(id=>byId(data.members,id)).filter(Boolean).map(member=>memberDisplayName(member)||member.name);
     const site=byId(data.sites,record.energySiteId);
     const detail=[...new Set(memberNames),site?.name].filter(Boolean).join(" · ");
     if(detail)row.append(make("span","members-check-detail",detail));
@@ -586,7 +586,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      :(source["Místo odběru"]||base).replace(/^odběr\s*/i,"");
     const socketName=isProduction
      ?(source["Označení FVE"]||("FVE "+base+" (EANd "+shortEan(e.ean)+")"))+" · Výrobní"
-     :"odběr "+base+" · "+member.name+" · Spotřební";
+     :"odběr "+base+" · "+(memberDisplayName(member)||member.name)+" · Spotřební";
     const socketNode=node(socketName,"site",site||{id:e.energySiteId,name:socketName},[],isProduction?"production":"consumption");
     return node(eanName,"ean",e,[socketNode],isProduction?"production":"consumption");
    });
