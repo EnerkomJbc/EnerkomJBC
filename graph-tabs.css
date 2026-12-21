@@ -1,0 +1,128 @@
+/* ENERKOM – společný přepínač grafových pohledů V82 */
+.shared-graph-brand{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-weight:800;letter-spacing:-.6px;justify-content:center;min-width:0;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.shared-graph-switcher{width:100%;margin:20px 0 24px;background:#fff;border:1px solid #d5e2d5;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);overflow:visible;box-sizing:border-box}
+.shared-graph-tabs{display:flex;align-items:flex-end;gap:5px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
+.shared-graph-tab{display:flex;align-items:center;font-family:inherit;line-height:1.2;cursor:pointer;white-space:nowrap}
+
+
+.shared-graph-tab:focus-visible{outline:2px solid #5b7f5c;outline-offset:2px}
+
+.shared-graph-brand-ecm{color:#283b2e;font-size:17px}
+.shared-graph-brand-ecm em{font-style:normal;color:#fff;background:#5b7f5c;border-radius:3px;padding:3px 5px;font-size:12px;letter-spacing:.1px}
+.shared-graph-brand-edc{color:#fff;background:#176b9b;border-radius:4px;padding:4px 7px;font-size:16px;letter-spacing:.5px;box-shadow:inset 0 -3px rgba(0,0,0,.12)}
+.shared-graph-panel{padding:12px;min-width:0;background:#fff}
+.shared-graph-panel[hidden]{display:none!important}
+.shared-graph-frame,.graph-reveal-stage .shared-graph-frame{display:block;width:100%;height:820px;border:0;background:#fff}
+.shared-graph-switcher .all-history-graph{margin:0}
+.shared-graph-switcher .hourly-year-graph{margin:0}
+@media(max-width:650px){.shared-graph-switcher{margin:14px 0 18px}.shared-graph-tabs{gap:3px;padding:7px 7px 0}.shared-graph-tab{gap:6px;min-height:44px;padding:8px 9px;font-size:12px;white-space:normal;flex:1;justify-content:center;text-align:left}.shared-graph-brand-ecm{font-size:14px}.shared-graph-brand-ecm em{font-size:10px}.shared-graph-brand-edc{font-size:13px}.shared-graph-panel{padding:7px}.shared-graph-frame,.graph-reveal-stage .shared-graph-frame{height:760px}}
+html.graph-embed,html.graph-embed body{margin:0!important;padding:0!important;background:#fff!important}
+html.graph-embed body{overflow-x:hidden}
+html.graph-embed .container{max-width:none!important;padding:0!important;margin:0!important}
+html.graph-embed .alokace-main,html.graph-embed .alokace-panel{max-width:none!important;margin:0!important;padding:0!important}
+html.graph-embed #all-history-graph-section,html.graph-embed #hourlyYearGraph{width:100%!important;max-width:none!important;box-sizing:border-box}
+html.graph-embed #all-history-graph-section{margin:0!important}
+html.graph-embed #hourlyYearGraph{margin:0!important;min-height:0!important;height:auto!important;}
+
+/* Izolace vloženého grafu: mimo grafovou větev nesmí zůstat viditelná hlavička ani jiný obsah stránky. */
+html.graph-embed .graph-embed-away{display:none!important}
+html.graph-embed body > :not(.graph-embed-keep):not(.graph-embed-root),
+html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-root){display:none!important}
+
+
+/* Loga dodavatelů a provozovatele trhu v záložkách */
+.shared-graph-brand-logo{display:block;width:auto;height:30px;max-width:118px;object-fit:contain}
+.shared-graph-brand-enerkom .shared-graph-brand-logo{width:30px;height:30px;max-width:30px;object-fit:contain}
+.shared-graph-brand-ecm,.shared-graph-brand-edc,.shared-graph-brand-ote{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+.shared-graph-brand-ote .shared-graph-brand-logo{width:auto;max-width:105px;height:19px;object-fit:contain}
+.spot-preview-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:20px 22px;background:#f7faf7;border:1px solid #dce6dc;border-radius:9px}
+.spot-preview-copy{min-width:0;max-width:850px}
+.spot-preview-copy h2{margin:0 0 10px;color:#294b31;font-size:21px}
+.spot-preview-copy p{margin:7px 0;color:#435247;font-size:14px;line-height:1.55}
+.spot-preview-toggle-wrap{flex:0 0 245px;padding:12px;background:#fff;border:1px solid #dce6dc;border-radius:8px;text-align:center}
+.spot-preview-toggle-label{font-size:12px;color:#66736a;font-weight:600;margin-bottom:9px}
+.spot-preview-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dcd5;border-radius:999px;background:#f3f5f3;color:#303a32;padding:8px 17px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.spot-preview-check{font-size:16px;font-weight:900;color:#555}
+.spot-preview-toggle.spot-preview-ready .spot-preview-check{color:#35a957}
+.spot-preview-toggle.spot-preview-off .spot-preview-check{color:#555}
+.spot-preview-status{margin-top:8px;color:#66736a;font-size:11px;line-height:1.35}
+.spot-preview-chart-card{margin-top:16px;padding:18px 20px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.spot-preview-chart-head{margin-bottom:8px}
+.spot-preview-chart-head h3{margin:0;color:#294b31;font-size:18px}
+.spot-preview-chart-head p{margin:4px 0 0;color:#6b756d;font-size:12px}
+.spot-preview-unit{color:#7651a8;font-size:13px;font-weight:700;white-space:nowrap}
+.spot-preview-chart{width:100%;min-height:250px}
+.spot-preview-chart svg{display:block;width:100%;height:auto;max-height:430px}
+.spot-preview-loading,.spot-preview-error{padding:42px 12px;text-align:center;color:#66736a;font-size:14px}
+.spot-preview-error{color:#b42318}
+.spot-preview-source{margin-top:7px;color:#7a847c;font-size:11px}
+.spot-preview-state-legend{display:flex;flex-wrap:wrap;gap:10px 20px;padding:13px 4px 2px;color:#657168;font-size:12px}
+.spot-preview-state-legend span{display:inline-flex;align-items:center;gap:6px}
+.spot-state-dot{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#555}
+.spot-state-dot.loading{background:#e3b323;color:#332800}
+.spot-state-dot.ready{background:#35a957}
+.spot-state-dot.error{background:#d94841}
+@media(max-width:700px){.shared-graph-brand-logo{height:25px;max-width:92px}.shared-graph-brand-enerkom .shared-graph-brand-logo{width:25px;height:25px;max-width:25px}.shared-graph-brand-ote .shared-graph-brand-logo{max-width:92px;height:17px}.spot-preview-intro{display:block;padding:15px}.spot-preview-toggle-wrap{margin-top:14px;max-width:240px}.spot-preview-chart-card{padding:13px 10px}.spot-preview-chart-head h3{font-size:16px}.spot-preview-state-legend{gap:8px 12px}}
+
+/* V82 – legenda stavové fajfky SPOT patří přímo k ukázkovému tlačítku. */
+.spot-preview-check-help{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;padding-top:9px;border-top:1px solid #e7ece7;color:#58665b;font-size:11px;line-height:1.35;text-align:left}
+.spot-preview-check-help span{display:flex;align-items:center;gap:6px}
+.spot-preview-check-help i{font-style:normal;font-size:15px;font-weight:900;line-height:1}
+.spot-preview-check-help i.off{color:#555}
+.spot-preview-check-help i.loading{color:#e3b323}
+.spot-preview-check-help i.ready{color:#35a957}
+@media(max-width:760px){.spot-preview-intro{flex-direction:column}.spot-preview-toggle-wrap{flex:0 1 auto;width:100%;box-sizing:border-box}}
+
+
+
+/* Jemné odhalení grafu pod průsvitnou zelenou plochou ENERKOM. */
+.shared-graph-switcher{position:relative;isolation:isolate}
+.graph-reveal-stage{
+ position:absolute;z-index:5;overflow:hidden;pointer-events:none;
+ box-sizing:border-box;width:100%;padding:12px;background:transparent;
+ clip-path:inset(0 0 100% 0);
+}
+.graph-reveal-stage.is-running:before{
+ content:"";position:absolute;z-index:7;inset:0;
+ background:rgba(207,231,211,.43);pointer-events:none;
+}
+.graph-reveal-stage.is-running:after{
+ content:"";position:absolute;z-index:8;inset:0;
+ background-image:url("DATA_WEB/pribeh/assets/ikona-budik.png");
+ background-repeat:no-repeat;background-position:center;
+ background-size:clamp(150px,24vw,300px) auto;
+ opacity:.72;pointer-events:none;
+}
+.graph-paper-roller{
+ position:absolute;z-index:9;top:12px;bottom:12px;width:21px;
+ box-sizing:border-box;border:1px solid rgba(76,105,82,.35);
+ border-radius:50% / 18%;
+ background:linear-gradient(90deg,rgba(160,184,164,.65),rgba(238,246,238,.82) 48%,rgba(119,151,126,.48));
+ box-shadow:3px 0 5px rgba(32,54,37,.12),inset 1px 0 2px rgba(255,255,255,.7);
+ pointer-events:none;will-change:left,transform;
+}
+.graph-paper-roller:before{
+ content:"";position:absolute;left:5px;right:5px;top:3px;bottom:3px;
+ border-left:1px solid rgba(75,105,81,.24);border-right:1px solid rgba(255,255,255,.7);
+ border-radius:50%;
+}
+@media(max-width:650px){
+ .graph-reveal-stage{padding:7px}
+ .graph-reveal-stage.is-running:after{background-size:clamp(125px,38vw,210px) auto}
+ .graph-paper-roller{width:17px;top:7px;bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){.graph-reveal-stage{display:none!important}}
+
+
+/* Ovládání automatické animace vedle grafových záložek. */
+.shared-graph-tabbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
+.shared-graph-tabbar .shared-graph-tabs{padding:0;border:0;background:transparent;min-width:0}
+.graph-reveal-preview{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 0 7px}
+.graph-reveal-switch{display:inline-flex;align-items:center;gap:7px;min-height:29px;padding:3px 9px;border:1px solid #b9c3ba;border-radius:7px;background:#f1f3f1;color:#66706a;font-family:inherit;font-size:11px;line-height:1;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.graph-reveal-switch:hover,.graph-reveal-switch:focus-visible{outline-offset:2px;border-color:#789d7b}
+.graph-reveal-switch-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#d9ded9;color:#626b63;font-size:10px}
+.graph-reveal-switch-state{padding-left:6px;border-left:1px solid currentColor;font-size:10px;text-transform:uppercase;letter-spacing:.035em}
+.graph-reveal-switch.is-on{background:#e0eee1;border-color:#65936a;color:#285c31}
+.graph-reveal-switch.is-on .graph-reveal-switch-icon{background:#4f8a57;color:#fff}
+@media(max-width:760px){.shared-graph-tabbar{align-items:center;flex-wrap:wrap;gap:5px;padding:7px 7px 0}.shared-graph-tabbar .shared-graph-tabs{width:100%;overflow-x:auto}.graph-reveal-preview{padding:0 0 7px;margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.graph-reveal-switch{transition:none}}

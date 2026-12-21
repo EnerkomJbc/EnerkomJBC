@@ -1,0 +1,171 @@
+name: Kartotéka – nový import členů a EAN
+concurrency:
+  group: kartoteka-import-main
+  cancel-in-progress: false
+on:
+  push:
+    paths:
+      - '.github/workflows/kartoteka-inspect.yml'
+      - 'clenove/import/excel-mapping.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - name: Sestavit kartotéku z odběrů a výrobních zdrojů
+        run: |
+          python - <<'PY'
+          import json, re, hashlib, unicodedata
+          from pathlib import Path
+          from datetime import date, datetime
+          from openpyxl import load_workbook
+          source="GPT-data/seznam.cz.xlsx"
+          wb=load_workbook(source,data_only=True,read_only=False)
+          ws=wb["List1"]
+          def clean(v):
+              if v is None:return None
+              if isinstance(v,(datetime,date)):return v.date().isoformat() if isinstance(v,datetime) else v.isoformat()
+              if isinstance(v,float) and v.is_integer():return str(int(v))
+              s=str(v).strip()
+              return s or None
+          def norm(v):
+              s=unicodedata.normalize("NFKD",str(v or "").casefold())
+              s="".join(c for c in s if not unicodedata.combining(c))
+              return re.sub(r"[^a-z0-9]+","",s)
+          def ident(prefix,value):
+              return prefix+"-"+hashlib.sha1(norm(value).encode()).hexdigest()[:12]
+          def attr(key,label,value,unit=None,valid_from=None):
+              if value is None:return None
+              return {"key":key,"label":label,"value":value,"unit":unit,"validFrom":valid_from,"validTo":None,"observedAt":date.today().isoformat(),"source":"Excel","documentRef":None}
+          members={};sites={};eans={};relationships={}
+          eano_rows=[];eand_rows=[]
+          # Členové vznikají POUZE z pole Člen-jméno v tabulce Odběr EANo - spotřeby.
+          for rn in range(12,52):
+              ean=clean(ws[f"E{rn}"].value);member_name=clean(ws[f"F{rn}"].value)
+              if not ean or not member_name:continue
+              digits=re.sub(r"\D","",ean)
+              if len(digits) not in (13,18):continue
+              eano_rows.append((rn,digits,member_name))
+              mid=ident("member",member_name)
+              is_company=bool(re.search(r"(s[.]?r[.]?o[.]?|a[.]?s[.]?|z[.]?s[.]?|spolek|družstvo|firma)",member_name,re.I))
+              if mid not in members:
+                  members[mid]={"id":mid,"kind":"firma" if is_company else "osoba","name":member_name,"firstName":None,"lastName":None,"companyName":member_name if is_company else None,"ico":None,"dic":None,"birthDate":None,"address":None,"contacts":[],"customAttributes":[],"credentials":[],"source":{"file":source,"sheet":ws.title,"firstRow":rn}}
+          member_by_name={norm(m["name"]):mid for mid,m in members.items()}
+          def site_for(member_id,label,address,row):
+              key=norm(address) if address else norm((label or "místo bez adresy")+"|"+member_id)
+              sid="site-"+hashlib.sha1(key.encode()).hexdigest()[:12]
+              if sid not in sites:
+                  sites[sid]={"id":sid,"name":label or "Energetické místo","address":address,"description":None,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"firstRow":row}}
+              elif label and label not in sites[sid]["name"]:
+                  sites[sid]["name"] += " / "+label
+              return sid
+          def add_relationship(frm,to,role,valid_from):
+              key=(frm,to,role,valid_from or "")
+              relationships[key]={"id":"rel-"+hashlib.sha1("|".join(key).encode()).hexdigest()[:12],"fromEntity":frm,"toEntity":to,"role":role,"validFrom":valid_from,"validTo":None,"recordedAt":datetime.utcnow().replace(microsecond=0).isoformat()+"Z","source":"Excel"}
+          # Odběrná EANo.
+          for rn,digits,member_name in eano_rows:
+              mid=member_by_name[norm(member_name)]
+              valid_from=clean(ws[f"D{rn}"].value)
+              label=clean(ws[f"G{rn}"].value);address=clean(ws[f"V{rn}"].value)
+              sid=site_for(mid,label,address,rn)
+              eid="ean-"+digits
+              ean={"id":eid,"ean":digits,"direction":"spotřeba","validFrom":valid_from,"validTo":None,"memberId":mid,"energySiteId":sid,"meteringPointId":None,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
+              for key,label_,col,unit in [("billingGroup","Fakturační skupina","I",None),("activeGroup","Aktuální skupina","J",None),("note","Poznámka","O",None),("priceVT","Cena VT s DPH","P","Kč/MWh"),("priceDate","Datum ceny","Q",None),("supplier","Dodavatel","R",None),("commission","Provize","S",None),("variableSymbol","Variabilní symbol","T",None),("links","Návaznosti","U",None),("orp","ORP ENERKOM","W",None)]:
+                  a=attr(key,label_,clean(ws[f"{col}{rn}"].value),unit,valid_from)
+                  if a:ean["customAttributes"].append(a)
+              eans[eid]=ean
+              email=clean(ws[f"N{rn}"].value)
+              if email and not any(c.get("value","").casefold()==email.casefold() for c in members[mid]["contacts"]):
+                  members[mid]["contacts"].append({"type":"email","label":"E-mail","value":email})
+              add_relationship(mid,sid,"člen – fyzické místo",valid_from)
+              add_relationship(mid,eid,"člen – odběrný EANo",valid_from)
+              add_relationship(sid,eid,"fyzické místo – odběrný EANo",valid_from)
+          # Výrobní EANd. Členové se znovu NEVYTVÁŘEJÍ; vlastník se páruje na existujícího člena.
+          # Pokud jméno vlastníka není shodné, připustí se jednoznačná shoda fyzické adresy s jediným odběrným členem.
+          unmatched=[]
+          for rn in range(54,103):
+              ean=clean(ws[f"E{rn}"].value);owner=clean(ws[f"G{rn}"].value)
+              if not ean or not owner:continue
+              member_ids=[]
+              digits=re.sub(r"\D","",ean)
+              if len(digits) not in (13,18):continue
+              valid_from=clean(ws[f"D{rn}"].value)
+              label=clean(ws[f"H{rn}"].value) or clean(ws[f"F{rn}"].value)
+              address=clean(ws[f"Q{rn}"].value)
+              mid=member_by_name.get(norm(owner))
+              if not mid and address:
+                  candidates={e["memberId"] for e in eans.values() if e.get("memberId") and norm(sites[e["energySiteId"]].get("address"))==norm(address)}
+                  if len(candidates)==1:mid=next(iter(candidates))
+              # Vlastní odběry uvedené u zdroje (sloupec P) propojí výrobnu s členem,
+              # jehož odběrné místo je v této poznámce výslovně pojmenované.
+              if not mid:
+                  own_note=clean(ws[f"P{rn}"].value) or ""
+                  def words(value):
+                      folded=unicodedata.normalize("NFKD",str(value or "").casefold())
+                      folded="".join(c for c in folded if not unicodedata.combining(c))
+                      return {t for t in re.findall(r"[a-z]+",folded) if len(t)>=4}
+                  stop_words={"odber","odbery","vlastni","vl","fve","zdroj","zdroje","vlastniho","misto","mista"}
+                  note_tokens=words(own_note)-stop_words
+                  candidates=set()
+                  if note_tokens:
+                      for ce in eans.values():
+                          if ce.get("direction")!="spotřeba" or not ce.get("memberId"):continue
+                          cs=sites[ce["energySiteId"]]
+                          site_text=" ".join([cs.get("name") or "",cs.get("address") or ""])
+                          site_tokens=words(site_text)-stop_words
+                          if note_tokens & site_tokens:
+                              candidates.add(ce["memberId"])
+                  if len(candidates)==1:mid=next(iter(candidates))
+                  elif len(candidates)==2 and "2" in own_note:
+                      # Dvě spotřební karty výslovně uvádějí stejné dva vlastní zdroje a stejnou rodinnou skupinu.
+                      shared_ok=True
+                      for candidate in candidates:
+                          related=[ce for ce in eans.values() if ce.get("direction")=="spotřeba" and ce.get("memberId")==candidate]
+                          evidence=" ".join(str(a.get("value") or "") for ce in related for a in ce.get("customAttributes",[]))
+                          if "vlastní 2 zdroje" not in evidence.casefold() or "sestra" not in evidence.casefold():
+                              shared_ok=False
+                      if shared_ok:member_ids=sorted(candidates)
+                      if "hamry" in own_note.casefold():
+                          print("Párování Hamry:",json.dumps({"row":rn,"candidates":sorted(candidates),"shared_ok":shared_ok,"evidence":[{"member":candidate,"text":" ".join(str(a.get("value") or "") for ce in eans.values() if ce.get("direction")=="spotřeba" and ce.get("memberId")==candidate for a in ce.get("customAttributes",[]))} for candidate in candidates]},ensure_ascii=False))
+              if mid:member_ids=[mid]
+              sid=site_for((member_ids[0] if member_ids else ident("unassigned",owner)),label,address,rn)
+              eid="ean-"+digits
+              ean_obj={"id":eid,"ean":digits,"direction":"výroba","validFrom":valid_from,"validTo":None,"memberId":member_ids[0] if len(member_ids)==1 else None,"memberIds":member_ids,"energySiteId":sid,"meteringPointId":None,"ownerName":owner,"customAttributes":[],"source":{"file":source,"sheet":ws.title,"row":rn}}
+              for key,label_,col,unit in [("billingGroup","Fakturační skupina","I",None),("activeGroup","Aktuální skupina","J",None),("commission","Provize","N",None),("variableSymbol","Variabilní symbol","O",None),("note","Poznámka / vlastní odběry","P",None),("orp","ORP","S",None)]:
+                  a=attr(key,label_,clean(ws[f"{col}{rn}"].value),unit,valid_from)
+                  if a:ean_obj["customAttributes"].append(a)
+              eans[eid]=ean_obj
+              if member_ids:
+                  for linked_mid in member_ids:
+                      add_relationship(linked_mid,sid,"člen – fyzické místo",valid_from)
+                      add_relationship(linked_mid,eid,"člen – výrobní EANd",valid_from)
+                  add_relationship(sid,eid,"fyzické místo – výrobní EANd",valid_from)
+              else:
+                  unmatched.append({"ean":digits,"owner":owner,"address":address,"row":rn})
+          out=Path("clenove/data");out.mkdir(parents=True,exist_ok=True)
+          def write(name,obj):(out/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          write("clenove.json",list(members.values()))
+          write("energeticka-mista.json",list(sites.values()))
+          write("merici-mista.json",[])
+          write("eany.json",list(eans.values()))
+          write("historie-vazeb.json",list(relationships.values()))
+          summary={"source":source,"members":len(members),"consumptionEANo":sum(e["direction"]=="spotřeba" for e in eans.values()),"productionEANd":sum(e["direction"]=="výroba" for e in eans.values()),"unassignedProductionEANd":len(unmatched),"energySites":len(sites),"meteringPoints":0,"relationships":len(relationships),"status":"imported"}
+          Path("clenove/import/import-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Import:",json.dumps(summary,ensure_ascii=False))
+          if unmatched:print("Počet nepřiřazených výrobních zdrojů:",len(unmatched))
+          PY
+      - name: Uložit import do repozitáře
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clenove/data/*.json clenove/import/*.json
+          git diff --cached --quiet || git commit -m "Kartotéka: sjednotit odběrné a výrobní EAN pod členy"
+          git pull --rebase -X theirs origin main
+          git push

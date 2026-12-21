@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="image" href="assets/pozadi-jablonec.jpg" fetchpriority="high" />
+  <title>ENERKOM Jablonecko – Energie, která roste s námi</title>
+  <style>
+    .story-region-word { display: inline-block; position: relative; width: 5.8em; height: 1em; text-align: left; vertical-align: baseline; }
+    .story-region-word span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity 1s ease-in-out; }
+    .story-region-word span.is-visible { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .story-region-word span { transition: none; } }
+  </style>
+  <link rel="stylesheet" href="style.css?v=story-clean-start-20261221" />
+</head>
+<body>
+
+  <!-- Záložní banner, pokud uživatel prezentaci zavře a není nastaven externí odkaz -->
+  <div class="reopen-banner" id="reopen-banner">
+    <p>Prezentace <strong>ENERKOM Jablonecko</strong> byla zavřena.</p>
+    <button type="button" class="reopen-btn" id="btn-reopen">Znovu zobrazit prezentaci</button>
+  </div>
+
+  <main class="presentation-card" id="presentation-card">
+    <!-- Samostatná vrstva optimalizovaného pozadí s městem Jablonec -->
+    <div class="background-layer" role="img" aria-label="Ilustrace města Jablonec nad Nisou"></div>
+    <div class="background-overlay"></div>
+
+    <div class="content-wrapper">
+      <!-- Horní lišta s logem, nadpisem a 2 ovládacími ikonkami vpravo nahoře -->
+      <header class="header-section">
+        <div class="brand-logo">
+          <img src="assets/logo-enerkom.png" alt="ENERKOM Jablonecko" />
+        </div>
+
+        <!-- 2 klikací ikonky v pravém horním rohu -->
+        <div class="top-right-controls">
+          <!-- 1. Ikonka: Znovuspuštění animace -->
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-replay"
+            title="Spustit animaci znovu"
+            aria-label="Spustit animaci znovu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+
+          <!-- 2. Ikonka: Vypnutí / zavření -->
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-close"
+            title="Vypnout / zavřít prezentaci"
+            aria-label="Vypnout nebo zavřít prezentaci"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hlavní motto příběhu komunity -->
+      <section class="story-intro" aria-label="Představení komunity">
+        <h1>ENERGIE, KTERÁ NÁS SPOJUJE</h1>
+        <p class="story-intro-lead">Příběh sdílené energie co zůstala doma – na <span class="story-region-word" id="story-region-word"><span class="is-visible">Jablonecku</span><span>Liberecku</span></span></p>
+        <p class="story-intro-detail">Propojujeme ty, kteří elektřinu vyrábějí, s těmi, kteří ji právě potřebují</p>
+      </section>
+
+      <!-- Středový budík s dynamickým počtem stupňů a animovanou ručičkou -->
+      <section class="gauge-section" aria-label="Ukazatel růstu komunity">
+        <svg class="gauge-svg" viewBox="0 0 500 265" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gaugeArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#b4e83a" />
+              <stop offset="50%" stop-color="#3eb549" />
+              <stop offset="100%" stop-color="#0d5b2d" />
+            </linearGradient>
+            <linearGradient id="gaugeGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.20" />
+              <stop offset="100%" stop-color="#eef5f0" stop-opacity="0.20" />
+            </linearGradient>
+          </defs>
+
+          <!-- Vnější bílý obal budíku -->
+          <path d="M 45 245 A 205 205 0 0 1 455 245 Z" fill="url(#gaugeGlass)" stroke="#ffffff" stroke-width="5" />
+
+          <!-- Barevná stupnice (oblouk) -->
+          <path d="M 76 235 A 174 174 0 0 1 424 235" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="24" stroke-linecap="butt" />
+
+          <!-- Hlavní rysky stupnice se generují podle počtu milníků -->
+          <g id="gauge-ticks"></g>
+
+          <!-- Ručička budíku -->
+          <g id="gauge-needle">
+            <polygon points="246,238 254,238 251,76 249,76" fill="rgba(0,0,0,0.18)" transform="translate(3, 4)" />
+            <polygon points="245,235 255,235 251.5,74 248.5,74" fill="#173824" />
+            <circle cx="250" cy="235" r="16" fill="#ffffff" />
+            <circle cx="250" cy="235" r="12" fill="#133822" />
+            <circle cx="250" cy="235" r="4.5" fill="#9bd93c" />
+          </g>
+        </svg>
+
+        <!-- Samostatné logo uvnitř budíku -->
+        <div class="gauge-center-logo">
+          <img src="assets/ikona-budik.png" alt="Symbol ENERKOM" />
+        </div>
+      </section>
+
+      <!-- Prohnutá časová osa s body a kartami všech milníků -->
+      <section class="timeline-section" aria-label="Milníky rozvoje">
+        <div class="curved-axis-wrapper">
+          <svg class="curved-axis-svg" viewBox="0 0 1128 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="axisColorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b4e83a" />
+                <stop offset="50%" stop-color="#37a847" />
+                <stop offset="100%" stop-color="#0d5b2d" />
+              </linearGradient>
+            </defs>
+
+            <!-- Nevybarvená podkladová prohnutá osa -->
+            <path
+              id="axis-bg-path"
+              d="M 101 44 Q 564 -6 1027 44"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.78)"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+
+            <!-- Barevná prohnutá osa, která se postupně vybarvuje s ručičkou -->
+            <path
+              id="axis-progress-path"
+              d="M 101 44 Q 564 -6 1027 44"
+              fill="none"
+              stroke="url(#axisColorGrad)"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+
+            <!-- Kroužky všech milníků usazené přesně na křivce -->
+            <g id="axis-dots-group"></g>
+          </svg>
+        </div>
+
+        <div class="milestones-grid" id="milestones-container"></div>
+      </section>
+
+    </div>
+
+    <!-- Spodní zelená lišta se statistikami -->
+    <section class="stats-bar" aria-label="Aktuální statistiky">
+      <!-- 1. Zdroje -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="34" cy="14" r="4.5" />
+          <line x1="34" y1="5" x2="34" y2="7" />
+          <line x1="34" y1="21" x2="34" y2="23" />
+          <line x1="25" y1="14" x2="27" y2="14" />
+          <line x1="41" y1="14" x2="43" y2="14" />
+          <line x1="27.6" y1="7.6" x2="29" y2="9" />
+          <line x1="39" y1="19" x2="40.4" y2="20.4" />
+          <polygon points="10,22 28,22 32,35 6,35" />
+          <line x1="17" y1="22" x2="15" y2="35" />
+          <line x1="23" y1="22" x2="25" y2="35" />
+          <line x1="8" y1="28.5" x2="30" y2="28.5" />
+          <line x1="19" y1="35" x2="19" y2="42" />
+          <line x1="13" y1="42" x2="25" y2="42" />
+        </svg>
+        <div class="stat-info">
+          <div class="stat-value-row">
+            <span class="stat-number" id="stat-zdroje-cislo">10</span>
+          </div>
+          <span class="stat-label" id="stat-zdroje-popisek">zdrojů</span>
+        </div>
+      </div>
+
+      <!-- 2. Odběrná místa -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="7,24 24,9 41,24" />
+          <polyline points="12,20 12,40 36,40 36,20" />
+          <rect x="19" y="27" width="10" height="13" />
+          <line x1="22" y1="23" x2="22" y2="27" />
+          <line x1="26" y1="23" x2="26" y2="27" />
+        </svg>
+        <div class="stat-info">
+          <div class="stat-value-row">
+            <span class="stat-number" id="stat-om-cislo">34</span>
+          </div>
+          <span class="stat-label" id="stat-om-popisek">odběrných míst</span>
+        </div>
+      </div>
+
+      <!-- 3. Sdílená energie -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="27,6 12,27 24,27 21,42 36,21 24,21" />
+        </svg>
+        <div class="stat-info">
+          <div class="stat-value-row">
+            <span class="stat-number" id="stat-energie-hodnota">12,31</span>
+            <span class="stat-unit" id="stat-energie-jednotka">MWh</span>
+          </div>
+          <span class="stat-label" id="stat-energie-popisek">sdílené energie</span>
+        </div>
+      </div>
+
+      <!-- 4. Členové -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="16" r="5.5" />
+          <path d="M 14 38 C 14 31, 34 31, 34 38 Z" />
+          <circle cx="11" cy="20" r="4" />
+          <path d="M 4 38 C 4 33, 14 33, 16 36" />
+          <circle cx="37" cy="20" r="4" />
+          <path d="M 44 38 C 44 33, 34 33, 32 36" />
+        </svg>
+        <div class="stat-info">
+          <div class="stat-value-row">
+            <span class="stat-number" id="stat-clenove-cislo">44</span>
+          </div>
+          <span class="stat-label" id="stat-clenove-popisek">členů</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js?v=80-story-milestone-labels-20261218-2"></script>
+  <script>
+    // 1. Aktuální statistiky: data.js je bezpečná záloha, JSON se obnovuje po úspěšném importu.
+    const statZdroje = document.getElementById("stat-zdroje-cislo");
+    const statOdbery = document.getElementById("stat-om-cislo");
+    const statEnergie = document.getElementById("stat-energie-hodnota");
+    const statClenove = document.getElementById("stat-clenove-cislo");
+
+    function cisloStatistiky(value) {
+      const parsed = Number(String(value ?? "").replace(/\s/g, "").replace(",", "."));
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function zobrazStatistiky(progress = 1) {
+      const p = Math.max(0, Math.min(1, progress));
+      const zdroje = cisloStatistiky(WEB_DATA.statistiky.zdroje.cislo);
+      const odbery = cisloStatistiky(WEB_DATA.statistiky.odbernaMista.cislo);
+      const energie = cisloStatistiky(WEB_DATA.statistiky.sdilenaEnergie.hodnota);
+      const clenove = cisloStatistiky(WEB_DATA.statistiky.clenove.cislo);
+      statZdroje.textContent = Math.round(zdroje * p).toLocaleString("cs-CZ");
+      statOdbery.textContent = Math.round(odbery * p).toLocaleString("cs-CZ");
+      statEnergie.textContent = (energie * p).toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      statClenove.textContent = Math.round(clenove * p).toLocaleString("cs-CZ");
+    }
+
+    function nastavAktualniStatistiky(payload) {
+      const aktualni = payload && payload.aktualni;
+      const s = aktualni && aktualni.statistiky;
+      if (!s) return;
+      const values = [s.zdroje, s.odbernaMista, s.sdilenaEnergieMWh, s.clenove].map(Number);
+      if (!values.every(Number.isFinite)) return;
+
+      WEB_DATA.statistiky.zdroje.cislo = String(values[0]);
+      WEB_DATA.statistiky.odbernaMista.cislo = String(values[1]);
+      WEB_DATA.statistiky.sdilenaEnergie.hodnota = values[2].toFixed(2).replace(".", ",");
+      WEB_DATA.statistiky.clenove.cislo = String(values[3]);
+
+      const posledni = WEB_DATA.milniky[WEB_DATA.milniky.length - 1];
+      if (posledni && posledni.id === "soucasnost") {
+        const f = n => Number(n).toLocaleString("cs-CZ");
+        const e = values[2].toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        posledni.datum = `${f(values[3])} členů · ${e} MWh`;
+        const posledniKarta = document.querySelector("#milestones-container .milestone-card:last-child .milestone-date");
+        if (posledniKarta) posledniKarta.innerHTML = posledni.datum;
+      }
+    }
+
+    async function nactiAktualniStatistiky() {
+      try {
+        const response = await fetch("aktualni-stav.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Aktuální statistiky nejsou dostupné.");
+        nastavAktualniStatistiky(await response.json());
+      } catch (error) {
+        console.info("Příběh používá poslední uložené statistiky z data.js.", error);
+      }
+    }
+
+    // 2. Vykreslení karet libovolného počtu milníků.
+    // Karty se generují podle pole WEB_DATA.milniky.
+    const milestonesContainer = document.getElementById("milestones-container");
+    const cardElements = [];
+
+    WEB_DATA.milniky.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "milestone-card state-upcoming";
+      card.innerHTML = `
+        <div class="milestone-title">${item.titulek}</div>
+        <div class="milestone-date">${item.datum}</div>
+      `;
+      milestonesContainer.appendChild(card);
+      cardElements.push(card);
+    });
+
+    // Funkce pro aktualizaci barevného stavu všech 5 kartiček podle aktuálního aktivního bodu
+    // Stav každé karty je jednosměrný: šedá -> zelená -> bílá.
+    const milestoneCardStates = cardElements.map(() => "state-upcoming");
+    function updateMilestoneCardStates(activeIndex) {
+      cardElements.forEach((card, idx) => {
+        const nextState = idx < activeIndex ? "state-passed" : idx === activeIndex ? "state-active" : "state-upcoming";
+        const currentState = milestoneCardStates[idx];
+        if (currentState === nextState) return;
+        const order = { "state-upcoming": 0, "state-active": 1, "state-passed": 2 };
+        // Ignorovat návrat animace zpět – stav karty je pouze dopředný.
+        if (order[nextState] <= order[currentState]) return;
+        card.classList.remove("state-upcoming", "state-active", "state-passed");
+        card.classList.add(nextState);
+        milestoneCardStates[idx] = nextState;
+      });
+    }
+
+    // 3. Rysky ciferníku se rovnoměrně přizpůsobí počtu milníků.
+    const milestoneCount = WEB_DATA.milniky.length;
+    const stepAngles = Array.from({ length: milestoneCount }, (_, index) =>
+      milestoneCount === 1 ? 0 : -76 + (152 * index / (milestoneCount - 1))
+    );
+    const ticksGroup = document.getElementById("gauge-ticks");
+    stepAngles.forEach((angle, index) => {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", "250");
+      line.setAttribute("y1", "73");
+      line.setAttribute("x2", "250");
+      line.setAttribute("y2", "97");
+      line.setAttribute("stroke", "#103b22");
+      line.setAttribute("stroke-width", "4.5");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("transform", `rotate(${angle} 250 235)`);
+      ticksGroup.appendChild(line);
+
+      // Číslování hlavních stupňů ciferníku písmem Audiowide.
+      const number = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      number.setAttribute("x", "250");
+      number.setAttribute("y", "49");
+      number.setAttribute("text-anchor", "middle");
+      number.setAttribute("dominant-baseline", "middle");
+      number.setAttribute("font-family", "Audiowide, Arial, sans-serif");
+      number.setAttribute("font-size", "17");
+      number.setAttribute("font-weight", "400");
+      number.setAttribute("fill", "#103b22");
+      number.setAttribute("stroke", "#ffffff");
+      number.setAttribute("stroke-width", "3");
+      number.setAttribute("paint-order", "stroke");
+      number.setAttribute("transform", `rotate(${angle} 250 235)`);
+      number.textContent = String((index + 1) * 2);
+      ticksGroup.appendChild(number);
+    });
+
+    // 4. Body časové osy se rovnoměrně generují pro všechny milníky.
+    const progressPath = document.getElementById("axis-progress-path");
+    const dotsGroup = document.getElementById("axis-dots-group");
+    const pathLength = progressPath.getTotalLength();
+    const dotElements = [];
+    const stepFractions = Array.from({ length: milestoneCount }, (_, index) =>
+      milestoneCount === 1 ? 1 : index / (milestoneCount - 1)
+    );
+    const activeDotPalette = ["#a2db38", "#6cc641", "#37a847", "#1f853c", "#0d5b2d"];
+
+    stepFractions.forEach((fraction, index) => {
+      const pt = progressPath.getPointAtLength(fraction * pathLength);
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", pt.x.toFixed(1));
+      circle.setAttribute("cy", pt.y.toFixed(1));
+      circle.setAttribute("r", "9.5");
+      circle.setAttribute("fill", "#ffffff");
+      circle.setAttribute("stroke", "#c2d4c8");
+      circle.setAttribute("stroke-width", "4.5");
+      circle.setAttribute("class", "axis-dot-ring");
+      dotsGroup.appendChild(circle);
+      dotElements.push({ el: circle, fraction, index });
+    });
+
+    // 5. Synchronizovaná animace ručičky, prohnuté osy a přelévání zeleného podbarvení karet
+    const needle = document.getElementById("gauge-needle");
+    const minAngle = stepAngles[0]; // -76°
+
+    const configuredStep = WEB_DATA.budik.cilovyStupen;
+    const targetStepIndex = configuredStep === "posledni" || !Number.isFinite(Number(configuredStep))
+      ? milestoneCount - 1
+      : Math.min(Math.max(Number(configuredStep) - 1, 0), milestoneCount - 1);
+    const targetAngle = stepAngles[targetStepIndex];
+    const targetAxisFraction = stepFractions[targetStepIndex];
+
+    const duration = Math.max(1000, Number(WEB_DATA.budik.dobaPohybuMs) || 8000);
+    const flutterAmp = WEB_DATA.budik.kmitaniStupne;
+
+    let startTime = null;
+    let animFrameId = null;
+
+    function resetVisualState() {
+      // Vrácení ručičky na začátek
+      needle.style.transform = `rotate(${minAngle}deg)`;
+
+      // Skrytí barevné linky na ose
+      progressPath.style.strokeDasharray = pathLength;
+      progressPath.style.strokeDashoffset = pathLength;
+
+      // Vrácení bodů na ose (1. bod se rozsvítí na startu, ostatní šedé)
+      zobrazStatistiky(0);
+      dotElements.forEach((dot, idx) => {
+        if (idx === 0) {
+          dot.el.setAttribute("r", "10.5");
+          dot.el.setAttribute("fill", "#104927");
+          dot.el.setAttribute("stroke", "#ffffff");
+        } else {
+          dot.el.setAttribute("r", "9.5");
+          dot.el.setAttribute("fill", "#ffffff");
+          dot.el.setAttribute("stroke", "#c2d4c8");
+        }
+      });
+
+      // Startovní stav: všech pět karet je šedých, první se aktivuje až s pohybem.
+      updateMilestoneCardStates(-1);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    // Karty a body osy měníme jen při skutečné změně milníku.
+    // Předchozí verze znovu nastavovala stejné CSS třídy v každém snímku
+    // (cca 60× za sekundu), čímž opakovaně restartovala přechody.
+    let renderedMilestoneIndex = -1;
+
+    function renderMilestone(index) {
+      if (index === renderedMilestoneIndex) return;
+      renderedMilestoneIndex = index;
+      updateMilestoneCardStates(index);
+
+      dotElements.forEach((dot) => {
+        if (dot.index < index) {
+          dot.el.setAttribute("r", "9.5");
+          dot.el.setAttribute("fill", "#ffffff");
+          dot.el.setAttribute("stroke", activeDotPalette[dot.index % activeDotPalette.length]);
+        } else if (dot.index === index) {
+          dot.el.setAttribute("r", "11");
+          dot.el.setAttribute("fill", "#104927");
+          dot.el.setAttribute("stroke", "#ffffff");
+        } else {
+          dot.el.setAttribute("r", "9.5");
+          dot.el.setAttribute("fill", "#ffffff");
+          dot.el.setAttribute("stroke", "#c2d4c8");
+        }
+      });
+    }
+
+    function getMilestoneIndex(fraction) {
+      // Milník se aktivuje přesně ve chvíli, kdy společný postup
+      // dosáhne jeho bodu na ciferníku i odpovídajícího bodu časové osy.
+      // Nejdřív necháme všechny karty šedé. První se aktivuje až poté,
+      // co se ručička a osa skutečně dají do pohybu.
+      if (fraction < 0.015) return -1;
+      let index = 0;
+      for (let i = 1; i <= targetStepIndex; i++) {
+        if (fraction >= stepFractions[i]) index = i;
+      }
+      return index;
+    }
+
+    function animateNeedle(timestamp) {
+      const flutterTime = (timestamp - startTime - duration) / 1000;
+      const microOscillation =
+        Math.sin(flutterTime * 4.0) * flutterAmp +
+        Math.sin(flutterTime * 9.2) * (flutterAmp * 0.35);
+      needle.style.transform = `rotate(${(targetAngle + microOscillation).toFixed(2)}deg)`;
+      animFrameId = requestAnimationFrame(animateNeedle);
+    }
+
+    // Plynulý průjezd milníky bez zastavení: před bodem zpomalí a za bodem zrychlí.
+    // Celková délka animace zůstává 8 sekund.
+    const mainAnimationDuration = duration;
+
+    function smoothstep(edge0, edge1, value) {
+      const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function getSmoothMilestoneProgress(elapsed) {
+      const t = Math.max(0, Math.min(1, elapsed / mainAnimationDuration));
+      if (targetStepIndex <= 0) return t;
+
+      // Milníky jsou na pěti rozestupech mezi šesti body (0 %, 20 %, …, 100 %).
+      // Zpomalení proto musí být rozloženo do pěti intervalů, ne do šesti.
+      const intervalCount = targetStepIndex;
+      const scaled = t * intervalCount;
+      const segment = Math.min(intervalCount - 1, Math.floor(scaled));
+      const local = scaled - segment;
+      const eased = easeInOutCubic(local);
+      return Math.min(1, (segment + eased) / intervalCount);
+    }
+
+    function animateAll(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const totalDuration = mainAnimationDuration;
+      const rawT = Math.min(elapsed / totalDuration, 1);
+      const easedT = getSmoothMilestoneProgress(elapsed);
+
+      // Ručička, barevná osa i statistiky se pohybují společně;
+      // u každého milníku se na okamžik zastaví a zvýrazní jeho kartu.
+      const currentAngle = minAngle + (targetAngle - minAngle) * easedT;
+      needle.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
+
+      const currentFraction = targetAxisFraction * easedT;
+      zobrazStatistiky(easedT);
+      progressPath.style.strokeDashoffset =
+        (pathLength * (1 - currentFraction)).toFixed(2);
+
+      renderMilestone(getMilestoneIndex(currentFraction));
+
+      if (elapsed < totalDuration) {
+        animFrameId = requestAnimationFrame(animateAll);
+      } else {
+        progressPath.style.strokeDashoffset =
+          (pathLength * (1 - targetAxisFraction)).toFixed(2);
+        renderMilestone(targetStepIndex);
+        animFrameId = requestAnimationFrame(animateNeedle);
+      }
+    }
+
+    let animationDelayId = null;
+
+    // Před rozběhnutím příběhu se ručička 1,6 sekundy jemně rozkmitá nad startem.
+    // Během této chvíle se v klidu vykreslí pozadí, milníky a ostatní prvky stránky.
+    let wiggleStartTime = null;
+    function animateStartWiggle(timestamp) {
+      if (wiggleStartTime === null) wiggleStartTime = timestamp;
+      const elapsed = timestamp - wiggleStartTime;
+      const wiggle = Math.sin(elapsed / 1000 * 8.5) * 2.1
+        + Math.sin(elapsed / 1000 * 15.5) * 0.65;
+      needle.style.transform = `rotate(${(minAngle + wiggle).toFixed(2)}deg)`;
+
+      if (elapsed < 1600) {
+        animFrameId = requestAnimationFrame(animateStartWiggle);
+      } else {
+        needle.style.transform = `rotate(${minAngle}deg)`;
+        wiggleStartTime = null;
+        startTime = null;
+        animFrameId = requestAnimationFrame(animateAll);
+      }
+    }
+
+    function startAnimation(delayMs = 0) {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (animationDelayId) clearTimeout(animationDelayId);
+      wiggleStartTime = null;
+      resetVisualState();
+      milestoneCardStates.fill("state-upcoming");
+      renderedMilestoneIndex = -1;
+      startTime = null;
+      animationDelayId = setTimeout(() => {
+        animationDelayId = null;
+        animFrameId = requestAnimationFrame(animateStartWiggle);
+      }, delayMs);
+    }
+
+    // Animace začne z okamžitě dostupných záložních dat. Aktuální JSON se načítá souběžně
+    // a případná novější čísla se bezpečně promítnou do právě probíhající animace.
+    nactiAktualniStatistiky().then(() => startAnimation(400));
+
+    // Dvě překryté varianty slova se prolínají současně, bez prázdného okamžiku.
+    // Jablonecku 2 s, přechod 1 s, Liberecku 1 s, přechod 1 s.
+    const storyRegionWord = document.getElementById("story-region-word");
+    if (storyRegionWord) {
+      const regionWords = storyRegionWord.querySelectorAll("span");
+      let showingFirst = true;
+      function alternateStoryRegion(visibleMs) {
+        setTimeout(() => {
+          showingFirst = !showingFirst;
+          regionWords[0].classList.toggle("is-visible", showingFirst);
+          regionWords[1].classList.toggle("is-visible", !showingFirst);
+          alternateStoryRegion(showingFirst ? 2000 : 1000);
+        }, visibleMs);
+      }
+      alternateStoryRegion(2000);
+    }
+
+    // 6. Ovládání 2 ikonek v pravém horním rohu
+    const btnReplay = document.getElementById("btn-replay");
+    const btnClose = document.getElementById("btn-close");
+    const presentationCard = document.getElementById("presentation-card");
+    const reopenBanner = document.getElementById("reopen-banner");
+    const btnReopen = document.getElementById("btn-reopen");
+
+    btnReplay.addEventListener("click", () => {
+      btnReplay.classList.remove("is-spinning");
+      void btnReplay.offsetWidth;
+      btnReplay.classList.add("is-spinning");
+      startAnimation(80);
+    });
+
+    btnClose.addEventListener("click", () => {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "enerkom-story-close" }, "*");
+        return;
+      }
+      if (WEB_DATA.odkazPoZavreni && WEB_DATA.odkazPoZavreni.trim() !== "") {
+        window.location.href = WEB_DATA.odkazPoZavreni.trim();
+        return;
+      }
+      presentationCard.classList.add("is-closed");
+      reopenBanner.classList.add("visible");
+    });
+
+    btnReopen.addEventListener("click", () => {
+      reopenBanner.classList.remove("visible");
+      presentationCard.classList.remove("is-closed");
+      startAnimation(150);
+    });
+  </script>
+</body>
+</html>

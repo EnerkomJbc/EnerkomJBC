@@ -1,0 +1,106 @@
+﻿EAN;Typ;Člen;Alias;EAN;Typ;Člen;Alias;Priorita;Procento sdílení;Skutečné sdílení;Dlouhodobý průměr skutečného sdílení
+859182400407747534;Spotřební;Filip Provazník 2025;odběr Palackého_29;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);1;3 %;0,04 %;0,04 %
+859182400407747534;Spotřební;Filip Provazník 2025;odběr Palackého_29;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);2;3 %;0,09 %;0,2 %
+859182400407747534;Spotřební;Filip Provazník 2025;odběr Palackého_29;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);3;3 %;0,04 %;0,03 %
+859182400407747534;Spotřební;Filip Provazník 2025;odběr Palackého_29;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);4;10 %;0,37 %;0,2 %
+859182400407995423;Spotřební;GREKO-ELEKTRO s.r.o.;odběr Dlouhomostecká_1147;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;6 %;4,39 %;10,74 %
+859182400407995423;Spotřební;GREKO-ELEKTRO s.r.o.;odběr Dlouhomostecká_1147;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);2;7 %;6,25 %;14,69 %
+859182400407995423;Spotřební;GREKO-ELEKTRO s.r.o.;odběr Dlouhomostecká_1147;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;6 %;4,99 %;9,75 %
+859182400407995423;Spotřební;GREKO-ELEKTRO s.r.o.;odběr Dlouhomostecká_1147;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;7 %;2,19 %;4,53 %
+859182400407995423;Spotřební;GREKO-ELEKTRO s.r.o.;odběr Dlouhomostecká_1147;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);5;7 %;3,7 %;4,06 %
+859182400401618885;Spotřební;Ivana Černá;odběr Pulečný_137;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);1;10 %;5,18 %;3,37 %
+859182400401618885;Spotřební;Ivana Černá;odběr Pulečný_137;859182400409417916;Výrobní;Jitka Brodská;FVE Březnická 574 (EANd 7916);2;30 %;21,12 %;15 %
+859182400401618885;Spotřební;Ivana Černá;odběr Pulečný_137;859182400409088024;Výrobní;Radim Musil;FVE Nad Školkou 4895;3;30 %;11,97 %;8,85 %
+859182400401749442;Spotřební;Jan Bejdák;V.Hamry_609-Vladimíra;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);1;2 %;0,77 %;0,95 %
+859182400401749442;Spotřební;Jan Bejdák;V.Hamry_609-Vladimíra;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);2;3 %;0,21 %;0,35 %
+859182400401749442;Spotřební;Jan Bejdák;V.Hamry_609-Vladimíra;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);3;2 %;0,07 %;0,11 %
+859182400401748117;Spotřební;Jan Bejdák;V.Hamry_614-Růžena;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);1;4 %;2,68 %;2,76 %
+859182400401748117;Spotřební;Jan Bejdák;V.Hamry_614-Růžena;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);2;5 %;1,55 %;1,68 %
+859182400401748117;Spotřební;Jan Bejdák;V.Hamry_614-Růžena;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);3;3 %;0,43 %;0,43 %
+859182400401748117;Spotřební;Jan Bejdák;V.Hamry_614-Růžena;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);4;3 %;0,77 %;0,7 %
+859182400408075667;Spotřební;Jan Hanzl;odběr Pražského povstání 324;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;6 %;4,4 %;2,93 %
+859182400408075667;Spotřební;Jan Hanzl;odběr Pražského povstání 324;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;7 %;6,24 %;3,93 %
+859182400408075667;Spotřební;Jan Hanzl;odběr Pražského povstání 324;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;6 %;3,19 %;1,55 %
+859182400408075667;Spotřební;Jan Hanzl;odběr Pražského povstání 324;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);4;5 %;2,8 %;1,79 %
+859182400408075667;Spotřební;Jan Hanzl;odběr Pražského povstání 324;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);5;5,9 %;1,66 %;1,25 %
+859182400403067063;Spotřební;Jan Hojda;odběr Družby_83;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;9 %;7,36 %;6,34 %
+859182400403067063;Spotřební;Jan Hojda;odběr Družby_83;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);2;10 %;10,65 %;9,67 %
+859182400403067063;Spotřební;Jan Hojda;odběr Družby_83;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;9 %;9,61 %;8,36 %
+859182400403067063;Spotřební;Jan Hojda;odběr Družby_83;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;10 %;4,28 %;4,96 %
+859182400403067063;Spotřební;Jan Hojda;odběr Družby_83;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);5;10 %;3,52 %;2,5 %
+859182400407495473;Spotřební;Jan Jelínek;odběr Lučany_775;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;5 %;3,32 %;2,47 %
+859182400407495473;Spotřební;Jan Jelínek;odběr Lučany_775;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;7 %;4,56 %;3,66 %
+859182400407495473;Spotřební;Jan Jelínek;odběr Lučany_775;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;6 %;1,06 %;1,1 %
+859182400407495473;Spotřební;Jan Jelínek;odběr Lučany_775;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);4;6 %;2,22 %;1,61 %
+859182400407495473;Spotřební;Jan Jelínek;odběr Lučany_775;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);5;5 %;0,5 %;0,71 %
+859182400403274478;Spotřební;Jaroslav Gřešula;odběr Malá_460;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);1;4 %;1,43 %;1,71 %
+859182400403274478;Spotřební;Jaroslav Gřešula;odběr Malá_460;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);2;3 %;0,51 %;0,46 %
+859182400403274478;Spotřební;Jaroslav Gřešula;odběr Malá_460;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;3 %;0,73 %;0,92 %
+859182400403274478;Spotřební;Jaroslav Gřešula;odběr Malá_460;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;3 %;0,03 %;0,24 %
+859182400403274478;Spotřební;Jaroslav Gřešula;odběr Malá_460;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);5;3 %;0,51 %;0,37 %
+859182400408434037;Spotřební;Jiří Jelínek;odběr Jabloňová_306;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;0,9 %;0 %;0,01 %
+859182400408434037;Spotřební;Jiří Jelínek;odběr Jabloňová_306;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);2;0,9 %;0,05 %;0,12 %
+859182400408434037;Spotřební;Jiří Jelínek;odběr Jabloňová_306;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);3;0,9 %;0,06 %;0,09 %
+859182400408434037;Spotřební;Jiří Jelínek;odběr Jabloňová_306;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);4;0,9 %;0,02 %;0,03 %
+859182400408434037;Spotřební;Jiří Jelínek;odběr Jabloňová_306;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);5;3 %;0,17 %;0,13 %
+859182400400035621;Spotřební;Jiří Jelínek;odběr V Pastvinách_2;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;3 %;1,47 %;1,95 %
+859182400400035621;Spotřební;Jiří Jelínek;odběr V Pastvinách_2;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;5 %;3,87 %;2,53 %
+859182400400035621;Spotřební;Jiří Jelínek;odběr V Pastvinách_2;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;4 %;1,08 %;1,34 %
+859182400400035621;Spotřební;Jiří Jelínek;odběr V Pastvinách_2;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);4;3 %;0,67 %;0,61 %
+859182400400204102;Spotřební;Jitka Brodská;odběr Březnická_574;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;3 %;0,56 %;1,34 %
+859182400400204102;Spotřební;Jitka Brodská;odběr Březnická_574;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;6 %;1,26 %;1,63 %
+859182400400204102;Spotřební;Jitka Brodská;odběr Březnická_574;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;5 %;0,43 %;0,46 %
+859182400400204102;Spotřební;Jitka Brodská;odběr Březnická_574;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);4;4 %;0,43 %;0,54 %
+859182400400204102;Spotřební;Jitka Brodská;odběr Březnická_574;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);5;5 %;0,15 %;0,22 %
+859182400402472660;Spotřební;Karel Kominík;odběr Palackého_27;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;12 %;10,69 %;8,21 %
+859182400402472660;Spotřební;Karel Kominík;odběr Palackého_27;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;12 %;9,98 %;12,68 %
+859182400402472660;Spotřební;Karel Kominík;odběr Palackého_27;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;11 %;7,41 %;10,91 %
+859182400402472660;Spotřební;Karel Kominík;odběr Palackého_27;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;12 %;4,25 %;8,02 %
+859182400402472660;Spotřební;Karel Kominík;odběr Palackého_27;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);5;8 %;2,54 %;4,96 %
+859182400402144550;Spotřební;Ludmila Provazníková;odběr Okružní_6;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);1;3 %;1,85 %;1,56 %
+859182400402144550;Spotřební;Ludmila Provazníková;odběr Okružní_6;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);2;3 %;0,63 %;0,95 %
+859182400402144550;Spotřební;Ludmila Provazníková;odběr Okružní_6;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);3;3 %;0,13 %;0,29 %
+859182400401761437;Spotřební;Markéta Lachmanová;odběr Hlavní č.e.24;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;10 %;8,67 %;11,83 %
+859182400401761437;Spotřební;Markéta Lachmanová;odběr Hlavní č.e.24;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;12 %;9,57 %;11,42 %
+859182400401761437;Spotřební;Markéta Lachmanová;odběr Hlavní č.e.24;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;11 %;3,55 %;6,42 %
+859182400401761437;Spotřební;Markéta Lachmanová;odběr Hlavní č.e.24;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);4;9 %;4,79 %;6,52 %
+859182400401761437;Spotřební;Markéta Lachmanová;odběr Hlavní č.e.24;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);5;9 %;1,9 %;3,64 %
+859182400401581226;Spotřební;Markéta Lachmanová;odběr K Dubu_482;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;9 %;5,77 %;7 %
+859182400401581226;Spotřební;Markéta Lachmanová;odběr K Dubu_482;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;10 %;5,8 %;5,94 %
+859182400401581226;Spotřební;Markéta Lachmanová;odběr K Dubu_482;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;9 %;2,75 %;3,98 %
+859182400401581226;Spotřební;Markéta Lachmanová;odběr K Dubu_482;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);4;8 %;3,71 %;3,75 %
+859182400401581226;Spotřební;Markéta Lachmanová;odběr K Dubu_482;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);5;8 %;1,71 %;2,07 %
+859182400401619509;Spotřební;Martin Kvapil;odběr Pulečný_88;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);1;10 %;6,96 %;3,83 %
+859182400401901765;Spotřební;Radim Musil;odběr Nad Školkou 4895;859182400409088024;Výrobní;Radim Musil;FVE Nad Školkou 4895;1;9 %;0,65 %;0,47 %
+859182400401901765;Spotřební;Radim Musil;odběr Nad Školkou 4895;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);2;10 %;0,15 %;0,08 %
+859182400401901765;Spotřební;Radim Musil;odběr Nad Školkou 4895;859182400409417916;Výrobní;Jitka Brodská;FVE Březnická 574 (EANd 7916);3;9 %;0,54 %;0,44 %
+859182400408295843;Spotřební;Stanislav Vaistauer;odběr Vysoká PILAservis;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;5 %;3,3 %;2,76 %
+859182400408295843;Spotřební;Stanislav Vaistauer;odběr Vysoká PILAservis;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;6 %;4,31 %;4,02 %
+859182400408295843;Spotřební;Stanislav Vaistauer;odběr Vysoká PILAservis;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;5 %;1,78 %;1,52 %
+859182400408295843;Spotřební;Stanislav Vaistauer;odběr Vysoká PILAservis;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;5 %;0,88 %;1,17 %
+859182400408295843;Spotřební;Stanislav Vaistauer;odběr Vysoká PILAservis;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);5;4 %;1,56 %;1,28 %
+859182400401313001;Spotřební;Stanislav Vaistauer;odběr Jindřichov;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;8 %;6,31 %;4,43 %
+859182400401313001;Spotřební;Stanislav Vaistauer;odběr Jindřichov;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);2;9 %;7,81 %;6,15 %
+859182400401313001;Spotřební;Stanislav Vaistauer;odběr Jindřichov;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);3;8 %;3,14 %;2,4 %
+859182400401313001;Spotřební;Stanislav Vaistauer;odběr Jindřichov;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;8 %;2,23 %;2,38 %
+859182400401313001;Spotřební;Stanislav Vaistauer;odběr Jindřichov;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);5;6 %;3,08 %;2,61 %
+859182400408872754;Spotřební;SteelForm Technology s.r.o.;odběr SteelForm Jeřmanice;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);1;10 %;0,52 %;0,23 %
+859182400408872754;Spotřební;SteelForm Technology s.r.o.;odběr SteelForm Jeřmanice;859182400409088024;Výrobní;Radim Musil;FVE Nad Školkou 4895;2;30 %;10,65 %;6,08 %
+859182400408872754;Spotřební;SteelForm Technology s.r.o.;odběr SteelForm Jeřmanice;859182400409417916;Výrobní;Jitka Brodská;FVE Březnická 574 (EANd 7916);3;30 %;19,51 %;9,57 %
+859182400401418218;Spotřební;Tomáš Hofman;odběr Bedřichov_53;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;8 %;5,44 %;2,43 %
+859182400401418218;Spotřební;Tomáš Hofman;odběr Bedřichov_53;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);2;9 %;2,89 %;0,91 %
+859182400401418218;Spotřební;Tomáš Hofman;odběr Bedřichov_53;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;9 %;3,61 %;1,8 %
+859182400401418218;Spotřební;Tomáš Hofman;odběr Bedřichov_53;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);4;10 %;2,09 %;1,61 %
+859182400401769136;Spotřební;Tomáš Wierczek;odběr Maršovice_133;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);1;3 %;1,09 %;1,08 %
+859182400401769136;Spotřební;Tomáš Wierczek;odběr Maršovice_133;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);2;3 %;1,15 %;1,66 %
+859182400401769136;Spotřební;Tomáš Wierczek;odběr Maršovice_133;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;3 %;1,25 %;1,33 %
+859182400401769136;Spotřební;Tomáš Wierczek;odběr Maršovice_133;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;3 %;0,34 %;0,55 %
+859182400401769136;Spotřební;Tomáš Wierczek;odběr Maršovice_133;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);5;3 %;0,76 %;0,62 %
+859182400400721692;Spotřební;Veronika Schierova;odběr Kokonínská_65;859182400407773137;Výrobní;Filip Provazník 2025;FVE Jbc,Palackého_29 (EANd 3137);1;6 %;4,34 %;4,27 %
+859182400400721692;Spotřební;Veronika Schierova;odběr Kokonínská_65;859182400409166289;Výrobní;Jiří Jelínek;FVE Lbc, Jabloňová_306 (EANd 6289);2;4 %;0,84 %;0,92 %
+859182400400721692;Spotřební;Veronika Schierova;odběr Kokonínská_65;859182400409509710;Výrobní;Jan Bejdák;FVE Antonínov (EANd 9710);3;4 %;1,47 %;2,14 %
+859182400400721692;Spotřební;Veronika Schierova;odběr Kokonínská_65;859182400409369109;Výrobní;Jan Bejdák;FVE Rádlo_433 (EANd 9109);4;5 %;0,77 %;1,16 %
+859182400400721692;Spotřební;Veronika Schierova;odběr Kokonínská_65;859182400409087119;Výrobní;Pavel Gřešula;FVE Lbc, KeKarlovu_92 (EANd 7119);5;4 %;0,57 %;1,11 %
+859182400407782252;Spotřební;Zdeněk Mulač;odběr Zapadlá_1720;859182400408872747;Výrobní;SteelForm Technology s.r.o.;FVE SteelForm (EANd 2747);1;20 %;9,08 %;5,47 %
+859182400407782252;Spotřební;Zdeněk Mulač;odběr Zapadlá_1720;859182400409088024;Výrobní;Radim Musil;FVE Nad Školkou 4895;2;30 %;15,09 %;9,78 %
+859182400407782252;Spotřební;Zdeněk Mulač;odběr Zapadlá_1720;859182400409417916;Výrobní;Jitka Brodská;FVE Březnická 574 (EANd 7916);3;30 %;19,62 %;13,94 %

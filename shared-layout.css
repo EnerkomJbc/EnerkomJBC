@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+:root {
+  --brand-green: #749c75;
+  --brand-green-dark: #5b7f5c;
+  --brand-green-light: #eef4ee;
+  --brand-dark: #1e293b;
+}
+
+
+/* Základ stránky společný pro všechny moduly */
+body{font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:20px;background:#f2f5f2;color:#2c3e50}
+
+
+.ean-blur{display:inline-block;filter:blur(4px);user-select:none;-webkit-user-select:none;transition:filter .15s ease}
+
+/* Společná typografie a tabulkový základ */
+h3{border-bottom:2px solid var(--brand-green);padding-bottom:8px;margin-top:0;color:var(--brand-dark)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th{background:var(--brand-green-light);color:var(--brand-dark);text-align:left;padding:10px;border-bottom:2px solid #cbd5e1;cursor:pointer;user-select:none}
+th:hover{background:#dfeae0}
+td{padding:9px 10px;border-bottom:1px solid #eee;cursor:pointer}
+tr:hover td{background:#f4f8f4}/* ENERKOM – jednotné společné zápatí celého webu */
+.contact-footer{max-width:1440px;margin:22px auto 8px;padding:0 12px;display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:10!important;clear:both!important;min-height:56px!important}
+.contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(4,56px);gap:10px}
+.contact-link,.version-toggle{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid #d5e2d5;border-radius:9px;color:#355b36;text-decoration:none;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);font:inherit;text-align:left}
+.contact-link{transition:background .2s,border-color .2s}
+.contact-link:hover,.version-toggle:hover{background:#f2f7f2;border-color:#749c75}
+.contact-link svg,.version-toggle svg{width:25px;height:25px;flex:0 0 auto;stroke:currentColor}
+.contact-link span,.version-toggle span{min-width:0;overflow-wrap:anywhere}
+.contact-link strong,.version-toggle strong{display:block;margin-bottom:3px;color:#334155;font-size:13px}
+.contact-link small,.version-toggle small{display:block;color:#64748b;font-size:12px}
+.version-toggle{width:100%;cursor:pointer}
+.version-toggle .version-chevron,.data-vision-toggle .vision-chevron{margin-left:auto;width:17px;height:17px;transition:transform .2s}
+.version-toggle[aria-expanded="true"] .version-chevron{transform:rotate(180deg)}
+.version-panel{scroll-margin-top:18px;display:none;margin-top:10px;padding:15px 18px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.version-panel.open{display:block}
+.version-panel .data-vision{margin:0 0 16px;border:1px solid #d5e2d5;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);overflow:hidden}
+.data-vision-toggle{display:flex;align-items:center;gap:11px;width:100%;padding:13px 16px;border:0;background:#fff;color:#355b36;text-align:left;font:inherit;cursor:pointer}
+.data-vision-toggle:hover{background:#f2f7f2}
+.data-vision-toggle strong{color:#334155;font-size:14px}
+
+.data-vision-toggle[aria-expanded="true"] .vision-chevron{transform:rotate(180deg)}
+.data-vision-panel{display:none;padding:4px 18px 16px;color:#475569;font-size:13px;line-height:1.6}
+.data-vision-panel.open{display:block}
+.data-vision-panel h4{margin:13px 0 5px;color:#334155;font-size:13px}
+.data-vision-panel ul{margin:5px 0 8px;padding-left:20px}
+.data-vision-panel p{margin:5px 0 8px}
+.data-vision-panel pre{margin:7px 0;padding:10px 12px;border-radius:6px;background:#f5f8f5;color:#334155;font:12px/1.5 Consolas,monospace;overflow-x:auto}
+.version-panel h3{margin:0 0 12px;font-size:16px}
+.version-history{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.version-history li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #edf1ed;font-size:13px}.version-meta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.version-description{min-width:0}
+.version-history li:last-child{border-bottom:0}
+.version-number{color:#4d7650;font-weight:700;white-space:nowrap}
+.footer-icon-btn{display:grid;place-items:center;position:relative;width:56px;height:56px;min-height:56px;padding:0;border:1px solid #d5e2d5;border-radius:9px;background:#fff;color:#355b36;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.footer-icon-btn:hover{background:#f2f7f2;border-color:#749c75}
+.footer-icon-btn svg{width:29px;height:29px}
+.footer-icon-btn img{width:32px;height:32px;object-fit:contain;display:block}
+.footer-icon-btn[title]:hover::after{content:attr(title);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:30;background:#263b2b;color:#fff;padding:7px 10px;border-radius:5px;white-space:nowrap;font-size:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+@media(max-width:1050px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(4,56px)}}
+@media(max-width:850px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(4,52px)}.footer-icon-btn{width:52px;height:52px;min-height:52px}}
+@media(max-width:520px){.contact-bar{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(4,48px);gap:7px}.footer-icon-btn{width:48px;height:48px;min-height:48px}}
+
+.gdpr-footer-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.gdpr-footer-btn svg{width:24px;height:24px}
+.gdpr-footer-label{display:block;font-size:9px;line-height:1.05;font-weight:700}
+.footer-icon-btn:focus-visible,.version-toggle:focus-visible,.contact-link:focus-visible{outline:2px solid #749c75;outline-offset:2px}
+
+/* Společné styly hlavičky */
+/* Firemní hlavička (Návrh 1 + Návrh 4) */
+        .brand-header {
+position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1440px, calc(100vw - 40px));
+            box-sizing: border-box;
+            z-index: 4000;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--brand-green);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: nowrap;
+            overflow: visible;
+}/* Logo otevírá společný příběh ENERKOMu. */
+.header-logo{display:flex;align-items:center;flex:0 0 auto;margin:0;cursor:pointer;border-radius:5px;outline-offset:5px}
+.header-logo img{display:block;height:54px;width:auto;max-width:100%;object-fit:contain;}.header-upload{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;gap:10px;flex-wrap:wrap}
+.file-btn {
+display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;padding:0 12px;
+background:var(--brand-green);color:#fff;border:1px solid transparent;border-radius:6px;
+font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;
+transition:background .2s,border-color .2s;box-shadow:0 2px 4px rgba(116,156,117,.3);
+}
+.file-btn:hover {
+background: var(--brand-green-dark);
+}
+#fileInput {
+display: none;
+}
+.file-btn, .history-btn, .graph-btn {
+display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap;
+}
+.file-btn svg, .history-btn svg, .graph-btn svg {
+width:22px; height:22px; flex:0 0 auto;
+}
+.graph-btn {
+background:#5b7f5c;
+}
+.graph-btn:hover {
+background:#466947;
+}
+@media(max-width:900px){
+.brand-header {
+gap: 10px; padding: 9px 14px;
+}
+.header-logo img{height:46px;}.header-upload{gap:7px}
+
+
+}
+@media(max-width:600px){
+.brand-header {
+gap: 8px;
+}
+.header-logo img{height:40px;}
+.header-upload {
+gap: 6px;
+}
+
+
+}
+
+/* Přístup do pilotní kartotéky V83 – ovládání v jedné výšce s hlavičkou */
+.member-access-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#68756a;text-decoration:none;font:inherit;cursor:pointer}
+.member-access-button svg{width:22px;height:22px;display:block}
+.member-access-button[data-state="logged-in"]{color:#238044;border-color:#a9d2b5;background:#f0f8f2}
+.member-access-button[data-state="logged-out"]{color:#7b8580}
+.member-access-button:hover{background:#edf5ee;border-color:#749c75}
+.member-access-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:40px;height:40px;box-sizing:border-box;padding:0 14px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#355b36;text-decoration:none;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-transform:uppercase;white-space:nowrap;cursor:pointer;gap:8px}
+.member-access-link svg{width:22px;height:22px;display:block;flex:none}
+.member-access-link[aria-disabled="true"]{opacity:.48;cursor:not-allowed;background:#f3f5f3;color:#68756a;border-color:#dce3dc}
+.member-access-link[aria-disabled="false"]{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
+.member-access-link[aria-disabled="false"]:hover{background:#466947;border-color:#466947}
+.header-upload-menu-item{cursor:pointer}
+.header-upload-menu-item:hover{background:#dfe8df}
+.member-access-dialog-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.48)}
+.member-access-dialog-backdrop.open{display:flex}
+.member-access-dialog{width:min(390px,100%);padding:24px;background:#fff;border:1px solid #d5e2d5;border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.25)}
+.member-access-dialog h2{margin:0 0 7px;color:#294d2c;font-size:20px}
+.member-access-dialog p{margin:0 0 16px;color:#64748b;font-size:13px;line-height:1.5}
+.member-access-dialog label{display:block;margin-bottom:6px;color:#334155;font-size:13px;font-weight:700}
+.member-access-dialog input{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #cbd5cb;border-radius:7px;font:inherit;font-size:16px}
+.member-access-dialog input:focus{outline:2px solid #749c75;outline-offset:1px}
+.member-access-error{min-height:18px;margin-top:7px;color:#b42318;font-size:12px}
+.member-access-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.member-access-actions button{padding:9px 14px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#355b36;font:inherit;font-weight:700;cursor:pointer}
+.member-access-actions button[type="submit"],.member-access-actions button.primary{background:#5b7f5c;border-color:#5b7f5c;color:#fff}
+@media(max-width:900px){.file-btn,.member-access-link{padding:0 10px;font-size:13px}.header-menu-item{font-size:14px}}
+@media(max-width:600px){.file-btn,.member-access-link{padding:0 9px;font-size:12px}.header-menu-item{font-size:13px}}
+
+.header-menu-wrap {
+position:relative; display:flex; align-items:center;
+}.header-menu-button{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid #cbd9cb;background:#fff;color:#355b36;border-radius:7px;font:inherit;font-size:0;font-weight:700;line-height:1;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.header-menu-button svg{width:22px;height:22px;display:block}
+.header-menu-button:hover {
+background:#f1f7f1; border-color:#749c75;
+}
+.header-upload [aria-expanded="true"]{background:#eef3ee;border-color:#c5d0c5;color:#355b36;box-shadow:none}
+.header-menu-popover {
+display:none; position:absolute; z-index:3000; right:0; top:calc(100% + 7px); min-width:205px; padding:6px; background:#eef3ee; border:1px solid #d5e2d5; border-radius:9px; box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+.header-menu-popover.open {
+display:block;
+}
+.header-menu-item {
+display:flex; align-items:center; width:100%; gap:9px; padding:10px 11px; border:0; border-radius:6px; background:transparent; color:#355b36; text-align:left; font:inherit; font-size:16px; cursor:pointer;
+}
+
+a.header-menu-item {
+text-decoration:none;
+}
+.header-menu-item:hover {
+background:#dfe8df;
+}
+.header-menu-item svg {
+width:22px; height:22px; flex:none;
+}
+.header-menu-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px}
+.header-menu-icon svg{display:block;width:22px;height:22px}
+.header-data-wrap {
+position:relative; display:flex; align-items:center;
+}
+.data-btn {
+min-height:40px;
+}
+.header-data-popover {
+min-width:245px;
+}
+/* Ikona Domů je dostupná na podstránkách a vrací vždy na INDEX. */
+.header-home-btn{display:none;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;border:1px solid #9bb99e;border-radius:7px;background:#edf5ee;color:#315d3c;text-decoration:none}
+.brand-header.is-subpage .header-home-btn{display:inline-flex}
+.header-home-btn svg{width:22px;height:22px;display:block}
+.header-home-btn:hover{background:#dfeee0;border-color:#749c75}
+/* Statická ukázka počítadla návštěvnosti – bez sběru dat. */
+
+
+/* Verze a build: popis buildu v patičce zůstává na jednom řádku. */
+.version-toggle small{white-space:nowrap;font-size:11px;letter-spacing:-.12px}
+.version-build-range{display:block;margin:0;color:#64748b;font-size:11px;font-weight:600;line-height:1.25}
+.versioning-rules{margin:8px 0 14px;padding:10px 12px;border-left:3px solid #749c75;background:#f5f8f5;color:#475569;font-size:13px;line-height:1.55}
+.header-logo:focus-visible{outline:2px solid #749c75}
+
+
+/* Pojistka: společná hlavička zůstává viditelná i při chybě JavaScriptu. */
+#sharedSiteHeader.brand-header{display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:10px!important;z-index:2147483000!important}
+
+
+/* Příběh ENERKOMu – společné styly modální prezentace na INDEXU i ALOKACI. */
+/* Příběh ENERKOM – samostatná vrstva, izolovaná v iframe od aplikace. */
+#enerkomStoryLogo{cursor:pointer}
+#enerkomStoryLogo:focus-visible{outline:3px solid #749c75;outline-offset:5px;border-radius:4px}
+#enerkomStoryModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,22,14,.76)}
+#enerkomStoryModal.is-open{display:flex}
+#enerkomStoryFrameWrap{width:min(1240px,100%);height:min(920px,100%);overflow:hidden;border-radius:20px;background:#eef2ef;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+#enerkomStoryFrame{display:block;width:100%;height:100%;border:0;background:#eef2ef}
+body.enerkom-story-open{overflow:hidden}
+@media(max-width:640px){#enerkomStoryModal{padding:0}#enerkomStoryFrameWrap{width:100%;height:100%;border-radius:0}}
+
+/* V82 – společná konstrukce překryvných oken napříč stránkami */
+.cleanup-modal,.history-modal,.info-modal,.upload-info-modal,.allocation-progress-modal,.edc-change-modal,.allocation-vision-modal,.hourly-color-modal,.allocation-semaphore-modal,.hourly-help-modal,.allocation-analysis-modal,.edc-review-modal,#allocationStoreHistoryModal,.allocation-consumer-modal{position:fixed;inset:0;align-items:center;justify-content:center}
+
+/* V82 – sjednocený vzhled záložek mapy a sdílených grafů */
+.map-toolbar .view-btn,.shared-graph-tab{min-height:48px;padding:9px 18px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e4ebe4;color:#425647;font-size:14px;font-weight:600;gap:10px;transition:background .15s,color .15s,border-color .15s}
+.map-toolbar .view-btn.active,.shared-graph-tab[aria-selected="true"]{position:relative;z-index:1;margin-bottom:-1px;background:#fff;border-color:#cbd8cb;color:#263b2b;padding-bottom:10px}
+.map-toolbar .view-btn:hover:not(.active),.shared-graph-tab:hover:not([aria-selected="true"]){background:#f7faf7}
+@media(max-width:700px){.map-toolbar .view-btn{flex:0 0 auto;min-height:44px;padding:8px 10px;font-size:12px;gap:6px}}
+
+/* V82 – sdílené rozvržení drobných informačních hlaviček a metadat */
+.startup-progress-meta,.allocation-progress-meta{display:flex;justify-content:space-between;gap:10px;color:#64748b;font-size:12px}
+.upload-info-currentness-header,#allocationStoreHistoryModal .store-history-head,.spot-preview-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.history-group-count,.hourly-filter-summary{color:#64748b;font-size:12px;font-weight:500;white-space:nowrap}
+
+/* Společná hover navigace pro INDEX, ALOKACE a ČLENOVÉ. */
+.header-primary-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-height:40px;box-sizing:border-box;padding:0 12px;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none}
+body.is-alokace #headerAllocationButton{border:2px solid #244b2c}
+body.is-clenove #headerMembersLink{border:2px solid #244b2c}
+.header-members-wrap,.header-allocation-wrap{position:relative}
+.header-members-popover{min-width:220px}
+#headerDataWrap:hover>#headerDataPopover,
+#headerDataWrap:focus-within>#headerDataPopover,
+.header-members-wrap:hover>.header-menu-popover,
+.header-members-wrap:focus-within>.header-menu-popover,
+.header-allocation-wrap:hover>.header-menu-popover,
+.header-allocation-wrap:focus-within>.header-menu-popover{display:block}
+.header-menu-item.is-planned{color:#929b93;cursor:default;pointer-events:none}
+.header-menu-item.is-planned:hover{background:transparent}
+.header-members-wrap .member-subitem[aria-disabled="true"]{color:#929b93;cursor:not-allowed;opacity:.72}
+.header-members-wrap .member-subitem[aria-disabled="false"]{color:#355b36;opacity:1;cursor:pointer}
+.header-members-wrap .member-subitem[aria-disabled="false"]:hover{background:#dfe8df}
+
+/* Informační modální okna sdílená napříč stránkami. */
+.info-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:2147482000;box-sizing:border-box;background:rgba(15,23,42,.55);padding:18px}.info-dialog{width:min(900px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:13px;box-shadow:0 18px 55px rgba(0,0,0,.28);padding:24px;position:relative}.info-dialog h2{margin:0 0 12px;color:#294d2c;font-size:23px}.info-dialog p{line-height:1.6}.info-close{position:sticky;float:right;top:0;border:0;background:#eef4ee;color:#355b36;border-radius:7px;padding:5px 11px;font-size:22px;cursor:pointer;z-index:2}
+.info-modal[style*="display: flex"]{display:flex}

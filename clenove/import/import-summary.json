@@ -1,0 +1,11 @@
+{
+  "source": "GPT-data/seznam.cz.xlsx",
+  "members": 33,
+  "consumptionEANo": 36,
+  "productionEANd": 10,
+  "unassignedProductionEANd": 0,
+  "energySites": 38,
+  "meteringPoints": 0,
+  "relationships": 142,
+  "status": "imported"
+}
