@@ -381,7 +381,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   }else if(kind==="site"){
    button.append(make("span","members-tree-symbol "+(variant==="production"?"members-tree-symbol-production":"members-tree-symbol-consumption"),variant==="production"?"☀":"⌂"),make("span","members-tree-label",label));
   }else{
-   button.append(make("span","members-tree-symbol members-tree-symbol-ean",variant==="production"?"D":"O"),make("span","members-tree-label",label));
+   button.append(make("span","members-tree-symbol members-tree-symbol-ean",item.direction==="výroba"?"D":"O"),make("span","members-tree-label",label));
   }
   button.addEventListener("click",()=>renderDetail(kind,item.id));
   const childBox=make("div","members-tree-children");childBox.hidden=true;
