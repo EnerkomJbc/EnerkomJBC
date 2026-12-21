@@ -2567,6 +2567,16 @@ historyStatus.textContent = 'Načítám seznam období…';
             const names = Array.from(new Set(visible.flatMap(item => Object.keys(item[field] || {})))).sort((a,b) => a.localeCompare(b, 'cs'));
             series = names.map(name => ({ name, type: 'bar', stack: 'sharing', itemStyle: { color: ({ 'JANOV': '#5470c6', 'PALACKÉHO': '#91cc75', 'ENERKOM JBC 01': '#fac858' })[name.split(' · ')[0]] || '#91a3a1' }, emphasis: { focus: 'series' }, data: visible.map(item => Number(((item[field] || {})[name] || 0).toFixed(3))) }));
         }
+        if (!monthlyEmbedMode && !window.__enerkomLocalGraphReady && !chartElement.dataset.localReadyListener) {
+            const signalLocalReady = () => {
+                if (!series.length || window.__enerkomLocalGraphReady) return;
+                chart.off('finished', signalLocalReady);
+                window.__enerkomLocalGraphReady = true;
+                window.dispatchEvent(new Event('enerkom-local-graph-ready'));
+            };
+            chart.on('finished', signalLocalReady);
+            chartElement.dataset.localReadyListener = '1';
+        }
         chart.setOption({
             color: palette, animation: !graphRevealMode, animationDuration: graphRevealMode ? 0 : 1350, animationDurationUpdate: 0, animationEasing: 'cubicOut',
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => { const active = params.filter(item => Number(item.value) > 0); const title = params[0]?.axisValueLabel || ''; return [title, ...active.map(item => `${item.marker}${item.seriesName}: <strong>${format(item.value)} kWh</strong>`)].join('<br/>'); } },
