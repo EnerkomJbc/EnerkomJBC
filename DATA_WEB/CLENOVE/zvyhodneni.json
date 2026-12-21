@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "notes": {},
+  "preferences": [
+    {
+      "id": "pref-filip-ludmila-0382",
+      "consumerEanId": "ean-859182400402144550",
+      "sourceEanId": "ean-859182400409410382",
+      "relation": "Syn",
+      "percent": 5,
+      "createdAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "pref-filip-ludmila-3137",
+      "consumerEanId": "ean-859182400402144550",
+      "sourceEanId": "ean-859182400407773137",
+      "relation": "Syn",
+      "percent": 5,
+      "createdAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "pref-musil-ilonka",
+      "consumerEanId": "ean-859182400400730571",
+      "sourceEanId": "ean-859182400409088024",
+      "relation": "Syn",
+      "percent": 5,
+      "createdAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "pref-gresula-jaroslav",
+      "consumerEanId": "ean-859182400403274478",
+      "sourceEanId": "ean-859182400409087119",
+      "relation": "Syn",
+      "percent": 5,
+      "createdAt": "2026-12-21T00:00:00Z"
+    }
+  ]
+}
