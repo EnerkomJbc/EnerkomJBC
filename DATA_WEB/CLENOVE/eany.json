@@ -1450,7 +1450,8 @@
       "Adresa": "Velké Hamry 614, 468 45 Velké Hamry",
       "ORP ENERKOM": "Tanvald"
     },
-    "ownerMemberId": "member-433a65fa4bf1"
+    "ownerMemberId": "member-433a65fa4bf1",
+    "ownerRelation": "Sestra"
   },
   {
     "id": "ean-859182400407995423",
@@ -1941,7 +1942,8 @@
       "Adresa": "Velké Hamry 609, 468 45 Velké Hamry",
       "ORP ENERKOM": "Tanvald"
     },
-    "ownerMemberId": "member-c39ad89c13d1"
+    "ownerMemberId": "member-c39ad89c13d1",
+    "ownerRelation": "Sestra"
   },
   {
     "id": "ean-859182400401313001",
