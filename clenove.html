@@ -696,8 +696,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const restoring=testModeActive();
    const prompt=restoring
     ?"Obnovit všech "+preferenceData.testBackup.preferences.length+" původních zvýhodňovacích relací? Testovací záloha bude po obnovení odstraněna."
-    ?"Dočasně vyprázdnit soupisku zvýhodnění pro test Aproximace I? Původní relace se bezpečně uloží a půjde je obnovit."
-    :"";
+    :"Dočasně vyprázdnit soupisku zvýhodnění pro test Aproximace I? Původní relace se bezpečně uloží a půjde je obnovit.";
    if(!confirm(prompt))return;
    testButton.disabled=true;
    try{
