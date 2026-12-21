@@ -661,6 +661,18 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
   heading.append(title,close);box.append(heading);
   box.append(make("p","members-preference-status","Přehled všech aktivních zvýhodňovacích relací pro Aproximaci II."));
+  const testTools=make("div","members-preference-actions");
+  const testButton=make("button","danger","Dočasné nulování pro TEST");testButton.type="button";
+  const testStatus=make("p","members-preference-status","");
+  const testModeActive=()=>!!(preferenceData.testBackup&&Array.isArray(preferenceData.testBackup.preferences));
+  const refreshTestTools=()=>{
+   testButton.textContent=testModeActive()?"Obnovit původní soupisku":"Dočasné nulování pro TEST";
+   testButton.classList.toggle("danger",!testModeActive());
+   testStatus.textContent=testModeActive()
+    ?"TEST režim je aktivní. Aproximace II se má přeskočit; původních "+preferenceData.testBackup.preferences.length+" relací je bezpečně uloženo v záloze."
+    :"Nulování uloží původní soupisku dočasně do zálohy, aby ji bylo možné po testu obnovit.";
+   form.hidden=testModeActive();
+  };
   let editingId="";
   const form=make("div","members-preference-form");
   form.style.cssText="grid-template-columns:minmax(180px,1.4fr) minmax(180px,1.4fr) minmax(120px,1fr) 90px auto auto";
@@ -679,6 +691,32 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const submit=make("button","","Přidat relaci");submit.type="button";
   const cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
   const status=make("p","members-preference-status","");
+  testButton.addEventListener("click",async()=>{
+   if(!canEditPreferences()||testButton.disabled)return;
+   const restoring=testModeActive();
+   const prompt=restoring
+    ?"Obnovit všech "+preferenceData.testBackup.preferences.length+" původních zvýhodňovacích relací? Testovací záloha bude po obnovení odstraněna."
+    ?"Dočasně vyprázdnit soupisku zvýhodnění pro test Aproximace I? Původní relace se bezpečně uloží a půjde je obnovit."
+    :"";
+   if(!confirm(prompt))return;
+   testButton.disabled=true;
+   try{
+    if(restoring){
+     const expected=preferenceData.testBackup.preferences;
+     await sendPreferenceAction({action:"restorePreferencesAfterTest"},latest=>
+      !latest.testBackup&&JSON.stringify(latest.preferences)===JSON.stringify(expected),testStatus);
+    }else{
+     const expectedCount=preferenceData.preferences.length;
+     await sendPreferenceAction({action:"zeroPreferencesForTest"},latest=>
+      latest.preferences.length===0&&Array.isArray(latest.testBackup?.preferences)&&latest.testBackup.preferences.length===expectedCount,testStatus);
+    }
+    refreshTestTools();
+    renderRows();
+    status.textContent=restoring?"Původní soupiska byla obnovena.":"Soupiska je dočasně prázdná. Můžeš provést přepočet bez Aproximace II.";
+   }catch(error){
+    testStatus.textContent="Operace se nepodařila: "+String(error.message||error);
+   }finally{testButton.disabled=false;}
+  });
   const reset=()=>{editingId="";sourceSelect.value="";consumerSelect.value="";relationInput.value="";percentInput.value="5";submit.textContent="Přidat relaci";cancel.hidden=true;};
   cancel.addEventListener("click",()=>{reset();status.textContent="";});
   const table=make("table",""),thead=make("thead"),headRow=make("tr");
@@ -714,6 +752,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(!preferenceData.preferences.length){const row=make("tr");row.append(make("td","","Žádná zvýhodnění nejsou nastavena."));tbody.append(row);}
   };
   if(canEditPreferences()){
+   testTools.append(testButton);box.append(testTools,testStatus);
    submit.addEventListener("click",async()=>{
     if(!canEditPreferences())return;
     const sourceEanId=sourceSelect.value,consumerEanId=consumerSelect.value,relation=relationInput.value.trim(),percent=Number(percentInput.value);
@@ -736,6 +775,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   }else box.append(make("p","members-preference-status","Soupiska je pouze pro čtení – změny může provádět ADMIN nebo ADMIN-kartotéka."));
   table.append(tbody);box.append(table);
   renderRows();
+  if(canEditPreferences())refreshTestTools();
   overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
   overlay.append(box);document.body.append(overlay);
  });
