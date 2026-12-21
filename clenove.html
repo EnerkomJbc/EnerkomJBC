@@ -434,7 +434,6 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      }
      if(!confirmed)throw new Error("Zápis nebyl do 120 sekund potvrzen v centrálním opravneni.json.");
      rolesNote.textContent="Uložení potvrzeno: oprávnění jsou zapsána v centrálním opravneni.json.";
-     renderMemberWorkspace(member.id,null);
     }catch(error){rolesNote.textContent="Oprávnění se nepodařilo potvrdit: "+String(error&&error.message||error);}
     finally{saveRoles.disabled=false;Object.values(roleInputs).forEach(input=>input.disabled=false);}
    });
