@@ -2,21 +2,7 @@
 'use strict';
 const HEADER=`<header id="sharedSiteHeader" class="brand-header">
         <div class="header-logo" id="enerkomStoryLogo" role="button" tabindex="0" aria-label="Otevřít příběh ENERKOM Jablonecko" title="Příběh ENERKOM Jablonecko">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 95" width="380" height="95">
-  <g transform="translate(8, 5)">
-    <path d="M 32 76 A 38 38 0 1 1 78 46" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="butt"/>
-    <path d="M 38 22 C 62 22, 76 42, 72 68 C 46 72, 28 54, 38 22 Z" fill="#749c75"/>
-    <path d="M 42 28 C 52 42, 60 54, 68 65" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 52 42 L 62 39 M 57 50 L 67 48 M 48 36 L 45 45 M 55 46 L 51 56" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-    <g transform="translate(30, 62) rotate(42)">
-      <rect x="-11" y="-8" width="22" height="16" rx="4" fill="#749c75"/>
-      <rect x="-7" y="8" width="4" height="10" rx="1.5" fill="#999999"/>
-      <rect x="3" y="8" width="4" height="10" rx="1.5" fill="#999999"/>
-    </g>
-  </g>
-  <text x="102" y="46" font-family="Audiowide, sans-serif" font-weight="bold" font-size="37" letter-spacing="1.5" fill="#749c75">ENERKOM</text>
-  <text x="103" y="82" font-family="Audiowide, sans-serif" font-weight="bold" font-size="34" letter-spacing="0.5" fill="#111111">Jablonecko</text>
-</svg>
+            <img src="DATA_WEB/pribeh/assets/ikona-budik.png" alt="ENERKOM Jablonecko">
         </div>
         <div class="header-upload">
             <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
