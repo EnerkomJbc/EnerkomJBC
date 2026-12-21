@@ -289,18 +289,20 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    results.append(checkEanList("V MARFY, chybí v kartotéce",onlyMarfy,ean=>kindFrom(marfy,ean)));
    const edcOnly=[...edcSet].filter(ean=>!marfySet.has(ean));
    const marfyOnly=[...marfySet].filter(ean=>!edcSet.has(ean));
+   const typeMismatch=[...registerSet].filter(ean=>edcSet.has(ean)&&marfySet.has(ean)&&(()=>{const direction=register.get(ean)?.direction;const edcTypes=[...(edc.get(ean)||[])];const marfyTypes=[...(marfy.get(ean)||[])];return !direction||edcTypes.length!==1||marfyTypes.length!==1||edcTypes[0]!==marfyTypes[0]||edcTypes[0]!==direction;})());
    if(edcOnly.length||marfyOnly.length){
     const note=make("p","members-check-sources","Rozdíl mezi samotným EDC a MARFY: "+edcOnly.length+" pouze v EDC, "+marfyOnly.length+" pouze v MARFY.");
     results.append(note);
     results.append(checkEanList("Rozdíl EDC / MARFY – pouze v EDC",edcOnly,ean=>kindFrom(edc,ean)));
     results.append(checkEanList("Rozdíl EDC / MARFY – pouze v MARFY",marfyOnly,ean=>kindFrom(marfy,ean)));
    }
+   if(typeMismatch.length)results.append(checkEanList("EAN s rozdílným typem v kartotéce, EDC a MARFY",typeMismatch,ean=>{const record=register.get(ean);return "Kartotéka "+(record?.direction==="výroba"?"EANd":"EANo")+" · EDC "+kindFrom(edc,ean)+" · MARFY "+kindFrom(marfy,ean);}));
    const stamp=file=>file.last_confirmed_at||file.uploaded_at||file.confirmed_at||"čas nepotvrzen";
    const sourceNote=make("p","members-check-sources","Použité soubory: EDC "+edcFile.name+" ("+stamp(edcFile)+") · MARFY "+marfyFile.name+" ("+stamp(marfyFile)+").");
    results.append(sourceNote);
    if(request!==eanCheckRequest)return;
    eanCheckResults.replaceChildren(results);
-   eanCheckStatus.textContent=onlyRegister.length||onlyEdc.length||onlyMarfy.length||edcOnly.length||marfyOnly.length
+   eanCheckStatus.textContent=onlyRegister.length||onlyEdc.length||onlyMarfy.length||edcOnly.length||marfyOnly.length||typeMismatch.length
     ?"Kontrola dokončena. Byly nalezeny rozdíly; žádná data nebyla změněna."
     :"Kontrola dokončena. Všechny EANy se shodují.";
   }catch(error){
