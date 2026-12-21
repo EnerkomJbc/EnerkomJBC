@@ -472,31 +472,35 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   showAttributes(parent,member.customAttributes);
   parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
-  function renderConsumptionEanTabs(ean,member,parent){
+  function renderEanSubtabs(ean,member,parent,isProduction){
   const site=byId(data.sites,ean.energySiteId);
-  const ownerId=ean.ownerMemberId||ean.memberId;
+  const ownerId=ean.ownerMemberId||ean.memberId||member.id;
   const owner=ownerId?byId(data.members,ownerId):null;
   const tabs=make("div","members-ean-subtabs");
   tabs.setAttribute("role","tablist");
-  tabs.setAttribute("aria-label","Informace o odběrném místě");
+  tabs.setAttribute("aria-label",isProduction?"Informace o výrobním zdroji":"Informace o odběrném místě");
   const content=make("div","members-ean-subpanel");
-  const definitions=[{id:"place",label:"Odběrné místo"},{id:"owner",label:"Majitel EAN"},{id:"attributes",label:"Evidované údaje"}];
+  const definitions=[
+   {id:"basic",label:"Základní údaje"},
+   {id:"owner",label:"Majitel EAN"},
+   {id:"attributes",label:"Evidované údaje"},
+   {id:"history",label:"Historie"},
+   {id:"links",label:"Návaznosti"}
+  ];
   function activate(tabId){
    const active=definitions.find(item=>item.id===tabId)||definitions[0];
-   tabs.replaceChildren();
-   [active,...definitions.filter(item=>item.id!==active.id)].forEach(item=>{
-    const button=make("button","members-ean-subtab",item.label);
-    button.type="button";button.setAttribute("role","tab");
-    button.setAttribute("aria-selected",item.id===active.id?"true":"false");
-    button.addEventListener("click",()=>activate(item.id));
-    tabs.append(button);
+   tabs.querySelectorAll("button").forEach(button=>{
+    const selected=button.dataset.tabId===active.id;
+    button.setAttribute("aria-selected",selected?"true":"false");
+    button.tabIndex=selected?0:-1;
    });
    content.replaceChildren();
-   if(active.id==="place"){
+   if(active.id==="basic"){
     const fields=make("div","members-fields");
-    field(fields,"Název místa",site?.name||ean.sourceData?.["Místo odběru"]||"");
+    field(fields,"Název místa",site?.name||ean.sourceData?.["Místo odběru"]||ean.sourceData?.["Označení FVE"]||"");
     field(fields,"Číslo EAN",ean.ean);
     field(fields,"Platnost od",ean.validFrom);
+    if(isProduction)field(fields,"Platnost do",ean.validTo);
     field(fields,"Adresa",site?.address||ean.sourceData?.Adresa||"");
     content.append(fields);
    }else if(active.id==="owner"){
@@ -506,38 +510,33 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      ownerBlock.append(ownerPersonIcon(samePerson));
      const info=make("div","members-ean-owner-text");
      info.append(make("div","members-ean-owner-label","Majitel EAN"));
-     info.append(make("div","members-ean-owner-name",memberDisplayName(owner)||owner.name||""));
+     info.append(make("div","members-ean-owner-name"+(samePerson?" is-same":""),memberDisplayName(owner)||owner.name||""));
      const address=owner.address||site?.address||ean.sourceData?.Adresa||"";
      if(address)info.append(make("div","members-ean-owner-address",address));
      const relation=ean.ownerRelation||(samePerson?"Sám sobě":"");
      if(relation)info.append(make("div","members-ean-owner-relation","Vztah k členovi: "+relation));
      ownerBlock.append(info);content.append(ownerBlock);
     }else content.append(make("p","members-detail-kind","Majitel EAN není v evidenci přiřazen."));
-   }else{
+   }else if(active.id==="attributes"){
     showAttributes(content,site?.customAttributes);
     showAttributes(content,ean.customAttributes);
     content.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
+   }else if(active.id==="history"){
+    content.append(make("p","members-detail-kind","Historie zatím není k dispozici."));
+   }else if(active.id==="links"){
+    content.append(make("p","members-detail-kind","Návaznosti zatím nejsou k dispozici."));
    }
   }
+  definitions.forEach(item=>{
+   const button=make("button","members-ean-subtab",item.label);
+   button.type="button";button.dataset.tabId=item.id;button.setAttribute("role","tab");
+   button.setAttribute("aria-selected",item.id==="basic"?"true":"false");
+   button.tabIndex=item.id==="basic"?0:-1;
+   button.addEventListener("click",()=>activate(item.id));
+   tabs.append(button);
+  });
   parent.append(tabs,content);
-  activate("place");
- }
-function renderEnergyCard(ean,parent){
-  parent=parent||detail;
-  const fields=make("div","members-fields");
-  const site=byId(data.sites,ean.energySiteId);
-  field(fields,"EAN",ean.ean);
-  field(fields,"Směr",ean.direction);
-  field(fields,"Platnost od",ean.validFrom);
-  field(fields,"Platnost do",ean.validTo);
-  field(fields,"Energetické místo",site?site.name:"");
-  field(fields,"Adresa místa",site?site.address:"");
-  field(fields,"Popis místa",site?site.description:"");
-  field(fields,"Vlastník zdroje",ean.ownerName);
-  parent.append(fields);
-  showAttributes(parent,site?.customAttributes);
-  showAttributes(parent,ean.customAttributes);
-  parent.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
+  activate("basic");
  }
  function renderMemberWorkspace(memberId,activeEanId){
   currentMemberId=memberId;
@@ -576,26 +575,7 @@ function renderEnergyCard(ean,parent){
      eanHeading.append(make("p","members-detail-kind",isProduction?"Výrobní zdroj · EANd":"Odběrné místo · EANo"));
      eanHeader.append(eanHeading);
      panel.append(eanHeader);
-     if(!isProduction){
-      renderConsumptionEanTabs(ean,member,panel);
-     }else{
-      const ownerId=ean.ownerMemberId||null;
-      const owner=ownerId?byId(data.members,ownerId):null;
-      if(owner){
-       const ownerBlock=make("div","members-ean-owner");
-       const samePerson=ownerId===member.id;
-       ownerBlock.append(ownerPersonIcon(samePerson));
-       const ownerText=make("div","members-ean-owner-text");
-       ownerText.append(make("div","members-ean-owner-label","Majitel EAN"));
-       ownerText.append(make("div","members-ean-owner-name",memberDisplayName(owner)||owner.name||""));
-       const ownerAddress=owner.address||site?.address||ean.sourceData?.Adresa||"";
-       if(ownerAddress)ownerText.append(make("div","members-ean-owner-address",ownerAddress));
-       if(ean.ownerRelation)ownerText.append(make("div","members-ean-owner-relation","Vztah k členovi: "+ean.ownerRelation));
-       ownerBlock.append(ownerText);
-       eanHeader.append(ownerBlock);
-      }
-      renderEnergyCard(ean,panel);
-     }
+     renderEanSubtabs(ean,member,panel,isProduction);
     }
    }
   }
