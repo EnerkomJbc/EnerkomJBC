@@ -66,6 +66,22 @@
 .gas-relations{margin-top:14px;padding:12px;border:1px dashed #cbd9cb;border-radius:8px;color:#526357;font-size:12px;line-height:1.6}
 @media(max-width:900px){.topology-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.entity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.file-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.topology-page{padding:92px 9px 28px}.topology-head{align-items:flex-start;flex-direction:column}.topology-state{white-space:normal}.topology-flow,.entity-grid,.catalog-grid,.file-groups,.gas-list{grid-template-columns:1fr}.topology-panel{padding:12px}.topology-tab{flex:1 1 auto;padding:9px 8px}}
+
+.token-expiry{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border:1px solid #d8e2d8;border-radius:8px;background:#fff}
+.token-expiry-alert{display:flex;align-items:center;gap:8px;color:#b42318;font-weight:800;font-size:13px}
+.token-expiry-alert .mark{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fee4e2;font-size:17px}
+.token-expiry-alert.is-blinking .mark{animation:tokenExpiryBlink 1s steps(2,start) infinite}
+.token-expiry-alert.is-ok{color:#35633a}
+.token-expiry-alert.is-ok .mark{background:#eaf4ea}
+.token-expiry-detail{flex:1;min-width:180px;color:#526357;font-size:12px;line-height:1.45}
+.token-expiry-editor{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.token-expiry-editor label{font-size:11px;font-weight:700;color:#526357}
+.token-expiry-editor input{padding:7px 8px;border:1px solid #cbd9cb;border-radius:5px;font:inherit;font-size:12px}
+.token-expiry-editor button{padding:7px 10px;border:1px solid #9fbea1;border-radius:5px;background:#edf5ed;color:#294d2c;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.token-expiry-note{width:100%;margin:0;color:#7b8790;font-size:10px}
+@keyframes tokenExpiryBlink{to{visibility:hidden}}
+@media(max-width:650px){.token-expiry{align-items:flex-start;flex-direction:column}.token-expiry-editor{width:100%}}
+
 </style>
 </head>
 <body>
@@ -74,7 +90,14 @@
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
   <div class="topology-state">Technický přehled · stav podle repozitáře main · V85</div>
  </div>
- <nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
+
+ <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
+  <div class="token-expiry-alert is-blinking" id="tokenExpiryAlert"><span class="mark">!</span><span id="tokenExpiryStatus">EXPIRACE TOKENU – DATUM NENÍ ZADÁNO</span></div>
+  <div class="token-expiry-detail" id="tokenExpiryDetail">Zadej datum expirace GitHub tokenu. Upozornění zmizí, pokud do expirace zbývá více než 30 dní.</div>
+  <div class="token-expiry-editor"><label for="tokenExpiryDate">Expirace tokenu</label><input id="tokenExpiryDate" type="date"><button type="button" id="tokenExpirySave">Uložit datum</button></div>
+  <p class="token-expiry-note">Datum se ukládá pouze v tomto prohlížeči na tomto počítači. Po výměně tokenu datum aktualizuj.</p>
+ </section>
+\n <nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
   <button class="topology-tab" type="button" role="tab" aria-selected="true" aria-controls="topology-flow">Datové propojení</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-er">ER model</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-pages">HTML stránky</button>
@@ -187,6 +210,30 @@
 <script>
 (()=>{const tabs=[...document.querySelectorAll('.topology-tab')],panels=[...document.querySelectorAll('.topology-panel')];tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{tabs.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));panels[i].classList.toggle('is-active',active);panels[i].hidden=!active;});}));})();
 </script>
+
+(()=> {
+ const key='enerkom.githubTokenExpiry.v1';
+ const input=document.getElementById('tokenExpiryDate');
+ const alert=document.getElementById('tokenExpiryAlert');
+ const status=document.getElementById('tokenExpiryStatus');
+ const detail=document.getElementById('tokenExpiryDetail');
+ const save=document.getElementById('tokenExpirySave');
+ if(!input||!alert||!save)return;
+ const render=()=>{
+  let raw='';try{raw=localStorage.getItem(key)||''}catch(_){}
+  input.value=raw;
+  if(!raw){alert.classList.remove('is-ok');alert.classList.add('is-blinking');status.textContent='EXPIRACE TOKENU – DATUM NENÍ ZADÁNO';detail.textContent='Je nutné doplnit datum expirace GitHub tokenu.';return;}
+  const expiry=new Date(raw+'T23:59:59');
+  if(Number.isNaN(expiry.getTime())){alert.classList.remove('is-ok');alert.classList.add('is-blinking');status.textContent='NEPLATNÉ DATUM EXPIRACE';detail.textContent='Zadej platné datum expirace.';return;}
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.ceil((expiry.getTime()-today.getTime())/86400000);
+  if(days>30){alert.classList.add('is-ok');alert.classList.remove('is-blinking');status.textContent='EXPIRACE TOKENU V POŘÁDKU';detail.textContent='Do expirace zbývá '+days+' dní ('+expiry.toLocaleDateString('cs-CZ')+').';}
+  else{alert.classList.remove('is-ok');alert.classList.add('is-blinking');status.textContent=days<0?'TOKEN JE PO EXPIRACI':'POZOR – EXPIRACE TOKENU';detail.textContent=days<0?'Token měl vypršet před '+Math.abs(days)+' dny ('+expiry.toLocaleDateString('cs-CZ')+'). Vytvoř nový token.':days===0?'Token expiruje dnes.': 'Do expirace zbývá '+days+' dní ('+expiry.toLocaleDateString('cs-CZ')+'). Včas vytvoř nový token.';}
+ };
+ save.addEventListener('click',()=>{const value=input.value;if(!value){try{localStorage.removeItem(key)}catch(_){}render();return;}const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime()))return;try{localStorage.setItem(key,value)}catch(_){detail.textContent='Prohlížeč nedovolil datum uložit. Zkontroluj nastavení úložiště.';return;}render();});
+ render();
+})();
+
 <script src="shared-layout.js?v=85-topologie-1"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 </body>
