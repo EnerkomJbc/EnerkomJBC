@@ -1348,7 +1348,7 @@
     "direction": "spotřeba",
     "validFrom": "2026-03-01",
     "validTo": null,
-    "memberId": "member-433a65fa4bf1",
+    "memberId": "member-jan-bejdak",
     "energySiteId": "site-63c2cc7386df",
     "meteringPointId": null,
     "customAttributes": [
@@ -1838,7 +1838,7 @@
     "direction": "spotřeba",
     "validFrom": "2026-04-01",
     "validTo": null,
-    "memberId": "member-c39ad89c13d1",
+    "memberId": "member-jan-bejdak",
     "energySiteId": "site-b946d0f91b80",
     "meteringPointId": null,
     "customAttributes": [
@@ -4287,10 +4287,9 @@
     "direction": "výroba",
     "validFrom": "2025-01-07",
     "validTo": null,
-    "memberId": null,
+    "memberId": "member-jan-bejdak",
     "memberIds": [
-      "member-433a65fa4bf1",
-      "member-c39ad89c13d1"
+      "member-jan-bejdak"
     ],
     "energySiteId": "site-4e7e1c6f1265",
     "meteringPointId": null,
@@ -4394,10 +4393,9 @@
     "direction": "výroba",
     "validFrom": "2025-01-08",
     "validTo": null,
-    "memberId": null,
+    "memberId": "member-jan-bejdak",
     "memberIds": [
-      "member-433a65fa4bf1",
-      "member-c39ad89c13d1"
+      "member-jan-bejdak"
     ],
     "energySiteId": "site-2cdbf1135068",
     "meteringPointId": null,
