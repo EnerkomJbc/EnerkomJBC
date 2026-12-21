@@ -1701,7 +1701,10 @@
       "Návaznosti2": "2 odběry, má vlastní FS",
       "Adresa": "Hlavní ev. č. 24, 468 51 Smržovka",
       "ORP ENERKOM": "Tanvald"
-    }
+    },
+    "ownerMemberId": "member-cab360efbe7f",
+    "ownerName": "Markéta Lachmanová",
+    "ownerRelation": "Sám sobě"
   },
   {
     "id": "ean-859182400401581226",
@@ -1709,7 +1712,7 @@
     "direction": "spotřeba",
     "validFrom": "2026-03-01",
     "validTo": null,
-    "memberId": "member-10769ef08d98",
+    "memberId": "member-cab360efbe7f",
     "energySiteId": "site-f93e78db93f9",
     "meteringPointId": null,
     "customAttributes": [
@@ -1832,7 +1835,10 @@
       "Návaznosti2": "2 odběry, má vlastní FS",
       "Adresa": "K Dubu 482, 468 41 Tanvald",
       "ORP ENERKOM": "Tanvald"
-    }
+    },
+    "ownerMemberId": "member-cab360efbe7f",
+    "ownerName": "Markéta Lachmanová",
+    "ownerRelation": "Sám sobě"
   },
   {
     "id": "ean-859182400401749442",
