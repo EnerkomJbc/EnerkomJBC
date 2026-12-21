@@ -123,6 +123,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    <li><strong>historie.json</strong> – skutečné změny evidence; nezačíná uměle vytvořenou historií z jednorázového importu</li>
    <li><strong>pravidla.json</strong> – skupiny, cenová pravidla a zachované výběrové seznamy</li>
   </ul>
+  <h3>Soupiska zvýhodnění – podklad pro Aproximaci II</h3>
+  <p>Soupiska zvýhodnění obsahuje konkrétní vazby mezi výrobním zdrojem (EANd) a odběrným místem (EANo), popis vztahu a procento zvýhodnění. Alokace tuto evidenci používá jako vstup pro Aproximaci II. Nejde o běžnou evidenci členů, ale o samostatná pravidla, která ovlivňují výpočet rozdělení sdílené elektřiny.</p>
+  <p>Soupisku mohou měnit pouze role ADMIN a ADMIN-kartotéka. Ostatní uživatelé ji vidí pouze pro čtení.</p>
+  <h3>Dočasné nulování pro TEST</h3>
+  <p>Testovací tlačítko dočasně vyprázdní aktivní soupisku, aby bylo možné porovnat výpočet bez uplatnění Aproximace II. Před vyprázdněním uloží všechny původní relace do zálohy. Po dobu testu se má Aproximace II přeskočit.</p>
+  <p>Po dokončení testu použij stejné tlačítko, které se mezitím změní na <strong>Obnovit původní soupisku</strong>. Tím se relace vrátí a testovací záloha se odstraní. Nulování není trvalé mazání a nemá se používat pro běžnou úpravu evidence. Dokud je testovací režim aktivní, nepřidávej ani neupravuj relace.</p>
   <h3>Plánovaná funkce – přístup do MARFY</h3>
    <p>Do budoucna chceme u každého člena evidovat přihlašovací údaje do MARFY: login a heslo. Tyto údaje mají být dostupné ADMINOVI v kartotéce, přičemž heslo bude možné zobrazit nebo skrýt pomocí ikony oka. Evidence má sloužit k přehledu o přístupech členů do MARFY; jejich přístup je určen pouze k nahlížení.</p>
    <p><strong>Stav:</strong> jde o plán, nikoli o již vytvořenou funkci. Login ani hesla se nyní v kartotéce neevidují. Před realizací bude navrženo zabezpečené šifrované ukládání mimo veřejné JSON soubory na GitHubu a ověřování oprávnění ADMIN.</p>
@@ -660,7 +666,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const close=make("button","members-heading-action","Zavřít");close.type="button";close.addEventListener("click",()=>overlay.remove());
   heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
   heading.append(title,close);box.append(heading);
-  box.append(make("p","members-preference-status","Přehled všech aktivních zvýhodňovacích relací pro Aproximaci II."));
+  box.append(make("p","members-preference-status","Přehled pravidel mezi výrobními zdroji a odběrnými místy, která slouží jako vstup pro Aproximaci II."));
+  box.append(make("p","members-preference-status","Testovací nulování je pouze dočasné: původní relace se nejprve uloží do zálohy a aktivní seznam se vyprázdní. Po dobu testu se má Aproximace II přeskočit. Po testu zvol „Obnovit původní soupisku“ – záloha se vrátí do aktivního seznamu a odstraní se. Nejde o trvalé smazání."));
   const testTools=make("div","members-preference-actions");
   const testButton=make("button","danger","Dočasné nulování pro TEST");testButton.type="button";
   const testStatus=make("p","members-preference-status","");
@@ -670,7 +677,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    testButton.classList.toggle("danger",!testModeActive());
    testStatus.textContent=testModeActive()
     ?"TEST režim je aktivní. Aproximace II se má přeskočit; původních "+preferenceData.testBackup.preferences.length+" relací je bezpečně uloženo v záloze."
-    :"Nulování uloží původní soupisku dočasně do zálohy, aby ji bylo možné po testu obnovit.";
+    :"Dočasné nulování uloží původní soupisku do zálohy. Po dobu testu se má Aproximace II přeskočit; po testu použij Obnovit původní soupisku.";
    form.hidden=testModeActive();
   };
   let editingId="";
