@@ -329,18 +329,20 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   attrs.forEach(a=>{const row=make("tr");[a.label||a.key,[a.value,a.unit].filter(Boolean).join(" "),a.validFrom||"—",a.source||"—"].forEach(v=>row.append(make("td","",v)));tbody.append(row);});
   table.append(tbody);parent.append(table);
  }
- function renderMemberCard(member){
+ function renderMemberCard(member,parent){
+  parent=parent||detail;
   const fields=make("div","members-fields");
   field(fields,"Typ",member.kind==="firma"?"Firma":"Osoba");
   field(fields,"Jméno / název",member.name);
   field(fields,"Adresa člena",member.address);
   field(fields,"E-mail",(member.contacts||[]).filter(c=>c.type==="email").map(c=>c.value).join(", "));
   field(fields,"IČO",member.ico);field(fields,"DIČ",member.dic);
-  detail.append(fields);
-  showAttributes(detail,member.customAttributes);
-  detail.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
+  parent.append(fields);
+  showAttributes(parent,member.customAttributes);
+  parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
- function renderEnergyCard(ean){
+ function renderEnergyCard(ean,parent){
+  parent=parent||detail;
   const fields=make("div","members-fields");
   const site=byId(data.sites,ean.energySiteId);
   field(fields,"EAN",ean.ean);
@@ -351,10 +353,10 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   field(fields,"Adresa místa",site?site.address:"");
   field(fields,"Popis místa",site?site.description:"");
   field(fields,"Vlastník zdroje",ean.ownerName);
-  detail.append(fields);
-  showAttributes(detail,site?.customAttributes);
-  showAttributes(detail,ean.customAttributes);
-  detail.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
+  parent.append(fields);
+  showAttributes(parent,site?.customAttributes);
+  showAttributes(parent,ean.customAttributes);
+  parent.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
  }
  function renderMemberWorkspace(memberId,activeEanId){
   const member=byId(data.members,memberId);
@@ -376,7 +378,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(tabId==="member"){
     panel.append(make("h2","members-detail-title",member.name));
     panel.append(make("p","members-detail-kind",member.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"));
-    renderMemberCard(member);
+    renderMemberCard(member,panel);
    }else{
     const ean=memberEans.find(item=>item.id===tabId);
     if(ean){
@@ -384,7 +386,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      const site=byId(data.sites,ean.energySiteId);
      panel.append(make("h2","members-detail-title",site?.name||ean.ean));
      panel.append(make("p","members-detail-kind",isProduction?"Výrobní zdroj · EANd":"Odběrné místo · EANo"));
-     renderEnergyCard(ean);
+     renderEnergyCard(ean,panel);
     }
    }
   }
