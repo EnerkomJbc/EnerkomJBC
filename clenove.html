@@ -571,7 +571,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(editable){
     const actions=make("div","members-preference-actions");
     const edit=make("button","","Upravit");edit.type="button";
-    edit.addEventListener("click",()=>{formSelect.value=isProduction?item.consumerEanId:item.sourceEanId;relationInput.value=item.relation||"";percentInput.value=String(item.percent);editingId=item.id;submit.textContent="Uložit změnu";formStatus.textContent="Upravujete existující relaci.";});
+    edit.addEventListener("click",()=>{formSelect.value=isProduction?item.consumerEanId:item.sourceEanId;relationInput.value=item.relation||"";percentInput.value=String(item.percent);editingId=item.id;cancel.hidden=false;submit.textContent="Uložit změnu";formStatus.textContent="Upravujete existující relaci.";});
     const remove=make("button","danger","Smazat");remove.type="button";
     remove.addEventListener("click",async()=>{
      if(!canEditPreferences())return;
