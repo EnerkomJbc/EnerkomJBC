@@ -276,8 +276,8 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .header-logo .logo-crop{display:block;position:relative;flex:0 0 46px;width:46px;height:46px;overflow:visible}
 .header-logo .logo-crop img{display:block;width:46px;height:46px;max-width:none;object-fit:contain;transform:none}
 .map-watermark{gap:8px}
-.map-watermark .map-logo-crop{display:block;position:relative;flex:0 0 50px;width:50px;height:50px;overflow:visible}
-.map-watermark .map-logo-crop img{display:block;width:50px;height:50px;max-width:none;object-fit:contain;transform:none}
+.map-watermark .map-logo-crop{display:block;position:relative;flex:0 0 46px;width:46px;height:46px;overflow:visible}
+.map-watermark .map-logo-crop img{display:block;width:46px;height:46px;max-width:none;object-fit:contain;transform:none}
 .map-watermark-wordmark{display:flex;flex-direction:column;justify-content:center;gap:1px;color:#749c75;font-family:'Audiowide',sans-serif;font-weight:400;line-height:1.04;white-space:nowrap;letter-spacing:.2px}
 .map-watermark-wordmark span:first-child{font-size:13px}
 .map-watermark-wordmark span:last-child{font-size:12px;color:#1e293b;letter-spacing:.1px}
