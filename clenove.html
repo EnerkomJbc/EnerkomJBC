@@ -561,6 +561,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   section.append(make("h3","","Zvýhodnění pro Aproximaci II"));
   const rows=make("div","");
   const related=preferenceData.preferences.filter(item=>isProduction?item.sourceEanId===ean.id:item.consumerEanId===ean.id);
+  const editButtons=[];
   if(!related.length)rows.append(make("p","members-preference-muted","Zatím není nastavena žádná zvýhodňovací relace."));
   related.forEach(item=>{
    const other=byId(data.eans,isProduction?item.consumerEanId:item.sourceEanId);
@@ -571,7 +572,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    if(editable){
     const actions=make("div","members-preference-actions");
     const edit=make("button","","Upravit");edit.type="button";
-    edit.addEventListener("click",()=>{formSelect.value=isProduction?item.consumerEanId:item.sourceEanId;relationInput.value=item.relation||"";percentInput.value=String(item.percent);editingId=item.id;cancel.hidden=false;submit.textContent="Uložit změnu";formStatus.textContent="Upravujete existující relaci.";});
+    editButtons.push({button:edit,item});
     const remove=make("button","danger","Smazat");remove.type="button";
     remove.addEventListener("click",async()=>{
      if(!canEditPreferences())return;
@@ -630,8 +631,19 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    });
    form.append(selectLabel,relationLabel,percentLabel,submit,cancel);
    section.append(form,formStatus);
-   const editObserver=()=>{cancel.hidden=!editingId;};
-   form.addEventListener("click",editObserver);
+   editButtons.forEach(({button,item})=>{
+    button.addEventListener("click",()=>{
+     formSelect.value=isProduction?item.consumerEanId:item.sourceEanId;
+     relationInput.value=item.relation||"";
+     percentInput.value=String(item.percent);
+     editingId=item.id;
+     cancel.hidden=false;
+     submit.textContent="Uložit změnu";
+     formStatus.textContent="Upravujete existující relaci.";
+     form.scrollIntoView({behavior:"smooth",block:"center"});
+     formSelect.focus({preventScroll:true});
+    });
+   });
   }else section.append(make("p","members-preference-status","Nastavené relace jsou pouze ke čtení. Přidání, úpravy a mazání jsou dostupné jen rolím ADMIN a ADMIN-kartotéka."));
   parent.append(section);
  }
