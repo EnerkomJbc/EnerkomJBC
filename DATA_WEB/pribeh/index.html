@@ -574,8 +574,7 @@
 
     // Animace začne z okamžitě dostupných záložních dat. Aktuální JSON se načítá souběžně
     // a případná novější čísla se bezpečně promítnou do právě probíhající animace.
-    startAnimation(400);
-    nactiAktualniStatistiky();
+    nactiAktualniStatistiky().then(() => startAnimation(400));
 
     // Dvě překryté varianty slova se prolínají současně, bez prázdného okamžiku.
     // Jablonecku 2 s, přechod 1 s, Liberecku 1 s, přechod 1 s.
