@@ -300,7 +300,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    results.append(sourceNote);
    if(request!==eanCheckRequest)return;
    eanCheckResults.replaceChildren(results);
-   eanCheckStatus.textContent=onlyRegister.length||onlyEdc.length||onlyMarfy.length
+   eanCheckStatus.textContent=onlyRegister.length||onlyEdc.length||onlyMarfy.length||edcOnly.length||marfyOnly.length
     ?"Kontrola dokončena. Byly nalezeny rozdíly; žádná data nebyla změněna."
     :"Kontrola dokončena. Všechny EANy se shodují.";
   }catch(error){
