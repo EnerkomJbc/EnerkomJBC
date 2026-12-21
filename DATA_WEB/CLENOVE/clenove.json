@@ -377,7 +377,7 @@
       "sheet": "List1",
       "firstRow": 25
     },
-    "aliasName": "Lachmanová-Smržovka"
+    "aliasName": "Markéta Lachmanová"
   },
   {
     "id": "member-10769ef08d98",
@@ -404,7 +404,8 @@
       "sheet": "List1",
       "firstRow": 26
     },
-    "aliasName": "Lachmanová-Tanvald"
+    "aliasName": "Lachmanová-Tanvald",
+    "showInMainList": false
   },
   {
     "id": "member-c39ad89c13d1",
