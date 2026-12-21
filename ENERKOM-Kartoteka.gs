@@ -199,7 +199,7 @@ function zeroPreferencesForTest_() {
     };
     const count = data.preferences.length;
     data.preferences = [];
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: dočasné nulování zvýhodnění pro TEST');
     return { zeroed: true, count: count };
   });
@@ -216,7 +216,7 @@ function restorePreferencesAfterTest_() {
     const restored = data.testBackup.preferences;
     data.preferences = restored;
     delete data.testBackup;
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\\n',
+    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: obnovení zvýhodnění po TESTU');
     return { restored: true, count: restored.length };
   });
