@@ -2409,7 +2409,7 @@
     "direction": "spotřeba",
     "validFrom": "2026-04-01",
     "validTo": null,
-    "memberId": "member-b4df1a2af624",
+    "memberId": "member-e2a9702167de",
     "energySiteId": "site-c242f91cd15c",
     "meteringPointId": null,
     "customAttributes": [
@@ -2522,7 +2522,9 @@
       "Návaznosti2": "vlastní zdroj Srnec",
       "Adresa": "V Pastvinách 4868/2, 468 04 Jablonec nad Nisou - Proseč nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "ownerMemberId": "member-b4df1a2af624",
+    "ownerRelation": "Matka"
   },
   {
     "id": "ean-859182400408434037",
@@ -2630,7 +2632,9 @@
       "Návaznosti2": "vlastní zdroj Srnec",
       "Adresa": "Jabloňová 306, 463 12 Šimonovice - Minkovice",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "ownerMemberId": "member-e2a9702167de",
+    "ownerRelation": "Sám sobě"
   },
   {
     "id": "ean-859182400408075667",
@@ -4695,7 +4699,9 @@
       "Sloupec1": "2 vl.odběry Srnec, Darina",
       "Adresa": "Jabloňová 306, 463 12 Šimonovice - Minkovice",
       "ORP": "Liberec"
-    }
+    },
+    "ownerMemberId": "member-e2a9702167de",
+    "ownerRelation": "Sám sobě"
   },
   {
     "id": "ean-859182400408872747",
