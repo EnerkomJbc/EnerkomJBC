@@ -23,7 +23,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 12
-    }
+    },
+    "aliasName": "Veronika Bláhová"
   },
   {
     "id": "member-01e080a766dc",
@@ -49,7 +50,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 13
-    }
+    },
+    "aliasName": "DaFiNa"
   },
   {
     "id": "member-88be2a25154e",
@@ -75,7 +77,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 14
-    }
+    },
+    "aliasName": "Filip Provazník 2025"
   },
   {
     "id": "member-ec787c63dec8",
@@ -101,7 +104,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 15
-    }
+    },
+    "aliasName": "František Přichystal"
   },
   {
     "id": "member-86fa6b4f5146",
@@ -127,7 +131,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 16
-    }
+    },
+    "aliasName": "Jaroslav Gřešula"
   },
   {
     "id": "member-0de79a2b69e4",
@@ -153,7 +158,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 17
-    }
+    },
+    "aliasName": "Karel Kominík"
   },
   {
     "id": "member-9f2e569e4bb4",
@@ -179,7 +185,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 18
-    }
+    },
+    "aliasName": "Ludmila Provazníková"
   },
   {
     "id": "member-7e6ac0952e9a",
@@ -205,7 +212,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 19
-    }
+    },
+    "aliasName": "Petr Smrček"
   },
   {
     "id": "member-5440f5775096",
@@ -231,7 +239,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 20
-    }
+    },
+    "aliasName": "Veronika Schierova"
   },
   {
     "id": "member-c73a8ced317c",
@@ -257,7 +266,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 21
-    }
+    },
+    "aliasName": "Tomáš Wierczek"
   },
   {
     "id": "member-249664f725d0",
@@ -283,7 +293,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 22
-    }
+    },
+    "aliasName": "Jan Hojda"
   },
   {
     "id": "member-433a65fa4bf1",
@@ -309,7 +320,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 23
-    }
+    },
+    "aliasName": "Růžena Kozlovska"
   },
   {
     "id": "member-70aab52a4d99",
@@ -335,7 +347,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 24
-    }
+    },
+    "aliasName": "Greko-Vratislavice"
   },
   {
     "id": "member-cab360efbe7f",
@@ -361,7 +374,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 25
-    }
+    },
+    "aliasName": "Lachmanová-Smržovka"
   },
   {
     "id": "member-10769ef08d98",
@@ -387,7 +401,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 26
-    }
+    },
+    "aliasName": "Lachmanová-Tanvald"
   },
   {
     "id": "member-c39ad89c13d1",
@@ -413,7 +428,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 27
-    }
+    },
+    "aliasName": "Vladimíra Bejdáková"
   },
   {
     "id": "member-2a1f95556312",
@@ -439,7 +455,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 28
-    }
+    },
+    "aliasName": "Stanislav Vaistauer"
   },
   {
     "id": "member-7c995933988b",
@@ -465,7 +482,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 29
-    }
+    },
+    "aliasName": "Karin Dotisková"
   },
   {
     "id": "member-59d449cb9848",
@@ -491,7 +509,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 30
-    }
+    },
+    "aliasName": "Petr Vojtěch"
   },
   {
     "id": "member-b4df1a2af624",
@@ -517,7 +536,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 32
-    }
+    },
+    "aliasName": "Darina Jelínková"
   },
   {
     "id": "member-e2a9702167de",
@@ -543,7 +563,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 33
-    }
+    },
+    "aliasName": "Jiří Jelínek"
   },
   {
     "id": "member-b5271a09cfd7",
@@ -569,7 +590,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 34
-    }
+    },
+    "aliasName": "Jan Hanzl"
   },
   {
     "id": "member-6a32c158916b",
@@ -595,7 +617,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 36
-    }
+    },
+    "aliasName": "Jan Jelínek"
   },
   {
     "id": "member-32fd1548689e",
@@ -621,7 +644,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 37
-    }
+    },
+    "aliasName": "Jitka Brodská"
   },
   {
     "id": "member-520b2bbee380",
@@ -647,7 +671,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 38
-    }
+    },
+    "aliasName": "Tomáš Hofman"
   },
   {
     "id": "member-69c79db65161",
@@ -673,7 +698,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 39
-    }
+    },
+    "aliasName": "SteelForm"
   },
   {
     "id": "member-17af839fda00",
@@ -699,7 +725,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 40
-    }
+    },
+    "aliasName": "Zdeněk Mulač"
   },
   {
     "id": "member-eee91c6ff4c9",
@@ -725,7 +752,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 41
-    }
+    },
+    "aliasName": "Martin Kvapil"
   },
   {
     "id": "member-70b5b6a81b3f",
@@ -751,7 +779,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 42
-    }
+    },
+    "aliasName": "Ivana Černá"
   },
   {
     "id": "member-d125e4a55a42",
@@ -777,7 +806,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 43
-    }
+    },
+    "aliasName": "Radim Musil"
   },
   {
     "id": "member-183d14a4f29b",
@@ -803,7 +833,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 44
-    }
+    },
+    "aliasName": "JALIS"
   },
   {
     "id": "member-96ede74ce966",
@@ -829,7 +860,8 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 45
-    }
+    },
+    "aliasName": "Jiří Fiala"
   },
   {
     "id": "member-b6be41d56dcc",
@@ -855,6 +887,7 @@
       "file": "GPT-data/seznam.cz.xlsx",
       "sheet": "List1",
       "firstRow": 47
-    }
+    },
+    "aliasName": "Lenka Křenovská"
   }
 ]
