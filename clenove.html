@@ -48,7 +48,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 
 /* Strom kartotéky – vizuální hierarchie podle seznamu MARFY; data zůstávají beze změny */
-.members-tree-entry{min-width:0}.members-tree-node{gap:2px;min-height:36px}.members-tree-children{padding-left:25px;border-left:1px solid #e4ebe4;margin-left:12px}.members-tree-select{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-symbol{width:21px;height:21px;flex:0 0 21px;display:inline-grid;place-items:center;border-radius:5px;font-size:12px;font-weight:750;line-height:1}.members-tree-symbol-member{color:#527a55;background:#eaf2ea;font-size:10px}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-symbol-production{color:#269b72;background:transparent}.members-tree-symbol-consumption{color:#ed963b;background:transparent}.members-tree-symbol-ean{color:#64748b;background:#f0f3f5;font-size:10px;border:1px solid #dce3e7}.members-tree-map-pin,.members-tree-socket{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-ean .members-tree-label{font-weight:600}.members-tree-node-site .members-tree-label{font-weight:500}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}.members-tree-select[aria-current="true"] .members-tree-symbol{outline:1px solid currentColor;outline-offset:1px}
+.members-tree-entry{min-width:0}.members-tree-node{gap:2px;min-height:36px}.members-tree-children{padding-left:25px;border-left:1px solid #e4ebe4;margin-left:12px}.members-tree-select{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-symbol{width:21px;height:21px;flex:0 0 21px;display:inline-grid;place-items:center;border-radius:5px;font-size:12px;font-weight:750;line-height:1}.members-tree-symbol-member{color:#527a55;background:#eaf2ea;font-size:10px}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-symbol-production{color:#269b72;background:transparent}.members-tree-symbol-consumption{color:#ed963b;background:transparent}.members-tree-symbol-ean{color:#64748b;background:#f0f3f5;font-size:10px;border:1px solid #dce3e7}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-ean .members-tree-label{font-weight:600}.members-tree-node-site .members-tree-label{font-weight:500}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}.members-tree-select[aria-current="true"] .members-tree-symbol{outline:1px solid currentColor;outline-offset:1px}
 </style>
 </head>
 <body>
@@ -402,11 +402,21 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const hole=document.createElementNS(ns,"circle");hole.setAttribute("cx","12");hole.setAttribute("cy","9");hole.setAttribute("r","2.5");hole.setAttribute("fill","#fff");
   svg.append(path,hole);return svg;
  }
- function socketIcon(color){
+ function socketIcon(color,kind){
   const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
-  svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","members-tree-socket");svg.setAttribute("aria-hidden","true");
-  const body=document.createElementNS(ns,"path");body.setAttribute("d","M7 3v5a5 5 0 0 0 10 0V3M9 3v4m6-4v4M12 13v8m-3 0h6");body.setAttribute("fill","none");body.setAttribute("stroke",color);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
-  svg.append(body);return svg;
+  svg.setAttribute("viewBox","0 0 64 64");svg.setAttribute("class","members-tree-socket");svg.setAttribute("aria-hidden","true");
+  if(kind==="production"){
+   const bolt=document.createElementNS(ns,"path");
+   bolt.setAttribute("d","M37 5 13 35h17l-3 24 25-34H34z");
+   bolt.setAttribute("fill","none");bolt.setAttribute("stroke",color);bolt.setAttribute("stroke-width","4");bolt.setAttribute("stroke-linejoin","round");bolt.setAttribute("stroke-linecap","round");
+   svg.append(bolt);
+  }else{
+   const plug=document.createElementNS(ns,"path");
+   plug.setAttribute("d","M22 8v17M42 8v17M17 25h30v7a15 15 0 0 1-30 0zM32 47v9");
+   plug.setAttribute("fill","none");plug.setAttribute("stroke",color);plug.setAttribute("stroke-width","4");plug.setAttribute("stroke-linecap","round");plug.setAttribute("stroke-linejoin","round");
+   svg.append(plug);
+  }
+  return svg;
  }
  function node(label,kind,item,children,variant,memberCounts){
   const wrap=make("div","members-tree-entry");
@@ -421,7 +431,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    button.append(mapPinIcon(color),make("span","members-tree-label members-tree-ean-label",label));
   }else if(kind==="site"){
    const color=variant==="production"?"#269b72":"#ed963b";
-   button.append(socketIcon(color),make("span","members-tree-label",label));
+   button.append(socketIcon(color,variant),make("span","members-tree-label",label));
   }
   button.addEventListener("click",()=>renderDetail(kind,item.id));
   const childBox=make("div","members-tree-children");childBox.hidden=true;
