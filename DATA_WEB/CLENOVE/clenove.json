@@ -322,7 +322,8 @@
       "sheet": "List1",
       "firstRow": 23
     },
-    "aliasName": "Růžena Kozlovska"
+    "aliasName": "Růžena Kozlovska",
+    "showInMainList": false
   },
   {
     "id": "member-70aab52a4d99",
@@ -430,7 +431,8 @@
       "sheet": "List1",
       "firstRow": 27
     },
-    "aliasName": "Vladimíra Bejdáková"
+    "aliasName": "Vladimíra Bejdáková",
+    "showInMainList": false
   },
   {
     "id": "member-2a1f95556312",
