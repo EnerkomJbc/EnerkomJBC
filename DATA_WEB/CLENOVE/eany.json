@@ -2824,7 +2824,11 @@
       "Návaznosti2": "2 odběry, má vlastní FS",
       "Adresa": "Vysoká 5339/69, 466 02 Jablonec nad Nisou - Jablonecké Paseky",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "ownerMemberId": "member-2a1f95556312",
+    "ownerName": "Stanislav Vaistauer",
+    "ownerRelation": "Sám sobě",
+    "ownerDisplayLabel": "PILAservis"
   },
   {
     "id": "ean-859182400407495473",
