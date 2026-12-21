@@ -128,14 +128,14 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  let eanCheckRequest=0;
  function parseSemicolonCsv(text){
   const rows=[];let row=[],value="",quoted=false;
-  text=String(text||"").replace(/^\\uFEFF/,"");
+  text=String(text||"").replace(/^\uFEFF/,"");
   for(let i=0;i<text.length;i++){
    const char=text[i];
    if(char==='"'&&quoted&&text[i+1]==='"'){value+='"';i++;}
    else if(char==='"')quoted=!quoted;
    else if(char===";"&&!quoted){row.push(value);value="";}
-   else if((char==="\\n"||char==="\\r")&&!quoted){
-    if(char==="\\r"&&text[i+1]==="\\n")i++;
+   else if((char==="\n"||char==="\r")&&!quoted){
+    if(char==="\r"&&text[i+1]==="\n")i++;
     row.push(value);if(row.some(cell=>cell.trim()!==""))rows.push(row);
     row=[];value="";
    }else value+=char;
@@ -150,7 +150,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  }
  function addEan(target,ean,direction){
   const value=String(ean||"").trim();
-  if(!/^\\d{18}$/.test(value))return;
+  if(!/^\d{18}$/.test(value))return;
   if(!target.has(value))target.set(value,new Set());
   if(direction)target.get(value).add(direction);
  }
@@ -158,7 +158,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   if(rows.length<2)throw new Error("EDC sestava neobsahuje datové řádky.");
   const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
   const consumerIndex=headers.indexOf("eano");
-  const producerIndexes=headers.map((value,index)=>/^eand\\d+$/.test(value)?index:-1).filter(index=>index>=0);
+  const producerIndexes=headers.map((value,index)=>/^eand\d+$/.test(value)?index:-1).filter(index=>index>=0);
   if(consumerIndex<0||!producerIndexes.length)throw new Error("V EDC sestavě nebyly rozpoznány sloupce EANo a EANd.");
   const found=new Map();
   rows.slice(1).forEach(row=>{
