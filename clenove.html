@@ -663,11 +663,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  });
  function renderTree(){
   tree.replaceChildren();
-  count.textContent=data.members.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
-  if(!data.members.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
+  const visibleMembers=data.members.filter(member=>member.showInMainList!==false);
+  count.textContent=visibleMembers.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
+  if(!visibleMembers.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
-  data.members.slice().sort((a,b)=>Number(a.active===false)-Number(b.active===false)||(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
+  visibleMembers.slice().sort((a,b)=>Number(a.active===false)-Number(b.active===false)||(a.name||"").localeCompare(b.name||"","cs")).forEach(member=>{
    const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
    const eanNodes=memberEans.map(e=>{
     const site=byId(data.sites,e.energySiteId);
