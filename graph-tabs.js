@@ -355,7 +355,11 @@ function initSwitcher(){
    window.addEventListener('scroll',checkVisibility,{passive:true});window.addEventListener('resize',checkVisibility);
   }
   observeActiveGraph();
-  const prepareGraphs=()=>{if(!frame.src)frame.src=remoteUrl;ensureRevealStage();};
+  const beginBackgroundPreparation=()=>{if(!frame.src)frame.src=remoteUrl;ensureRevealStage();};
+  const prepareGraphs=()=>{
+   if(localType==='monthly'&&!window.__enerkomLocalGraphReady)window.addEventListener('enerkom-local-graph-ready',beginBackgroundPreparation,{once:true});
+   else beginBackgroundPreparation();
+  };
   if(document.readyState==='complete')requestAnimationFrame(prepareGraphs);
   else window.addEventListener('load',prepareGraphs,{once:true});
  }
