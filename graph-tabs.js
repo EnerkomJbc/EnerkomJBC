@@ -6,8 +6,7 @@ const embed=qs.get('graphView');
 const isAllocation=location.pathname.endsWith('/alokace.html');
 const localType=isAllocation?'hourly':'monthly';
 const selectors={monthly:'#all-history-graph-section',hourly:'#hourlyYearGraph'};
-let cancelReveal=()=>{};
-let animationToggle=null,animationEnabled=true,revealStage=null;
+let revealStage=null;
 function isolateGraph(){
  const root=document.querySelector(selectors[embed]);
  if(!root)return;
@@ -175,10 +174,9 @@ function initSwitcher(){
    if(revealStage){
     revealStage.style.clipPath='inset(0 0 100% 0)';
     revealStage.classList.remove('is-running');
-    if(revealStage._roller){revealStage._roller.classList.remove('is-curled');revealStage._roller.style.cssText='';}
+    if(revealStage._roller)revealStage._roller.style.cssText='';
    }
   };
-  cancelReveal=cancelCurrentReveal;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function ensureRevealStage(){
    if(revealStage)return revealStage;
@@ -201,31 +199,29 @@ function initSwitcher(){
    return revealStage;
   }
   function playReveal(){
-   if(!animationEnabled)return;
-   cancelReveal();
+   cancelCurrentReveal();
    const runId=activeAnimation,stage=ensureRevealStage();
    const place=()=>{
-    if(runId!==activeAnimation||!animationEnabled)return;
+    if(runId!==activeAnimation)return;
     const rect=tabbar.getBoundingClientRect(),shellRect=shell.getBoundingClientRect();
     stage.style.top=(rect.bottom-shellRect.top)+'px';
     stage.style.left='0';stage.style.right='0';
     stage.style.height=Math.max(520,stage._frame.offsetHeight||820)+'px';
     stage.classList.add('is-running');
-    const width=stage.clientWidth,roller=stage._roller,half=50;
+    const width=stage.clientWidth,roller=stage._roller,half=11;
     const fromRight=selectedType==='monthly';
     stage.style.clipPath=fromRight?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
     if(roller){
-     roller.classList.add('is-curled');
      roller.style.top='12px';roller.style.bottom='12px';
-     roller.style.width=window.innerWidth<=650?'82px':'100px';
+     roller.style.width=window.innerWidth<=650?'17px':'21px';
      roller.style.height='auto';roller.style.right='auto';
      roller.style.left=(fromRight?width-half:-half)+'px';
-     roller.style.transform='perspective(58px) rotateY('+(fromRight?'-68deg':'68deg')+')';
+     roller.style.transform='perspective(90px) rotateY('+(fromRight?'-18deg':'18deg')+')';
     }
     const animate=(from,to,duration,done)=>{
      const started=performance.now();
      const tick=now=>{
-      if(runId!==activeAnimation||!animationEnabled)return;
+      if(runId!==activeAnimation)return;
       const p=Math.min(1,(now-started)/duration),v=from+(to-from)*ease(p);
       stage.style.clipPath=fromRight?'inset(0 0 0 '+Math.max(0,width-v)+'px)':'inset(0 '+Math.max(0,width-v)+'px 0 0)';
       if(roller)roller.style.left=(fromRight?width-v-half:v-half)+'px';
@@ -234,15 +230,12 @@ function initSwitcher(){
      };
      frameId=requestAnimationFrame(tick);
     };
-    animate(0,width,1500,()=>{
-     animate(width,0,1500,()=>{
+    animate(0,width,2200,()=>{
+     animate(width,0,2200,()=>{
       stage.classList.remove('is-running');
       stage.style.clipPath=fromRight?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
-      if(roller){roller.classList.remove('is-curled');roller.style.cssText='';}
-      timerId=setTimeout(()=>{
-       timerId=0;
-       if(runId===activeAnimation&&animationEnabled)playReveal();
-      },6000);
+      if(roller)roller.style.cssText='';
+      timerId=setTimeout(()=>{timerId=0;if(runId===activeAnimation)playReveal();},7000);
      });
     });
    };
@@ -254,38 +247,10 @@ function initSwitcher(){
     timerId=setTimeout(()=>{timerId=0;if(!placed){placed=true;place();}},6000);
    }
   }
-  animationToggle=document.createElement('button');
-  animationToggle.type='button';
-  animationToggle.className='graph-reveal-switch is-on';
-  animationToggle.setAttribute('role','switch');
-  animationToggle.setAttribute('aria-checked','true');
-  animationToggle.setAttribute('aria-pressed','true');
-  animationToggle.setAttribute('aria-label','Animace je zapnutá');
-  const switchIcon=document.createElement('span');
-  switchIcon.className='graph-reveal-switch-icon';
-  switchIcon.setAttribute('aria-hidden','true');
-  switchIcon.textContent='▶';
-  const switchState=document.createElement('span');
-  switchState.className='graph-reveal-switch-state';
-  switchState.textContent='zapnuto';
-  animationToggle.append(switchIcon,switchState);
-  animationToggle.addEventListener('click',()=>{
-   animationEnabled=!animationEnabled;
-   animationToggle.setAttribute('aria-pressed',String(animationEnabled));
-   animationToggle.setAttribute('aria-checked',String(animationEnabled));
-   animationToggle.setAttribute('aria-label','Animace je '+(animationEnabled?'zapnutá':'vypnutá'));
-   animationToggle.classList.toggle('is-on',animationEnabled);
-   switchIcon.textContent=animationEnabled?'▶':'Ⅱ';
-   switchState.textContent=animationEnabled?'zapnuto':'vypnuto';
-   if(animationEnabled)playReveal();else cancelReveal();
-  });
-  const preview=document.createElement('div');
-  preview.className='graph-reveal-preview';
-  preview.setAttribute('aria-label','Ovládání animace odhalení grafu');
-  preview.appendChild(animationToggle);
-  tabbar.appendChild(preview);
-  window.addEventListener('load',()=>{if(animationEnabled)playReveal();},{once:true});
-  if(document.readyState==='complete')setTimeout(()=>{if(animationEnabled)playReveal();},350);
+  let revealStarted=false;
+  const startRevealOnce=()=>{if(revealStarted)return;revealStarted=true;playReveal();};
+  if(document.readyState==='complete')setTimeout(startRevealOnce,350);
+  else window.addEventListener('load',startRevealOnce,{once:true});
  }
  shell.append(tabbar,panelLocal,panelRemote,panelSpot);local.parentNode.insertBefore(shell,local);panelLocal.appendChild(local);
  window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='enerkom-graph-height')return;if(event.source!==frame.contentWindow||!Number.isFinite(event.data.height))return;frame.style.height=Math.max(520,Math.ceil(event.data.height)+24)+'px';});
