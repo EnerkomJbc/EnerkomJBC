@@ -74,53 +74,40 @@ html.graph-embed .graph-embed-keep > :not(.graph-embed-keep):not(.graph-embed-ro
 
 
 
-/* V82 – pět ručně spouštěných variant odhalení prvního grafu. */
-.shared-graph-tabbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 12px 0;background:#eef3ee;border-bottom:1px solid #d5e2d5}
-.shared-graph-tabbar .shared-graph-tabs{padding:0;border:0;background:transparent;min-width:0}
-.graph-reveal-preview{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 0 7px}
-.graph-reveal-caption{margin-right:2px;color:#66736a;font-size:11px;font-weight:600;white-space:nowrap}
-.graph-reveal-switch{display:inline-flex;align-items:center;gap:7px;min-height:29px;padding:3px 9px;border:1px solid #b9c3ba;border-radius:7px;background:#f1f3f1;color:#66706a;font-family:inherit;font-size:11px;line-height:1;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
-.graph-reveal-switch:hover,.graph-reveal-switch:focus-visible{outline-offset:2px;border-color:#789d7b}
-.graph-reveal-switch-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#d9ded9;color:#626b63;font-size:10px}
-.graph-reveal-switch-state{padding-left:6px;border-left:1px solid currentColor;font-size:10px;text-transform:uppercase;letter-spacing:.035em}
-.graph-reveal-switch.is-on{background:#e0eee1;border-color:#65936a;color:#285c31;box-shadow:inset 0 0 0 1px rgba(71,123,76,.08)}
-.graph-reveal-switch.is-on .graph-reveal-switch-icon{background:#4f8a57;color:#fff}
-@media(max-width:760px){.shared-graph-tabbar{align-items:center;flex-wrap:wrap;gap:5px;padding:7px 7px 0}.shared-graph-tabbar .shared-graph-tabs{width:100%;overflow-x:auto}.graph-reveal-preview{padding:0 0 7px;margin-left:auto}.graph-reveal-caption{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.graph-reveal-switch{transition:none}}
-
-/* Animace odhalení EDC grafu probíhá pouze uvnitř plochy grafových záložek. */
+/* Jemné odhalení grafu pod průsvitnou zelenou plochou ENERKOM. */
 .shared-graph-switcher{position:relative;isolation:isolate}
-.graph-reveal-stage{position:absolute;z-index:5;overflow:hidden;pointer-events:none;background:#fff;box-sizing:border-box;padding:12px;width:100%;clip-path:inset(0 0 100% 0);}
-@media(max-width:650px){.graph-reveal-stage{padding:7px}}
-
-
-/* V82 – papírový svitek při odhalování hodinového grafu EDC. */
-.graph-reveal-stage{background:#fff;}
-.graph-reveal-stage.is-running:after{content:"";position:absolute;z-index:7;inset:0;background:rgba(207,231,211,.24);pointer-events:none;}
-.graph-paper-roller{position:absolute;z-index:8;left:12px;right:12px;top:0;height:26px;box-sizing:border-box;border:1px solid #c9c0af;border-radius:14px;background:linear-gradient(180deg,#fff 0%,#f5f1e8 28%,#d9d0c0 55%,#fdfbf6 82%,#e8e0d2 100%);box-shadow:0 5px 10px rgba(40,34,23,.22),0 1px 2px rgba(40,34,23,.18);pointer-events:none;will-change:transform;}
-.graph-paper-roller:before{content:"";position:absolute;left:8px;right:8px;top:7px;height:5px;border-radius:50%;border-top:1px solid rgba(135,119,94,.55);border-bottom:1px solid rgba(255,255,255,.9);}
-.graph-paper-roller:after{content:"";position:absolute;left:-4px;right:-4px;top:7px;height:10px;border-left:3px solid #b8ad99;border-right:3px solid #b8ad99;border-radius:50%;opacity:.8;}
-@media(max-width:650px){.graph-paper-roller{left:7px;right:7px;height:23px;border-radius:12px}.graph-paper-roller:before{top:6px}}
-
-
-/* V82 – vodorovný papírový válec při odhalení grafu zprava doleva. */
-.graph-paper-roller.is-horizontal{top:12px;bottom:12px;left:auto;right:auto;width:26px;height:auto;border-radius:14px;background:linear-gradient(90deg,#fff 0%,#f5f1e8 28%,#d9d0c0 55%,#fdfbf6 82%,#e8e0d2 100%);box-shadow:5px 0 10px rgba(40,34,23,.22),1px 0 2px rgba(40,34,23,.18);}
-.graph-paper-roller.is-horizontal:before{left:7px;right:auto;top:8px;bottom:8px;width:5px;height:auto;border-top:0;border-bottom:0;border-left:1px solid rgba(135,119,94,.55);border-right:1px solid rgba(255,255,255,.9);}
-.graph-paper-roller.is-horizontal:after{left:7px;right:auto;top:-4px;bottom:-4px;width:10px;height:auto;border:0;border-top:3px solid #b8ad99;border-bottom:3px solid #b8ad99;border-radius:50%;}
-
-
-/* V82 – varianta 6: rozložení papírového archu zleva doprava. */
-.graph-paper-roller.is-sheet{top:12px;bottom:12px;left:auto;right:auto;width:22px;height:auto;border-radius:2px;background:linear-gradient(90deg,#f8f6ef 0%,#fffdf7 38%,#e7e1d3 72%,#c9c0af 100%);box-shadow:7px 0 13px rgba(40,34,23,.20),2px 0 3px rgba(40,34,23,.14);border:1px solid rgba(164,153,132,.65);}
-.graph-paper-roller.is-sheet:before{left:3px;right:3px;top:0;bottom:0;width:auto;height:auto;border:0;border-left:1px solid rgba(255,255,255,.95);border-right:1px solid rgba(150,137,113,.38);border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(190,180,159,.10));}
-.graph-paper-roller.is-sheet:after{left:auto;right:3px;top:0;bottom:0;width:2px;height:auto;border:0;border-radius:0;background:rgba(255,255,255,.85);opacity:.9;}
-@media(max-width:650px){.graph-paper-roller.is-sheet{top:7px;bottom:7px;width:19px}}
-
-
-/* V82 – varianta 6: pomalé rozložení papíru, výrazněji zakulacená hrana. */
-.graph-paper-roller.is-sheet{width:38px!important;border-radius:48% 8px 8px 48%;background:linear-gradient(90deg,#c9c0af 0%,#e5dece 17%,#fffdf7 42%,#f4efe4 67%,#c9beaa 100%);box-shadow:10px 0 18px rgba(40,34,23,.25),3px 0 5px rgba(40,34,23,.20);transform-origin:center;}
-
-/* V82 – varianta 7: výrazněji zatočený papírový svitek s hlubším stínem a obloukem. */
-.graph-paper-roller.is-curled{width:100px!important;border:1px solid #123d29;border-radius:50% / 19%;background:radial-gradient(ellipse at 17% 50%,#91b49a 0%,#356b49 16%,#174b32 35%,#0d3b28 57%,#092f21 76%,#174b32 100%);box-shadow:22px 0 34px rgba(7,35,22,.48),8px 0 16px rgba(7,35,22,.38),inset -13px 0 17px rgba(0,0,0,.42),inset 7px 0 12px rgba(188,220,193,.38);transform-origin:center;overflow:visible;}
-.graph-paper-roller.is-curled:before{left:17px;right:17px;top:2px;bottom:2px;width:auto;height:auto;border:3px solid rgba(7,43,28,.9);border-radius:50%;background:radial-gradient(ellipse at 32% 50%,#a7c8ad 0%,rgba(48,105,68,.98) 19%,rgba(19,72,46,.96) 49%,rgba(5,39,26,.88) 72%,rgba(111,157,120,.92) 100%);box-shadow:inset 4px 0 7px rgba(188,220,193,.62),inset -6px 0 10px rgba(0,0,0,.48);}
-.graph-paper-roller.is-curled:after{left:auto;right:5px;top:4px;bottom:4px;width:7px;height:auto;border:0;border-left:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(127,108,80,.22);opacity:1;}
-@media(max-width:650px){.graph-paper-roller.is-sheet{width:32px!important}.graph-paper-roller.is-curled{width:82px!important}}
+.graph-reveal-stage{
+ position:absolute;z-index:5;overflow:hidden;pointer-events:none;
+ box-sizing:border-box;width:100%;padding:12px;background:transparent;
+ clip-path:inset(0 0 100% 0);
+}
+.graph-reveal-stage.is-running:before{
+ content:"";position:absolute;z-index:7;inset:0;
+ background:rgba(207,231,211,.43);pointer-events:none;
+}
+.graph-reveal-stage.is-running:after{
+ content:"";position:absolute;z-index:8;inset:0;
+ background-image:url("DATA_WEB/pribeh/assets/ikona-budik.png");
+ background-repeat:no-repeat;background-position:center;
+ background-size:clamp(150px,24vw,300px) auto;
+ opacity:.72;pointer-events:none;
+}
+.graph-paper-roller{
+ position:absolute;z-index:9;top:12px;bottom:12px;width:21px;
+ box-sizing:border-box;border:1px solid rgba(76,105,82,.35);
+ border-radius:50% / 18%;
+ background:linear-gradient(90deg,rgba(160,184,164,.65),rgba(238,246,238,.82) 48%,rgba(119,151,126,.48));
+ box-shadow:3px 0 5px rgba(32,54,37,.12),inset 1px 0 2px rgba(255,255,255,.7);
+ pointer-events:none;will-change:left,transform;
+}
+.graph-paper-roller:before{
+ content:"";position:absolute;left:5px;right:5px;top:3px;bottom:3px;
+ border-left:1px solid rgba(75,105,81,.24);border-right:1px solid rgba(255,255,255,.7);
+ border-radius:50%;
+}
+@media(max-width:650px){
+ .graph-reveal-stage{padding:7px}
+ .graph-reveal-stage.is-running:after{background-size:clamp(125px,38vw,210px) auto}
+ .graph-paper-roller{width:17px;top:7px;bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){.graph-reveal-stage{display:none!important}}
