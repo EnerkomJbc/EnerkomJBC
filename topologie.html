@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie – ENERKOM Jablonecko, z.s.</title>
+<link rel="stylesheet" href="shared-layout.css?v=85-map-logo-size-3">
+<style>
+:root{color-scheme:light}
+.topology-page{max-width:1500px;margin:0 auto;padding:104px 14px 42px;color:#26352a}
+.topology-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 18px}
+.topology-head h1{margin:0;color:#294d2c;font-size:26px}
+.topology-head p{margin:6px 0 0;color:#64748b;font-size:14px}
+.topology-state{font-size:12px;color:#64748b;white-space:nowrap}
+.topology-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:6px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:9px}
+.topology-tab{border:1px solid transparent;border-radius:6px;background:transparent;padding:9px 14px;color:#465b49;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.topology-tab[aria-selected="true"]{background:#fff;border-color:#cbd9cb;color:#294d2c;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.topology-panel{display:none;background:#fff;border:1px solid #d9e3d9;border-radius:10px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.035)}
+.topology-panel.is-active{display:block}
+.topology-panel h2{margin:0 0 8px;color:#294d2c;font-size:19px}
+.topology-intro{margin:0 0 16px;color:#64748b;font-size:13px;line-height:1.55}
+.topology-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.flow-column{display:flex;flex-direction:column;gap:10px;min-width:0}
+.flow-node{position:relative;padding:13px;border:1px solid #cbd9cb;border-radius:8px;background:#f8fbf8;min-height:84px}
+.flow-node strong{display:block;color:#294d2c;font-size:14px;margin-bottom:5px}
+.flow-node span{display:block;color:#64748b;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.flow-node.primary{background:#edf5ed;border-color:#9fbea1}
+.flow-node.external{background:#f8fafc;border-color:#cbd5e1}
+.flow-arrow{text-align:center;color:#719274;font-size:22px;line-height:1}
+.flow-note{margin-top:14px;padding:11px 13px;border-left:3px solid #8eae90;background:#f7faf7;color:#526357;font-size:12px;line-height:1.55}
+.entity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.entity{border:1px solid #cbd9cb;border-radius:8px;overflow:hidden;background:#fff}
+.entity h3{margin:0;padding:10px 12px;background:#edf4ed;color:#294d2c;font-size:14px}
+.entity .entity-sub{padding:6px 12px;color:#64748b;background:#f8faf8;font-size:11px;border-bottom:1px solid #e5ece5}
+.entity ul{list-style:none;padding:7px 12px;margin:0}
+.entity li{padding:4px 0;border-bottom:1px solid #f0f3f0;color:#475569;font-size:12px;overflow-wrap:anywhere}
+.entity li:last-child{border-bottom:0}
+.entity .key{color:#294d2c;font-weight:700}
+.entity-relations{margin-top:14px;padding:12px;border:1px dashed #cbd9cb;border-radius:8px;color:#526357;font-size:12px;line-height:1.6}
+.entity-relations code,.file-chip code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#294d2c}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.catalog-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #e0e8e0;border-radius:8px;background:#fff}
+.catalog-item .catalog-kind{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:7px;background:#edf4ed;color:#456c49;font-size:11px;font-weight:750}
+.catalog-item strong{display:block;color:#334b36;font-size:13px;margin:0 0 4px}
+.catalog-item p{margin:0;color:#64748b;font-size:12px;line-height:1.45}
+.catalog-item code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#526357}
+.file-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.file-group{padding:13px;border:1px solid #dce6dc;border-radius:8px}
+.file-group h3{margin:0 0 8px;color:#294d2c;font-size:14px}
+.file-group p{margin:0 0 7px;color:#64748b;font-size:12px;line-height:1.5}
+.file-chip{display:block;margin:5px 0;padding:6px 8px;border-radius:5px;background:#f6f9f6;color:#425647;font-size:11px;overflow-wrap:anywhere}
+.topology-footnote{margin:14px 0 0;color:#7b8790;font-size:11px;line-height:1.5}
+@media(max-width:900px){.topology-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.entity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.file-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topology-page{padding:92px 9px 28px}.topology-head{align-items:flex-start;flex-direction:column}.topology-state{white-space:normal}.topology-flow,.entity-grid,.catalog-grid,.file-groups{grid-template-columns:1fr}.topology-panel{padding:12px}.topology-tab{flex:1 1 auto;padding:9px 8px}}
+</style>
+</head>
+<body>
+<main class="topology-page">
+ <div class="topology-head">
+  <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
+  <div class="topology-state">Technický přehled · stav podle repozitáře main · V85</div>
+ </div>
+ <nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
+  <button class="topology-tab" type="button" role="tab" aria-selected="true" aria-controls="topology-flow">Datové propojení</button>
+  <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-er">ER model</button>
+  <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-pages">HTML stránky</button>
+  <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-code">Skripty a styly</button>
+  <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-storage">Datová úložiště</button>
+ </nav>
+ <section class="topology-panel is-active" id="topology-flow" role="tabpanel">
+  <h2>Datové propojení</h2>
+  <p class="topology-intro">Zjednodušený tok dat od zdrojových systémů přes společné úložiště až po stránky aplikace. Šipky ukazují hlavní směr předávání a využití dat, nikoli každé jednotlivé volání funkce.</p>
+  <div class="topology-flow">
+   <div class="flow-column">
+    <div class="flow-node external"><strong>EDC</strong><span>Exporty výroby, sdílení a sestavy EAN; vstupní CSV.</span></div>
+    <div class="flow-node external"><strong>MARFY</strong><span>Přehledy a sestavy skupiny; vstupní CSV.</span></div>
+    <div class="flow-node external"><strong>SPOT</strong><span>Spotové ceny; archivní měsíční CSV.</span></div>
+   </div>
+   <div class="flow-column">
+    <div class="flow-arrow">→</div>
+    <div class="flow-node primary"><strong>DATA_WEB/2026</strong><span><code>data_edc/</code>, <code>data_marfy/</code>, <code>data_spot/</code>; zdrojové a archivní soubory.</span></div>
+    <div class="flow-node primary"><strong>DATA_WEB/manifest.json</strong><span>Katalog CSV: cesta, zdroj, typ, skupina, období a stav souboru.</span></div>
+    <div class="flow-node primary"><strong>DATA_WEB/CLENOVE</strong><span>Strukturovaná evidence členů, míst, EAN a jejich vazeb v JSON.</span></div>
+   </div>
+   <div class="flow-column">
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><strong>DATA_WEB/HOURLY</strong><span>Hodinové soubory výroby, sdílení a SPOT pro grafické zobrazení.</span></div>
+    <div class="flow-node"><strong>DATA_WEB/pribeh</strong><span>Aktuální stav příběhu a jeho prezentační obsah.</span></div>
+    <div class="flow-node"><strong>Společné skripty</strong><span>Načítání, ovládání hlavičky, přístup do kartotéky a grafové pohledy.</span></div>
+   </div>
+   <div class="flow-column">
+    <div class="flow-node primary"><strong>index.html</strong><span>Hlavní přehled, mapa a měsíční grafy.</span></div>
+    <div class="flow-node primary"><strong>alokace.html</strong><span>Výpočty a pracovní rozhraní alokací.</span></div>
+    <div class="flow-node primary"><strong>clenove.html</strong><span>Kartotéka a kontrola vazeb EAN vůči EDC a MARFY.</span></div>
+    <div class="flow-node primary"><strong>topologie.html</strong><span>Tento technický přehled.</span></div>
+   </div>
+  </div>
+  <div class="flow-note"><strong>Důležité rozlišení:</strong> <code>manifest.json</code> popisuje katalog CSV souborů v DATA_WEB; není to vlastní datový sklad ani úplný popis všech HTML, JS a CSS závislostí. Struktura souborů a volání aplikace se proto evidují v samostatných pohledech této stránky.</div>
+ </section>
+ <section class="topology-panel" id="topology-er" role="tabpanel" hidden>
+  <h2>ER model kartotéky</h2>
+  <p class="topology-intro">Model vychází z aktuálních polí JSON souborů v <code>DATA_WEB/CLENOVE/</code>. Zobrazuje doložené identifikátory a přímé odkazy; nevymýšlí samostatné databázové klíče, které v datech nejsou.</p>
+  <div class="entity-grid">
+   <article class="entity"><h3>ČLENOVÉ · clenove.json</h3><div class="entity-sub">33 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>kind, name</li><li>firstName, lastName, companyName</li><li>ico, dic, birthDate, address</li><li>contacts[], customAttributes[]</li><li>credentials[], source</li></ul></article>
+   <article class="entity"><h3>ENERGETICKÁ MÍSTA · energeticka-mista.json</h3><div class="entity-sub">38 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>name, address, description</li><li>customAttributes[]</li><li>source</li></ul></article>
+   <article class="entity"><h3>EAN · eany.json</h3><div class="entity-sub">46 záznamů · PK: id</div><ul><li><span class="key">id</span>, ean, direction</li><li>validFrom, validTo</li><li><span class="key">memberId</span> → clenove.id</li><li><span class="key">energySiteId</span> → energeticka-mista.id</li><li>meteringPointId</li><li>customAttributes[], source, sourceData</li></ul></article>
+   <article class="entity"><h3>VAZBY · vazby.json</h3><div class="entity-sub">136 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li><span class="key">fromEntity</span>, <span class="key">toEntity</span></li><li>role</li><li>validFrom, validTo</li><li>recordedAt, source</li></ul></article>
+  </div>
+  <div class="entity-relations"><strong>Doložené vztahy:</strong> jeden člen může být uveden u více EAN přes <code>memberId</code>; jedno energetické místo může být uvedeno u více EAN přes <code>energySiteId</code>. <code>vazby.json</code> uchovává samostatné časově platné vztahy mezi entitami (např. role „člen – fyzické místo“). Soubor <code>historie.json</code> je aktuálně prázdný (0 záznamů); <code>pravidla.json</code> je konfigurační objekt, nikoli tabulka vztahů.</div>
+ </section>
+ <section class="topology-panel" id="topology-pages" role="tabpanel" hidden>
+  <h2>HTML stránky a jejich role</h2>
+  <p class="topology-intro">Seznam je sestaven podle skutečných HTML souborů v kořeni repozitáře a hlavního prezentačního modulu příběhu. Historické a pomocné stránky jsou oddělené od hlavní navigace.</p>
+  <div class="catalog-grid">
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>index.html</strong><p>Hlavní stránka: mapa, přehledy a měsíční data. Načítá společnou hlavičku, přístupový modul a přepínač grafů.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>alokace.html</strong><p>Samostatné pracovní rozhraní alokací; využívá společnou hlavičku a styly alokace.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>clenove.html</strong><p>Kartotéka; načítá JSON evidenci CLENOVE a používá společnou hlavičku i přístupový modul.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>topologie.html</strong><p>Technický přehled datových toků, ER modelu, stránek a programových součástí.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>hourly-graph.html</strong><p>Samostatný pohled hodinových dat; používá jej grafový přepínač v rámci vloženého pohledu.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>sestava.html</strong><p>Pomocná stránka pro zobrazení sestavy; není jednou ze čtyř hlavních stránek aplikace.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>DATA_WEB/pribeh/index.html</strong><p>Samostatná prezentační část příběhu ENERKOM, otevíraná z loga v hlavičce.</p></div></article>
+  </div>
+  <details class="topology-footnote"><summary>Historické a pomocné HTML soubory v repozitáři</summary><p><code>49-enerkom-jablonecko-struktura-a-cistota-dat.html</code>, <code>52-enerkom-jablonecko.html</code>, <code>53-enerkom-jablonecko.html</code>, <code>56-enerkom-jablonecko-semafor.html</code>, <code>56-enerkom-jablonecko-semafor-6-mesicu.html</code> a <code>preview-v54.html</code>. Nejsou součástí běžné hlavní navigace.</p></details>
+ </section>
+ <section class="topology-panel" id="topology-code" role="tabpanel" hidden>
+  <h2>Skripty a styly</h2>
+  <p class="topology-intro">Přehled hlavních sdílených a stránkových součástí. HTML může obsahovat také rozsáhlý vložený JavaScript; ten není samostatným souborem.</p>
+  <div class="catalog-grid">
+   <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>shared-layout.js</strong><p>Vkládá společnou hlavičku a zápatí, ovládá nabídky v hlavičce, historii, společné informační panely a navigační akce.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>member-access.js</strong><p>Přihlášení a lokální stav přístupu do kartotéky; používá se na hlavních stránkách.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>graph-tabs.js</strong><p>Přepíná měsíční, hodinový a SPOT grafový pohled; hodinová data vkládá jako samostatnou stránku.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>allocation-worker.js</strong><p>Výpočetní worker pro alokační procesy; v repozitáři jsou také historické varianty 2.0 a 2.1.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">CSS</div><div><strong>shared-layout.css</strong><p>Společný vzhled hlavičky, zápatí, menu a sdílených překryvných oken.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">CSS</div><div><strong>alokace.css</strong><p>Rozvržení a vizuální pravidla stránky Alokace.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">CSS</div><div><strong>graph-tabs.css</strong><p>Vzhled přepínačů grafových pohledů.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">JS/CSS</div><div><strong>DATA_WEB/pribeh/data.js · style.css</strong><p>Data a vzhled samostatné prezentační části příběhu.</p></div></article>
+  </div>
+  <p class="topology-footnote">Externí knihovny používané na hlavní stránce zahrnují PapaParse, vis-network, ECharts a Leaflet. Jejich načítání je uvedeno v <code>index.html</code>.</p>
+ </section>
+ <section class="topology-panel" id="topology-storage" role="tabpanel" hidden>
+  <h2>Datová úložiště a manifest</h2>
+  <p class="topology-intro">Skutečné hlavní datové větve v repozitáři. Manifest je katalog souborů pro InfoUPLOAD; jednotlivé datové soubory zůstávají samostatným zdrojem obsahu.</p>
+  <div class="file-groups">
+   <article class="file-group"><h3>DATA_WEB/CLENOVE/</h3><p>Strukturovaná evidence kartotéky.</p><span class="file-chip"><code>clenove.json</code> · členové</span><span class="file-chip"><code>energeticka-mista.json</code> · fyzická místa</span><span class="file-chip"><code>eany.json</code> · EAN a přímé odkazy</span><span class="file-chip"><code>vazby.json</code> · časové vztahy</span><span class="file-chip"><code>historie.json</code> · změny evidence</span><span class="file-chip"><code>pravidla.json</code> · pravidla a výběry</span></article>
+   <article class="file-group"><h3>DATA_WEB/2026/</h3><p>Zdrojová data podle systému a období.</p><span class="file-chip"><code>data_edc/</code> · CSV z EDC</span><span class="file-chip"><code>data_marfy/</code> · CSV z MARFY</span><span class="file-chip"><code>data_spot/</code> · archiv SPOT</span></article>
+   <article class="file-group"><h3>DATA_WEB/HOURLY/</h3><p>Hodinové soubory pro grafy.</p><span class="file-chip"><code>edc_vyroba_YYYY-MM.csv</code></span><span class="file-chip"><code>edc_sdileni_YYYY-MM.csv</code></span><span class="file-chip"><code>spot_YYYY-MM.csv</code></span></article>
+   <article class="file-group"><h3>DATA_WEB/manifest.json</h3><p>Katalog CSV souborů, aktualizovaný spolu s evidencí souborů.</p><span class="file-chip">schema_version · updated · files[] · purged_paths[]</span></article>
+   <article class="file-group"><h3>DATA_WEB/pribeh/</h3><p>Prezentační data a podklady pro příběh.</p><span class="file-chip"><code>aktualni-stav.json</code></span><span class="file-chip"><code>index.html</code> · samostatný pohled</span></article>
+  </div>
+  <p class="topology-footnote">Stav seznamu souborů odpovídá načtené větvi main při přípravě této stránky. Nové soubory se mohou průběžně přidávat; tento přehled je proto dokumentací struktury, nikoli automaticky generovaným živým inventářem.</p>
+ </section>
+</main>
+<script>
+(()=>{const tabs=[...document.querySelectorAll('.topology-tab')],panels=[...document.querySelectorAll('.topology-panel')];tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{tabs.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));panels[i].classList.toggle('is-active',active);panels[i].hidden=!active;});}));})();
+</script>
+<script src="shared-layout.js?v=85-topologie-1"></script>
+<script src="member-access.js?v=83-menu-hover-1"></script>
+</body>
+</html>
