@@ -3,6 +3,7 @@
 const HEADER=`<header id="sharedSiteHeader" class="brand-header">
         <div class="header-logo" id="enerkomStoryLogo" role="button" tabindex="0" aria-label="Otevřít příběh ENERKOM Jablonecko" title="Příběh ENERKOM Jablonecko">
             <img src="DATA_WEB/pribeh/assets/ikona-budik.png" alt="ENERKOM Jablonecko">
+            <span class="header-wordmark" aria-label="ENERKOM Jablonecko"><span>ENERKOM</span><span>Jablonecko</span></span>
         </div>
         <div class="header-upload">
             <a class="header-home-btn" href="index.html" title="Domů – hlavní stránka" aria-label="Domů – hlavní stránka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
