@@ -842,7 +842,7 @@ function hourlyCloseColorDialog(){$('hourlyColorModal')?.classList.remove('open'
 function hourlyBindColorDialog(){$('hourlyColorOpen')?.addEventListener('click',hourlyOpenColorDialog);$('hourlyColorX')?.addEventListener('click',hourlyCloseColorDialog);$('hourlyColorCancel')?.addEventListener('click',hourlyCloseColorDialog);$('hourlyColorModal')?.addEventListener('click',e=>{if(e.target===$('hourlyColorModal'))hourlyCloseColorDialog()});$('hourlyColorGroups')?.addEventListener('input',e=>{const x=e.target.closest('[data-color-key]');if(!x||!hourlyColorDraft)return;hourlyColorDraft[x.dataset.colorKey][x.dataset.colorField]=x.value;hourlyColorSvgPreview()});$('hourlyColorGroups')?.addEventListener('change',e=>{const x=e.target.closest('[data-color-key]');if(!x||!hourlyColorDraft)return;hourlyColorDraft[x.dataset.colorKey][x.dataset.colorField]=x.value;hourlyColorSvgPreview()});$('hourlyColorReset')?.addEventListener('click',()=>{hourlyColorDraft=JSON.parse(JSON.stringify(HOURLY_COLOR_DEFAULTS));hourlyRenderColorRows();hourlyColorSvgPreview()});$('hourlyColorSave')?.addEventListener('click',()=>{if(!hourlyColorDraft)return;hourlyColorSettings=JSON.parse(JSON.stringify(hourlyColorDraft));try{localStorage.setItem('enerkom-hourly-chart-colors-v76',JSON.stringify(hourlyColorSettings))}catch(e){}hourlyCloseColorDialog();if(hourlyLoaded)renderHourlyYearGraph()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('hourlyColorModal')?.classList.contains('open'))hourlyCloseColorDialog()})}
 hourlyLoadColors();
 
-const HOURLY_YEAR=2026,HOURLY_MONTHS=[7,8,9,10,11,12];
+const HOURLY_YEAR=2026,HOURLY_MONTHS=Array.from({length:12},(_,i)=>i+1);
 const HOURLY_BASE=DATA_BASE_URL+'DATA_WEB/HOURLY/2026/';
 const HOURLY_LAT=50.72,HOURLY_LON=15.17;
 let hourlyLayersVisible={all:true,sun:true,fve:true},hourlyChartStyle='bars',hourlyBarsVisible=true,hourlyLineVisible=true,hourlyRows=[],hourlyBaseRows=[],hourlyLoaded=false,hourlyLoadPromise=null,hourlyAllocationConsumptionCache=null;
@@ -876,11 +876,13 @@ async function loadHourlyYearData(){
   const [nameMapRes,...results]=await Promise.all([fetch(DATA_BASE_URL+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
    const mm=String(month).padStart(2,'0'),base=HOURLY_BASE;
    const [prodRes,shareRes]=await Promise.all([
-    fetch(base+'edc_vyroba_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('výroba HTTP '+r.status);return r.text()}),
-    fetch(base+'edc_sdileni_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('sdílení HTTP '+r.status);return r.text()})
+    fetch(base+'edc_vyroba_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}),
+    fetch(base+'edc_sdileni_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}).catch(()=>null)
    ]);
-   const prod=hourlyParseFile(prodRes),share=hourlyParseFile(shareRes);
-   const pHeaders=Object.keys(prod[0]),sHeaders=Object.keys(share[0]);
+   if(!prodRes.ok)throw Error('výroba '+mm+'/2026 HTTP '+prodRes.status);
+   const prod=hourlyParseFile(await prodRes.text());
+   const share=shareRes&&shareRes.ok?hourlyParseFile(await shareRes.text()):[];
+   const pHeaders=Object.keys(prod[0]),sHeaders=share.length?Object.keys(share[0]):[];
    const sourceOut=pHeaders.filter(h=>/^OUT-\d{18}-D$/i.test(h));
    const sourceAllocationIn=pHeaders.filter(h=>/^IN-\d{18}-D$/i.test(h));
    const consumerIn=pHeaders.filter(h=>/^IN-\d{18}-O$/i.test(h));
@@ -888,7 +890,7 @@ async function loadHourlyYearData(){
    consumerIn.forEach(h=>{const id=h.match(/^IN-(\d{18})-O$/i)[1];if(!hourlyConsumerIds.includes(id))hourlyConsumerIds.push(id)});
    const pairs=sHeaders.filter(h=>/^\d{18}-\d{18}$/i.test(h));
    pairs.forEach(col=>{const [sourceId,consumerId]=col.split('-');if(!hourlyConsumerSourceMap[consumerId])hourlyConsumerSourceMap[consumerId]=[];if(!hourlyConsumerSourceMap[consumerId].includes(sourceId))hourlyConsumerSourceMap[consumerId].push(sourceId)});
-   if(!sourceOut.length||!consumerIn.length||!pairs.length)throw Error('V souboru '+mm+'/2026 chybí výrobní, odběrové nebo sdílecí sloupce.');
+   if(!sourceOut.length||!consumerIn.length)throw Error('V souboru výroby '+mm+'/2026 chybí výrobní nebo odběrové sloupce.');
    const shareMap=new Map();
    share.forEach(r=>{const key=String(r.Datum||'')+'|'+String(r.Hodina??'');const byPair={};pairs.forEach(col=>byPair[col]=hourlyNum(r[col]));shareMap.set(key,byPair)});
    return prod.map(r=>{
@@ -900,7 +902,7 @@ async function loadHourlyYearData(){
    }).filter(Boolean);
   })]);
   const lines=nameMapRes.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
-  const splitLine=line=>{const out=[];let v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='\"'&&line[i+1]==='\"'&&q){v+='\"';i++}else if(c==='\"')q=!q;else if(c===';'&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
+  const splitLine=line=>{const out=[];let v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===';'&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
   lines.slice(1).forEach(line=>{const c=splitLine(line);if(c[0]&&c[3])hourlyConsumerNames[c[0]]=c[3];if(c[4]&&c[7])hourlySourceNames[c[4]]=c[7]});
   hourlyRows=results.flat();hourlyBaseRows=hourlyRows.slice();hourlyAllocationConsumptionCache=null;hourlyLoaded=true;return hourlyRows;
  })();
