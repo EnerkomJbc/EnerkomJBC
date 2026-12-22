@@ -109,6 +109,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-edc-table{width:100%;border-collapse:collapse;font-size:16px}
 .members-edc-table th,.members-edc-table td{padding:9px 8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}
 .members-edc-table th{background:#f5f8f5;color:#526452;font-weight:650}
+.members-edc-allocation{text-align:center!important;white-space:nowrap}
 .members-edc-empty{padding:10px 0;color:#64748b;font-size:16px}
 @media(max-width:520px){.members-edc-table{display:block;overflow-x:auto;white-space:nowrap}}
 
@@ -893,7 +894,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      const table=document.createElement("table");table.className="members-edc-table";
      const head=document.createElement("thead"),headRow=document.createElement("tr");
      const relationLabel=isProduction?"Odběr":"Zdroj";
-     [relationLabel,relationLabel+" EAN","Alokační klíč","Platnost od","Platnost do"].forEach(value=>{const th=document.createElement("th");th.textContent=value;headRow.append(th);});
+     [relationLabel,relationLabel+" EAN","Alokační klíč","Platnost od","Platnost do"].forEach((value,index)=>{const th=document.createElement("th");th.textContent=value;if(index===2)th.className="members-edc-allocation";headRow.append(th);});
      head.append(headRow);table.append(head);
      const body=document.createElement("tbody");
      matched.forEach(item=>{
@@ -903,7 +904,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
       const relatedName=relatedEan?(eanDisplayName(relatedEan,relatedSite)||relatedNumber):"Nezařazený EAN";
       const values=[relatedName,relatedNumber,item.key,item.from,item.to];
       const row=document.createElement("tr");
-      values.forEach(value=>{const cell=document.createElement("td");cell.textContent=String(value||"—");row.append(cell);});
+      values.forEach((value,index)=>{const cell=document.createElement("td");if(index===2){cell.className="members-edc-allocation";const raw=String(value||"").trim().replace(",",".");const fraction=Number(raw);cell.textContent=raw!==""&&Number.isFinite(fraction)?(fraction*100).toLocaleString("cs-CZ",{maximumFractionDigits:2})+" %":"—";}else{cell.textContent=String(value||"—");}row.append(cell);});
       body.append(row);
      });
      table.append(body);results.append(table);
@@ -994,7 +995,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    button.type="button";button.dataset.tabId=item.id;button.setAttribute("role","tab");
    if(item.id==="owner"&&owner)button.append(ownerPersonIcon(ownerSameLocation(ownerId,member,owner,site)));
    if(item.id==="edc"){const logo=document.createElement("img");logo.className="members-edc-logo";logo.src="assets/logo-edc.svg";logo.alt="EDC";button.append(logo);}
-   button.append(make("span","",item.label));
+   if(item.id!=="edc")button.append(make("span","",item.label));
    button.setAttribute("aria-selected",item.id==="basic"?"true":"false");
    button.tabIndex=item.id==="basic"?0:-1;
    button.addEventListener("click",()=>activate(item.id));
