@@ -639,13 +639,31 @@ body.members-analysis-open{overflow:hidden}
  async function sendPreferenceAction(payload,verify,statusNode){
   if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-kartotéka.");
   setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
+  // no-cors skryje odpověď, ale Promise se dokončí až po odpovědi Apps Scriptu.
+  // U běžných změn relací proto není důvod následně blokovat uživatele čtením GitHub JSON.
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
+  const action=payload.action;
+  if(action==="savePreference"||action==="deletePreference"||action==="savePreferenceNote"){
+   const optimistic={...preferenceData,notes:{...(preferenceData.notes||{})},preferences:[...(preferenceData.preferences||[])]};
+   if(action==="savePreference"){
+    const item=payload.preference;
+    const index=optimistic.preferences.findIndex(p=>p.id===item.id);
+    if(index>=0)optimistic.preferences[index]=item;else optimistic.preferences.push(item);
+   }else if(action==="deletePreference"){
+    optimistic.preferences=optimistic.preferences.filter(p=>p.id!==payload.preferenceId);
+   }else{
+    optimistic.notes[payload.eanId]=payload.note;
+   }
+   if(!verify(optimistic))throw new Error("Požadavek byl odeslán, ale lokální kontrola změny nesouhlasí.");
+   preferenceData=optimistic;
+   if(statusNode)statusNode.textContent="Změna byla odeslána a Apps Script dokončil požadavek.";
+   return optimistic;
+  }
+  // Hromadné testovací operace ponechávají kontrolu výsledného obsahu.
   let lastReadError="";
-  // GitHub raw/CDN může po úspěšném zápisu krátce vracet starší obsah.
-  // Přechodné chyby čtení proto nepovažujeme za chybu samotného zápisu.
-  for(let attempt=0;attempt<60;attempt++){
-   setPreferenceSavingStatus(statusNode,"Ověřuji uloženou změnu… ("+(attempt+1)+"/60)");
-   await new Promise(resolve=>setTimeout(resolve,2000));
+  for(let attempt=0;attempt<12;attempt++){
+   setPreferenceSavingStatus(statusNode,"Dokončuji kontrolu testovací operace… ("+(attempt+1)+"/12)");
+   await new Promise(resolve=>setTimeout(resolve,1500));
    try{
     const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});
     if(!response.ok){lastReadError="HTTP "+response.status;continue;}
@@ -654,14 +672,7 @@ body.members-analysis-open{overflow:hidden}
     if(verify(latest)){preferenceData=latest;return latest;}
    }catch(error){lastReadError=String(error&&error.message||error);}
   }
-  try{
-   const response=await fetch(PREFERENCES_VERIFY_URL+"?verify=final-"+Date.now(),{cache:"no-store"});
-   if(response.ok){
-    const latest=await response.json();
-    if(latest&&Array.isArray(latest.preferences)&&latest.notes&&verify(latest)){preferenceData=latest;return latest;}
-   }
-  }catch(error){lastReadError=String(error&&error.message||error);}
-  throw new Error("Změna nebyla potvrzena ani po 120 sekundách. "+(lastReadError?"Poslední chyba ověření: "+lastReadError:"Zkontrolujte prosím stav relace v seznamu."));
+  throw new Error("Výsledek testovací operace nebyl potvrzen. "+(lastReadError?"Poslední chyba ověření: "+lastReadError:"Zkontrolujte prosím stav soupisky."));
  }
  function renderEanPreferences(ean,isProduction,parent){
   const editable=canEditPreferences();
@@ -818,7 +829,7 @@ body.members-analysis-open{overflow:hidden}
   const relationLabel=make("label","","Popis relace"),relationInput=make("input");
   relationInput.type="text";relationInput.maxLength=160;relationInput.placeholder="např. syn, mamka, soused";relationLabel.append(relationInput);
   const percentLabel=make("label","","Zvýhodnění (%)"),percentInput=make("input");
-  percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.01";percentInput.value="5";percentLabel.append(percentInput);
+  percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.5";percentInput.value="5";percentLabel.append(percentInput);
   const submit=make("button","","Přidat relaci");submit.type="button";
   const cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
   const status=make("p","members-preference-status","");
