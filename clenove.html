@@ -762,7 +762,24 @@ body.members-analysis-open{overflow:hidden}
    const formSelect=make("select");
    const options=data.eans.filter(item=>item.direction===(isProduction?"spotřeba":"výroba"));
    formSelect.append(new Option("Vyber EAN…",""));
-   options.forEach(option=>formSelect.append(new Option(preferenceEanLabel(option),option.id)));
+   options.forEach(option=>{
+    const existing=related.find(item=>isProduction?item.consumerEanId===option.id:item.sourceEanId===option.id);
+    const label=preferenceEanLabel(option);
+    const optionNode=new Option(existing?label+" · "+Number(existing.percent).toLocaleString("cs-CZ")+" %":label,option.id);
+    if(existing){
+     optionNode.style.color="#21843a";
+     optionNode.style.fontWeight="700";
+     optionNode.dataset.preferencePercent=String(existing.percent);
+    }
+    formSelect.append(optionNode);
+   });
+   const updateSelectedPreferenceStyle=()=>{
+    const selected=formSelect.selectedOptions[0];
+    const isLinked=!!(selected&&selected.dataset.preferencePercent);
+    formSelect.style.color=isLinked?"#21843a":"#26352a";
+    formSelect.style.fontWeight=isLinked?"700":"400";
+   };
+   formSelect.addEventListener("change",updateSelectedPreferenceStyle);
    selectLabel.append(formSelect);
    const relationLabel=make("label","","Popis relace");
    const relationInput=make("input");relationInput.type="text";relationInput.maxLength=160;relationInput.placeholder="např. syn, mamka, soused";
@@ -797,6 +814,7 @@ body.members-analysis-open{overflow:hidden}
    editButtons.forEach(({button,item})=>{
     button.addEventListener("click",()=>{
      formSelect.value=isProduction?item.consumerEanId:item.sourceEanId;
+     updateSelectedPreferenceStyle();
      relationInput.value=item.relation||"";
      percentInput.value=String(item.percent);
      editingId=item.id;
