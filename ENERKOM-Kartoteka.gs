@@ -176,7 +176,7 @@ function deletePreference_(preferenceId) {
       throw new Error('Během testovacího nulování nelze měnit relace. Nejprve obnovte původní soupisku.');
     }
     const before = data.preferences.length;
-    data.preferences = data.preferences.filter(function (item) { return item.id !== preferenceId; });
+    data.preferences = data.preferences.filter(function (item) { return String(item.id || '').trim() !== preferenceId; });
     if (data.preferences.length === before) throw new Error('Zvýhodnění nebylo nalezeno.');
     githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: zrušení zvýhodnění ' + preferenceId);
