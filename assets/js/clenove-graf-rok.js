@@ -37,10 +37,10 @@
  function noteText(eans,kind){return (eans||[]).length+" související EANy · "+kind+" · hodnoty v kWh";}
  function render(container,context){
   const card=make("section","members-graph-card");let year=new Date().getFullYear();
-  const head=make("div","members-graph-head"),title=make("h3","members-graph-title","Měsíční součty člena"),periodNode=make("div","members-graph-period");
+  const head=make("div","members-graph-head"),title=make("h3","members-graph-title","Měsíční součty člena"),periodNode=make("div","members-graph-period"),expand=make("button","members-graph-expand","⛶");expand.type="button";expand.title="Otevřít rozšířenou analýzu";expand.setAttribute("aria-label","Otevřít rozšířenou analýzu");expand.addEventListener("click",()=>{if(typeof context.onExpand==="function")context.onExpand();});
   const prev=make("button","members-graph-nav","‹");prev.type="button";prev.setAttribute("aria-label","Předchozí rok");
   const value=make("strong","",String(year));const next=make("button","members-graph-nav","›");next.type="button";next.setAttribute("aria-label","Následující rok");
-  periodNode.append(prev,value,next);head.append(title,periodNode);
+  periodNode.append(prev,value,next);head.append(title,periodNode,expand);
   const chart=make("div",""),note=make("p","members-graph-note",noteText(context.eans,"měsíční součty"));
   card.append(head,chart,note);container.replaceChildren(card);let request=0;
   async function load(){const current=++request;chart.replaceChildren(make("div","members-graph-empty","Načítám hodinová data EDC…"));try{
