@@ -142,7 +142,7 @@
     "direction": "spotřeba",
     "validFrom": "2025-06-01",
     "validTo": null,
-    "memberId": "member-88be2a25154e",
+    "memberId": "member-01e080a766dc",
     "energySiteId": "site-2c2c541cb026",
     "meteringPointId": null,
     "customAttributes": [
@@ -4208,9 +4208,9 @@
     "direction": "výroba",
     "validFrom": "2025-05-07",
     "validTo": null,
-    "memberId": "member-88be2a25154e",
+    "memberId": "member-01e080a766dc",
     "memberIds": [
-      "member-88be2a25154e"
+      "member-01e080a766dc"
     ],
     "energySiteId": "site-2c2c541cb026",
     "meteringPointId": null,
