@@ -46,6 +46,15 @@
       "relation": "majitel",
       "percent": 5,
       "updatedAt": "2026-12-22T14:19:30.713Z"
+    },
+    {
+      "id": "pref-mxyvvyl6-st6zv6",
+      "createdAt": "2026-12-22T15:53:58.744Z",
+      "consumerEanId": "ean-859182400402472967",
+      "sourceEanId": "ean-859182400409410382",
+      "relation": "spolumajitel",
+      "percent": 5,
+      "updatedAt": "2026-12-22T15:53:58.744Z"
     }
   ]
 }
