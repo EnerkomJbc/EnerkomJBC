@@ -109,6 +109,15 @@
       "relation": "sám sobě",
       "percent": 3,
       "updatedAt": "2026-12-22T16:21:17.861Z"
+    },
+    {
+      "id": "pref-mxyxe188-hq0mxc",
+      "createdAt": "2026-12-22T16:36:00.905Z",
+      "consumerEanId": "ean-859182400408264436",
+      "sourceEanId": "ean-859182400409087119",
+      "relation": "sestra",
+      "percent": 5,
+      "updatedAt": "2026-12-22T16:36:00.905Z"
     }
   ]
 }
