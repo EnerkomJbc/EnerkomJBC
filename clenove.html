@@ -1089,7 +1089,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     if(member.active===false)personName.append(make("div","members-inactive-label","Neaktivní"));
     panel.append(person);
     panel.append(make("p","members-detail-kind",member.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"));
-    renderMemberCard(member,panel);\n    mountMemberGraphs(panel,member,memberEans);
+    renderMemberCard(member,panel);
+    mountMemberGraphs(panel,member,memberEans);
    }else{
     const ean=memberEans.find(item=>item.id===tabId);
     if(ean){
