@@ -82,6 +82,15 @@
       "relation": "sestra",
       "percent": 5,
       "updatedAt": "2026-12-22T16:11:14.184Z"
+    },
+    {
+      "id": "pref-mxywk0ue-wcimw8",
+      "createdAt": "2026-12-22T16:12:41.755Z",
+      "consumerEanId": "ean-859182400401748117",
+      "sourceEanId": "ean-859182400409109149",
+      "relation": "bratr",
+      "percent": 5,
+      "updatedAt": "2026-12-22T16:12:41.755Z"
     }
   ]
 }
