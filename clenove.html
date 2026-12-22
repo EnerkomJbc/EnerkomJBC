@@ -973,6 +973,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     content.append(make("p","members-detail-kind","Historie zatím není k dispozici."));
    }else if(active.id==="links"){
     renderEanPreferences(ean,isProduction,content);
+   }else if(active.id==="edc"){
+    renderEanEdc(ean,isProduction,content);
    }
   }
   definitions.forEach(item=>{
