@@ -890,7 +890,7 @@ async function loadHourlyYearData(){
    consumerIn.forEach(h=>{const id=h.match(/^IN-(\d{18})-O$/i)[1];if(!hourlyConsumerIds.includes(id))hourlyConsumerIds.push(id)});
    const pairs=sHeaders.filter(h=>/^\d{18}-\d{18}$/i.test(h));
    pairs.forEach(col=>{const [sourceId,consumerId]=col.split('-');if(!hourlyConsumerSourceMap[consumerId])hourlyConsumerSourceMap[consumerId]=[];if(!hourlyConsumerSourceMap[consumerId].includes(sourceId))hourlyConsumerSourceMap[consumerId].push(sourceId)});
-   if(!sourceOut.length||!consumerIn.length)throw Error('V souboru výroby '+mm+'/2026 chybí výrobní nebo odběrové sloupce.');
+   if(!sourceOut.length)throw Error('V souboru výroby '+mm+'/2026 chybí výrobní sloupce.');
    const shareMap=new Map();
    share.forEach(r=>{const key=String(r.Datum||'')+'|'+String(r.Hodina??'');const byPair={};pairs.forEach(col=>byPair[col]=hourlyNum(r[col]));shareMap.set(key,byPair)});
    return prod.map(r=>{
