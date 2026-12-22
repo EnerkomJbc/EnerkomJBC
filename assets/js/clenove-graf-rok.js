@@ -2,7 +2,7 @@
  "use strict";
  function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
  const series=[{key:"generation",label:"Výroba",color:"#269b62"},{key:"consumption",label:"Odběr",color:"#e58b32"},{key:"sharedIn",label:"Přijaté sdílení",color:"#2878c8"},{key:"sharedOut",label:"Předané sdílení",color:"#8b62b5"}];
- function eanLabel(e){const source=e.sourceData||{};const base=e.direction==="výroba"?(source["Označení FVE"]||e.ean):(source["Místo odběru"]||e.ean);return String(base||e.ean).replace(/^odběr\\s*/i,"").trim()+" · "+(e.direction==="výroba"?"EANd ":"EANo ")+String(e.ean||"").slice(-6);}
+ function eanLabel(e){const source=e.sourceData||{};const base=e.direction==="výroba"?(source["Označení FVE"]||e.ean):(source["Místo odběru"]||e.ean);return String(base||e.ean).replace(/^odběr\s*/i,"").trim()+" · "+(e.direction==="výroba"?"EANd ":"EANo ")+String(e.ean||"").slice(-6);}
  function draw(container,items,xLabels,emptyText,eans){
   const plot=make("div","members-graph-plot");
   if(!items||!items.some(Boolean)){plot.append(make("div","members-graph-empty",emptyText||"Pro toto období zatím nejsou v hodinových datech EDC dostupné hodnoty."));container.replaceChildren(plot);return;}
