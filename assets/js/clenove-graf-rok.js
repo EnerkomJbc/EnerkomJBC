@@ -44,7 +44,7 @@
   const chart=make("div",""),note=make("p","members-graph-note",noteText(context.eans,"měsíční součty"));
   card.append(head,chart,note);container.replaceChildren(card);let request=0;
   async function load(){const current=++request;chart.replaceChildren(make("div","members-graph-empty","Načítám hodinová data EDC…"));try{
-   const data=await context.dataApi.loadYear(context.eans,year);if(current!==request)return;const labels=context.dataApi.monthNames.map(x=>x.slice(0,3));draw(chart,data.map(d=>d&&d.available?d:null),labels,"Pro tento rok zatím nejsou dostupná hodinová data EDC.",context.eans);
+   const data=await context.dataApi.loadYear(context.eans,year);if(current!==request)return;const labels=context.dataApi.monthNames.map(x=>x.slice(0,3));const hasMemberData=m=>!!(m&&m.available&&Object.keys(m.eanValues||{}).some(ean=>(context.eans||[]).some(e=>e.ean===ean)));const available=data.map(hasMemberData);const first=available.indexOf(true),last=available.lastIndexOf(true);if(first<0){draw(chart,[],[], "Pro tento rok zatím nejsou dostupná hodinová data EDC pro EANy tohoto člena.",context.eans);return;}draw(chart,data.slice(first,last+1).map(d=>d&&hasMemberData(d)?d:null),labels.slice(first,last+1),"Pro toto období nejsou dostupná hodinová data EDC.",context.eans);
   }catch(e){if(current===request)chart.replaceChildren(make("div","members-error","Data grafu se nepodařilo načíst: "+String(e.message||e)));}}
   prev.addEventListener("click",()=>{year--;value.textContent=String(year);load();});next.addEventListener("click",()=>{year++;value.textContent=String(year);load();});
   load();
