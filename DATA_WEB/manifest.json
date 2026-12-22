@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -128,6 +128,61 @@
       "status": "current",
       "last_confirmed_at": "2026-12-19T17:26:03.134Z",
       "uploaded_at": "2026-12-19T17:26:03.134Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-03-report-22_12_2026_13_03.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-03-report-22_12_2026_13_03.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-01",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:10:46.223Z",
+      "uploaded_at": "2026-12-22T12:10:46.223Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-04-report-22_12_2026_13_04-3.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-04-report-22_12_2026_13_04-3.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-02",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:10:44.871Z",
+      "uploaded_at": "2026-12-22T12:10:44.871Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-05-report-22_12_2026_13_05.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-05-report-22_12_2026_13_05.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-02",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:10:43.637Z",
+      "uploaded_at": "2026-12-22T12:10:43.637Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-06-report-22_12_2026_13_06-2.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-06-report-22_12_2026_13_06-2.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-03",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:10:40.864Z",
+      "uploaded_at": "2026-12-22T12:10:40.864Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-06-report-22_12_2026_13_06.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-06-report-22_12_2026_13_06.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-03",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:10:42.237Z",
+      "uploaded_at": "2026-12-22T12:10:42.237Z"
     },
     {
       "name": "Export-odberovych-EAN-2026-12-12.csv",
