@@ -140,10 +140,11 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 
 /* Analytické okno grafů člena – načítá se až po výslovném otevření */
 .members-graph-head{align-items:center}
-.members-graph-expand{width:34px;height:32px;flex:0 0 34px;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#315d37;font:600 22px/1 Arial,sans-serif;cursor:pointer}
+.members-graph-expand{width:34px;height:32px;flex:0 0 34px;display:grid;place-items:center;padding:0;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#315d37;cursor:pointer}
+.members-graph-expand svg{width:19px;height:19px;display:block}
 .members-graph-expand:hover{background:#edf5ed;border-color:#86a88a}
-.members-analysis-overlay{position:fixed;inset:0;z-index:25000;display:flex;align-items:center;justify-content:center;padding:3vh 3vw;background:rgba(22,34,25,.48);backdrop-filter:blur(2px)}
-.members-analysis-window{display:flex;flex-direction:column;width:90vw;height:90vh;max-width:1296px;max-height:1200px;min-width:min(760px,94vw);min-height:min(560px,90vh);overflow:hidden;border:1px solid #b9cbb9;border-radius:12px;background:#f8faf8;box-shadow:0 18px 60px rgba(0,0,0,.28);color:#26352a}
+.members-analysis-overlay{position:fixed;inset:0;z-index:25000;display:flex;align-items:flex-start;justify-content:center;padding:78px 3vw 12px;background:rgba(22,34,25,.48);backdrop-filter:blur(2px)}
+.members-analysis-window{display:flex;flex-direction:column;width:90vw;height:calc(100vh - 92px);max-width:1296px;max-height:1200px;min-width:min(760px,94vw);min-height:min(420px,calc(100vh - 92px));overflow:hidden;border:1px solid #b9cbb9;border-radius:12px;background:#f8faf8;box-shadow:0 18px 60px rgba(0,0,0,.28);color:#26352a}
 .members-analysis-overlay.is-maximized{padding:0}.members-analysis-window.is-maximized{width:100vw;height:100vh;max-width:none;max-height:none;min-width:0;min-height:0;border-radius:0}
 .members-analysis-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;background:#fff;border-bottom:1px solid #dce7dc}
 .members-analysis-heading h2{margin:0;color:#294d2c;font-size:20px}.members-analysis-heading p{margin:4px 0 0;color:#64748b;font-size:13px}
@@ -164,13 +165,13 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-analysis-check input,.members-analysis-spot-toggle input{accent-color:#477b4c}
 .members-analysis-spot-toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #d5c4e5;border-radius:6px;background:#f5effa;color:#68418a;font-size:13px;cursor:pointer}
 .members-analysis-fee{width:95px;min-height:30px;box-sizing:border-box;padding:5px 7px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:13px}
-.members-analysis-chart-area{display:flex;flex:1;flex-direction:column;min-height:0;overflow:auto;padding:14px 18px 12px;gap:12px}
+.members-analysis-chart-area{display:flex;flex:1;flex-direction:column;min-height:0;overflow:auto;padding:10px 16px 8px;gap:8px}
 .members-analysis-stats{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:9px}
 .members-analysis-stat{min-width:0;padding:9px 11px;border:1px solid #e1e9e1;border-top:3px solid #aeb9ae;border-radius:7px;background:#fff}
 .members-analysis-stat span{display:block;color:#64748b;font-size:12px}.members-analysis-stat strong{display:block;margin-top:3px;color:#26352a;font-size:17px;font-variant-numeric:tabular-nums}
 .members-analysis-stat-spot{border-top-color:#8052a5}
-.members-analysis-plot{min-height:300px;padding:12px;border:1px solid #e1e9e1;border-radius:8px;background:#fff}
-.members-analysis-plot svg{display:block;width:100%;height:auto;min-height:280px;max-height:52vh}
+.members-analysis-plot{min-height:220px;flex:1 1 auto;padding:8px;border:1px solid #e1e9e1;border-radius:8px;background:#fff}
+.members-analysis-plot svg{display:block;width:100%;height:auto;min-height:220px;max-height:calc(100vh - 390px)}
 .members-analysis-legend{display:flex;gap:12px;flex-wrap:wrap;padding:8px 4px 0;color:#526452;font-size:12px}
 .members-analysis-legend span{display:inline-flex;align-items:center;gap:5px}.members-analysis-legend i{width:18px;height:3px;border-radius:2px}
 .members-analysis-eans{padding:10px 12px;border:1px solid #e1e9e1;border-radius:8px;background:#fff}
@@ -183,8 +184,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-analysis-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 18px;border-top:1px solid #dce7dc;background:#fff;color:#64748b;font-size:12px}
 .members-analysis-status{font-weight:600;color:#526452}.members-analysis-empty{display:grid;min-height:240px;place-items:center;padding:20px;color:#64748b;text-align:center}
 body.members-analysis-open{overflow:hidden}
-@media(max-width:900px){.members-analysis-overlay{padding:1vh 1vw}.members-analysis-window{width:98vw;height:98vh;min-width:0;min-height:0}.members-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.members-analysis-options{gap:7px}.members-analysis-plot svg{min-height:230px}}
-@media(max-width:600px){.members-analysis-header{padding:11px}.members-analysis-toolbar{padding:9px;gap:7px}.members-analysis-options{padding:8px}.members-analysis-chart-area{padding:8px}.members-analysis-footer{padding:7px}.members-analysis-heading h2{font-size:17px}.members-analysis-control:first-child select{min-width:0}}
+@media(max-width:900px){.members-analysis-overlay{padding:72px 1vw 8px}.members-analysis-window{width:98vw;height:calc(100vh - 80px);min-width:0;min-height:0}.members-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.members-analysis-options{gap:7px}.members-analysis-plot svg{min-height:230px}}
+@media(max-width:600px){.members-analysis-overlay{padding-top:68px}.members-analysis-window{height:calc(100vh - 76px)}.members-analysis-header{padding:11px}.members-analysis-toolbar{padding:9px;gap:7px}.members-analysis-options{padding:8px}.members-analysis-chart-area{padding:8px}.members-analysis-footer{padding:7px}.members-analysis-heading h2{font-size:17px}.members-analysis-control:first-child select{min-width:0}}
 
 </style>
 </head>
@@ -1110,7 +1111,7 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261222-analytics-v3";
+   const path="assets/js/clenove-analyza.js?v=20261222-analytics-v4";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
@@ -1126,7 +1127,7 @@ body.members-analysis-open{overflow:hidden}
    const loading=make("div","members-graph-card");
    loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
    body.append(loading);
-   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-analytics-v1":"assets/js/clenove-graf-obdobi.js?v=20261222-analytics-v1";
+   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-analytics-v2":"assets/js/clenove-graf-obdobi.js?v=20261222-analytics-v2";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
    Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi,onExpand:()=>openAnalytics(which)})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
