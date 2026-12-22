@@ -850,7 +850,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const archive=await edcArchiveCache.promise;
    if(!selectedTab())return;
    const controls=make("div","members-edc-controls");
-   const label=make("label","members-field-label","Historie sestav EDC");
+   const currentSite=byId(data.sites,ean.energySiteId);
+   const currentName=eanDisplayName(ean,currentSite)||"EAN";
+   const label=make("label","members-field-label","Historie sestav "+currentName+" ("+String(ean.ean||"—")+") na EDC");
    const picker=document.createElement("select");picker.className="members-edc-period";
    archive.months.forEach(month=>{const option=document.createElement("option");option.value=month;option.textContent=month.slice(5,7)+"/"+month.slice(0,4);picker.append(option);});
    controls.append(label,picker);
@@ -890,10 +892,20 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      if(!matched.length){results.append(make("p","members-edc-empty","Tento EAN nebyl v této sestavě EDC nalezen."));return;}
      const table=document.createElement("table");table.className="members-edc-table";
      const head=document.createElement("thead"),headRow=document.createElement("tr");
-     ["EANo","EANd","Alokační klíč","Platnost od","Platnost do"].forEach(value=>{const th=document.createElement("th");th.textContent=value;headRow.append(th);});
+     const relationLabel=isProduction?"Odběr":"Zdroj";
+     [relationLabel,relationLabel+" EAN","Alokační klíč","Platnost od","Platnost do"].forEach(value=>{const th=document.createElement("th");th.textContent=value;headRow.append(th);});
      head.append(headRow);table.append(head);
      const body=document.createElement("tbody");
-     matched.forEach(item=>{const row=document.createElement("tr");[item.consumer,item.source,item.key,item.from,item.to].forEach(value=>{const cell=document.createElement("td");cell.textContent=String(value||"—");row.append(cell);});body.append(row);});
+     matched.forEach(item=>{
+      const relatedNumber=String(isProduction?item.consumer:item.source||"").trim();
+      const relatedEan=data.eans.find(candidate=>String(candidate.ean||"").trim()===relatedNumber);
+      const relatedSite=relatedEan?byId(data.sites,relatedEan.energySiteId):null;
+      const relatedName=relatedEan?(eanDisplayName(relatedEan,relatedSite)||relatedNumber):"Nezařazený EAN";
+      const values=[relatedName,relatedNumber,item.key,item.from,item.to];
+      const row=document.createElement("tr");
+      values.forEach(value=>{const cell=document.createElement("td");cell.textContent=String(value||"—");row.append(cell);});
+      body.append(row);
+     });
      table.append(body);results.append(table);
     }catch(error){results.replaceChildren(make("p","members-error",error?.message||"Data EDC se nepodařilo načíst."));}
    };
