@@ -656,7 +656,26 @@ body.members-analysis-open{overflow:hidden}
    }
    if(!verify(optimistic))throw new Error("Požadavek byl odeslán, ale lokální kontrola změny nesouhlasí.");
    preferenceData=optimistic;
-   if(statusNode)statusNode.textContent="Změna byla odeslána a Apps Script dokončil požadavek.";
+   if(statusNode)statusNode.textContent="Požadavek odeslán. Kontroluji zápis na pozadí…";
+   // Kontrola už neblokuje formulář; uživatel může hned pokračovat.
+   void (async()=>{
+    let lastReadError="";
+    for(let attempt=0;attempt<12;attempt++){
+     await new Promise(resolve=>setTimeout(resolve,1000));
+     try{
+      const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});
+      if(!response.ok){lastReadError="HTTP "+response.status;continue;}
+      const latest=await response.json();
+      if(!latest||!Array.isArray(latest.preferences)||!latest.notes){lastReadError="neočekávaná struktura zvyhodneni.json";continue;}
+      if(verify(latest)){
+       preferenceData=latest;
+       if(statusNode)statusNode.textContent="Uložení potvrzeno v zvyhodneni.json.";
+       return;
+      }
+     }catch(error){lastReadError=String(error&&error.message||error);}
+    }
+    if(statusNode)statusNode.textContent="Požadavek byl odeslán, ale zápis se zatím nepodařilo ověřit. "+(lastReadError?"Poslední chyba: "+lastReadError:"Zkontrolujte relaci po obnovení stránky.");
+   })();
    return optimistic;
   }
   // Hromadné testovací operace ponechávají kontrolu výsledného obsahu.
