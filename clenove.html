@@ -1055,9 +1055,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const loading=make("div","members-graph-card");
    loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
    body.append(loading);
-   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-legend":"assets/js/clenove-graf-obdobi.js?v=20261222-legend";
+   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-legend-clean":"assets/js/clenove-graf-obdobi.js?v=20261222-legend-clean";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
-   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-legend","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi})).catch(error=>{
+   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-legend-clean","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
    });
   }
