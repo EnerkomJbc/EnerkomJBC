@@ -64,6 +64,15 @@
       "relation": "Kubčovi",
       "percent": 5,
       "updatedAt": "2026-12-22T15:55:23.887Z"
+    },
+    {
+      "id": "pref-mxywh7x4-834ymu",
+      "createdAt": "2026-12-22T16:10:31.680Z",
+      "consumerEanId": "ean-859182400400204102",
+      "sourceEanId": "ean-859182400407773137",
+      "relation": "jiťule",
+      "percent": 5,
+      "updatedAt": "2026-12-22T16:10:31.680Z"
     }
   ]
 }
