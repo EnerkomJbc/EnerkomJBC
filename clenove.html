@@ -801,10 +801,13 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   tabs.setAttribute("role","tablist");
   tabs.setAttribute("aria-label",isProduction?"Informace o výrobním zdroji":"Informace o odběrném místě");
   const content=make("div","members-ean-subpanel");
+  let edcFilesPromise=null;
+  const edcCsvCache=new Map();
   const definitions=[
    {id:"basic",label:"Základní údaje"},
    {id:"owner",label:"Majitel EAN"},
    {id:"attributes",label:"Evidované údaje"},
+   {id:"edc",label:"EDC"},
    {id:"history",label:"Historie"},
    {id:"links",label:"Návaznosti"}
   ];
@@ -841,6 +844,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     showAttributes(content,site?.customAttributes);
     showAttributes(content,ean.customAttributes);
     content.append(make("p","members-source-note","Zdrojový záznam: "+(ean.source?.file||"evidence Excel")+(ean.source?.row?" · řádek "+ean.source.row:"")));
+   }else if(active.id==="edc"){
+    renderEanEdc();
    }else if(active.id==="history"){
     content.append(make("p","members-detail-kind","Historie zatím není k dispozici."));
    }else if(active.id==="links"){
@@ -851,6 +856,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const button=make("button","members-ean-subtab","");
    button.type="button";button.dataset.tabId=item.id;button.setAttribute("role","tab");
    if(item.id==="owner"&&owner)button.append(ownerPersonIcon(ownerSameLocation(ownerId,member,owner,site)));
+   if(item.id==="edc")button.append(make("span","members-edc-logo","EDC"));
    button.append(make("span","",item.label));
    button.setAttribute("aria-selected",item.id==="basic"?"true":"false");
    button.tabIndex=item.id==="basic"?0:-1;
