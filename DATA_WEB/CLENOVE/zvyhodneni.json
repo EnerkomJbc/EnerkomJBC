@@ -100,6 +100,15 @@
       "relation": "sestra",
       "percent": 5,
       "updatedAt": "2026-12-22T16:18:59.620Z"
+    },
+    {
+      "id": "pref-mxywt0a9-id8ljx",
+      "createdAt": "2026-12-22T16:19:40.617Z",
+      "consumerEanId": "ean-859182400400035621",
+      "sourceEanId": "ean-859182400409166289",
+      "relation": "mamka",
+      "percent": 5,
+      "updatedAt": "2026-12-22T16:19:40.617Z"
     }
   ]
 }
