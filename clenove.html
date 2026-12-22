@@ -1332,9 +1332,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  // Základní evidence se načte nezávisle na pomocných souborech.
  // Pomalá oprávnění nebo zvýhodnění tak nemohou blokovat celý strom členů.
  Promise.all([
-  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-22-filip-ean-owner").then(r=>{if(!r.ok)throw Error("clenove.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-22-filip-ean-owner").then(r=>{if(!r.ok)throw Error("energeticka-mista.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-22-filip-ean-owner").then(r=>{if(!r.ok)throw Error("eany.json (HTTP "+r.status+")");return r.json();})
+  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-22-janov-member-dafina-owner-filip").then(r=>{if(!r.ok)throw Error("clenove.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-22-janov-member-dafina-owner-filip").then(r=>{if(!r.ok)throw Error("energeticka-mista.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-22-janov-member-dafina-owner-filip").then(r=>{if(!r.ok)throw Error("eany.json (HTTP "+r.status+")");return r.json();})
  ]).then(([members,sites,eans])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
   data={members,sites,eans};
