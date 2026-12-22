@@ -821,7 +821,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
       return response.json();
      }).then(manifest=>{
       if(!Array.isArray(manifest.files))throw new Error("Manifest neobsahuje seznam souborů.");
-      const files=manifest.files.filter(file=>file&&file.type==="edc_sestava"&&file.group==="EnerkomJBC_01"&&file.status==="current"&&/^\\d{4}-\\d{2}$/.test(String(file.period||"")));
+      const files=manifest.files.filter(file=>file&&file.type==="edc_sestava"&&file.group==="EnerkomJBC_01"&&file.status==="current"&&/^\d{4}-\d{2}$/.test(String(file.period||"")));
       const byMonth=new Map();
       files.forEach(file=>{
        const previous=byMonth.get(file.period);
@@ -835,7 +835,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      });
     }
     const archive=await edcFilesPromise;
-    if(!content.isConnected)return;
+    if(!content.isConnected||tabs.querySelector('button[aria-selected="true"]')?.dataset.tabId!=="edc")return;
     const controls=make("div","members-fields");
     const monthField=make("div","members-field");
     monthField.append(make("span","members-field-label","Období EDC"));
@@ -848,6 +848,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     const results=make("div","members-edc-results");
     content.replaceChildren(controls,results);
     const renderMonth=async month=>{
+     if(!content.isConnected||tabs.querySelector('button[aria-selected="true"]')?.dataset.tabId!=="edc")return;
      results.replaceChildren(make("p","members-detail-kind","Načítám sestavu EDC za "+month+"…"));
      try{
       let rows=edcCsvCache.get(month);
@@ -861,8 +862,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
       const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
       const index=name=>headers.indexOf(name);
       const consumer=index("eano"),from=index("datumod"),to=index("datumdo");
-      const sourceIndexes=headers.map((name,i)=>/^eand\\d+$/.test(name)?i:-1).filter(i=>i>=0);
-      const keyIndexes=headers.map((name,i)=>/^alokacniklic\\d+$/.test(name)?i:-1).filter(i=>i>=0);
+      const sourceIndexes=headers.map((name,i)=>/^eand\d+$/.test(name)?i:-1).filter(i=>i>=0);
+      const keyIndexes=headers.map((name,i)=>/^alokacniklic\d+$/.test(name)?i:-1).filter(i=>i>=0);
       const matched=[];
       rows.slice(1).forEach(row=>{
        if(isProduction){
@@ -875,6 +876,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
         });
        }
       });
+      if(!content.isConnected||tabs.querySelector('button[aria-selected="true"]')?.dataset.tabId!=="edc")return;
       results.replaceChildren();
       results.append(make("p","members-detail-kind","Sestava EDC · "+month+" · "+matched.length+" "+(isProduction?"odběrných vazeb":"výrobních vazeb")));
       if(!matched.length){results.append(make("p","members-detail-kind","Tento EAN v dané měsíční sestavě EDC nebyl nalezen."));return;}
