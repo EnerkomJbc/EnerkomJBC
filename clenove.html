@@ -820,9 +820,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 
  const edcArchiveCache={promise:null,rows:new Map()};
  function edcSnapshotMonth(file){
-  const name=String(file.name||"").match(/Export-odberovych-EAN-(\\d{4})-(\\d{2})-(\\d{2})/i);
+  const name=String(file.name||"").match(/Export-odberovych-EAN-(\d{4})-(\d{2})-(\d{2})/i);
   if(name)return name[1]+"-"+name[2];
-  return /^\\d{4}-(0[1-9]|1[0-2])$/.test(String(file.period||""))?String(file.period):"";
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(file.period||""))?String(file.period):"";
  }
  async function renderEanEdc(ean,isProduction,content){
   const base="https://enerkomjbc.github.io/EnerkomJBC/";
@@ -872,7 +872,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
      const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
      const col=name=>headers.indexOf(name);
      const consumer=col("eano"),from=col("datumod"),to=col("datumdo");
-     const sourceIndexes=headers.map((name,index)=>/^eand\\d+$/.test(name)?index:-1).filter(index=>index>=0);
+     const sourceIndexes=headers.map((name,index)=>/^eand\d+$/.test(name)?index:-1).filter(index=>index>=0);
      const matched=[];
      rows.slice(1).forEach(row=>{
       if(isProduction){
