@@ -43,7 +43,7 @@
 .members-error{padding:18px;color:#9b2c2c;font-size:16px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:16px}
 @media(max-width:760px){.members-workspace{grid-template-columns:1fr}.members-page{padding-top:92px}.members-heading h1{font-size:16px}.members-fields{grid-template-columns:1fr}}
-.members-tree-controls{display:flex;align-items:center;gap:8px;min-width:0;position:relative}.members-tree-controls>span{color:#475569;font-size:16px;font-weight:650;white-space:nowrap}.members-tree-global,.members-tree-audit{width:32px;height:32px;min-width:32px;display:grid;place-items:center;padding:4px;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#526b55;cursor:pointer;box-sizing:border-box}.members-tree-audit:hover,.members-tree-global:hover{background:#edf5ee;color:#294d2c}.members-tree-audit svg,.members-tree-global svg{width:19px;height:19px}.members-tree-level-menu{position:absolute;top:calc(100% + 6px);right:40px;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border:1px solid #d5e2d5;border-radius:8px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}.members-tree-level-menu[hidden]{display:none}.members-tree-level-option{min-width:38px;padding:7px 9px;border:1px solid transparent;border-radius:5px;background:#f7faf7;color:#334155;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}.members-tree-level-option:hover{background:#edf5ee}.members-tree-level-option[aria-pressed="true"]{border-color:#9bb99d;background:#e8f1e8;color:#244b29}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:2px 0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#64748b;font:inherit;cursor:pointer;box-sizing:border-box}.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-collapse-arrow{display:inline-block;font-size:16px;line-height:1;color:#48694c}
+.members-tree-controls{display:flex;align-items:center;gap:8px;min-width:0;width:100%}.members-tree-controls>span{flex:1;min-width:0;color:#475569;font-size:16px;font-weight:650;white-space:nowrap}.members-tree-global{display:grid;place-items:center;width:36px;height:36px;min-width:36px;padding:0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#526b55;cursor:pointer;box-sizing:border-box}.members-tree-global:hover,.members-tree-collapse:hover{background:#edf5ee;color:#294d2c}.members-tree-global svg{width:22px;height:22px;display:block}.members-tree-collapse{display:inline-flex;align-items:center;justify-content:center;width:42px;min-width:42px;height:42px;padding:0;border:1px solid #d5e2d5;border-radius:6px;background:#fff;color:#64748b;font:inherit;cursor:pointer;box-sizing:border-box}.members-tree-collapse-arrow{display:inline-block;font-size:25px;line-height:1;color:#48694c}.members-tree-global:focus-visible,.members-tree-collapse:focus-visible{outline:2px solid #477b4c;outline-offset:2px}
 .members-check-intro{margin:8px 0 14px;color:#64748b;font-size:16px;line-height:1.5}.members-check-status{padding:10px 12px;border:1px solid #d5e2d5;border-radius:7px;background:#f7faf7;color:#475569;font-size:16px}.members-check-status.error{border-color:#e4b7b7;background:#fff7f7;color:#9b2c2c}.members-check-status.success{display:flex;align-items:center;gap:9px;border-color:#a9cdaa;background:#f0f8f0;color:#246b32;font-weight:650}.members-check-status.success::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#2f8a3c;color:#fff;font-weight:800}.members-check-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.members-check-stat{padding:10px;border:1px solid #e5ece5;border-radius:7px;background:#fff}.members-check-stat strong{display:block;color:#294d2c;font-size:16px}.members-check-stat span{display:block;margin-top:3px;color:#64748b;font-size:16px}.members-check-sources{margin:10px 0;color:#64748b;font-size:16px;line-height:1.5}.members-check-section{margin-top:14px}.members-check-section h3{margin:0 0 7px;color:#334155;font-size:16px}.members-check-list{margin:0;padding:0;list-style:none;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}.members-check-list li{padding:8px 10px;border-bottom:1px solid #edf1ed;font-size:16px;overflow-wrap:anywhere}.members-check-list li:last-child{border-bottom:0}.members-check-list .members-check-empty{color:#64748b}.members-check-ean{font-weight:650;color:#26352a;font-variant-numeric:tabular-nums}.members-check-kind{margin-left:7px;color:#64748b}.members-check-detail{display:block;margin-top:3px;color:#64748b;font-size:16px}@media(max-width:520px){.members-check-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
@@ -145,7 +145,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><div class="members-heading-tools"><div class="members-admin-controls" role="group" aria-label="Simulace administrátorských rolí"><button class="members-role-toggle" id="membersRoleAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN" title="ADMIN – nejvyšší simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg><span class="role-state-dot" hidden></span></button><button class="members-role-toggle" id="membersRoleCatalogAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN-kartotéka" title="ADMIN-kartotéka – omezená simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="M9 12h6"/></svg><span class="role-state-dot" hidden></span></button></div><button class="members-heading-icon-action" id="membersPreferenceSummaryOpen" type="button" aria-label="Soupiska zvýhodnění" title="Soupiska zvýhodnění"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 2 2 3-3M12 7h8M4 13l2 2 3-3m3 2h8M4 20l2 1 3-3m3 2h8"/></svg></button><button class="members-heading-icon-action" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l2 2v14H6V4h2Z"/><path d="M9 4V2h6v2M9 12l2 2 4-4M9 17h6"/></svg></button><button class="members-heading-icon-action" id="membersPrinciplesOpen" type="button" aria-label="Nápověda" title="Nápověda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4 4 4 0 0 1 4-4h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z"/><path d="M16 8h2M16 11h2"/></svg></button><p class="members-role-status" id="membersRoleStatus" aria-live="polite">Simulace rolí: žádná role není aktivní</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-global" id="membersTreeLevels" type="button" aria-label="Vybrat úroveň zobrazení seznamu" title="Vybrat úroveň zobrazení seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M12 8V5m-2 2 2-2 2 2M12 16v3m-2-2 2 2 2-2"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-global" id="membersTreeGlobalToggle" type="button" aria-label="Otevřít všechny položky seznamu" title="Otevřít všechny položky seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><span class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" aria-hidden="true">▴</span></button></div></div>
    <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
@@ -407,7 +407,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  const count=document.getElementById("membersTreeCount");
  const treeCollapse=document.getElementById("membersTreeCollapse");
  const treeCollapseArrow=document.getElementById("membersTreeCollapseArrow");
- const treeLevels=document.getElementById("membersTreeLevels");
+ const treeGlobalToggle=document.getElementById("membersTreeGlobalToggle");
  function sizeCompactTree(){
   if(!tree.classList.contains("is-compact"))return;
   const panel=tree.closest(".members-tree-panel");
@@ -1268,48 +1268,30 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const childBox=make("div","members-tree-children");childBox.hidden=true;
   childBox.dataset.depth=kind==="member"?"2":kind==="ean"?"3":"0";
   children.forEach(child=>childBox.append(child));
-  toggle.addEventListener("click",()=>{childBox.hidden=!childBox.hidden;toggle.textContent=childBox.hidden?"›":"⌄";toggle.setAttribute("aria-label",childBox.hidden?"Rozbalit":"Sbalit");});
+  toggle.addEventListener("click",()=>{childBox.hidden=!childBox.hidden;toggle.textContent=childBox.hidden?"›":"⌄";toggle.setAttribute("aria-label",childBox.hidden?"Rozbalit":"Sbalit");updateGlobalTreeToggle();});
   row.append(toggle,button);wrap.append(row);if(children.length)wrap.append(childBox);
   return wrap;
  }
- const treeLevelMenu=make("div","members-tree-level-menu");
- treeLevelMenu.hidden=true;
- treeLevelMenu.setAttribute("role","group");
- treeLevelMenu.setAttribute("aria-label","Zvolit úroveň zobrazení seznamu");
- ["1","2","3"].forEach((label,index)=>{
-  const option=make("button","members-tree-level-option","Úroveň "+label);
-  option.type="button";
-  option.setAttribute("aria-pressed",index===0?"true":"false");
-  option.addEventListener("click",()=>{
-   applyGlobalTreeLevel(index);
-   treeLevelMenu.hidden=true;
-   treeLevels.setAttribute("aria-expanded","false");
-  });
-  treeLevelMenu.append(option);
- });
- treeLevels.insertAdjacentElement("afterend",treeLevelMenu);
- function applyGlobalTreeLevel(level){
-  tree.querySelectorAll(".members-tree-children[data-depth]").forEach(box=>{
-   const open=Number(box.dataset.depth)<=level;
-   box.hidden=!open;
-   const toggle=box.previousElementSibling?.querySelector(".members-tree-toggle");
-   if(toggle){toggle.textContent=open?"⌄":"›";toggle.setAttribute("aria-label",open?"Sbalit":"Rozbalit");}
-  });
-  treeLevelMenu.querySelectorAll(".members-tree-level-option").forEach((option,index)=>option.setAttribute("aria-pressed",index===level?"true":"false"));
-  treeLevels.dataset.level=String(level+1);
-  treeLevels.title="Zvolit úroveň zobrazení; aktuálně úroveň "+(level+1);
+ function updateGlobalTreeToggle(){
+  const anyOpen=Array.from(tree.querySelectorAll(".members-tree-children[data-depth]")).some(box=>!box.hidden);
+  treeGlobalToggle.innerHTML=anyOpen
+   ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l5 5 5-5M7 19l5-5 5 5"/></svg>'
+   : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg>';
+  treeGlobalToggle.setAttribute("aria-label",anyOpen?"Zavřít všechny otevřené položky seznamu":"Otevřít všechny položky seznamu");
+  treeGlobalToggle.title=anyOpen?"Zavřít všechny otevřené položky seznamu":"Otevřít všechny položky seznamu";
+  treeGlobalToggle.dataset.state=anyOpen?"open":"closed";
  }
- treeLevels.setAttribute("aria-haspopup","true");
- treeLevels.setAttribute("aria-expanded","false");
- treeLevels.addEventListener("click",()=>{
-  treeLevelMenu.hidden=!treeLevelMenu.hidden;
-  treeLevels.setAttribute("aria-expanded",treeLevelMenu.hidden?"false":"true");
- });
- document.addEventListener("click",event=>{
-  if(!treeLevels.contains(event.target)&&!treeLevelMenu.contains(event.target)){
-   treeLevelMenu.hidden=true;
-   treeLevels.setAttribute("aria-expanded","false");
-  }
+ function setAllTreeItemsExpanded(expanded){
+  tree.querySelectorAll(".members-tree-children[data-depth]").forEach(box=>{
+   box.hidden=!expanded;
+   const toggle=box.previousElementSibling?.querySelector(".members-tree-toggle");
+   if(toggle){toggle.textContent=expanded?"⌄":"›";toggle.setAttribute("aria-label",expanded?"Sbalit":"Rozbalit");}
+  });
+  updateGlobalTreeToggle();
+ }
+ treeGlobalToggle.addEventListener("click",()=>{
+  const anyOpen=Array.from(tree.querySelectorAll(".members-tree-children[data-depth]")).some(box=>!box.hidden);
+  setAllTreeItemsExpanded(!anyOpen);
  });
  function renderTree(){
   tree.replaceChildren();
@@ -1345,14 +1327,14 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
  // Základní evidence se načte nezávisle na pomocných souborech.
  // Pomalá oprávnění nebo zvýhodnění tak nemohou blokovat celý strom členů.
  Promise.all([
-  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-22-help-icon-modal-offset").then(r=>{if(!r.ok)throw Error("clenove.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-22-help-icon-modal-offset").then(r=>{if(!r.ok)throw Error("energeticka-mista.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-22-help-icon-modal-offset").then(r=>{if(!r.ok)throw Error("eany.json (HTTP "+r.status+")");return r.json();})
+  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-22-tree-global-toggle").then(r=>{if(!r.ok)throw Error("clenove.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-22-tree-global-toggle").then(r=>{if(!r.ok)throw Error("energeticka-mista.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-22-tree-global-toggle").then(r=>{if(!r.ok)throw Error("eany.json (HTTP "+r.status+")");return r.json();})
  ]).then(([members,sites,eans])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
   data={members,sites,eans};
   renderTree();
-  applyGlobalTreeLevel(0);
+  updateGlobalTreeToggle();
   Promise.all([
    fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json (HTTP "+r.status+")");return r.json();}),
    fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
