@@ -37,7 +37,7 @@
  function noteText(eans,kind){return (eans||[]).length+" související EANy · "+kind+" · hodnoty v kWh";}
  function render(container,context){
   const card=make("section","members-graph-card");let date=new Date(),year=date.getFullYear(),month=0;
-  const head=make("div","members-graph-head"),title=make("h3","members-graph-title","Denní průběh člena"),periodNode=make("div","members-graph-period"),expand=make("button","members-graph-expand","⛶");expand.type="button";expand.title="Otevřít rozšířenou analýzu";expand.setAttribute("aria-label","Otevřít rozšířenou analýzu");expand.addEventListener("click",()=>{if(typeof context.onExpand==="function")context.onExpand();});
+  const head=make("div","members-graph-head"),title=make("h3","members-graph-title","Denní průběh člena"),periodNode=make("div","members-graph-period"),expand=make("button","members-graph-expand");expand.innerHTML="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.5 8.5-5-5L2 13\"/></svg>";expand.type="button";expand.title="Otevřít rozšířenou analýzu";expand.setAttribute("aria-label","Otevřít rozšířenou analýzu");expand.addEventListener("click",()=>{if(typeof context.onExpand==="function")context.onExpand();});
   const prev=make("button","members-graph-nav","‹");prev.type="button";prev.setAttribute("aria-label","Předchozí měsíc");
   const value=make("strong","",);const next=make("button","members-graph-nav","›");next.type="button";next.setAttribute("aria-label","Následující měsíc");
   periodNode.append(prev,value,next);head.append(title,periodNode,expand);
