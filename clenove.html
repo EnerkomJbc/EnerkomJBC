@@ -134,6 +134,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 @keyframes membersGraphSpin{to{transform:rotate(360deg)}}
 .members-graph-note{margin:10px 0 0;color:#849184;font-size:13px}
 @media(max-width:520px){.members-graphs-panel{padding:9px}.members-graph-card{padding:10px}.members-graph-plot{min-height:185px}.members-graph-period{width:100%;justify-content:space-between}}
+.members-graph-plot svg{display:block;width:100%;height:270px;min-height:220px}.members-graph-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px;color:#526452;font-size:13px}.members-graph-legend-item{display:inline-flex;align-items:center;gap:5px}.members-graph-legend-item i{display:inline-block;width:19px;height:3px;border-radius:2px;flex:0 0 19px}
 
 </style>
 </head>
@@ -1042,7 +1043,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const root=make("section","members-graphs");root.id="members-graphs-root";
   root.setAttribute("aria-label","Grafy člena");
   const tabs=make("div","members-graphs-tabs");tabs.setAttribute("role","tablist");
-  const yearTab=make("button","members-graphs-tab","2026");yearTab.type="button";yearTab.setAttribute("role","tab");yearTab.setAttribute("aria-selected","true");
+  const yearTab=make("button","members-graphs-tab",String(new Date().getFullYear()));yearTab.type="button";yearTab.setAttribute("role","tab");yearTab.setAttribute("aria-selected","true");
   const periodTab=make("button","members-graphs-tab","Denní průběh");periodTab.type="button";periodTab.setAttribute("role","tab");periodTab.setAttribute("aria-selected","false");
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
