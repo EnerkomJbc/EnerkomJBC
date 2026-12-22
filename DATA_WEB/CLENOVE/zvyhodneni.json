@@ -109,6 +109,15 @@
       "relation": "mamka",
       "percent": 5,
       "updatedAt": "2026-12-22T16:19:40.617Z"
+    },
+    {
+      "id": "pref-mxywv35k-fcelyt",
+      "createdAt": "2026-12-22T16:21:17.861Z",
+      "consumerEanId": "ean-859182400401901765",
+      "sourceEanId": "ean-859182400409088024",
+      "relation": "sám sobě",
+      "percent": 3,
+      "updatedAt": "2026-12-22T16:21:17.861Z"
     }
   ]
 }
