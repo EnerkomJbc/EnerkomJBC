@@ -2,11 +2,11 @@
  "use strict";
  const cache=new Map();
  const monthNames=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
- function number(value){if(value==null||value==="")return 0;const n=Number(String(value).trim().replace(/\s/g,"").replace(",", "."));return Number.isFinite(n)?n:0;}
- function dateParts(value){const m=String(value||"").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?{year:Number(m[3]),month:Number(m[2]),day:Number(m[1]),key:m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0")}:null;}
+ function number(value){if(value==null||value==="")return 0;const n=Number(String(value).trim().replace(/\\s/g,"").replace(",", "."));return Number.isFinite(n)?n:0;}
+ function dateParts(value){const m=String(value||"").match(/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/);return m?{year:Number(m[3]),month:Number(m[2]),day:Number(m[1]),key:m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0")}:null;}
  function active(e,date){return (!e.validFrom||e.validFrom<=date)&&(!e.validTo||e.validTo>=date);}
  async function csv(path){try{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)return null;return await r.text();}catch(_){return null;}}
- function rows(text){if(!text)return null;const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);if(lines.length<2)return null;return {header:lines[0].split(";"),lines:lines.slice(1)};}
+ function rows(text){if(!text)return null;const lines=text.replace(/^\\uFEFF/,"").trim().split(/\\r?\\n/);if(lines.length<2)return null;return {header:lines[0].split(";"),lines:lines.slice(1)};}
  async function loadMonth(eans,year,month){
   const signature=(eans||[]).map(e=>[e.ean,e.direction,e.validFrom||"",e.validTo||""].join(":")).sort().join("|");
   const key=year+"-"+String(month).padStart(2,"0")+"|"+signature;
@@ -18,22 +18,31 @@
    if(!production&&!sharing)return null;
    const producers=(eans||[]).filter(e=>e.direction==="výroba"),consumers=(eans||[]).filter(e=>e.direction==="spotřeba");
    const dayMap=new Map();
-   function getDay(date){let d=dayMap.get(date.key);if(!d){d={date:date.key,day:date.day,generation:0,consumption:0,sharedIn:0,sharedOut:0};dayMap.set(date.key,d);}return d;}
+   function getDay(date){let d=dayMap.get(date.key);if(!d){d={date:date.key,day:date.day,generation:0,consumption:0,sharedIn:0,sharedOut:0,eanValues:{}};dayMap.set(date.key,d);}return d;}
+   function getEanDay(day,ean){if(!day.eanValues[ean])day.eanValues[ean]={generation:0,consumption:0,sharedIn:0,sharedOut:0};return day.eanValues[ean];}
    if(production){
     const genCols=producers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-D")})).filter(x=>x.i>3);
     const conCols=consumers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-O")})).filter(x=>x.i>3);
-    for(const line of production.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of genCols)if(active(x.e,date.key))d.generation+=Math.max(0,number(a[x.i]));for(const x of conCols)if(active(x.e,date.key))d.consumption+=Math.abs(number(a[x.i]));}
+    for(const line of production.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of genCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).generation+=v;d.generation+=v;}for(const x of conCols)if(active(x.e,date.key)){const v=Math.abs(number(a[x.i]));getEanDay(d,x.e.ean).consumption+=v;d.consumption+=v;}}
    }
    if(sharing){
     const genByEan=new Map(producers.map(e=>[e.ean,e])),conByEan=new Map(consumers.map(e=>[e.ean,e])),inCols=[],outCols=[];
-    sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2)return;const target=conByEan.get(pair[1]),source=genByEan.get(pair[0]);if(target)inCols.push({i,e:target});if(source)outCols.push({i,e:source});});
-    for(const line of sharing.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of inCols)if(active(x.e,date.key))d.sharedIn+=Math.max(0,number(a[x.i]));for(const x of outCols)if(active(x.e,date.key))d.sharedOut+=Math.max(0,number(a[x.i]));}
+    sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2)return;const target=conByEan.get(pair[1]),source=genByEan.get(pair[0]);if(target)inCols.push({i,e:target,source:pair[0]});if(source)outCols.push({i,e:source,target:pair[1]});});
+    for(const line of sharing.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of inCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).sharedIn+=v;d.sharedIn+=v;}for(const x of outCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).sharedOut+=v;d.sharedOut+=v;}}
    }
    return {year,month,days:Array.from(dayMap.values()).sort((a,b)=>a.day-b.day),hasProduction:!!production,hasSharing:!!sharing};
   })();
   cache.set(key,task);
   try{return await task;}catch(error){cache.delete(key);throw error;}
  }
- async function loadYear(eans,year){const result=await Promise.all(Array.from({length:12},(_,i)=>loadMonth(eans,year,i+1)));return result.map((m,i)=>m?{month:i+1,generation:m.days.reduce((s,d)=>s+d.generation,0),consumption:m.days.reduce((s,d)=>s+d.consumption,0),sharedIn:m.days.reduce((s,d)=>s+d.sharedIn,0),sharedOut:m.days.reduce((s,d)=>s+d.sharedOut,0),available:true}:null);}
+ async function loadYear(eans,year){
+  const result=await Promise.all(Array.from({length:12},(_,i)=>loadMonth(eans,year,i+1)));
+  return result.map((m,i)=>{
+   if(!m)return null;
+   const eanValues={};
+   for(const day of m.days)for(const [ean,values] of Object.entries(day.eanValues||{})){const total=eanValues[ean]||(eanValues[ean]={generation:0,consumption:0,sharedIn:0,sharedOut:0});for(const key of Object.keys(total))total[key]+=Number(values[key])||0;}
+   return {month:i+1,generation:m.days.reduce((s,d)=>s+d.generation,0),consumption:m.days.reduce((s,d)=>s+d.consumption,0),sharedIn:m.days.reduce((s,d)=>s+d.sharedIn,0),sharedOut:m.days.reduce((s,d)=>s+d.sharedOut,0),eanValues,available:true};
+  });
+ }
  window.EnerkomMemberGraphData={loadMonth,loadYear,monthNames};
 })();
