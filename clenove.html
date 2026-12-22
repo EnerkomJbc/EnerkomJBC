@@ -114,6 +114,27 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 @media(max-width:520px){.members-edc-table{display:block;overflow-x:auto;white-space:nowrap}}
 
 .members-ean-subtab-edc{padding-top:2px!important;padding-bottom:2px!important}.members-edc-logo{width:auto;height:30px;flex:0 0 auto;max-width:none;display:block;object-fit:contain}
+
+/* Grafy v kartě Člen – první vizuální návrh */
+.members-graphs{margin-top:22px;border:1px solid #d5e2d5;border-radius:9px;background:#fff;overflow:hidden}
+.members-graphs-tabs{display:flex;gap:4px;padding:8px 10px 0;background:#f5f8f5;border-bottom:1px solid #b9cbb9}
+.members-graphs-tab{padding:9px 16px 10px;border:1px solid #cbd8cb;border-bottom:0;border-radius:7px 7px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+.members-graphs-tab[aria-selected="true"]{background:#fff;color:#244b29;border-color:#a9bea9;box-shadow:inset 0 2px 0 #6e9a72}
+.members-graphs-panel{padding:14px}
+.members-graph-card{border:1px solid #e1e9e1;border-radius:8px;padding:14px;background:#fff}
+.members-graph-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.members-graph-title{margin:0;color:#294d2c;font-size:16px;font-weight:700}
+.members-graph-period{display:flex;align-items:center;gap:8px;color:#526452;font-size:16px}
+.members-graph-nav{width:30px;height:30px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#315d37;font:inherit;cursor:pointer}
+.members-graph-plot{position:relative;min-height:220px;border-left:1px solid #cbd8cb;border-bottom:1px solid #cbd8cb;background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#e9eee9 44px),repeating-linear-gradient(to right,transparent 0,transparent calc(8.333% - 1px),#f0f3f0 8.333%)}
+.members-graph-ylabels{position:absolute;inset:0 auto 0 -43px;display:flex;flex-direction:column;justify-content:space-between;color:#849184;font-size:12px}
+.members-graph-xlabels{display:flex;justify-content:space-between;gap:4px;padding:7px 0 0;color:#718071;font-size:12px}
+.members-graph-empty{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#718071;font-size:16px;background:rgba(255,255,255,.72)}
+.members-graph-loader{width:19px;height:19px;margin:0 auto 8px;border:2px solid #dce8dc;border-top-color:#4f8755;border-radius:50%;animation:membersGraphSpin .8s linear infinite}
+@keyframes membersGraphSpin{to{transform:rotate(360deg)}}
+.members-graph-note{margin:10px 0 0;color:#849184;font-size:13px}
+@media(max-width:520px){.members-graphs-panel{padding:9px}.members-graph-card{padding:10px}.members-graph-plot{min-height:185px}.members-graph-period{width:100%;justify-content:space-between}}
+
 </style>
 </head>
 <body>
@@ -1004,6 +1025,45 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   parent.append(makeTabScroller(tabs,"members-ean-tabs"),content);
   activate("basic");
  }
+ 
+ const memberGraphModulePromises={};
+ function loadMemberGraphModule(path,globalName){
+  if(window[globalName])return Promise.resolve(window[globalName]);
+  if(!memberGraphModulePromises[path]){
+   memberGraphModulePromises[path]=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");script.src=path;script.async=true;
+    script.onload=()=>window[globalName]?resolve(window[globalName]):reject(Error("Modul "+path+" se nenačetl správně."));
+    script.onerror=()=>reject(Error("Nepodařilo se načíst "+path+"."));document.head.append(script);
+   });
+  }
+  return memberGraphModulePromises[path];
+ }
+ function mountMemberGraphs(panel,member,memberEans){
+  const root=make("section","members-graphs");root.id="members-graphs-root";
+  root.setAttribute("aria-label","Grafy člena");
+  const tabs=make("div","members-graphs-tabs");tabs.setAttribute("role","tablist");
+  const yearTab=make("button","members-graphs-tab","2026");yearTab.type="button";yearTab.setAttribute("role","tab");yearTab.setAttribute("aria-selected","true");
+  const periodTab=make("button","members-graphs-tab","Denní průběh");periodTab.type="button";periodTab.setAttribute("role","tab");periodTab.setAttribute("aria-selected","false");
+  const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
+  tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
+  let loaded=false;
+  function activateGraph(which){
+   yearTab.setAttribute("aria-selected",which==="year"?"true":"false");
+   periodTab.setAttribute("aria-selected",which==="period"?"true":"false");
+   body.replaceChildren();
+   const loading=make("div","members-graph-card");
+   loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
+   body.append(loading);
+   const path=which==="year"?"assets/js/clenove-graf-rok.js":"assets/js/clenove-graf-obdobi.js";
+   const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
+   loadMemberGraphModule(path,globalName).then(module=>module.render(body,{member, eans:memberEans})).catch(error=>{
+    body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
+   });
+  }
+  yearTab.addEventListener("click",()=>activateGraph("year"));
+  periodTab.addEventListener("click",()=>activateGraph("period"));
+  activateGraph("year");
+ }
  function renderMemberWorkspace(memberId,activeEanId){
   currentMemberId=memberId;
   const member=byId(data.members,memberId);
@@ -1029,7 +1089,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     if(member.active===false)personName.append(make("div","members-inactive-label","Neaktivní"));
     panel.append(person);
     panel.append(make("p","members-detail-kind",member.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"));
-    renderMemberCard(member,panel);
+    renderMemberCard(member,panel);\n    mountMemberGraphs(panel,member,memberEans);
    }else{
     const ean=memberEans.find(item=>item.id===tabId);
     if(ean){
