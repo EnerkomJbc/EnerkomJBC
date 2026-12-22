@@ -640,16 +640,28 @@ body.members-analysis-open{overflow:hidden}
   if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-kartotéka.");
   setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
-  for(let attempt=0;attempt<24;attempt++){
-   setPreferenceSavingStatus(statusNode,"Čekám na potvrzení zápisu… ("+(attempt+1)+"/24)");
-   await new Promise(resolve=>setTimeout(resolve,3000));
-   const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now(),{cache:"no-store"});
-   if(!response.ok)throw new Error("Centrální zvyhodneni.json nelze ověřit (HTTP "+response.status+").");
-   const latest=await response.json();
-   if(!latest||!Array.isArray(latest.preferences)||!latest.notes)throw new Error("zvyhodneni.json má neočekávanou strukturu.");
-   if(verify(latest)){preferenceData=latest;return latest;}
+  let lastReadError="";
+  // GitHub raw/CDN může po úspěšném zápisu krátce vracet starší obsah.
+  // Přechodné chyby čtení proto nepovažujeme za chybu samotného zápisu.
+  for(let attempt=0;attempt<60;attempt++){
+   setPreferenceSavingStatus(statusNode,"Ověřuji uloženou změnu… ("+(attempt+1)+"/60)");
+   await new Promise(resolve=>setTimeout(resolve,2000));
+   try{
+    const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});
+    if(!response.ok){lastReadError="HTTP "+response.status;continue;}
+    const latest=await response.json();
+    if(!latest||!Array.isArray(latest.preferences)||!latest.notes){lastReadError="neočekávaná struktura zvyhodneni.json";continue;}
+    if(verify(latest)){preferenceData=latest;return latest;}
+   }catch(error){lastReadError=String(error&&error.message||error);}
   }
-  throw new Error("Zápis nebyl do 72 sekund potvrzen v centrálním zvyhodneni.json.");
+  try{
+   const response=await fetch(PREFERENCES_VERIFY_URL+"?verify=final-"+Date.now(),{cache:"no-store"});
+   if(response.ok){
+    const latest=await response.json();
+    if(latest&&Array.isArray(latest.preferences)&&latest.notes&&verify(latest)){preferenceData=latest;return latest;}
+   }
+  }catch(error){lastReadError=String(error&&error.message||error);}
+  throw new Error("Změna nebyla potvrzena ani po 120 sekundách. "+(lastReadError?"Poslední chyba ověření: "+lastReadError:"Zkontrolujte prosím stav relace v seznamu."));
  }
  function renderEanPreferences(ean,isProduction,parent){
   const editable=canEditPreferences();
@@ -726,7 +738,7 @@ body.members-analysis-open{overflow:hidden}
    const relationInput=make("input");relationInput.type="text";relationInput.maxLength=160;relationInput.placeholder="např. syn, mamka, soused";
    relationLabel.append(relationInput);
    const percentLabel=make("label","","Zvýhodnění (%)");
-   const percentInput=make("input");percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.01";percentInput.value="5";
+   const percentInput=make("input");percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.5";percentInput.value="5";
    percentLabel.append(percentInput);
    const submit=make("button","","Přidat relaci");submit.type="button";
    const cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
