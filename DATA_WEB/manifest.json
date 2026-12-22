@@ -170,8 +170,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-03",
       "status": "current",
-      "last_confirmed_at": "2026-12-22T12:10:40.864Z",
-      "uploaded_at": "2026-12-22T12:10:40.864Z"
+      "last_confirmed_at": "2026-12-22T12:22:22.492Z",
+      "uploaded_at": "2026-12-22T12:22:22.492Z"
     },
     {
       "name": "Export-dat-2026-12-22-01-06-report-22_12_2026_13_06.csv",
@@ -183,6 +183,72 @@
       "status": "current",
       "last_confirmed_at": "2026-12-22T12:10:42.237Z",
       "uploaded_at": "2026-12-22T12:10:42.237Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-18-report-22_12_2026_13_18-2.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-18-report-22_12_2026_13_18-2.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-04",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:22:19.613Z",
+      "uploaded_at": "2026-12-22T12:22:19.613Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-18-report-22_12_2026_13_18.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-18-report-22_12_2026_13_18.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-04",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:22:21.368Z",
+      "uploaded_at": "2026-12-22T12:22:21.368Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-19-report-22_12_2026_13_19.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-19-report-22_12_2026_13_19.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-05",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:22:18.074Z",
+      "uploaded_at": "2026-12-22T12:22:18.074Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-20-report-22_12_2026_13_20-2.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-20-report-22_12_2026_13_20-2.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-06",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:22:15.004Z",
+      "uploaded_at": "2026-12-22T12:22:15.004Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-20-report-22_12_2026_13_20.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-20-report-22_12_2026_13_20.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-05",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:22:16.349Z",
+      "uploaded_at": "2026-12-22T12:22:16.349Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-21-report-22_12_2026_13_21.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-21-report-22_12_2026_13_21.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-06",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:22:13.724Z",
+      "uploaded_at": "2026-12-22T12:22:13.724Z"
     },
     {
       "name": "Export-odberovych-EAN-2026-12-12.csv",
