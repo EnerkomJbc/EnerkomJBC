@@ -135,6 +135,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-graph-note{margin:10px 0 0;color:#849184;font-size:13px}
 @media(max-width:520px){.members-graphs-panel{padding:9px}.members-graph-card{padding:10px}.members-graph-plot{min-height:185px}.members-graph-period{width:100%;justify-content:space-between}}
 .members-graph-plot svg{display:block;width:100%;height:270px;min-height:220px}.members-graph-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px;color:#526452;font-size:13px}.members-graph-legend-item{display:inline-flex;align-items:center;gap:5px}.members-graph-legend-item i{display:inline-block;width:19px;height:3px;border-radius:2px;flex:0 0 19px}
+.members-graph-ean-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid #e5ece5}.members-graph-ean-group{min-width:0}.members-graph-ean-heading{display:block;margin-bottom:6px;color:#526452;font-size:13px}.members-graph-ean-items{display:flex;flex-wrap:wrap;gap:7px 12px}.members-graph-ean-item{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:13px;line-height:1.4}.members-graph-ean-item i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}.members-graph-ean-empty{color:#929a92;font-size:13px}@media(max-width:620px){.members-graph-ean-lists{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -1055,9 +1056,9 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const loading=make("div","members-graph-card");
    loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
    body.append(loading);
-   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-legend-clean":"assets/js/clenove-graf-obdobi.js?v=20261222-legend-clean";
+   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-ean-toggle":"assets/js/clenove-graf-obdobi.js?v=20261222-ean-toggle";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
-   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-legend-clean","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi})).catch(error=>{
+   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-ean-toggle","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
    });
   }
