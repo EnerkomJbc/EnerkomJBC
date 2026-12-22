@@ -8,7 +8,8 @@ const fmt=n=>Number(n||0).toLocaleString("cs-CZ",{maximumFractionDigits:2}),mone
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 const btn=(label,cls)=>{const e=make("button",cls,label);e.type="button";return e;};
 function dateKey(s){const m=String(s||"").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0"):String(s||"").slice(0,10);}
-function num(v){if(v==null||v==="")return 0;const n=Number(String(v).trim().replace(/\s/g,"").replace(",","."));return Number.isFinite(n)?n:0;}\nfunction active(e,d){return (!e.validFrom||e.validFrom<=d)&&(!e.validTo||e.validTo>=d);}
+function num(v){if(v==null||v==="")return 0;const n=Number(String(v).trim().replace(/\s/g,"").replace(",","."));return Number.isFinite(n)?n:0;}
+function active(e,d){return (!e.validFrom||e.validFrom<=d)&&(!e.validTo||e.validTo>=d);}
 function parseSemi(t){return String(t||"").replace(/^\uFEFF/,"").trim().split(/\r?\n/).map(x=>x.split(";"));}
 function eanName(e){const s=e.sourceData||{},v=e.direction==="výroba"?(s["Označení FVE"]||s["Místo výroby"]||e.ean):(s["Místo odběru"]||e.ean);return String(v||e.ean).replace(/^odběr\s*/i,"").trim()+" · "+String(e.ean||"").slice(-6);}
 async function getText(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+url);return r.text();}
