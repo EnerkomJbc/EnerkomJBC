@@ -138,6 +138,54 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-graph-plot svg{display:block;width:100%;height:270px;min-height:220px}.members-graph-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px;color:#526452;font-size:13px}.members-graph-legend-item{display:inline-flex;align-items:center;gap:5px}.members-graph-legend-item i{display:inline-block;width:19px;height:3px;border-radius:2px;flex:0 0 19px}
 .members-graph-ean-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid #e5ece5}.members-graph-ean-group{min-width:0}.members-graph-ean-heading{display:block;margin-bottom:6px;color:#526452;font-size:13px}.members-graph-ean-items{display:flex;flex-wrap:wrap;gap:7px 12px}.members-graph-ean-item{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:13px;line-height:1.4}.members-graph-ean-item i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}.members-graph-ean-empty{color:#929a92;font-size:13px}@media(max-width:620px){.members-graph-ean-lists{grid-template-columns:1fr}}
 
+/* Analytické okno grafů člena – načítá se až po výslovném otevření */
+.members-graph-head{align-items:center}
+.members-graph-expand{width:34px;height:32px;flex:0 0 34px;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#315d37;font:600 22px/1 Arial,sans-serif;cursor:pointer}
+.members-graph-expand:hover{background:#edf5ed;border-color:#86a88a}
+.members-analysis-overlay{position:fixed;inset:0;z-index:25000;display:flex;align-items:center;justify-content:center;padding:3vh 3vw;background:rgba(22,34,25,.48);backdrop-filter:blur(2px)}
+.members-analysis-window{display:flex;flex-direction:column;width:90vw;height:90vh;max-width:1800px;max-height:1200px;min-width:min(760px,94vw);min-height:min(560px,90vh);overflow:hidden;border:1px solid #b9cbb9;border-radius:12px;background:#f8faf8;box-shadow:0 18px 60px rgba(0,0,0,.28);color:#26352a}
+.members-analysis-window.is-maximized{width:100vw;height:100vh;max-width:none;max-height:none;min-width:0;min-height:0;border-radius:0}
+.members-analysis-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;background:#fff;border-bottom:1px solid #dce7dc}
+.members-analysis-heading h2{margin:0;color:#294d2c;font-size:20px}.members-analysis-heading p{margin:4px 0 0;color:#64748b;font-size:13px}
+.members-analysis-actions{display:flex;gap:7px}.members-analysis-icon{width:36px;height:36px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#315d37;font:22px/1 Arial,sans-serif;cursor:pointer}
+.members-analysis-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:12px 18px 10px;border-bottom:1px solid #e1e9e1;background:#fff}
+.members-analysis-control{display:flex;flex-direction:column;gap:4px;color:#64748b;font-size:12px;font-weight:650}
+.members-analysis-control select,.members-analysis-control input,.members-analysis-toolbar select,.members-analysis-toolbar input{min-height:34px;box-sizing:border-box;padding:6px 9px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:14px}
+.members-analysis-control:first-child select{min-width:220px}
+.members-analysis-control[hidden],.members-analysis-toolbar [hidden]{display:none!important}
+.members-analysis-apply{min-height:34px;padding:6px 13px;border:1px solid #8eae92;border-radius:6px;background:#edf5ed;color:#294d2c;font:600 14px inherit;cursor:pointer}
+.members-analysis-options{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap;padding:10px 18px;background:#f3f7f3;border-bottom:1px solid #dce7dc}
+.members-analysis-group-label{color:#64748b;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.members-analysis-segment{display:inline-flex;padding:2px;border:1px solid #cbd8cb;border-radius:7px;background:#fff}
+.members-analysis-segment button{padding:6px 10px;border:0;border-radius:5px;background:transparent;color:#526452;font:600 13px inherit;cursor:pointer}
+.members-analysis-segment button.is-active{background:#e5f0e5;color:#24552d;box-shadow:inset 0 0 0 1px #b5cfb7}
+.members-analysis-metrics{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.members-analysis-check{display:inline-flex;align-items:center;gap:5px;color:#526452;font-size:13px;white-space:nowrap}
+.members-analysis-check input,.members-analysis-spot-toggle input{accent-color:#477b4c}
+.members-analysis-spot-toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #d5c4e5;border-radius:6px;background:#f5effa;color:#68418a;font-size:13px;cursor:pointer}
+.members-analysis-fee{width:95px;min-height:30px;box-sizing:border-box;padding:5px 7px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:13px}
+.members-analysis-chart-area{display:flex;flex:1;flex-direction:column;min-height:0;overflow:auto;padding:14px 18px 12px;gap:12px}
+.members-analysis-stats{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:9px}
+.members-analysis-stat{min-width:0;padding:9px 11px;border:1px solid #e1e9e1;border-top:3px solid #aeb9ae;border-radius:7px;background:#fff}
+.members-analysis-stat span{display:block;color:#64748b;font-size:12px}.members-analysis-stat strong{display:block;margin-top:3px;color:#26352a;font-size:17px;font-variant-numeric:tabular-nums}
+.members-analysis-stat-spot{border-top-color:#8052a5}
+.members-analysis-plot{min-height:300px;padding:12px;border:1px solid #e1e9e1;border-radius:8px;background:#fff}
+.members-analysis-plot svg{display:block;width:100%;height:auto;min-height:280px;max-height:52vh}
+.members-analysis-legend{display:flex;gap:12px;flex-wrap:wrap;padding:8px 4px 0;color:#526452;font-size:12px}
+.members-analysis-legend span{display:inline-flex;align-items:center;gap:5px}.members-analysis-legend i{width:18px;height:3px;border-radius:2px}
+.members-analysis-eans{padding:10px 12px;border:1px solid #e1e9e1;border-radius:8px;background:#fff}
+.members-analysis-eans-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#334155;font-size:13px}
+.members-analysis-eans-head span{color:#64748b;font-weight:400}
+.members-analysis-ean-list{display:flex;gap:7px 13px;flex-wrap:wrap;max-height:110px;overflow:auto}
+.members-analysis-ean{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:#526452;font-size:12px}
+.members-analysis-ean input{accent-color:#477b4c}.members-analysis-ean i{width:9px;height:9px;flex:0 0 9px;border-radius:50%}
+.members-analysis-ean span{overflow-wrap:anywhere}
+.members-analysis-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 18px;border-top:1px solid #dce7dc;background:#fff;color:#64748b;font-size:12px}
+.members-analysis-status{font-weight:600;color:#526452}.members-analysis-empty{display:grid;min-height:240px;place-items:center;padding:20px;color:#64748b;text-align:center}
+body.members-analysis-open{overflow:hidden}
+@media(max-width:900px){.members-analysis-overlay{padding:1vh 1vw}.members-analysis-window{width:98vw;height:98vh;min-width:0;min-height:0}.members-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.members-analysis-options{gap:7px}.members-analysis-plot svg{min-height:230px}}
+@media(max-width:600px){.members-analysis-header{padding:11px}.members-analysis-toolbar{padding:9px;gap:7px}.members-analysis-options{padding:8px}.members-analysis-chart-area{padding:8px}.members-analysis-footer{padding:7px}.members-analysis-heading h2{font-size:17px}.members-analysis-control:first-child select{min-width:0}}
+
 </style>
 </head>
 <body>
@@ -1061,7 +1109,16 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   const periodTab=make("button","members-graphs-tab","Denní průběh");periodTab.type="button";periodTab.setAttribute("role","tab");periodTab.setAttribute("aria-selected","false");
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
-  let loaded=false;
+  function openAnalytics(which){
+   const path="assets/js/clenove-analyza.js?v=20261222-analytics-v1";
+   Promise.all([
+    loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
+    loadMemberGraphModule(path,"EnerkomMemberAnalytics")
+   ]).then(([dataApi,module])=>module.open({member,eans:memberEans,dataApi,initialMode:which,year:new Date().getFullYear()})).catch(error=>{
+    const message=make("div","members-error","Analytické okno se nepodařilo otevřít: "+String(error.message||error));
+    body.append(message);
+   });
+  }
   function activateGraph(which){
    yearTab.setAttribute("aria-selected",which==="year"?"true":"false");
    periodTab.setAttribute("aria-selected",which==="period"?"true":"false");
@@ -1071,7 +1128,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    body.append(loading);
    const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-auto-date-range":"assets/js/clenove-graf-obdobi.js?v=20261222-auto-date-range";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
-   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi})).catch(error=>{
+   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi,onExpand:()=>openAnalytics(which)})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
    });
   }
