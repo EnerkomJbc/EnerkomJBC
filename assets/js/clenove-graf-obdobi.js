@@ -36,14 +36,16 @@
  }
  function noteText(eans,kind){return (eans||[]).length+" související EANy · "+kind+" · hodnoty v kWh";}
  function render(container,context){
-  const card=make("section","members-graph-card");let date=new Date(),year=date.getFullYear(),month=date.getMonth()+1;
+  const card=make("section","members-graph-card");let date=new Date(),year=date.getFullYear(),month=0;
   const head=make("div","members-graph-head"),title=make("h3","members-graph-title","Denní průběh člena"),periodNode=make("div","members-graph-period");
   const prev=make("button","members-graph-nav","‹");prev.type="button";prev.setAttribute("aria-label","Předchozí měsíc");
   const value=make("strong","",);const next=make("button","members-graph-nav","›");next.type="button";next.setAttribute("aria-label","Následující měsíc");
   periodNode.append(prev,value,next);head.append(title,periodNode);
   const chart=make("div",""),note=make("p","members-graph-note",noteText(context.eans,"denní součty"));
   card.append(head,chart,note);container.replaceChildren(card);let request=0;
-  async function load(){const current=++request;value.textContent=context.dataApi.monthNames[month-1]+" "+year;chart.replaceChildren(make("div","members-graph-empty","Načítám hodinová data EDC…"));try{
+  async function load(){const current=++request;chart.replaceChildren(make("div","members-graph-empty","Načítám hodinová data EDC…"));try{
+   if(!month){const yearData=await context.dataApi.loadYear(context.eans,year);if(current!==request)return;const available=yearData.filter(m=>m&&m.available&&Object.keys(m.eanValues||{}).some(ean=>(context.eans||[]).some(e=>e.ean===ean)));month=available.length?available[available.length-1].month:date.getMonth()+1;}
+   value.textContent=context.dataApi.monthNames[month-1]+" "+year;
    const data=await context.dataApi.loadMonth(context.eans,year,month);if(current!==request)return;const days=data?data.days:[],count=new Date(year,month,0).getDate();draw(chart,Array.from({length:count},(_,i)=>days.find(d=>d.day===i+1)||null),Array.from({length:count},(_,i)=>String(i+1)),"Pro tento měsíc zatím nejsou dostupná hodinová data EDC.",context.eans);
   }catch(e){if(current===request)chart.replaceChildren(make("div","members-error","Data grafu se nepodařilo načíst: "+String(e.message||e)));}}
   function move(delta){const d=new Date(year,month-1+delta,1);year=d.getFullYear();month=d.getMonth()+1;load();}prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));
