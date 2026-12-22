@@ -901,6 +901,14 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
     }
    }
   }
+  const memberTab=make("button","members-record-tab","");
+  memberTab.type="button";memberTab.dataset.tabId="member";memberTab.dataset.kind="member";
+  memberTab.append(memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length,member.active!==false),make("span","members-record-tab-label","Člen"));
+  memberTab.setAttribute("role","tab");
+  memberTab.setAttribute("aria-selected","false");
+  memberTab.tabIndex=-1;
+  memberTab.addEventListener("click",()=>activate("member"));
+  tabs.append(memberTab);
   memberEans.forEach(ean=>{
    const site=byId(data.sites,ean.energySiteId);
    const label=eanDisplayName(ean,site);
