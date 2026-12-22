@@ -55,6 +55,15 @@
       "relation": "spolumajitel",
       "percent": 5,
       "updatedAt": "2026-12-22T15:53:58.744Z"
+    },
+    {
+      "id": "pref-mxyvxs35-clxfr6",
+      "createdAt": "2026-12-22T15:55:23.887Z",
+      "consumerEanId": "ean-859182400400721692",
+      "sourceEanId": "ean-859182400407773137",
+      "relation": "Kubčovi",
+      "percent": 5,
+      "updatedAt": "2026-12-22T15:55:23.887Z"
     }
   ]
 }
