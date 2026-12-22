@@ -1056,7 +1056,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    body.append(loading);
    const path=which==="year"?"assets/js/clenove-graf-rok.js":"assets/js/clenove-graf-obdobi.js";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
-   loadMemberGraphModule(path,globalName).then(module=>module.render(body,{member, eans:memberEans})).catch(error=>{
+   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
    });
   }
@@ -1068,7 +1068,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   currentMemberId=memberId;
   const member=byId(data.members,memberId);
   if(!member){detail.replaceChildren(make("div","members-error","Člen nebyl nalezen v načtené evidenci (ID: "+String(memberId||"—")+")."));return;}
-  const memberEans=data.eans.filter(e=>e.memberId===member.id);
+  const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id))||e.ownerMemberId===member.id);
   detail.replaceChildren();
   detailTitle.textContent=memberDisplayName(member)||member.name||"Člen";
   const tabs=make("div","members-record-tabs");
