@@ -811,6 +811,92 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    {id:"history",label:"Historie"},
    {id:"links",label:"Návaznosti"}
   ];
+  async function renderEanEdc(){
+   const base="https://enerkomjbc.github.io/EnerkomJBC/";
+   content.replaceChildren(make("p","members-detail-kind","Načítám seznam sestav EDC…"));
+   try{
+    if(!edcFilesPromise){
+     edcFilesPromise=fetch(base+"DATA_WEB/manifest.json?v="+Date.now(),{cache:"no-store"}).then(response=>{
+      if(!response.ok)throw new Error("Manifest InfoUPLOAD se nepodařilo načíst (HTTP "+response.status+").");
+      return response.json();
+     }).then(manifest=>{
+      if(!Array.isArray(manifest.files))throw new Error("Manifest neobsahuje seznam souborů.");
+      const files=manifest.files.filter(file=>file&&file.type==="edc_sestava"&&file.group==="EnerkomJBC_01"&&file.status==="current"&&/^\\d{4}-\\d{2}$/.test(String(file.period||"")));
+      const byMonth=new Map();
+      files.forEach(file=>{
+       const previous=byMonth.get(file.period);
+       const stamp=String(file.last_confirmed_at||file.uploaded_at||"");
+       const oldStamp=String(previous?.last_confirmed_at||previous?.uploaded_at||"");
+       if(!previous||stamp>oldStamp)byMonth.set(file.period,file);
+      });
+      const months=[...byMonth.keys()].sort().reverse().slice(0,6);
+      if(!months.length)throw new Error("V InfoUPLOAD nebyla nalezena žádná aktuální měsíční sestava EDC.");
+      return {byMonth,months};
+     });
+    }
+    const archive=await edcFilesPromise;
+    if(!content.isConnected)return;
+    const controls=make("div","members-fields");
+    const monthField=make("div","members-field");
+    monthField.append(make("span","members-field-label","Období EDC"));
+    const picker=document.createElement("select");
+    picker.className="members-edc-period";
+    archive.months.forEach(month=>{
+     const option=document.createElement("option");option.value=month;option.textContent=month.slice(5,7)+"/"+month.slice(0,4);picker.append(option);
+    });
+    monthField.append(picker);controls.append(monthField);
+    const results=make("div","members-edc-results");
+    content.replaceChildren(controls,results);
+    const renderMonth=async month=>{
+     results.replaceChildren(make("p","members-detail-kind","Načítám sestavu EDC za "+month+"…"));
+     try{
+      let rows=edcCsvCache.get(month);
+      if(!rows){
+       const file=archive.byMonth.get(month);
+       const response=await fetch(base+file.path+"?v="+Date.now(),{cache:"no-store"});
+       if(!response.ok)throw new Error("CSV EDC se nepodařilo načíst (HTTP "+response.status+").");
+       rows=parseSemicolonCsv(await response.text());
+       edcCsvCache.set(month,rows);
+      }
+      const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
+      const index=name=>headers.indexOf(name);
+      const consumer=index("eano"),from=index("datumod"),to=index("datumdo");
+      const sourceIndexes=headers.map((name,i)=>/^eand\\d+$/.test(name)?i:-1).filter(i=>i>=0);
+      const keyIndexes=headers.map((name,i)=>/^alokacniklic\\d+$/.test(name)?i:-1).filter(i=>i>=0);
+      const matched=[];
+      rows.slice(1).forEach(row=>{
+       if(isProduction){
+        sourceIndexes.forEach((sourceIndex,i)=>{
+         if(String(row[sourceIndex]||"").trim()===String(ean.ean))matched.push({consumer:row[consumer]||"",source:row[sourceIndex]||"",key:row[keyIndexes[i]]||"",from:from>=0?row[from]:"",to:to>=0?row[to]:""});
+        });
+       }else if(consumer>=0&&String(row[consumer]||"").trim()===String(ean.ean)){
+        sourceIndexes.forEach((sourceIndex,i)=>{
+         if(String(row[sourceIndex]||"").trim())matched.push({consumer:row[consumer]||"",source:row[sourceIndex]||"",key:row[keyIndexes[i]]||"",from:from>=0?row[from]:"",to:to>=0?row[to]:""});
+        });
+       }
+      });
+      results.replaceChildren();
+      results.append(make("p","members-detail-kind","Sestava EDC · "+month+" · "+matched.length+" "+(isProduction?"odběrných vazeb":"výrobních vazeb")));
+      if(!matched.length){results.append(make("p","members-detail-kind","Tento EAN v dané měsíční sestavě EDC nebyl nalezen."));return;}
+      const table=document.createElement("table");table.className="members-edc-table";
+      const head=document.createElement("thead"),headRow=document.createElement("tr");
+      ["EANo","EANd","Alokační klíč","Platnost od","Platnost do"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headRow.append(th);});
+      head.append(headRow);table.append(head);
+      const body=document.createElement("tbody");
+      matched.forEach(item=>{
+       const tr=document.createElement("tr");
+       [item.consumer,item.source,item.key,item.from,item.to].forEach(value=>{const td=document.createElement("td");td.textContent=String(value||"—");tr.append(td);});
+       body.append(tr);
+      });
+      table.append(body);results.append(table);
+     }catch(error){results.replaceChildren(make("p","members-error",error?.message||"Data EDC se nepodařilo načíst."));}
+    };
+    picker.addEventListener("change",()=>renderMonth(picker.value));
+    await renderMonth(archive.months[0]);
+   }catch(error){
+    if(content.isConnected)content.replaceChildren(make("p","members-error",error?.message||"Data EDC se nepodařilo načíst."));
+   }
+  }
   function activate(tabId){
    const active=definitions.find(item=>item.id===tabId)||definitions[0];
    tabs.querySelectorAll("button").forEach(button=>{
