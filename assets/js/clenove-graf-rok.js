@@ -10,26 +10,24 @@
  function draw(container,items,xLabels,emptyText){
   const plot=make("div","members-graph-plot");
   if(!items||!items.some(Boolean)){plot.append(make("div","members-graph-empty",emptyText||"Pro toto období zatím nejsou v hodinových datech EDC dostupné hodnoty."));container.replaceChildren(plot);return;}
-  const width=1000,height=270,left=62,right=18,top=16,bottom=34,innerW=width-left-right,innerH=height-top-bottom;
-  const values=series.flatMap(s=>items.filter(Boolean).map(d=>Number(d[s.key])||0));
-  const max=Math.max(0.01,...values)*1.12;
-  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("role","img");svg.setAttribute("aria-label","Graf hodinových hodnot EDC se součty v kWh");
-  function node(tag,attrs,text){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;svg.append(n);return n;}
-  for(let i=0;i<=4;i++){const y=top+innerH*i/4;node("line",{x1:left,y1:y,x2:width-right,y2:y,stroke:"#e5ece5","stroke-width":1});node("text",{x:left-10,y:y+4,"text-anchor":"end",fill:"#718071","font-size":13},(max*(1-i/4)).toLocaleString("cs-CZ",{maximumFractionDigits:2}));}
-  const n=items.length;
-  series.forEach(s=>{
-   let points=[];
-   items.forEach((d,i)=>{if(!d)return;const x=left+(n<=1?innerW/2:i*innerW/(n-1));const y=top+innerH-(Math.max(0,Number(d[s.key])||0)/max)*innerH;points.push(x.toFixed(1)+","+y.toFixed(1));});
-   if(points.length)node("polyline",{points:points.join(" "),fill:"none",stroke:s.color,"stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
-   items.forEach((d,i)=>{if(!d)return;const x=left+(n<=1?innerW/2:i*innerW/(n-1));const y=top+innerH-(Math.max(0,Number(d[s.key])||0)/max)*innerH;node("circle",{cx:x,cy:y,r:3.5,fill:s.color,stroke:"#fff","stroke-width":1.5});});
-  });
-  const step=Math.max(1,Math.ceil(xLabels.length/12));
-  xLabels.forEach((label,i)=>{if(i%step!==0&&i!==xLabels.length-1)return;const x=left+(n<=1?innerW/2:i*innerW/(n-1));node("text",{x,y:height-9,"text-anchor":"middle",fill:"#718071","font-size":12},label);});
-  plot.append(svg);
-  const legend=make("div","members-graph-legend");
-  series.forEach(s=>{const item=make("span","members-graph-legend-item");const swatch=make("i","");swatch.style.background=s.color;item.append(swatch,document.createTextNode(s.label));legend.append(item);});
-  container.replaceChildren(plot,legend);
+  const width=1000,height=270,left=62,right=18,top=16,bottom=34,innerW=width-left-right,innerH=height-top-bottom,n=items.length;
+  const visible=new Set(series.map(s=>s.key));
+  function paint(){
+   const active=series.filter(s=>visible.has(s.key));
+   const values=active.flatMap(s=>items.filter(Boolean).map(d=>Number(d[s.key])||0));
+   const max=Math.max(0.01,...values)*1.12;
+   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("role","img");svg.setAttribute("aria-label","Graf hodinových hodnot EDC se součty v kWh");
+   function node(tag,attrs,text){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,String(v)));if(text!==undefined)el.textContent=text;svg.append(el);return el;}
+   for(let i=0;i<=4;i++){const y=top+innerH*i/4;node("line",{x1:left,y1:y,x2:width-right,y2:y,stroke:"#e5ece5","stroke-width":1});node("text",{x:left-10,y:y+4,"text-anchor":"end",fill:"#718071","font-size":13},(max*(1-i/4)).toLocaleString("cs-CZ",{maximumFractionDigits:2}));}
+   active.forEach(s=>{const points=[];items.forEach((d,i)=>{if(!d)return;const x=left+(n<=1?innerW/2:i*innerW/(n-1)),y=top+innerH-(Math.max(0,Number(d[s.key])||0)/max)*innerH;points.push(x.toFixed(1)+","+y.toFixed(1));});if(points.length)node("polyline",{points:points.join(" "),fill:"none",stroke:s.color,"stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});items.forEach((d,i)=>{if(!d)return;const x=left+(n<=1?innerW/2:i*innerW/(n-1)),y=top+innerH-(Math.max(0,Number(d[s.key])||0)/max)*innerH;node("circle",{cx:x,cy:y,r:3.5,fill:s.color,stroke:"#fff","stroke-width":1.5});});});
+   const step=Math.max(1,Math.ceil(xLabels.length/12));xLabels.forEach((label,i)=>{if(i%step!==0&&i!==xLabels.length-1)return;const x=left+(n<=1?innerW/2:i*innerW/(n-1));node("text",{x,y:height-9,"text-anchor":"middle",fill:"#718071","font-size":12},label);});
+   plot.replaceChildren(svg);
+   const legend=make("div","members-graph-legend");
+   series.forEach(s=>{const item=make("button","members-graph-legend-item"),swatch=make("i","");item.type="button";item.setAttribute("aria-pressed",visible.has(s.key)?"true":"false");item.title=(visible.has(s.key)?"Skrýt řadu: ":"Zobrazit řadu: ")+s.label;swatch.style.background=s.color;if(!visible.has(s.key)){swatch.style.opacity=".25";item.style.opacity=".55";item.style.textDecoration="line-through";}item.append(swatch,document.createTextNode(s.label));item.addEventListener("click",()=>{if(visible.has(s.key))visible.delete(s.key);else visible.add(s.key);paint();});legend.append(item);});
+   container.replaceChildren(plot,legend);
+  }
+  paint();
  }
  function noteText(eans,kind){return (eans||[]).length+" související EANy · "+kind+" · hodnoty v kWh";}
 
