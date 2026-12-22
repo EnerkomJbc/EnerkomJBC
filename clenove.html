@@ -87,7 +87,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-preference-note-save{margin-top:8px}
 .members-preference-status{margin:8px 0 0;color:#64748b;font-size:16px;line-height:1.45}.members-preference-status.is-saving{display:flex;align-items:center;gap:9px;color:#315d37;font-weight:600}.members-preference-spinner{width:17px;height:17px;flex:0 0 17px;border:2px solid #cbdccf;border-top-color:#2f7b3b;border-radius:50%;animation:membersPreferenceSpin .75s linear infinite}@keyframes membersPreferenceSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.members-preference-spinner{animation-duration:2s}}
 .members-preference-total{margin:8px 0 0;color:#334155;font-size:16px;font-weight:650}
-.members-preference-summary{width:90vw;max-width:90vw;max-height:90vh;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.members-preference-summary{width:90%;max-width:none;max-height:90vh;box-sizing:border-box;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
 .members-preference-summary h2{margin:0 0 6px;color:#294d2c}.members-preference-summary table{width:100%;border-collapse:collapse;font-size:16px}.members-preference-summary th,.members-preference-summary td{padding:8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}.members-preference-summary th{background:#f7faf7;color:#64748b}
 @media(max-width:720px){.members-preference-row,.members-preference-form{grid-template-columns:1fr 1fr}.members-preference-actions{grid-column:1/-1}.members-preference-summary{padding:14px}}
 
@@ -815,9 +815,12 @@ body.members-analysis-open{overflow:hidden}
   const overlay=make("div","members-modal-overlay");
   overlay.style.cssText="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48)";
   const box=make("div","members-preference-summary");
+  const setSummaryWidth=()=>{const mainTable=document.querySelector(".members-page");const mainWidth=mainTable?.getBoundingClientRect().width||window.innerWidth;box.style.width=Math.max(0,Math.min(mainWidth*.9,window.innerWidth-32))+"px";};
+  setSummaryWidth();
+  window.addEventListener("resize",setSummaryWidth);
   const heading=make("div","");
   const title=make("h2","","Soupiska zvýhodnění");
-  const close=make("button","members-heading-action","Zavřít");close.type="button";close.addEventListener("click",()=>overlay.remove());
+  const close=make("button","members-heading-action","Zavřít");close.type="button";close.addEventListener("click",()=>{window.removeEventListener("resize",setSummaryWidth);overlay.remove();});
   heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
   heading.append(title,close);box.append(heading);
   box.append(make("p","members-preference-status","Přehled pravidel mezi výrobními zdroji a odběrnými místy, která slouží jako vstup pro Aproximaci II."));
