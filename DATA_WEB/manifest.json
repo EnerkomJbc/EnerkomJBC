@@ -108,28 +108,6 @@
       "uploaded_at": "2026-12-08T13:54:34.255Z"
     },
     {
-      "name": "Export-dat-2026-12-19-06-05-report-19_12_2026_18_05.csv",
-      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-19-06-05-report-19_12_2026_18_05.csv",
-      "source": "EDC",
-      "type": "edc_vyroba",
-      "group": "EnerkomJBC_01",
-      "period": "2026-12",
-      "status": "current",
-      "last_confirmed_at": "2026-12-19T17:26:05.296Z",
-      "uploaded_at": "2026-12-19T17:26:05.296Z"
-    },
-    {
-      "name": "Export-dat-2026-12-19-06-06-report-19_12_2026_18_06.csv",
-      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-19-06-06-report-19_12_2026_18_06.csv",
-      "source": "EDC",
-      "type": "edc_sdileni",
-      "group": "EnerkomJBC_01",
-      "period": "2026-12",
-      "status": "current",
-      "last_confirmed_at": "2026-12-19T17:26:03.134Z",
-      "uploaded_at": "2026-12-19T17:26:03.134Z"
-    },
-    {
       "name": "Export-dat-2026-12-22-01-03-report-22_12_2026_13_03.csv",
       "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-03-report-22_12_2026_13_03.csv",
       "source": "EDC",
@@ -249,6 +227,28 @@
       "status": "current",
       "last_confirmed_at": "2026-12-22T12:22:13.724Z",
       "uploaded_at": "2026-12-22T12:22:13.724Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-29-report-22_12_2026_13_29.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-29-report-22_12_2026_13_29.csv",
+      "source": "EDC",
+      "type": "edc_vyroba",
+      "group": "EnerkomJBC_01",
+      "period": "2026-12",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:30:43.074Z",
+      "uploaded_at": "2026-12-22T12:30:43.074Z"
+    },
+    {
+      "name": "Export-dat-2026-12-22-01-29-report-22_12_2026_13_293.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-29-report-22_12_2026_13_293.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2026-12",
+      "status": "current",
+      "last_confirmed_at": "2026-12-22T12:30:40.673Z",
+      "uploaded_at": "2026-12-22T12:30:40.673Z"
     },
     {
       "name": "Export-odberovych-EAN-2026-12-12.csv",
@@ -478,8 +478,8 @@
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-22T12:27:26.329Z",
-      "uploaded_at": "2026-12-22T12:27:26.329Z"
+      "last_confirmed_at": "2026-12-22T12:30:45.024Z",
+      "uploaded_at": "2026-12-22T12:30:45.024Z"
     },
     {
       "name": "prehled_sdileni_skupiny_sk-Janov_za_obdobi_01-01-2026_31-01-2026.csv",
@@ -674,6 +674,8 @@
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-14-02-21-report-14_12_2026_14_21.csv",
     "DATA_WEB/2026/data_edc/Export-dat-2026-12-14-02-20-report-14_12_2026_14_20.csv",
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_17-12-2026.csv",
-    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_19-12-2026.csv"
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_19-12-2026.csv",
+    "DATA_WEB/2026/data_edc/Export-dat-2026-12-19-06-06-report-19_12_2026_18_06.csv",
+    "DATA_WEB/2026/data_edc/Export-dat-2026-12-19-06-05-report-19_12_2026_18_05.csv"
   ]
 }
