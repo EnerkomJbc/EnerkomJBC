@@ -58,7 +58,7 @@ function createModal(ctx){
  let style="line",aggregation="sum",data=[],spotData=new Map(),request=0,maximized=false;const focus=document.activeElement;
  function closeModal(){overlay.remove();document.body.classList.remove("members-analysis-open");document.removeEventListener("keydown",keyHandler);if(focus&&focus.focus)focus.focus();}
  function keyHandler(ev){if(ev.key==="Escape")closeModal();}
- function setMax(){maximized=!maximized;dialog.classList.toggle("is-maximized",maximized);max.textContent=maximized?"❐":"⛶";}
+ function setMax(){maximized=!maximized;dialog.classList.toggle("is-maximized",maximized);overlay.classList.toggle("is-maximized",maximized);max.textContent=maximized?"❐":"⛶";}
  close.addEventListener("click",closeModal);max.addEventListener("click",setMax);overlay.addEventListener("mousedown",ev=>{if(ev.target===overlay)closeModal();});document.addEventListener("keydown",keyHandler);document.body.classList.add("members-analysis-open");
  function selectedEans(){return eans.filter(e=>checks.get(e.ean)&&checks.get(e.ean).checked);}
  function selectedMetrics(){return [...metrics.querySelectorAll("input:checked")].map(x=>x.value);}
@@ -68,7 +68,8 @@ function createModal(ctx){
   const selected=selectedEans(),series=[];
   if(!selected.length){plot.replaceChildren(make("div","members-analysis-empty","Vyberte alespoň jeden EAN v části Datové vstupy."));stats.replaceChildren();return;}
   if(aggregation==="sum"){selectedMetrics().forEach(k=>{const m=METRICS.find(x=>x.key===k);if(m)series.push({label:m.label,color:m.color,values:data.map(p=>selected.reduce((s,e)=>s+(Number(p.eanValues&&p.eanValues[e.ean]&&p.eanValues[e.ean][k])||0),0))});});}
-  else selected.forEach(e=>series.push({label:eanName(e),color:PALETTE[eans.findIndex(x=>x.ean===e.ean)%PALETTE.length],values:data.map(p=>Number(p.eanValues&&p.eanValues[e.ean]&&p.eanValues[e.ean][metricSelect.value])||0)}));
+  else selected.filter(e=>(metricSelect.value==="generation"||metricSelect.value==="sharedOut")?e.direction==="výroba":e.direction==="spotřeba").forEach(e=>series.push({label:eanName(e),color:PALETTE[eans.findIndex(x=>x.ean===e.ean)%PALETTE.length],values:data.map(p=>Number(p.eanValues&&p.eanValues[e.ean]&&p.eanValues[e.ean][metricSelect.value])||0)}));
+  if(!series.length){plot.replaceChildren(make("div","members-analysis-empty","Pro vybraný ukazatel nejsou zvolené žádné odpovídající EANy."));stats.replaceChildren();return;}
   const maxEnergy=Math.max(.01,...series.flatMap(s=>s.values))*1.12,spotOn=spot.checked&&spotData.size>0;
   const spots=data.map(p=>spotData.get(mode.value==="hour"?p.date+"T"+String(p.hour).padStart(2,"0"):p.date)??null),valid=spots.filter(v=>v!==null),minSpot=valid.length?Math.min(0,...valid):0,maxSpot=valid.length?Math.max(1,...valid):1;
   const W=1200,H=440,L=82,R=spotOn?90:28,T=26,B=64,IW=W-L-R,IH=H-T-B,n=data.length,svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");svg.setAttribute("aria-label","Analytický graf výroby, spotřeby a sdílení");
