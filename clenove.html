@@ -89,6 +89,29 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-preference-summary{width:min(980px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
 .members-preference-summary h2{margin:0 0 6px;color:#294d2c}.members-preference-summary table{width:100%;border-collapse:collapse;font-size:13px}.members-preference-summary th,.members-preference-summary td{padding:8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}.members-preference-summary th{background:#f7faf7;color:#64748b}
 @media(max-width:720px){.members-preference-row,.members-preference-form{grid-template-columns:1fr 1fr}.members-preference-actions{grid-column:1/-1}.members-preference-summary{padding:14px}}
+
+.members-record-tabs{overflow-x:auto;scrollbar-width:none;min-width:0}.members-record-tabs::-webkit-scrollbar{display:none}
+.members-record-tabs-scroller,.members-ean-tabs-scroller{display:flex;align-items:stretch;gap:4px;min-width:0;background:#f5f8f5}
+.members-record-tabs-scroller{padding:8px 8px 0;border-bottom:1px solid #b9cbb9}
+.members-record-tabs-scroller .members-record-tabs{flex:1;min-width:0;padding:0;margin:0;border:0;background:transparent}
+.members-record-tabs-scroller .members-record-tab{align-self:flex-end}
+.members-ean-tabs-scroller{padding:8px 8px 0;border:1px solid #cbd8cb;border-bottom:0;border-radius:8px 8px 0 0}
+.members-ean-tabs-scroller .members-ean-subtabs{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 0;margin:0;border:0;background:transparent}
+.members-ean-tabs-scroller .members-ean-subtabs::-webkit-scrollbar{display:none}
+.members-ean-tabs-scroller .members-ean-subtab{flex:0 0 auto;white-space:nowrap}
+.members-record-tabs-scroller .members-record-tabs{border-bottom:0}
+.members-record-tabs-scroller .members-record-tab{margin-bottom:0}
+.members-record-tabs-scroller .members-record-tab[aria-selected="true"]{margin-bottom:-1px}
+.members-record-tabs-scroller .members-record-scroll-arrow,.members-ean-tabs-scroller .members-ean-tabs-scroll-arrow{flex:0 0 28px;width:28px;align-self:center;height:32px;padding:0;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#48694c;font:700 21px/1 Arial,sans-serif;cursor:pointer}
+.members-record-tabs-scroller .members-record-scroll-arrow[hidden],.members-ean-tabs-scroller .members-ean-tabs-scroll-arrow[hidden]{display:none}
+.members-edc-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.members-edc-period{min-width:130px;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit}
+.members-edc-table{width:100%;border-collapse:collapse;font-size:13px}
+.members-edc-table th,.members-edc-table td{padding:9px 8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}
+.members-edc-table th{background:#f5f8f5;color:#526452;font-weight:650}
+.members-edc-empty{padding:10px 0;color:#64748b;font-size:13px}
+@media(max-width:520px){.members-edc-table{display:block;overflow-x:auto;white-space:nowrap}}
+
 </style>
 </head>
 <body>
@@ -793,6 +816,109 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
   overlay.append(box);document.body.append(overlay);
  });
 
+
+ const edcArchiveCache={promise:null,rows:new Map()};
+ function edcSnapshotMonth(file){
+  const name=String(file.name||"").match(/Export-odberovych-EAN-(\\d{4})-(\\d{2})-(\\d{2})/i);
+  if(name)return name[1]+"-"+name[2];
+  return /^\\d{4}-(0[1-9]|1[0-2])$/.test(String(file.period||""))?String(file.period):"";
+ }
+ async function renderEanEdc(ean,isProduction,content){
+  const base="https://enerkomjbc.github.io/EnerkomJBC/";
+  const selectedTab=()=>content.isConnected&&content.closest(".members-ean-subpanel")?.previousElementSibling?.querySelector('[aria-selected="true"]')?.dataset.tabId==="edc";
+  content.replaceChildren(make("p","members-detail-kind","Načítám seznam sestav EDC…"));
+  try{
+   if(!edcArchiveCache.promise){
+    edcArchiveCache.promise=fetch(base+"DATA_WEB/manifest.json?v="+Date.now(),{cache:"no-store"}).then(response=>{
+     if(!response.ok)throw new Error("Manifest InfoUPLOAD se nepodařilo načíst (HTTP "+response.status+").");
+     return response.json();
+    }).then(manifest=>{
+     if(!Array.isArray(manifest.files))throw new Error("Manifest neobsahuje seznam souborů.");
+     const byMonth=new Map();
+     manifest.files.filter(file=>file&&file.type==="edc_sestava"&&file.group==="EnerkomJBC_01"&&file.status==="current").forEach(file=>{
+      const month=edcSnapshotMonth(file);if(!month)return;
+      const previous=byMonth.get(month),stamp=String(file.last_confirmed_at||file.uploaded_at||file.confirmed_at||"");
+      const oldStamp=String(previous?.last_confirmed_at||previous?.uploaded_at||previous?.confirmed_at||"");
+      if(!previous||stamp>oldStamp)byMonth.set(month,file);
+     });
+     const months=[...byMonth.keys()].sort().reverse().slice(0,6);
+     if(!months.length)throw new Error("V InfoUPLOAD nebyla nalezena žádná aktuální sestava EDC.");
+     return {byMonth,months};
+    }).catch(error=>{edcArchiveCache.promise=null;throw error;});
+   }
+   const archive=await edcArchiveCache.promise;
+   if(!selectedTab())return;
+   const controls=make("div","members-edc-controls");
+   const label=make("label","members-field-label","Historie sestav EDC");
+   const picker=document.createElement("select");picker.className="members-edc-period";
+   archive.months.forEach(month=>{const option=document.createElement("option");option.value=month;option.textContent=month.slice(5,7)+"/"+month.slice(0,4);picker.append(option);});
+   controls.append(label,picker);
+   const results=make("div","members-edc-results");
+   content.replaceChildren(controls,results);
+   const renderMonth=async month=>{
+    if(!selectedTab())return;
+    results.replaceChildren(make("p","members-detail-kind","Načítám sestavu EDC za "+month+"…"));
+    try{
+     let rows=edcArchiveCache.rows.get(month);
+     if(!rows){
+      const file=archive.byMonth.get(month);
+      if(!file?.path)throw new Error("U sestavy EDC chybí cesta k souboru.");
+      const response=await fetch(base+file.path+"?v="+Date.now(),{cache:"no-store"});
+      if(!response.ok)throw new Error("CSV EDC se nepodařilo načíst (HTTP "+response.status+").");
+      rows=parseSemicolonCsv(await response.text());edcArchiveCache.rows.set(month,rows);
+     }
+     if(!rows.length)throw new Error("Sestava EDC je prázdná.");
+     const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
+     const col=name=>headers.indexOf(name);
+     const consumer=col("eano"),from=col("datumod"),to=col("datumdo");
+     const sourceIndexes=headers.map((name,index)=>/^eand\\d+$/.test(name)?index:-1).filter(index=>index>=0);
+     const matched=[];
+     rows.slice(1).forEach(row=>{
+      if(isProduction){
+       sourceIndexes.forEach((sourceIndex,index)=>{
+        if(String(row[sourceIndex]||"").trim()===String(ean.ean))matched.push({consumer:consumer>=0?row[consumer]:"",source:row[sourceIndex],key:row[col("alokacniklic"+(index+1))]||"",from:from>=0?row[from]:"",to:to>=0?row[to]:""});
+       });
+      }else if(consumer>=0&&String(row[consumer]||"").trim()===String(ean.ean)){
+       sourceIndexes.forEach((sourceIndex,index)=>{
+        if(String(row[sourceIndex]||"").trim())matched.push({consumer:row[consumer],source:row[sourceIndex],key:row[col("alokacniklic"+(index+1))]||"",from:from>=0?row[from]:"",to:to>=0?row[to]:""});
+       });
+      }
+     });
+     if(!selectedTab())return;
+     results.replaceChildren(make("p","members-detail-kind","Sestava EDC · "+month+" · "+matched.length+" "+(isProduction?"odběrných vazeb":"výrobních vazeb")));
+     if(!matched.length){results.append(make("p","members-edc-empty","Tento EAN nebyl v této sestavě EDC nalezen."));return;}
+     const table=document.createElement("table");table.className="members-edc-table";
+     const head=document.createElement("thead"),headRow=document.createElement("tr");
+     ["EANo","EANd","Alokační klíč","Platnost od","Platnost do"].forEach(value=>{const th=document.createElement("th");th.textContent=value;headRow.append(th);});
+     head.append(headRow);table.append(head);
+     const body=document.createElement("tbody");
+     matched.forEach(item=>{const row=document.createElement("tr");[item.consumer,item.source,item.key,item.from,item.to].forEach(value=>{const cell=document.createElement("td");cell.textContent=String(value||"—");row.append(cell);});body.append(row);});
+     table.append(body);results.append(table);
+    }catch(error){results.replaceChildren(make("p","members-error",error?.message||"Data EDC se nepodařilo načíst."));}
+   };
+   picker.addEventListener("change",()=>renderMonth(picker.value));
+   await renderMonth(archive.months[0]);
+  }catch(error){if(selectedTab())content.replaceChildren(make("p","members-error",error?.message||"Data EDC se nepodařilo načíst."));}
+ }
+ function makeTabScroller(tabs,kind){
+  const shell=make("div",kind+"-scroller");
+  const left=make("button",kind+"-scroll-arrow","‹"),right=make("button",kind+"-scroll-arrow","›");
+  [left,right].forEach((button,index)=>{button.type="button";button.setAttribute("aria-label",index?"Posunout ouška doprava":"Posunout ouška doleva");button.hidden=true;});
+  left.addEventListener("click",()=>tabs.scrollBy({left:-Math.max(180,tabs.clientWidth*.7),behavior:"smooth"}));
+  right.addEventListener("click",()=>tabs.scrollBy({left:Math.max(180,tabs.clientWidth*.7),behavior:"smooth"}));
+  shell.append(left,tabs,right);
+  const update=()=>{
+   const overflow=tabs.scrollWidth>tabs.clientWidth+2;
+   left.hidden=!overflow||tabs.scrollLeft<=2;
+   right.hidden=!overflow||tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-2;
+  };
+  tabs.addEventListener("scroll",update,{passive:true});
+  if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(update);observer.observe(tabs);observer.observe(shell);}
+  window.addEventListener("resize",update);
+  requestAnimationFrame(update);
+  return shell;
+ }
+
  function renderEanSubtabs(ean,member,parent,isProduction){
   const site=byId(data.sites,ean.energySiteId);
   const ownerId=ownerMemberIdFor(ean)||member.id;
@@ -806,6 +932,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    {id:"owner",label:"Majitel EAN"},
    {id:"attributes",label:"Evidované údaje"},
    {id:"history",label:"Historie"},
+   {id:"edc",label:"EDC"},
    {id:"links",label:"Návaznosti"}
   ];
   function activate(tabId){
@@ -857,7 +984,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    button.addEventListener("click",()=>activate(item.id));
    tabs.append(button);
   });
-  parent.append(tabs,content);
+  parent.append(makeTabScroller(tabs,"members-ean-tabs"),content);
   activate("basic");
  }
  function renderMemberWorkspace(memberId,activeEanId){
@@ -936,7 +1063,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    button.addEventListener("click",()=>activate(ean.id));
    tabs.append(button);
   });
-  detail.append(tabs,panel);
+  detail.append(makeTabScroller(tabs,"members-record-tabs"),panel);
   const selected=activeEanId&&memberEans.some(e=>e.id===activeEanId)?activeEanId:"member";
   activate(selected);
   tree.querySelectorAll(".members-tree-select").forEach(button=>{
