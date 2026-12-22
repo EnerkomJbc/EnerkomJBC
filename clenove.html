@@ -1327,20 +1327,30 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    tree.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
   });
  }
+ // Základní evidence se načte nezávisle na pomocných souborech.
+ // Pomalá oprávnění nebo zvýhodnění tak nemohou blokovat celý strom členů.
  Promise.all([
-  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("clenove.json");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("energeticka-mista.json");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("eany.json");return r.json();}),
-  fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json");return r.json();}),
-  fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("zvyhodneni.json");return r.json();})
- ]).then(([members,sites,eans,loadedPermissions,loadedPreferences])=>{
-  if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
-  if(!loadedPreferences||!Array.isArray(loadedPreferences.preferences)||!loadedPreferences.notes)throw Error("zvyhodneni.json má neočekávanou strukturu.");
-  permissions=loadedPermissions;preferenceData=loadedPreferences;
-  data={members,sites,eans};renderTree();applyGlobalTreeLevel(0);
+  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("clenove.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("energeticka-mista.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-21-data1").then(r=>{if(!r.ok)throw Error("eany.json (HTTP "+r.status+")");return r.json();})
+ ]).then(([members,sites,eans])=>{
+  if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
+  data={members,sites,eans};
+  renderTree();
+  applyGlobalTreeLevel(0);
+  Promise.all([
+   fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json (HTTP "+r.status+")");return r.json();}),
+   fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
+  ]).then(([loadedPermissions,loadedPreferences])=>{
+   if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
+   if(!loadedPreferences||!Array.isArray(loadedPreferences.preferences)||!loadedPreferences.notes)throw Error("zvyhodneni.json má neočekávanou strukturu.");
+   permissions=loadedPermissions;
+   preferenceData=loadedPreferences;
+   if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
+  }).catch(error=>console.error("Kartotéka – pomocné soubory oprávnění/zvýhodnění:",error));
  }).catch(error=>{
   count.textContent="Chyba načtení";
-  tree.replaceChildren(make("div","members-error","Data kartotéky se nepodařilo načíst. Zkontroluj nasazení GitHub Pages."));
+  tree.replaceChildren(make("div","members-error","Základní data kartotéky se nepodařilo načíst: "+String(error&&error.message||error)));
   console.error("Kartotéka:",error);
  });
 })();
