@@ -73,6 +73,15 @@
       "relation": "jiťule",
       "percent": 5,
       "updatedAt": "2026-12-22T16:10:31.680Z"
+    },
+    {
+      "id": "pref-mxywi55r-526rqo",
+      "createdAt": "2026-12-22T16:11:14.184Z",
+      "consumerEanId": "ean-859182400401749442",
+      "sourceEanId": "ean-859182400409509710",
+      "relation": "sestra",
+      "percent": 5,
+      "updatedAt": "2026-12-22T16:11:14.184Z"
     }
   ]
 }
