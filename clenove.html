@@ -113,7 +113,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-edc-empty{padding:10px 0;color:#64748b;font-size:16px}
 @media(max-width:520px){.members-edc-table{display:block;overflow-x:auto;white-space:nowrap}}
 
-.members-edc-logo{width:auto;height:20px;flex:0 0 auto;max-width:70px;display:block;object-fit:contain}
+.members-ean-subtab-edc{padding-top:2px!important;padding-bottom:2px!important}.members-edc-logo{width:auto;height:30px;flex:0 0 auto;max-width:none;display:block;object-fit:contain}
 </style>
 </head>
 <body>
@@ -994,7 +994,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
    const button=make("button","members-ean-subtab","");
    button.type="button";button.dataset.tabId=item.id;button.setAttribute("role","tab");
    if(item.id==="owner"&&owner)button.append(ownerPersonIcon(ownerSameLocation(ownerId,member,owner,site)));
-   if(item.id==="edc"){const logo=document.createElement("img");logo.className="members-edc-logo";logo.src="assets/logo-edc.svg";logo.alt="EDC";button.append(logo);}
+   if(item.id==="edc"){button.classList.add("members-ean-subtab-edc");const logo=document.createElement("img");logo.className="members-edc-logo";logo.src="assets/logo-edc.svg";logo.alt="EDC";button.append(logo);}
    if(item.id!=="edc")button.append(make("span","",item.label));
    button.setAttribute("aria-selected",item.id==="basic"?"true":"false");
    button.tabIndex=item.id==="basic"?0:-1;
