@@ -156,16 +156,16 @@ function saveEconomicPricing_(archive) {
   });
 }
 function saveEconomicReport_(report) {
-  if (!report || !/^20\\d{2}-(0[1-9]|1[0-2])$/.test(String(report.period||'')) || !Array.isArray(report.relations) || !report.totals) throw new Error('Neplatná struktura měsíčního reportu.');
+  if (!report || !/^20\d{2}-(0[1-9]|1[0-2])$/.test(String(report.period||'')) || !Array.isArray(report.relations) || !report.totals) throw new Error('Neplatná struktura měsíčního reportu.');
   return withLock_(function () {
     var path='DATA_WEB/EKONOMIKA/report-'+report.period+'.json', file=null;
     try { file=githubGet_(path); } catch (e) {}
     if(file) {
       var previous=JSON.parse(file.text);
       if(previous.status==='closed') throw new Error('Uzavřený report nelze přepsat. Pro opravu je nutné vytvořit novou revizi.');
-      githubPut_(path,JSON.stringify(report,null,2)+'\\n',file.sha,'Ekonomika: uložení reportu '+report.period);
+      githubPut_(path,JSON.stringify(report,null,2)+'\n',file.sha,'Ekonomika: uložení reportu '+report.period);
     } else {
-      var content=JSON.stringify(report,null,2)+'\\n';
+      var content=JSON.stringify(report,null,2)+'\n';
       githubRequest_('put',path,{message:'Ekonomika: vytvoření reportu '+report.period,content:Utilities.base64Encode(Utilities.newBlob(content,'application/json').getBytes()),branch:CFG.branch});
     }
     return {path:path,status:report.status,savedAt:new Date().toISOString()};
