@@ -641,10 +641,11 @@ body.members-analysis-open{overflow:hidden}
   return eanDisplayName(ean,site)+" · "+(ean.direction==="výroba"?"EANd ":"EANo ")+String(ean.ean||"").slice(-6);
  };
  function setPreferenceSavingStatus(node,message){if(!node)return;node.classList.add("is-saving");node.replaceChildren();const spinner=make("span","members-preference-spinner");spinner.setAttribute("aria-hidden","true");node.append(spinner,document.createTextNode(message));node.setAttribute("role","status");node.setAttribute("aria-live","polite");}
- async function sendPreferenceAction(payload,verify,statusNode){
+ async function sendPreferenceAction(payload,verify,statusNode,waitForArchive=true){
   if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-KARTOTEKA.");
   setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
+  if(!waitForArchive)return {allocationMode:payload.mode};
   let lastReadError="";
   for(let attempt=0;attempt<40;attempt++){
    await new Promise(resolve=>setTimeout(resolve,900));
@@ -876,7 +877,7 @@ body.members-analysis-open{overflow:hidden}
    paintMode();
    modeCaption.textContent=(next==="zero"?"NULOVÉ":"AKTUÁLNÍ")+" · ukládám změnu…";
    try{
-    await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status);
+    await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status,false);
     preferenceData.allocationMode=next;
     paintMode();
     modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";
