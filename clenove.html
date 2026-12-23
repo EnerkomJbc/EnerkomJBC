@@ -652,6 +652,9 @@ body.members-analysis-open{overflow:hidden}
   if(!waitForArchive)return {allocationMode:payload.mode};
   let lastReadError="";
   const deadline=Date.now()+10000;
+  try{
+   await Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Server kartotéky neodpověděl do 9 sekund.")),9000))]);
+  }catch(error){throw new Error(String(error&&error.message||"Server kartotéky nedokončil zápis."));}
   let attempt=0;
   while(Date.now()<deadline){
    try{
