@@ -284,7 +284,7 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 
 /* V86 – plovoucí systémový monitor */
 .ek-system-monitor{position:fixed;z-index:2147483000;top:126px;right:12px;left:auto;width:302px;max-width:calc(100vw - 24px);max-height:calc(100vh - 28px);overflow:auto;border:1px solid #9fbea1;border-radius:9px;background:#fff;color:#26352a;box-shadow:0 8px 28px rgba(20,45,24,.24);font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-.ek-system-monitor[hidden],.ek-sm-launcher[hidden]{display:none!important}
+.ek-system-monitor[hidden],.ek-system-monitor.is-collapsed,.ek-sm-launcher[hidden]{display:none!important}
 .ek-sm-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;background:#edf5ed;border-bottom:1px solid #cbd9cb;cursor:move;touch-action:none;user-select:none}
 .ek-sm-title{display:flex;align-items:center;gap:7px;color:#294d2c;font-weight:750;font-size:12px}
 .ek-sm-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dceedd}
