@@ -762,13 +762,20 @@ body.members-analysis-open{overflow:hidden}
    const options=data.eans.filter(item=>item.direction===(isProduction?"spotřeba":"výroba"));
    formSelect.append(new Option("Vyber EAN…",""));
    options.forEach(option=>{
-    const existing=related.find(item=>isProduction?item.consumerEanId===option.id:item.sourceEanId===option.id);
+    const linked=activePreferenceList().filter(item=>isProduction?item.consumerEanId===option.id:item.sourceEanId===option.id);
+    const total=linked.reduce((sum,item)=>sum+(Number(item.percent)||0),0);
+    const details=linked.map(item=>{
+     const other=byId(data.eans,isProduction?item.sourceEanId:item.consumerEanId);
+     return (other?preferenceEanLabel(other):"EAN nenalezen")+" "+Number(item.percent).toLocaleString("cs-CZ")+" %";
+    });
     const label=preferenceEanLabel(option);
-    const optionNode=new Option(existing?label+" · "+Number(existing.percent).toLocaleString("cs-CZ")+" %":label,option.id);
-    if(existing){
+    const summary=linked.length?(isProduction?" · přijímá ":" · rozdáno ")+total.toLocaleString("cs-CZ")+" % ("+details.join(", ")+")":"";
+    const optionNode=new Option(label+summary,option.id);
+    if(linked.length){
      optionNode.style.color="#21843a";
      optionNode.style.fontWeight="700";
-     optionNode.dataset.preferencePercent=String(existing.percent);
+     optionNode.dataset.preferencePercent=String(total);
+     optionNode.title=(isProduction?"Přijímá zvýhodnění od: ":"Rozděluje zvýhodnění odběrům: ")+details.join(", ")+"; celkem "+total.toLocaleString("cs-CZ")+" %";
     }
     formSelect.append(optionNode);
    });
@@ -866,10 +873,10 @@ body.members-analysis-open{overflow:hidden}
   const heading=make("div","");heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
   const title=make("h2","","Zvýhodnění – archiv období"),close=make("button","members-heading-action","Zavřít");close.type="button";close.onclick=()=>overlay.remove();heading.append(title,close);box.append(heading);
   const archiveIntro=make("p","members-preference-status members-preference-intro","Každý měsíc má vlastní archiv; nové období přebírá předchozí. Historická období jsou pouze pro čtení.");box.append(archiveIntro);
-  const controls=make("div","members-preference-actions");controls.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap";
+  const controls=make("div","members-preference-actions");controls.style.cssText="display:flex;align-items:stretch;gap:12px;flex-wrap:wrap";
   const periodLabel=make("label","members-preference-period-label","Zobrazené období"),periodSelect=make("select","members-preference-period-select");
   preferenceData.periods.slice().sort((a,b)=>b.period.localeCompare(a.period)).forEach(p=>periodSelect.append(new Option(p.period+(p.status==="active"?" · aktuální":" · konečné"),p.period)));
-  periodSelect.value=preferenceData.currentPeriod;periodLabel.append(periodSelect);controls.append(periodLabel);
+  periodSelect.value=preferenceData.currentPeriod;periodLabel.style.cssText="display:flex;align-items:center;gap:8px;flex:0 0 auto;min-height:74px;box-sizing:border-box;padding:12px 15px;border:2px solid #cbd8cb;border-radius:8px;background:#f8faf8";periodSelect.style.cssText="min-width:190px;min-height:42px;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:16px;cursor:pointer";periodLabel.append(periodSelect);controls.append(periodLabel);
   const modeIndicator=make("div","members-preference-mode-state","");
   const modeLight=make("span","members-preference-mode-light","");
   const modeValue=make("strong","","");
@@ -881,13 +888,13 @@ body.members-analysis-open{overflow:hidden}
    modeValue.textContent=known?(zero?"NULOVÉ":"AKTUÁLNÍ"):"NAČÍTÁM STAV";
    modeCaption.textContent=known?(zero?"Je zvolena prázdná sada relací.":"Je zvolena aktivní sada zvýhodnění."):"Skutečný režim zatím není ověřen z archivu.";
    const color=known?(zero?"#c62828":"#2e8b45"):"#64748b",background=known?(zero?"#fff0ef":"#edf8ef"):"#f1f5f9",foreground=known?(zero?"#a12622":"#176b43"):"#475569";
-   modeIndicator.style.cssText="display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:260px;padding:12px 15px;border:2px solid "+color+";border-radius:8px;background:"+background+";color:"+foreground+";font-size:16px;line-height:1.35";
+   modeIndicator.style.cssText="display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:260px;min-height:74px;box-sizing:border-box;padding:12px 15px;border:2px solid "+color+";border-radius:8px;background:"+background+";color:"+foreground+";font-size:16px;line-height:1.35";
    modeLight.style.cssText="display:inline-block;width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:"+color+";box-shadow:0 0 0 4px "+(known?(zero?"#f7d8d6":"#d4ebd8"):"#e2e8f0");
    modeValue.style.cssText="font-size:18px;font-weight:800;letter-spacing:.03em";
    modeCaption.style.cssText="font-weight:600";
   };
   paintMode();
-  const modeButton=make("button","",preferenceData.allocationMode==="zero"?"Přepnout na aktuální":"Přepnout na nulové");modeButton.type="button";modeButton.disabled=!canEditPreferences();modeButton.title=canEditPreferences()?"Přepnout variantu pro Alokaci":"Přepínat může pouze ADMIN nebo ADMIN-kartotéka";
+  const modeButton=make("button","",preferenceData.allocationMode==="zero"?"Přepnout na aktuální":"Přepnout na nulové");modeButton.type="button";modeButton.disabled=!canEditPreferences();modeButton.title=canEditPreferences()?"Přepnout variantu pro Alokaci":"Přepínat může pouze ADMIN nebo ADMIN-kartotéka";modeButton.style.cssText="min-height:74px;box-sizing:border-box;align-self:stretch;padding:12px 16px;white-space:normal";
   controls.append(modeIndicator,modeButton);box.append(controls);
   const sizeLine=make("div","members-preference-status","");
   const paintSize=()=>{const bytes=preferenceArchiveSize(),warn=bytes>=200*1024,critical=bytes>=500*1024,color=critical?"#c62828":warn?"#d58a00":"#2e8b45",label=critical?"ČERVENÁ – optimalizovat":warn?"ORANŽOVÁ – sledovat růst":"ZELENÁ – v pořádku";const light=make("span","");light.style.cssText="display:inline-block;width:13px;height:13px;flex:0 0 13px;border-radius:50%;background:"+color+";box-shadow:0 0 0 3px "+(critical?"#f8d8d6":warn?"#f8e8c9":"#d8eddd");sizeLine.style.cssText="display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:8px 10px;border-radius:6px;background:"+(critical?"#fde8e7":warn?"#fff4dd":"#e7f5ec")+";color:"+(critical?"#a12622":warn?"#875900":"#176b43");sizeLine.replaceChildren(light,document.createTextNode("Velikost zvyhodneni.json: "+(bytes/1024).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" kB · "+label+" (oranžová od 200 kB, červená od 500 kB)."));};
