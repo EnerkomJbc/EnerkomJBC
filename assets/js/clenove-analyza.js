@@ -34,7 +34,18 @@ async function loadSpot(year,months,mode,vat,fee,status){
 function createModal(ctx){
  const member=ctx.member,eans=ctx.eans||[],api=ctx.dataApi,initialMode=ctx.initialMode==="period"?"month":"year",initialYear=ctx.year||new Date().getFullYear();
  const overlay=make("div","members-analysis-overlay"),dialog=make("section","members-analysis-window");dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","Analýza sdílení");
- const header=make("header","members-analysis-header"),heading=make("div","members-analysis-heading");heading.append(make("h2","","Analýza sdílení"),make("p","",(member&&member.name||"Člen")+" · podrobný pohled na hodinová data EDC"));
+ const header=make("header","members-analysis-header"),heading=make("div","members-analysis-heading");
+ const title=make("h2","","Analýza sdílení –");
+ const producers=new Set(eans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId||e.ean)).size;
+ const consumers=new Set(eans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId||e.ean)).size;
+ const memberIcon=make("svg","members-analysis-member-icon");memberIcon.setAttribute("viewBox","0 0 40 30");memberIcon.setAttribute("aria-hidden","true");
+ const people=[];
+ if(consumers>0&&producers>0)people.push({x:11,color:"#ed963b"},{x:29,color:"#269b72"});
+ else{const color=consumers>0?"#ed963b":"#269b72";if(Math.max(consumers,producers)>1)people.push({x:11,color},{x:29,color});else people.push({x:20,color});}
+ if(member&&member.active===false)people.forEach(person=>person.color="#9ca3af");
+ people.forEach(person=>{const head=document.createElementNS(NS,"circle");head.setAttribute("cx",String(person.x));head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill","none");head.setAttribute("stroke",person.color);head.setAttribute("stroke-width","2");const body=document.createElementNS(NS,"path");body.setAttribute("d",person.x===20?"M7 28c.5-8 4.5-12 13-12s12.5 4 13 12Z":(person.x===11?"M1 28c.4-7.5 3.5-11.5 10-11.5S20.6 20.5 21 28Z":"M19 28c.4-7.5 3.5-11.5 10-11.5S39.6 20.5 40 28Z"));body.setAttribute("fill","none");body.setAttribute("stroke",person.color);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");memberIcon.append(head,body);});
+ const memberName=make("strong","members-analysis-member-name",member&& (member.aliasName||member.name)||"Člen");
+ title.append(memberIcon,memberName);heading.append(title);
  const actions=make("div","members-analysis-actions"),max=btn("⛶","members-analysis-icon"),close=btn("×","members-analysis-icon");max.title="Maximalizovat / obnovit velikost";max.setAttribute("aria-label",max.title);close.title="Zavřít";close.setAttribute("aria-label","Zavřít analýzu");actions.append(max,close);header.append(heading,actions);
  const toolbar=make("div","members-analysis-toolbar"),chartArea=make("div","members-analysis-chart-area"),status=make("div","members-analysis-status","Připraveno.");
  const control=(label,node)=>{const w=make("label","members-analysis-control");w.append(make("span","",label),node);return w;};
