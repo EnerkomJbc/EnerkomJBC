@@ -187,6 +187,13 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:900px){.members-analysis-overlay{padding:72px 1vw 8px}.members-analysis-window{width:98vw;height:calc(100vh - 80px);min-width:0;min-height:0}.members-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.members-analysis-options{gap:7px}.members-analysis-plot svg{min-height:230px}}
 @media(max-width:600px){.members-analysis-overlay{padding-top:68px}.members-analysis-window{height:calc(100vh - 76px)}.members-analysis-header{padding:11px}.members-analysis-toolbar{padding:9px;gap:7px}.members-analysis-options{padding:8px}.members-analysis-chart-area{padding:8px}.members-analysis-footer{padding:7px}.members-analysis-heading h2{font-size:17px}.members-analysis-control:first-child select{min-width:0}}
 
+/* Sjednocení výšky záložek bez zmenšení ikony Člen; běžná váha textu ve stromu */
+.members-record-tabs-scroller .members-record-tab{height:45px;min-height:45px;box-sizing:border-box}
+.members-record-tabs-scroller .members-record-tab[aria-selected="true"]{padding-bottom:10px}
+.members-tree-select,
+.members-tree-select[aria-current="true"],
+.members-tree-node-production .members-tree-label,
+.members-tree-node-consumption .members-tree-label{font-weight:400}
 </style>
 </head>
 <body>
