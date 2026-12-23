@@ -654,7 +654,7 @@ function initSystemMonitor(){
    $('[data-sm-heap-detail]').textContent=Number.isFinite(mem.jsHeapSizeLimit)?Math.round(mem.usedJSHeapSize/mem.jsHeapSizeLimit*100)+' % z limitu · zbývá přibližně '+fmtBytes(Math.max(0,mem.jsHeapSizeLimit-mem.usedJSHeapSize)):'Limit paměti není dostupný';
   }else{$('[data-sm-heap]').textContent='Nezjištěno';$('[data-sm-heap-detail]').textContent='Prohlížeč neposkytuje performance.memory';}
   const entries=performance.getEntriesByType('resource');
-  let bytes=0,known=0;const byType={js:0,css:0,data:0};for(const e of entries){const n=e.transferSize||e.encodedBodySize;if(Number.isFinite(n)&&n>0){bytes+=n;known++;const u=String(e.name||'').split('?')[0].toLowerCase();if(/\\.js$/.test(u))byType.js+=n;else if(/\\.css$/.test(u))byType.css+=n;else if(/\\.(csv|json)$/.test(u))byType.data+=n;}}
+  let bytes=0,known=0;const byType={js:0,css:0,data:0};for(const e of entries){const n=e.transferSize||e.encodedBodySize;if(Number.isFinite(n)&&n>0){bytes+=n;known++;const u=String(e.name||'').split('?')[0].toLowerCase();if(/\.js$/.test(u))byType.js+=n;else if(/\.css$/.test(u))byType.css+=n;else if(/\.(csv|json)$/.test(u))byType.data+=n;}}
   $('[data-sm-resources]').textContent=fmtBytes(bytes);
   $('[data-sm-resource-detail]').textContent=entries.length+' požadavků · velikost dostupná u '+known;
   $('[data-sm-breakdown]').textContent='JS '+fmtBytes(byType.js)+' · CSS '+fmtBytes(byType.css)+' · CSV/JSON '+fmtBytes(byType.data);
