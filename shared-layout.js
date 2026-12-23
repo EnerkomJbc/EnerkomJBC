@@ -643,7 +643,7 @@ function initSystemMonitor(){
  const savePosition=()=>{const r=panel.getBoundingClientRect();try{localStorage.setItem(KEY+':position',JSON.stringify({left:Math.round(r.left),top:Math.round(r.top)}));}catch(_){}};
  readPosition();
  const setEnabled=value=>{enabled=!!value;try{localStorage.setItem(KEY+':enabled',enabled?'1':'0');}catch(_){}if(enabled){collapsed=false;panel.classList.remove('is-collapsed');launcher.hidden=true;try{localStorage.setItem(KEY+':collapsed','0');}catch(_){}}panel.hidden=!enabled;if(!enabled)launcher.hidden=true;else render();document.dispatchEvent(new CustomEvent('enerkom:system-monitor',{detail:{enabled}}));};
- const setCollapsed=value=>{collapsed=!!value;panel.classList.toggle('is-collapsed',collapsed);launcher.hidden=!enabled||!collapsed;try{localStorage.setItem(KEY+':collapsed',collapsed?'1':'0');}catch(_){}};
+ const setCollapsed=value=>{collapsed=!!value;if(collapsed){const r=panel.getBoundingClientRect();launcher.style.left=Math.max(0,Math.min(innerWidth-60,r.left))+'px';launcher.style.top=Math.max(0,Math.min(innerHeight-40,r.top))+'px';launcher.style.right='auto';}panel.classList.toggle('is-collapsed',collapsed);launcher.hidden=!enabled||!collapsed;try{localStorage.setItem(KEY+':collapsed',collapsed?'1':'0');}catch(_){}};
  const fmtBytes=n=>{if(!Number.isFinite(n)||n<0)return'—';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i===0?0:1)+' '+u[i];};
  const storageBytes=()=>{let total=0;for(const get of [()=>window.localStorage,()=>window.sessionStorage]){try{const store=get();for(let i=0;i<store.length;i++){const k=store.key(i);total+=((k||'').length+(store.getItem(k)||'').length)*2;}}catch(_){}}return total;};
  const render=()=>{
