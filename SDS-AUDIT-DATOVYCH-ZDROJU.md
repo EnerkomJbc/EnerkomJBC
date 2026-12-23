@@ -64,3 +64,33 @@ V prohlédnutém repozitáři je vidět zdrojový EDC export i výsledné hodino
 ## 6. Návaznost na principy SDS
 
 Tento audit doplňuje `PRINCIPY-WEBU-A-DAT-SDS.md`. Cílová SDS zůstává centrálním archivem hotových agregací. Cache prohlížeče je pouze volitelná pomocná optimalizace a nesmí nahrazovat trvalé datové výstupy.
+
+
+## 7. Dohledání skutečného importního procesu – výsledek kontroly repozitáře
+
+Byly prověřeny všechny soubory aktuálního stromu repozitáře (240 položek), zejména workflow GitHub Actions, složka `EDC/`, dokumentace exportu a historie přidávání hodinových CSV.
+
+### Co je potvrzené
+
+- Workflow `.github/workflows/main.yml` se jmenuje „EDC automatický export“, ale spouští se pouze ručně přes `workflow_dispatch`. Jeho kroky ověřují dostupnost serverů EDC, přítomnost přihlašovacích údajů a přihlášení pomocí `EDC/test_edc_login.py`. Neobjednává report, nestahuje CSV, nezapisuje je do `DATA_WEB` a nevytváří hodinové agregace.
+- Dokument `EDC/EDC-postup-6-pokracovani.txt` potvrzuje existenci samostatného Google Apps Script projektu **EDC-export ENERKOM** a složky Google Drive **EDC-Export**. Popisuje již ověřený zápis do Drive a test stažení reportu přes dynamické ID. Dokument ale neobsahuje hotový produkční import ani převod na hodinová data.
+- Historie GitHubu ukazuje samostatné commity přidávající jednotlivé hodinové EDC soubory (např. říjnová výroba a sdílení dne 8. 12. 2026). V aktuálním repozitáři není odpovídající zdrojový převodní skript.
+- Samostatný Google Apps Script **EnerkomSestava** používaný stránkou `sestava.html` slouží k načítání konfigurační sestavy z Google Drive; není doloženo, že vytváří hodinová EDC data.
+
+### Závěr
+
+Současný tok je možné doložit pouze po tuto hranici:
+
+`EDC → exportní report → Google Drive (EDC-Export)`
+
+Následující část:
+
+`původní EDC CSV → hodinové EDC CSV v DATA_WEB/HOURLY`
+
+je doložena výslednými soubory, nikoli zdrojovým automatizačním kódem ani jeho provozním umístěním. Nesmíme proto tvrdit, že tuto část dnes automaticky zajišťuje GitHub Actions nebo dohledaný Apps Script.
+
+### Co je potřeba získat pro bezpečné pokračování
+
+Zdrojový kód nebo export projektu Google Apps Script **EDC-export ENERKOM** a informaci, zda právě tento projekt (nebo jiný externí skript) vytváří hodinové soubory. Tajné údaje, tokeny ani přihlašovací údaje nejsou potřeba; pro audit stačí samotný kód bez hodnot Script Properties.
+
+Do té doby se nesmí spouštět nový paralelní EDC převod. Lze připravovat cílovou strukturu SDS a validační pravidla, ale napojení na produkční import musí vycházet z ověřeného zdroje.
