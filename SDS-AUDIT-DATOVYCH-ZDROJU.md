@@ -197,3 +197,51 @@ Rozdíl v počtu sloupců mezi zdrojovým a hodinovým souborem tvoří metadata
 4. Všechny tři úrovně budou odvozeny z hodinových dat a zveřejněny jako trvalé soubory SDS; stránky je budou pouze číst.
 
 Zatím jde o ověřenou specifikaci výstupů, nikoli o tvrzení, že tyto agregace již existují nebo jsou nasazené.
+
+## 10. Dodatečně ověřený export hlavního Apps Scriptu – Code-opraveny.txt
+
+Dne 24. 12. 2026 byl načten soubor `GPT-data/Code-opraveny.txt`, který uživatel označil jako kód stažený z Google Apps Scriptu. Jde o úplný textový soubor o 3 129 řádcích (přibližně 113 kB). Jeho vlastní hlavička uvádí poslední úpravu ve webové verzi V80 a datum 18. 12. 2026. SHA souboru v repozitáři při kontrole: `76ad221561e06bf59282a64284115fe1c688fc31`.
+
+Soubor obsahuje hlavní importní funkci `zpracovatUpload()` a hodinové funkce `vytvoritASynchronizovatHodinovaEDC_()` a `vytvoritHodinovyEDCObsah_()`. Tím je doloženo, že tato konkrétní kopie hlavního importního skriptu hodinovou EDC vrstvu obsahuje. Hlavička souboru výslovně označuje V80 jako poslední verzi webu, ve které byl skript upraven; nejde o verzi samotné Apps Script služby.
+
+### Ověřený tok v tomto souboru
+
+1. Skript načte a rozpozná dávku CSV z Upload.
+2. Vybere aktuální soubory podle typu a období, porovná je s DATA_WEB a připraví plán nových souborů, aktualizací a souborů beze změny.
+3. Zapíše nebo aktualizuje původní soubory v Google Drive DATA_WEB a ověří jejich obsah.
+4. Synchronizuje dotčené roky a manifest na GitHub; až poté pokračuje hodinová vrstva.
+5. Funkce `vytvoritASynchronizovatHodinovaEDC_()` zpracuje EDC výrobu a sdílení z položek plánu. Zdrojový blob načte z cílového souboru v Drive, ověří jeho Git blob SHA proti již publikovanému původnímu CSV a připraví hodinový soubor.
+6. Hodinové soubory publikuje do `DATA_WEB/HOURLY/{rok}/` jedním Git commitem pro připravenou dávku a ověří SHA výsledných souborů i původních zdrojů.
+7. Teprve po úspěšném ověření obou vrstev se pokračuje k odstranění vybraných vstupů z Upload. Při chybě hodinové vrstvy vstupy zůstávají zachovány pro opakování.
+
+### Co skript zatím nedělá
+
+- Nevytváří denní, měsíční a roční EDC agregace SDS.
+- Nevytváří samostatné předpočítané souhrny sdílení podle EANd → EANo.
+- Nezapisuje centrální agregace pro spotřebitelské stránky; jeho hodinový výstup je zatím konec datového zpracování.
+- Hodinové CSV publikuje přímo na GitHub, nikoli do Google Drive.
+
+### Hranice jistoty
+
+Tato kopie je uživatelem označena jako stažená z Apps Scriptu a její obsah i hlavička jsou ověřeny. Nelze však pouze z textového souboru nezávisle ověřit, že jeho obsah přesně odpovídá aktuálně nasazené produkční verzi v editoru Apps Script. Dřívější historický záznam z 18. 12. uváděl jinou délku upraveného V80 souboru (3 553 řádků); rozdíl je nutné vyřešit porovnáním s aktuálním Code.gs před jakoukoli náhradou produkčního skriptu. Do té doby tento soubor používáme jako nejlepší dostupný podklad, nikoli jako nezávisle potvrzený deployment.
+
+## 11. Aktuální kontrola archivu a klientského součtování
+
+Při nové kontrole stromu DATA_WEB dne 24. 12. 2026 bylo v `DATA_WEB/HOURLY/2026/` nalezeno:
+- 12 souborů `edc_vyroba_2026-MM.csv` (leden–prosinec);
+- 11 souborů `edc_sdileni_2026-MM.csv` (únor–prosinec); lednový hodinový soubor sdílení v této složce chybí;
+- 12 souborů `spot_2026-MM.csv` (leden–prosinec).
+
+V `DATA_WEB/2026/data_edc/` jsou původní zdrojové soubory EDC a archivní sestavy. Aktuální strom obsahuje zdrojové čtvrthodinové soubory pojmenované také jako `Export-dat-...`; nelze proto při budoucím zpětném doplnění spoléhat pouze na starší pevný vzor názvu souboru. Je třeba vycházet z obsahu a metadat manifestu a ověřit konkrétní měsíční pokrytí.
+
+Současný `assets/js/enerkom-data-core.js` stále stahuje hodinové sdílení pro vybraný měsíc a v prohlížeči sčítá jednotlivé sloupce relací. Součet započítává pouze hodnoty větší než nula; prázdné a explicitně nulové buňky nerozlišuje a případné záporné hodnoty by nezapočítal. Před přesunem tohoto výpočtu do SDS je proto nutné definovat zacházení s chybějícími hodnotami a ověřit, zda se záporné hodnoty mohou ve zdrojových datech legitimně objevit. Současný klientský výpočet není náhradou centrální agregace.
+
+### Doporučené pořadí další implementace
+
+1. Zachovat stávající upload a hodinový převod jako první dvě fáze.
+2. Navázat na jejich ověřený hodinový výstup centrálním SDS agregátorem; pro každé změněné EDC období přepočítat pouze dotčený měsíc a jeho denní/měsíční/roční souhrny.
+3. Pro první naplnění archivu provést řízený backfill již existujících hodinových CSV; chybějící leden sdílení označit jako chybějící zdroj, nikoli jako nulovou spotřebu.
+4. Vytvořit ověřovací protokol: počet hodin, počet relací/EAN, součty před a po agregaci, zachování prázdných hodnot a zvláštní kontrola přechodů času.
+5. Teprve po porovnání výsledků přesměrovat Ekonomiku, Členy, Alokace a Index na připravené soubory SDS. Původní klientské načítání odstranit až po ověření shody.
+
+Tento oddíl doplňuje a v otázce zdrojového kódu nahrazuje starší poznámky, že převodní kód nebyl v repozitáři dohledán. Stále však nerozhoduje o tom, zda je tato přesná kopie totožná s aktuálně nasazeným Apps Scriptem.
