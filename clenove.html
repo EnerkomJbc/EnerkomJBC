@@ -141,8 +141,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 /* Analytické okno grafů člena – načítá se až po výslovném otevření */
 .members-graph-head{align-items:center}
 .members-graph-expand{position:relative;isolation:isolate;width:34px;height:32px;flex:0 0 34px;display:grid;place-items:center;padding:0;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#315d37;cursor:pointer}
-.members-graph-expand::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:8px;padding:2px;background:conic-gradient(from 0deg,transparent 0deg 225deg,#f04438 270deg,#ff9a45 315deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:members-expand-ring 2.2s linear infinite;pointer-events:none}
-.members-graph-expand svg{width:19px;height:19px;display:block}
+.members-graph-expand::before{content:"";position:absolute;inset:-2px;z-index:0;border-radius:8px;padding:1.5px;background:conic-gradient(from 0deg,transparent 0deg 300deg,#f04438 326deg,#ff9a45 343deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:members-expand-ring 2.8s linear infinite;pointer-events:none}
+.members-graph-expand svg{position:relative;z-index:1;width:19px;height:19px;display:block}
 .members-graph-expand:hover{background:#fff5f2;border-color:#e58b32}
 @keyframes members-expand-ring{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.members-graph-expand::before{animation:none;background:linear-gradient(135deg,#f04438,#ff9a45)}}
