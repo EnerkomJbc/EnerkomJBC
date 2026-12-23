@@ -46,12 +46,11 @@ function doPost(e) {
     } else if (action === 'savePreferenceNote') {
       requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
       result = savePreferenceNote_(body.eanId, body.note);
-    } else if (action === 'zeroPreferencesForTest') {
+    } else if (action === 'setPreferenceMode') {
       requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
-      result = zeroPreferencesForTest_();
-    } else if (action === 'restorePreferencesAfterTest') {
-      requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
-      result = restorePreferencesAfterTest_();
+      result = setPreferenceMode_(body.mode);
+    } else if (action === 'ensurePreferencePeriod') {
+      result = ensurePreferenceArchive_();
     } else {
       throw new Error('Neznámá operace.');
     }
@@ -119,127 +118,76 @@ function setMemberRoles_(memberId, roles) {
 }
 
 
+function currentPreferenceMonth_() {
+  return Utilities.formatDate(new Date(), 'Europe/Prague', 'yyyy-MM');
+}
+function normalizePreferenceArchive_(data) {
+  if (data && data.schemaVersion === 2 && Array.isArray(data.periods)) return data;
+  if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
+  const now=new Date().toISOString(),period=currentPreferenceMonth_();
+  return {schemaVersion:2,currentPeriod:period,allocationMode:data.allocationMode==='zero'?'zero':'active',notes:data.notes&&typeof data.notes==='object'?data.notes:{},periods:[{period,status:'active',createdAt:now,preferences:data.preferences}]};
+}
+function ensurePreferenceArchive_() {
+  return withLock_(function () {
+    const file=githubGet_(CFG.preferencesPath),original=JSON.parse(file.text),data=normalizePreferenceArchive_(original),before=JSON.stringify(original),month=currentPreferenceMonth_();
+    let active=data.periods.find(function(x){return x.period===data.currentPeriod;});
+    if(!active){
+      const latest=data.periods.slice().sort(function(a,b){return String(b.period).localeCompare(String(a.period));})[0];
+      if(!latest)throw new Error('Archiv zvýhodnění neobsahuje žádné období.');
+      latest.status='final';latest.finalizedAt=latest.finalizedAt||new Date().toISOString();
+      active={period:month,status:'active',createdAt:new Date().toISOString(),preferences:JSON.parse(JSON.stringify(latest.preferences||[]))};
+      data.periods.push(active);data.currentPeriod=month;
+    }else if(month>data.currentPeriod){
+      active.status='final';active.finalizedAt=new Date().toISOString();
+      data.periods.push({period:month,status:'active',createdAt:new Date().toISOString(),preferences:JSON.parse(JSON.stringify(active.preferences||[]))});
+      data.currentPeriod=month;
+    }
+    data.periods.sort(function(a,b){return a.period.localeCompare(b.period);});
+    if(JSON.stringify(data)!==before)githubPut_(CFG.preferencesPath,JSON.stringify(data,null,2)+'\n',file.sha,'Kartotéka: archiv zvýhodnění '+data.currentPeriod);
+    return {currentPeriod:data.currentPeriod,periods:data.periods.length,allocationMode:data.allocationMode};
+  });
+}
+function setPreferenceMode_(mode) {
+  if(mode!=='active'&&mode!=='zero')throw new Error('Neplatná varianta předávaných dat.');
+  ensurePreferenceArchive_();
+  return withLock_(function(){const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text));data.allocationMode=mode;githubPut_(CFG.preferencesPath,JSON.stringify(data,null,2)+'\n',file.sha,'Kartotéka: předávání '+(mode==='zero'?'nulové':'aktuální')+' varianty');return {allocationMode:mode};});
+}
 function savePreference_(input) {
-  if (!input || typeof input !== 'object') throw new Error('Chybí zvýhodňovací relace.');
-  const id = requiredString_(input.id, 'Chybí ID relace.');
-  const consumerEanId = requiredString_(input.consumerEanId, 'Vyber odběrný EAN.');
-  const sourceEanId = requiredString_(input.sourceEanId, 'Vyber výrobní EAN.');
-  const relation = String(input.relation || '').trim().slice(0, 160);
-  const percent = Number(input.percent);
-  if (!Number.isFinite(percent) || percent <= 0 || percent > 100) throw new Error('Zvýhodnění musí být větší než 0 % a nejvýše 100 %.');
-  if (consumerEanId === sourceEanId) throw new Error('Odběrný a výrobní EAN nemohou být stejné.');
-  return withLock_(function () {
-    const file = githubGet_(CFG.preferencesPath);
-    const data = JSON.parse(file.text);
-    if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
-    if (data.testBackup && Array.isArray(data.testBackup.preferences)) {
-      throw new Error('Během testovacího nulování nelze měnit relace. Nejprve obnovte původní soupisku.');
-    }
-    const consumerFile = githubGet_('DATA_WEB/CLENOVE/eany.json');
-    const eans = JSON.parse(consumerFile.text);
-    const consumer = eans.find(function (item) { return item.id === consumerEanId; });
-    const source = eans.find(function (item) { return item.id === sourceEanId; });
-    if (!consumer || consumer.direction !== 'spotřeba') throw new Error('Vybraný odběrný EAN nebyl nalezen.');
-    if (!source || source.direction !== 'výroba') throw new Error('Vybraný výrobní EAN nebyl nalezen.');
-    const duplicate = data.preferences.find(function (item) {
-      return item.id !== id && item.consumerEanId === consumerEanId && item.sourceEanId === sourceEanId;
-    });
-    if (duplicate) throw new Error('Tato dvojice odběrného a výrobního EAN už má zvýhodnění.');
-    const total = data.preferences.reduce(function (sum, item) {
-      return sum + (item.sourceEanId === sourceEanId && item.id !== id ? Number(item.percent) || 0 : 0);
-    }, 0) + percent;
-    if (total > 100.000001) throw new Error('Tato FVE by rozdávala ' + total.toFixed(2).replace('.', ',') + ' %. Limit je 100 %.');
-    const now = new Date().toISOString();
-    let record = data.preferences.find(function (item) { return item.id === id; });
-    if (!record) {
-      record = { id: id, createdAt: now };
-      data.preferences.push(record);
-    }
-    record.consumerEanId = consumerEanId;
-    record.sourceEanId = sourceEanId;
-    record.relation = relation;
-    record.percent = percent;
-    record.updatedAt = now;
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
-      file.sha, 'Kartotéka: úprava zvýhodnění ' + id);
-    return { preference: record, sourceTotal: total };
+  if(!input||typeof input!=='object')throw new Error('Chybí zvýhodňovací relace.');
+  const id=requiredString_(input.id,'Chybí ID relace.'),consumerEanId=requiredString_(input.consumerEanId,'Vyber odběrný EAN.'),sourceEanId=requiredString_(input.sourceEanId,'Vyber výrobní EAN.'),relation=String(input.relation||'').trim().slice(0,160),percent=Number(input.percent);
+  if(!Number.isFinite(percent)||percent<=0||percent>100)throw new Error('Zvýhodnění musí být větší než 0 % a nejvýše 100 %.');
+  if(consumerEanId===sourceEanId)throw new Error('Odběrný a výrobní EAN nemohou být stejné.');
+  ensurePreferenceArchive_();
+  return withLock_(function(){
+    const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text)),active=data.periods.find(function(x){return x.period===data.currentPeriod;});
+    if(!active||active.status!=='active')throw new Error('Aktuální období není dostupné pro úpravy.');
+    const eans=JSON.parse(githubGet_('DATA_WEB/CLENOVE/eany.json').text),consumer=eans.find(function(x){return x.id===consumerEanId;}),source=eans.find(function(x){return x.id===sourceEanId;});
+    if(!consumer||consumer.direction!=='spotřeba')throw new Error('Vybraný odběrný EAN nebyl nalezen.');
+    if(!source||source.direction!=='výroba')throw new Error('Vybraný výrobní EAN nebyl nalezen.');
+    if(active.preferences.some(function(x){return x.id!==id&&x.consumerEanId===consumerEanId&&x.sourceEanId===sourceEanId;}))throw new Error('Tato dvojice odběrného a výrobního EAN už má zvýhodnění.');
+    const total=active.preferences.reduce(function(sum,x){return sum+(x.sourceEanId===sourceEanId&&x.id!==id?(Number(x.percent)||0):0);},0)+percent;
+    if(total>100.000001)throw new Error('Tato FVE by rozdávala '+total.toFixed(2).replace('.',',')+' %. Limit je 100 %.');
+    const now=new Date().toISOString();let record=active.preferences.find(function(x){return x.id===id;});
+    if(!record){record={id:id,createdAt:now};active.preferences.push(record);}
+    Object.assign(record,{consumerEanId:consumerEanId,sourceEanId:sourceEanId,relation:relation,percent:percent,updatedAt:now});
+    githubPut_(CFG.preferencesPath,JSON.stringify(data,null,2)+'\n',file.sha,'Kartotéka: úprava zvýhodnění '+id+' pro '+data.currentPeriod);
+    return {preference:record,sourceTotal:total,period:data.currentPeriod};
   });
 }
-
 function deletePreference_(preferenceId) {
-  preferenceId = normalizePreferenceId_(preferenceId);
-  if (!preferenceId) throw new Error('Chybí ID zvýhodnění.');
-  return withLock_(function () {
-    const file = githubGet_(CFG.preferencesPath);
-    const data = JSON.parse(file.text);
-    if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
-    if (data.testBackup && Array.isArray(data.testBackup.preferences)) {
-      throw new Error('Během testovacího nulování nelze měnit relace. Nejprve obnovte původní soupisku.');
-    }
-    const before = data.preferences.length;
-    data.preferences = data.preferences.filter(function (item) {
-      return normalizePreferenceId_(item.id) !== preferenceId;
-    });
-    if (data.preferences.length === before) throw new Error('Zvýhodnění nebylo nalezeno.');
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
-      file.sha, 'Kartotéka: zrušení zvýhodnění ' + preferenceId);
-    return { deleted: preferenceId };
-  });
+  preferenceId=normalizePreferenceId_(preferenceId);if(!preferenceId)throw new Error('Chybí ID zvýhodnění.');
+  ensurePreferenceArchive_();
+  return withLock_(function(){const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text)),active=data.periods.find(function(x){return x.period===data.currentPeriod;});
+    if(!active||active.status!=='active')throw new Error('Aktuální období není dostupné pro úpravy.');
+    const before=active.preferences.length;active.preferences=active.preferences.filter(function(x){return normalizePreferenceId_(x.id)!==preferenceId;});
+    if(active.preferences.length===before)throw new Error('Zvýhodnění nebylo nalezeno v aktuálním období.');
+    githubPut_(CFG.preferencesPath,JSON.stringify(data,null,2)+'\n',file.sha,'Kartotéka: zrušení zvýhodnění '+preferenceId+' v '+data.currentPeriod);return {deleted:preferenceId,period:data.currentPeriod};});
 }
-
-function zeroPreferencesForTest_() {
-  return withLock_(function () {
-    const file = githubGet_(CFG.preferencesPath);
-    const data = JSON.parse(file.text);
-    if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
-    if (data.testBackup && Array.isArray(data.testBackup.preferences)) {
-      throw new Error('Testovací nulování už je aktivní. Nejprve obnovte původní soupisku.');
-    }
-    if (!data.preferences.length) throw new Error('Soupiska už je prázdná; není co dočasně nulovat.');
-    data.testBackup = {
-      createdAt: new Date().toISOString(),
-      preferences: data.preferences
-    };
-    const count = data.preferences.length;
-    data.preferences = [];
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
-      file.sha, 'Kartotéka: dočasné nulování zvýhodnění pro TEST');
-    return { zeroed: true, count: count };
-  });
+function savePreferenceNote_(eanId,note) {
+  eanId=requiredString_(eanId,'Chybí ID EAN.');if(typeof note!=='string'||note.length>5000)throw new Error('Poznámka musí být text do 5 000 znaků.');
+  ensurePreferenceArchive_();
+  return withLock_(function(){const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text));if(note.trim())data.notes[eanId]=note.trim();else delete data.notes[eanId];githubPut_(CFG.preferencesPath,JSON.stringify(data,null,2)+'\n',file.sha,'Kartotéka: poznámka návazností EAN '+eanId);return {eanId:eanId,note:note.trim()};});
 }
-
-function restorePreferencesAfterTest_() {
-  return withLock_(function () {
-    const file = githubGet_(CFG.preferencesPath);
-    const data = JSON.parse(file.text);
-    if (!data || !Array.isArray(data.preferences)) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
-    if (!data.testBackup || !Array.isArray(data.testBackup.preferences)) {
-      throw new Error('Záloha testovací soupisky nebyla nalezena.');
-    }
-    const restored = data.testBackup.preferences;
-    data.preferences = restored;
-    delete data.testBackup;
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
-      file.sha, 'Kartotéka: obnovení zvýhodnění po TESTU');
-    return { restored: true, count: restored.length };
-  });
-}
-
-function savePreferenceNote_(eanId, note) {
-  eanId = requiredString_(eanId, 'Chybí ID EAN.');
-  if (typeof note !== 'string' || note.length > 5000) throw new Error('Poznámka musí být text do 5 000 znaků.');
-  return withLock_(function () {
-    const file = githubGet_(CFG.preferencesPath);
-    const data = JSON.parse(file.text);
-    if (!data || !Array.isArray(data.preferences) || !data.notes) throw new Error('zvyhodneni.json nemá očekávanou strukturu.');
-    if (note.trim()) data.notes[eanId] = note.trim();
-    else delete data.notes[eanId];
-    githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
-      file.sha, 'Kartotéka: poznámka návazností EAN ' + eanId);
-    return { eanId: eanId, note: note.trim() };
-  });
-}
-
 function githubGet_(path) {
   const response = githubRequest_('get', path);
   const decoded = Utilities.newBlob(
