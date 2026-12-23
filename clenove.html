@@ -646,7 +646,7 @@ body.members-analysis-open{overflow:hidden}
   setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
   let lastReadError="";
-  for(let attempt=0;attempt<12;attempt++){
+  for(let attempt=0;attempt<40;attempt++){
    await new Promise(resolve=>setTimeout(resolve,900));
    try{const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});if(!response.ok){lastReadError="HTTP "+response.status;continue;}const latest=await response.json();if(!latest||!Array.isArray(latest.periods)||!latest.notes){lastReadError="neočekávaná struktura archivu";continue;}preferenceData=latest;const active=(latest.periods||[]).find(x=>x.period===latest.currentPeriod);const view={...latest,preferences:active?.preferences||[]};if(verify(view))return view;}catch(e){lastReadError=String(e&&e.message||e);}
   }
