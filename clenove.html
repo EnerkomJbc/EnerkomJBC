@@ -260,6 +260,28 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:900px){.members-analysis-consumption-tools{margin-left:auto}}
 @media(max-width:600px){.members-analysis-consumption-tools{width:100%;justify-content:flex-end;margin-left:0}.members-analysis-options .members-analysis-chart-types{margin-left:0!important}}
 
+
+/* Přesné pořadí ovládacích prvků analytického grafu */
+.members-analysis-options{display:flex;align-items:center;justify-content:flex-start;gap:8px 10px}
+.members-analysis-series-group{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.members-analysis-series-group .members-analysis-metric-buttons{display:inline-flex;align-items:center;gap:6px}
+.members-analysis-series-group .members-analysis-metric-toggle{white-space:nowrap}
+.members-analysis-series-group .members-analysis-metric-toggle[data-metric="consumption"]{--metric-color:#e58b32}
+.members-analysis-series-group .members-analysis-metric-toggle[data-metric="generation"]{--metric-color:#269b62}
+.members-analysis-series-group .members-analysis-metric-toggle[data-metric="sharedOut"]{--metric-color:#1767b3}
+.members-analysis-series-group .members-analysis-metric-toggle[data-metric="sharedIn"]{--metric-color:#72afe8}
+.members-analysis-filter-toggle{border-color:#e9a34e;background:#fff8ed;color:#e58b32}
+.members-analysis-filter-toggle.is-active{border-color:#e9a34e;background:#f9dfb9;color:#bd6d13;box-shadow:inset 0 0 0 1px #efc78e}
+.members-analysis-spot-settings{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.members-analysis-right-controls{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.members-analysis-right-controls .members-analysis-aggregation{order:1}
+.members-analysis-right-controls .members-analysis-chart-types{order:2;margin-left:0!important}
+.members-analysis-chart-types button{width:36px;min-width:36px;height:36px;padding:5px!important}
+.members-analysis-chart-types button svg{width:18px;height:18px}
+.members-analysis-options .members-analysis-control[hidden]{display:none!important}
+@media(max-width:900px){.members-analysis-options{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}}
+@media(max-width:650px){.members-analysis-series-group{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}.members-analysis-spot-settings{flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
@@ -1256,7 +1278,7 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v10";
+   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v11";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
