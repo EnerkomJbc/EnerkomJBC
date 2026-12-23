@@ -865,7 +865,32 @@ body.members-analysis-open{overflow:hidden}
    }else formHost.append(make("p","members-preference-status",current?"Režim pouze pro čtení. Úpravy může provádět pouze ADMIN nebo ADMIN-kartotéka.":"Historická konečná verze je uzamčená. Změny jsou možné pouze v aktuálním období."));
   };
   periodSelect.onchange=()=>{editingId="";render();};
-  modeButton.onclick=async()=>{if(!canEditPreferences())return;const next=preferenceData.allocationMode==="zero"?"active":"zero";modeButton.disabled=true;try{await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status);paintMode();modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";status.textContent="Volba předávaných dat uložena.";}catch(e){status.textContent="Volbu se nepodařilo uložit: "+e.message;}finally{modeButton.disabled=!canEditPreferences();}};
+  modeButton.onclick=async()=>{
+   if(!canEditPreferences()){status.textContent="Přepínat může pouze ADMIN nebo ADMIN-kartotéka.";return;}
+   const previous=preferenceData.allocationMode,next=previous==="zero"?"active":"zero";
+   modeButton.disabled=true;
+   modeButton.replaceChildren();
+   const modeSpinner=make("span","members-preference-spinner");modeSpinner.setAttribute("aria-hidden","true");
+   modeButton.append(modeSpinner,document.createTextNode("Ukládám…"));
+   preferenceData.allocationMode=next;
+   paintMode();
+   modeCaption.textContent=(next==="zero"?"NULOVÉ":"AKTUÁLNÍ")+" · ukládám změnu…";
+   try{
+    await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status);
+    preferenceData.allocationMode=next;
+    paintMode();
+    modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";
+    status.classList.remove("is-saving");
+    status.textContent="Volba předávaných dat uložena.";
+   }catch(e){
+    preferenceData.allocationMode=previous;
+    paintMode();
+    modeButton.textContent=previous==="zero"?"Přepnout na aktuální":"Přepnout na nulové";
+    status.textContent="Volbu se nepodařilo uložit: "+e.message;
+   }finally{
+    modeButton.disabled=!canEditPreferences();
+   }
+  };
   overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};box.append(make("p","members-preference-status","Poznámky k EAN zůstávají součástí společné evidence kartotéky."));overlay.append(box);document.body.append(overlay);render();
  }
 
