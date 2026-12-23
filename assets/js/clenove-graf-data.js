@@ -16,19 +16,19 @@
    const [productionText,sharingText]=await Promise.all([csv(base+"edc_vyroba_"+year+"-"+mm+".csv"),csv(base+"edc_sdileni_"+year+"-"+mm+".csv")]);
    const production=rows(productionText),sharing=rows(sharingText);
    if(!production&&!sharing)return null;
-   const producers=(eans||[]).filter(e=>e.direction==="výroba"),consumers=(eans||[]).filter(e=>e.direction==="spotřeba");
+   const producers=(eans||[]).filter(e=>e.direction==="výroba"),consumers=(eans||[]).filter(e=>e.direction==="spotřeba"),connectedSourcesByConsumer={};if(sharing){const consumerSet=new Set(consumers.map(e=>e.ean));sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2||!consumerSet.has(pair[1]))return;(connectedSourcesByConsumer[pair[1]]||(connectedSourcesByConsumer[pair[1]]=[])).push(pair[0]);});}
    const monthStart=year+"-"+String(month).padStart(2,"0")+"-01",monthEnd=year+"-"+String(month).padStart(2,"0")+"-"+String(new Date(year,month,0).getDate()).padStart(2,"0");
    const overlaps=e=>(!e.validFrom||e.validFrom<=monthEnd)&&(!e.validTo||e.validTo>=monthStart);
    const availableByEan={};(eans||[]).forEach(e=>availableByEan[e.ean]={generation:false,consumption:false,sharedIn:false,sharedOut:false});
    const dayMap=new Map();
    function getDay(date){let d=dayMap.get(date.key);if(!d){d={date:date.key,day:date.day,generation:0,consumption:0,sharedIn:0,sharedOut:0,eanValues:{}};dayMap.set(date.key,d);}return d;}
-   function getEanDay(day,ean){if(!day.eanValues[ean])day.eanValues[ean]={generation:0,consumption:0,sharedIn:0,sharedOut:0};return day.eanValues[ean];}
+   function getEanDay(day,ean){if(!day.eanValues[ean])day.eanValues[ean]={generation:0,consumption:0,consumptionDuringFve:0,sharedIn:0,sharedOut:0};return day.eanValues[ean];}
    if(production){
     const genCols=producers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-D")})).filter(x=>x.i>3);
     const conCols=consumers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-O")})).filter(x=>x.i>3);
     genCols.forEach(x=>{if(overlaps(x.e))availableByEan[x.e.ean].generation=true;});
     conCols.forEach(x=>{if(overlaps(x.e))availableByEan[x.e.ean].consumption=true;});
-    for(const line of production.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of genCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).generation+=v;d.generation+=v;}for(const x of conCols)if(active(x.e,date.key)){const v=Math.abs(number(a[x.i]));getEanDay(d,x.e.ean).consumption+=v;d.consumption+=v;}}
+    for(const line of production.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date),generationByEan={};for(const x of genCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));generationByEan[x.e.ean]=v;getEanDay(d,x.e.ean).generation+=v;d.generation+=v;}for(const x of conCols)if(active(x.e,date.key)){const v=Math.abs(number(a[x.i])),entry=getEanDay(d,x.e.ean);entry.consumption+=v;d.consumption+=v;if((connectedSourcesByConsumer[x.e.ean]||[]).some(source=>(generationByEan[source]||0)>=0.08))entry.consumptionDuringFve+=v;}}
    }
    if(sharing){
     const genByEan=new Map(producers.map(e=>[e.ean,e])),conByEan=new Map(consumers.map(e=>[e.ean,e])),inCols=[],outCols=[];
@@ -45,7 +45,7 @@
   return result.map((m,i)=>{
    if(!m)return null;
    const eanValues={};
-   for(const day of m.days)for(const [ean,values] of Object.entries(day.eanValues||{})){const total=eanValues[ean]||(eanValues[ean]={generation:0,consumption:0,sharedIn:0,sharedOut:0});for(const key of Object.keys(total))total[key]+=Number(values[key])||0;}
+   for(const day of m.days)for(const [ean,values] of Object.entries(day.eanValues||{})){const total=eanValues[ean]||(eanValues[ean]={generation:0,consumption:0,consumptionDuringFve:0,sharedIn:0,sharedOut:0});for(const key of Object.keys(total))total[key]+=Number(values[key])||0;}
    return {month:i+1,generation:m.days.reduce((s,d)=>s+d.generation,0),consumption:m.days.reduce((s,d)=>s+d.consumption,0),sharedIn:m.days.reduce((s,d)=>s+d.sharedIn,0),sharedOut:m.days.reduce((s,d)=>s+d.sharedOut,0),eanValues,availableByEan:m.availableByEan||{},available:true};
   });
  }
