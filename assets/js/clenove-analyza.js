@@ -38,7 +38,7 @@ function createModal(ctx){
  const title=make("h2","","Analýza sdílení –");
  const producers=new Set(eans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId||e.ean)).size;
  const consumers=new Set(eans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId||e.ean)).size;
- const memberIcon=make("svg","members-analysis-member-icon");memberIcon.setAttribute("viewBox","0 0 40 30");memberIcon.setAttribute("aria-hidden","true");
+ const memberIcon=document.createElementNS(NS,"svg");memberIcon.setAttribute("class","members-analysis-member-icon");memberIcon.setAttribute("viewBox","0 0 40 30");memberIcon.setAttribute("width","27");memberIcon.setAttribute("height","23");memberIcon.setAttribute("aria-hidden","true");
  const people=[];
  if(consumers>0&&producers>0)people.push({x:11,color:"#ed963b"},{x:29,color:"#269b72"});
  else{const color=consumers>0?"#ed963b":"#269b72";if(Math.max(consumers,producers)>1)people.push({x:11,color},{x:29,color});else people.push({x:20,color});}
