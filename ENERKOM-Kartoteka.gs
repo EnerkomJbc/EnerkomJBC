@@ -29,6 +29,7 @@ function doPost(e) {
       ? JSON.parse(e.postData.contents)
       : {};
     const action = String(body.action || '');
+    Logger.log('KARTOTEKA POST | start | action=' + action + ' | role=' + String(body.role || ''));
     let result;
 
     if (action === 'saveAlias') {
@@ -55,8 +56,10 @@ function doPost(e) {
       throw new Error('Neznámá operace.');
     }
 
+    Logger.log('KARTOTEKA POST | success | action=' + action);
     return json_({ ok: true, result: result });
   } catch (err) {
+    Logger.log('KARTOTEKA POST | ERROR | ' + String(err && err.stack || err));
     return json_({ ok: false, error: String(err && err.message || err) });
   }
 }
