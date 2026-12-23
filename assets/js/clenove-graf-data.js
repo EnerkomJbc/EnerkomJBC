@@ -12,6 +12,7 @@
   const key=year+"-"+String(month).padStart(2,"0")+"|"+signature;
   if(cache.has(key))return cache.get(key);
   const task=(async()=>{
+   const monitorMonthStarted=performance.now();
    const mm=String(month).padStart(2,"0"),base="DATA_WEB/HOURLY/"+year+"/";
    const [productionText,sharingText]=await Promise.all([csv(base+"edc_vyroba_"+year+"-"+mm+".csv"),csv(base+"edc_sdileni_"+year+"-"+mm+".csv")]);
    const production=rows(productionText),sharing=rows(sharingText);
@@ -35,19 +36,27 @@
     sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2)return;const target=conByEan.get(pair[1]),source=genByEan.get(pair[0]);if(target){inCols.push({i,e:target,source:pair[0]});if(overlaps(target))availableByEan[target.ean].sharedIn=true;}if(source){outCols.push({i,e:source,target:pair[1]});if(overlaps(source))availableByEan[source.ean].sharedOut=true;}});
     for(const line of sharing.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of inCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).sharedIn+=v;d.sharedIn+=v;}for(const x of outCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).sharedOut+=v;d.sharedOut+=v;}}
    }
-   return {year,month,days:Array.from(dayMap.values()).sort((a,b)=>a.day-b.day),hasProduction:!!production,hasSharing:!!sharing,availableByEan};
+   const result={year,month,days:Array.from(dayMap.values()).sort((a,b)=>a.day-b.day),hasProduction:!!production,hasSharing:!!sharing,availableByEan,dataRowCount:(production?.lines.length||0)+(sharing?.lines.length||0),estimatedBytes:((productionText||'').length+(sharingText||'').length)*2};
+   window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · hodinová data',result.dataRowCount,result.estimatedBytes,year+'-'+mm);
+   window.ENERKOM_SYSTEM_MONITOR?.recordWork('Členové · měsíční agregace',performance.now()-monitorMonthStarted);
+   return result;
   })();
   cache.set(key,task);
   try{return await task;}catch(error){cache.delete(key);throw error;}
  }
  async function loadYear(eans,year){
+  const monitorYearStarted=performance.now();
   const result=await Promise.all(Array.from({length:12},(_,i)=>loadMonth(eans,year,i+1)));
-  return result.map((m,i)=>{
+  const output=result.map((m,i)=>{
    if(!m)return null;
    const eanValues={};
    for(const day of m.days)for(const [ean,values] of Object.entries(day.eanValues||{})){const total=eanValues[ean]||(eanValues[ean]={generation:0,consumption:0,consumptionDuringFve:0,sharedIn:0,sharedOut:0});for(const key of Object.keys(total))total[key]+=Number(values[key])||0;}
    return {month:i+1,generation:m.days.reduce((s,d)=>s+d.generation,0),consumption:m.days.reduce((s,d)=>s+d.consumption,0),sharedIn:m.days.reduce((s,d)=>s+d.sharedIn,0),sharedOut:m.days.reduce((s,d)=>s+d.sharedOut,0),eanValues,availableByEan:m.availableByEan||{},available:true};
   });
+  const yearRows=result.reduce((n,m)=>n+(m?.dataRowCount||0),0),yearBytes=result.reduce((n,m)=>n+(m?.estimatedBytes||0),0);
+  window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · hodinová data',yearRows,yearBytes,'Roční souhrn '+year);
+  window.ENERKOM_SYSTEM_MONITOR?.recordWork('Členové · roční agregace',performance.now()-monitorYearStarted);
+  return output;
  }
  window.EnerkomMemberGraphData={loadMonth,loadYear,monthNames};
 })();
