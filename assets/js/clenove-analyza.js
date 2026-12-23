@@ -103,8 +103,8 @@ function createModal(ctx){
   const add=(tag,attrs,text)=>{const el=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,String(v)));if(text!==undefined)el.textContent=text;svg.append(el);return el;};
   for(let i=0;i<=5;i++){const y=T+IH*i/5;add("line",{x1:L,y1:y,x2:W-R,y2:y,stroke:"#e5ece5","stroke-width":1});add("text",{x:L-12,y:y+4,"text-anchor":"end",fill:"#64748b","font-size":13},fmt(maxEnergy*(1-i/5)));}
   if(spotOn)for(let i=0;i<=5;i++){const v=maxSpot-spotStep*i,y=T+IH*i/5;add("text",{x:W-R+12,y:y+4,fill:v<0?"#c0392b":"#7751a6","font-size":13},money(v));}
-  const xAt=i=>L+(n<=1?IW/2:i*IW/(n-1)),yAt=v=>T+IH-(Math.max(0,v)/maxEnergy)*IH;
-  if(barOn&&series.length){const step=IW/n,bw=Math.max(1,Math.min(22,step*.72/series.length));series.forEach((s,si)=>s.values.forEach((v,i)=>{if(!v)return;const x=L+i*step+step/2-(bw*series.length)/2+si*bw,y=yAt(v),r=add("rect",{x,y,width:bw*.9,height:Math.max(0,T+IH-y),rx:2,fill:s.color,opacity:.48});const t=document.createElementNS(NS,"title");t.textContent=s.label+": "+fmt(v)+" kWh";r.append(t);}));}
+  const xAt=i=>L+(i+.5)*IW/n,yAt=v=>T+IH-(Math.max(0,v)/maxEnergy)*IH;
+  if(barOn&&series.length){const step=IW/n,bw=Math.max(1,Math.min(22,step*.72/series.length));series.forEach((s,si)=>s.values.forEach((v,i)=>{if(!v)return;const x=xAt(i)-(bw*series.length)/2+si*bw,y=yAt(v),r=add("rect",{x,y,width:bw*.9,height:Math.max(0,T+IH-y),rx:2,fill:s.color,opacity:.48});const t=document.createElementNS(NS,"title");t.textContent=s.label+": "+fmt(v)+" kWh";r.append(t);}));}
   if(lineOn)series.forEach(s=>{const pts=s.values.map((v,i)=>xAt(i)+","+yAt(v)).join(" ");if(pts)add("polyline",{points:pts,fill:"none",stroke:s.color,"stroke-width":2.8,"stroke-linecap":"round","stroke-linejoin":"round"});s.values.forEach((v,i)=>{if(!v)return;const c=add("circle",{cx:xAt(i),cy:yAt(v),r:3,fill:s.color,stroke:"#fff","stroke-width":1});const t=document.createElementNS(NS,"title");t.textContent=s.label+": "+fmt(v)+" kWh";c.append(t);});});
   if(spotOn){
    const spotY=v=>T+IH-((v-minSpot)/(maxSpot-minSpot||1))*IH,zeroY=spotY(0);
