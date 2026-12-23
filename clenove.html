@@ -224,9 +224,14 @@ body.members-analysis-open{overflow:hidden}
   <h3>Soupiska zvýhodnění – podklad pro Aproximaci II</h3>
   <p>Soupiska zvýhodnění obsahuje konkrétní vazby mezi výrobním zdrojem (EANd) a odběrným místem (EANo), popis vztahu a procento zvýhodnění. Alokace tuto evidenci používá jako vstup pro Aproximaci II. Nejde o běžnou evidenci členů, ale o samostatná pravidla, která ovlivňují výpočet rozdělení sdílené elektřiny.</p>
   <p>Soupisku mohou měnit pouze role ADMIN a ADMIN-kartotéka. Ostatní uživatelé ji vidí pouze pro čtení.</p>
-  <h3>Dočasné nulování pro TEST</h3>
-  <p>Testovací tlačítko dočasně vyprázdní aktivní soupisku, aby bylo možné porovnat výpočet bez uplatnění Aproximace II. Před vyprázdněním uloží všechny původní relace do zálohy. Po dobu testu se má Aproximace II přeskočit.</p>
-  <p>Po dokončení testu použij stejné tlačítko, které se mezitím změní na <strong>Obnovit původní soupisku</strong>. Tím se relace vrátí a testovací záloha se odstraní. Nulování není trvalé mazání a nemá se používat pro běžnou úpravu evidence. Dokud je testovací režim aktivní, nepřidávej ani neupravuj relace.</p>
+  <h3>Archiv zvýhodnění podle období</h3>
+  <p>Soupiska zvýhodnění je vedena po jednotlivých kalendářních měsících. Každé období obsahuje vlastní uloženou podobu relací mezi výrobním EANd a odběrným EANo, včetně popisu vztahu a procenta zvýhodnění.</p>
+  <p>Nové období se založí automaticky při prvním otevření kartotéky v novém měsíci a převezme konečnou podobu předchozího období. Předchozí měsíc se uzavře a jeho data zůstanou zachována jako neměnná historie. Upravovat lze pouze aktuální období.</p>
+  <p>V okně Soupiska zvýhodnění lze vybírat a prohlížet aktuální i všechna historická období. Historická období jsou pouze pro čtení. Přidávání, změny a mazání relací v aktuálním období jsou dostupné pouze rolím ADMIN a ADMIN-kartotéka; ostatní uživatelé data pouze prohlížejí.</p>
+  <h3>Volba dat předávaných do Alokace</h3>
+  <p>V okně zvýhodnění je vždy vidět, jaká varianta se předává do Alokace. <strong>AKTUÁLNÍ</strong> označuje aktuální seznam relací. <strong>NULOVÉ</strong> označuje prázdný seznam bez jediné relace EANo–EANd. Přepnout variantu může pouze ADMIN nebo ADMIN-kartotéka. Alokace se v této části neupravuje.</p>
+  <h3>Semafor velikosti archivu</h3>
+  <p>Semafor sleduje skutečnou velikost souboru zvyhodneni.json, nikoli stáří nebo počet období. Zelená znamená běžnou velikost, oranžová upozorňuje na růst od 200 kB a červená označuje velikost od 500 kB. Historická data se bez rozhodnutí administrátora nemažou.</p>
   <h3>Plánovaná funkce – přístup do MARFY</h3>
    <p>Do budoucna chceme u každého člena evidovat přihlašovací údaje do MARFY: login a heslo. Tyto údaje mají být dostupné ADMINOVI v kartotéce, přičemž heslo bude možné zobrazit nebo skrýt pomocí ikony oka. Evidence má sloužit k přehledu o přístupech členů do MARFY; jejich přístup je určen pouze k nahlížení.</p>
    <p><strong>Stav:</strong> jde o plán, nikoli o již vytvořenou funkci. Login ani hesla se nyní v kartotéce neevidují. Před realizací bude navrženo zabezpečené šifrované ukládání mimo veřejné JSON soubory na GitHubu a ověřování oprávnění ADMIN.</p>
@@ -638,62 +643,15 @@ body.members-analysis-open{overflow:hidden}
  };
  function setPreferenceSavingStatus(node,message){if(!node)return;node.classList.add("is-saving");node.replaceChildren();const spinner=make("span","members-preference-spinner");spinner.setAttribute("aria-hidden","true");node.append(spinner,document.createTextNode(message));node.setAttribute("role","status");node.setAttribute("aria-live","polite");}
  async function sendPreferenceAction(payload,verify,statusNode){
-  if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-kartotéka.");
+  if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-KARTOTEKA.");
   setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
-  // no-cors skryje odpověď, ale Promise se dokončí až po odpovědi Apps Scriptu.
-  // U běžných změn relací proto není důvod následně blokovat uživatele čtením GitHub JSON.
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
-  const action=payload.action;
-  if(action==="savePreference"||action==="deletePreference"||action==="savePreferenceNote"){
-   const optimistic={...preferenceData,notes:{...(preferenceData.notes||{})},preferences:[...(preferenceData.preferences||[])]};
-   if(action==="savePreference"){
-    const item=payload.preference;
-    const index=optimistic.preferences.findIndex(p=>p.id===item.id);
-    if(index>=0)optimistic.preferences[index]=item;else optimistic.preferences.push(item);
-   }else if(action==="deletePreference"){
-    const deletedId=normalizePreferenceId(payload.preferenceId);
-     optimistic.preferences=optimistic.preferences.filter(p=>normalizePreferenceId(p.id)!==deletedId);
-   }else{
-    optimistic.notes[payload.eanId]=payload.note;
-   }
-   if(!verify(optimistic))throw new Error("Požadavek byl odeslán, ale lokální kontrola změny nesouhlasí.");
-   preferenceData=optimistic;
-   if(statusNode)statusNode.textContent="Požadavek odeslán. Kontroluji zápis na pozadí…";
-   // Kontrola už neblokuje formulář; uživatel může hned pokračovat.
-   void (async()=>{
-    let lastReadError="";
-    for(let attempt=0;attempt<12;attempt++){
-     await new Promise(resolve=>setTimeout(resolve,1000));
-     try{
-      const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});
-      if(!response.ok){lastReadError="HTTP "+response.status;continue;}
-      const latest=await response.json();
-      if(!latest||!Array.isArray(latest.preferences)||!latest.notes){lastReadError="neočekávaná struktura zvyhodneni.json";continue;}
-      if(verify(latest)){
-       preferenceData=latest;
-       if(statusNode)statusNode.textContent="Uložení potvrzeno v zvyhodneni.json.";
-       return;
-      }
-     }catch(error){lastReadError=String(error&&error.message||error);}
-    }
-    if(statusNode)statusNode.textContent="Požadavek byl odeslán, ale zápis se zatím nepodařilo ověřit. "+(lastReadError?"Poslední chyba: "+lastReadError:"Zkontrolujte relaci po obnovení stránky.");
-   })();
-   return optimistic;
-  }
-  // Hromadné testovací operace ponechávají kontrolu výsledného obsahu.
   let lastReadError="";
   for(let attempt=0;attempt<12;attempt++){
-   setPreferenceSavingStatus(statusNode,"Dokončuji kontrolu testovací operace… ("+(attempt+1)+"/12)");
-   await new Promise(resolve=>setTimeout(resolve,1500));
-   try{
-    const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});
-    if(!response.ok){lastReadError="HTTP "+response.status;continue;}
-    const latest=await response.json();
-    if(!latest||!Array.isArray(latest.preferences)||!latest.notes){lastReadError="neočekávaná struktura zvyhodneni.json";continue;}
-    if(verify(latest)){preferenceData=latest;return latest;}
-   }catch(error){lastReadError=String(error&&error.message||error);}
+   await new Promise(resolve=>setTimeout(resolve,900));
+   try{const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});if(!response.ok){lastReadError="HTTP "+response.status;continue;}const latest=await response.json();if(!latest||!Array.isArray(latest.periods)||!latest.notes){lastReadError="neočekávaná struktura archivu";continue;}preferenceData=latest;const active=(latest.periods||[]).find(x=>x.period===latest.currentPeriod);const view={...latest,preferences:active?.preferences||[]};if(verify(view))return view;}catch(e){lastReadError=String(e&&e.message||e);}
   }
-  throw new Error("Výsledek testovací operace nebyl potvrzen. "+(lastReadError?"Poslední chyba ověření: "+lastReadError:"Zkontrolujte prosím stav soupisky."));
+  throw new Error("Zápis se nepodařilo ověřit. "+(lastReadError?"Poslední chyba: "+lastReadError:"Zkontrolujte stav po obnovení stránky."));
  }
  function renderEanPreferences(ean,isProduction,parent){
   const editable=canEditPreferences();
@@ -725,7 +683,7 @@ body.members-analysis-open{overflow:hidden}
   const section=make("section","members-preference-section");
   section.append(make("h3","","Zvýhodnění pro Aproximaci II"));
   const rows=make("div","");
-  const related=preferenceData.preferences.filter(item=>isProduction?item.sourceEanId===ean.id:item.consumerEanId===ean.id);
+  const related=activePreferenceList().filter(item=>isProduction?item.sourceEanId===ean.id:item.consumerEanId===ean.id);
   const editButtons=[];
   if(!related.length)rows.append(make("p","members-preference-muted","Zatím není nastavena žádná zvýhodňovací relace."));
   related.forEach(item=>{
@@ -832,172 +790,71 @@ body.members-analysis-open{overflow:hidden}
   parent.append(section);
  }
  const preferenceSummaryOpen=document.getElementById("membersPreferenceSummaryOpen");
- preferenceSummaryOpen.addEventListener("click",()=>{
-  const overlay=make("div","members-modal-overlay");
-  overlay.style.cssText="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48)";
-  const box=make("div","members-preference-summary");
-  const setSummaryWidth=()=>{const mainTable=document.querySelector(".members-page");const mainWidth=mainTable?.getBoundingClientRect().width||window.innerWidth;box.style.width=Math.max(0,Math.min(mainWidth*.9,window.innerWidth-32))+"px";};
-  setSummaryWidth();
-  window.addEventListener("resize",setSummaryWidth);
-  const heading=make("div","");
-  const title=make("h2","","Soupiska zvýhodnění");
-  const close=make("button","members-heading-action","Zavřít");close.type="button";close.addEventListener("click",()=>{window.removeEventListener("resize",setSummaryWidth);overlay.remove();});
-  heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
-  heading.append(title,close);box.append(heading);
-  box.append(make("p","members-preference-status","Přehled pravidel mezi výrobními zdroji a odběrnými místy, která slouží jako vstup pro Aproximaci II."));
-  box.append(make("p","members-preference-status","Testovací nulování je pouze dočasné: původní relace se nejprve uloží do zálohy a aktivní seznam se vyprázdní. Po dobu testu se má Aproximace II přeskočit. Po testu zvol „Obnovit původní soupisku“ – záloha se vrátí do aktivního seznamu a odstraní se. Nejde o trvalé smazání."));
-  const testTools=make("div","members-preference-actions");
-  const testButton=make("button","danger","Dočasné nulování pro TEST");testButton.type="button";
-  const testStatus=make("p","members-preference-status","");
-  const testModeActive=()=>!!(preferenceData.testBackup&&Array.isArray(preferenceData.testBackup.preferences));
-  const refreshTestTools=()=>{
-   testButton.textContent=testModeActive()?"Obnovit původní soupisku":"Dočasné nulování pro TEST";
-   testButton.classList.toggle("danger",!testModeActive());
-   testStatus.textContent=testModeActive()
-    ?"TEST režim je aktivní. Aproximace II se má přeskočit; původních "+preferenceData.testBackup.preferences.length+" relací je bezpečně uloženo v záloze."
-    :"Dočasné nulování uloží původní soupisku do zálohy. Po dobu testu se má Aproximace II přeskočit; po testu použij Obnovit původní soupisku.";
-   form.hidden=testModeActive();
-  };
-  let editingId="";
-  const form=make("div","members-preference-form");
-  form.style.cssText="grid-template-columns:minmax(180px,1.4fr) minmax(180px,1.4fr) minmax(120px,1fr) 90px auto auto";
-  const sourceLabel=make("label","","Výrobní zdroj"),sourceSelect=make("select");
-  sourceSelect.append(new Option("Vyber výrobní EAN…",""));
-  data.eans.filter(e=>e.direction==="výroba").forEach(e=>sourceSelect.append(new Option(preferenceEanLabel(e),e.id)));
-  sourceLabel.append(sourceSelect);
-  const consumerLabel=make("label","","Odběrné místo"),consumerSelect=make("select");
-  consumerSelect.append(new Option("Vyber odběrný EAN…",""));
-  data.eans.filter(e=>e.direction==="spotřeba").forEach(e=>consumerSelect.append(new Option(preferenceEanLabel(e),e.id)));
-  consumerLabel.append(consumerSelect);
-  const relationLabel=make("label","","Popis relace"),relationInput=make("input");
-  relationInput.type="text";relationInput.maxLength=160;relationInput.placeholder="např. syn, mamka, soused";relationLabel.append(relationInput);
-  const percentLabel=make("label","","Zvýhodnění (%)"),percentInput=make("input");
-  percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.5";percentInput.value="5";percentLabel.append(percentInput);
-  const submit=make("button","","Přidat relaci");submit.type="button";
-  const cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
-  const status=make("p","members-preference-status","");
-  testButton.addEventListener("click",async()=>{
-   if(!canEditPreferences()||testButton.disabled)return;
-   const restoring=testModeActive();
-   const prompt=restoring
-    ?"Obnovit všech "+preferenceData.testBackup.preferences.length+" původních zvýhodňovacích relací? Testovací záloha bude po obnovení odstraněna."
-    :"Dočasně vyprázdnit soupisku zvýhodnění pro test bez Aproximace II? Původní relace se bezpečně uloží do zálohy a po testu je bude možné obnovit.";
-   if(!confirm(prompt))return;
-   testButton.disabled=true;
-   try{
-    if(restoring){
-     const expected=preferenceData.testBackup.preferences;
-     await sendPreferenceAction({action:"restorePreferencesAfterTest"},latest=>{
-      if(latest.testBackup||latest.preferences.length!==expected.length)return false;
-      const fields=["id","consumerEanId","sourceEanId","relation","percent"];
-      const byId=new Map(latest.preferences.map(item=>[item.id,item]));
-      return expected.every(item=>{
-       const actual=byId.get(item.id);
-       return !!actual&&fields.every(field=>String(actual[field]??"")===String(item[field]??""));
-      });
-     },testStatus);
-    }else{
-     const expectedCount=preferenceData.preferences.length;
-     await sendPreferenceAction({action:"zeroPreferencesForTest"},latest=>
-      latest.preferences.length===0&&Array.isArray(latest.testBackup?.preferences)&&latest.testBackup.preferences.length===expectedCount,testStatus);
-    }
-    refreshTestTools();
-    renderRows();
-    status.textContent=restoring?"Původní soupiska byla obnovena.":"Soupiska je dočasně prázdná. Můžeš provést přepočet bez Aproximace II.";
-   }catch(error){
-    testStatus.textContent="Operace se nepodařila: "+String(error.message||error);
-   }finally{testButton.disabled=false;}
-  });
-  const reset=()=>{editingId="";sourceSelect.value="";consumerSelect.value="";relationInput.value="";percentInput.value="5";submit.textContent="Přidat relaci";cancel.hidden=true;};
-  cancel.addEventListener("click",()=>{reset();status.textContent="";});
-  const table=make("table",""),thead=make("thead"),headRow=make("tr");
-  const sortColumns=[{label:"Výrobní zdroj",key:"source"},{label:"Odběrné místo",key:"consumer"},{label:"Relace",key:"relation"},{label:"Zvýhodnění",key:"percent"}];
-  if(canEditPreferences())sortColumns.push({label:"Akce",key:null});
-  let sortState={key:null,direction:1};
-  sortColumns.forEach(column=>{
-   const th=make("th","",column.label);
-   if(column.key){
-    th.style.cursor="pointer";th.title="Seřadit podle: "+column.label;th.setAttribute("aria-sort","none");
-    th.addEventListener("click",()=>{
-     if(sortState.key===column.key)sortState.direction*=-1;else sortState={key:column.key,direction:1};
-     headRow.querySelectorAll("th[aria-sort]").forEach(node=>node.setAttribute("aria-sort","none"));
-     th.setAttribute("aria-sort",sortState.direction===1?"ascending":"descending");
-     th.textContent=column.label+(sortState.direction===1?" ▲":" ▼");
-     sortColumns.forEach((other,index)=>{if(other.key&&other.key!==column.key)headRow.children[index].textContent=other.label;});
-     renderRows();
-    });
-   }
-   headRow.append(th);
-  });
-  thead.append(headRow);table.append(thead);
-  const tbody=make("tbody");
-  const renderRows=()=>{
-   tbody.replaceChildren();
-   const rows=[...preferenceData.preferences].map(item=>{
-    const source=byId(data.eans,item.sourceEanId),consumer=byId(data.eans,item.consumerEanId);
-    return {item,values:{source:source?preferenceEanLabel(source):"EAN nenalezen",consumer:consumer?preferenceEanLabel(consumer):"EAN nenalezen",relation:item.relation||"—",percent:Number(item.percent)||0}};
-   });
-   if(sortState.key)rows.sort((a,b)=>{
-    const av=a.values[sortState.key],bv=b.values[sortState.key];
-    const result=typeof av==="number"&&typeof bv==="number"?av-bv:String(av).localeCompare(String(bv),"cs",{numeric:true,sensitivity:"base"});
-    return result*sortState.direction;
-   });
-   rows.forEach(({item,values})=>{
-    const row=make("tr");
-    [values.source,values.consumer,values.relation,values.percent.toLocaleString("cs-CZ")+" %"].forEach(value=>row.append(make("td","",value)));
-    if(canEditPreferences()){
-     const cell=make("td",""),actions=make("div","members-preference-actions");
-     const edit=make("button","","Upravit");edit.type="button";
-     edit.addEventListener("click",()=>{
-      editingId=item.id;sourceSelect.value=item.sourceEanId;consumerSelect.value=item.consumerEanId;relationInput.value=item.relation||"";percentInput.value=String(item.percent);
-      submit.textContent="Uložit změnu";cancel.hidden=false;status.textContent="Upravujete existující relaci.";
-      form.scrollIntoView({behavior:"smooth",block:"center"});
-     });
-     const remove=make("button","danger","Smazat");remove.type="button";
-     remove.addEventListener("click",async()=>{
-      if(!canEditPreferences()||!confirm("Opravdu odstranit toto zvýhodnění?"))return;
-      remove.disabled=true;status.textContent="Odstraňuji zvýhodnění…";
-      try{
-       const preferenceId=normalizePreferenceId(item.id);
-        await sendPreferenceAction({action:"deletePreference",preferenceId},latest=>!latest.preferences.some(p=>normalizePreferenceId(p.id)===preferenceId),status);
-       if(editingId===item.id)reset();status.textContent="Zvýhodnění bylo odstraněno.";renderRows();
-      }catch(error){status.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
-     });
+ preferenceSummaryOpen.addEventListener("click",openPreferenceArchive);
+ function activePreferencePeriod(){return (preferenceData.periods||[]).find(x=>x.period===preferenceData.currentPeriod)||null;}
+ function activePreferenceList(){return activePreferencePeriod()?.preferences||[];}
+ function preferenceArchiveSize(){return new Blob([JSON.stringify(preferenceData,null,2)+"\n"]).size;}
+ function openPreferenceArchive(){
+  if(!Array.isArray(preferenceData.periods)||!preferenceData.periods.length){alert("Archiv zvýhodnění se ještě připravuje. Obnov stránku.");return;}
+  const overlay=make("div","members-modal-overlay");overlay.style.cssText="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48)";
+  const box=make("div","members-preference-summary");box.style.cssText="width:min(1100px,94vw);max-height:90vh;overflow:auto";
+  const heading=make("div","");heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
+  const title=make("h2","","Zvýhodnění – archiv období"),close=make("button","members-heading-action","Zavřít");close.type="button";close.onclick=()=>overlay.remove();heading.append(title,close);box.append(heading);
+  box.append(make("p","members-preference-status","Každé období má vlastní uloženou podobu zvýhodnění. Nové období automaticky přebírá konečnou podobu předchozího měsíce. Historická období jsou neměnná."));
+  const controls=make("div","members-preference-actions");controls.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap";
+  const periodLabel=make("label","","Zobrazené období"),periodSelect=make("select");
+  preferenceData.periods.slice().sort((a,b)=>b.period.localeCompare(a.period)).forEach(p=>periodSelect.append(new Option(p.period+(p.status==="active"?" · aktuální":" · konečné"),p.period)));
+  periodSelect.value=preferenceData.currentPeriod;periodLabel.append(periodSelect);controls.append(periodLabel);
+  const modeValue=make("strong","",preferenceData.allocationMode==="zero"?"NULOVÉ":"AKTUÁLNÍ");
+  const modeButton=make("button","",preferenceData.allocationMode==="zero"?"Přepnout na aktuální":"Přepnout na nulové");modeButton.type="button";modeButton.disabled=!canEditPreferences();modeButton.title=canEditPreferences()?"Přepnout variantu pro Alokaci":"Přepínat může pouze ADMIN";
+  controls.append(make("span","","Předává se do Alokace:"),modeValue,modeButton);box.append(controls);
+  const sizeLine=make("p","members-preference-status","");
+  const paintSize=()=>{const bytes=preferenceArchiveSize(),warn=bytes>=200*1024,critical=bytes>=500*1024;sizeLine.style.cssText="padding:8px 10px;border-radius:6px;background:"+(critical?"#fde8e7":warn?"#fff4dd":"#e7f5ec")+";color:"+(critical?"#a12622":warn?"#875900":"#176b43");sizeLine.textContent="Velikost zvyhodneni.json: "+(bytes/1024).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" kB · "+(critical?"ČERVENÁ – optimalizovat":warn?"ORANŽOVÁ – sledovat růst":"ZELENÁ – v pořádku")+" (oranžová od 200 kB, červená od 500 kB; limit 1 MB).";};
+  paintSize();box.append(sizeLine);
+  const periodInfo=make("p","members-preference-status",""),tableHost=make("div",""),formHost=make("div",""),status=make("p","members-preference-status","");box.append(periodInfo,tableHost,formHost,status);
+  let editingId="",sortKey="source",sortDirection=1;
+  const render=()=>{
+   const selected=preferenceData.periods.find(p=>p.period===periodSelect.value);tableHost.replaceChildren();formHost.replaceChildren();paintSize();
+   if(!selected){periodInfo.textContent="Období nebylo nalezeno.";return;}
+   const current=selected.period===preferenceData.currentPeriod,editable=current&&canEditPreferences();
+   periodInfo.textContent=selected.period+(current?" · AKTUÁLNÍ – editovatelné":" · KONEČNÁ VERZE – pouze prohlížení")+" · "+selected.preferences.length+" relací";
+   const cols=[["source","Výrobní zdroj"],["consumer","Odběrné místo"],["relation","Relace"],["percent","Zvýhodnění"]];
+   const table=make("table",""),thead=make("thead"),tr=make("tr"),tbody=make("tbody");
+   cols.forEach(([key,label])=>{const th=make("th","",label);th.style.cursor="pointer";th.onclick=()=>{if(sortKey===key)sortDirection*=-1;else{sortKey=key;sortDirection=1;}render();};tr.append(th);});
+   if(editable){tr.append(make("th","","Akce"));}
+   thead.append(tr);table.append(thead);
+   let rows=selected.preferences.map(item=>{const s=byId(data.eans,item.sourceEanId),c=byId(data.eans,item.consumerEanId);return {item,source:s?preferenceEanLabel(s):"EAN nenalezen",consumer:c?preferenceEanLabel(c):"EAN nenalezen",relation:item.relation||"—",percent:Number(item.percent)||0};});
+   rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey],d=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"cs",{numeric:true,sensitivity:"base"});return d*sortDirection;});
+   let sourceSelect,consumerSelect,relationInput,percentInput,submit,cancel,form;
+   rows.forEach(({item,source,consumer,relation,percent})=>{
+    const row=make("tr","");[source,consumer,relation,percent.toLocaleString("cs-CZ")+" %"].forEach(v=>row.append(make("td","",v)));
+    if(editable){
+     const cell=make("td",""),actions=make("div","members-preference-actions"),edit=make("button","","Upravit"),remove=make("button","danger","Smazat");
+     edit.type=remove.type="button";
+     edit.onclick=()=>{editingId=item.id;sourceSelect.value=item.sourceEanId;consumerSelect.value=item.consumerEanId;relationInput.value=item.relation||"";percentInput.value=item.percent;submit.textContent="Uložit změnu";cancel.hidden=false;form.scrollIntoView({behavior:"smooth",block:"center"});};
+     remove.onclick=async()=>{if(!confirm("Opravdu odstranit toto zvýhodnění z aktuálního období?"))return;remove.disabled=true;try{const id=normalizePreferenceId(item.id);await sendPreferenceAction({action:"deletePreference",preferenceId:id},v=>!v.preferences.some(x=>normalizePreferenceId(x.id)===id),status);editingId="";status.textContent="Zvýhodnění odstraněno.";render();}catch(e){status.textContent="Odstranění se nepodařilo: "+e.message;remove.disabled=false;}};
      actions.append(edit,remove);cell.append(actions);row.append(cell);
     }
     tbody.append(row);
    });
-   if(!preferenceData.preferences.length){const row=make("tr");row.append(make("td","","Žádná zvýhodnění nejsou nastavena."));tbody.append(row);}
+   if(!rows.length){const row=make("tr"),cell=make("td","","Žádná zvýhodnění nejsou nastavena.");cell.colSpan=editable?5:4;row.append(cell);tbody.append(row);}
+   table.append(tbody);tableHost.append(table);
+   if(editable){
+    form=make("div","members-preference-form");form.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin-top:16px";
+    const sl=make("label","","Výrobní zdroj");sourceSelect=make("select");sourceSelect.append(new Option("Vyber výrobní EAN…",""));data.eans.filter(e=>e.direction==="výroba").forEach(e=>sourceSelect.append(new Option(preferenceEanLabel(e),e.id)));sl.append(sourceSelect);
+    const cl=make("label","","Odběrné místo");consumerSelect=make("select");consumerSelect.append(new Option("Vyber odběrný EAN…",""));data.eans.filter(e=>e.direction==="spotřeba").forEach(e=>consumerSelect.append(new Option(preferenceEanLabel(e),e.id)));cl.append(consumerSelect);
+    const rl=make("label","","Popis relace");relationInput=make("input");relationInput.maxLength=160;rl.append(relationInput);
+    const pl=make("label","","Zvýhodnění (%)");percentInput=make("input");percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.5";percentInput.value="5";pl.append(percentInput);
+    submit=make("button","","Přidat relaci");submit.type="button";cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
+    const actions=make("div","members-preference-actions");actions.append(submit,cancel);form.append(sl,cl,rl,pl,actions);formHost.append(form);
+    cancel.onclick=()=>{editingId="";render();};
+    submit.onclick=async()=>{const sourceEanId=sourceSelect.value,consumerEanId=consumerSelect.value,relation=relationInput.value.trim(),percent=Number(percentInput.value);if(!sourceEanId||!consumerEanId){status.textContent="Vyberte výrobní i odběrný EAN.";return;}if(!Number.isFinite(percent)||percent<=0||percent>100){status.textContent="Zadejte procento větší než 0 a nejvýše 100.";return;}const id=editingId||("pref-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8));submit.disabled=true;try{await sendPreferenceAction({action:"savePreference",preference:{id,sourceEanId,consumerEanId,relation,percent}},v=>{const saved=v.preferences.find(x=>x.id===id);return !!saved&&saved.sourceEanId===sourceEanId&&saved.consumerEanId===consumerEanId&&Number(saved.percent)===percent&&String(saved.relation||"")===relation;},status);editingId="";status.textContent="Zvýhodnění uloženo.";render();}catch(e){status.textContent="Uložení se nepodařilo: "+e.message;}finally{submit.disabled=false;}};
+   }else formHost.append(make("p","members-preference-status",current?"Režim pouze pro čtení. Úpravy může provádět pouze ADMIN nebo ADMIN-kartotéka.":"Historická konečná verze je uzamčená. Změny jsou možné pouze v aktuálním období."));
   };
-  if(canEditPreferences()){
-   testTools.append(testButton);box.append(testTools,testStatus);
-   submit.addEventListener("click",async()=>{
-    if(!canEditPreferences())return;
-    const sourceEanId=sourceSelect.value,consumerEanId=consumerSelect.value,relation=relationInput.value.trim(),percent=Number(percentInput.value);
-    if(!sourceEanId||!consumerEanId){status.textContent="Vyberte výrobní i odběrný EAN.";return;}
-    if(sourceEanId===consumerEanId){status.textContent="Výrobní a odběrný EAN nemohou být stejné.";return;}
-    if(!Number.isFinite(percent)||percent<=0||percent>100){status.textContent="Zadejte procento větší než 0 a nejvýše 100.";return;}
-    const id=editingId||("pref-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8));
-    submit.disabled=true;status.textContent="Ukládám zvýhodnění…";
-    try{
-     await sendPreferenceAction({action:"savePreference",preference:{id,sourceEanId,consumerEanId,relation,percent}},latest=>{
-      const saved=latest.preferences.find(p=>p.id===id);
-      return !!saved&&saved.sourceEanId===sourceEanId&&saved.consumerEanId===consumerEanId&&Number(saved.percent)===percent&&String(saved.relation||"")===relation;
-     },status);
-     reset();status.textContent="Zvýhodnění bylo uloženo.";renderRows();
-    }catch(error){status.textContent="Uložení se nepodařilo: "+String(error.message||error);}
-    finally{submit.disabled=false;}
-   });
-   form.append(sourceLabel,consumerLabel,relationLabel,percentLabel,submit,cancel);
-   box.append(form,status);
-  }else box.append(make("p","members-preference-status","Soupiska je pouze pro čtení – změny může provádět ADMIN nebo ADMIN-kartotéka."));
-  table.append(tbody);box.append(table);
-  renderRows();
-  if(canEditPreferences())refreshTestTools();
-  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
-  overlay.append(box);document.body.append(overlay);
- });
-
+  periodSelect.onchange=()=>{editingId="";render();};
+  modeButton.onclick=async()=>{if(!canEditPreferences())return;const next=preferenceData.allocationMode==="zero"?"active":"zero";modeButton.disabled=true;try{await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status);modeValue.textContent=next==="zero"?"NULOVÉ":"AKTUÁLNÍ";modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";status.textContent="Volba předávaných dat uložena.";}catch(e){status.textContent="Volbu se nepodařilo uložit: "+e.message;}finally{modeButton.disabled=!canEditPreferences();}};
+  overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};box.append(make("p","members-preference-status","Poznámky k EAN zůstávají součástí společné evidence kartotéky."));overlay.append(box);document.body.append(overlay);render();
+ }
 
  const edcArchiveCache={promise:null,rows:new Map()};
  function edcSnapshotMonth(file){
@@ -1491,12 +1348,11 @@ body.members-analysis-open{overflow:hidden}
   updateGlobalTreeToggle();
   Promise.all([
    fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json (HTTP "+r.status+")");return r.json();}),
-   fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
+   fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ensurePreferencePeriod"})}).then(()=>fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"})).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
   ]).then(([loadedPermissions,loadedPreferences])=>{
    if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
-   if(!loadedPreferences||!Array.isArray(loadedPreferences.preferences)||!loadedPreferences.notes)throw Error("zvyhodneni.json má neočekávanou strukturu.");
-   permissions=loadedPermissions;
-   preferenceData=loadedPreferences;
+   if(!loadedPreferences||!Array.isArray(loadedPreferences.periods)||!loadedPreferences.notes)throw Error("zvyhodneni.json nemá očekávaný archiv období.");
+   permissions=loadedPermissions;preferenceData=loadedPreferences;
    if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
   }).catch(error=>console.error("Kartotéka – pomocné soubory oprávnění/zvýhodnění:",error));
  }).catch(error=>{
