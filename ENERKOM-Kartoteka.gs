@@ -59,7 +59,24 @@ function doPost(e) {
     Logger.log('KARTOTEKA POST | success | action=' + action);
     return json_({ ok: true, result: result });
   } catch (err) {
-    Logger.log('KARTOTEKA POST | ERROR | ' + String(err && err.stack || err));
+    const errorText = String(err && err.stack || err);
+    Logger.log('KARTOTEKA POST | ERROR | ' + errorText);
+    try {
+      const diagnostic = {
+        createdAt: new Date().toISOString(),
+        action: String((e && e.postData && e.postData.contents) ? (JSON.parse(e.postData.contents).action || '') : ''),
+        error: String(err && err.message || err),
+        stack: errorText
+      };
+      const path = 'DATA_WEB/CLENOVE/diagnostika/kartoteka-error-' + Date.now() + '.json';
+      githubRequest_('put', path, {
+        message: 'Kartotéka: diagnostika chyby ukládání',
+        content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify(diagnostic, null, 2) + '\\n', 'application/json').getBytes()),
+        branch: CFG.branch
+      });
+    } catch (diagnosticError) {
+      Logger.log('KARTOTEKA DIAGNOSTIKA SELHALA | ' + String(diagnosticError && diagnosticError.stack || diagnosticError));
+    }
     return json_({ ok: false, error: String(err && err.message || err) });
   }
 }
