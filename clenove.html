@@ -8,7 +8,7 @@
 <style>
 .members-page{max-width:1440px;margin:0 auto;padding:104px 12px 20px}
 .members-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
-.members-heading h1{margin:0;color:#294d2c;font-size:16px}.members-heading-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.members-admin-controls{display:flex;align-items:center;gap:6px;flex:0 0 auto}.members-admin-controls .members-role-toggle{width:38px;height:38px;min-width:38px;flex:0 0 38px}.members-heading-icon-action{width:38px;height:38px;min-width:38px;flex:0 0 38px;display:grid;place-items:center;padding:0;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;cursor:pointer}.members-heading-icon-action svg{width:21px;height:21px;display:block}.members-heading-icon-action:hover{background:#f2f7f2}.members-role-toggle{position:relative;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #cbd5cb;border-radius:7px;background:#fff;color:#718071;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}.members-role-toggle svg{width:21px;height:21px;display:block}.members-role-toggle:hover{background:#f3f7f3;border-color:#9db49e}.members-role-toggle[aria-pressed="true"]{background:#e8f3e8;border-color:#4f8755;color:#286332;box-shadow:inset 0 0 0 1px #4f8755}.members-role-toggle:focus-visible{outline:2px solid #477b4c;outline-offset:2px}.members-role-toggle[aria-pressed="true"] .role-state-dot{position:absolute;width:7px;height:7px;right:4px;bottom:4px;border-radius:50%;background:#2f8a3c;border:1px solid #fff}.members-role-status{flex-basis:100%;margin:0;text-align:right;color:#64748b;font-size:16px;min-height:12px}.members-heading-action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}.members-heading-action:hover{background:#f2f7f2}
+.members-heading h1{margin:0;color:#294d2c;font-size:16px}.members-heading-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.members-admin-controls{display:flex;align-items:center;gap:6px;flex:0 0 auto}.members-admin-controls .members-role-toggle{width:38px;height:38px;min-width:38px;flex:0 0 38px}.members-heading-icon-action{width:38px;height:38px;min-width:38px;flex:0 0 38px;display:grid;place-items:center;padding:0;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;cursor:pointer}.members-heading-icon-action svg{width:21px;height:21px;display:block}.members-heading-icon-action:hover{background:#f2f7f2}.members-heading-icon-action.preference-mode-zero{color:#c62828;border-color:#e3aaaa;background:#fff5f5}.members-heading-icon-action.preference-mode-active{color:#2e8b45;border-color:#a9cdaa;background:#f3faf4}.members-heading-icon-action.preference-mode-unknown{color:#7b8490;border-color:#cbd5e1;background:#f1f5f9}.members-role-toggle{position:relative;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #cbd5cb;border-radius:7px;background:#fff;color:#718071;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}.members-role-toggle svg{width:21px;height:21px;display:block}.members-role-toggle:hover{background:#f3f7f3;border-color:#9db49e}.members-role-toggle[aria-pressed="true"]{background:#e8f3e8;border-color:#4f8755;color:#286332;box-shadow:inset 0 0 0 1px #4f8755}.members-role-toggle:focus-visible{outline:2px solid #477b4c;outline-offset:2px}.members-role-toggle[aria-pressed="true"] .role-state-dot{position:absolute;width:7px;height:7px;right:4px;bottom:4px;border-radius:50%;background:#2f8a3c;border:1px solid #fff}.members-role-status{flex-basis:100%;margin:0;text-align:right;color:#64748b;font-size:16px;min-height:12px}.members-heading-action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid #b9cbb9;border-radius:7px;background:#fff;color:#315d37;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}.members-heading-action:hover{background:#f2f7f2}
 .members-subtitle{margin:5px 0 0;color:#64748b;font-size:16px}
  #membersPrinciplesModal .info-dialog{transform:translateY(22px)}
 .members-workspace{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
@@ -803,6 +803,20 @@ body.members-analysis-open{overflow:hidden}
   parent.append(section);
  }
  const preferenceSummaryOpen=document.getElementById("membersPreferenceSummaryOpen");
+ function paintPreferenceSummaryStatus(status){
+  preferenceSummaryOpen.classList.remove("preference-mode-zero","preference-mode-active","preference-mode-unknown");
+  if(status==="active"){
+   preferenceSummaryOpen.classList.add("preference-mode-active");
+   preferenceSummaryOpen.title="Soupiska zvýhodnění – AKTIVNÍ";
+  }else if(status==="zero"){
+   preferenceSummaryOpen.classList.add("preference-mode-zero");
+   preferenceSummaryOpen.title="Soupiska zvýhodnění – NULOVÁ";
+  }else{
+   preferenceSummaryOpen.classList.add("preference-mode-unknown");
+   preferenceSummaryOpen.title="Soupiska zvýhodnění – ZJIŠŤUJI...";
+  }
+ }
+ paintPreferenceSummaryStatus(null);
  preferenceSummaryOpen.addEventListener("click",openPreferenceArchive);
  function activePreferencePeriod(){return (preferenceData.periods||[]).find(x=>x.period===preferenceData.currentPeriod)||null;}
  function activePreferenceList(){return activePreferencePeriod()?.preferences||[];}
@@ -898,6 +912,7 @@ body.members-analysis-open{overflow:hidden}
    if(!canEditPreferences()){status.textContent="Přepínat může pouze ADMIN nebo ADMIN-kartotéka.";return;}
    const previous=preferenceData.allocationMode,next=previous==="zero"?"active":"zero";
    modeButton.disabled=true;
+   paintPreferenceSummaryStatus(null);
    modeButton.replaceChildren();
    const modeSpinner=make("span","members-preference-spinner");modeSpinner.setAttribute("aria-hidden","true");
    modeButton.append(modeSpinner,document.createTextNode("Ukládám…"));
@@ -907,12 +922,14 @@ body.members-analysis-open{overflow:hidden}
    try{
     await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status,false);
     preferenceData.allocationMode=next;
+    paintPreferenceSummaryStatus(next);
     paintMode();
     modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";
     status.classList.remove("is-saving");
     status.textContent="Volba předávaných dat uložena.";
    }catch(e){
     preferenceData.allocationMode=previous;
+    paintPreferenceSummaryStatus(previous);
     paintMode();
     modeButton.textContent=previous==="zero"?"Přepnout na aktuální":"Přepnout na nulové";
     status.textContent="Volbu se nepodařilo uložit: "+e.message;
@@ -1421,10 +1438,12 @@ body.members-analysis-open{overflow:hidden}
    if(!loadedPreferences||!Array.isArray(loadedPreferences.periods)||!loadedPreferences.notes)throw Error("zvyhodneni.json nemá očekávaný archiv období.");
    permissions=loadedPermissions;preferenceData=loadedPreferences;
    preferenceArchiveStatus="ready";
+   paintPreferenceSummaryStatus(preferenceData.allocationMode);
    if(preferenceArchivePendingOverlay){preferenceArchivePendingOverlay.remove();preferenceArchivePendingOverlay=null;preferenceArchivePendingStatus=null;openPreferenceArchive();}
    if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
   }).catch(error=>{
    preferenceArchiveStatus="error";
+   paintPreferenceSummaryStatus(null);
    if(preferenceArchivePendingStatus)preferenceArchivePendingStatus.textContent="Centrální archiv zvýhodnění se nepodařilo načíst: "+String(error&&error.message||error)+". Stav nebyl určen.";
    if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
    console.error("Kartotéka – pomocné soubory oprávnění/zvýhodnění:",error);
