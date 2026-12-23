@@ -282,7 +282,7 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:900px){.members-analysis-options{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}}
 @media(max-width:650px){.members-analysis-series-group{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}.members-analysis-spot-settings{flex-wrap:wrap}}
 
-</style>
+.members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}</style>
 </head>
 <body>
 <main class="members-page">
@@ -1278,11 +1278,11 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v12";
+   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v13";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
-   ]).then(([dataApi,module])=>module.open({member,eans:memberEans,dataApi,initialMode:which,year:new Date().getFullYear()})).catch(error=>{
+   ]).then(([dataApi,module])=>module.open({member,eans:memberEans,members:data.members,allEans:data.eans,dataApi,initialMode:which,year:new Date().getFullYear()})).catch(error=>{
     const message=make("div","members-error","Analytické okno se nepodařilo otevřít: "+String(error.message||error));
     body.append(message);
    });
