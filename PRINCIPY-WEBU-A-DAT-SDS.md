@@ -65,7 +65,13 @@ Tento oddíl brání tomu, aby byl cílový návrh zaměněn za již dokončenou
 - **Plná SDS zatím není dokončena.** Není tedy správné tvrdit, že Index, Alokace, Členové a Ekonomika již všechny čtou centrální archiv hotových agregací.
 - Cenové skupiny a Ekonomika-reporty jsou založeny jako samostatné moduly. Jejich napojení na skutečné centrálně předpočítané agregace SDS a širší sjednocení načítání je navazující práce.
 
-## 8. Pravidla pro další vývoj
+## 8. Ověřený stav zdrojových agregací
+
+V repozitáři již existují hodinové agregace EDC výroby a sdílení v `DATA_WEB/HOURLY/{rok}/`; nejde o čtyři samostatné řádky za hodinu. Sloupce `Datum;Hodina;Poradi;Intervalu` a typická hodnota `Intervalu=4` vyjadřují sloučení čtyř čtvrthodinových vstupů do jedné hodiny. Původní čtvrthodinové EDC exporty zůstávají v `DATA_WEB/{rok}/data_edc/`. SPOT má původní 15min data v `DATA_WEB/{rok}/data_spot/` a vedle nich hodinový soubor s `price_1h` a předpočítaným denním `price_1d`. Podrobný audit a počty ověřených řádků jsou v `SDS-AUDIT-DATOVYCH-ZDROJU.md`.
+
+To však ještě neznamená, že je hotová celá SDS: chybí zejména trvalé denní/měsíční/roční EDC agregace a centrální měsíční součty sdílení podle dvojic EANd → EANo. V repozitáři zatím nebyl nalezen verzovaný proces, který EDC hodinové soubory generuje; před novou pipeline je nutné dohledat a znovu použít či řízeně nahradit skutečný existující import.
+
+## 9. Pravidla pro další vývoj
 
 1. Před vytvořením nového načítání nejprve ověřit, zda stejná data nebo agregace již v SDS či DATA_WEB existují.
 2. Nevytvářet paralelní výpočty stejných společných dat v jednotlivých stránkách.
@@ -75,6 +81,6 @@ Tento oddíl brání tomu, aby byl cílový návrh zaměněn za již dokončenou
 6. Měřit skutečné objemy stažených dat a časy zpracování; optimalizace se zavádí podle naměřeného přínosu.
 7. Nápověda, Topologie a technická dokumentace musí popisovat skutečný stav a viditelně odlišovat hotové části od plánovaných.
 
-## 9. Vztah k topologii
+## 10. Vztah k topologii
 
 Stránka `topologie.html` znázorňuje datové zdroje, centrální archiv a spotřebitelské moduly. SDS je v diagramu uvedena jako cílová společná vrstva; její přítomnost v diagramu sama o sobě neznamená, že je celá implementována. Aktuální stav je popsán v tomto dokumentu a v nápovědě Ekonomiky-reportů.
