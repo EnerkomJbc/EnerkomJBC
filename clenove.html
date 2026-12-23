@@ -1398,7 +1398,7 @@ body.members-analysis-open{overflow:hidden}
   const childBox=make("div","members-tree-children");childBox.hidden=true;
   childBox.dataset.depth=kind==="member"?"2":kind==="ean"?"3":"0";
   children.forEach(child=>childBox.append(child));
-  toggle.addEventListener("click",()=>{childBox.hidden=!childBox.hidden;toggle.textContent=childBox.hidden?"›":"⌄";toggle.setAttribute("aria-label",childBox.hidden?"Rozbalit":"Sbalit");updateGlobalTreeToggle();});
+  toggle.addEventListener("click",()=>{childBox.hidden=!childBox.hidden;toggle.textContent=childBox.hidden?"▶":"▼";toggle.setAttribute("aria-label",childBox.hidden?"Rozbalit":"Sbalit");updateGlobalTreeToggle();});
   row.append(toggle,button);wrap.append(row);if(children.length)wrap.append(childBox);
   return wrap;
  }
