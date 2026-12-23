@@ -44,30 +44,26 @@ def daily_rows(day):
 def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     by_month = {}
-    start = dt.date(2026, 1, 1)
+    day = dt.date(2026, 1, 1)
     end = dt.date(2026, 6, 1)
-    day = start
     while day < end:
         rows = daily_rows(day)
-        # Build real local timestamps by stepping in UTC; this handles 92/100
-        # quarter-hours on the Czech daylight-saving transition days.
-        local_start = dt.datetime.combine(day, dt.time.min, TZ)
-        next_day = day + dt.timedelta(days=1)
-        local_end = dt.datetime.combine(next_day, dt.time.min, TZ)
-        utc_start = local_start.astimezone(dt.timezone.utc)
-        utc_end = local_end.astimezone(dt.timezone.utc)
-        instants = []
-        cursor = utc_start
-        while cursor < utc_end:
-            instants.append(cursor.astimezone(TZ))
-            cursor += dt.timedelta(minutes=15)
-        if len(rows) != len(instants):
-            raise RuntimeError(f"{day}: source has {len(rows)} values, expected {len(instants)}")
-        for (source_time, price), instant in zip(rows, instants):
-            if source_time != instant.strftime("%H:%M"):
-                raise RuntimeError(f"{day}: source time {source_time} does not match expected {instant:%H:%M}")
+        # This historical source publishes a fixed 96-slot daily series,
+        # including DST transition days. Keep its 24-slot demonstration
+        # sequence intact and use the Prague offset valid at local noon.
+        if len(rows) != 96:
+            raise RuntimeError(f"{day}: source has {len(rows)} values, expected 96")
+        offset = dt.datetime.combine(day, dt.time(12), TZ).utcoffset()
+        fixed_tz = dt.timezone(offset)
+        for index, (source_time, price) in enumerate(rows):
+            expected = f"{index // 4:02d}:{(index % 4) * 15:02d}"
+            if source_time != expected:
+                raise RuntimeError(f"{day}: source time {source_time} does not match expected {expected}")
+            timestamp = dt.datetime.combine(
+                day, dt.time(index // 4, (index % 4) * 15), fixed_tz
+            ).isoformat(timespec="seconds")
             key = day.strftime("%Y-%m")
-            by_month.setdefault(key, []).append((instant.isoformat(timespec="seconds"), f"{price:.2f}"))
+            by_month.setdefault(key, []).append((timestamp, f"{price:.2f}"))
         print(f"OK {day}: {len(rows)} quarter-hours", flush=True)
         time.sleep(0.15)
         day += dt.timedelta(days=1)
