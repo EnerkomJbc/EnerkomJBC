@@ -665,7 +665,7 @@ body.members-analysis-open{overflow:hidden}
      const file=await response.json();
      if(!file||!file.content)lastReadError="GitHub API nevrátil obsah archivu";
      else{
-      const bytes=Uint8Array.from(atob(file.content.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+      const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
       const latest=JSON.parse(new TextDecoder("utf-8").decode(bytes));
       if(!latest||!Array.isArray(latest.periods)||!latest.notes)lastReadError="neočekávaná struktura archivu";
       else{
