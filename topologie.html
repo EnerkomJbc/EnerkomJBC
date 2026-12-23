@@ -211,6 +211,7 @@
 (()=>{const tabs=[...document.querySelectorAll('.topology-tab')],panels=[...document.querySelectorAll('.topology-panel')];tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{tabs.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));panels[i].classList.toggle('is-active',active);panels[i].hidden=!active;});}));})();
 </script>
 
+<script>
 (()=> {
  const key='enerkom.githubTokenExpiry.v1';
  const input=document.getElementById('tokenExpiryDate');
@@ -233,6 +234,7 @@
  save.addEventListener('click',()=>{const value=input.value;if(!value){try{localStorage.removeItem(key)}catch(_){}render();return;}const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime()))return;try{localStorage.setItem(key,value)}catch(_){detail.textContent='Prohlížeč nedovolil datum uložit. Zkontroluj nastavení úložiště.';return;}render();});
  render();
 })();
+</script>
 
 <script src="shared-layout.js?v=85-help-audit-2"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
