@@ -80,7 +80,7 @@ if(isAlokace){
     window.addEventListener('resize',syncSpacer);
   }
 }
-const go=(action)=>{if(action==='graph'){location.href='topologie.html';return;}try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}location.href='index.html?open='+encodeURIComponent(action);};
+const go=(action)=>{if(action==='graph'){window.ENERKOM_SYSTEM_MONITOR?.openCentered();location.href='topologie.html';return;}try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}location.href='index.html?open='+encodeURIComponent(action);};
 const bindHeaderDropdown=(wrapId,buttonId,popoverId)=>{
   const wrap=document.getElementById(wrapId),button=document.getElementById(buttonId),popover=document.getElementById(popoverId);
   if(!wrap||!button||!popover)return;
@@ -661,7 +661,7 @@ function initSystemMonitor(){
   $('[data-sm-dom]').textContent=document.getElementsByTagName('*').length.toLocaleString('cs-CZ');
   $('[data-sm-storage]').textContent=fmtBytes(storageBytes());
   $('[data-sm-long]').textContent=longTaskCount+' / '+Math.round(longTaskMs)+' ms';
-  const dm=window.ENERKOM_SYSTEM_MONITOR?.dataMetrics||{};const ds=Object.values(dm);const recordCount=ds.reduce((n,x)=>n+(Number(x.count)||0),0);const recordBytes=ds.reduce((n,x)=>n+(Number(x.bytes)||0),0);$('[data-sm-data]').textContent=ds.length?recordCount.toLocaleString('cs-CZ')+' záznamů':'Bez napojení';$('[data-sm-data-detail]').textContent=ds.length?fmtBytes(recordBytes)+' odhad dat':'Moduly zatím nehlásí počty';
+  const dm=window.ENERKOM_SYSTEM_MONITOR?.dataMetrics||{};const ds=Object.entries(dm);const recordCount=ds.reduce((n,[,x])=>n+(Number(x.count)||0),0);const recordBytes=ds.reduce((n,[,x])=>n+(Number(x.bytes)||0),0);$('[data-sm-data]').textContent=ds.length?recordCount.toLocaleString('cs-CZ')+' záznamů':'Bez napojení';$('[data-sm-data-detail]').textContent=ds.length?fmtBytes(recordBytes)+' · '+ds.map(([name,x])=>name+': '+Number(x.count||0).toLocaleString('cs-CZ')).join(' · '):'Moduly zatím nehlásí počty';
   $('[data-sm-work]').textContent=lastWork.length?lastWork.slice(-3).map(x=>x.name+': '+Math.round(x.ms)+' ms').join(' · '):'Bez napojení modulů';
  };
  try{if('PerformanceObserver'in window&&PerformanceObserver.supportedEntryTypes?.includes('longtask')){new PerformanceObserver(list=>{for(const e of list.getEntries()){longTaskCount++;longTaskMs+=e.duration;}}).observe({type:'longtask',buffered:true});}}catch(_){}
@@ -675,11 +675,14 @@ function initSystemMonitor(){
  const stopDrag=()=>{if(drag){drag=null;savePosition();}};
  handle.addEventListener('pointerup',stopDrag);handle.addEventListener('pointercancel',stopDrag);
  window.addEventListener('resize',()=>{if(enabled){const r=panel.getBoundingClientRect();panel.style.left=Math.max(0,Math.min(innerWidth-panel.offsetWidth,r.left))+'px';panel.style.top=Math.max(0,Math.min(innerHeight-42,r.top))+'px';savePosition();}});
+ const centerPanel=()=>{panel.hidden=false;panel.classList.remove('is-collapsed');launcher.hidden=true;panel.style.right='auto';panel.style.left=Math.max(0,Math.round((innerWidth-panel.offsetWidth)/2))+'px';panel.style.top=Math.max(0,Math.round((innerHeight-panel.offsetHeight)/2))+'px';savePosition();};
+ const graphButton=document.getElementById('allHistoryGraphBtn');
+ graphButton?.addEventListener('click',()=>{setEnabled(true);requestAnimationFrame(centerPanel);});
  window.ENERKOM_SYSTEM_MONITOR={
-  toggle:()=>setEnabled(!enabled),enable:()=>setEnabled(true),disable:()=>setEnabled(false),
+  toggle:()=>setEnabled(!enabled),enable:()=>setEnabled(true),disable:()=>setEnabled(false),openCentered:()=>{setEnabled(true);requestAnimationFrame(centerPanel);},
   isEnabled:()=>enabled,
-  recordWork:(name,ms)=>{if(Number.isFinite(ms)&&ms>=0){lastWork.push({name:String(name||'Výpočet').slice(0,24),ms});if(lastWork.length>20)lastWork.shift();}},
-  registerData:(name,count,bytes)=>{window.ENERKOM_SYSTEM_MONITOR.dataMetrics=window.ENERKOM_SYSTEM_MONITOR.dataMetrics||{};window.ENERKOM_SYSTEM_MONITOR.dataMetrics[String(name||'Modul')]= {count:Number(count)||0,bytes:Number(bytes)||0};},
+  recordWork:(name,ms)=>{if(Number.isFinite(ms)&&ms>=0){lastWork.push({name:String(name||'Výpočet').slice(0,32),ms});if(lastWork.length>30)lastWork.shift();}},
+  registerData:(name,count,bytes,detail='')=>{window.ENERKOM_SYSTEM_MONITOR.dataMetrics=window.ENERKOM_SYSTEM_MONITOR.dataMetrics||{};window.ENERKOM_SYSTEM_MONITOR.dataMetrics[String(name||'Modul')]= {count:Number(count)||0,bytes:Number(bytes)||0,detail:String(detail||'')};},
   measure:(name,fn)=>{const start=performance.now();try{return fn();}finally{window.ENERKOM_SYSTEM_MONITOR.recordWork(name,performance.now()-start);}}
  };
  if(enabled){panel.hidden=false;setCollapsed(collapsed);}
