@@ -1282,7 +1282,7 @@ body.members-analysis-open{overflow:hidden}
   function openAnalytics(which){
    const path="assets/js/clenove-analyza.js?v=20261223-analytics-v20";
    Promise.all([
-    loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
+    loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
    ]).then(([dataApi,module])=>module.open({member,eans:memberEans,members:data.members,allEans:data.eans,dataApi,initialMode:which,year:new Date().getFullYear()})).catch(error=>{
     const message=make("div","members-error","Analytické okno se nepodařilo otevřít: "+String(error.message||error));
@@ -1298,7 +1298,7 @@ body.members-analysis-open{overflow:hidden}
    body.append(loading);
    const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-analytics-v2":"assets/js/clenove-graf-obdobi.js?v=20261222-analytics-v2";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
-   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi,onExpand:()=>openAnalytics(which)})).catch(error=>{
+   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi,onExpand:()=>openAnalytics(which)})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
    });
   }
