@@ -156,6 +156,12 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-analysis-actions{display:flex;gap:7px}.members-analysis-icon{width:36px;height:36px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#315d37;font:22px/1 Arial,sans-serif;cursor:pointer}
 .members-analysis-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:12px 18px 10px;border-bottom:1px solid #e1e9e1;background:#fff}
 .members-analysis-control{display:flex;flex-direction:column;gap:4px;color:#64748b;font-size:12px;font-weight:650}
+.members-analysis-toolbar-spacer{flex:1 1 auto;min-width:12px}
+.members-analysis-range-controls{display:flex;align-items:end;justify-content:flex-end;gap:8px;margin-left:auto}
+.members-analysis-period-arrow{width:34px;height:34px;flex:0 0 34px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#315d37;font:26px/1 Arial,sans-serif;cursor:pointer}
+.members-analysis-period-arrow:hover{background:#edf5ed;border-color:#8eae92}
+.members-analysis-range-controls .members-analysis-control input{width:145px}
+@media(max-width:760px){.members-analysis-toolbar-spacer{display:none}.members-analysis-range-controls{width:100%;margin-left:0;justify-content:flex-end;flex-wrap:wrap}.members-analysis-range-controls .members-analysis-control{flex:1 1 125px}.members-analysis-range-controls .members-analysis-control input{width:100%}}
 .members-analysis-control select,.members-analysis-control input,.members-analysis-toolbar select,.members-analysis-toolbar input{min-height:34px;box-sizing:border-box;padding:6px 9px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:14px}
 .members-analysis-control:first-child select{min-width:220px}
 .members-analysis-control[hidden],.members-analysis-toolbar [hidden]{display:none!important}
@@ -1280,7 +1286,7 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v25";
+   const path="assets/js/clenove-analyza.js?v=20261223-period-nav-v1";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
