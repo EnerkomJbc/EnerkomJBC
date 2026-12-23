@@ -455,12 +455,12 @@
         .upload-info-compare-row .upload-month-chip:not(.complete){border-color:#e1e5e1;background:#f1f3f5;color:#7b8580}
         .upload-info-compare-mark{font-size:15px;font-weight:900;line-height:1}
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=85-map-logo-size-3"><link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=86-system-monitor-1"><link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
 </head>
 <body>
 
 
-<script src="shared-layout.js?v=85-help-audit-2"></script>
+<script src="shared-layout.js?v=86-system-monitor-1"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 <div class="container">
     <!-- Návrh 1 + Návrh 4: Firemní hlavička s logem vlevo a tlačítkem nahrání vpravo -->
@@ -701,7 +701,7 @@ window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
         </section>
         <section class="edit-guidance-section" id="membersRegistryGuidance">
           <h3>Členové – kartotéka</h3>
-          <p><strong>Aktuální stav V85:</strong> Kartotéka je samostatná stránka <code>clenove.html</code> se stromem členů a detailními kartami. Aktuální datové soubory obsahují 37 evidovaných členů, 36 odběrných EANo, 10 výrobních EANd, 38 energetických míst a 136 evidovaných vazeb. Tyto počty vycházejí z JSON souborů v <code>DATA_WEB/CLENOVE/</code> a mohou se změnit dalším importem. V archivu zvýhodnění lze v aktuálním období relace přidávat, upravovat a mazat; historická období jsou pouze pro čtení a změny vyžadují roli ADMIN nebo ADMIN-kartotéka. Neveřejné dokumentové úložiště zatím není aktivní.</p>
+          <p><strong>Aktuální stav V86:</strong> Kartotéka je samostatná stránka <code>clenove.html</code> se stromem členů a detailními kartami. Aktuální datové soubory obsahují 37 evidovaných členů, 36 odběrných EANo, 10 výrobních EANd, 38 energetických míst a 136 evidovaných vazeb. Tyto počty vycházejí z JSON souborů v <code>DATA_WEB/CLENOVE/</code> a mohou se změnit dalším importem. V archivu zvýhodnění lze v aktuálním období relace přidávat, upravovat a mazat; historická období jsou pouze pro čtení a změny vyžadují roli ADMIN nebo ADMIN-kartotéka. Neveřejné dokumentové úložiště zatím není aktivní.</p>
           <p><strong>Pravidla evidence:</strong> Členem je člověk nebo firma a členové vznikají výhradně z tabulky odběrných EANo. Výrobní EANd se přiřazují k již existujícím členům; nesmějí samy vytvářet nové členy. Jeden výrobní EANd může být navázán na více členů, pokud to zdrojová evidence potvrzuje. EAN, člen, vlastník, smluvní zákazník, energetické místo a měřicí místo jsou samostatné objekty a role se nesmějí automaticky zaměňovat. Zachovávej časovou platnost a historii vazeb.</p>
           <p><strong>Import a data:</strong> Zdrojovým sešitem je <code>GPT-data/seznam.cz.xlsx</code>. Import provádí workflow <code>.github/workflows/kartoteka-inspect.yml</code> a vytváří JSON soubory v <code>clenove/data/</code>. Členové se odvozují z odběrných EANo; výrobní EANd se párují na existující členy. Po změně struktury Excelu je nutné znovu ověřit použité sloupce, přiřazení, duplicity a úplnost importu. Přihlašovací údaje, hesla, tokeny ani jiné tajné hodnoty se nikdy neimportují.</p>
           <p><strong>Dokumenty a soukromí:</strong> Repozitář GitHub Pages je veřejný. Přihlašovací údaje a tajné hodnoty do něj nepatří. Faktury, smlouvy, soukromé fotografie a další neveřejné dokumenty se ukládají pouze do neveřejného úložiště. Dokumentová část kartotéky zůstává vypnutá, dokud nebude takové úložiště připravené. Přihlášení v klientském rozhraní je pouze vizuální vstupní brána, nikoli skutečné zabezpečení dat.</p>
@@ -709,7 +709,7 @@ window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
         </section>
         <h4>Aktuální pravidla pro další úpravy</h4>
         <p><strong>Jeden aktuální soubor pravidel:</strong> tato část popisuje platný stav a platný způsob práce, nikoli kroniku starých pokynů. Novější výslovně dohodnuté pravidlo nahrazuje starší; překonané znění se upraví nebo odstraní. Neudržuj vedle sebe protichůdné pokyny ani duplicitní historii. Úplná chronologie verzí a buildů patří pouze do společné Historie verzí v zápatí. Pracovní záznam v zápatí obsahuje pouze aktuální stav, dohody a otevřené úkoly.</p>
-        <p><strong>Aktuální technický základ:</strong> celý web je ve verzi <strong>V85</strong>; algoritmus ALOKACE je samostatně označen <strong>OPT-2.06</strong>. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, jediná pracovní větev je <strong>main</strong>. Hlavní verze se mění pouze po výslovném společném potvrzení. Pokud není jasné, zda jde o pokračování stejné verze, nebo novou verzi, před úpravou se zeptej.</p>
+        <p><strong>Aktuální technický základ:</strong> celý web je ve verzi <strong>V86</strong>; algoritmus ALOKACE je samostatně označen <strong>OPT-2.06</strong>. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, jediná pracovní větev je <strong>main</strong>. Hlavní verze se mění pouze po výslovném společném potvrzení. Pokud není jasné, zda jde o pokračování stejné verze, nebo novou verzi, před úpravou se zeptej.</p>
         <ol>
           <li><strong>Nejprve aktuální GitHub:</strong> před každou prací načti nejnovější dotčené soubory z větve <code>main</code>. Starší souhrny, lokální kopie a dřívější dohody nepovažuj za aktuální, pokud je novější rozhodnutí nebo stav repozitáře nahradily. Na začátku navazující práce ověř také pracovní záznam v zápatí proti skutečným souborům.</li>
           <li><strong>Verze a nasazení:</strong> build je globální číslo úspěšného GitHub Pages workflow run a při změně hlavní verze se neresetuje. Zrušené a neúspěšné běhy nejsou nasazení. Commit není nasazení: před potvrzením publikace ověř <code>status=completed</code>, <code>conclusion=success</code> a shodu <code>head_sha</code> buildu s aktuálním HEAD větve <code>main</code>. Rozsahy buildů eviduj pouze podle úspěšných nasazení. Verzi, build a odpovídající texty udržuj synchronně v hlavičce, zápatí, historii, nápovědách a pokynech.</li>
