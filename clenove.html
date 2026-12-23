@@ -631,6 +631,7 @@ body.members-analysis-open{overflow:hidden}
   }
  
  const canEditPreferences=()=>activeRole==="ADMIN"||activeRole==="ADMIN-KARTOTEKA";
+ const normalizePreferenceId=value=>String(value??"").trim();
  const preferenceEanLabel=ean=>{
   const site=byId(data.sites,ean.energySiteId);
   return eanDisplayName(ean,site)+" · "+(ean.direction==="výroba"?"EANd ":"EANo ")+String(ean.ean||"").slice(-6);
@@ -650,7 +651,8 @@ body.members-analysis-open{overflow:hidden}
     const index=optimistic.preferences.findIndex(p=>p.id===item.id);
     if(index>=0)optimistic.preferences[index]=item;else optimistic.preferences.push(item);
    }else if(action==="deletePreference"){
-    optimistic.preferences=optimistic.preferences.filter(p=>p.id!==payload.preferenceId);
+    const deletedId=normalizePreferenceId(payload.preferenceId);
+     optimistic.preferences=optimistic.preferences.filter(p=>normalizePreferenceId(p.id)!==deletedId);
    }else{
     optimistic.notes[payload.eanId]=payload.note;
    }
@@ -742,7 +744,8 @@ body.members-analysis-open{overflow:hidden}
      if(!confirm("Opravdu odstranit toto zvýhodnění?"))return;
      remove.disabled=true;formStatus.textContent="Odstraňuji zvýhodnění…";
      try{
-      await sendPreferenceAction({action:"deletePreference",preferenceId:item.id},latest=>!latest.preferences.some(p=>p.id===item.id),formStatus);
+      const preferenceId=normalizePreferenceId(item.id);
+       await sendPreferenceAction({action:"deletePreference",preferenceId},latest=>!latest.preferences.some(p=>normalizePreferenceId(p.id)===preferenceId),formStatus);
       renderMemberWorkspace(currentMemberId,ean.id);
      }catch(error){formStatus.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
     });
@@ -955,7 +958,8 @@ body.members-analysis-open{overflow:hidden}
       if(!canEditPreferences()||!confirm("Opravdu odstranit toto zvýhodnění?"))return;
       remove.disabled=true;status.textContent="Odstraňuji zvýhodnění…";
       try{
-       await sendPreferenceAction({action:"deletePreference",preferenceId:String(item.id||"").trim()},latest=>!latest.preferences.some(p=>String(p.id||"").trim()===String(item.id||"").trim()),status);
+       const preferenceId=normalizePreferenceId(item.id);
+        await sendPreferenceAction({action:"deletePreference",preferenceId},latest=>!latest.preferences.some(p=>normalizePreferenceId(p.id)===preferenceId),status);
        if(editingId===item.id)reset();status.textContent="Zvýhodnění bylo odstraněno.";renderRows();
       }catch(error){status.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
      });
