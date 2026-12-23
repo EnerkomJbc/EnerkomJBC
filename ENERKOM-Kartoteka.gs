@@ -167,7 +167,8 @@ function savePreference_(input) {
 }
 
 function deletePreference_(preferenceId) {
-  preferenceId = requiredString_(preferenceId, 'Chybí ID zvýhodnění.');
+  preferenceId = normalizePreferenceId_(preferenceId);
+  if (!preferenceId) throw new Error('Chybí ID zvýhodnění.');
   return withLock_(function () {
     const file = githubGet_(CFG.preferencesPath);
     const data = JSON.parse(file.text);
@@ -176,7 +177,9 @@ function deletePreference_(preferenceId) {
       throw new Error('Během testovacího nulování nelze měnit relace. Nejprve obnovte původní soupisku.');
     }
     const before = data.preferences.length;
-    data.preferences = data.preferences.filter(function (item) { return String(item.id || '').trim() !== preferenceId; });
+    data.preferences = data.preferences.filter(function (item) {
+      return normalizePreferenceId_(item.id) !== preferenceId;
+    });
     if (data.preferences.length === before) throw new Error('Zvýhodnění nebylo nalezeno.');
     githubPut_(CFG.preferencesPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: zrušení zvýhodnění ' + preferenceId);
@@ -289,6 +292,10 @@ function withLock_(callback) {
   lock.waitLock(20000);
   try { return callback(); }
   finally { lock.releaseLock(); }
+}
+
+function normalizePreferenceId_(value) {
+  return String(value == null ? '' : value).trim();
 }
 
 function requiredString_(value, message) {
