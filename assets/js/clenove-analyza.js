@@ -114,8 +114,8 @@ function createModal(ctx){
   }catch(e){if(id===request){status.textContent="Chyba načítání: "+String(e.message||e);plot.replaceChildren(make("div","members-analysis-empty",String(e.message||e)));}}
  }
  [mode,year,month,from,to].forEach(el=>el.addEventListener("change",()=>{setVisibility();load();}));apply.addEventListener("click",load);
- line.addEventListener("click",()=>{if(lineOn&&barOn)return;lineOn=!lineOn;if(!lineOn&&!barOn)lineOn=true;syncStyleButtons();draw();});
- bar.addEventListener("click",()=>{if(barOn&&lineOn)return;barOn=!barOn;if(!lineOn&&!barOn)barOn=true;syncStyleButtons();draw();});
+ line.addEventListener("click",()=>{if(lineOn&&!barOn)return;lineOn=!lineOn;syncStyleButtons();draw();});
+ bar.addEventListener("click",()=>{if(barOn&&!lineOn)return;barOn=!barOn;syncStyleButtons();draw();});
  metricButtons.addEventListener("click",ev=>{const b=ev.target.closest("button[data-metric]");if(!b)return;const c=metricChecks.get(b.dataset.metric);c.checked=!c.checked;syncMetricButtons();draw();});
  metrics.addEventListener("change",()=>{syncMetricButtons();draw();});eanList.addEventListener("change",draw);
  spot.addEventListener("change",()=>{setVisibility();if(spot.checked)load();else{spotData.clear();draw();}});vat.addEventListener("change",()=>{if(spot.checked)load();});fee.addEventListener("change",()=>{if(spot.checked)load();});
