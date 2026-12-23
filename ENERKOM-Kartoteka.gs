@@ -263,3 +263,124 @@ function json_(value) {
   return ContentService.createTextOutput(JSON.stringify(value))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+
+/**
+ * Diagnostika zápisu kartotéky.
+ * Spustit ručně v editoru Apps Script funkcí TEST_kartotekaZapis.
+ * Produkční archiv ani EANy nemění; ověří GitHub GET/PUT/GET/DELETE
+ * na jednorázovém testovacím souboru a zapíše přesný průběh do Protokolu spuštění.
+ */
+function TEST_kartotekaZapis() {
+  const started = new Date();
+  const testPath = 'DATA_WEB/CLENOVE/_diagnostics/kartoteka-test-' +
+    Utilities.formatDate(started, 'UTC', 'yyyyMMdd-HHmmss') + '-' +
+    String(started.getTime()).slice(-5) + '.json';
+  let testFileSha = '';
+  const results = [];
+
+  function step_(name, fn) {
+    try {
+      const value = fn();
+      results.push({ step: name, status: 'OK', detail: value || '' });
+      Logger.log('TEST OK | ' + name + (value ? ' | ' + value : ''));
+      return value;
+    } catch (err) {
+      const message = String(err && err.message || err);
+      results.push({ step: name, status: 'CHYBA', detail: message });
+      Logger.log('TEST CHYBA | ' + name + ' | ' + message);
+      throw new Error(name + ': ' + message);
+    }
+  }
+
+  Logger.log('=== TEST KARTOTEKY – ZAČÁTEK ===');
+  try {
+    step_('GITHUB_TOKEN', function () {
+      const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+      if (!token) throw new Error('Chybí Script Property GITHUB_TOKEN.');
+      return 'token je nastaven (' + token.length + ' znaků)';
+    });
+
+    const archive = step_('ČTENÍ ARCHIVU', function () {
+      const file = githubGet_(CFG.preferencesPath);
+      const data = JSON.parse(file.text);
+      if (!data || data.schemaVersion !== 2 || !Array.isArray(data.periods)) {
+        throw new Error('Archiv nemá očekávanou strukturu schemaVersion 2 / periods[].');
+      }
+      const active = data.periods.find(function (p) { return p.period === data.currentPeriod; });
+      if (!active || !Array.isArray(active.preferences)) {
+        throw new Error('Aktuální období nebo jeho preferences[] chybí.');
+      }
+      return { data: data, detail: 'období ' + data.currentPeriod + ', relací ' + active.preferences.length };
+    });
+    Logger.log('TEST INFO | ČTENÍ ARCHIVU | ' + archive.detail);
+
+    step_('ČTENÍ EANŮ', function () {
+      const eans = getEans_();
+      const directions = Array.from(new Set(eans.map(function (x) { return x.direction; }))).sort();
+      if (!eans.length) throw new Error('Seznam EANů je prázdný.');
+      if (directions.indexOf('spotřeba') < 0 || directions.indexOf('výroba') < 0) {
+        throw new Error('V seznamu EANů chybí směr spotřeba nebo výroba.');
+      }
+      return eans.length + ' EANů; směry: ' + directions.join(', ');
+    });
+
+    step_('ZÁMEK', function () {
+      return withLock_(function () { return 'ScriptLock lze získat a uvolnit.'; });
+    });
+
+    const put = step_('ZÁPIS TESTOVACÍHO SOUBORU', function () {
+      const payload = {
+        message: 'Diagnostika kartotéky – dočasný test zápisu',
+        content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify({
+          test: true,
+          createdAt: new Date().toISOString(),
+          archivePeriod: archive.data.currentPeriod
+        }, null, 2) + '\\n', 'application/json').getBytes()),
+        branch: CFG.branch
+      };
+      const response = githubRequest_('put', testPath, payload);
+      if (!response.content || !response.content.sha) {
+        throw new Error('GitHub nepotvrdil vytvoření testovacího souboru.');
+      }
+      testFileSha = response.content.sha;
+      return 'GitHub vytvořil dočasný soubor.';
+    });
+
+    step_('OVĚŘENÍ ZÁPISU', function () {
+      const saved = githubGet_(testPath);
+      const parsed = JSON.parse(saved.text);
+      if (parsed.test !== true) throw new Error('Obsah testovacího souboru se neshoduje.');
+      testFileSha = saved.sha;
+      return 'zapsaný obsah byl z GitHubu znovu načten.';
+    });
+
+    step_('SMAZÁNÍ TESTOVACÍHO SOUBORU', function () {
+      const response = githubRequest_('delete', testPath, {
+        message: 'Úklid diagnostiky kartotéky',
+        sha: testFileSha,
+        branch: CFG.branch
+      });
+      testFileSha = '';
+      return 'dočasný soubor byl odstraněn.';
+    });
+
+    Logger.log('=== TEST KARTOTÉKY – VŠECHNY KROKY OK ===');
+    return { ok: true, results: results };
+  } catch (err) {
+    Logger.log('=== TEST KARTOTÉKY – SELHAL: ' + String(err && err.message || err) + ' ===');
+    if (testFileSha) {
+      try {
+        githubRequest_('delete', testPath, {
+          message: 'Úklid neúspěšné diagnostiky kartotéky',
+          sha: testFileSha,
+          branch: CFG.branch
+        });
+        Logger.log('TEST ÚKLID | dočasný soubor odstraněn.');
+      } catch (cleanupErr) {
+        Logger.log('TEST ÚKLID CHYBA | ' + String(cleanupErr && cleanupErr.message || cleanupErr));
+      }
+    }
+    throw err;
+  }
+}
