@@ -499,6 +499,9 @@ body.members-analysis-open{overflow:hidden}
  let data={members:[],sites:[],eans:[]};
  let permissions={schemaVersion:1,members:[]};
  let preferenceData={schemaVersion:2,currentPeriod:"",allocationMode:null,notes:{},periods:[]};
+ let preferenceArchiveStatus="loading";
+ let preferenceArchivePendingOverlay=null;
+ let preferenceArchivePendingStatus=null;
  let currentMemberId="";
  const PERMISSIONS_JSON_URL="DATA_WEB/CLENOVE/opravneni.json";
  const PERMISSIONS_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/opravneni.json";
@@ -654,6 +657,16 @@ body.members-analysis-open{overflow:hidden}
   throw new Error("Zápis se nepodařilo ověřit. "+(lastReadError?"Poslední chyba: "+lastReadError:"Zkontrolujte stav po obnovení stránky."));
  }
  function renderEanPreferences(ean,isProduction,parent){
+  if(preferenceArchiveStatus!=="ready"){
+   const loading=make("section","members-preference-section");
+   loading.append(make("h3","","Zvýhodnění"));
+   const status=make("p","members-preference-status");
+   if(preferenceArchiveStatus==="loading"){
+    const spinner=make("span","members-preference-spinner");spinner.setAttribute("aria-hidden","true");
+    status.append(spinner,document.createTextNode(" Ověřuji společný stav zvýhodnění z centrálního archivu…"));
+   }else status.textContent="Centrální archiv zvýhodnění se nepodařilo načíst. Stav nebyl určen; obnov stránku a zkus načtení znovu.";
+   loading.append(status);parent.append(loading);return;
+  }
   const editable=canEditPreferences();
   const noteSection=make("section","members-preference-section");
   noteSection.append(make("h3","","Poznámka"));
@@ -795,7 +808,20 @@ body.members-analysis-open{overflow:hidden}
  function activePreferenceList(){return activePreferencePeriod()?.preferences||[];}
  function preferenceArchiveSize(){return new Blob([JSON.stringify(preferenceData,null,2)+"\n"]).size;}
  function openPreferenceArchive(){
-  if(!Array.isArray(preferenceData.periods)||!preferenceData.periods.length){alert("Archiv zvýhodnění se ještě připravuje. Obnov stránku.");return;}
+  if(preferenceArchiveStatus!=="ready"){
+   if(preferenceArchivePendingOverlay)preferenceArchivePendingOverlay.remove();
+   const overlay=make("div","members-modal-overlay");overlay.style.cssText="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48)";
+   const box=make("div","members-preference-summary");box.style.cssText="width:min(520px,94vw);padding:24px";
+   const status=make("p","members-preference-status");
+   if(preferenceArchiveStatus==="loading"){
+    const spinner=make("span","members-preference-spinner");spinner.setAttribute("aria-hidden","true");
+    status.append(spinner,document.createTextNode(" Ověřuji společný stav zvýhodnění z centrálního archivu…"));
+   }else status.textContent="Centrální archiv zvýhodnění se nepodařilo načíst. Stav nebyl určen; zavři okno a obnov stránku.";
+   const close=make("button","members-heading-action","Zavřít");close.type="button";close.onclick=()=>{overlay.remove();if(preferenceArchivePendingOverlay===overlay){preferenceArchivePendingOverlay=null;preferenceArchivePendingStatus=null;}};
+   box.append(status,close);overlay.append(box);document.body.append(overlay);
+   preferenceArchivePendingOverlay=overlay;preferenceArchivePendingStatus=status;return;
+  }
+  if(!Array.isArray(preferenceData.periods)||!preferenceData.periods.length){alert("Centrální archiv neobsahuje žádná období. Stav zvýhodnění nelze určit.");return;}
   const overlay=make("div","members-modal-overlay");overlay.style.cssText="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48)";
   const box=make("div","members-preference-summary");box.style.cssText="width:min(1100px,94vw);max-height:90vh;overflow:auto";
   const heading=make("div","");heading.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px";
@@ -1394,8 +1420,15 @@ body.members-analysis-open{overflow:hidden}
    if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
    if(!loadedPreferences||!Array.isArray(loadedPreferences.periods)||!loadedPreferences.notes)throw Error("zvyhodneni.json nemá očekávaný archiv období.");
    permissions=loadedPermissions;preferenceData=loadedPreferences;
+   preferenceArchiveStatus="ready";
+   if(preferenceArchivePendingOverlay){preferenceArchivePendingOverlay.remove();preferenceArchivePendingOverlay=null;preferenceArchivePendingStatus=null;openPreferenceArchive();}
    if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
-  }).catch(error=>console.error("Kartotéka – pomocné soubory oprávnění/zvýhodnění:",error));
+  }).catch(error=>{
+   preferenceArchiveStatus="error";
+   if(preferenceArchivePendingStatus)preferenceArchivePendingStatus.textContent="Centrální archiv zvýhodnění se nepodařilo načíst: "+String(error&&error.message||error)+". Stav nebyl určen.";
+   if(currentMemberId)renderMemberWorkspace(currentMemberId,null);
+   console.error("Kartotéka – pomocné soubory oprávnění/zvýhodnění:",error);
+  });
  }).catch(error=>{
   count.textContent="Chyba načtení";
   tree.replaceChildren(make("div","members-error","Základní data kartotéky se nepodařilo načíst: "+String(error&&error.message||error)));
