@@ -1232,6 +1232,7 @@ const KML_POINTS = [
 
     function processRawMatrix(matrix, onProcessed = null, sourceMode = 'github') {
         if (!matrix || matrix.length < 2) { if (typeof onProcessed === 'function') onProcessed(false); return; }
+        const monitorCalculationStarted = performance.now();
         if (sourceMode === 'github') {
             lastGithubMatrix = matrix.map(row => Array.isArray(row) ? row.slice() : row);
             lastGithubDateRanges = activeFilenameDateRanges ? activeFilenameDateRanges.map(range => ({ from:new Date(range.from), to:new Date(range.to) })) : null;
@@ -1277,6 +1278,9 @@ const KML_POINTS = [
 
         updateDateTitleDynamic(datesFrom, datesTo);
         buildNetworkAndTables();
+        const monitorBytes = rawData.reduce((sum,row)=>sum+(String(row.src||'').length+String(row.dst||'').length+24)*2,0);
+        window.ENERKOM_SYSTEM_MONITOR?.registerData('Index · sdílení',rawData.length,monitorBytes,matrix.length+' řádků vstupního CSV');
+        window.ENERKOM_SYSTEM_MONITOR?.recordWork('Index · mapa a grafy',performance.now()-monitorCalculationStarted);
         if (typeof onProcessed === 'function') onProcessed(true);
     }
 
@@ -1972,6 +1976,7 @@ initAndRenderGeoMap = function() {
         if(gdprModal) gdprModal.style.display='none';
     }});
     document.getElementById('allHistoryGraphBtn').addEventListener('click', () => {
+        window.ENERKOM_SYSTEM_MONITOR?.openCentered();
         location.href = 'topologie.html';
     });
     let allHistorySummaries = [];
