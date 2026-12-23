@@ -215,6 +215,23 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:900px){.members-analysis-overlay{padding:98px 1vw 8px}.members-analysis-window{width:98vw;height:calc(100vh - 112px);min-width:0;min-height:0}.members-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.members-analysis-options{gap:7px}.members-analysis-plot svg{min-height:230px}}
 @media(max-width:600px){.members-analysis-overlay{padding-top:92px}.members-analysis-window{height:calc(100vh - 106px)}.members-analysis-header{padding:11px}.members-analysis-toolbar{padding:9px;gap:7px}.members-analysis-options{padding:8px}.members-analysis-chart-area{padding:8px}.members-analysis-footer{padding:7px}.members-analysis-heading h2{font-size:17px}.members-analysis-control:first-child select{min-width:0}}
 
+
+/* Souhrnné / samostatné zobrazení a ikony sjednocené s grafem Alokace */
+.members-analysis-metric-toggle,.members-analysis-mode-toggle,.members-analysis-chart-types button,.members-analysis-spot-toggle{height:36px;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.members-analysis-metric-toggle svg,.members-analysis-mode-toggle svg,.members-analysis-chart-types svg,.members-analysis-spot-toggle svg{width:17px;height:17px;flex:0 0 17px}
+.members-analysis-aggregation{display:inline-flex;align-items:center;gap:5px}
+.members-analysis-mode-toggle{padding:6px 11px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#405447;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.members-analysis-mode-toggle.is-active{border-color:#6d9a72;background:#e8f2e8;color:#285d32;box-shadow:inset 0 0 0 1px #b8d0ba}
+.members-analysis-spot-toggle{gap:6px;padding:5px 13px}
+.members-analysis-options .members-analysis-segment{height:36px;min-height:36px;align-items:center;margin-left:auto}
+.members-analysis-chart-types button{padding:5px 10px;font-size:13px}
+.members-analysis-chart-types button svg{width:16px;height:16px}
+.members-analysis-options .members-analysis-control[hidden]{display:none!important}
+.members-analysis-options .members-analysis-control span{white-space:nowrap}
+.members-analysis-metric-toggle:focus-visible,.members-analysis-mode-toggle:focus-visible,.members-analysis-chart-types button:focus-visible,.members-analysis-spot-toggle:focus-within{outline:2px solid #477b4c;outline-offset:2px}
+@media(max-width:900px){.members-analysis-options .members-analysis-segment{margin-left:0}}
+@media(max-width:600px){.members-analysis-aggregation{flex:1 1 auto}.members-analysis-mode-toggle{flex:1}.members-analysis-options .members-analysis-segment{margin-left:auto}}
+
 /* Sjednocení výšky záložek bez zmenšení ikony Člen; běžná váha textu ve stromu */
 .members-record-tabs-scroller .members-record-tab{height:45px;min-height:45px;box-sizing:border-box}
 .members-record-tabs-scroller .members-record-tab[aria-selected="true"]{padding-bottom:10px}
@@ -1218,7 +1235,7 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v7";
+   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v8";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
