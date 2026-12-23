@@ -50,6 +50,12 @@ function doPost(e) {
     } else if (action === 'setPreferenceMode') {
       requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
       result = setPreferenceMode_(body.mode);
+    } else if (action === 'saveEconomicPricing') {
+      requireRole_(body.role, ['ADMIN']);
+      result = saveEconomicPricing_(body.archive);
+    } else if (action === 'saveEconomicReport') {
+      requireRole_(body.role, ['ADMIN']);
+      result = saveEconomicReport_(body.report);
     } else if (action === 'ensurePreferencePeriod') {
       result = ensurePreferenceArchive_();
     } else {
@@ -138,6 +144,33 @@ function setMemberRoles_(memberId, roles) {
 }
 
 
+function saveEconomicPricing_(archive) {
+  if (!archive || archive.schemaVersion !== 1 || !Array.isArray(archive.periods)) throw new Error('Neplatná evidence cenových skupin.');
+  return withLock_(function () {
+    var path='DATA_WEB/EKONOMIKA/cenove-skupiny.json', file=null;
+    try { file=githubGet_(path); } catch (e) {}
+    var content=JSON.stringify(archive,null,2)+'\n';
+    if(file) githubPut_(path,content,file.sha,'Ekonomika: uložení cenových skupin');
+    else githubRequest_('put',path,{message:'Ekonomika: vytvoření cenových skupin',content:Utilities.base64Encode(Utilities.newBlob(content,'application/json').getBytes()),branch:CFG.branch});
+    return {path:path,savedAt:new Date().toISOString()};
+  });
+}
+function saveEconomicReport_(report) {
+  if (!report || !/^20\\d{2}-(0[1-9]|1[0-2])$/.test(String(report.period||'')) || !Array.isArray(report.relations) || !report.totals) throw new Error('Neplatná struktura měsíčního reportu.');
+  return withLock_(function () {
+    var path='DATA_WEB/EKONOMIKA/report-'+report.period+'.json', file=null;
+    try { file=githubGet_(path); } catch (e) {}
+    if(file) {
+      var previous=JSON.parse(file.text);
+      if(previous.status==='closed') throw new Error('Uzavřený report nelze přepsat. Pro opravu je nutné vytvořit novou revizi.');
+      githubPut_(path,JSON.stringify(report,null,2)+'\\n',file.sha,'Ekonomika: uložení reportu '+report.period);
+    } else {
+      var content=JSON.stringify(report,null,2)+'\\n';
+      githubRequest_('put',path,{message:'Ekonomika: vytvoření reportu '+report.period,content:Utilities.base64Encode(Utilities.newBlob(content,'application/json').getBytes()),branch:CFG.branch});
+    }
+    return {path:path,status:report.status,savedAt:new Date().toISOString()};
+  });
+}
 function currentPreferenceMonth_() {
   return Utilities.formatDate(new Date(), 'Europe/Prague', 'yyyy-MM');
 }
