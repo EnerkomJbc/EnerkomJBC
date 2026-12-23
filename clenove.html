@@ -498,7 +498,7 @@ body.members-analysis-open{overflow:hidden}
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
  let permissions={schemaVersion:1,members:[]};
- let preferenceData={schemaVersion:1,notes:{},preferences:[]};
+ let preferenceData={schemaVersion:2,currentPeriod:"",allocationMode:null,notes:{},periods:[]};
  let currentMemberId="";
  const PERMISSIONS_JSON_URL="DATA_WEB/CLENOVE/opravneni.json";
  const PERMISSIONS_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/opravneni.json";
@@ -811,11 +811,13 @@ body.members-analysis-open{overflow:hidden}
   const modeCaption=make("span","","");
   modeIndicator.append(modeLight,modeValue,modeCaption);
   const paintMode=()=>{
+   const known=preferenceData.allocationMode==="zero"||preferenceData.allocationMode==="active";
    const zero=preferenceData.allocationMode==="zero";
-   modeValue.textContent=zero?"NULOVÉ":"AKTUÁLNÍ";
-   modeCaption.textContent=zero?"Je zvolena prázdná sada relací.":"Je zvolena aktivní sada zvýhodnění.";
-   modeIndicator.style.cssText="display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:260px;padding:12px 15px;border:2px solid "+(zero?"#c62828":"#2e8b45")+";border-radius:8px;background:"+(zero?"#fff0ef":"#edf8ef")+";color:"+(zero?"#a12622":"#176b43")+";font-size:16px;line-height:1.35";
-   modeLight.style.cssText="display:inline-block;width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:"+(zero?"#d32f2f":"#2e9b49")+";box-shadow:0 0 0 4px "+(zero?"#f7d8d6":"#d4ebd8");
+   modeValue.textContent=known?(zero?"NULOVÉ":"AKTUÁLNÍ"):"NAČÍTÁM STAV";
+   modeCaption.textContent=known?(zero?"Je zvolena prázdná sada relací.":"Je zvolena aktivní sada zvýhodnění."):"Skutečný režim zatím není ověřen z archivu.";
+   const color=known?(zero?"#c62828":"#2e8b45"):"#64748b",background=known?(zero?"#fff0ef":"#edf8ef"):"#f1f5f9",foreground=known?(zero?"#a12622":"#176b43"):"#475569";
+   modeIndicator.style.cssText="display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:260px;padding:12px 15px;border:2px solid "+color+";border-radius:8px;background:"+background+";color:"+foreground+";font-size:16px;line-height:1.35";
+   modeLight.style.cssText="display:inline-block;width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:"+color+";box-shadow:0 0 0 4px "+(known?(zero?"#f7d8d6":"#d4ebd8"):"#e2e8f0");
    modeValue.style.cssText="font-size:18px;font-weight:800;letter-spacing:.03em";
    modeCaption.style.cssText="font-weight:600";
   };
@@ -1387,7 +1389,7 @@ body.members-analysis-open{overflow:hidden}
   updateGlobalTreeToggle();
   Promise.all([
    fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json (HTTP "+r.status+")");return r.json();}),
-   fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ensurePreferencePeriod"})}).then(()=>fetch(PREFERENCES_VERIFY_URL+"?v="+Date.now(),{cache:"no-store"})).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
+   fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ensurePreferencePeriod"})}).catch(error=>{console.warn("Kartotéka – vytvoření období se nepodařilo, načítám existující archiv:",error);}).then(()=>fetch(PREFERENCES_VERIFY_URL+"?v="+Date.now(),{cache:"no-store"})).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
   ]).then(([loadedPermissions,loadedPreferences])=>{
    if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
    if(!loadedPreferences||!Array.isArray(loadedPreferences.periods)||!loadedPreferences.notes)throw Error("zvyhodneni.json nemá očekávaný archiv období.");
