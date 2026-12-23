@@ -84,3 +84,12 @@ To však ještě neznamená, že je hotová celá SDS: chybí zejména trvalé d
 ## 10. Vztah k topologii
 
 Stránka `topologie.html` znázorňuje datové zdroje, centrální archiv a spotřebitelské moduly. SDS je v diagramu uvedena jako cílová společná vrstva; její přítomnost v diagramu sama o sobě neznamená, že je celá implementována. Aktuální stav je popsán v tomto dokumentu a v nápovědě Ekonomiky-reportů.
+
+
+## 11. Upřesnění po načtení exportu hlavního Apps Scriptu
+
+V repozitáři je nyní dohledán uživatelem dodaný export `GPT-data/Code-opraveny.txt` (3 129 řádků; hlavička uvádí web V80 a datum 18. 12. 2026). Tento soubor obsahuje hlavní importní proces i funkční hodinovou vrstvu EDC. Import nejprve ověřuje původní CSV na GitHubu, následně publikuje hodinové soubory do `DATA_WEB/HOURLY/{rok}/` a vstupy z Upload odstraňuje až po ověření. Hodinová vrstva tedy není nově navrhovaný paralelní proces; SDS na ni musí navázat.
+
+Export zatím neobsahuje centrální denní, měsíční a roční EDC agregace ani agregace sdílení podle EANd → EANo. To je další samostatná fáze po existujícím hodinovém převodu. Přesná shoda exportu s aktuálně nasazeným Apps Scriptem není z textového souboru nezávisle ověřitelná; před náhradou produkčního kódu se musí porovnat s aktuálním Code.gs.
+
+Kontrola archivu 24. 12. 2026 navíc zjistila, že hodinová výroba existuje pro leden–prosinec 2026, ale hodinové sdílení pouze pro únor–prosinec 2026. Leden sdílení se při backfillu nesmí považovat za nulový měsíc; musí být veden jako chybějící zdroj, dokud nebude dohledán nebo doplněn.
