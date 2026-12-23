@@ -87,8 +87,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-preference-note-save{margin-top:8px}
 .members-preference-status{margin:8px 0 0;color:#64748b;font-size:16px;line-height:1.45}.members-preference-status.is-saving{display:flex;align-items:center;gap:9px;color:#315d37;font-weight:600}.members-preference-spinner{display:inline-block;vertical-align:middle;width:17px;height:17px;flex:0 0 17px;border:2px solid #cbdccf;border-top-color:#2f7b3b;border-radius:50%;animation:membersPreferenceSpin .75s linear infinite}@keyframes membersPreferenceSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.members-preference-spinner{animation-duration:2s}}
 .members-preference-total{margin:8px 0 0;color:#334155;font-size:16px;font-weight:650}
-.members-preference-summary{width:90%;max-width:none;max-height:90vh;box-sizing:border-box;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
-.members-preference-summary h2{margin:0 0 6px;color:#294d2c}.members-preference-summary table{width:100%;border-collapse:collapse;font-size:16px}.members-preference-summary th,.members-preference-summary td{padding:8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}.members-preference-summary th{background:#f7faf7;color:#64748b}.members-preference-summary .members-preference-intro{margin:8px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.members-preference-summary .members-preference-table th,.members-preference-summary .members-preference-table td{padding:4px 8px;line-height:1.25}.members-preference-actions{display:flex;align-items:center;gap:4px}.members-preference-actions button{width:25px;height:24px;min-width:25px;padding:3px;display:inline-grid;place-items:center;border:1px solid #cbd8cb;border-radius:5px;background:#fff;color:#526b55;cursor:pointer;font-size:0;line-height:1}.members-preference-actions button svg{width:13px;height:13px;display:block}.members-preference-actions button:hover{background:#edf5ee}.members-preference-actions button.danger{color:#c62828;border-color:#e3aaaa}.members-preference-actions button.danger:hover{background:#fff0ef}.members-preference-row{padding:5px 0;gap:6px}
+.members-preference-period-label{display:inline-flex;align-items:center;gap:8px;color:#526452;font-size:16px;font-weight:650}.members-preference-period-select{min-width:190px;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:16px;cursor:pointer}.members-preference-period-select:focus{outline:2px solid #477b4c;outline-offset:1px}.members-preference-summary{width:90%;max-width:none;max-height:90vh;box-sizing:border-box;overflow:auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.members-preference-summary h2{margin:0 0 6px;color:#294d2c}.members-preference-summary table{width:100%;border-collapse:collapse;font-size:16px}.members-preference-summary th,.members-preference-summary td{padding:8px;border-bottom:1px solid #e8eee8;text-align:left;vertical-align:top}.members-preference-summary th{background:#f7faf7;color:#64748b}.members-preference-summary .members-preference-intro{margin:8px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.members-preference-summary .members-preference-table th,.members-preference-summary .members-preference-table td{padding:4px 8px;line-height:1.25}.members-preference-table-actions{display:flex;align-items:center;gap:4px}.members-preference-table-actions button{width:25px;height:24px;min-width:25px;padding:3px;display:inline-grid;place-items:center;border:1px solid #cbd8cb;border-radius:5px;background:#fff;color:#526b55;cursor:pointer;font-size:0;line-height:1}.members-preference-table-actions button svg{width:13px;height:13px;display:block}.members-preference-table-actions button:hover{background:#edf5ee}.members-preference-table-actions button.danger{color:#c62828;border-color:#e3aaaa}.members-preference-table-actions button.danger:hover{background:#fff0ef}.members-preference-row{padding:5px 0;gap:6px}
 @media(max-width:720px){.members-preference-row,.members-preference-form{grid-template-columns:1fr 1fr}.members-preference-actions{grid-column:1/-1}.members-preference-summary{padding:14px}}
 
 .members-record-tabs{overflow-x:auto;scrollbar-width:none;min-width:0}.members-record-tabs::-webkit-scrollbar{display:none}
@@ -707,9 +707,9 @@ body.members-analysis-open{overflow:hidden}
    row.append(make("strong","",Number(item.percent).toLocaleString("cs-CZ")+" %"));
    if(editable){
     const actions=make("div","members-preference-actions");
-    const edit=make("button","","");edit.type="button";edit.title="Upravit zvýhodnění";edit.setAttribute("aria-label","Upravit zvýhodnění");edit.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>';
+    const edit=make("button","","Upravit");edit.type="button";edit.title="Upravit zvýhodnění";edit.setAttribute("aria-label","Upravit zvýhodnění");
     editButtons.push({button:edit,item});
-    const remove=make("button","danger","");remove.type="button";remove.title="Smazat zvýhodnění";remove.setAttribute("aria-label","Smazat zvýhodnění");remove.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+    const remove=make("button","danger","Smazat");remove.type="button";remove.title="Smazat zvýhodnění";remove.setAttribute("aria-label","Smazat zvýhodnění");
     remove.addEventListener("click",async()=>{
      if(!canEditPreferences())return;
      if(!confirm("Opravdu odstranit toto zvýhodnění?"))return;
@@ -842,7 +842,7 @@ body.members-analysis-open{overflow:hidden}
   const title=make("h2","","Zvýhodnění – archiv období"),close=make("button","members-heading-action","Zavřít");close.type="button";close.onclick=()=>overlay.remove();heading.append(title,close);box.append(heading);
   const archiveIntro=make("p","members-preference-status members-preference-intro","Každý měsíc má vlastní archiv; nové období přebírá předchozí. Historická období jsou pouze pro čtení.");box.append(archiveIntro);
   const controls=make("div","members-preference-actions");controls.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap";
-  const periodLabel=make("label","","Zobrazené období"),periodSelect=make("select");
+  const periodLabel=make("label","members-preference-period-label","Zobrazené období"),periodSelect=make("select","members-preference-period-select");
   preferenceData.periods.slice().sort((a,b)=>b.period.localeCompare(a.period)).forEach(p=>periodSelect.append(new Option(p.period+(p.status==="active"?" · aktuální":" · konečné"),p.period)));
   periodSelect.value=preferenceData.currentPeriod;periodLabel.append(periodSelect);controls.append(periodLabel);
   const modeIndicator=make("div","members-preference-mode-state","");
@@ -885,7 +885,7 @@ body.members-analysis-open{overflow:hidden}
    rows.forEach(({item,source,consumer,relation,percent})=>{
     const row=make("tr","");[source,consumer,relation,percent.toLocaleString("cs-CZ")+" %"].forEach(v=>row.append(make("td","",v)));
     if(editable){
-     const cell=make("td",""),actions=make("div","members-preference-actions"),edit=make("button","",""),remove=make("button","danger","");
+     const cell=make("td",""),actions=make("div","members-preference-table-actions"),edit=make("button","",""),remove=make("button","danger","");
      edit.type=remove.type="button";
      edit.title="Upravit zvýhodnění";edit.setAttribute("aria-label","Upravit zvýhodnění");
      edit.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>';
