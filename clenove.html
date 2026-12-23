@@ -650,11 +650,26 @@ body.members-analysis-open{overflow:hidden}
   await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
   if(!waitForArchive)return {allocationMode:payload.mode};
   let lastReadError="";
-  for(let attempt=0;attempt<40;attempt++){
-   await new Promise(resolve=>setTimeout(resolve,900));
-   try{const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt,{cache:"no-store"});if(!response.ok){lastReadError="HTTP "+response.status;continue;}const latest=await response.json();if(!latest||!Array.isArray(latest.periods)||!latest.notes){lastReadError="neočekávaná struktura archivu";continue;}preferenceData=latest;const active=(latest.periods||[]).find(x=>x.period===latest.currentPeriod);const view={...latest,preferences:active?.preferences||[]};if(verify(view))return view;}catch(e){lastReadError=String(e&&e.message||e);}
+  const deadline=Date.now()+10000;
+  let attempt=0;
+  while(Date.now()<deadline){
+   try{
+    const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt++,{cache:"no-store"});
+    if(!response.ok)lastReadError="HTTP "+response.status;
+    else{
+     const latest=await response.json();
+     if(!latest||!Array.isArray(latest.periods)||!latest.notes)lastReadError="neočekávaná struktura archivu";
+     else{
+      preferenceData=latest;
+      const active=(latest.periods||[]).find(x=>x.period===latest.currentPeriod);
+      const view={...latest,preferences:active?.preferences||[]};
+      if(verify(view))return view;
+     }
+    }
+   }catch(e){lastReadError=String(e&&e.message||e);}
+   await new Promise(resolve=>setTimeout(resolve,350));
   }
-  throw new Error("Zápis se nepodařilo ověřit. "+(lastReadError?"Poslední chyba: "+lastReadError:"Zkontrolujte stav po obnovení stránky."));
+  throw new Error("Zápis nebyl potvrzen do 10 sekund. "+(lastReadError?"Poslední chyba: "+lastReadError:"Ověření archivu zatím nevrátilo uloženou změnu."));
  }
  function renderEanPreferences(ean,isProduction,parent){
   if(preferenceArchiveStatus!=="ready"){
