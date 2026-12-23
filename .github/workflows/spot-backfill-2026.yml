@@ -1,0 +1,40 @@
+name: Jednorázové doplnění historického SPOT 2026
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/spot-backfill-2026.yml"
+      - "scripts/backfill_spot_2026.py"
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Načíst repozitář
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Připravit Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Nainstalovat parser
+        run: pip install requests beautifulsoup4
+
+      - name: Stáhnout a ověřit ceny OTE
+        run: python scripts/backfill_spot_2026.py
+
+      - name: Uložit doplněný archiv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DATA_WEB/2026/data_spot/spot_2026-01.csv DATA_WEB/2026/data_spot/spot_2026-02.csv DATA_WEB/2026/data_spot/spot_2026-03.csv DATA_WEB/2026/data_spot/spot_2026-04.csv DATA_WEB/2026/data_spot/spot_2026-05.csv
+          git commit -m "Doplnit historické SPOT ceny leden až květen 2026"
+          git push origin main
