@@ -141,11 +141,11 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 /* Analytické okno grafů člena – načítá se až po výslovném otevření */
 .members-graph-head{align-items:center}
 .members-graph-expand{position:relative;isolation:isolate;width:34px;height:32px;flex:0 0 34px;display:grid;place-items:center;padding:0;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#315d37;cursor:pointer}
-.members-graph-expand::before{content:"";position:absolute;inset:-2px;z-index:0;border-radius:8px;padding:1.5px;background:conic-gradient(from 0deg,transparent 0deg 300deg,#f04438 326deg,#ff9a45 343deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:members-expand-ring 2.8s linear infinite;pointer-events:none}
+.members-graph-expand::before{content:"";position:absolute;z-index:0;left:0;top:0;width:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f04438,#ff9a45);offset-path:inset(-2px round 8px);offset-distance:0%;offset-rotate:auto;animation:members-expand-worm 3.2s linear infinite;pointer-events:none;box-shadow:0 0 3px rgba(240,68,56,.35)}
 .members-graph-expand svg{position:relative;z-index:1;width:19px;height:19px;display:block}
 .members-graph-expand:hover{background:#fff5f2;border-color:#e58b32}
-@keyframes members-expand-ring{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.members-graph-expand::before{animation:none;background:linear-gradient(135deg,#f04438,#ff9a45)}}
+@keyframes members-expand-worm{to{offset-distance:100%}}
+@media(prefers-reduced-motion:reduce){.members-graph-expand::before{animation:none;offset-distance:0%;background:linear-gradient(90deg,#f04438,#ff9a45)}}
 .members-analysis-overlay{position:fixed;inset:0;z-index:2147483200;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;padding:108px 3vw 12px;background:rgba(22,34,25,.48);backdrop-filter:blur(2px)}
 .members-analysis-window{display:flex;flex-direction:column;width:90vw;height:calc(100vh - 122px);max-width:1296px;max-height:1200px;min-width:min(760px,94vw);min-height:min(420px,calc(100vh - 122px));overflow:hidden;border:1px solid #b9cbb9;border-radius:12px;background:#f8faf8;box-shadow:0 18px 60px rgba(0,0,0,.28);color:#26352a}
 .members-analysis-overlay.is-maximized{padding:0}.members-analysis-window.is-maximized{width:100vw;height:100vh;max-width:none;max-height:none;min-width:0;min-height:0;border-radius:0}
