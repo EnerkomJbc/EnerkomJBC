@@ -281,3 +281,22 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .map-watermark-wordmark{display:flex;flex-direction:column;justify-content:center;gap:1px;color:#749c75;font-family:'Audiowide',sans-serif;font-weight:400;line-height:1.04;white-space:nowrap;letter-spacing:.2px}
 .map-watermark-wordmark span:first-child{font-size:13px}
 .map-watermark-wordmark span:last-child{font-size:12px;color:#1e293b;letter-spacing:.1px}
+
+/* V86 – plovoucí systémový monitor */
+.ek-system-monitor{position:fixed;z-index:2147483000;top:126px;right:12px;left:auto;width:302px;max-width:calc(100vw - 24px);max-height:calc(100vh - 28px);overflow:auto;border:1px solid #9fbea1;border-radius:9px;background:#fff;color:#26352a;box-shadow:0 8px 28px rgba(20,45,24,.24);font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ek-system-monitor[hidden],.ek-sm-launcher[hidden]{display:none!important}
+.ek-sm-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;background:#edf5ed;border-bottom:1px solid #cbd9cb;cursor:move;touch-action:none;user-select:none}
+.ek-sm-title{display:flex;align-items:center;gap:7px;color:#294d2c;font-weight:750;font-size:12px}
+.ek-sm-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dceedd}
+.ek-sm-actions{display:flex;gap:4px}
+.ek-sm-actions button{width:25px;height:23px;border:1px solid #cbd9cb;border-radius:5px;background:#fff;color:#365b39;font-size:17px;line-height:1;cursor:pointer}
+.ek-sm-body{padding:9px;display:grid;gap:8px}
+.ek-sm-item,.ek-sm-grid>div{min-width:0;padding:7px 8px;border:1px solid #e2ebe2;border-radius:6px;background:#fbfdfb}
+.ek-sm-item>span,.ek-sm-grid span{display:block;color:#64748b;font-size:10px}
+.ek-sm-item>strong{display:block;margin-top:2px;color:#294d2c;font-size:17px;font-variant-numeric:tabular-nums}
+.ek-sm-item>small{display:block;margin-top:2px;color:#718071;font-size:10px;overflow-wrap:anywhere}
+.ek-sm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ek-sm-grid strong{display:block;margin-top:3px;color:#334b36;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ek-sm-foot{color:#7b8790;font-size:9px;line-height:1.4}
+.ek-sm-launcher{position:fixed;z-index:2147483000;left:12px;top:126px;min-width:48px;height:29px;padding:0 9px;border:1px solid #9fbea1;border-radius:7px;background:#edf5ed;color:#294d2c;box-shadow:0 3px 12px rgba(20,45,24,.2);font:750 10px system-ui,sans-serif;cursor:pointer}
+@media(max-width:600px){.ek-system-monitor{top:84px;right:8px;width:280px;max-width:calc(100vw - 16px)}.ek-sm-launcher{top:84px;left:8px}}
