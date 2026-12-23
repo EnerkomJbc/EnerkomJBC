@@ -1584,7 +1584,11 @@ body.members-analysis-open{overflow:hidden}
  ]).then(([members,sites,eans])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
   data={members,sites,eans};
+  const memberDataBytes=(JSON.stringify(members).length+JSON.stringify(sites).length+JSON.stringify(eans).length)*2;
+  window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · evidence',members.length+sites.length+eans.length,memberDataBytes,members.length+' členů · '+sites.length+' míst · '+eans.length+' EAN');
+  const memberTreeStarted=performance.now();
   renderTree();
+  window.ENERKOM_SYSTEM_MONITOR?.recordWork('Členové · vykreslení evidence',performance.now()-memberTreeStarted);
   updateGlobalTreeToggle();
   Promise.all([
    fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json (HTTP "+r.status+")");return r.json();}),
