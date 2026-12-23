@@ -1,3 +1,4 @@
+ # Jednorázový historický import – spuštění po opravě DST
 name: Jednorázové doplnění historického SPOT 2026
 
 on:
@@ -19,18 +20,14 @@ jobs:
         with:
           ref: main
           persist-credentials: true
-
       - name: Připravit Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Nainstalovat parser
         run: pip install requests beautifulsoup4
-
       - name: Stáhnout a ověřit ceny OTE
         run: python scripts/backfill_spot_2026.py
-
       - name: Uložit doplněný archiv
         run: |
           git config user.name "github-actions[bot]"
