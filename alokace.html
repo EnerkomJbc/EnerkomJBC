@@ -410,8 +410,8 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
   group.querySelector('[data-rounded-total]').textContent=allocationOptimized?rows.reduce((a,row)=>a+Math.round(numVal(row.querySelector('[data-final-percent]').value)),0)+' %':'−';
  }
  // Pracovní sklad běží v samostatném skriptu; zpřístupníme mu stejný výpočet, ne jeho kopii.
- window.ENERKOM_RECALC_ALLOCATION_GROUP=recalcAllocationGroup;
- $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>recalcAllocationGroup(g,true));
+ window.ENERKOM_RECALC_ALLOCATION_GROUP=(...args)=>{const started=performance.now();try{return recalcAllocationGroup(...args)}finally{window.ENERKOM_SYSTEM_MONITOR?.recordWork('Alokace · přepočet skupiny',performance.now()-started)}};
+ $('proposalTables').querySelectorAll('[data-allocation-group]').forEach(g=>window.ENERKOM_RECALC_ALLOCATION_GROUP(g,true));
  const historyFmt=value=>Number(value||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
  let allocationHistoryExpanded=false;
  const renderAllocationHistory=()=>{
@@ -807,7 +807,7 @@ function loadPeriod(){
  $('analysisStatus').textContent=p.current?'Načítám aktuální data MARFY…':'Načítám historická data MARFY…';$('proposalTables').innerHTML='<div class="alokace-empty">Načítám výchozí data a pracovní návrh…</div>';
  if(!p.config){$('analysisStatus').textContent='Pro toto období chybí potřebná vstupní data.';$('proposalTables').innerHTML='<div class="alokace-empty">Chybí provozní nebo doplňující CSV MARFY.</div>';return}
  let a=null,c=null,e=[],structure=[],failed=false,edcDone=false,structureDone=false;
- const done=()=>{if(requestId!==periodLoadSequence||failed||a===null||c===null||!edcDone||!structureDone)return;try{buildAnalysis(a,c,e,structure,p);if(window.refreshAllocationOutlierReview)window.refreshAllocationOutlierReview()}catch(err){$('analysisStatus').textContent='Chyba zpracování: '+err.message;$('proposalTables').innerHTML='<div class="alokace-empty">'+esc(err.message)+'</div>'}};
+ const done=()=>{if(requestId!==periodLoadSequence||failed||a===null||c===null||!edcDone||!structureDone)return;try{const monitorStarted=performance.now();buildAnalysis(a,c,e,structure,p);const monitorBytes=(a.length+c.length+e.reduce((n,x)=>n+(x||'').length,0)+structure.reduce((n,x)=>n+(x||'').length,0))*2;const monitorCount=(a.trim().split(/\\r?\\n/).length-1)+(c.trim().split(/\\r?\\n/).length-1)+e.reduce((n,x)=>n+(x?x.trim().split(/\\r?\\n/).length-1:0),0)+structure.reduce((n,x)=>n+(x?x.trim().split(/\\r?\\n/).length-1:0),0);window.ENERKOM_SYSTEM_MONITOR?.registerData('Alokace · vstupní EDC/MARFY',monitorCount,monitorBytes,p.key+' · '+allocationDetailBaseConfig.length+' vazeb EANd → EANo');window.ENERKOM_SYSTEM_MONITOR?.recordWork('Alokace · sestavení návrhu',performance.now()-monitorStarted);if(window.refreshAllocationOutlierReview)window.refreshAllocationOutlierReview()}catch(err){$('analysisStatus').textContent='Chyba zpracování: '+err.message;$('proposalTables').innerHTML='<div class="alokace-empty">'+esc(err.message)+'</div>'}};
  loadCSV(p.actual.file.id,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='Provozní CSV MARFY se nepodařilo načíst: '+d.error;return}a=d.content;done()});
  loadCSV(p.config.file.id,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){failed=true;$('analysisStatus').textContent='Doplňující sestavu MARFY se nepodařilo načíst: '+d.error;return}c=d.content;done()});
  if(p.consumptionCandidates?.length){let remaining=p.consumptionCandidates.length;e=new Array(remaining);p.consumptionCandidates.forEach((file,index)=>loadCSV(file.path,d=>{if(requestId!==periodLoadSequence)return;if(!d.ok){e[index]='';}else e[index]=d.content;if(--remaining===0){e=e.filter(Boolean);edcDone=true;done()}}))}else{edcDone=true;done()}
@@ -1877,6 +1877,7 @@ loadPeriods();
   const payload=sourcePayload();
   if(!payload||!rowsRoot()?.querySelector('[data-allocation-row]'))return;
   initStarted=true;
+  const monitorInitStarted=performance.now();
   try{
    await allocationRepositoryLoadPromise;
    if(!allocationRepositoryReady)throw new Error('Archiv historie se nepodařilo načíst: '+allocationRepositoryError);
@@ -1890,6 +1891,7 @@ loadPeriods();
    updateAllocationWindowPreview();
    state.phase='priority-ready';state.priorityRate=numberOf(document.getElementById('allocationPriorityRate')?.value)??10;state.rows=collectRows();state.updatedAt=timestamp();
    root.querySelectorAll('[data-allocation-group]').forEach(group=>{if(typeof window.ENERKOM_RECALC_ALLOCATION_GROUP!=='function')throw new Error('Společný přepočet skupiny není dostupný.');window.ENERKOM_RECALC_ALLOCATION_GROUP(group,true)});
+   window.ENERKOM_SYSTEM_MONITOR?.recordWork('Alokace · inicializace',performance.now()-monitorInitStarted);
    state.phase='approximation-ready';state.rows=collectRows();state.updatedAt=timestamp();
    // Inicializace stránky je pouze lokální. Zápis do GitHubu proběhne až po skutečné ruční změně uživatele.
    window.ENERKOM_WORKSTATE_OK=true;initDone=true;
