@@ -160,6 +160,11 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-analysis-range-controls{display:flex;align-items:end;justify-content:flex-end;gap:8px;margin-left:auto}
 .members-analysis-period-arrow{width:34px;height:34px;flex:0 0 34px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#315d37;font:26px/1 Arial,sans-serif;cursor:pointer}
 .members-analysis-period-arrow:hover{background:#edf5ed;border-color:#8eae92}
+.members-analysis-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 10px;color:#64748b;font-size:14px}
+.members-analysis-breadcrumb-link{padding:2px 3px;border:0;background:transparent;color:#315d37;font:inherit;font-weight:650;cursor:pointer}
+.members-analysis-breadcrumb-link:hover{text-decoration:underline}
+.members-analysis-breadcrumb-current{color:#26352a;font-weight:750}
+.members-analysis-breadcrumb-separator{color:#94a3b8;font-size:18px}
 .members-analysis-range-controls .members-analysis-control input{width:145px}
 @media(max-width:760px){.members-analysis-toolbar-spacer{display:none}.members-analysis-range-controls{width:100%;margin-left:0;justify-content:flex-end;flex-wrap:wrap}.members-analysis-range-controls .members-analysis-control{flex:1 1 125px}.members-analysis-range-controls .members-analysis-control input{width:100%}}
 .members-analysis-control select,.members-analysis-control input,.members-analysis-toolbar select,.members-analysis-toolbar input{min-height:34px;box-sizing:border-box;padding:6px 9px;border:1px solid #cbd8cb;border-radius:6px;background:#fff;color:#26352a;font:inherit;font-size:14px}
@@ -1286,7 +1291,7 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261223-period-nav-v1";
+   const path="assets/js/clenove-analyza.js?v=20261223-period-nav-v2";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
