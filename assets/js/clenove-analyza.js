@@ -54,7 +54,7 @@ function createModal(ctx){
  const month=make("select","");MONTHS.forEach((m,i)=>{const o=make("option","",m);o.value=String(i+1);month.append(o);});month.value=String(new Date().getMonth()+1);
  const from=make("input","");from.type="date";const currentMonth=String(new Date().getMonth()+1).padStart(2,"0"),lastDay=new Date(initialYear,new Date().getMonth()+1,0).getDate();from.value=initialYear+"-"+currentMonth+"-01";const to=make("input","");to.type="date";to.value=initialYear+"-"+currentMonth+"-"+String(lastDay).padStart(2,"0");
  const apply=btn("Použít rozsah","members-analysis-apply");toolbar.append(control("Zobrazení",mode),control("Rok",year),control("Měsíc",month),control("Od",from),control("Do",to),apply);
- const options=make("div","members-analysis-options"),metricButtons=make("div","members-analysis-metric-buttons"),metricChecks=new Map();
+ const options=make("div","members-analysis-options"),metricButtons=make("div","members-analysis-metric-buttons");
  METRICS.forEach(m=>{const b=btn(m.label,"members-analysis-metric-toggle is-active");b.dataset.metric=m.key;b.style.setProperty("--metric-color",m.color);metricButtons.append(b);});
  const spotWrap=make("label","members-analysis-spot-toggle"),spot=make("input","");spot.type="checkbox";spotWrap.append(spot,make("strong","","SPOT"));
  const vatWrap=make("label","members-analysis-check"),vat=make("input","");vat.type="checkbox";vat.checked=true;vatWrap.append(vat,make("span","","DPH 21 %"));
