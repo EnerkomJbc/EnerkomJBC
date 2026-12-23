@@ -625,7 +625,7 @@ function initSystemMonitor(){
   </div>
   <div class="ek-sm-body">
    <div class="ek-sm-item"><span>JavaScript heap</span><strong data-sm-heap>—</strong><small data-sm-heap-detail>Rozsah dostupný v tomto prohlížeči</small></div>
-   <div class="ek-sm-item"><span>Načtené zdroje</span><strong data-sm-resources>—</strong><small data-sm-resource-detail>Souhrn zdrojů stránky</small></div>
+   <div class="ek-sm-item"><span>Načtené zdroje</span><strong data-sm-resources>—</strong><small data-sm-resource-detail>Souhrn zdrojů stránky</small><small data-sm-breakdown></small></div>
    <div class="ek-sm-grid">
     <div><span>DOM prvky</span><strong data-sm-dom>—</strong></div>
     <div><span>Webové úložiště</span><strong data-sm-storage>—</strong></div>
@@ -645,7 +645,7 @@ function initSystemMonitor(){
  const setEnabled=value=>{enabled=!!value;try{localStorage.setItem(KEY+':enabled',enabled?'1':'0');}catch(_){}if(enabled){collapsed=false;panel.classList.remove('is-collapsed');launcher.hidden=true;}panel.hidden=!enabled;if(!enabled)launcher.hidden=true;else render();document.dispatchEvent(new CustomEvent('enerkom:system-monitor',{detail:{enabled}}));};
  const setCollapsed=value=>{collapsed=!!value;panel.classList.toggle('is-collapsed',collapsed);launcher.hidden=!enabled||!collapsed;};
  const fmtBytes=n=>{if(!Number.isFinite(n)||n<0)return'—';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i===0?0:1)+' '+u[i];};
- const storageBytes=()=>{let total=0;for(const store of [window.localStorage,window.sessionStorage]){try{for(let i=0;i<store.length;i++){const k=store.key(i);total+=((k||'').length+(store.getItem(k)||'').length)*2;}}catch(_){}}return total;};
+ const storageBytes=()=>{let total=0;for(const get of [()=>window.localStorage,()=>window.sessionStorage]){try{const store=get();for(let i=0;i<store.length;i++){const k=store.key(i);total+=((k||'').length+(store.getItem(k)||'').length)*2;}}catch(_){}}return total;};
  const render=()=>{
   if(!enabled)return;
   const mem=performance&&performance.memory;
@@ -654,9 +654,10 @@ function initSystemMonitor(){
    $('[data-sm-heap-detail]').textContent=Number.isFinite(mem.jsHeapSizeLimit)?Math.round(mem.usedJSHeapSize/mem.jsHeapSizeLimit*100)+' % z limitu · zbývá přibližně '+fmtBytes(Math.max(0,mem.jsHeapSizeLimit-mem.usedJSHeapSize)):'Limit paměti není dostupný';
   }else{$('[data-sm-heap]').textContent='Nezjištěno';$('[data-sm-heap-detail]').textContent='Prohlížeč neposkytuje performance.memory';}
   const entries=performance.getEntriesByType('resource');
-  let bytes=0,known=0;for(const e of entries){const n=e.transferSize||e.encodedBodySize;if(Number.isFinite(n)&&n>0){bytes+=n;known++;}}
+  let bytes=0,known=0;const byType={js:0,css:0,data:0};for(const e of entries){const n=e.transferSize||e.encodedBodySize;if(Number.isFinite(n)&&n>0){bytes+=n;known++;const u=String(e.name||'').split('?')[0].toLowerCase();if(/\\.js$/.test(u))byType.js+=n;else if(/\\.css$/.test(u))byType.css+=n;else if(/\\.(csv|json)$/.test(u))byType.data+=n;}}
   $('[data-sm-resources]').textContent=fmtBytes(bytes);
   $('[data-sm-resource-detail]').textContent=entries.length+' požadavků · velikost dostupná u '+known;
+  $('[data-sm-breakdown]').textContent='JS '+fmtBytes(byType.js)+' · CSS '+fmtBytes(byType.css)+' · CSV/JSON '+fmtBytes(byType.data);
   $('[data-sm-dom]').textContent=document.getElementsByTagName('*').length.toLocaleString('cs-CZ');
   $('[data-sm-storage]').textContent=fmtBytes(storageBytes());
   $('[data-sm-long]').textContent=longTaskCount+' / '+Math.round(longTaskMs)+' ms';
@@ -677,6 +678,7 @@ function initSystemMonitor(){
   toggle:()=>setEnabled(!enabled),enable:()=>setEnabled(true),disable:()=>setEnabled(false),
   isEnabled:()=>enabled,
   recordWork:(name,ms)=>{if(Number.isFinite(ms)&&ms>=0){lastWork.push({name:String(name||'Výpočet').slice(0,24),ms});if(lastWork.length>20)lastWork.shift();}},
+  registerData:(name,count,bytes)=>{window.ENERKOM_SYSTEM_MONITOR.dataMetrics=window.ENERKOM_SYSTEM_MONITOR.dataMetrics||{};window.ENERKOM_SYSTEM_MONITOR.dataMetrics[String(name||'Modul')]= {count:Number(count)||0,bytes:Number(bytes)||0};},
   measure:(name,fn)=>{const start=performance.now();try{return fn();}finally{window.ENERKOM_SYSTEM_MONITOR.recordWork(name,performance.now()-start);}}
  };
  if(enabled)panel.hidden=false;
