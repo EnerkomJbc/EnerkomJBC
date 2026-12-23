@@ -1235,7 +1235,7 @@ body.members-analysis-open{overflow:hidden}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
-   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v8";
+   const path="assets/js/clenove-analyza.js?v=20261223-analytics-v9";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261222-auto-date-range","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
