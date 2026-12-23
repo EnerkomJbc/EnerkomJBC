@@ -804,9 +804,23 @@ body.members-analysis-open{overflow:hidden}
   const periodLabel=make("label","","Zobrazené období"),periodSelect=make("select");
   preferenceData.periods.slice().sort((a,b)=>b.period.localeCompare(a.period)).forEach(p=>periodSelect.append(new Option(p.period+(p.status==="active"?" · aktuální":" · konečné"),p.period)));
   periodSelect.value=preferenceData.currentPeriod;periodLabel.append(periodSelect);controls.append(periodLabel);
-  const modeValue=make("strong","",preferenceData.allocationMode==="zero"?"NULOVÉ":"AKTUÁLNÍ");
-  const modeButton=make("button","",preferenceData.allocationMode==="zero"?"Přepnout na aktuální":"Přepnout na nulové");modeButton.type="button";modeButton.disabled=!canEditPreferences();modeButton.title=canEditPreferences()?"Přepnout variantu pro Alokaci":"Přepínat může pouze ADMIN";
-  controls.append(make("span","","Předává se do Alokace:"),modeValue,modeButton);box.append(controls);
+  const modeIndicator=make("div","members-preference-mode-state","");
+  const modeLight=make("span","members-preference-mode-light","");
+  const modeValue=make("strong","","");
+  const modeCaption=make("span","","");
+  modeIndicator.append(modeLight,modeValue,modeCaption);
+  const paintMode=()=>{
+   const zero=preferenceData.allocationMode==="zero";
+   modeValue.textContent=zero?"NULOVÉ":"AKTUÁLNÍ";
+   modeCaption.textContent=zero?"Je zvolena prázdná sada relací.":"Je zvolena aktivní sada zvýhodnění.";
+   modeIndicator.style.cssText="display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:260px;padding:12px 15px;border:2px solid "+(zero?"#c62828":"#2e8b45")+";border-radius:8px;background:"+(zero?"#fff0ef":"#edf8ef")+";color:"+(zero?"#a12622":"#176b43")+";font-size:16px;line-height:1.35";
+   modeLight.style.cssText="display:inline-block;width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:"+(zero?"#d32f2f":"#2e9b49")+";box-shadow:0 0 0 4px "+(zero?"#f7d8d6":"#d4ebd8");
+   modeValue.style.cssText="font-size:18px;font-weight:800;letter-spacing:.03em";
+   modeCaption.style.cssText="font-weight:600";
+  };
+  paintMode();
+  const modeButton=make("button","",preferenceData.allocationMode==="zero"?"Přepnout na aktuální":"Přepnout na nulové");modeButton.type="button";modeButton.disabled=!canEditPreferences();modeButton.title=canEditPreferences()?"Přepnout variantu pro Alokaci":"Přepínat může pouze ADMIN nebo ADMIN-kartotéka";
+  controls.append(modeIndicator,modeButton);box.append(controls);
   const sizeLine=make("div","members-preference-status","");
   const paintSize=()=>{const bytes=preferenceArchiveSize(),warn=bytes>=200*1024,critical=bytes>=500*1024,color=critical?"#c62828":warn?"#d58a00":"#2e8b45",label=critical?"ČERVENÁ – optimalizovat":warn?"ORANŽOVÁ – sledovat růst":"ZELENÁ – v pořádku";const light=make("span","");light.style.cssText="display:inline-block;width:13px;height:13px;flex:0 0 13px;border-radius:50%;background:"+color+";box-shadow:0 0 0 3px "+(critical?"#f8d8d6":warn?"#f8e8c9":"#d8eddd");sizeLine.style.cssText="display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:8px 10px;border-radius:6px;background:"+(critical?"#fde8e7":warn?"#fff4dd":"#e7f5ec")+";color:"+(critical?"#a12622":warn?"#875900":"#176b43");sizeLine.replaceChildren(light,document.createTextNode("Velikost zvyhodneni.json: "+(bytes/1024).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" kB · "+label+" (oranžová od 200 kB, červená od 500 kB)."));};
   paintSize();box.append(sizeLine);
@@ -851,7 +865,7 @@ body.members-analysis-open{overflow:hidden}
    }else formHost.append(make("p","members-preference-status",current?"Režim pouze pro čtení. Úpravy může provádět pouze ADMIN nebo ADMIN-kartotéka.":"Historická konečná verze je uzamčená. Změny jsou možné pouze v aktuálním období."));
   };
   periodSelect.onchange=()=>{editingId="";render();};
-  modeButton.onclick=async()=>{if(!canEditPreferences())return;const next=preferenceData.allocationMode==="zero"?"active":"zero";modeButton.disabled=true;try{await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status);modeValue.textContent=next==="zero"?"NULOVÉ":"AKTUÁLNÍ";modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";status.textContent="Volba předávaných dat uložena.";}catch(e){status.textContent="Volbu se nepodařilo uložit: "+e.message;}finally{modeButton.disabled=!canEditPreferences();}};
+  modeButton.onclick=async()=>{if(!canEditPreferences())return;const next=preferenceData.allocationMode==="zero"?"active":"zero";modeButton.disabled=true;try{await sendPreferenceAction({action:"setPreferenceMode",mode:next},v=>v.allocationMode===next,status);paintMode();modeButton.textContent=next==="zero"?"Přepnout na aktuální":"Přepnout na nulové";status.textContent="Volba předávaných dat uložena.";}catch(e){status.textContent="Volbu se nepodařilo uložit: "+e.message;}finally{modeButton.disabled=!canEditPreferences();}};
   overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};box.append(make("p","members-preference-status","Poznámky k EAN zůstávají součástí společné evidence kartotéky."));overlay.append(box);document.body.append(overlay);render();
  }
 
