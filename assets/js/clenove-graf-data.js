@@ -12,9 +12,9 @@
   const key=year+"-"+String(month).padStart(2,"0")+"|"+signature;
   if(cache.has(key))return cache.get(key);
   const task=(async()=>{
-   const monitorMonthStarted=performance.now();
    const mm=String(month).padStart(2,"0"),base="DATA_WEB/HOURLY/"+year+"/";
    const [productionText,sharingText]=await Promise.all([csv(base+"edc_vyroba_"+year+"-"+mm+".csv"),csv(base+"edc_sdileni_"+year+"-"+mm+".csv")]);
+   const monitorMonthStarted=performance.now();
    const production=rows(productionText),sharing=rows(sharingText);
    if(!production&&!sharing)return null;
    const producers=(eans||[]).filter(e=>e.direction==="výroba"),consumers=(eans||[]).filter(e=>e.direction==="spotřeba"),connectedSourcesByConsumer={};if(sharing){const consumerSet=new Set(consumers.map(e=>e.ean));sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2||!consumerSet.has(pair[1]))return;(connectedSourcesByConsumer[pair[1]]||(connectedSourcesByConsumer[pair[1]]=[])).push(pair[0]);});}
@@ -45,8 +45,8 @@
   try{return await task;}catch(error){cache.delete(key);throw error;}
  }
  async function loadYear(eans,year){
-  const monitorYearStarted=performance.now();
   const result=await Promise.all(Array.from({length:12},(_,i)=>loadMonth(eans,year,i+1)));
+  const monitorYearStarted=performance.now();
   const output=result.map((m,i)=>{
    if(!m)return null;
    const eanValues={};
