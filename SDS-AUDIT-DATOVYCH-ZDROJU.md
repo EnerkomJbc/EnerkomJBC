@@ -129,3 +129,25 @@ je doložena výslednými soubory, nikoli zdrojovým automatizačním kódem ani
 Zdrojový kód nebo export projektu Google Apps Script **EDC-export ENERKOM** a informaci, zda právě tento projekt (nebo jiný externí skript) vytváří hodinové soubory. Tajné údaje, tokeny ani přihlašovací údaje nejsou potřeba; pro audit stačí samotný kód bez hodnot Script Properties.
 
 Do té doby se nesmí spouštět nový paralelní EDC převod. Lze připravovat cílovou strukturu SDS a validační pravidla, ale napojení na produkční import musí vycházet z ověřeného zdroje.
+
+
+## 8. Které stránky dnes data čtou
+
+Kontrola aktuálního kódu hlavních stránek ukazuje, že společná hodinová vrstva už slouží více modulům, ale vyšší agregace si některé stránky stále počítají samostatně.
+
+| Modul | Dnešní vstupy | Co s nimi dělá |
+|---|---|---|
+| Index | `DATA_WEB/manifest.json`, vybrané původní EDC/MARFY CSV; také `ALOKACE/aktualni.json` | Zobrazuje historii a kontrolní přehled zdrojových exportů. |
+| Alokace | Manifest a původní měsíční EDC/MARFY CSV; pro časový graf `HOURLY/edc_vyroba` a `HOURLY/edc_sdileni` | Z hodinových souborů sestavuje graf a pracovní výpočty; pro jiné části načítá původní měsíční exporty. |
+| Členové | `DATA_WEB/CLENOVE/*.json`; pro grafy oba hodinové EDC soubory v každém požadovaném měsíci | V prohlížeči skládá měsíční a roční souhrny a vztahy výrobních EANd k odběrným EANo. |
+| Ekonomika | `DATA_WEB/CLENOVE/eany.json` a hodinové `edc_sdileni` | V prohlížeči sčítá hodinové hodnoty po dvojicích EANd → EANo; pomocný modul má 6hodinovou cache localStorage. |
+
+Z toho vyplývá konkrétní pořadí sjednocení:
+
+1. Zachovat existující import a ověřenou hodinovou vrstvu EDC jako vstupní základ.
+2. V centrálním běhu po hodinovém převodu vytvořit společné denní, měsíční a roční agregace.
+3. Ve stejném běhu vytvořit agregace sdílení po dvojicích EANd → EANo a souhrny po EAN pro členské grafy.
+4. Publikovat všechny výstupy do trvalé struktury SDS a ověřit je proti zdrojovým hodinovým souborům.
+5. Postupně přesměrovat Index, Alokace, Členy a Ekonomiku na stejné předpočítané soubory. Prohlížeč pak nebude opakovaně stahovat a sčítat stejné hodinové řádky.
+
+**Důležité:** současný stav ještě není SDS. Hodinová data jsou společná, ale měsíční/roční a vztahové souhrny zatím nejsou jednotným centrálním výstupem. Cache v prohlížeči není náhradou za tuto vrstvu.
