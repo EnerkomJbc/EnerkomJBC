@@ -1041,8 +1041,20 @@ body.members-analysis-open{overflow:hidden}
    table.append(tbody);tableHost.append(table);
    if(editable){
     form=make("div","members-preference-form");form.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin-top:16px";
-    const sl=make("label","","Výrobní zdroj");sourceSelect=make("select");sourceSelect.append(new Option("Vyber výrobní EAN…",""));data.eans.filter(e=>e.direction==="výroba").forEach(e=>sourceSelect.append(new Option(preferenceEanLabel(e),e.id)));sl.append(sourceSelect);
-    const cl=make("label","","Odběrné místo");consumerSelect=make("select");consumerSelect.append(new Option("Vyber odběrný EAN…",""));data.eans.filter(e=>e.direction==="spotřeba").forEach(e=>consumerSelect.append(new Option(preferenceEanLabel(e),e.id)));cl.append(consumerSelect);
+    const preferenceTotals=(field,id)=>selected.preferences.filter(item=>String(item[field])===String(id)).reduce((sum,item)=>sum+(Number(item.percent)||0),0);
+    const appendPreferenceOptions=(select,direction,field,caption)=>{
+     data.eans.filter(e=>e.direction===direction).forEach(e=>{
+      const total=preferenceTotals(field,e.id),option=new Option(preferenceEanLabel(e)+(total>0?" · "+caption+" "+total.toLocaleString("cs-CZ")+" %":""),e.id);
+      if(total>0){option.style.color="#21843a";option.style.fontWeight="700";option.dataset.preferencePercent=String(total);option.title=caption+" celkem "+total.toLocaleString("cs-CZ")+" %";}
+      select.append(option);
+     });
+     select.addEventListener("change",()=>{
+      const option=select.selectedOptions[0],linked=!!(option&&option.dataset.preferencePercent);
+      select.style.color=linked?"#21843a":"#26352a";select.style.fontWeight=linked?"700":"400";
+     });
+    };
+    const sl=make("label","","Výrobní zdroj");sourceSelect=make("select");sourceSelect.append(new Option("Vyber výrobní EAN…",""));appendPreferenceOptions(sourceSelect,"výroba","sourceEanId","rozdáno");sl.append(sourceSelect);
+    const cl=make("label","","Odběrné místo");consumerSelect=make("select");consumerSelect.append(new Option("Vyber odběrný EAN…",""));appendPreferenceOptions(consumerSelect,"spotřeba","consumerEanId","přijímá");cl.append(consumerSelect);
     const rl=make("label","","Popis relace");relationInput=make("input");relationInput.maxLength=160;rl.append(relationInput);
     const pl=make("label","","Zvýhodnění (%)");percentInput=make("input");percentInput.type="number";percentInput.min="0.01";percentInput.max="100";percentInput.step="0.5";percentInput.value="5";pl.append(percentInput);
     submit=make("button","","Přidat relaci");submit.type="button";cancel=make("button","","Zrušit");cancel.type="button";cancel.hidden=true;
