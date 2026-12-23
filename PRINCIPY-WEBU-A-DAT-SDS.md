@@ -1,0 +1,80 @@
+# Principy webu ENERKOM a Společná datová služba (SDS)
+
+**Stav dokumentu:** architektonický princip a cílový návrh. Popis aktuální implementace je výslovně oddělen od cílového stavu.  
+**Verze aplikace:** V86 – tento dokument nemění verzi aplikace.
+
+## 1. Základní princip
+
+ENERKOM má používat jednu společnou a dlouhodobě udržitelnou datovou vrstvu. Zdrojová data se mají zpracovat centrálně jednou, hotové výsledky uložit a následně je sdílet mezi stránkami aplikace. Každá stránka nemá znovu stahovat stejné rozsáhlé soubory a provádět stejné agregace.
+
+Tato vrstva se nazývá **SDS – Společná datová služba**. SDS je centrální datový archiv a služba připravených dat; není synonymem pro cache prohlížeče.
+
+## 2. Běžný způsob používání webu
+
+Typická návštěva trvá přibližně 5–10 minut, u podrobnější kontroly nejvýše kolem 15 minut. Návštěvník si prohlédne mapu, tabulku a graf. Přihlášený člen si zobrazí svou část kartotéky, zkontroluje nastavení a analýzu, případně se vrátí o několik dnů zpět a ověří konkrétní spotřebu.
+
+Proto optimalizujeme zejména:
+- rychlé načtení právě otevřené stránky;
+- stažení pouze dat potřebných pro aktuální pohled;
+- rychlé přepínání období a grafických variant;
+- předpočítané výsledky bez opakovaného sčítání rozsáhlých zdrojových souborů;
+- správnost a dohledatelnost dat.
+
+Cílem není dlouhodobě držet pracovní data v paměti prohlížeče po dobu hodin.
+
+## 3. Cílová architektura SDS
+
+1. **Zdrojová data:** EDC, MARFY a SPOT, včetně původních souborů a jejich identifikace.
+2. **Centrální zpracování:** validace, normalizace, opravy a agregace se provedou jednou v centrálním procesu.
+3. **Trvalé výstupy SDS:** uloží se hotová a minimalizovaná data – podle potřeby hodinová, denní, měsíční a roční. Pro sdílení a ekonomiku také souhrny podle dvojic výrobní EANd → odběrná EANo.
+4. **Spotřebitelské stránky:** Index, Alokace, Členové a Ekonomika čtou stejná připravená data. Každý modul si ponechává vlastní prezentační a doménovou logiku, ale nevytváří si paralelní kopie společného zpracování.
+5. **Aktualizace:** nová data a opravy aktualizují dotčené výstupy SDS. Opakovaně se nezpracovávají části, které se nezměnily.
+
+Při návrhu úložiště je dovoleno vytvořit více souborů a agregací, pokud tím klesne objem opakovaných přenosů a výpočtů pro návštěvníky webu. Rozhodující je úspora celkového provozu a zachování jednoho důvěryhodného zdroje výsledků.
+
+## 4. Časová pravidla a neměnnost
+
+- **Uzavřené období:** hotové agregace a uzavřené reporty se považují za neměnné. Neprovádí se jejich rutinní opakované zpracování.
+- **Otevřené období:** aktualizuje se podle nově doručených dat a doložených oprav.
+- **Oprava historických dat:** musí být rozpoznána a musí cíleně vyvolat nové zpracování pouze dotčeného období a navazujících agregací. Změna musí být dohledatelná.
+- **Opakované spuštění:** má být bezpečné a idempotentní; nesmí vytvářet duplicitní záznamy ani nechtěně měnit uzavřené výsledky.
+
+## 5. Cache prohlížeče
+
+Cache v prohlížeči je pouze volitelná pomocná optimalizace. Nesmí být zdrojem pravdy, náhradou SDS ani místem, kde se spoléhá na dlouhodobé uchování výsledků.
+
+Šestihodinová cache není uživatelský požadavek ani součást cílové architektury. Může být použita jen v konkrétním případě, pokud měření prokáže její přínos. Po odchodu uživatele nemusí prohlížeč držet jeho pracovní data.
+
+## 6. Rozdělení odpovědností
+
+- **SDS:** zdrojová data, validace, centrální agregace, archivace, aktualizace a poskytování připravených dat.
+- **Index:** mapa, přehledy a grafy nad připravenými daty.
+- **Alokace:** plánování a výpočet alokací nad společnými vstupy.
+- **Členové:** evidence, oprávněný pohled člena a analýzy jeho energetických míst.
+- **Cenové skupiny:** měsíční sazby pro dvojice EANd → EANo; nepočítají množství sdílené energie.
+- **Ekonomika-reporty:** finanční výpočet nad měsíčními agregacemi EDC a snapshotem cenových pravidel. MARFY je kontrolní zdroj, nikoli zdroj našich cen.
+
+## 7. Aktuální implementace – co je a není hotové
+
+Tento oddíl brání tomu, aby byl cílový návrh zaměněn za již dokončenou funkci.
+
+- V repozitáři existují hodinové soubory EDC v `DATA_WEB/HOURLY` a archiv SPOT s připravenými časovými agregacemi.
+- Existuje `assets/js/enerkom-data-core.js`, který sdílí načítání evidence EAN a měsíčních vstupů mezi novými ekonomickými stránkami, deduplikuje souběžné požadavky a obsahuje pomocnou klientskou cache.
+- **Současný ekonomický modul stále stahuje hodinový soubor `edc_sdileni_YYYY-MM.csv` a měsíční součty relací EANd → EANo vypočítává v prohlížeči.** To není centrálně předpočítaná měsíční agregace SDS.
+- Současný `enerkom-data-core.js` používá šestihodinovou cache v localStorage. Je to pouze současná technická implementace, nikoli požadovaný cílový princip.
+- **Plná SDS zatím není dokončena.** Není tedy správné tvrdit, že Index, Alokace, Členové a Ekonomika již všechny čtou centrální archiv hotových agregací.
+- Cenové skupiny a Ekonomika-reporty jsou založeny jako samostatné moduly. Jejich napojení na skutečné centrálně předpočítané agregace SDS a širší sjednocení načítání je navazující práce.
+
+## 8. Pravidla pro další vývoj
+
+1. Před vytvořením nového načítání nejprve ověřit, zda stejná data nebo agregace již v SDS či DATA_WEB existují.
+2. Nevytvářet paralelní výpočty stejných společných dat v jednotlivých stránkách.
+3. Zachovat původní zdrojová data a dohledatelnou cestu od zdroje k agregaci.
+4. U každé agregace uvést období, granularitu, zdroj, verzi schématu a stav otevřeno/uzavřeno, kde je to relevantní.
+5. Aktualizovat pouze období a agregace dotčené novými nebo opravenými daty.
+6. Měřit skutečné objemy stažených dat a časy zpracování; optimalizace se zavádí podle naměřeného přínosu.
+7. Nápověda, Topologie a technická dokumentace musí popisovat skutečný stav a viditelně odlišovat hotové části od plánovaných.
+
+## 9. Vztah k topologii
+
+Stránka `topologie.html` znázorňuje datové zdroje, centrální archiv a spotřebitelské moduly. SDS je v diagramu uvedena jako cílová společná vrstva; její přítomnost v diagramu sama o sobě neznamená, že je celá implementována. Aktuální stav je popsán v tomto dokumentu a v nápovědě Ekonomiky-reportů.
