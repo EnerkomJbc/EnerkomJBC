@@ -14,9 +14,9 @@
           "consumerEanId": "ean-859182400402144550",
           "sourceEanId": "ean-859182400407773137",
           "relation": "Syn",
-          "percent": 6,
+          "percent": 7,
           "createdAt": "2026-12-21T00:00:00Z",
-          "updatedAt": "2026-12-23T12:57:28.166Z"
+          "updatedAt": "2026-12-23T13:15:16.984Z"
         },
         {
           "id": "pref-musil-ilonka",
