@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topologie – ENERKOM Jablonecko, z.s.</title>
-<link rel="stylesheet" href="shared-layout.css?v=85-map-logo-size-3">
+<link rel="stylesheet" href="shared-layout.css?v=86-system-monitor-1">
 <style>
 :root{color-scheme:light}
 .topology-page{max-width:1500px;margin:0 auto;padding:104px 14px 42px;color:#26352a}
 .topology-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 18px}
 .topology-head h1{margin:0;color:#294d2c;font-size:26px}
 .topology-head p{margin:6px 0 0;color:#64748b;font-size:14px}
-.topology-state{font-size:12px;color:#64748b;white-space:nowrap}
+.topology-state{font-size:12px;color:#64748b;white-space:nowrap}.topology-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.topology-monitor-btn{border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;padding:8px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.topology-monitor-btn[aria-pressed="true"]{background:#dceedd;border-color:#78a77b}
 .topology-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:6px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:9px}
 .topology-tab{border:1px solid transparent;border-radius:6px;background:transparent;padding:9px 14px;color:#465b49;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .topology-tab[aria-selected="true"]{background:#fff;border-color:#cbd9cb;color:#294d2c;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -88,7 +88,7 @@
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
-  <div class="topology-state">Technický přehled · stav podle repozitáře main · V85</div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V86</div><button type="button" class="topology-monitor-btn" id="topologyMonitorToggle" aria-pressed="false">Zapnout systémový monitor</button></div>
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
@@ -236,7 +236,10 @@
 })();
 </script>
 
-<script src="shared-layout.js?v=85-help-audit-2"></script>
+<script src="shared-layout.js?v=86-system-monitor-1"></script>
+<script>
+(()=>{const b=document.getElementById('topologyMonitorToggle');if(!b)return;const sync=()=>{const on=!!window.ENERKOM_SYSTEM_MONITOR?.isEnabled();b.setAttribute('aria-pressed',String(on));b.textContent=on?'Vypnout systémový monitor':'Zapnout systémový monitor';};b.addEventListener('click',()=>window.ENERKOM_SYSTEM_MONITOR?.toggle());document.addEventListener('enerkom:system-monitor',sync);document.addEventListener('DOMContentLoaded',sync);setTimeout(sync,0);})();
+</script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 </body>
 </html>
