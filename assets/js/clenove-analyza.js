@@ -124,7 +124,7 @@ function createModal(ctx){
  metrics.addEventListener("change",()=>{syncMetricButtons();draw();});eanList.addEventListener("change",draw);
  aggregationGroup.addEventListener("click",ev=>{const b=ev.target.closest("button[data-value]");if(!b)return;aggregation=b.dataset.value;syncAggregationButtons();draw();});
  spot.addEventListener("change",()=>{setVisibility();if(spot.checked)load();else{spotData.clear();draw();}});vat.addEventListener("change",()=>{if(spot.checked)load();});fee.addEventListener("change",()=>{if(spot.checked)load();});
-syncMetricButtons();syncStyleButtons();setVisibility();load();return {close:closeModal};
+syncMetricButtons();syncStyleButtons();syncAggregationButtons();setVisibility();load();return {close:closeModal};
 }
 window.EnerkomMemberAnalytics={open:createModal};
 })();
