@@ -161,8 +161,8 @@ if(isAlokace){
 
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
 const APP_VERSION=86;
-const APP_VERSION_PREVIOUS_BUILD_END=2624;
-const APP_VERSION_CURRENT_BUILD_START=2625;
+const APP_VERSION_PREVIOUS_BUILD_END=2625;
+const APP_VERSION_CURRENT_BUILD_START=2626;
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
   const footerBuild=document.getElementById('appBuildInfo');
@@ -183,7 +183,7 @@ const updatePagesBuildInfo=async()=>{
     if(buildLogNumber)buildLogNumber.textContent=build;
     if(footerBuild)footerBuild.textContent='V'+APP_VERSION+' | build '+build+(stamp?' | '+stamp:'');
     if(historyRange)historyRange.textContent='Build '+APP_VERSION_CURRENT_BUILD_START+'-'+build;
-    if(version85HistoryRange)version85HistoryRange.textContent='Build 2124-'+APP_VERSION_PREVIOUS_BUILD_END;
+    if(version85HistoryRange)version85HistoryRange.textContent='Build 2124-2625';
     if(version84HistoryRange)version84HistoryRange.textContent='Build 2061-2123';
     if(version83HistoryRange)version83HistoryRange.textContent='Build 1945-2059';
     if(version82HistoryRange)version82HistoryRange.textContent='Build 1750-1944';
