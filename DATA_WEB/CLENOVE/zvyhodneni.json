@@ -1,141 +1,150 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "currentPeriod": "2026-12",
+  "allocationMode": "active",
   "notes": {},
-  "preferences": [
+  "periods": [
     {
-      "id": "pref-filip-ludmila-3137",
-      "consumerEanId": "ean-859182400402144550",
-      "sourceEanId": "ean-859182400407773137",
-      "relation": "Syn",
-      "percent": 5,
-      "createdAt": "2026-12-21T00:00:00Z",
-      "updatedAt": "2026-12-22T16:44:06.781Z"
-    },
-    {
-      "id": "pref-musil-ilonka",
-      "consumerEanId": "ean-859182400400730571",
-      "sourceEanId": "ean-859182400409088024",
-      "relation": "Syn",
-      "percent": 5,
-      "createdAt": "2026-12-21T00:00:00Z",
-      "updatedAt": "2026-12-22T16:20:24.688Z"
-    },
-    {
-      "id": "pref-mxxnavty-k12kbb",
-      "createdAt": "2026-12-21T19:05:51.723Z",
-      "consumerEanId": "ean-859182400701191712",
-      "sourceEanId": "ean-859182400409109149",
-      "relation": "mamka Milušky",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:22:12.444Z"
-    },
-    {
-      "id": "pref-mxysigvk-hxqvol",
-      "createdAt": "2026-12-22T14:19:30.713Z",
-      "consumerEanId": "ean-859182400407782252",
-      "sourceEanId": "ean-859182400408872747",
-      "relation": "majitel",
-      "percent": 5,
-      "updatedAt": "2026-12-22T14:19:30.713Z"
-    },
-    {
-      "id": "pref-mxyvvyl6-st6zv6",
-      "createdAt": "2026-12-22T15:53:58.744Z",
-      "consumerEanId": "ean-859182400402472967",
-      "sourceEanId": "ean-859182400409410382",
-      "relation": "spolumajitel",
-      "percent": 5,
-      "updatedAt": "2026-12-22T15:53:58.744Z"
-    },
-    {
-      "id": "pref-mxyvxs35-clxfr6",
-      "createdAt": "2026-12-22T15:55:23.887Z",
-      "consumerEanId": "ean-859182400400721692",
-      "sourceEanId": "ean-859182400407773137",
-      "relation": "Kubčovi",
-      "percent": 5,
-      "updatedAt": "2026-12-22T15:55:23.887Z"
-    },
-    {
-      "id": "pref-mxywh7x4-834ymu",
-      "createdAt": "2026-12-22T16:10:31.680Z",
-      "consumerEanId": "ean-859182400400204102",
-      "sourceEanId": "ean-859182400407773137",
-      "relation": "jiťule",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:10:31.680Z"
-    },
-    {
-      "id": "pref-mxywi55r-526rqo",
-      "createdAt": "2026-12-22T16:11:14.184Z",
-      "consumerEanId": "ean-859182400401749442",
-      "sourceEanId": "ean-859182400409509710",
-      "relation": "sestra",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:11:14.184Z"
-    },
-    {
-      "id": "pref-mxyws4de-oh6d3y",
-      "createdAt": "2026-12-22T16:18:59.620Z",
-      "consumerEanId": "ean-859182400401749442",
-      "sourceEanId": "ean-859182400409369109",
-      "relation": "sestra",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:18:59.620Z"
-    },
-    {
-      "id": "pref-mxywt0a9-id8ljx",
-      "createdAt": "2026-12-22T16:19:40.617Z",
-      "consumerEanId": "ean-859182400400035621",
-      "sourceEanId": "ean-859182400409166289",
-      "relation": "mamka",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:19:40.617Z"
-    },
-    {
-      "id": "pref-mxywv35k-fcelyt",
-      "createdAt": "2026-12-22T16:21:17.861Z",
-      "consumerEanId": "ean-859182400401901765",
-      "sourceEanId": "ean-859182400409088024",
-      "relation": "sám sobě",
-      "percent": 3,
-      "updatedAt": "2026-12-22T16:21:17.861Z"
-    },
-    {
-      "id": "pref-mxyxe188-hq0mxc",
-      "createdAt": "2026-12-22T16:36:00.905Z",
-      "consumerEanId": "ean-859182400408264436",
-      "sourceEanId": "ean-859182400409087119",
-      "relation": "sestra",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:36:00.905Z"
-    },
-    {
-      "id": "pref-mxyxeb53-p9g9ig",
-      "createdAt": "2026-12-22T16:36:13.794Z",
-      "consumerEanId": "ean-859182400403274478",
-      "sourceEanId": "ean-859182400409087119",
-      "relation": "tatka",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:36:13.794Z"
-    },
-    {
-      "id": "pref-mxyxknfo-esvkdx",
-      "createdAt": "2026-12-22T16:41:10.094Z",
-      "consumerEanId": "ean-859182400401748117",
-      "sourceEanId": "ean-859182400409509710",
-      "relation": "sestra",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:41:10.094Z"
-    },
-    {
-      "id": "pref-mxyxl31g-6xu1d6",
-      "createdAt": "2026-12-22T16:41:30.087Z",
-      "consumerEanId": "ean-859182400401748117",
-      "sourceEanId": "ean-859182400409369109",
-      "relation": "sestra",
-      "percent": 5,
-      "updatedAt": "2026-12-22T16:41:30.087Z"
+      "period": "2026-12",
+      "status": "active",
+      "createdAt": "2026-12-23T09:49:29.616Z",
+      "preferences": [
+        {
+          "id": "pref-filip-ludmila-3137",
+          "consumerEanId": "ean-859182400402144550",
+          "sourceEanId": "ean-859182400407773137",
+          "relation": "Syn",
+          "percent": 5,
+          "createdAt": "2026-12-21T00:00:00Z",
+          "updatedAt": "2026-12-22T16:44:06.781Z"
+        },
+        {
+          "id": "pref-musil-ilonka",
+          "consumerEanId": "ean-859182400400730571",
+          "sourceEanId": "ean-859182400409088024",
+          "relation": "Syn",
+          "percent": 5,
+          "createdAt": "2026-12-21T00:00:00Z",
+          "updatedAt": "2026-12-22T16:20:24.688Z"
+        },
+        {
+          "id": "pref-mxxnavty-k12kbb",
+          "createdAt": "2026-12-21T19:05:51.723Z",
+          "consumerEanId": "ean-859182400701191712",
+          "sourceEanId": "ean-859182400409109149",
+          "relation": "mamka Milušky",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:22:12.444Z"
+        },
+        {
+          "id": "pref-mxysigvk-hxqvol",
+          "createdAt": "2026-12-22T14:19:30.713Z",
+          "consumerEanId": "ean-859182400407782252",
+          "sourceEanId": "ean-859182400408872747",
+          "relation": "majitel",
+          "percent": 5,
+          "updatedAt": "2026-12-22T14:19:30.713Z"
+        },
+        {
+          "id": "pref-mxyvvyl6-st6zv6",
+          "createdAt": "2026-12-22T15:53:58.744Z",
+          "consumerEanId": "ean-859182400402472967",
+          "sourceEanId": "ean-859182400409410382",
+          "relation": "spolumajitel",
+          "percent": 5,
+          "updatedAt": "2026-12-22T15:53:58.744Z"
+        },
+        {
+          "id": "pref-mxyvxs35-clxfr6",
+          "createdAt": "2026-12-22T15:55:23.887Z",
+          "consumerEanId": "ean-859182400400721692",
+          "sourceEanId": "ean-859182400407773137",
+          "relation": "Kubčovi",
+          "percent": 5,
+          "updatedAt": "2026-12-22T15:55:23.887Z"
+        },
+        {
+          "id": "pref-mxywh7x4-834ymu",
+          "createdAt": "2026-12-22T16:10:31.680Z",
+          "consumerEanId": "ean-859182400400204102",
+          "sourceEanId": "ean-859182400407773137",
+          "relation": "jiťule",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:10:31.680Z"
+        },
+        {
+          "id": "pref-mxywi55r-526rqo",
+          "createdAt": "2026-12-22T16:11:14.184Z",
+          "consumerEanId": "ean-859182400401749442",
+          "sourceEanId": "ean-859182400409509710",
+          "relation": "sestra",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:11:14.184Z"
+        },
+        {
+          "id": "pref-mxyws4de-oh6d3y",
+          "createdAt": "2026-12-22T16:18:59.620Z",
+          "consumerEanId": "ean-859182400401749442",
+          "sourceEanId": "ean-859182400409369109",
+          "relation": "sestra",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:18:59.620Z"
+        },
+        {
+          "id": "pref-mxywt0a9-id8ljx",
+          "createdAt": "2026-12-22T16:19:40.617Z",
+          "consumerEanId": "ean-859182400400035621",
+          "sourceEanId": "ean-859182400409166289",
+          "relation": "mamka",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:19:40.617Z"
+        },
+        {
+          "id": "pref-mxywv35k-fcelyt",
+          "createdAt": "2026-12-22T16:21:17.861Z",
+          "consumerEanId": "ean-859182400401901765",
+          "sourceEanId": "ean-859182400409088024",
+          "relation": "sám sobě",
+          "percent": 3,
+          "updatedAt": "2026-12-22T16:21:17.861Z"
+        },
+        {
+          "id": "pref-mxyxe188-hq0mxc",
+          "createdAt": "2026-12-22T16:36:00.905Z",
+          "consumerEanId": "ean-859182400408264436",
+          "sourceEanId": "ean-859182400409087119",
+          "relation": "sestra",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:36:00.905Z"
+        },
+        {
+          "id": "pref-mxyxeb53-p9g9ig",
+          "createdAt": "2026-12-22T16:36:13.794Z",
+          "consumerEanId": "ean-859182400403274478",
+          "sourceEanId": "ean-859182400409087119",
+          "relation": "tatka",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:36:13.794Z"
+        },
+        {
+          "id": "pref-mxyxknfo-esvkdx",
+          "createdAt": "2026-12-22T16:41:10.094Z",
+          "consumerEanId": "ean-859182400401748117",
+          "sourceEanId": "ean-859182400409509710",
+          "relation": "sestra",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:41:10.094Z"
+        },
+        {
+          "id": "pref-mxyxl31g-6xu1d6",
+          "createdAt": "2026-12-22T16:41:30.087Z",
+          "consumerEanId": "ean-859182400401748117",
+          "sourceEanId": "ean-859182400409369109",
+          "relation": "sestra",
+          "percent": 5,
+          "updatedAt": "2026-12-22T16:41:30.087Z"
+        }
+      ]
     }
   ]
 }
