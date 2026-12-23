@@ -742,7 +742,7 @@ body.members-analysis-open{overflow:hidden}
      try{
       const preferenceId=normalizePreferenceId(item.id);
        await sendPreferenceAction({action:"deletePreference",preferenceId},latest=>!latest.preferences.some(p=>normalizePreferenceId(p.id)===preferenceId),formStatus);
-      renderMemberWorkspace(currentMemberId,ean.id);
+      renderMemberWorkspace(currentMemberId,ean.id,"links");
      }catch(error){formStatus.textContent="Odstranění se nepodařilo: "+String(error.message||error);remove.disabled=false;}
     });
     actions.append(edit,remove);row.append(actions);
@@ -804,7 +804,7 @@ body.members-analysis-open{overflow:hidden}
       const saved=latest.preferences.find(p=>p.id===id);
       return !!saved&&saved.consumerEanId===consumerEanId&&saved.sourceEanId===sourceEanId&&Number(saved.percent)===percent&&String(saved.relation||"")===relation;
      },formStatus);
-     renderMemberWorkspace(currentMemberId,ean.id);
+     renderMemberWorkspace(currentMemberId,ean.id,"links");
     }catch(error){formStatus.textContent="Uložení se nepodařilo: "+String(error.message||error);}
     finally{submit.disabled=false;}
    });
@@ -1083,7 +1083,7 @@ body.members-analysis-open{overflow:hidden}
   return shell;
  }
 
- function renderEanSubtabs(ean,member,parent,isProduction){
+ function renderEanSubtabs(ean,member,parent,isProduction,initialTabId){
   const site=byId(data.sites,ean.energySiteId);
   const ownerId=ownerMemberIdFor(ean)||member.id;
   const owner=ownerId?byId(data.members,ownerId):null;
@@ -1152,7 +1152,7 @@ body.members-analysis-open{overflow:hidden}
    tabs.append(button);
   });
   parent.append(makeTabScroller(tabs,"members-ean-tabs"),content);
-  activate("basic");
+  activate(initialTabId||"basic");
  }
  
  const memberGraphModulePromises={};
@@ -1202,7 +1202,7 @@ body.members-analysis-open{overflow:hidden}
   periodTab.addEventListener("click",()=>activateGraph("period"));
   activateGraph("year");
  }
- function renderMemberWorkspace(memberId,activeEanId){
+ function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab){
   currentMemberId=memberId;
   const member=byId(data.members,memberId);
   if(!member){detail.replaceChildren(make("div","members-error","Člen nebyl nalezen v načtené evidenci (ID: "+String(memberId||"—")+")."));return;}
@@ -1240,7 +1240,7 @@ body.members-analysis-open{overflow:hidden}
      eanHeading.append(make("p","members-detail-kind",isProduction?"Výrobní zdroj · EANd":"Odběrné místo · EANo"));
      eanHeader.append(eanHeading);
      panel.append(eanHeader);
-     renderEanSubtabs(ean,member,panel,isProduction);
+     renderEanSubtabs(ean,member,panel,isProduction,activeEanSubtab);
     }
    }
   }
