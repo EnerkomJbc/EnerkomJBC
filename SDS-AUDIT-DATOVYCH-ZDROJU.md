@@ -168,3 +168,32 @@ Z toho vyplývá konkrétní pořadí sjednocení:
 5. Postupně přesměrovat Index, Alokace, Členy a Ekonomiku na stejné předpočítané soubory. Prohlížeč pak nebude opakovaně stahovat a sčítat stejné hodinové řádky.
 
 **Důležité:** současný stav ještě není SDS. Hodinová data jsou společná, ale měsíční/roční a vztahové souhrny zatím nejsou jednotným centrálním výstupem. Cache v prohlížeči není náhradou za tuto vrstvu.
+
+## 9. Ověřená struktura hodinových EDC CSV – základ SDS
+
+Kontrola skutečných souborů v repozitáři za říjen 2026 potvrdila následující rozměry:
+
+| Soubor | Zdrojové čtvrthodinové CSV | Hodinové CSV | Datové sloupce |
+|---|---:|---:|---|
+| `edc_vyroba` | 91 sloupců celkem | 92 sloupců celkem | 44 EAN, každý se samostatným `IN-…` a `OUT-…` sloupcem; 10 výrobních a 34 odběrných EAN |
+| `edc_sdileni` | 145 sloupců celkem | 146 sloupců celkem | 142 dvojicových sloupců `EANd-EANo` |
+
+Rozdíl v počtu sloupců mezi zdrojovým a hodinovým souborem tvoří metadata času: zdroj má `Datum;Cas od;Cas do`, hodinový výstup má `Datum;Hodina;Poradi;Intervalu`.
+
+### Důsledky pro SDS
+
+- Hodinové soubory jsou již agregovaným a ověřeným vstupem; SDS je nemá znovu skládat ze čtvrthodinových CSV.
+- Sdílení je již ve zdroji rozděleno přesně po dvojicích EANd → EANo. Denní, měsíční a roční agregace proto mohou zachovat tuto dvojici jako primární klíč, aniž by znovu rekonstruovaly vztahy z jiného souboru.
+- U výroby/odběru je nutné zachovat oba sloupce `IN` a `OUT` pro každý EAN. Jejich význam se nesmí při první agregaci sloučit ani odvozovat jen podle znaménka; případné pojmenování výsledných veličin musí vycházet z ověřené definice EDC.
+- Pro agregace používat přesnou celočíselnou jednotku (mikro-kWh) nebo ekvivalentní desetinnou aritmetiku. Nezaokrouhlovat průběžné součty na zobrazovací přesnost.
+- V každém výstupu zachovat datum/období, EAN a typ veličiny; u sdílení oba EANy. Nulové hodnoty a chybějící hodnoty se nesmějí zaměnit.
+- Ověření nových agregací musí porovnat součty s hodinovými vstupy po každém období a zvlášť ošetřit 23hodinový a 25hodinový den při změně času.
+
+### Konkrétní cílové agregace
+
+1. `daily` – součet každého EAN a každého typu IN/OUT za kalendářní den; sdílení po každé dvojici EANd → EANo za den.
+2. `monthly` – stejná klíčová struktura za kalendářní měsíc.
+3. `yearly` – stejná klíčová struktura za kalendářní rok.
+4. Všechny tři úrovně budou odvozeny z hodinových dat a zveřejněny jako trvalé soubory SDS; stránky je budou pouze číst.
+
+Zatím jde o ověřenou specifikaci výstupů, nikoli o tvrzení, že tyto agregace již existují nebo jsou nasazené.
