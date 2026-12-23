@@ -647,7 +647,8 @@ body.members-analysis-open{overflow:hidden}
  async function sendPreferenceAction(payload,verify,statusNode,waitForArchive=true){
   if(!canEditPreferences())throw new Error("Změny zvýhodnění jsou povoleny pouze rolím ADMIN a ADMIN-KARTOTEKA.");
   setPreferenceSavingStatus(statusNode,"Odesílám změnu…");
-  await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
+  const request=fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,role:activeRole})});
+  request.catch(error=>{console.warn("Kartotéka – požadavek Apps Script:",error);});
   if(!waitForArchive)return {allocationMode:payload.mode};
   let lastReadError="";
   const deadline=Date.now()+10000;
