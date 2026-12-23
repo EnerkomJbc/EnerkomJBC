@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "currentPeriod": "2026-12",
-  "allocationMode": "zero",
+  "allocationMode": "active",
   "notes": {},
   "periods": [
     {
