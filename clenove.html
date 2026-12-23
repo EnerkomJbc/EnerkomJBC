@@ -658,16 +658,22 @@ body.members-analysis-open{overflow:hidden}
   let attempt=0;
   while(Date.now()<deadline){
    try{
-    const response=await fetch(PREFERENCES_VERIFY_URL+"?verify="+Date.now()+"-"+attempt++,{cache:"no-store"});
-    if(!response.ok)lastReadError="HTTP "+response.status;
+    const apiUrl="https://api.github.com/repos/EnerkomJbc/EnerkomJBC/contents/DATA_WEB/CLENOVE/zvyhodneni.json?ref=main&verify="+Date.now()+"-"+attempt++;
+    const response=await fetch(apiUrl,{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});
+    if(!response.ok)lastReadError="GitHub API HTTP "+response.status;
     else{
-     const latest=await response.json();
-     if(!latest||!Array.isArray(latest.periods)||!latest.notes)lastReadError="neočekávaná struktura archivu";
+     const file=await response.json();
+     if(!file||!file.content)lastReadError="GitHub API nevrátil obsah archivu";
      else{
-      preferenceData=latest;
-      const active=(latest.periods||[]).find(x=>x.period===latest.currentPeriod);
-      const view={...latest,preferences:active?.preferences||[]};
-      if(verify(view))return view;
+      const bytes=Uint8Array.from(atob(file.content.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+      const latest=JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      if(!latest||!Array.isArray(latest.periods)||!latest.notes)lastReadError="neočekávaná struktura archivu";
+      else{
+       preferenceData=latest;
+       const active=(latest.periods||[]).find(x=>x.period===latest.currentPeriod);
+       const view={...latest,preferences:active?.preferences||[]};
+       if(verify(view))return view;
+      }
      }
     }
    }catch(e){lastReadError=String(e&&e.message||e);}
