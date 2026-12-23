@@ -505,7 +505,6 @@ body.members-analysis-open{overflow:hidden}
  const memberRolesFor=memberId=>permissions.members.find(item=>item.memberId===memberId)?.roles||[];
  const KARTOTEKA_ENDPOINT="https://script.google.com/macros/s/AKfycbxv_e24U6npEcQOS0b9PNAzZ2MqXA1Kv_wcEH7m0afOl-yVXe2C4DI1O5RrKrLCtlDN/exec";
  const MEMBERS_JSON_URL="https://enerkomjbc.github.io/EnerkomJBC/DATA_WEB/CLENOVE/clenove.json";
- const PREFERENCES_JSON_URL="DATA_WEB/CLENOVE/zvyhodneni.json";
  const PREFERENCES_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/zvyhodneni.json";
  const memberDisplayName=member=>String(member.aliasName||member.name||"");
  const byId=(items,id)=>items.find(x=>x.id===id);
@@ -808,8 +807,8 @@ body.members-analysis-open{overflow:hidden}
   const modeValue=make("strong","",preferenceData.allocationMode==="zero"?"NULOVÉ":"AKTUÁLNÍ");
   const modeButton=make("button","",preferenceData.allocationMode==="zero"?"Přepnout na aktuální":"Přepnout na nulové");modeButton.type="button";modeButton.disabled=!canEditPreferences();modeButton.title=canEditPreferences()?"Přepnout variantu pro Alokaci":"Přepínat může pouze ADMIN";
   controls.append(make("span","","Předává se do Alokace:"),modeValue,modeButton);box.append(controls);
-  const sizeLine=make("p","members-preference-status","");
-  const paintSize=()=>{const bytes=preferenceArchiveSize(),warn=bytes>=200*1024,critical=bytes>=500*1024;sizeLine.style.cssText="padding:8px 10px;border-radius:6px;background:"+(critical?"#fde8e7":warn?"#fff4dd":"#e7f5ec")+";color:"+(critical?"#a12622":warn?"#875900":"#176b43");sizeLine.textContent="Velikost zvyhodneni.json: "+(bytes/1024).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" kB · "+(critical?"ČERVENÁ – optimalizovat":warn?"ORANŽOVÁ – sledovat růst":"ZELENÁ – v pořádku")+" (oranžová od 200 kB, červená od 500 kB).";};
+  const sizeLine=make("div","members-preference-status","");
+  const paintSize=()=>{const bytes=preferenceArchiveSize(),warn=bytes>=200*1024,critical=bytes>=500*1024,color=critical?"#c62828":warn?"#d58a00":"#2e8b45",label=critical?"ČERVENÁ – optimalizovat":warn?"ORANŽOVÁ – sledovat růst":"ZELENÁ – v pořádku";const light=make("span","");light.style.cssText="display:inline-block;width:13px;height:13px;flex:0 0 13px;border-radius:50%;background:"+color+";box-shadow:0 0 0 3px "+(critical?"#f8d8d6":warn?"#f8e8c9":"#d8eddd");sizeLine.style.cssText="display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:8px 10px;border-radius:6px;background:"+(critical?"#fde8e7":warn?"#fff4dd":"#e7f5ec")+";color:"+(critical?"#a12622":warn?"#875900":"#176b43");sizeLine.replaceChildren(light,document.createTextNode("Velikost zvyhodneni.json: "+(bytes/1024).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" kB · "+label+" (oranžová od 200 kB, červená od 500 kB)."));};
   paintSize();box.append(sizeLine);
   const periodInfo=make("p","members-preference-status",""),tableHost=make("div",""),formHost=make("div",""),status=make("p","members-preference-status","");box.append(periodInfo,tableHost,formHost,status);
   let editingId="",sortKey="source",sortDirection=1;
@@ -1348,7 +1347,7 @@ body.members-analysis-open{overflow:hidden}
   updateGlobalTreeToggle();
   Promise.all([
    fetch(PERMISSIONS_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("opravneni.json (HTTP "+r.status+")");return r.json();}),
-   fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ensurePreferencePeriod"})}).then(()=>fetch(PREFERENCES_JSON_URL+"?v="+Date.now(),{cache:"no-store"})).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
+   fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ensurePreferencePeriod"})}).then(()=>fetch(PREFERENCES_VERIFY_URL+"?v="+Date.now(),{cache:"no-store"})).then(r=>{if(!r.ok)throw Error("zvyhodneni.json (HTTP "+r.status+")");return r.json();})
   ]).then(([loadedPermissions,loadedPreferences])=>{
    if(!loadedPermissions||!Array.isArray(loadedPermissions.members))throw Error("opravneni.json má neočekávanou strukturu.");
    if(!loadedPreferences||!Array.isArray(loadedPreferences.periods)||!loadedPreferences.notes)throw Error("zvyhodneni.json nemá očekávaný archiv období.");
