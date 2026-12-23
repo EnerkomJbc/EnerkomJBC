@@ -27,7 +27,7 @@
 .flow-node.primary{background:#edf5ed;border-color:#9fbea1}
 .flow-node.external{background:#f8fafc;border-color:#cbd5e1}
 .flow-arrow{text-align:center;color:#719274;font-size:22px;line-height:1}
-.flow-note{margin-top:14px;padding:11px 13px;border-left:3px solid #8eae90;background:#f7faf7;color:#526357;font-size:16px;line-height:1.55}
+.flow-note{margin-top:14px;padding:11px 13px;border-left:3px solid #8eae90;background:#f7faf7;color:#526357;font-size:16px;line-height:1.55}.monitor-measure-note{display:flex;align-items:flex-start;gap:10px;border-left-color:#3c8b52}.monitor-measure-note svg{flex:0 0 21px;width:21px;height:21px;fill:none;stroke:#39834b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .entity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .entity{border:1px solid #cbd9cb;border-radius:8px;overflow:hidden;background:#fff}
 .entity h3{margin:0;padding:10px 12px;background:#edf4ed;color:#294d2c;font-size:16px}
@@ -88,7 +88,7 @@
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V86</div><button type="button" class="topology-monitor-btn" id="topologyMonitorToggle" aria-pressed="false">Zapnout systémový monitor</button></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V86</div></div>
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
@@ -134,6 +134,7 @@
     <div class="flow-node primary"><strong>topologie.html</strong><span>Tento technický přehled.</span></div>
    </div>
   </div>
+  <div class="flow-note monitor-measure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Měření dat a výpočtů je aktivní.</strong> Po zapnutí systémového monitoru tlačítkem GRAF se průběžně sledují datové záznamy a výpočetní časy stránek Index, Alokace a Členové.</span></div>
   <div class="flow-note"><strong>Důležité rozlišení:</strong> <code>manifest.json</code> popisuje katalog CSV souborů v DATA_WEB; není to vlastní datový sklad ani úplný popis všech HTML, JS a CSS závislostí. Struktura souborů a volání aplikace se proto evidují v samostatných pohledech této stránky.</div>
  </section>
  <section class="topology-panel" id="topology-er" role="tabpanel" hidden>
@@ -238,9 +239,6 @@
 </script>
 
 <script src="shared-layout.js?v=86-system-monitor-1"></script>
-<script>
-(()=>{const b=document.getElementById('topologyMonitorToggle');if(!b)return;const sync=()=>{const on=!!window.ENERKOM_SYSTEM_MONITOR?.isEnabled();b.setAttribute('aria-pressed',String(on));b.textContent=on?'Vypnout systémový monitor':'Zapnout systémový monitor';};b.addEventListener('click',()=>window.ENERKOM_SYSTEM_MONITOR?.toggle());document.addEventListener('enerkom:system-monitor',sync);document.addEventListener('DOMContentLoaded',sync);setTimeout(sync,0);})();
-</script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 </body>
 </html>
