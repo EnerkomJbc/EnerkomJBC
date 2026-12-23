@@ -336,7 +336,7 @@ function TEST_kartotekaZapis() {
           test: true,
           createdAt: new Date().toISOString(),
           archivePeriod: archive.data.currentPeriod
-        }, null, 2) + '\\n', 'application/json').getBytes()),
+        }, null, 2) + '\n', 'application/json').getBytes()),
         branch: CFG.branch
       };
       const response = githubRequest_('put', testPath, payload);
