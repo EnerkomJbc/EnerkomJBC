@@ -55,20 +55,22 @@ function createModal(ctx){
  const from=make("input","");from.type="date";const currentMonth=String(new Date().getMonth()+1).padStart(2,"0"),lastDay=new Date(initialYear,new Date().getMonth()+1,0).getDate();from.value=initialYear+"-"+currentMonth+"-01";const to=make("input","");to.type="date";to.value=initialYear+"-"+currentMonth+"-"+String(lastDay).padStart(2,"0");
  const apply=btn("Použít rozsah","members-analysis-apply");toolbar.append(control("Zobrazení",mode),control("Rok",year),control("Měsíc",month),control("Od",from),control("Do",to),apply);
  const options=make("div","members-analysis-options"),metricButtons=make("div","members-analysis-metric-buttons");
- METRICS.forEach(m=>{const b=btn(m.label,"members-analysis-metric-toggle is-active");b.dataset.metric=m.key;b.style.setProperty("--metric-color",m.color);metricButtons.append(b);});
- const spotWrap=make("label","members-analysis-spot-toggle"),spot=make("input","");spot.type="checkbox";spotWrap.append(spot,make("strong","","SPOT"));
+ const svgIcon=(kind)=>{const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const paths={generation:'<path d="M20.5 3.5C11 3.5 4.2 7.1 3.3 14.2c-.4 3.2 1.7 5.4 4.7 5.2 7.2-.5 11.8-7.4 12.5-15.9Z" fill="currentColor" stroke="none"/>',consumption:'<path d="M13.5 1 4 13h6l-.8 10L20 9h-6.2L13.5 1Z" fill="currentColor" stroke="none"/>',sharedIn:'<circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.7 10.7 6.5-4.1M8.7 13.3l6.5 4.1"/>',sharedOut:'<circle cx="18" cy="12" r="3" fill="currentColor"/><circle cx="6" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="19" r="3" fill="currentColor"/><path d="m8.7 6.7 6.5 4.1m-6.5 6.5 6.5-4.1"/>',sum:'<path d="M19 4H6l8 8-8 8h13"/>',each:'<path d="M4 5h16M4 12h16M4 19h16"/>',line:'<path d="M3 18 9 11l4 4 8-10"/><path d="M15 5h6v6"/>',bar:'<path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/>',spot:'<path d="M12 2v20M2 12h20"/><path d="m7 7 10 10m0-10L7 17"/>',vat:'<circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="m5 19 14-14"/>',fee:'<path d="M4 7h16M4 12h16M4 17h16"/>',};s.innerHTML=paths[kind]||paths.each;return s;};
+ METRICS.forEach(m=>{const b=btn(m.label,"members-analysis-metric-toggle is-active");b.dataset.metric=m.key;b.style.setProperty("--metric-color",m.color);b.prepend(svgIcon(m.key));metricButtons.append(b);});
+ const aggregationGroup=make("div","members-analysis-aggregation"),sumMode=btn("Součtově","members-analysis-mode-toggle is-active"),eachMode=btn("Samostatně","members-analysis-mode-toggle");sumMode.prepend(svgIcon("sum"));eachMode.prepend(svgIcon("each"));sumMode.dataset.value="sum";eachMode.dataset.value="each";aggregationGroup.append(sumMode,eachMode);
+ const spotWrap=make("label","members-analysis-spot-toggle"),spot=make("input","");spot.type="checkbox";spotWrap.append(spot,svgIcon("spot"),make("strong","","SPOT"));
  const vatWrap=make("label","members-analysis-check"),vat=make("input","");vat.type="checkbox";vat.checked=true;vatWrap.append(vat,make("span","","DPH 21 %"));
  const fee=make("input","");fee.type="number";fee.step="1";fee.value="0";fee.className="members-analysis-fee";
  const feeControl=control("Paušál Kč/MWh",fee);
- const typeGroup=make("div","members-analysis-segment"),line=btn("Čárově","is-active"),bar=btn("Sloupcově","");line.dataset.value="line";bar.dataset.value="bar";typeGroup.append(line,bar);
- options.append(metricButtons,spotWrap,vatWrap,feeControl,typeGroup);
+ const typeGroup=make("div","members-analysis-segment members-analysis-chart-types"),line=btn("Čárově","is-active"),bar=btn("Sloupcově","");line.dataset.value="line";bar.dataset.value="bar";line.prepend(svgIcon("line"));bar.prepend(svgIcon("bar"));typeGroup.append(line,bar);
+ options.append(metricButtons,aggregationGroup,spotWrap,vatWrap,feeControl,typeGroup);
  const metrics=make("div","members-analysis-metrics"),metricChecks=new Map();METRICS.forEach(m=>{const l=make("label","members-analysis-check"),c=make("input","");c.type="checkbox";c.value=m.key;c.checked=true;l.append(c,make("span","",m.label));metrics.append(l);metricChecks.set(m.key,c);});
  vatWrap.hidden=true;feeControl.hidden=true;
  const eanPanel=make("div","members-analysis-eans"),eanHead=make("div","members-analysis-eans-head");eanHead.append(make("strong","","Datové vstupy"),make("span","",eans.length+" EAN"));const eanList=make("div","members-analysis-ean-list"),checks=new Map();
  eans.forEach((e,i)=>{const l=make("label","members-analysis-ean"),c=make("input","");c.type="checkbox";c.checked=true;c.value=e.ean;const sw=make("i","");sw.style.background=PALETTE[i%PALETTE.length];l.append(c,sw,make("span","",eanName(e)));eanList.append(l);checks.set(e.ean,c);});eanPanel.append(eanHead,eanList);
  const stats=make("div","members-analysis-stats"),plot=make("div","members-analysis-plot");chartArea.append(stats,plot,metrics,eanPanel);
  const footer=make("div","members-analysis-footer");footer.append(status,make("span","","Zdroj: hodinové soubory EDC a archiv SPOT ENERKOM."));dialog.append(header,toolbar,options,chartArea,footer);overlay.append(dialog);document.body.append(overlay);
- let lineOn=true,barOn=false,data=[],spotData=new Map(),request=0,maximized=false;const focus=document.activeElement;
+ let lineOn=true,barOn=false,aggregation="sum",data=[],spotData=new Map(),request=0,maximized=false;const focus=document.activeElement;
  function closeModal(){overlay.remove();document.body.classList.remove("members-analysis-open");document.removeEventListener("keydown",keyHandler);if(focus&&focus.focus)focus.focus();}
  function keyHandler(ev){if(ev.key==="Escape")closeModal();}
  function setMax(){maximized=!maximized;dialog.classList.toggle("is-maximized",maximized);overlay.classList.toggle("is-maximized",maximized);max.textContent=maximized?"❐":"⛶";}
@@ -77,12 +79,14 @@ function createModal(ctx){
  function selectedMetrics(){return [...metrics.querySelectorAll("input:checked")].map(x=>x.value);}
  function syncMetricButtons(){metricButtons.querySelectorAll("button").forEach(b=>{const on=!!(metricChecks.get(b.dataset.metric)&&metricChecks.get(b.dataset.metric).checked);b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});}
  function syncStyleButtons(){line.classList.toggle("is-active",lineOn);bar.classList.toggle("is-active",barOn);line.setAttribute("aria-pressed",String(lineOn));bar.setAttribute("aria-pressed",String(barOn));}
+ function syncAggregationButtons(){sumMode.classList.toggle("is-active",aggregation==="sum");eachMode.classList.toggle("is-active",aggregation==="each");sumMode.setAttribute("aria-pressed",String(aggregation==="sum"));eachMode.setAttribute("aria-pressed",String(aggregation==="each"));}
  function setVisibility(){const m=mode.value;month.parentElement.hidden=m==="year";from.parentElement.hidden=m!=="hour";to.parentElement.hidden=m!=="hour";apply.hidden=m!=="hour";vatWrap.hidden=!spot.checked;feeControl.hidden=!spot.checked;}
  function draw(){
   if(!data.length){plot.replaceChildren(make("div","members-analysis-empty","Pro zvolené období nejsou dostupná data EDC."));stats.replaceChildren();return;}
   const selected=selectedEans(),series=[];
   if(!selected.length){plot.replaceChildren(make("div","members-analysis-empty","Vyberte alespoň jeden EAN v části Datové vstupy."));stats.replaceChildren();return;}
-  selectedMetrics().forEach(k=>{const m=METRICS.find(x=>x.key===k);if(m)series.push({key:k,label:m.label,color:m.color,values:data.map(p=>selected.reduce((sum,e)=>sum+(Number(p.eanValues&&p.eanValues[e.ean]&&p.eanValues[e.ean][k])||0),0))});});
+  if(aggregation==="sum"){selectedMetrics().forEach(k=>{const m=METRICS.find(x=>x.key===k);if(m)series.push({key:k,label:m.label,color:m.color,values:data.map(p=>selected.reduce((sum,e)=>sum+(Number(p.eanValues&&p.eanValues[e.ean]&&p.eanValues[e.ean][k])||0),0))});});}
+  else selected.forEach(e=>selectedMetrics().forEach(k=>{const m=METRICS.find(x=>x.key===k);if(m)series.push({key:k+"-"+e.ean,label:eanName(e)+" · "+m.label,color:PALETTE[eans.indexOf(e)%PALETTE.length],values:data.map(p=>Number(p.eanValues&&p.eanValues[e.ean]&&p.eanValues[e.ean][k])||0)});}));
   if(!series.length){plot.replaceChildren(make("div","members-analysis-empty","Pro vybraný ukazatel nejsou zvolené žádné odpovídající EANy."));stats.replaceChildren();return;}
   const maxEnergy=Math.max(.01,...series.flatMap(s=>s.values))*1.12,spotOn=spot.checked&&spotData.size>0;
   const spots=data.map(p=>spotData.get(mode.value==="hour"?p.date+"T"+String(p.hour).padStart(2,"0"):p.date)??null),valid=spots.filter(v=>v!==null),minSpot=valid.length?Math.min(0,...valid):0,maxSpot=valid.length?Math.max(1,...valid):1;
@@ -118,6 +122,7 @@ function createModal(ctx){
  bar.addEventListener("click",()=>{if(barOn&&!lineOn)return;barOn=!barOn;syncStyleButtons();draw();});
  metricButtons.addEventListener("click",ev=>{const b=ev.target.closest("button[data-metric]");if(!b)return;const c=metricChecks.get(b.dataset.metric);c.checked=!c.checked;syncMetricButtons();draw();});
  metrics.addEventListener("change",()=>{syncMetricButtons();draw();});eanList.addEventListener("change",draw);
+ aggregationGroup.addEventListener("click",ev=>{const b=ev.target.closest("button[data-value]");if(!b)return;aggregation=b.dataset.value;syncAggregationButtons();draw();});
  spot.addEventListener("change",()=>{setVisibility();if(spot.checked)load();else{spotData.clear();draw();}});vat.addEventListener("change",()=>{if(spot.checked)load();});fee.addEventListener("change",()=>{if(spot.checked)load();});
 syncMetricButtons();syncStyleButtons();setVisibility();load();return {close:closeModal};
 }
