@@ -157,11 +157,10 @@ function savePreference_(input) {
   const id=requiredString_(input.id,'Chybí ID relace.'),consumerEanId=requiredString_(input.consumerEanId,'Vyber odběrný EAN.'),sourceEanId=requiredString_(input.sourceEanId,'Vyber výrobní EAN.'),relation=String(input.relation||'').trim().slice(0,160),percent=Number(input.percent);
   if(!Number.isFinite(percent)||percent<=0||percent>100)throw new Error('Zvýhodnění musí být větší než 0 % a nejvýše 100 %.');
   if(consumerEanId===sourceEanId)throw new Error('Odběrný a výrobní EAN nemohou být stejné.');
-  ensurePreferenceArchive_();
   return withLock_(function(){
     const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text)),active=data.periods.find(function(x){return x.period===data.currentPeriod;});
     if(!active||active.status!=='active')throw new Error('Aktuální období není dostupné pro úpravy.');
-    const eans=JSON.parse(githubGet_('DATA_WEB/CLENOVE/eany.json').text),consumer=eans.find(function(x){return x.id===consumerEanId;}),source=eans.find(function(x){return x.id===sourceEanId;});
+    const eans=getEans_(),consumer=eans.find(function(x){return x.id===consumerEanId;}),source=eans.find(function(x){return x.id===sourceEanId;});
     if(!consumer||consumer.direction!=='spotřeba')throw new Error('Vybraný odběrný EAN nebyl nalezen.');
     if(!source||source.direction!=='výroba')throw new Error('Vybraný výrobní EAN nebyl nalezen.');
     if(active.preferences.some(function(x){return x.id!==id&&x.consumerEanId===consumerEanId&&x.sourceEanId===sourceEanId;}))throw new Error('Tato dvojice odběrného a výrobního EAN už má zvýhodnění.');
@@ -176,7 +175,6 @@ function savePreference_(input) {
 }
 function deletePreference_(preferenceId) {
   preferenceId=normalizePreferenceId_(preferenceId);if(!preferenceId)throw new Error('Chybí ID zvýhodnění.');
-  ensurePreferenceArchive_();
   return withLock_(function(){const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text)),active=data.periods.find(function(x){return x.period===data.currentPeriod;});
     if(!active||active.status!=='active')throw new Error('Aktuální období není dostupné pro úpravy.');
     const before=active.preferences.length;active.preferences=active.preferences.filter(function(x){return normalizePreferenceId_(x.id)!==preferenceId;});
@@ -185,9 +183,18 @@ function deletePreference_(preferenceId) {
 }
 function savePreferenceNote_(eanId,note) {
   eanId=requiredString_(eanId,'Chybí ID EAN.');if(typeof note!=='string'||note.length>5000)throw new Error('Poznámka musí být text do 5 000 znaků.');
-  ensurePreferenceArchive_();
   return withLock_(function(){const file=githubGet_(CFG.preferencesPath),data=normalizePreferenceArchive_(JSON.parse(file.text));if(note.trim())data.notes[eanId]=note.trim();else delete data.notes[eanId];githubPut_(CFG.preferencesPath,JSON.stringify(data,null,2)+'\n',file.sha,'Kartotéka: poznámka návazností EAN '+eanId);return {eanId:eanId,note:note.trim()};});
 }
+
+function getEans_() {
+  const cache=CacheService.getScriptCache(),key='kartoteka_eans_v1',cached=cache.get(key);
+  if(cached){try{return JSON.parse(cached);}catch(e){}}
+  const eans=JSON.parse(githubGet_('DATA_WEB/CLENOVE/eany.json').text);
+  if(!Array.isArray(eans))throw new Error('eany.json nemá očekávanou strukturu pole.');
+  cache.put(key,JSON.stringify(eans),21600);
+  return eans;
+}
+
 function githubGet_(path) {
   const response = githubRequest_('get', path);
   const decoded = Utilities.newBlob(
