@@ -1877,9 +1877,9 @@ loadPeriods();
   const payload=sourcePayload();
   if(!payload||!rowsRoot()?.querySelector('[data-allocation-row]'))return;
   initStarted=true;
-  const monitorInitStarted=performance.now();
   try{
    await allocationRepositoryLoadPromise;
+   const monitorInitStarted=performance.now();
    if(!allocationRepositoryReady)throw new Error('Archiv historie se nepodařilo načíst: '+allocationRepositoryError);
    const root=rowsRoot();allocationOptimized=false;
    root.querySelectorAll('[data-allocation-group]').forEach(group=>group.querySelectorAll('[data-final-kwh],[data-final-percent],[data-window-final-kwh],[data-window-final-percent]').forEach(field=>{if(field.matches('input')){field.value='';field.disabled=true}else field.textContent='−'}));
