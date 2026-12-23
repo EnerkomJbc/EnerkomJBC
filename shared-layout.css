@@ -296,7 +296,7 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .ek-sm-item>strong{display:block;margin-top:2px;color:#294d2c;font-size:17px;font-variant-numeric:tabular-nums}
 .ek-sm-item>small{display:block;margin-top:2px;color:#718071;font-size:10px;overflow-wrap:anywhere}
 .ek-sm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.ek-sm-grid strong{display:block;margin-top:3px;color:#334b36;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ek-sm-grid strong{display:block;margin-top:3px;color:#334b36;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.ek-sm-grid small{display:block;margin-top:2px;color:#718071;font-size:9px;overflow-wrap:anywhere}
 .ek-sm-foot{color:#7b8790;font-size:9px;line-height:1.4}
 .ek-sm-launcher{position:fixed;z-index:2147483000;left:12px;top:126px;min-width:48px;height:29px;padding:0 9px;border:1px solid #9fbea1;border-radius:7px;background:#edf5ed;color:#294d2c;box-shadow:0 3px 12px rgba(20,45,24,.2);font:750 10px system-ui,sans-serif;cursor:pointer}
 @media(max-width:600px){.ek-system-monitor{top:84px;right:8px;width:280px;max-width:calc(100vw - 16px)}.ek-sm-launcher{top:84px;left:8px}}
