@@ -69,7 +69,7 @@ Rozhodující funkce:
 - `vytvoritASynchronizovatHodinovaEDC_(plan)` – vybere EDC výrobu a sdílení z právě zpracované dávky, vytvoří hodinové soubory a publikuje je na GitHub.
 - `vytvoritHodinovyEDCObsah_(sourceContent, type, sourceName)` – provádí vlastní převod čtvrthodin na hodinové součty.
 
-### Skutečný tok v existující verzi 59
+### Skutečný tok v historickém kódu z období webové V59
 
 1. CSV se načtou ze složky `Upload`, rozpoznají podle obsahu a určí se jejich typ a období.
 2. Dávka se porovná s existujícími soubory v `DATA_WEB`; kontrolují se revize, duplicity a shoda obsahu.
@@ -90,11 +90,28 @@ Rozhodující funkce:
 
 ### Důležitá hranice
 
-Verze 59 řeší pouze převod původních EDC CSV na hodinové soubory výroby a sdílení. **Neobsahuje centrální denní, měsíční a roční EDC agregace ani agregace po dvojicích EANd → EANo pro SDS.** Tyto výstupy je třeba přidat jako navazující centrální fázi, která bude používat ověřené hodinové hodnoty a nebude znovu parsovat původní čtvrthodinové zdroje.
+Historický kód vytvořený v období webové V59 řeší převod původních EDC CSV na hodinové soubory výroby a sdílení. **Neobsahuje centrální denní, měsíční a roční EDC agregace ani agregace po dvojicích EANd → EANo pro SDS.** Tyto výstupy je třeba přidat jako navazující centrální fázi, která bude používat ověřené hodinové hodnoty a nebude znovu parsovat původní čtvrthodinové zdroje.
 
-### Stav nasazení
+### Historie hlavního skriptu – důležité rozlišení verzí
 
-Existence uloženého zdrojového kódu verze 59 je potvrzená. V historii projektu je také potvrzení, že uživatel 12. 12. 2026 nahrál a nasadil opravený Apps Script a spustil ÚKLID DAT; běh však skončil chybou při synchronizaci manifestu na kontrole „VÍCE OBDOBÍ“. Není doloženo, že následná oprava této chyby byla znovu nasazena. Proto nelze bez aktuální kontroly projektu Apps Script tvrdit, že právě soubor `ENERKOM_UKLID_DAT_EDC_SESTAVA.gs` je nyní aktivní produkční kód.
+Číslo 59 v názvu historického kódu označuje tehdejší verzi webové aplikace ENERKOM, ve které byla hodinová vrstva naprogramována. **Nejde o označení dnešní aktivní verze ani o potvrzení aktuálního nasazení Apps Scriptu.**
+
+Z dohledané historie projektu:
+
+- **8.–12. 12. 2026, web V59:** vznikla hodinová EDC vrstva a její rozšíření o EDC sestavu.
+- **12. 12. 2026:** hlavní projekt Apps Script ENERKOM UPLOAD, soubor Code.gs, byl nasazen po úpravě rozdělení víceobdobového EDC exportu podle DatumOd. Následný běh vytvořil a ověřil pět měsíčních souborů, ale synchronizace manifestu selhala na kontrole „VÍCE OBDOBÍ“. Oprava vyřadila původní víceobdobový archivní export z manifestu.
+- **13. 12. 2026, web V69:** existoval další hlavní skript Code-opraveny.txt; jde o samostatný historický snímek, nikoli důkaz aktuálního kódu.
+- **18. 12. 2026, web V80:** uživatel nahrál hlavní ENERKOM UPLOAD / Code.gs. Upravený soubor měl 3 553 řádků; zahrnoval import MARFY, výpočet historického sdílení a aktualizaci příběhu po úspěšném importu. Test vykázal 10 zdrojů, 34 odběrných míst, 44 členů a 12,3 MWh; commit datové aktualizace byl 87ed0f4a907e3d9e29acf0cd76106e7cd478ccca. Následná historie potvrzuje nasazení hlavního Apps Scriptu 18. 12.
+- **16. 12. 2026:** samostatný projekt ENERKOM SPOT archiv byl ve V78 / build 1208. Tento projekt se nesmí zaměňovat s hlavním ENERKOM UPLOAD.
+- **Aktuální web:** V86. Toto číslo samo o sobě neurčuje verzi ani obsah nasazeného Apps Scriptu.
+
+### Co je skutečně ověřeno a co chybí
+
+Je potvrzeno, že hodinová vrstva vznikla v období V59 a že hlavní ENERKOM UPLOAD Apps Script byl později upravován a znovu nasazen ve vývoji webu V80. Z dohledaného historického záznamu V80 ale nelze bezpečně potvrdit, že hodinové funkce z historického snímku V59 byly beze změny přeneseny do nasazeného Code.gs.
+
+V knihovně jsou historické kopie 59-enerkom-AppsScript-hodinova-vrstva.gs, ENERKOM_UKLID_DAT_EDC_SESTAVA.gs, Code-opraveny.txt a ENERKOM_AppsScript_oprava_prosinec_2026.gs. Poslední z těchto dohledaných kopií má 2 323 řádků a neobsahuje hodinovou funkci. Není to však doložený aktuální produkční Code.gs o 3 553 řádcích z V80.
+
+**Pro pokračování SDS je tedy nutné porovnat aktuální produkční Code.gs projektu ENERKOM UPLOAD s historickou hodinovou implementací.** Do té doby nebudeme předpokládat, že hodinová vrstva je v aktuálním skriptu přítomna, ani vytvářet paralelní import.
 
 ## 6. Návaznost na principy SDS
 
