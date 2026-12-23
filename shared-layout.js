@@ -630,7 +630,7 @@ function initSystemMonitor(){
     <div><span>DOM prvky</span><strong data-sm-dom>—</strong></div>
     <div><span>Webové úložiště</span><strong data-sm-storage>—</strong></div>
     <div><span>Dlouhé úlohy</span><strong data-sm-long>—</strong></div>
-    <div><span>Výpočty modulů</span><strong data-sm-work>—</strong></div>
+    <div><span>Datové záznamy</span><strong data-sm-data>Bez napojení</strong><small data-sm-data-detail></small></div><div><span>Výpočty modulů</span><strong data-sm-work>—</strong></div>
    </div>
    <div class="ek-sm-foot" data-sm-note>Aktualizace každou sekundu · údaje se týkají této karty.</div>
   </div>`;
@@ -661,6 +661,7 @@ function initSystemMonitor(){
   $('[data-sm-dom]').textContent=document.getElementsByTagName('*').length.toLocaleString('cs-CZ');
   $('[data-sm-storage]').textContent=fmtBytes(storageBytes());
   $('[data-sm-long]').textContent=longTaskCount+' / '+Math.round(longTaskMs)+' ms';
+  const dm=window.ENERKOM_SYSTEM_MONITOR?.dataMetrics||{};const ds=Object.values(dm);const recordCount=ds.reduce((n,x)=>n+(Number(x.count)||0),0);const recordBytes=ds.reduce((n,x)=>n+(Number(x.bytes)||0),0);$('[data-sm-data]').textContent=ds.length?recordCount.toLocaleString('cs-CZ')+' záznamů':'Bez napojení';$('[data-sm-data-detail]').textContent=ds.length?fmtBytes(recordBytes)+' odhad dat':'Moduly zatím nehlásí počty';
   $('[data-sm-work]').textContent=lastWork.length?lastWork.slice(-3).map(x=>x.name+': '+Math.round(x.ms)+' ms').join(' · '):'Bez napojení modulů';
  };
  try{if('PerformanceObserver'in window&&PerformanceObserver.supportedEntryTypes?.includes('longtask')){new PerformanceObserver(list=>{for(const e of list.getEntries()){longTaskCount++;longTaskMs+=e.duration;}}).observe({type:'longtask',buffered:true});}}catch(_){}
