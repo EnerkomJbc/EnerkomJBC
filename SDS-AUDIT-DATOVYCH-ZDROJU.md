@@ -45,7 +45,7 @@ Denní hodnota `price_1d` je zapsaná u prvního hodinového záznamu dne; ostat
 - trvalé předpočítané denní, měsíční a roční EDC agregace;
 - centrální měsíční součty sdílení pro každou dvojici EANd → EANo;
 - jednotný manifest SDS s granularitou, stavem období, verzí schématu, zdrojovými soubory a časem zpracování;
-- jasně dohledatelný a verzovaný centrální proces, který tyto EDC výstupy generuje a aktualizuje.
+- jednotná SDS vrstva nad existující hodinovou EDC vrstvou; její denní, měsíční, roční a vztahové agregace zatím nejsou doložené jako centrální výstupy. Zdrojový kód existující hodinové konverze je uložen v knihovně projektu (Apps Script v59), nikoli přímo v repozitáři; aktivní nasazení poslední úpravy je nutné ověřit.
 
 ## 4. Důsledek pro návrh SDS
 
@@ -57,9 +57,44 @@ Denní hodnota `price_1d` je zapsaná u prvního hodinového záznamu dne; ostat
 6. V každém výstupu evidovat zdroj, období, granularitu, verzi schématu, stav uzavření a identifikaci běhu zpracování.
 7. Nové nebo opravené zdroje mají vyvolat cílené přepočítání dotčeného období a jeho odvozených agregací. Uzavřené a nezměněné období se znovu nezpracovává.
 
-## 5. Neuzavřená otázka – proces generování EDC HOURLY
+## 5. Ověřený proces generování EDC HOURLY
 
-V prohlédnutém repozitáři je vidět zdrojový EDC export i výsledné hodinové soubory, ale nebyl nalezen verzovaný skript, který převod z čtvrthodinových EDC exportů na hodinové soubory provádí. Před implementací nové centrální pipeline je nutné dohledat skutečný existující importní proces (např. Apps Script nebo jiný externí běh) a rozhodnout, zda jej rozšířit, nebo řízeně nahradit. Nesmí vzniknout druhý paralelní proces, který vytváří jiné výsledky.
+Zdrojový kód hodinového převodu byl dohledán v uložených souborech Apps Script:
+
+- `59-enerkom-AppsScript-hodinova-vrstva.gs` – základní rozšíření verze 59 z 8. 12. 2026.
+- `ENERKOM_UKLID_DAT_EDC_SESTAVA.gs` – pozdější úplná verze 59 z 12. 12. 2026, rozšířená také o rozpoznání EDC sestavy.
+
+Rozhodující funkce:
+- `zpracovatUpload()` – hlavní dávkový proces ÚKLID DAT.
+- `vytvoritASynchronizovatHodinovaEDC_(plan)` – vybere EDC výrobu a sdílení z právě zpracované dávky, vytvoří hodinové soubory a publikuje je na GitHub.
+- `vytvoritHodinovyEDCObsah_(sourceContent, type, sourceName)` – provádí vlastní převod čtvrthodin na hodinové součty.
+
+### Skutečný tok v existující verzi 59
+
+1. CSV se načtou ze složky `Upload`, rozpoznají podle obsahu a určí se jejich typ a období.
+2. Dávka se porovná s existujícími soubory v `DATA_WEB`; kontrolují se revize, duplicity a shoda obsahu.
+3. Původní EDC/MARFY soubory se zapíší do Google Drive `DATA_WEB` a synchronizují do odpovídajících cest na GitHubu.
+4. Teprve po ověření původních zdrojových EDC CSV na GitHubu se spustí hodinový převod.
+5. Hodinové soubory se vytvářejí přímo do `DATA_WEB/HOURLY/YYYY/` na GitHubu. Na Google Drive se neukládají a nejsou součástí hlavního manifestu exportů.
+6. Skript kontroluje SHA blobu zdrojového CSV proti GitHubu, připraví nové hodinové soubory, publikuje je jedním Git commitem a znovu ověří zdrojové i výsledné SHA.
+7. Vstupy z `Upload` se odstraňují až po úspěšném dokončení a ověření celého procesu. Při chybě hodinového převodu zůstávají zdrojové vstupy zachované pro opakování.
+
+### Pravidla převodu ověřená v kódu
+
+- Čtyři navazující 15minutové intervaly se sčítají do jednoho hodinového řádku.
+- Prázdné buňky zůstávají prázdné; nepřevádějí se na nulu.
+- Číselné hodnoty se sčítají v celočíselné mikro-kWh přesnosti a zachovává se maximální počet desetinných míst vstupních hodnot (do šesti).
+- Kontroluje se návaznost data, hodin a všech čtyř čtvrthodinových intervalů.
+- Je ošetřen jarní přechod na letní čas i opakovaná hodina při podzimním přechodu.
+- Výstup má sloupce `Datum;Hodina;Poradi;Intervalu` a původní datové sloupce; `Intervalu=4` označuje počet sloučených čtvrthodin.
+
+### Důležitá hranice
+
+Verze 59 řeší pouze převod původních EDC CSV na hodinové soubory výroby a sdílení. **Neobsahuje centrální denní, měsíční a roční EDC agregace ani agregace po dvojicích EANd → EANo pro SDS.** Tyto výstupy je třeba přidat jako navazující centrální fázi, která bude používat ověřené hodinové hodnoty a nebude znovu parsovat původní čtvrthodinové zdroje.
+
+### Stav nasazení
+
+Existence uloženého zdrojového kódu verze 59 je potvrzená. V historii projektu je také potvrzení, že uživatel 12. 12. 2026 nahrál a nasadil opravený Apps Script a spustil ÚKLID DAT; běh však skončil chybou při synchronizaci manifestu na kontrole „VÍCE OBDOBÍ“. Není doloženo, že následná oprava této chyby byla znovu nasazena. Proto nelze bez aktuální kontroly projektu Apps Script tvrdit, že právě soubor `ENERKOM_UKLID_DAT_EDC_SESTAVA.gs` je nyní aktivní produkční kód.
 
 ## 6. Návaznost na principy SDS
 
