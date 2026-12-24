@@ -435,8 +435,6 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  refresh.addEventListener('click',load);
  function setView(mode){
   document.querySelectorAll('.live-map-view').forEach(x=>x.classList.toggle('is-active',x.dataset.view===mode));
-  document.querySelectorAll('.live-map-view').forEach(x=>x.classList.toggle('is-active',x===b));
-  const mode=b.dataset.view;
   document.querySelectorAll('.live-map-group').forEach(g=>{
    const heading=(g.querySelector('h4')?.textContent||'').toLowerCase();
    const code=heading.includes('stránky a programové soubory');
