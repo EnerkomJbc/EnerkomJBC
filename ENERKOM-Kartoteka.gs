@@ -81,7 +81,7 @@ function doPost(e) {
       const path = 'DATA_WEB/CLENOVE/diagnostika/kartoteka-error-' + Date.now() + '.json';
       githubRequest_('put', path, {
         message: 'Kartotéka: diagnostika chyby ukládání',
-        content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify(diagnostic, null, 2) + '\\n', 'application/json').getBytes()),
+        content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify(diagnostic, null, 2) + '\n', 'application/json').getBytes()),
         branch: CFG.branch
       });
     } catch (diagnosticError) {
