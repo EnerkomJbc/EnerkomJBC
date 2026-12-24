@@ -824,6 +824,7 @@ body.members-analysis-open{overflow:hidden}
   if(personType==="pravnicka_osoba")field(fields,"IČO",member.ico);
   else field(fields,"Datum narození",member.birthDate);
   if(personType==="fyzicka_osoba_osvc")field(fields,"IČO",member.ico);
+  field(fields,"Členem spolku od",member.memberSince||"Chybí datum");
   parent.append(fields);
   showAttributes(parent,member.customAttributes);
  }
