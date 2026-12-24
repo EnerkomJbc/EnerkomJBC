@@ -381,13 +381,15 @@
     nodeData.set(id,{title:s.path,path:s.path,url:'https://github.com/EnerkomJbc/EnerkomJBC/blob/main/'+s.path,description:'Zdrojový soubor načtený z větve main. Nalezené textové reference jsou zobrazeny jako vazby; dynamicky sestavované cesty mohou vyžadovat další ruční ověření.',refs});
     return nodeButton(id,s.path,refs.length+' datových skupin nalezeno','code');
    }).join('');
-   out+='<section class="live-map-group"><h4>Stránky a programové soubory ('+sourceResults.length+')</h4><div class="live-map-nodes">'+codeGroup+'</div></section>';
+   out+='<section class="live-map-group live-map-code-group"><h4>Stránky a programové soubory ('+sourceResults.length+')</h4><div class="live-map-nodes">'+codeGroup+'</div></section>';
    groupLabels.forEach(g=>{
     const items=grouped.get(g),id='group:'+g;
     const refs=edges.filter(e=>e.target===g).map(e=>e.source);
     nodeData.set(id,{title:g,description:'Skutečná skupina souborů nalezená v aktuálním GitHub stromu.',count:items.length,refs:refs});
+    items.forEach(x=>nodeData.set('file:'+x.path,{title:x.path,path:x.path,url:'https://github.com/EnerkomJbc/EnerkomJBC/blob/main/'+x.path,description:'Datový soubor z aktuálního inventáře. V detailu jsou uvedeny zdrojové soubory s nalezenou textovou referencí.',refs:refs}));
     const sample=items.slice(0,7).map(x=>x.path.split('/').pop()).join(', ')+(items.length>7?'…':'');
-    out+='<section class="live-map-group"><h4>'+esc(g)+' · '+items.length+' souborů</h4><div class="live-map-nodes">'+nodeButton(id,g,sample,'')+'</div>';
+    const fileNodes=items.map(x=>nodeButton('file:'+x.path,x.path,'JSON / CSV / datový soubor','')).join('');
+    out+='<section class="live-map-group live-map-data-group"><h4>'+esc(g)+' · '+items.length+' souborů</h4><div class="live-map-nodes">'+nodeButton(id,g,sample,'')+fileNodes+'</div>';
     if(refs.length){
      out+='<div class="live-map-edges">'+refs.map(p=>'<div class="live-map-edge">'+nodeButton('code:'+p,p,'','code')+'<span class="live-map-edge-arrow">→</span>'+nodeButton(id,g,'nalezená reference','')+'</div>').join('')+'</div>';
     }else out+='<p class="live-map-foot">V prohledaných zdrojových souborech nebyla nalezena přímá textová reference.</p>';
