@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24T00:00:00.000Z",
+  "defaults": {
+    "grouping": "samostatne",
+    "periodicity": "rocne",
+    "limit": null
+  },
+  "members": [
+    {
+      "memberId": "member-dd4b747b770d",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-01e080a766dc",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-88be2a25154e",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-ec787c63dec8",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-86fa6b4f5146",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-0de79a2b69e4",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-9f2e569e4bb4",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-7e6ac0952e9a",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-5440f5775096",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-c73a8ced317c",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-249664f725d0",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-433a65fa4bf1",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-70aab52a4d99",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-cab360efbe7f",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-10769ef08d98",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-c39ad89c13d1",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-2a1f95556312",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-7c995933988b",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-59d449cb9848",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-b4df1a2af624",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-e2a9702167de",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-b5271a09cfd7",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-6a32c158916b",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-32fd1548689e",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-520b2bbee380",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-69c79db65161",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-17af839fda00",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-eee91c6ff4c9",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-70b5b6a81b3f",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-d125e4a55a42",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-183d14a4f29b",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-96ede74ce966",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-b6be41d56dcc",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-eed63ddb3e3e",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-jan-bejdak",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-ilonka-musil",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    },
+    {
+      "memberId": "member-emilie-turociova",
+      "grouping": "samostatne",
+      "periodicity": "rocne",
+      "limit": null
+    }
+  ]
+}
