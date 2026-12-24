@@ -719,10 +719,18 @@ body.members-analysis-open{overflow:hidden}
   const account=member.bankAccount||member.bankAccounts?.find(item=>item.primary)||member.bankAccounts?.[0];
   const accountLabel=typeof account==="string"?account:account?[account.accountNumber||account.number,account.bankCode?"/ "+account.bankCode:"",account.iban?" · "+account.iban:""].filter(Boolean).join(" "):"Zatím neevidováno";
   field(fields,"Bankovní účet",accountLabel);
-  const vat=member.vatPayer===true?"Plátce DPH":member.vatPayer===false?"Neplátce DPH":member.vatStatus||"Zatím neevidováno";
-  field(fields,"Plátce DPH",vat);
-  field(fields,"DIČ",member.dic||"Zatím neevidováno");
   parent.append(fields);
+  const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
+  if(personType==="pravnicka_osoba"){
+   const legal=make("section","members-preference-section");
+   legal.append(make("h3","","Daňové údaje a právní forma"));
+   const legalFields=make("div","members-fields");
+   const vat=member.vatPayer===true?"Plátce DPH":member.vatPayer===false?"Neplátce DPH":member.vatStatus||"Zatím neevidováno";
+   field(legalFields,"Plátce DPH",vat);
+   field(legalFields,"DIČ",member.dic||"Zatím neevidováno");
+   field(legalFields,"Postavení / právní forma",member.legalForm||"Zatím neevidováno");
+   legal.append(legalFields);parent.append(legal);
+  }
   const future=make("section","members-preference-section");
   future.append(make("h3","","Faktury člena"));
   future.append(make("p","members-preference-status","Zde bude přehled faktur vydaných ENERKOMEM tomuto členovi a faktur přijatých od tohoto člena. Evidence dokladů bude doplněna v další etapě."));
@@ -813,8 +821,6 @@ body.members-analysis-open{overflow:hidden}
   field(fields,"E-mail",contacts.filter(c=>c.type==="email").map(c=>c.value).join(", ")||"—");
   field(fields,"Telefon",contacts.filter(c=>/phone|tel/i.test(String(c.type||"")+" "+String(c.label||""))).map(c=>c.value).join(", ")||"—");
   const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
-  const personTypeLabel=personType==="fyzicka_osoba_osvc"?"Fyzická osoba OSVČ":personType==="pravnicka_osoba"?"Právnická osoba":"Fyzická osoba";
-  field(fields,"Druh osoby",personTypeLabel);
   if(personType==="pravnicka_osoba")field(fields,"IČO",member.ico);
   else field(fields,"Datum narození",member.birthDate);
   if(personType==="fyzicka_osoba_osvc")field(fields,"IČO",member.ico);
@@ -1453,7 +1459,8 @@ body.members-analysis-open{overflow:hidden}
     person.append(memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length,member.active!==false),personName);
     if(member.active===false)personName.append(make("div","members-inactive-label","Neaktivní"));
     panel.append(person);
-    panel.append(make("p","members-detail-kind",member.kind==="firma"?"Právnická osoba / firma":"Fyzická osoba"));
+    const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
+    panel.append(make("p","members-detail-kind",personType==="fyzicka_osoba_osvc"?"Fyzická osoba OSVČ":personType==="pravnicka_osoba"?"Právnická osoba":"Fyzická osoba"));
     renderMemberCard(member,panel);
     mountMemberGraphs(panel,member,memberEans);
    }else{
