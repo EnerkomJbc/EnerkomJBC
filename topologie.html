@@ -27,7 +27,29 @@
 .flow-node.primary{background:#edf5ed;border-color:#9fbea1}
 .flow-node.external{background:#f8fafc;border-color:#cbd5e1}
 .flow-arrow{text-align:center;color:#719274;font-size:22px;line-height:1}
-.flow-note{margin-top:14px;padding:11px 13px;border-left:3px solid #8eae90;background:#f7faf7;color:#526357;font-size:16px;line-height:1.55}.monitor-measure-note{display:flex;align-items:flex-start;gap:10px;border-left-color:#3c8b52}.monitor-measure-note svg{flex:0 0 21px;width:21px;height:21px;fill:none;stroke:#39834b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.flow-note{margin-top:14px;padding:11px 13px;border-left:3px solid #8eae90;background:#f7faf7;color:#526357;font-size:16px;line-height:1.55}
+.data-map{margin-top:22px;padding-top:18px;border-top:1px solid #e2eae2}
+.data-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.data-map-head h3{margin:0;color:#294d2c;font-size:19px}
+.data-map-head p{margin:4px 0 0;color:#64748b;font-size:15px;line-height:1.45}
+.data-map-legend{display:flex;gap:12px;flex-wrap:wrap;color:#64748b;font-size:14px}
+.data-map-legend span{display:inline-flex;align-items:center;gap:5px}
+.data-map-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#dceedd;border:1px solid #86a987}
+.data-map-dot.source{background:#edf1f5;border-color:#aab8c5}
+.data-map-dot.target{background:#fff5df;border:1px dashed #c49a46}
+.data-map-lanes{display:grid;gap:12px}
+.data-map-lane{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(0,3.3fr);gap:12px;align-items:center;padding:12px;border:1px solid #e0e8e0;border-radius:9px;background:#fbfdfb}
+.data-map-lane-title{color:#294d2c;font-size:15px;font-weight:750}
+.data-map-path{display:flex;align-items:stretch;gap:8px;min-width:0}
+.data-bubble{position:relative;display:flex;flex:1;min-width:0;align-items:center;justify-content:center;text-align:center;padding:12px 10px;border:1px solid #a9c2aa;border-radius:18px;background:#edf5ed;color:#294d2c;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.data-bubble small{display:block;margin-top:4px;color:#64748b;font-size:13px;font-weight:500;line-height:1.35}
+.data-bubble.source{background:#f4f7fa;border-color:#bdc9d4;color:#40566a}
+.data-bubble.target{background:#fff9eb;border:1px dashed #c49a46;color:#795b22}
+.data-map-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 24px;color:#719274;font-size:22px;font-weight:700}
+.data-map-foot{margin:12px 0 0;padding:10px 12px;border-radius:7px;background:#f7faf7;color:#64748b;font-size:14px;line-height:1.5}
+@media(max-width:850px){.data-map-lane{grid-template-columns:1fr}.data-map-lane-title{padding-bottom:2px}.data-map-path{flex-wrap:wrap}.data-bubble{flex:1 1 145px}.data-map-arrow{flex:0 0 18px}}
+@media(max-width:520px){.data-map-head{align-items:flex-start;flex-direction:column}.data-map-path{flex-direction:column}.data-map-arrow{min-height:16px;transform:rotate(90deg)}.data-bubble{flex-basis:auto}}
+.monitor-measure-note{display:flex;align-items:flex-start;gap:10px;border-left-color:#3c8b52}.monitor-measure-note svg{flex:0 0 21px;width:21px;height:21px;fill:none;stroke:#39834b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .entity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .entity{border:1px solid #cbd9cb;border-radius:8px;overflow:hidden;background:#fff}
 .entity h3{margin:0;padding:10px 12px;background:#edf4ed;color:#294d2c;font-size:16px}
@@ -150,6 +172,50 @@
   <div class="flow-note"><strong>SDS – stav a princip:</strong> SDS je cílová společná datová vrstva, nikoli pouhá cache prohlížeče. Zdrojová data se mají zpracovat centrálně jednou, uložit jako hotové agregace a zpřístupnit všem modulům. Stránka načítá pouze potřebnou úroveň dat. Uzavřená období se znovu nepřepočítávají; otevřená se aktualizují při nových datech a opravách. <strong>Plná SDS zatím není implementována:</strong> současný modul Ekonomiky stále načítá hodinové EDC CSV a měsíční relace sčítá v prohlížeči; šestihodinová cache je pouze pomocná klientská cache. Návštěvník běžně pracuje s webem 5–10 minut, při podrobnější kontrole do 15 minut, proto optimalizujeme rychlé načtení a přepínání pohledů, nikoli dlouhodobé držení dat v paměti. <a href="PRINCIPY-WEBU-A-DAT-SDS.md">Principy webu a SDS</a> · <a href="SDS-AUDIT-DATOVYCH-ZDROJU.md">Audit datových zdrojů</a>.</div>
   <div class="flow-note monitor-measure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Měření dat a výpočtů je aktivní.</strong> Po zapnutí systémového monitoru tlačítkem GRAF se průběžně sledují datové záznamy a výpočetní časy stránek Index, Alokace a Členové.</span></div>
   <div class="flow-note"><strong>Důležité rozlišení:</strong> <code>manifest.json</code> popisuje katalog CSV souborů v DATA_WEB; není to vlastní datový sklad ani úplný popis všech HTML, JS a CSS závislostí. Struktura souborů a volání aplikace se proto evidují v samostatných pohledech této stránky.</div>
+  <section class="data-map" aria-labelledby="dataMapTitle">
+   <div class="data-map-head">
+    <div><h3 id="dataMapTitle">Mapa datových vazeb</h3><p>Konkrétnější pohled na hlavní cesty dat od zdroje přes soubory až po stránky, které s nimi pracují.</p></div>
+    <div class="data-map-legend"><span><i class="data-map-dot source"></i> Vnější zdroj</span><span><i class="data-map-dot"></i> Provozní soubor / stránka</span><span><i class="data-map-dot target"></i> Cílový stav</span></div>
+   </div>
+   <div class="data-map-lanes">
+    <div class="data-map-lane">
+     <div class="data-map-lane-title">EDC · výroba a sdílení</div>
+     <div class="data-map-path">
+      <div class="data-bubble source">EDC exporty<small>výroba · sdílení · sestavy</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">DATA_WEB/2026/data_edc/<small>zdrojová CSV podle období</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">DATA_WEB/HOURLY/{rok}/<small>edc_vyroba a edc_sdileni · hodinová data</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">index · alokace · ekonomika<small>grafy, výpočty a přehledy</small></div>
+     </div>
+    </div>
+    <div class="data-map-lane">
+     <div class="data-map-lane-title">MARFY · členská evidence</div>
+     <div class="data-map-path">
+      <div class="data-bubble source">MARFY exporty<small>přehledy a sestavy</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">DATA_WEB/2026/data_marfy/<small>zdrojová CSV podle období</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">DATA_WEB/CLENOVE/<small>členové · EAN · energetická místa · vazby</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">clenove.html<small>karty členů, EAN a kontrola EDC</small></div>
+     </div>
+    </div>
+    <div class="data-map-lane">
+     <div class="data-map-lane-title">SPOT · spotové ceny</div>
+     <div class="data-map-path">
+      <div class="data-bubble source">API Spotovky<small>15minutové ceny</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">DATA_WEB/SPOT/{rok}/<small>měsíční archiv spot_YYYY-MM.csv</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">grafové načítání<small>hodinové / denní hodnoty</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">graf SPOT<small>zobrazení cen v aplikaci</small></div>
+     </div>
+    </div>
+    <div class="data-map-lane">
+     <div class="data-map-lane-title">Členové · fakturace</div>
+     <div class="data-map-path">
+      <div class="data-bubble">DATA_WEB/CLENOVE/<small>clenove.json · eany.json · vazby.json</small></div><div class="data-map-arrow">+</div>
+      <div class="data-bubble">DATA_WEB/fakturace-nastaveni.json<small>nastavení na úrovni člena</small></div><div class="data-map-arrow">→</div>
+      <div class="data-bubble">clenove.html<small>členská karta a záložka Fakturace</small></div>
+     </div>
+    </div>
+   </div>
+   <div class="data-map-foot"><strong>Kam směřuje SDS:</strong> centrální zpracování zdrojů do hotových sdílených agregací, které budou využívat jednotlivé stránky. SDS je zde záměrně označena jako cílový stav – plná implementace zatím není dokončena. Mapa zachycuje hlavní datové větve, nikoli každé jednotlivé volání nebo všechny okrajové vazby.</div>
+  </section>
  </section>
  <section class="topology-panel" id="topology-er" role="tabpanel" hidden>
   <h2>ER model kartotéky</h2>
