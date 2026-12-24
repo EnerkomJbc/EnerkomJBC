@@ -1,0 +1,6 @@
+{
+  "createdAt": "2026-12-24T09:26:29.534Z",
+  "action": "ensurePreferencePeriod",
+  "error": "Nedostupná adresa: https://api.github.com/repos/EnerkomJbc/EnerkomJBC/contents/DATA_WEB/CLENOVE/zvyhodneni.json",
+  "stack": "Exception: Nedostupná adresa: https://api.github.com/repos/EnerkomJbc/EnerkomJBC/contents/DATA_WEB/CLENOVE/zvyhodneni.json\n    at githubRequest_ (Kód:256:32)\n    at githubGet_ (Kód:219:20)\n    at Kód:152:16\n    at withLock_ (Kód:268:16)\n    at ensurePreferenceArchive_ (Kód:151:10)\n    at doPost (Kód:54:16)\n    at __GS_INTERNAL_top_function_call__.gs:1:8"
+}\n
