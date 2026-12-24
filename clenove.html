@@ -32,6 +32,7 @@
 .members-detail-title{margin:0 0 5px;color:#294d2c;font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .members-detail-kind{margin:0 0 18px;color:#64748b;font-size:16px}
 .members-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border-top:1px solid #e5ece5}
+.members-billing-row{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;min-width:0;margin:12px 0 0;padding:9px 11px;border:1px solid #d5e2d5;border-radius:7px;background:#f8faf8}.members-billing-title{flex:0 0 auto;color:#334155;font-size:16px}.members-billing-control{display:flex;align-items:center;gap:6px;min-width:0;color:#64748b;font-size:16px;white-space:nowrap}.members-billing-control select,.members-billing-control input{min-width:0;max-width:220px;padding:6px 8px;border:1px solid #cbd8cb;border-radius:5px;background:#fff;color:#26352a;font:inherit;font-size:16px}.members-billing-limit input{width:105px}.members-billing-save{padding:7px 11px;border:1px solid #9db59f;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:16px;font-weight:650;cursor:pointer;white-space:nowrap}.members-billing-save:disabled{opacity:.55;cursor:wait}.members-billing-status,.members-billing-readonly{min-width:0;color:#64748b;font-size:14px}.members-billing-row [hidden]{display:none!important}@media(max-width:900px){.members-billing-row{flex-wrap:wrap}.members-billing-status{flex-basis:100%}}
 .members-field{padding:11px 0;border-bottom:1px solid #edf1ed;min-width:0}
 .members-field-label{display:block;color:#64748b;font-size:16px;margin-bottom:4px}
 .members-field-value{color:#26352a;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -628,6 +629,7 @@ body.members-analysis-open{overflow:hidden}
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
+ let billingSettings={schemaVersion:1,defaults:{grouping:"samostatne",periodicity:"rocne",limit:null},members:[]};
  let permissions={schemaVersion:1,members:[]};
  let preferenceData={schemaVersion:2,currentPeriod:"",allocationMode:null,notes:{},periods:[]};
  let preferenceArchiveStatus="loading";
@@ -639,6 +641,8 @@ body.members-analysis-open{overflow:hidden}
  const memberRolesFor=memberId=>permissions.members.find(item=>item.memberId===memberId)?.roles||[];
  const KARTOTEKA_ENDPOINT="https://script.google.com/macros/s/AKfycbxv_e24U6npEcQOS0b9PNAzZ2MqXA1Kv_wcEH7m0afOl-yVXe2C4DI1O5RrKrLCtlDN/exec";
  const MEMBERS_JSON_URL="https://enerkomjbc.github.io/EnerkomJBC/DATA_WEB/CLENOVE/clenove.json";
+ const BILLING_JSON_URL="https://enerkomjbc.github.io/EnerkomJBC/DATA_WEB/fakturace-nastaveni.json";
+ const BILLING_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/fakturace-nastaveni.json";
  const PREFERENCES_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/zvyhodneni.json";
  const memberDisplayName=member=>String(member.aliasName||member.name||"");
  const byId=(items,id)=>items.find(x=>x.id===id);
@@ -665,6 +669,49 @@ body.members-analysis-open{overflow:hidden}
   attrs.forEach(a=>{const row=make("tr");[a.label||a.key,[a.value,a.unit].filter(Boolean).join(" "),a.validFrom||"—",a.source||"—"].forEach(v=>row.append(make("td","",v)));tbody.append(row);});
   table.append(tbody);parent.append(table);
  }
+ function billingSettingsFor(memberId){
+  const saved=Array.isArray(billingSettings.members)?billingSettings.members.find(item=>item.memberId===memberId):null;
+  return {grouping:saved?.grouping||billingSettings.defaults?.grouping||"samostatne",periodicity:saved?.periodicity||billingSettings.defaults?.periodicity||"rocne",limit:saved?.limit??billingSettings.defaults?.limit??null};
+ }
+ function renderBillingSettings(member,parent){
+  const current=billingSettingsFor(member.id);
+  const section=make("section","members-billing-row");
+  section.append(make("strong","members-billing-title","Nastavení fakturace"));
+  const groupingLabel=make("label","members-billing-control");groupingLabel.append(make("span","","Způsob"));
+  const grouping=make("select");
+  [{value:"samostatne",label:"Samostatně za EAN"},{value:"spolecne",label:"Společně v rámci člena"}].forEach(item=>{const option=make("option","",item.label);option.value=item.value;grouping.append(option);});grouping.value=current.grouping;groupingLabel.append(grouping);
+  const periodLabel=make("label","members-billing-control");periodLabel.append(make("span","","Periodicita"));
+  const period=make("select");
+  [{value:"mesicne",label:"Měsíční"},{value:"ctvrtletne",label:"Čtvrtletní"},{value:"rocne",label:"Roční"},{value:"dle_limitu",label:"Dle limitu"}].forEach(item=>{const option=make("option","",item.label);option.value=item.value;period.append(option);});period.value=current.periodicity;periodLabel.append(period);
+  section.append(groupingLabel,periodLabel);
+  const limitLabel=make("label","members-billing-control members-billing-limit");limitLabel.append(make("span","","Limit Kč"));
+  const limit=make("input");limit.type="number";limit.min="0.01";limit.step="0.01";limit.value=current.limit??"";limit.placeholder="Částka";limitLabel.append(limit);limitLabel.hidden=period.value!=="dle_limitu";period.addEventListener("change",()=>{limitLabel.hidden=period.value!=="dle_limitu";});section.append(limitLabel);
+  if(canEditBillingSettings()){
+   const save=make("button","members-billing-save","Uložit");save.type="button";
+   const status=make("span","members-billing-status","Měnit může ADMIN nebo ADMIN kartotéky.");
+   save.addEventListener("click",async()=>{
+    const roleAtSave=activeRole;if(roleAtSave!=="ADMIN"&&roleAtSave!=="ADMIN-KARTOTEKA"){status.textContent="Změna není povolena.";return;}
+    const settings={grouping:grouping.value,periodicity:period.value,limit:period.value==="dle_limitu"?Number(limit.value):null};
+    if(period.value==="dle_limitu"&&(!Number.isFinite(settings.limit)||settings.limit<=0)){status.textContent="Zadejte kladný fakturační limit.";return;}
+    save.disabled=true;grouping.disabled=true;period.disabled=true;limit.disabled=true;status.textContent="Ukládám nastavení fakturace…";
+    try{
+     await fetch(KARTOTEKA_ENDPOINT,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveBillingSettings",role:roleAtSave,memberId:member.id,settings})});
+     let confirmed=false;
+     for(let attempt=0;attempt<24;attempt++){
+      await new Promise(resolve=>setTimeout(resolve,5000));
+      const response=await fetch(BILLING_VERIFY_URL+"?verify="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Nastavení fakturace nelze ověřit (HTTP "+response.status+").");
+      const latest=await response.json();const record=Array.isArray(latest.members)?latest.members.find(item=>item.memberId===member.id):null;
+      if(record&&record.grouping===settings.grouping&&record.periodicity===settings.periodicity&&(settings.periodicity!=="dle_limitu"||Number(record.limit)===settings.limit)){billingSettings=latest;confirmed=true;break;}
+     }
+     if(!confirmed)throw new Error("Zápis nebyl do 120 sekund potvrzen v fakturace-nastaveni.json.");
+     status.textContent="Uložení potvrzeno v centrální evidenci.";renderMemberWorkspace(member.id,null);
+    }catch(error){status.textContent="Uložení se nepodařilo potvrdit: "+String(error&&error.message||error);}
+    finally{save.disabled=false;grouping.disabled=false;period.disabled=false;limit.disabled=false;}
+   });section.append(save,status);
+  }else{grouping.disabled=true;period.disabled=true;limit.disabled=true;section.append(make("span","members-billing-readonly",(current.grouping==="spolecne"?"Společně v rámci člena":"Samostatně za EAN")+" · "+({mesicne:"Měsíční",ctvrtletne:"Čtvrtletní",rocne:"Roční",dle_limitu:"Dle limitu"}[current.periodicity]||"Roční")+(current.periodicity==="dle_limitu"&&current.limit?" · limit "+current.limit+" Kč":"")));}
+  parent.append(section);
+ }
+ const canEditBillingSettings=()=>activeRole==="ADMIN"||activeRole==="ADMIN-KARTOTEKA";
  function renderMemberCard(member,parent){
   parent=parent||detail;
   if(activeRole==="ADMIN"||activeRole==="ADMIN-KARTOTEKA"){
@@ -743,12 +790,14 @@ body.members-analysis-open{overflow:hidden}
    rolesEditor.append(options,saveRoles,rolesNote);parent.append(rolesEditor);
   }
   const fields=make("div","members-fields");
-  field(fields,"Typ",member.kind==="firma"?"Firma":"Osoba");
   field(fields,"Původní jméno (MARFY / Excel)",member.name);
   field(fields,"Adresa člena",member.address);
-  field(fields,"E-mail",(member.contacts||[]).filter(c=>c.type==="email").map(c=>c.value).join(", "));
+  const contacts=Array.isArray(member.contacts)?member.contacts:[];
+  field(fields,"E-mail",contacts.filter(c=>c.type==="email").map(c=>c.value).join(", ")||"—");
+  field(fields,"Telefon",contacts.filter(c=>/phone|tel/i.test(String(c.type||"")+" "+String(c.label||""))).map(c=>c.value).join(", ")||"—");
   field(fields,"IČO",member.ico);field(fields,"DIČ",member.dic);
   parent.append(fields);
+  renderBillingSettings(member,parent);
   showAttributes(parent,member.customAttributes);
   parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
@@ -1702,10 +1751,13 @@ body.members-analysis-open{overflow:hidden}
  Promise.all([
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/clenove.json",{force:true,cacheBust:true}).then(JSON.parse),
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/energeticka-mista.json",{force:true,cacheBust:true}).then(JSON.parse),
-  window.ENERKOM_DATA_CORE.eans()
- ]).then(([members,sites,eans])=>{
+  window.ENERKOM_DATA_CORE.eans(),
+  fetch(BILLING_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fakturace-nastaveni.json (HTTP "+r.status+")");return r.json();})
+ ]).then(([members,sites,eans,loadedBillingSettings])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
   data={members,sites,eans};
+  if(!loadedBillingSettings||loadedBillingSettings.schemaVersion!==1||!Array.isArray(loadedBillingSettings.members))throw Error("fakturace-nastaveni.json má neočekávanou strukturu.");
+  billingSettings=loadedBillingSettings;
   const memberDataBytes=(JSON.stringify(members).length+JSON.stringify(sites).length+JSON.stringify(eans).length)*2;
   window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · evidence',members.length+sites.length+eans.length,memberDataBytes,members.length+' členů · '+sites.length+' míst · '+eans.length+' EAN');
   const memberTreeStarted=performance.now();
