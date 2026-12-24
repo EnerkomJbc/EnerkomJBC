@@ -5,7 +5,7 @@
  function number(value){if(value==null||value==="")return 0;const n=Number(String(value).trim().replace(/\s/g,"").replace(",", "."));return Number.isFinite(n)?n:0;}
  function dateParts(value){const m=String(value||"").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?{year:Number(m[3]),month:Number(m[2]),day:Number(m[1]),key:m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0")}:null;}
  function active(e,date){return (!e.validFrom||e.validFrom<=date)&&(!e.validTo||e.validTo>=date);}
- async function csv(path){try{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)return null;return await r.text();}catch(_){return null;}}
+ async function csv(path){try{if(window.ENERKOM_DATA_CORE?.csv)return await window.ENERKOM_DATA_CORE.csv(path,{force:true});const r=await fetch(path,{cache:"no-cache"});if(!r.ok)return null;return await r.text();}catch(_){return null;}}
  function rows(text){if(!text)return null;const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);if(lines.length<2)return null;return {header:lines[0].split(";"),lines:lines.slice(1)};}
  async function loadMonth(eans,year,month){
   const signature=(eans||[]).map(e=>[e.ean,e.direction,e.validFrom||"",e.validTo||""].join(":")).sort().join("|");
