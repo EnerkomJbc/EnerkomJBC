@@ -360,22 +360,24 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   detail.innerHTML='<strong>'+esc(n.title)+'</strong><p>'+esc(n.description||'Soubor nalezený v aktuálním repozitáři.')+'</p>'+
    (n.path?'<p><b>Cesta:</b> <code>'+esc(n.path)+'</code></p>':'')+
    (n.count!==undefined?'<p><b>Počet souborů:</b> '+n.count+'</p>':'')+
+   (n.files&&n.files.length?'<p><b>Souborové položky:</b></p><ul>'+n.files.slice(0,40).map(x=>'<li>'+esc(x)+'</li>').join('')+(n.files.length>40?'<li>… a dalších '+(n.files.length-40)+'</li>':'')+'</ul>':'')+
+   (n.hits!==undefined?'<p><b>Počet textových shod:</b> '+n.hits+'</p>':'')+
    (n.refs&&n.refs.length?'<p><b>Nalezené reference v kódu:</b></p><ul>'+n.refs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>V prohledaných souborech nebyla nalezena přímá textová reference. To samo o sobě neznamená, že vazba neexistuje – může být sestavena dynamicky.</p>')+
    (n.url?'<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">Otevřít soubor na GitHubu ↗</a></p>':'');
  }
  function renderNetwork(sourceResults,groupLabels,edges,grouped){
   const host=$('liveMapNetwork');if(!host)return;
-  const left=sourceResults.map(s=>({id:'code:'+s.path,label:s.path,refs:edges.filter(e=>e.source===s.path).length}));
-  const right=groupLabels.map(g=>({id:'group:'+g,label:g,refs:edges.filter(e=>e.target===g).length,count:(grouped.get(g)||[]).length}));
+  const left=sourceResults.map(s=>({id:'code:'+s.path,label:s.path,refs:edges.filter(e=>e.source===s.path).length,hits:edges.filter(e=>e.source===s.path).reduce((a,e)=>a+e.hits,0)}));
+  const right=groupLabels.map(g=>({id:'group:'+g,label:g,refs:edges.filter(e=>e.target===g).length,count:(grouped.get(g)||[]).length,hits:edges.filter(e=>e.target===g).reduce((a,e)=>a+e.hits,0)}));
   const height=Math.max(520,Math.max(left.length,right.length)*76+80),width=1500,leftX=210,rightX=1080,top=55;
   const yL=new Map(left.map((n,i)=>[n.id,top+i*(height-110)/Math.max(1,left.length)]));
   const yR=new Map(right.map((n,i)=>[n.id,top+i*(height-110)/Math.max(1,right.length)]));
   let svg='<svg class="live-network-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Síť vazeb mezi zdrojovými soubory a datovými skupinami">';
   svg+='<text x="'+leftX+'" y="25" text-anchor="middle" fill="#40566a" font-size="15" font-weight="700">STRÁNKY A SKRIPTY</text><text x="'+rightX+'" y="25" text-anchor="middle" fill="#294d2c" font-size="15" font-weight="700">DATOVÉ SKUPINY</text>';
-  edges.forEach(e=>{const a=yL.get('code:'+e.source),b=yR.get('group:'+e.target);if(a!==undefined&&b!==undefined)svg+='<path class="live-network-edge" d="M '+(leftX+12)+' '+a+' C 500 '+a+', 800 '+b+', '+(rightX-12)+' '+b+'"/>';});
-  left.forEach(n=>{const y=yL.get(n.id),r=16+Math.min(n.refs,6)*1.5;svg+='<g class="live-network-node code" data-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(n.label)+'"><circle cx="'+leftX+'" cy="'+y+'" r="'+r+'"/><text x="'+(leftX+30)+'" y="'+(y+4)+'">'+esc(n.label)+'</text><text class="network-count" x="'+(leftX+30)+'" y="'+(y+20)+'">'+n.refs+' nalezených referencí</text></g>';});
-  right.forEach(n=>{const y=yR.get(n.id),r=17+Math.min(Math.log2(n.count+1)*2,12);svg+='<g class="live-network-node group" data-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(n.label)+'"><circle cx="'+rightX+'" cy="'+y+'" r="'+r+'"/><text x="'+(rightX+30)+'" y="'+(y+4)+'">'+esc(n.label)+'</text><text class="network-count" x="'+(rightX+30)+'" y="'+(y+20)+'">'+n.count+' souborů · '+n.refs+' referencí</text></g>';});
-  svg+='</svg><p class="live-network-caption">Velikost uzlu vlevo vyjadřuje počet nalezených textových referencí, vpravo počet souborů ve skupině. Spojnice znamená pouze nalezenou textovou referenci; nepotvrzuje běhové čtení ani zápis. Kliknutím na uzel zobrazíš podrobnosti a zdrojové vazby.</p>';
+  edges.forEach(e=>{const a=yL.get('code:'+e.source),b=yR.get('group:'+e.target);if(a!==undefined&&b!==undefined){const w=1.2+Math.min(Math.log2(e.hits+1),4);svg+='<path class="live-network-edge" stroke-width="'+w+'" d="M '+(leftX+12)+' '+a+' C 500 '+a+', 800 '+b+', '+(rightX-12)+' '+b+'"><title>'+e.hits+' textových shod</title></path>'; }});
+  left.forEach(n=>{const y=yL.get(n.id),r=16+Math.min(Math.log2(n.hits+1)*2,12);svg+='<g class="live-network-node code" data-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(n.label)+'"><circle cx="'+leftX+'" cy="'+y+'" r="'+r+'"/><text x="'+(leftX+30)+'" y="'+(y+4)+'">'+esc(n.label)+'</text><text class="network-count" x="'+(leftX+30)+'" y="'+(y+20)+'">'+n.hits+' textových shod</text></g>';});
+  right.forEach(n=>{const y=yR.get(n.id),r=17+Math.min(Math.log2(n.count+1)*2,12);svg+='<g class="live-network-node group" data-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(n.label)+'"><circle cx="'+rightX+'" cy="'+y+'" r="'+r+'"/><text x="'+(rightX+30)+'" y="'+(y+4)+'">'+esc(n.label)+'</text><text class="network-count" x="'+(rightX+30)+'" y="'+(y+20)+'">'+n.count+' souborů · '+n.hits+' shod</text></g>';});
+  svg+='</svg><p class="live-network-caption">Tloušťka spojnice a velikost uzlu vyjadřují počet nalezených textových shod, velikost datového uzlu počet souborů ve skupině. Je to orientační míra výskytu v kódu, nikoli skutečný objem dat ani důležitost za běhu. Kliknutím zobrazíš detail a zdrojové vazby.</p>';
   host.innerHTML=svg;
   host.onclick=e=>{const n=e.target.closest('[data-node]');if(n)showDetail(n.getAttribute('data-node'));};
   host.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-node]')){e.preventDefault();showDetail(e.target.closest('[data-node]').getAttribute('data-node'));}};
@@ -399,7 +401,20 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    sourceResults.forEach(s=>{
     if(!s.ok)return;
     const found=matches(s.text);
-    found.forEach(g=>edges.push({source:s.path,target:g}));
+    found.forEach(g=>{
+     const patterns={
+      'Kartotéka · DATA_WEB/CLENOVE':/DATA_WEB\/CLENOVE\/|clenove\.json|eany\.json|energeticka-mista\.json|vazby\.json|opravneni\.json|zvyhodneni\.json/gi,
+      'Fakturace':/fakturace-nastaveni\.json|billingPath/gi,
+      'Manifest DATA_WEB':/DATA_WEB\/manifest\.json|manifest\s*\(/gi,
+      'Hodinová data · DATA_WEB/HOURLY':/DATA_WEB\/HOURLY\/|edc_vyroba_|edc_sdileni_|spot_\d{4}-\d{2}\.csv/gi,
+      'Vstupy EDC':/data_edc\/|Export-dat-|edc_sestava_sk-/gi,
+      'Vstupy MARFY':/data_marfy\/|prehled_sdileni_skupiny|sestava_skupiny_sdileni/gi,
+      'Vstupy SPOT':/data_spot\/|SPOT\//gi,
+      'Pracovní data alokací':/ALOKACE\/(aktualni|historie|EDC_ARCHIV)/gi
+     };
+     const hits=(s.text.match(patterns[g])||[]).length;
+     edges.push({source:s.path,target:g,hits});
+    });
    });
    const groupLabels=[...grouped.keys()].sort((a,b)=>a.localeCompare(b,'cs'));
    let out='';
@@ -413,7 +428,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    groupLabels.forEach(g=>{
     const items=grouped.get(g),id='group:'+g;
     const refs=edges.filter(e=>e.target===g).map(e=>e.source);
-    nodeData.set(id,{title:g,description:'Skutečná skupina souborů nalezená v aktuálním GitHub stromu.',count:items.length,refs:refs});
+    nodeData.set(id,{title:g,description:'Skutečná skupina souborů nalezená v aktuálním GitHub stromu.',count:items.length,refs:refs,hits:edges.filter(e=>e.target===g).reduce((a,e)=>a+e.hits,0),files:items.map(x=>x.path)});
     items.forEach(x=>nodeData.set('file:'+x.path,{title:x.path,path:x.path,url:'https://github.com/EnerkomJbc/EnerkomJBC/blob/main/'+x.path,description:'Datový soubor z aktuálního inventáře. V detailu jsou uvedeny zdrojové soubory s nalezenou textovou referencí.',refs:refs}));
     const sample=items.slice(0,7).map(x=>x.path.split('/').pop()).join(', ')+(items.length>7?'…':'');
     const fileNodes=items.map(x=>nodeButton('file:'+x.path,x.path,'JSON / CSV / datový soubor','')).join('');
