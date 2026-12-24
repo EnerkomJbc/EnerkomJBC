@@ -111,6 +111,42 @@
 @keyframes tokenExpiryBlink{to{visibility:hidden}}
 @media(max-width:760px){.token-expiry{grid-template-columns:1fr}.audit-launch{border-left:0;border-top:1px solid #e1e9e1;padding:12px 0 0}.token-expiry-editor{width:100%}}
 
+
+.live-map{margin-top:22px;padding-top:18px;border-top:1px solid #dfe8df}
+.live-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.live-map-head h3{margin:0;color:#294d2c;font-size:19px}
+.live-map-head p{margin:4px 0 0;color:#64748b;font-size:15px;line-height:1.45}
+.live-map-refresh{border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;padding:8px 11px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.live-map-status{padding:9px 11px;border:1px solid #dce6dc;border-radius:7px;background:#f8fbf8;color:#526357;font-size:14px}
+.live-map-status.is-error{border-color:#e4b7b2;background:#fff7f6;color:#9b2c22}
+.live-map-legend{display:flex;gap:13px;flex-wrap:wrap;margin:11px 0;color:#64748b;font-size:13px}
+.live-map-legend span{display:inline-flex;align-items:center;gap:6px}
+.live-dot{width:9px;height:9px;display:inline-block;border-radius:50%}
+.live-dot-file{background:#dceedd;border:1px solid #86a987}.live-dot-code{background:#e8eef5;border:1px solid #9aafc4}.live-dot-link{background:#fff1cf;border:1px solid #c49a46}
+.live-map-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 13px}
+.live-map-count{padding:6px 9px;border:1px solid #dce6dc;border-radius:6px;background:#fff;color:#526357;font-size:13px}
+.live-map-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,.8fr);gap:12px;align-items:start}
+.live-map-results{display:grid;gap:8px;min-width:0}
+.live-map-group{padding:10px;border:1px solid #dfe8df;border-radius:8px;background:#fbfdfb}
+.live-map-group h4{margin:0 0 8px;color:#294d2c;font-size:15px}
+.live-map-nodes{display:flex;gap:7px;flex-wrap:wrap}
+.live-map-node{border:1px solid #b9cbb9;border-radius:6px;background:#edf5ed;color:#294d2c;padding:7px 9px;text-align:left;font:inherit;font-size:13px;cursor:pointer;overflow-wrap:anywhere;max-width:100%}
+.live-map-node.code{background:#f1f5f9;border-color:#c3d0dc;color:#40566a}
+.live-map-node:hover,.live-map-node:focus{outline:2px solid #86a987;outline-offset:1px}
+.live-map-node small{display:block;color:#64748b;font-size:11px;margin-top:3px}
+.live-map-edges{display:grid;gap:6px;margin-top:9px}
+.live-map-edge{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.2fr);gap:6px;align-items:center}
+.live-map-edge-arrow{text-align:center;color:#8a9d8b;font-weight:800}
+.live-map-edge .live-map-node{width:100%;min-width:0}
+.live-map-detail{position:sticky;top:12px;padding:12px;border:1px solid #d7e3d7;border-radius:8px;background:#f8fbf8;color:#526357;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.live-map-detail strong{display:block;color:#294d2c;font-size:15px;margin-bottom:6px}
+.live-map-detail p{margin:6px 0}
+.live-map-detail a{color:#315f37}
+.live-map-empty{padding:16px;border:1px dashed #cbd9cb;border-radius:7px;color:#64748b}
+.live-map-foot{margin:12px 0 0;color:#77848a;font-size:13px;line-height:1.5}
+@media(max-width:850px){.live-map-layout{grid-template-columns:1fr}.live-map-detail{position:static}.live-map-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.live-map-edge{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.live-map-node{font-size:12px;padding:6px}}
+
 </style>
 </head>
 <body>
@@ -172,49 +208,24 @@
   <div class="flow-note"><strong>SDS – stav a princip:</strong> SDS je cílová společná datová vrstva, nikoli pouhá cache prohlížeče. Zdrojová data se mají zpracovat centrálně jednou, uložit jako hotové agregace a zpřístupnit všem modulům. Stránka načítá pouze potřebnou úroveň dat. Uzavřená období se znovu nepřepočítávají; otevřená se aktualizují při nových datech a opravách. <strong>Plná SDS zatím není implementována:</strong> současný modul Ekonomiky stále načítá hodinové EDC CSV a měsíční relace sčítá v prohlížeči; šestihodinová cache je pouze pomocná klientská cache. Návštěvník běžně pracuje s webem 5–10 minut, při podrobnější kontrole do 15 minut, proto optimalizujeme rychlé načtení a přepínání pohledů, nikoli dlouhodobé držení dat v paměti. <a href="PRINCIPY-WEBU-A-DAT-SDS.md">Principy webu a SDS</a> · <a href="SDS-AUDIT-DATOVYCH-ZDROJU.md">Audit datových zdrojů</a>.</div>
   <div class="flow-note monitor-measure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Měření dat a výpočtů je aktivní.</strong> Po zapnutí systémového monitoru tlačítkem GRAF se průběžně sledují datové záznamy a výpočetní časy stránek Index, Alokace a Členové.</span></div>
   <div class="flow-note"><strong>Důležité rozlišení:</strong> <code>manifest.json</code> popisuje katalog CSV souborů v DATA_WEB; není to vlastní datový sklad ani úplný popis všech HTML, JS a CSS závislostí. Struktura souborů a volání aplikace se proto evidují v samostatných pohledech této stránky.</div>
-  <section class="data-map" aria-labelledby="dataMapTitle">
-   <div class="data-map-head">
-    <div><h3 id="dataMapTitle">Mapa datových vazeb</h3><p>Konkrétnější pohled na hlavní cesty dat od zdroje přes soubory až po stránky, které s nimi pracují.</p></div>
-    <div class="data-map-legend"><span><i class="data-map-dot source"></i> Vnější zdroj</span><span><i class="data-map-dot"></i> Provozní soubor / stránka</span><span><i class="data-map-dot target"></i> Cílový stav</span></div>
+
+  <div class="flow-note"><strong>EDC – konkrétní datová cesta:</strong> vstupní exporty jsou ukládány do <code>DATA_WEB/2026/data_edc/</code> a <code>DATA_WEB/2027/data_edc/</code>. Provozní hodinové výstupy jsou v <code>DATA_WEB/HOURLY/{rok}/edc_vyroba_YYYY-MM.csv</code> a <code>edc_sdileni_YYYY-MM.csv</code>. Používají je zejména Index, Alokace a Ekonomika; konkrétní čtení jednotlivých modulů zobrazuje níže dynamická mapa.</div>
+  <div class="flow-note"><strong>MARFY – konkrétní datová cesta:</strong> zdrojové přehledy a sestavy jsou v <code>DATA_WEB/2026/data_marfy/</code> a <code>DATA_WEB/2027/data_marfy/</code>. Členská evidence je samostatně vedena v <code>DATA_WEB/CLENOVE/</code> – zejména <code>clenove.json</code>, <code>eany.json</code>, <code>energeticka-mista.json</code> a <code>vazby.json</code>. Nejde o totožné úložiště: importní zdroje MARFY a provozní kartotéka mají odlišné role.</div>
+  <div class="flow-note"><strong>SPOT – konkrétní datová cesta:</strong> v aktuálním repozitáři jsou zdrojové měsíční soubory v <code>DATA_WEB/2026/data_spot/</code> a hodinové soubory pro graf v <code>DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv</code>. Grafový modul <code>graph-tabs.js</code> načítá hodinový soubor. Případná samostatná cesta <code>DATA_WEB/SPOT/</code> se zobrazí až tehdy, pokud v repozitáři skutečně existuje.</div>
+  <div class="flow-note"><strong>Členové a fakturace:</strong> <code>clenove.html</code> čte členskou evidenci z <code>DATA_WEB/CLENOVE/</code> a nastavení fakturace z <code>DATA_WEB/fakturace-nastaveni.json</code>. Zápis nastavení fakturace zajišťuje serverová služba <code>ENERKOM-Kartoteka.gs</code> přes operaci <code>saveBillingSettings</code>.</div>
+  <section class="live-map" aria-labelledby="liveMapTitle">
+   <div class="live-map-head">
+    <div><h3 id="liveMapTitle">Dynamická mapa repozitáře a datových vazeb</h3><p>Inventář souborů a textové reference v aktuálním zdrojovém kódu načítané přímo z veřejného GitHub repozitáře.</p></div>
+    <button type="button" class="live-map-refresh" id="liveMapRefresh">↻ Obnovit mapu</button>
    </div>
-   <div class="data-map-lanes">
-    <div class="data-map-lane">
-     <div class="data-map-lane-title">EDC · výroba a sdílení</div>
-     <div class="data-map-path">
-      <div class="data-bubble source">EDC exporty<small>výroba · sdílení · sestavy</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">DATA_WEB/2026/data_edc/<small>zdrojová CSV podle období</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">DATA_WEB/HOURLY/{rok}/<small>edc_vyroba a edc_sdileni · hodinová data</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">index · alokace · ekonomika<small>grafy, výpočty a přehledy</small></div>
-     </div>
-    </div>
-    <div class="data-map-lane">
-     <div class="data-map-lane-title">MARFY · členská evidence</div>
-     <div class="data-map-path">
-      <div class="data-bubble source">MARFY exporty<small>přehledy a sestavy</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">DATA_WEB/2026/data_marfy/<small>zdrojová CSV podle období</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">DATA_WEB/CLENOVE/<small>členové · EAN · energetická místa · vazby</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">clenove.html<small>karty členů, EAN a kontrola EDC</small></div>
-     </div>
-    </div>
-    <div class="data-map-lane">
-     <div class="data-map-lane-title">SPOT · spotové ceny</div>
-     <div class="data-map-path">
-      <div class="data-bubble source">API Spotovky<small>15minutové ceny</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">DATA_WEB/SPOT/{rok}/<small>měsíční archiv spot_YYYY-MM.csv</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">grafové načítání<small>hodinové / denní hodnoty</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">graf SPOT<small>zobrazení cen v aplikaci</small></div>
-     </div>
-    </div>
-    <div class="data-map-lane">
-     <div class="data-map-lane-title">Členové · fakturace</div>
-     <div class="data-map-path">
-      <div class="data-bubble">DATA_WEB/CLENOVE/<small>clenove.json · eany.json · vazby.json</small></div><div class="data-map-arrow">+</div>
-      <div class="data-bubble">DATA_WEB/fakturace-nastaveni.json<small>nastavení na úrovni člena</small></div><div class="data-map-arrow">→</div>
-      <div class="data-bubble">clenove.html<small>členská karta a záložka Fakturace</small></div>
-     </div>
-    </div>
+   <div class="live-map-status" id="liveMapStatus" role="status">Načítám aktuální strukturu repozitáře…</div>
+   <div class="live-map-legend"><span><i class="live-dot live-dot-file"></i> Soubor nalezený v repozitáři</span><span><i class="live-dot live-dot-code"></i> Zdrojový kód</span><span><i class="live-dot live-dot-link"></i> Textová reference nalezená v kódu</span></div>
+   <div class="live-map-summary" id="liveMapSummary"></div>
+   <div class="live-map-layout">
+    <div class="live-map-results" id="liveMapResults"><div class="live-map-empty">Probíhá načítání inventáře a zdrojového kódu.</div></div>
+    <aside class="live-map-detail" id="liveMapDetail"><strong>Detail uzlu</strong><p>Vyber soubor nebo datovou skupinu v mapě.</p></aside>
    </div>
-   <div class="data-map-foot"><strong>Kam směřuje SDS:</strong> centrální zpracování zdrojů do hotových sdílených agregací, které budou využívat jednotlivé stránky. SDS je zde záměrně označena jako cílový stav – plná implementace zatím není dokončena. Mapa zachycuje hlavní datové větve, nikoli každé jednotlivé volání nebo všechny okrajové vazby.</div>
+   <p class="live-map-foot">Metodika: inventář souborů je získán z GitHub Git Trees API. Vazby vznikají hledáním skutečných cest a názvů datových souborů v aktuálních HTML, JavaScript a Apps Script souborech. Nález textové reference dokládá odkaz v kódu, nikoli automaticky úspěšné provedení za běhu. Dynamická mapa proto rozlišuje nalezenou referenci od neprokázané či nepřímé vazby. Obnov tlačítkem načte aktuální stav větve <code>main</code>.</p>
   </section>
  </section>
  <section class="topology-panel" id="topology-er" role="tabpanel" hidden>
@@ -291,6 +302,106 @@
   <p class="topology-footnote">Tento přehled je nyní dokumentační. Není automaticky synchronizován s Google účtem; po změně nasazení nebo endpointu se musí evidence aktualizovat.</p>
  </section>
 </main>
+
+<script>
+(()=> {
+ const API='https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
+ const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
+ const sourceCandidates=['index.html','alokace.html','clenove.html','ekonomika-sdileni.html','cenove-skupiny.html','hourly-graph.html','topologie.html','graph-tabs.js','shared-layout.js','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs'];
+ const $=id=>document.getElementById(id);
+ const status=$('liveMapStatus'),results=$('liveMapResults'),detail=$('liveMapDetail'),summary=$('liveMapSummary'),refresh=$('liveMapRefresh');
+ if(!status||!results||!refresh)return;
+ let nodeData=new Map();
+ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function groupPath(p){
+  if(p.startsWith('DATA_WEB/CLENOVE/'))return 'Kartotéka · DATA_WEB/CLENOVE';
+  if(p==='DATA_WEB/fakturace-nastaveni.json')return 'Fakturace';
+  if(p==='DATA_WEB/manifest.json')return 'Manifest DATA_WEB';
+  if(p.startsWith('DATA_WEB/HOURLY/'))return 'Hodinová data · DATA_WEB/HOURLY';
+  if(p.startsWith('DATA_WEB/2026/data_edc/')||p.startsWith('DATA_WEB/2027/data_edc/'))return 'Vstupy EDC';
+  if(p.startsWith('DATA_WEB/2026/data_marfy/')||p.startsWith('DATA_WEB/2027/data_marfy/'))return 'Vstupy MARFY';
+  if(p.startsWith('DATA_WEB/2026/data_spot/'))return 'Vstupy SPOT';
+  if(p.startsWith('ALOKACE/'))return 'Pracovní data alokací';
+  return null;
+ }
+ function matches(text){
+  const tests=[
+   ['Kartotéka · DATA_WEB/CLENOVE',/DATA_WEB\/CLENOVE\/|clenove\.json|eany\.json|energeticka-mista\.json|vazby\.json|opravneni\.json|zvyhodneni\.json/i],
+   ['Fakturace',/fakturace-nastaveni\.json|billingPath/i],
+   ['Manifest DATA_WEB',/DATA_WEB\/manifest\.json|manifest\s*\(/i],
+   ['Hodinová data · DATA_WEB/HOURLY',/DATA_WEB\/HOURLY\/|edc_vyroba_|edc_sdileni_|spot_\d{4}-\d{2}\.csv/i],
+   ['Vstupy EDC',/data_edc\/|Export-dat-|edc_sestava_sk-/i],
+   ['Vstupy MARFY',/data_marfy\/|prehled_sdileni_skupiny|sestava_skupiny_sdileni/i],
+   ['Vstupy SPOT',/data_spot\/|SPOT\//i],
+   ['Pracovní data alokací',/ALOKACE\/(aktualni|historie|EDC_ARCHIV)/i]
+  ];
+  return tests.filter(x=>x[1].test(text)).map(x=>x[0]);
+ }
+ function nodeButton(id,label,sub,kind){
+  return '<button type="button" class="live-map-node '+(kind||'')+'" data-node="'+esc(id)+'">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>';
+ }
+ function showDetail(id){
+  const n=nodeData.get(id);if(!n)return;
+  detail.innerHTML='<strong>'+esc(n.title)+'</strong><p>'+esc(n.description||'Soubor nalezený v aktuálním repozitáři.')+'</p>'+
+   (n.path?'<p><b>Cesta:</b> <code>'+esc(n.path)+'</code></p>':'')+
+   (n.count!==undefined?'<p><b>Počet souborů:</b> '+n.count+'</p>':'')+
+   (n.refs&&n.refs.length?'<p><b>Nalezené reference v kódu:</b></p><ul>'+n.refs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>V prohledaných souborech nebyla nalezena přímá textová reference. To samo o sobě neznamená, že vazba neexistuje – může být sestavena dynamicky.</p>')+
+   (n.url?'<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">Otevřít soubor na GitHubu ↗</a></p>':'');
+ }
+ async function load(){
+  refresh.disabled=true;refresh.textContent='Načítám…';status.classList.remove('is-error');status.textContent='Načítám aktuální strom repozitáře a prohledávám zdrojové soubory…';results.innerHTML='<div class="live-map-empty">Načítání…</div>';summary.innerHTML='';nodeData=new Map();
+  try{
+   const tr=await fetch(API+'/git/trees/main?recursive=1',{cache:'no-store'});
+   if(!tr.ok)throw Error('GitHub Tree API HTTP '+tr.status);
+   const tree=await tr.json();
+   if(!Array.isArray(tree.tree))throw Error('GitHub nevrátil seznam souborů.');
+   const blobs=tree.tree.filter(x=>x.type==='blob');
+   const grouped=new Map();
+   blobs.forEach(x=>{const g=groupPath(x.path);if(g){if(!grouped.has(g))grouped.set(g,[]);grouped.get(g).push(x);}});
+   const sourcePaths=sourceCandidates.filter(p=>blobs.some(x=>x.path===p));
+   const sourceResults=await Promise.all(sourcePaths.map(async p=>{
+    try{const r=await fetch(RAW+encodeURI(p),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return {path:p,text:await r.text(),ok:true};}
+    catch(e){return {path:p,text:'',ok:false,error:String(e)};}
+   }));
+   const edges=[];
+   sourceResults.forEach(s=>{
+    if(!s.ok)return;
+    const found=matches(s.text);
+    found.forEach(g=>edges.push({source:s.path,target:g}));
+   });
+   const groupLabels=[...grouped.keys()].sort((a,b)=>a.localeCompare(b,'cs'));
+   let out='';
+   const codeGroup=sourceResults.map(s=>{
+    const refs=edges.filter(e=>e.source===s.path).map(e=>e.target);
+    const id='code:'+s.path;
+    nodeData.set(id,{title:s.path,path:s.path,url:'https://github.com/EnerkomJbc/EnerkomJBC/blob/main/'+s.path,description:'Zdrojový soubor načtený z větve main. Nalezené textové reference jsou zobrazeny jako vazby; dynamicky sestavované cesty mohou vyžadovat další ruční ověření.',refs});
+    return nodeButton(id,s.path,refs.length+' datových skupin nalezeno','code');
+   }).join('');
+   out+='<section class="live-map-group"><h4>Stránky a programové soubory ('+sourceResults.length+')</h4><div class="live-map-nodes">'+codeGroup+'</div></section>';
+   groupLabels.forEach(g=>{
+    const items=grouped.get(g),id='group:'+g;
+    const refs=edges.filter(e=>e.target===g).map(e=>e.source);
+    nodeData.set(id,{title:g,description:'Skutečná skupina souborů nalezená v aktuálním GitHub stromu.',count:items.length,refs:refs});
+    const sample=items.slice(0,7).map(x=>x.path.split('/').pop()).join(', ')+(items.length>7?'…':'');
+    out+='<section class="live-map-group"><h4>'+esc(g)+' · '+items.length+' souborů</h4><div class="live-map-nodes">'+nodeButton(id,g,sample,'')+'</div>';
+    if(refs.length){
+     out+='<div class="live-map-edges">'+refs.map(p=>'<div class="live-map-edge">'+nodeButton('code:'+p,p,'','code')+'<span class="live-map-edge-arrow">→</span>'+nodeButton(id,g,'nalezená reference','')+'</div>').join('')+'</div>';
+    }else out+='<p class="live-map-foot">V prohledaných zdrojových souborech nebyla nalezena přímá textová reference.</p>';
+    out+='</section>';
+   });
+   results.innerHTML=out||'<div class="live-map-empty">Ve stromu nebyly nalezeny známé datové skupiny.</div>';
+   summary.innerHTML='<span class="live-map-count"><b>'+blobs.length+'</b> souborů v repozitáři</span><span class="live-map-count"><b>'+grouped.size+'</b> datových skupin</span><span class="live-map-count"><b>'+sourceResults.filter(s=>s.ok).length+'</b> prohledaných zdrojových souborů</span><span class="live-map-count"><b>'+edges.length+'</b> nalezených vazeb</span><span class="live-map-count">Větev <b>main</b> · '+esc(tree.sha?tree.sha.slice(0,7):'aktuální')+'</span>';
+   status.textContent='Aktualizováno z GitHubu. Zobrazen je aktuální inventář a reference nalezené ve zdrojovém kódu. Klikni na uzel pro detail.';
+   detail.innerHTML='<strong>Detail uzlu</strong><p>Vyber soubor nebo datovou skupinu v mapě. Odkaz na GitHub otevře příslušný zdroj.</p>';
+  }catch(e){status.classList.add('is-error');status.textContent='Mapu se nepodařilo načíst: '+String(e.message||e);results.innerHTML='<div class="live-map-empty">GitHub inventář není dostupný. Zkus obnovit mapu později.</div>';}
+  finally{refresh.disabled=false;refresh.textContent='↻ Obnovit mapu';}
+ }
+ results.addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b)showDetail(b.getAttribute('data-node'));});
+ refresh.addEventListener('click',load);
+ load();
+})();
+</script>
+
 <script>
 (()=>{const tabs=[...document.querySelectorAll('.topology-tab')],panels=[...document.querySelectorAll('.topology-panel')];tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{tabs.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));panels[i].classList.toggle('is-active',active);panels[i].hidden=!active;});}));})();
 </script>
