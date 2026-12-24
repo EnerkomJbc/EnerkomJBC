@@ -25,7 +25,8 @@
       "firstRow": 12
     },
     "aliasName": "Veronika Bláhová",
-    "active": false
+    "active": false,
+    "memberSince": "2025-06-01"
   },
   {
     "id": "member-01e080a766dc",
@@ -52,7 +53,8 @@
       "sheet": "List1",
       "firstRow": 13
     },
-    "aliasName": "DaFiNa"
+    "aliasName": "DaFiNa",
+    "memberSince": "2025-05-07"
   },
   {
     "id": "member-88be2a25154e",
@@ -79,7 +81,8 @@
       "sheet": "List1",
       "firstRow": 14
     },
-    "aliasName": "Filip Provazník"
+    "aliasName": "Filip Provazník",
+    "memberSince": "2025-05-07"
   },
   {
     "id": "member-ec787c63dec8",
@@ -106,7 +109,8 @@
       "sheet": "List1",
       "firstRow": 15
     },
-    "aliasName": "František Přichystal"
+    "aliasName": "František Přichystal",
+    "memberSince": "2025-07-01"
   },
   {
     "id": "member-86fa6b4f5146",
@@ -133,7 +137,8 @@
       "sheet": "List1",
       "firstRow": 16
     },
-    "aliasName": "Jaroslav Gřešula"
+    "aliasName": "Jaroslav Gřešula",
+    "memberSince": "2025-11-01"
   },
   {
     "id": "member-0de79a2b69e4",
@@ -160,7 +165,8 @@
       "sheet": "List1",
       "firstRow": 17
     },
-    "aliasName": "Karel Kominík"
+    "aliasName": "Karel Kominík",
+    "memberSince": "2025-08-01"
   },
   {
     "id": "member-9f2e569e4bb4",
@@ -187,7 +193,8 @@
       "sheet": "List1",
       "firstRow": 18
     },
-    "aliasName": "Ludmila Provazníková"
+    "aliasName": "Ludmila Provazníková",
+    "memberSince": "2025-06-01"
   },
   {
     "id": "member-7e6ac0952e9a",
@@ -214,7 +221,8 @@
       "sheet": "List1",
       "firstRow": 19
     },
-    "aliasName": "Petr Smrček"
+    "aliasName": "Petr Smrček",
+    "memberSince": "2025-07-01"
   },
   {
     "id": "member-5440f5775096",
@@ -241,7 +249,8 @@
       "sheet": "List1",
       "firstRow": 20
     },
-    "aliasName": "Veronika Schierova"
+    "aliasName": "Veronika Schierova",
+    "memberSince": "2025-10-01"
   },
   {
     "id": "member-c73a8ced317c",
@@ -268,7 +277,8 @@
       "sheet": "List1",
       "firstRow": 21
     },
-    "aliasName": "Tomáš Wierczek"
+    "aliasName": "Tomáš Wierczek",
+    "memberSince": "2026-02-01"
   },
   {
     "id": "member-249664f725d0",
@@ -295,7 +305,8 @@
       "sheet": "List1",
       "firstRow": 22
     },
-    "aliasName": "Jan Hojda"
+    "aliasName": "Jan Hojda",
+    "memberSince": "2026-02-01"
   },
   {
     "id": "member-433a65fa4bf1",
@@ -323,7 +334,8 @@
       "firstRow": 23
     },
     "aliasName": "Růžena Kozlovska",
-    "showInMainList": false
+    "showInMainList": false,
+    "memberSince": "2026-03-01"
   },
   {
     "id": "member-70aab52a4d99",
@@ -351,7 +363,8 @@
       "firstRow": 24
     },
     "aliasName": "Greko-elektro s.r.o.",
-    "personType": "pravnicka_osoba"
+    "personType": "pravnicka_osoba",
+    "memberSince": "2026-03-01"
   },
   {
     "id": "member-cab360efbe7f",
@@ -378,7 +391,8 @@
       "sheet": "List1",
       "firstRow": 25
     },
-    "aliasName": "Markéta Lachmanová"
+    "aliasName": "Markéta Lachmanová",
+    "memberSince": "2026-03-01"
   },
   {
     "id": "member-10769ef08d98",
@@ -406,7 +420,8 @@
       "firstRow": 26
     },
     "aliasName": "Lachmanová-Tanvald",
-    "showInMainList": false
+    "showInMainList": false,
+    "memberSince": null
   },
   {
     "id": "member-c39ad89c13d1",
@@ -434,7 +449,8 @@
       "firstRow": 27
     },
     "aliasName": "Vladimíra Bejdáková",
-    "showInMainList": false
+    "showInMainList": false,
+    "memberSince": "2026-04-01"
   },
   {
     "id": "member-2a1f95556312",
@@ -461,7 +477,8 @@
       "sheet": "List1",
       "firstRow": 28
     },
-    "aliasName": "Stanislav Vaistauer"
+    "aliasName": "Stanislav Vaistauer",
+    "memberSince": "2026-05-01"
   },
   {
     "id": "member-7c995933988b",
@@ -488,7 +505,8 @@
       "sheet": "List1",
       "firstRow": 29
     },
-    "aliasName": "Karin Dotisková"
+    "aliasName": "Karin Dotisková",
+    "memberSince": "2026-04-01"
   },
   {
     "id": "member-59d449cb9848",
@@ -515,7 +533,8 @@
       "sheet": "List1",
       "firstRow": 30
     },
-    "aliasName": "Petr Vojtěch"
+    "aliasName": "Petr Vojtěch",
+    "memberSince": "2025-01-30"
   },
   {
     "id": "member-b4df1a2af624",
@@ -543,7 +562,8 @@
       "firstRow": 32
     },
     "aliasName": "Darina Jelínková",
-    "showInMainList": false
+    "showInMainList": false,
+    "memberSince": "2026-04-01"
   },
   {
     "id": "member-e2a9702167de",
@@ -570,7 +590,8 @@
       "sheet": "List1",
       "firstRow": 33
     },
-    "aliasName": "Jiří Jelínek"
+    "aliasName": "Jiří Jelínek",
+    "memberSince": "2026-03-24"
   },
   {
     "id": "member-b5271a09cfd7",
@@ -597,7 +618,8 @@
       "sheet": "List1",
       "firstRow": 34
     },
-    "aliasName": "Jan Hanzl"
+    "aliasName": "Jan Hanzl",
+    "memberSince": "2026-05-01"
   },
   {
     "id": "member-6a32c158916b",
@@ -624,7 +646,8 @@
       "sheet": "List1",
       "firstRow": 36
     },
-    "aliasName": "Jan Jelínek"
+    "aliasName": "Jan Jelínek",
+    "memberSince": "2026-06-01"
   },
   {
     "id": "member-32fd1548689e",
@@ -651,7 +674,8 @@
       "sheet": "List1",
       "firstRow": 37
     },
-    "aliasName": "Jitka Brodská"
+    "aliasName": "Jitka Brodská",
+    "memberSince": "2026-06-01"
   },
   {
     "id": "member-520b2bbee380",
@@ -678,7 +702,8 @@
       "sheet": "List1",
       "firstRow": 38
     },
-    "aliasName": "Tomáš Hofman"
+    "aliasName": "Tomáš Hofman",
+    "memberSince": "2026-07-01"
   },
   {
     "id": "member-69c79db65161",
@@ -706,7 +731,8 @@
       "firstRow": 39
     },
     "aliasName": "SteelForm Technology s.r.o.",
-    "personType": "pravnicka_osoba"
+    "personType": "pravnicka_osoba",
+    "memberSince": "2026-06-19"
   },
   {
     "id": "member-17af839fda00",
@@ -733,7 +759,8 @@
       "sheet": "List1",
       "firstRow": 40
     },
-    "aliasName": "Zdeněk Mulač"
+    "aliasName": "Zdeněk Mulač",
+    "memberSince": "2026-08-01"
   },
   {
     "id": "member-eee91c6ff4c9",
@@ -760,7 +787,8 @@
       "sheet": "List1",
       "firstRow": 41
     },
-    "aliasName": "Martin Kvapil"
+    "aliasName": "Martin Kvapil",
+    "memberSince": "2026-08-01"
   },
   {
     "id": "member-70b5b6a81b3f",
@@ -787,7 +815,8 @@
       "sheet": "List1",
       "firstRow": 42
     },
-    "aliasName": "Ivana Černá"
+    "aliasName": "Ivana Černá",
+    "memberSince": "2026-08-01"
   },
   {
     "id": "member-d125e4a55a42",
@@ -814,7 +843,8 @@
       "sheet": "List1",
       "firstRow": 43
     },
-    "aliasName": "Radim Musil"
+    "aliasName": "Radim Musil",
+    "memberSince": "2026-07-16"
   },
   {
     "id": "member-183d14a4f29b",
@@ -841,7 +871,8 @@
       "sheet": "List1",
       "firstRow": 44
     },
-    "aliasName": "JALIS"
+    "aliasName": "JALIS",
+    "memberSince": "2026-10-01"
   },
   {
     "id": "member-96ede74ce966",
@@ -868,7 +899,8 @@
       "sheet": "List1",
       "firstRow": 45
     },
-    "aliasName": "Jiří Fiala"
+    "aliasName": "Jiří Fiala",
+    "memberSince": "2026-10-01"
   },
   {
     "id": "member-b6be41d56dcc",
@@ -895,7 +927,8 @@
       "sheet": "List1",
       "firstRow": 47
     },
-    "aliasName": "Lenka Křenovská"
+    "aliasName": "Lenka Křenovská",
+    "memberSince": "2027-01-01"
   },
   {
     "id": "member-eed63ddb3e3e",
@@ -923,7 +956,8 @@
       "firstRow": 55
     },
     "aliasName": "Pavel Gřešula",
-    "active": true
+    "active": true,
+    "memberSince": "2025-08-05"
   },
   {
     "id": "member-jan-bejdak",
@@ -939,7 +973,8 @@
     "contacts": [],
     "customAttributes": [],
     "credentials": [],
-    "aliasName": "Jan Bejdák"
+    "aliasName": "Jan Bejdák",
+    "memberSince": "2025-01-07"
   },
   {
     "id": "member-ilonka-musil",
@@ -961,7 +996,8 @@
       "firstRow": null
     },
     "aliasName": "Ilonka Musilová",
-    "showInMainList": false
+    "showInMainList": false,
+    "memberSince": "2026-11-01"
   },
   {
     "id": "member-emilie-turociova",
@@ -983,6 +1019,7 @@
       "firstRow": null
     },
     "aliasName": "Emílie Turociová",
-    "showInMainList": false
+    "showInMainList": false,
+    "memberSince": "2026-04-01"
   }
 ]
