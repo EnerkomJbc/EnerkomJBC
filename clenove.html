@@ -496,13 +496,10 @@ body.members-analysis-open{overflow:hidden}
    const marfyFile=latestUploadFile(manifest.files,"marfy_sestava");
    if(!edcFile||!marfyFile)throw new Error("V InfoUPLOAD chybí aktuální sestava "+(!edcFile?"EDC":"")+( !edcFile&&!marfyFile?" a ":"")+(!marfyFile?"MARFY":"")+".");
    eanCheckStatus.textContent="Načítám nejnovější sestavu EDC a MARFY…";
-   const [edcResponse,marfyResponse]=await Promise.all([
-    fetch(base+edcFile.path+"?v="+Date.now(),{cache:"no-store"}),
-    fetch(base+marfyFile.path+"?v="+Date.now(),{cache:"no-store"})
+   const [edcText,marfyText]=await Promise.all([
+    window.ENERKOM_DATA_CORE.csv(edcFile.path,{force:true,cacheBust:true}),
+    window.ENERKOM_DATA_CORE.csv(marfyFile.path,{force:true,cacheBust:true})
    ]);
-   if(!edcResponse.ok)throw new Error("EDC sestavu se nepodařilo načíst (HTTP "+edcResponse.status+").");
-   if(!marfyResponse.ok)throw new Error("MARFY sestavu se nepodařilo načíst (HTTP "+marfyResponse.status+").");
-   const [edcText,marfyText]=await Promise.all([edcResponse.text(),marfyResponse.text()]);
    const edc=eanSetFromEdc(parseSemicolonCsv(edcText));
    const marfy=eanSetFromMarfy(parseSemicolonCsv(marfyText));
    const register=new Map(data.eans.map(item=>[String(item.ean),item]));
@@ -1140,9 +1137,8 @@ body.members-analysis-open{overflow:hidden}
      if(!rows){
       const file=archive.byMonth.get(month);
       if(!file?.path)throw new Error("U sestavy EDC chybí cesta k souboru.");
-      const response=await fetch(base+file.path+"?v="+Date.now(),{cache:"no-store"});
-      if(!response.ok)throw new Error("CSV EDC se nepodařilo načíst (HTTP "+response.status+").");
-      rows=parseSemicolonCsv(await response.text());edcArchiveCache.rows.set(month,rows);
+      const csvText=await window.ENERKOM_DATA_CORE.csv(file.path,{force:true,cacheBust:true});
+      rows=parseSemicolonCsv(csvText);edcArchiveCache.rows.set(month,rows);
      }
      if(!rows.length)throw new Error("Sestava EDC je prázdná.");
      const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
@@ -1574,9 +1570,9 @@ body.members-analysis-open{overflow:hidden}
  // Základní evidence se načte nezávisle na pomocných souborech.
  // Pomalá oprávnění nebo zvýhodnění tak nemohou blokovat celý strom členů.
  Promise.all([
-  fetch("DATA_WEB/CLENOVE/clenove.json?v=2026-12-22-tree-sort-source-first").then(r=>{if(!r.ok)throw Error("clenove.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/energeticka-mista.json?v=2026-12-22-tree-sort-source-first").then(r=>{if(!r.ok)throw Error("energeticka-mista.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/CLENOVE/eany.json?v=2026-12-22-tree-sort-source-first").then(r=>{if(!r.ok)throw Error("eany.json (HTTP "+r.status+")");return r.json();})
+  window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/clenove.json",{force:true,cacheBust:true}).then(JSON.parse),
+  window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/energeticka-mista.json",{force:true,cacheBust:true}).then(JSON.parse),
+  window.ENERKOM_DATA_CORE.eans()
  ]).then(([members,sites,eans])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
   data={members,sites,eans};
