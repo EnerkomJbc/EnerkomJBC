@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontrolní audit – ENERKOM Jablonecko</title>
+<link rel="stylesheet" href="../../../shared-layout.css?v=86-system-monitor-1">
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#f6f8f6;color:#26352a;font-family:inherit}
+.audit-page{max-width:1120px;margin:0 auto;padding:104px 16px 48px}
+.audit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.audit-head h1{margin:0;color:#294d2c;font-size:27px}.audit-head p{margin:7px 0 0;color:#64748b;font-size:16px;line-height:1.5}
+.audit-back{display:inline-block;padding:8px 12px;border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+.audit-card{background:#fff;border:1px solid #d9e3d9;border-radius:10px;padding:18px;margin:0 0 14px}
+.audit-card h2{margin:0 0 10px;color:#294d2c;font-size:20px}.audit-card h3{margin:14px 0 6px;color:#365b3a;font-size:17px}
+.audit-card p,.audit-card li{font-size:16px;line-height:1.58;color:#475569}
+.audit-card p{margin:7px 0}.audit-card ul,.audit-card ol{margin:7px 0;padding-left:23px}
+.audit-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-block;padding:5px 9px;border-radius:5px;background:#edf4ed;color:#365b3a;font-size:14px;font-weight:700}
+.pill.warn{background:#fff4df;color:#865f18}.pill.neutral{background:#f1f4f6;color:#526357}
+.audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.audit-item{border:1px solid #e0e8e0;border-radius:8px;padding:12px;background:#fff}
+.audit-item strong{display:block;color:#294d2c;font-size:16px;margin-bottom:5px}.audit-item p{margin:0}
+.audit-card code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;color:#294d2c;overflow-wrap:anywhere}
+.audit-card a{color:#2c6b39}
+.audit-note{border-left:3px solid #8eae90;background:#f6faf6;padding:10px 12px;margin-top:10px}
+@media(max-width:680px){.audit-page{padding:92px 10px 30px}.audit-head{flex-direction:column}.audit-grid{grid-template-columns:1fr}.audit-card{padding:13px}}
+</style>
+</head>
+<body>
+<main class="audit-page">
+<header class="audit-head"><div><h1>Kontrolní audit ENERKOM</h1><p>Trvalé zadání a pracovní návaznost kontrolních průchodů. Záznamy jsou orientačním výchozím bodem; aktuální stav se při každém novém auditu ověřuje znovu v repozitáři.</p></div><a class="audit-back" href="../../../topologie.html">← Zpět na topologii</a></header>
+
+<section class="audit-card">
+<h2>Jak kontrolní audit chápat</h2>
+<p>Kontrolní audit je opakovatelný průchod skutečným stavem projektu ENERKOM. Jeho účelem je včas odhalovat chyby, rozpory, zastaralé vazby, rizika údržby a místa, kde dokumentace neodpovídá implementaci. Není to automatické schválení systému ani záruka bezchybnosti.</p>
+<p>Poslední audit a jeho doporučení slouží jako <strong>odrazový můstek pro další průchod</strong>, nikoli jako autoritativní seznam aktuální architektury. Kód, data, endpointy i nasazení se průběžně mění; vše podstatné se proto musí znovu ověřit.</p>
+<div class="audit-meta"><span class="pill">Zadání auditu</span><span class="pill neutral">Pracovní dokumentace</span><span class="pill warn">Závěry vyžadují nové ověření</span></div>
+</section>
+
+<section class="audit-card">
+<h2>Trvalé zadání – co dělat při spuštění</h2>
+<ol>
+<li>Načti tento dokument a nejnovější záznam kontrolního auditu.</li>
+<li>Ověř aktuální větev <code>main</code>, poslední commit a stav GitHub Pages / relevantních workflow. Rozlišuj změny uložené v GitHubu od skutečně nasazeného stavu.</li>
+<li>Vycházej z aktuálního repozitáře, ne ze starších poznámek. Starší nálezy znovu potvrď, vyvrať nebo označ jako již nerelevantní.</li>
+<li>Prověř aktivní HTML stránky, JavaScript, CSS, sdílené moduly, datové soubory, datové toky, výpočty, integrace a návaznosti. Rozsah průchodu vždy výslovně uveď; nepředstírej úplnou kontrolu, pokud nebyla provedena.</li>
+<li>U každého nálezu uveď důkaz, dopad, závažnost a doporučený další krok. Odděl ověřenou chybu od podezření, technického dluhu a pouhého námětu.</li>
+<li>Bez výslovného souhlasu neměň výpočty, finanční logiku, datové vazby, chování ani vzhled. Bez výslovného pokynu nezvyšuj verzi aplikace. Bezpečné dokumentační opravy lze provádět jen v rozsahu, který uživatel výslovně schválil.</li>
+<li>Po každé schválené změně ověř diff, commit a výsledek nasazení. Nikdy neoznačuj změnu za nasazenou, dokud to nepotvrdí workflow nebo kontrola živé stránky.</li>
+<li>Na konci aktualizuj tento záznam: datum, rozsah, commit, stav nasazení, skutečně provedené změny, otevřené nálezy a doporučení pro příští průchod.</li>
+</ol>
+</section>
+
+<section class="audit-card">
+<h2>Co kontroluje</h2>
+<div class="audit-grid">
+<div class="audit-item"><strong>Struktura a aktivní části</strong><p>Aktivní stránky, skripty, styly, importy, odkazy, duplicity, nepoužívané soubory a shodu inventáře se skutečným voláním.</p></div>
+<div class="audit-item"><strong>Data a jejich návaznosti</strong><p>Zdrojové soubory, formáty, manifesty, identifikátory, časovou platnost, konzistenci a cestu dat od zdroje k zobrazení.</p></div>
+<div class="audit-item"><strong>Výpočty a finance</strong><p>Jednotky, přesnost, zaokrouhlování, hranice období, chybějící hodnoty a shodu výstupů se zdrojovými pravidly. Změny logiky vždy vyžadují schválení.</p></div>
+<div class="audit-item"><strong>Integrace a provoz</strong><p>Apps Script služby, endpointy, oprávnění, GitHub Actions, cache, lokální úložiště, chybové stavy a skutečné nasazení.</p></div>
+<div class="audit-item"><strong>Uživatelské rozhraní</strong><p>Odkazy, ovládací prvky, přístupnost, responzivitu, srozumitelnost a shodu nápovědy s aktuálním chováním.</p></div>
+<div class="audit-item"><strong>Údržba a bezpečnost změn</strong><p>Rizikové vedlejší účinky, zastaralé poznámky, zbytečnou složitost a možnost bezpečně navázat bez rozbití existujících funkcí.</p></div>
+</div>
+</section>
+
+<section class="audit-card">
+<h2>Jak audit spustit</h2>
+<p>V novém chatu stačí zadat například <strong>„Proveď kontrolní audit ENERKOM podle aktuálního protokolu.“</strong> Při pokračování v rozpracovaném auditu lze doplnit konkrétní oblast nebo prioritu. Asistent má nejprve načíst tento dokument, ověřit aktuální repozitář a teprve poté navrhnout nebo provést další kroky v mezích výše uvedených pravidel.</p>
+<p>Audit se nespouští automaticky otevřením této stránky. Tlačítko v topologii pouze otevírá zadání a poslední záznam; samotný průchod se zadává v konverzaci.</p>
+</section>
+
+<section class="audit-card">
+<h2>Poslední zaznamenaný průchod</h2>
+<h3>24. 12. 2026 – první technické kolo</h3>
+<p><strong>Důvod:</strong> získat přehled o aktivních částech aplikace, zachytit rozpory v dokumentaci a nalézt bezpečné údržbové opravy. Rozsah zahrnoval kontrolu vybraných aktivních HTML/JS/CSS částí a navazujících záznamů v repozitáři; nejde o certifikaci ani úplný bezpečnostní audit.</p>
+<h3>Provedené dokumentační opravy</h3>
+<ul>
+<li>V <code>topologie.html</code> opraven inventář workerů: aktivní je <code>allocation-worker-2.1.js</code>; starší <code>allocation-worker.js</code> a <code>allocation-worker-2.0.js</code> jsou historické varianty.</li>
+<li>Do katalogu aktivních HTML stránek doplněny <code>cenove-skupiny.html</code> a <code>ekonomika-sdileni.html</code>.</li>
+<li>Tyto dokumentační opravy byly uloženy v commitech <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/f0edac15181d36a692243d0c2e98cd0617c16429">f0edac1</a> a <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/7ec5e7b79522cd0ee1c28ab0e2ec96a45beb91de">7ec5e7b</a>. V době zápisu tohoto protokolu nebylo potvrzeno nasazení těchto konkrétních commitů na Pages.</li>
+</ul>
+<h3>Následná oprava exportu MARFY</h3>
+<ul>
+<li>V <code>ekonomika-sdileni.html</code> opraven export sloupce „Aplikovaná marže za kWh“: místo sazby zdroje se exportuje rozdíl sazby odběratele a zdroje (<code>consumerRate - sourceRate</code>).</li>
+<li>Příklad podle pravidel: odběratel 1,80 Kč/kWh a zdroj 0,80 Kč/kWh znamená marži 1,00 Kč/kWh.</li>
+<li>Změna je uložena v commitu <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/0da6038bee980157dd66beb439721773f5addf94">0da6038</a>. Uložení do GitHubu bylo ověřeno; nasazení na Pages v okamžiku posledního záznamu potvrzeno nebylo.</li>
+</ul>
+<h3>Otevřené body a doporučení pro další průchod</h3>
+<ul>
+<li><strong>Vysoká priorita – ověřit nasazení:</strong> ověřit aktuální stav Pages pro výše uvedené commity a potvrdit, že živá stránka odpovídá očekávanému zdrojovému kódu.</li>
+<li><strong>Finanční souhrny a zaokrouhlování:</strong> ověřit na skutečném MARFY exportu, zda souhrny odpovídají součtu jednotlivě zaokrouhlených řádků, nebo zda MARFY zaokrouhluje až součet. Neměnit bez důkazu a schválení.</li>
+<li><strong>Odkaz na návod EDC:</strong> v <code>index.html</code> byl nalezen odkaz na <code>navod-registrace-edc.html</code>, který v tehdy kontrolovaném repozitáři chyběl. Prověřit aktuální stav a zamýšlený cíl; nevytvářet náhradní obsah odhadem.</li>
+<li><strong>Pomocná stránka sestava.html:</strong> ověřit, zda zůstává záměrně samostatná/pomocná, nebo je již nepotřebná. Neodstraňovat bez potvrzení.</li>
+<li><strong>Historické workery:</strong> znovu ověřit, zda staré varianty nejsou používány nepřímým odkazem, workflow nebo jako záměrná záloha; nemaž je jen podle absence přímého volání.</li>
+<li><strong>localStorage:</strong> prověřit odolnost zápisu v <code>assets/js/enerkom-data-core.js</code> (zejména funkce <code>eans()</code> a <code>sharing()</code>) při nedostupném úložišti nebo překročení kvóty. Jde o možnou funkční opravu, nikoli kosmetickou údržbu.</li>
+<li><strong>Aktualizovat inventář:</strong> porovnat aktuální strukturu stránek, skriptů, datových toků a Apps Script služeb se skutečným repozitářem a provozem.</li>
+</ul>
+<div class="audit-note"><strong>Poznámka k platnosti:</strong> Výše uvedené otevřené body jsou historické podněty z průchodu 24. 12. 2026. Neznamená to, že jsou stále aktuální. Při dalším auditu je nejprve znovu ověř; uzavřené nebo změněné body označ podle současného stavu.</div>
+</section>
+
+<section class="audit-card">
+<h2>Průběžné záznamy dalších auditů</h2>
+<p>Nové průchody se přidávají chronologicky do této části nebo do samostatných navazujících záznamů. Každý záznam má obsahovat datum, rozsah, kontrolovaný commit, stav nasazení, závěry a doporučení pro další pokračování. Starší záznamy se nemažou; jejich aktuálnost se posuzuje při každém novém průchodu.</p>
+<p><span class="pill neutral">Zatím bez dalšího zaznamenaného průchodu</span></p>
+</section>
+</main>
+<script src="../../../shared-layout.js?v=86-system-monitor-1"></script>
+</body>
+</html>
