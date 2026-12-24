@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "period": "2026-11",
+  "status": "closed",
+  "createdForVersion": "V87",
+  "previousPeriod": "2026-10",
+  "numbering": {
+    "consumers": {
+      "series": "O-26",
+      "lastIssued": "O-260035",
+      "nextIssued": "O-260036"
+    },
+    "suppliers": {
+      "carryFrom": "2026-10",
+      "supplierCounters": [
+        {
+          "memberId": "member-88be2a25154e",
+          "memberName": "Filip Provazník 2025",
+          "eanD": "859182400407773137",
+          "sourceLabel": "FVE Jbc,Palackého_29 (EANd 3137)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-eed63ddb3e3e",
+          "memberName": "Pavel Gřešula",
+          "eanD": "859182400409087119",
+          "sourceLabel": "FVE Lbc, KeKarlovu_92 (EANd 7119)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-01e080a766dc",
+          "memberName": "DaFiNa",
+          "eanD": "859182400409410382",
+          "sourceLabel": "FVE Janov_1132 (EANd 0382)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-jan-bejdak",
+          "memberName": "Jan Bejdák",
+          "eanD": "859182400409509710",
+          "sourceLabel": "FVE Antonínov (EANd 9710)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-jan-bejdak",
+          "memberName": "Jan Bejdák",
+          "eanD": "859182400409369109",
+          "sourceLabel": "FVE Rádlo_433 (EANd 9109)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-59d449cb9848",
+          "memberName": "Petr Vojtěch",
+          "eanD": "859182400409109149",
+          "sourceLabel": "FVE Alšovice_245 (EANd 9149)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-e2a9702167de",
+          "memberName": "Jiří Jelínek",
+          "eanD": "859182400409166289",
+          "sourceLabel": "FVE Lbc, Jabloňová_306 (EANd 6289)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-69c79db65161",
+          "memberName": "SteelForm",
+          "eanD": "859182400408872747",
+          "sourceLabel": "FVE SteelForm Milířská_406 (EANd 2747)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-32fd1548689e",
+          "memberName": "Jitka Brodská",
+          "eanD": "859182400409417916",
+          "sourceLabel": "FVE Březnická_574 (EANd 7916)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        },
+        {
+          "memberId": "member-d125e4a55a42",
+          "memberName": "Radim Musil",
+          "eanD": "859182400409088024",
+          "sourceLabel": "FVE Nad Školkou_4895 (EANd 8024)",
+          "lastInvoiceNumber": null,
+          "nextInvoiceNumber": null,
+          "status": "needs_october_baseline"
+        }
+      ]
+    }
+  },
+  "balances": {
+    "sources": [],
+    "consumers": []
+  },
+  "decisions": {
+    "sources": {},
+    "consumers": {}
+  },
+  "notes": [
+    "Listopad je uzavřené vstupní období; v aplikaci se ověřují výpočty a rozhodnutí k posunu.",
+    "Odložené položky nespotřebují číslo faktury.",
+    "Při skutečném vystavení odběratelské faktury se přidělí aktuální společné číslo a řada se zvýší o 1.",
+    "Dodavatelské řady jsou samostatné pro každého dodavatele; číslo se posune pouze při vystavení."
+  ]
+}
