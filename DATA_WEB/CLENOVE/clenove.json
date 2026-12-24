@@ -350,7 +350,8 @@
       "sheet": "List1",
       "firstRow": 24
     },
-    "aliasName": "Greko-elektro s.r.o."
+    "aliasName": "Greko-elektro s.r.o.",
+    "personType": "pravnicka_osoba"
   },
   {
     "id": "member-cab360efbe7f",
@@ -704,7 +705,8 @@
       "sheet": "List1",
       "firstRow": 39
     },
-    "aliasName": "SteelForm Technology s.r.o."
+    "aliasName": "SteelForm Technology s.r.o.",
+    "personType": "pravnicka_osoba"
   },
   {
     "id": "member-17af839fda00",
