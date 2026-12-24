@@ -53,7 +53,7 @@ const sourceAgg=new Map(),consumerAgg=new Map();let totalKwh=0,realSource=0,real
 for(const pair of p.pairs){const key=pair.eanD+'-'+pair.eanO,kwh=pairKwh.get(key)||0;if(!kwh)continue;totalKwh+=kwh;
 const src=eanMap.get(pair.eanD),con=eanMap.get(pair.eanO);if(!src||!con)continue;
 const srcMember=memMap.get(src.memberId),conMember=memMap.get(con.memberId);const sKey=src.memberId||pair.eanD,cKey=con.memberId||pair.eanO;
-const sReal=kwh*pair.sourceRate,cReal=kwh*pair.consumerRate,sMarfy=Math.round((sReal+Number.EPSILON)*100)/100,cMarfy=Math.round((cReal+Number.EPSILON)*100)/100;
+const sReal=kwh*pair.sourceRate,cReal=kwh*pair.consumerRate,sMarfy=Math.round((sReal+1e-8)*100)/100,cMarfy=Math.round((cReal+1e-8)*100)/100;
 realSource+=sReal;realConsumer+=cReal;marfySource+=sMarfy;marfyConsumer+=cMarfy;
 function add(map,id,obj,amount,rounded){if(!map.has(id))map.set(id,{id,name:obj?.name||id,detail:'',ean:[],kwh:0,real:0,rounded:0});const x=map.get(id);x.ean.push(obj?.ean||'');x.kwh+=kwh;x.real+=amount;x.rounded+=rounded}
 add(sourceAgg,sKey,{name:srcMember?.name||src.sourceData?.['Člen-majitel']||src.ean,ean:pair.eanD},sReal,sMarfy);
