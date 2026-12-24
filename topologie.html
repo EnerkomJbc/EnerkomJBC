@@ -160,6 +160,25 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 @media(max-width:850px){.live-map-layout{grid-template-columns:1fr}.live-map-detail{position:static}.live-map-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.live-map-edge{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.live-map-node{font-size:12px;padding:6px}}
 
+
+/* Přehledný pavouk – samostatné okno */
+.spider-launch{border:1px solid #789d7b;border-radius:6px;background:#e8f2e8;color:#294d2c;padding:8px 15px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.spider-overlay{position:fixed;inset:0;z-index:10000;background:rgba(20,32,22,.58);display:none;align-items:center;justify-content:center;padding:24px}
+.spider-overlay.is-open{display:flex}
+.spider-window{width:min(1100px,96vw);max-height:90vh;overflow:auto;background:#fff;border:1px solid #cbd9cb;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.24);padding:20px}
+.spider-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.spider-window-head h2{margin:0;color:#294d2c;font-size:22px}
+.spider-close{border:1px solid #cbd9cb;border-radius:6px;background:#f7faf7;color:#405647;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
+.spider-sub{margin:0 0 16px;color:#64748b;font-size:14px}
+.spider-map{display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:auto auto;gap:14px;align-items:center;max-width:900px;margin:12px auto 18px}
+.spider-node{min-height:74px;border:1px solid #b8cbb8;border-radius:10px;background:#f3f8f3;color:#294d2c;padding:12px;text-align:center;font:inherit;cursor:pointer}
+.spider-node strong{display:block;font-size:16px}.spider-node small{display:block;margin-top:4px;color:#64748b;font-size:12px}
+.spider-node.core{background:#dceedd;border:2px solid #719b74;min-height:104px;display:grid;place-content:center}
+.spider-node.external{background:#f3f6f9;border-color:#bdc9d4;color:#40566a}
+.spider-node.selected{outline:3px solid #9ab99c;outline-offset:2px}
+.spider-detail{max-width:900px;margin:0 auto;padding:13px 15px;border:1px solid #dce6dc;border-radius:8px;background:#f8fbf8;color:#526357;line-height:1.55;min-height:52px}
+.spider-method{max-width:900px;margin:12px auto 0;color:#7b8790;font-size:12px;line-height:1.45}
+@media(max-width:650px){.spider-overlay{padding:8px}.spider-window{padding:13px}.spider-map{grid-template-columns:1fr 1fr;gap:9px}.spider-node.core{grid-column:1/-1;grid-row:1}}
 </style>
 </head>
 <body>
@@ -230,6 +249,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    <div class="live-map-head">
     <div><h3 id="liveMapTitle">Dynamická mapa repozitáře a datových vazeb</h3><p>Inventář souborů a textové reference v aktuálním zdrojovém kódu načítané přímo z veřejného GitHub repozitáře.</p></div>
     <button type="button" class="live-map-refresh" id="liveMapRefresh">↻ Obnovit mapu</button>
+    <button type="button" class="spider-launch" id="spiderOpen">PAVOUK</button>
    </div>
    <div class="live-map-status" id="liveMapStatus" role="status">Načítám aktuální strukturu repozitáře…</div>
    <div class="live-map-legend"><span><i class="live-dot live-dot-file"></i> Soubor nalezený v repozitáři</span><span><i class="live-dot live-dot-code"></i> Zdrojový kód</span><span><i class="live-dot live-dot-link"></i> Textová reference nalezená v kódu</span></div>
@@ -316,6 +336,23 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <div class="gas-relations"><strong>Pravidlo evidence:</strong> Každé volání musí mít doloženého volajícího, cílový Apps Script, účel, čtená/zapisovaná data a stav nasazení. Neověřená vazba se označí jako neověřená – nebude se odvozovat pouze z názvu projektu.</div>
   <p class="topology-footnote">Tento přehled je nyní dokumentační. Není automaticky synchronizován s Google účtem; po změně nasazení nebo endpointu se musí evidence aktualizovat.</p>
  </section>
+
+<div class="spider-overlay" id="spiderOverlay" aria-hidden="true">
+ <section class="spider-window" role="dialog" aria-modal="true" aria-labelledby="spiderTitle">
+  <div class="spider-window-head"><h2 id="spiderTitle">Pavouk propojení ENERKOM</h2><button type="button" class="spider-close" id="spiderClose">Zavřít ✕</button></div>
+  <p class="spider-sub">Základní přehled hlavních částí. Vyber uzel a zobrazí se jeho role v architektuře.</p>
+  <div class="spider-map" id="spiderMap">
+   <button class="spider-node external" data-spider="edc"><strong>EDC</strong><small>výroba · sdílení · sestavy</small></button>
+   <button class="spider-node external" data-spider="marfy"><strong>MARFY</strong><small>přehledy a sestavy</small></button>
+   <button class="spider-node external" data-spider="spot"><strong>SPOT</strong><small>spotové ceny</small></button>
+   <button class="spider-node core" data-spider="sds"><strong>SDS · DATA_WEB</strong><small>společná datová vrstva</small></button>
+   <button class="spider-node" data-spider="pages"><strong>Stránky ENERKOM</strong><small>alokace · členové · ekonomika · grafy</small></button>
+   <button class="spider-node" data-spider="scripts"><strong>Apps Script služby</strong><small>import · aktualizace · zápisy</small></button>
+  </div>
+  <div class="spider-detail" id="spiderDetail" aria-live="polite">Klikni na hlavní část architektury. Zobrazí se stručný popis její role a návazností.</div>
+  <p class="spider-method">Zobrazení je záměrně na úrovni hlavních komponent, nikoli jednotlivých souborů. Spojení vyjadřují koncepční návaznosti podle dokumentované architektury; nejde o živé měření provozu ani o potvrzení každého jednotlivého volání.</p>
+ </section>
+</div>
 </main>
 
 <script>
@@ -465,6 +502,20 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  }
  document.querySelectorAll('.live-map-view').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
  load();
+})();
+</script>
+
+<script>
+(()=>{
+ const overlay=document.getElementById('spiderOverlay'),open=document.getElementById('spiderOpen'),close=document.getElementById('spiderClose'),detail=document.getElementById('spiderDetail');
+ if(!overlay||!open||!close||!detail)return;
+ const descriptions={edc:'EDC je externí zdroj oficiálních dat o výrobě, sdílení a sestavách. Data vstupují do datové vrstvy ENERKOMU a slouží dalším zpracováním.',marfy:'MARFY dodává přehledy a sestavy skupiny. Je jedním ze zdrojů vstupních dat, která se ukládají a dále zpracovávají v DATA_WEB.',spot:'SPOT poskytuje spotové ceny. Archiv cen je uložen v DATA_WEB/SPOT a využívají jej příslušné grafy a přehledy.',sds:'SDS / DATA_WEB je společná datová vrstva ENERKOMU. Uchovává připravená zdrojová a agregovaná data, aby je jednotlivé stránky nemusely znovu samostatně zpracovávat.',pages:'Webové stránky ENERKOMU čtou připravená data z DATA_WEB a zobrazují je v agendách, například alokace, členové, ekonomika a grafy.',scripts:'Apps Script služby zajišťují vybrané serverové operace, například import, aktualizaci archivů a řízené zápisy do společných dat.'};
+ const show=()=>{overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');close.focus()};
+ const hide=()=>{overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');open.focus()};
+ open.addEventListener('click',show);close.addEventListener('click',hide);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))hide()});
+ document.getElementById('spiderMap').addEventListener('click',e=>{const node=e.target.closest('[data-spider]');if(!node)return;document.querySelectorAll('.spider-node').forEach(n=>n.classList.toggle('selected',n===node));detail.textContent=descriptions[node.dataset.spider]||'';});
 })();
 </script>
 
