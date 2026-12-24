@@ -295,7 +295,18 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:900px){.members-analysis-options{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}}
 @media(max-width:650px){.members-analysis-series-group{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}.members-analysis-spot-settings{flex-wrap:wrap}}
 
-.members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}</style>
+.members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}
+/* Hierarchie organizace a EDC skupiny – zatím pouze prezentační vrstva */
+.members-org-band{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:12px 15px;border:1px solid #14532d;border-radius:8px;background:#14532d;color:#fff;font-size:16px;font-weight:700;letter-spacing:.01em}
+.members-org-band svg{width:20px;height:20px;flex:0 0 20px}
+.members-edc-group{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;padding:11px 15px;border:1px solid #83ad91;border-radius:8px;background:#dcecdf;color:#214b2e}
+.members-edc-group-main{display:flex;align-items:center;gap:9px;min-width:0}
+.members-edc-group-main svg{width:19px;height:19px;flex:0 0 19px}
+.members-edc-group-name{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.members-edc-group-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;color:#315d3b;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.members-edc-group-meta span{white-space:nowrap}
+.members-edc-members{min-width:0}
+</style>
 </head>
 <body>
 <main class="members-page">
@@ -1540,7 +1551,20 @@ body.members-analysis-open{overflow:hidden}
   tree.replaceChildren();
   const visibleMembers=data.members.filter(member=>member.showInMainList!==false);
   count.textContent=visibleMembers.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
-  if(!visibleMembers.length){tree.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
+  const organizationBand=make("div","members-org-band");
+  organizationBand.setAttribute("aria-label","Zastřešující organizace ENERKOM Jablonecko");
+  organizationBand.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg><span>ENERKOM Jablonecko</span>';
+  const groupBand=make("div","members-edc-group");
+  groupBand.setAttribute("aria-label","EDC skupina EnerkomJBC_01, číslo 0000036406");
+  const groupMain=make("div","members-edc-group-main");
+  groupMain.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.3 10.8 15M15.8 7.3 13.2 15M8.5 6h7"/></svg>';
+  groupMain.append(make("span","members-edc-group-name","EnerkomJBC_01"));
+  const groupMeta=make("div","members-edc-group-meta");
+  groupMeta.append(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"));
+  groupBand.append(groupMain,groupMeta);
+  const memberList=make("div","members-edc-members");
+  tree.append(organizationBand,groupBand,memberList);
+  if(!visibleMembers.length){memberList.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
   visibleMembers.slice().sort((a,b)=>{const aSource=data.eans.some(e=>e.memberId===a.id&&e.direction==="výroba");const bSource=data.eans.some(e=>e.memberId===b.id&&e.direction==="výroba");if(sourceFirstSort&&aSource!==bSource)return aSource?-1:1;return Number(a.active===false)-Number(b.active===false)||(a.name||"").localeCompare(b.name||"","cs");}).forEach(member=>{
@@ -1564,7 +1588,7 @@ body.members-analysis-open{overflow:hidden}
    });
    const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
    const memberConsumptionCount=new Set(memberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
-   tree.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
+   memberList.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
   });
  }
  // Základní evidence se načte nezávisle na pomocných souborech.
