@@ -296,18 +296,18 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:650px){.members-analysis-series-group{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}.members-analysis-spot-settings{flex-wrap:wrap}}
 
 .members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}
-/* Kompaktní karty organizace a EDC skupiny v levém panelu */
-.members-org-band{display:flex;align-items:center;gap:9px;margin:0;padding:5px 9px;min-height:38px;box-sizing:border-box;border:1px solid #14532d;border-radius:6px 6px 0 0;background:#14532d;color:#fff}
-.members-org-logo{display:block;width:25px;height:25px;flex:0 0 25px;object-fit:contain}
-.members-org-wordmark{display:flex;flex-direction:column;gap:0;color:#dcebdc;font-family:'Audiowide',sans-serif;font-weight:400;line-height:1.02;letter-spacing:.2px}
-.members-org-wordmark span:first-child{font-size:12px}
-.members-org-wordmark span:last-child{font-size:10px;color:#fff}
-.members-edc-group{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:5px 9px;min-height:37px;box-sizing:border-box;border:1px solid #83ad91;border-top:0;border-radius:0 0 6px 6px;background:#dcecdf;color:#214b2e}
-.members-edc-group-main{display:flex;align-items:center;gap:7px;min-width:0}
-.members-edc-group-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
-.members-edc-group-meta{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;justify-content:flex-end;color:#315d3b;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
-.members-edc-group-meta span{white-space:nowrap}
+/* Kompaktní dvouřádková značka organizace a EDC skupiny v levém panelu */
+.members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden}
+.members-org-logo{position:absolute;z-index:2;left:9px;bottom:5px;display:block;width:43px;height:43px;object-fit:contain}
+.members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:13px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
+.members-edc-group{grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:3px 8px 3px 58px;min-width:0;box-sizing:border-box;border-top:1px solid rgba(20,83,45,.22);background:#dcecdf;color:#214b2e}
+.members-edc-group-icon{width:17px;height:17px;flex:0 0 17px;display:block}
+.members-edc-group-name{font-size:13px;font-weight:700;overflow-wrap:anywhere;white-space:nowrap}
 .members-edc-members{min-width:0}
+.members-edc-summary{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #e5ece5;background:#f7faf7;color:#315d3b;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.members-edc-summary span{white-space:nowrap}
+.members-edc-summary span+span{padding-left:12px;border-left:1px solid #d5e2d5}
+@media(max-width:520px){.members-edc-summary{gap:7px 10px;padding:9px}.members-edc-summary span+span{padding-left:8px}}
 </style>
 </head>
 <body>
@@ -320,6 +320,7 @@ body.members-analysis-open{overflow:hidden}
   </section>
   <section class="members-detail-panel" aria-live="polite">
    <div class="members-panel-head"><strong id="membersDetailTitle">Kartotéka člena</strong></div>
+   <div class="members-edc-summary" id="membersEdcSummary" aria-label="Informace o EDC skupině"><span>EDC 0000036406</span><span>Limit 100 jedinečných EAN</span><span>10 zdrojů</span><span>36 odběrů</span></div>
    <div class="members-detail-content" id="membersDetail"><div class="members-detail-placeholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.1 3.4-6.2 8-6.2s7.3 2.1 8 6.2"/></svg><div>Vyber člena, energetické místo nebo EAN ve stromu.</div></div></div></div>
   </section>
  </div>
@@ -1553,25 +1554,26 @@ body.members-analysis-open{overflow:hidden}
   tree.replaceChildren();
   const visibleMembers=data.members.filter(member=>member.showInMainList!==false);
   count.textContent=visibleMembers.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
+  const productionCount=data.eans.filter(e=>e.direction==="výroba").length;
+  const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
   const organizationBand=make("div","members-org-band");
-  organizationBand.setAttribute("aria-label","Zastřešující organizace ENERKOM Jablonecko");
+  organizationBand.setAttribute("aria-label","Zastřešující organizace ENERKOM Jablonecko a EDC skupina EnerkomJBC_01");
   const orgLogo=make("img","members-org-logo");
   orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
   orgLogo.alt="Logo ENERKOM";
-  const orgWordmark=make("div","members-org-wordmark");
-  orgWordmark.append(make("span","","ENERKOM"),make("span","","Jablonecko"));
-  organizationBand.append(orgLogo,orgWordmark);
+  const orgWordmark=make("div","members-org-wordmark","ENERKOM Jablonecko");
   const groupBand=make("div","members-edc-group");
-  groupBand.setAttribute("aria-label","EDC skupina EnerkomJBC_01, číslo 0000036406");
-  const groupMain=make("div","members-edc-group-main");
-  groupMain.append(make("span","members-edc-group-name","EnerkomJBC_01"));
-  const groupMeta=make("div","members-edc-group-meta");
-  const productionCount=data.eans.filter(e=>e.direction==="výroba").length;
-  const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
-  groupMeta.append(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
-  groupBand.append(groupMain,groupMeta);
+  groupBand.setAttribute("aria-label","EDC skupina EnerkomJBC_01");
+  const groupIcon=make("span","members-edc-group-icon");
+  groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
+  groupBand.append(groupIcon,make("span","members-edc-group-name","EnerkomJBC_01"));
+  organizationBand.append(orgWordmark,groupBand,orgLogo);
+  const summary=document.getElementById("membersEdcSummary");
+  if(summary){
+   summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
+  }
   const memberList=make("div","members-edc-members");
-  tree.append(organizationBand,groupBand,memberList);
+  tree.append(organizationBand,memberList);
   if(!visibleMembers.length){memberList.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
