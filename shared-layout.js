@@ -608,7 +608,7 @@ window.ENERKOM_RENDER_FOOTER=()=>{
 
 function initSystemMonitor(){
  const KEY='enerkom.systemMonitor.v1';
- let enabled=false,collapsed=false,longTaskCount=0,longTaskMs=0,lastWork=[];
+ let enabled=false,collapsed=false,longTaskCount=0,longTaskMs=0,lastWork=[],mapEnabled=false,mapEvents=[];
  try{enabled=localStorage.getItem(KEY+':enabled')==='1';collapsed=localStorage.getItem(KEY+':collapsed')==='1';}catch(_){}
  const old=document.getElementById('enerkomSystemMonitor');
  if(old)old.remove();
@@ -632,10 +632,40 @@ function initSystemMonitor(){
     <div><span>Dlouhé úlohy</span><strong data-sm-long>—</strong></div>
     <div><span>Datové záznamy</span><strong data-sm-data>Bez napojení</strong><small data-sm-data-detail></small></div><div><span>Výpočty modulů</span><strong data-sm-work>—</strong></div>
    </div>
+   <div class="ek-sm-map-tools"><button type="button" data-sm-map-toggle aria-expanded="false">◎ Živá mapa vazeb</button><span data-sm-map-state>vypnuto</span></div>
+   <div class="ek-sm-map" data-sm-map hidden>
+    <svg viewBox="0 0 282 166" role="img" aria-label="Síťová mapa aktivit EDC, MARFY, SPOT, DATA_WEB, skriptů a stránek">
+     <g class="ek-sm-links" fill="none" stroke="#b8c8ba" stroke-width="1.4">
+      <path data-edge="edc-data" d="M37 29 Q82 27 130 75"/><path data-edge="marfy-data" d="M37 80 L130 80"/><path data-edge="spot-data" d="M37 131 Q82 133 130 86"/>
+      <path data-edge="data-index" d="M151 73 Q194 49 243 66"/><path data-edge="data-alokace" d="M152 80 L243 101"/><path data-edge="data-clenove" d="M150 88 Q190 126 222 137"/>
+      <path data-edge="scripts-index" d="M226 30 Q250 42 250 57"/><path data-edge="scripts-alokace" d="M226 30 Q270 69 258 92"/><path data-edge="scripts-clenove" d="M226 30 Q252 112 228 128"/>
+     </g>
+     <g class="ek-sm-nodes">
+      <g data-node="edc"><circle cx="27" cy="29" r="4"/><text x="27" y="17" text-anchor="middle">EDC</text></g>
+      <g data-node="marfy"><circle cx="27" cy="80" r="4"/><text x="27" y="68" text-anchor="middle">MARFY</text></g>
+      <g data-node="spot"><circle cx="27" cy="131" r="4"/><text x="27" y="119" text-anchor="middle">SPOT</text></g>
+      <g data-node="data"><circle cx="141" cy="80" r="6"/><text x="141" y="65" text-anchor="middle">DATA_WEB</text></g>
+      <g data-node="scripts"><circle cx="226" cy="30" r="4"/><text x="226" y="17" text-anchor="middle">SKRIPTY</text></g>
+      <g data-node="index"><circle cx="252" cy="65" r="4"/><text x="252" y="54" text-anchor="middle">INDEX</text></g>
+      <g data-node="alokace"><circle cx="252" cy="101" r="4"/><text x="252" y="119" text-anchor="middle">ALOKACE</text></g>
+      <g data-node="clenove"><circle cx="226" cy="137" r="4"/><text x="226" y="154" text-anchor="middle">ČLENOVÉ</text></g>
+     </g>
+    </svg>
+    <div class="ek-sm-map-legend"><span><i></i> aktivita postupně doznívá</span><strong data-sm-map-traffic>zatím bez zachycené aktivity</strong></div>
+   </div>
    <div class="ek-sm-foot" data-sm-note>Aktualizace každou sekundu · údaje se týkají této karty.</div>
   </div>`;
  document.body.appendChild(panel);
  const $=s=>panel.querySelector(s);
+ const mapToggle=$('[data-sm-map-toggle]'),mapPanel=$('[data-sm-map]');
+ try{mapEnabled=localStorage.getItem(KEY+':map')==='1';}catch(_){}
+ const pageKey=()=>{const p=String(location.pathname||'').toLowerCase();return p.includes('alokace')?'alokace':p.includes('clenove')?'clenove':p.includes('ekonomika')?'clenove':'index';};
+ const pushActivity=(edge,amount=1)=>{const n=Math.max(1,Number(amount)||1);mapEvents.push({edge,weight:Math.min(8,1+Math.log2(1+n/1024)),at:performance.now()});if(mapEvents.length>120)mapEvents.splice(0,mapEvents.length-120);};
+ const observeResource=e=>{try{const u=new URL(e.name,location.href),p=(u.pathname+' '+u.hostname).toLowerCase(),bytes=Number(e.transferSize||e.encodedBodySize||0),page=pageKey();if(/data_edc|edc[_-]|\\/edc\\//.test(p)){pushActivity('edc-data',bytes);pushActivity('data-'+page,bytes);}else if(/data_marfy|marfy[_-]|\\/marfy\\//.test(p)){pushActivity('marfy-data',bytes);pushActivity('data-'+page,bytes);}else if(/data_spot|spot[_-]|spotovky/.test(p)){pushActivity('spot-data',bytes);pushActivity('data-'+page,bytes);}else if(/data_web|\\/hourly\\//.test(p)){pushActivity('data-'+page,bytes);}else if(/shared-layout|allocation-worker|member-access|graph-tabs|\\.gs(?:\\?|$)|script\\.google\\.com/.test(p)){pushActivity('scripts-'+page,bytes);}}catch(_){}};
+ mapToggle?.addEventListener('click',()=>{mapEnabled=!mapEnabled;try{localStorage.setItem(KEY+':map',mapEnabled?'1':'0');}catch(_){}mapPanel.hidden=!mapEnabled;mapToggle.setAttribute('aria-expanded',String(mapEnabled));$('[data-sm-map-state]').textContent=mapEnabled?'zapnuto':'vypnuto';if(mapEnabled)renderMap();});
+ const renderMap=()=>{if(!mapEnabled||!mapPanel)return;const now=performance.now(),alive=mapEvents.filter(x=>now-x.at<9000);mapEvents=alive;const totals={};for(const e of alive){const decay=Math.exp(-(now-e.at)/2600);totals[e.edge]=(totals[e.edge]||0)+e.weight*decay;}for(const el of mapPanel.querySelectorAll('[data-edge]')){const v=totals[el.dataset.edge]||0;el.style.opacity=v?String(Math.min(.98,.18+v/5)):'0.22';el.style.strokeWidth=v?String(Math.min(5,1.2+v*.45)):'1.2';el.classList.toggle('is-active',v>.18);}const nodeEdges={edc:['edc-data'],marfy:['marfy-data'],spot:['spot-data'],data:['edc-data','marfy-data','spot-data','data-index','data-alokace','data-clenove'],scripts:['scripts-index','scripts-alokace','scripts-clenove'],index:['data-index','scripts-index'],alokace:['data-alokace','scripts-alokace'],clenove:['data-clenove','scripts-clenove']};for(const [node,edges] of Object.entries(nodeEdges)){const v=Math.max(0,...edges.map(k=>totals[k]||0));mapPanel.querySelector('[data-node="'+node+'"]')?.classList.toggle('is-active',v>.18);}const total=alive.reduce((s,x)=>s+x.weight,0);$('[data-sm-map-traffic]').textContent=alive.length?alive.length+' zachycených událostí · aktivita '+Math.round(total):'zatím bez zachycené aktivity';};
+ mapPanel.hidden=!mapEnabled;mapToggle?.setAttribute('aria-expanded',String(mapEnabled));$('[data-sm-map-state]').textContent=mapEnabled?'zapnuto':'vypnuto';
+ try{if('PerformanceObserver'in window&&PerformanceObserver.supportedEntryTypes?.includes('resource'))new PerformanceObserver(list=>{for(const e of list.getEntries())observeResource(e);}).observe({type:'resource',buffered:true});}catch(_){}
  const launcher=document.createElement('button');
  launcher.type='button';launcher.className='ek-sm-launcher';launcher.textContent='SYS';launcher.title='Rozbalit systémový monitor';launcher.hidden=true;
  document.body.appendChild(launcher);
@@ -681,8 +711,9 @@ function initSystemMonitor(){
  window.ENERKOM_SYSTEM_MONITOR={
   toggle:()=>setEnabled(!enabled),enable:()=>setEnabled(true),disable:()=>setEnabled(false),openCentered:()=>{setEnabled(true);requestAnimationFrame(centerPanel);},
   isEnabled:()=>enabled,
-  recordWork:(name,ms)=>{if(Number.isFinite(ms)&&ms>=0){lastWork.push({name:String(name||'Výpočet').slice(0,32),ms});if(lastWork.length>30)lastWork.shift();}},
-  registerData:(name,count,bytes,detail='')=>{window.ENERKOM_SYSTEM_MONITOR.dataMetrics=window.ENERKOM_SYSTEM_MONITOR.dataMetrics||{};window.ENERKOM_SYSTEM_MONITOR.dataMetrics[String(name||'Modul')]= {count:Number(count)||0,bytes:Number(bytes)||0,detail:String(detail||'')};},
+  recordWork:(name,ms)=>{if(Number.isFinite(ms)&&ms>=0){const label=String(name||'Výpočet');lastWork.push({name:label.slice(0,32),ms});if(lastWork.length>30)lastWork.shift();const p=/alokace/i.test(label)?'alokace':/člen|member/i.test(label)?'clenove':'index';pushActivity('scripts-'+p,Math.max(1,ms*120));}},
+  registerData:(name,count,bytes,detail='')=>{window.ENERKOM_SYSTEM_MONITOR.dataMetrics=window.ENERKOM_SYSTEM_MONITOR.dataMetrics||{};window.ENERKOM_SYSTEM_MONITOR.dataMetrics[String(name||'Modul')]= {count:Number(count)||0,bytes:Number(bytes)||0,detail:String(detail||'')};pushActivity('data-'+pageKey(),Number(bytes)||Number(count)||1);},
+  recordActivity:(edge,bytes=0)=>{if(['edc-data','marfy-data','spot-data','data-index','data-alokace','data-clenove','scripts-index','scripts-alokace','scripts-clenove'].includes(String(edge)))pushActivity(String(edge),bytes);},
   measure:(name,fn)=>{const start=performance.now();try{return fn();}finally{window.ENERKOM_SYSTEM_MONITOR.recordWork(name,performance.now()-start);}}
  };
  if(enabled){panel.hidden=false;setCollapsed(collapsed);}
