@@ -16,6 +16,11 @@
         "id": "group-2",
         "label": "Cenová skupina 2",
         "rate": 0.9
+      },
+      {
+        "id": "group-3",
+        "label": "Cenová skupina 3",
+        "rate": 0.4
       }
     ],
     "consumer": [
@@ -28,6 +33,11 @@
         "id": "standard",
         "label": "Standardní odběr",
         "rate": 1.8
+      },
+      {
+        "id": "group-3",
+        "label": "Cenová skupina 3",
+        "rate": 1.4
       }
     ]
   },
@@ -99,8 +109,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -117,8 +127,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -141,14 +151,14 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -165,8 +175,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -183,8 +193,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         }
       ]
     },
@@ -291,8 +301,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -315,8 +325,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -339,8 +349,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -351,8 +361,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -375,8 +385,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -399,8 +409,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -615,8 +625,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -657,8 +667,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -681,8 +691,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -693,8 +703,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -735,8 +745,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -759,8 +769,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -1029,8 +1039,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -1071,8 +1081,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -1095,8 +1105,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -1113,8 +1123,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -1155,8 +1165,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -1179,8 +1189,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -1515,8 +1525,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -1563,8 +1573,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -1593,8 +1603,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -1629,8 +1639,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -1677,8 +1687,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -1707,8 +1717,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -2049,8 +2059,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -2091,8 +2101,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -2121,8 +2131,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -2151,8 +2161,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -2199,8 +2209,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -2229,8 +2239,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -2661,8 +2671,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -2703,8 +2713,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -2733,8 +2743,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -2787,8 +2797,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -2835,8 +2845,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -2865,8 +2875,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -3411,8 +3421,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -3453,8 +3463,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -3483,8 +3493,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -3615,8 +3625,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -3663,8 +3673,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -3693,8 +3703,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -4257,8 +4267,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -4299,8 +4309,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -4329,8 +4339,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -4473,8 +4483,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -4521,8 +4531,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -4551,8 +4561,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -5121,8 +5131,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -5163,8 +5173,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -5193,8 +5203,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -5337,8 +5347,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -5385,8 +5395,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -5415,8 +5425,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -5985,8 +5995,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -6027,8 +6037,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -6057,8 +6067,8 @@
         {
           "eanD": "859182400409369109",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409369109",
@@ -6201,8 +6211,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400400721692",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -6249,8 +6259,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400402144550",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
@@ -6279,8 +6289,8 @@
         {
           "eanD": "859182400409509710",
           "eanO": "859182400407747534",
-          "sourceRate": 0.8,
-          "consumerRate": 1.8
+          "sourceRate": 0.4,
+          "consumerRate": 1.4
         },
         {
           "eanD": "859182400409509710",
