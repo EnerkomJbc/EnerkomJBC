@@ -20,6 +20,7 @@ const CFG = Object.freeze({
   membersPath: 'DATA_WEB/CLENOVE/clenove.json',
   permissionsPath: 'DATA_WEB/CLENOVE/opravneni.json',
   preferencesPath: 'DATA_WEB/CLENOVE/zvyhodneni.json',
+  billingPath: 'DATA_WEB/fakturace-nastaveni.json',
   api: 'https://api.github.com'
 });
 
@@ -50,6 +51,9 @@ function doPost(e) {
     } else if (action === 'setPreferenceMode') {
       requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
       result = setPreferenceMode_(body.mode);
+    } else if (action === 'saveBillingSettings') {
+      requireRole_(body.role, ['ADMIN', 'ADMIN-KARTOTEKA']);
+      result = saveBillingSettings_(body.memberId, body.settings);
     } else if (action === 'saveEconomicPricing') {
       requireRole_(body.role, ['ADMIN']);
       result = saveEconomicPricing_(body.archive);
@@ -140,6 +144,42 @@ function setMemberRoles_(memberId, roles) {
     githubPut_(CFG.permissionsPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Kartotéka: změna oprávnění člena ' + memberId);
     return { memberId: memberId, roles: record.roles };
+  });
+}
+
+
+function saveBillingSettings_(memberId, settings) {
+  memberId = requiredString_(memberId, 'Chybí ID člena.');
+  if (!settings || typeof settings !== 'object') throw new Error('Chybí nastavení fakturace.');
+  var grouping = String(settings.grouping || '');
+  var periodicity = String(settings.periodicity || '');
+  var limit = settings.limit == null || settings.limit === '' ? null : Number(settings.limit);
+  if (grouping !== 'samostatne' && grouping !== 'spolecne') throw new Error('Neplatný způsob sdružení fakturace.');
+  if (['mesicne', 'ctvrtletne', 'rocne', 'dle_limitu'].indexOf(periodicity) < 0) throw new Error('Neplatná periodicita fakturace.');
+  if (periodicity === 'dle_limitu' && (!Number.isFinite(limit) || limit <= 0)) throw new Error('Pro fakturaci dle limitu zadejte kladnou částku.');
+  if (periodicity !== 'dle_limitu') limit = null;
+
+  return withLock_(function () {
+    var memberFile = githubGet_(CFG.membersPath);
+    var members = JSON.parse(memberFile.text);
+    if (!Array.isArray(members) || !members.some(function (item) { return item.id === memberId; })) {
+      throw new Error('Člen s daným ID nebyl nalezen.');
+    }
+    var file = githubGet_(CFG.billingPath);
+    var data = JSON.parse(file.text);
+    if (!data || data.schemaVersion !== 1 || !Array.isArray(data.members)) {
+      throw new Error('fakturace-nastaveni.json nemá očekávanou strukturu.');
+    }
+    var record = data.members.find(function (item) { return item.memberId === memberId; });
+    if (!record) {
+      record = { memberId: memberId };
+      data.members.push(record);
+    }
+    Object.assign(record, { grouping: grouping, periodicity: periodicity, limit: limit });
+    data.updatedAt = new Date().toISOString();
+    githubPut_(CFG.billingPath, JSON.stringify(data, null, 2) + '\\n',
+      file.sha, 'Fakturace: nastavení člena ' + memberId);
+    return { memberId: memberId, settings: { grouping: grouping, periodicity: periodicity, limit: limit }, updatedAt: data.updatedAt };
   });
 }
 
