@@ -297,12 +297,14 @@ body.members-analysis-open{overflow:hidden}
 
 .members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}
 /* Kompaktní dvouřádková značka organizace a EDC skupiny v levém panelu */
-.members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden}
-.members-org-logo{position:absolute;z-index:2;left:9px;bottom:5px;display:block;width:43px;height:43px;object-fit:contain}
-.members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:13px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
+.members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden;cursor:pointer;transition:filter .15s ease,box-shadow .15s ease}
+.members-org-band:hover{filter:brightness(1.05);box-shadow:0 0 0 2px rgba(20,83,45,.18)}
+.members-org-band:focus-visible{outline:3px solid #7ab77e;outline-offset:2px}
+.members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}
+.members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
 .members-edc-group{grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:3px 8px 3px 58px;min-width:0;box-sizing:border-box;border-top:1px solid rgba(20,83,45,.22);background:#dcecdf;color:#214b2e}
 .members-edc-group-icon{width:17px;height:17px;flex:0 0 17px;display:block}
-.members-edc-group-name{font-size:13px;font-weight:700;overflow-wrap:anywhere;white-space:nowrap}
+.members-edc-group-name{font-size:16px;font-weight:700;overflow-wrap:anywhere;white-space:nowrap}
 .members-edc-members{min-width:0}
 .members-edc-summary{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #e5ece5;background:#f7faf7;color:#315d3b;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
 .members-edc-summary span{white-space:nowrap}
@@ -1421,6 +1423,32 @@ body.members-analysis-open{overflow:hidden}
    button.setAttribute("aria-current",selectedMember||selectedEan?"true":"false");
   });
  }
+ function renderOrganizationGroupWorkspace(){
+  const visibleMembers=data.members.filter(member=>member.showInMainList!==false);
+  const productionCount=data.eans.filter(e=>e.direction==="výroba").length;
+  const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
+  detail.replaceChildren();
+  detailTitle.textContent="ENERKOM Jablonecko · EnerkomJBC_01";
+  const card=make("div","members-record-card");
+  const org=make("section","members-card-person");
+  org.append(make("div","members-card-person-name","ENERKOM Jablonecko"));
+  card.append(org,make("p","members-detail-kind","Zastřešující organizace ENERKOM"));
+  const group=make("section","");
+  group.style.cssText="margin-top:18px;padding:14px;border:1px solid #d5e2d5;border-radius:8px;background:#f7faf7";
+  group.append(make("h2","members-detail-title","EnerkomJBC_01"));
+  group.append(make("p","members-detail-kind","EDC skupina"));
+  const facts=make("div","");
+  facts.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px";
+  [["EDC","0000036406"],["Limit","100 jedinečných EAN"],["Členové",String(visibleMembers.length)],["Výrobní zdroje",String(productionCount)],["Odběrná místa",String(consumptionCount)]].forEach(([label,value])=>{
+   const item=make("div","");
+   item.style.cssText="padding:10px;border:1px solid #e5ece5;border-radius:6px;background:#fff";
+   item.append(make("div","members-detail-kind",label),make("strong","",value));
+   facts.append(item);
+  });
+  group.append(facts);
+  card.append(group);
+  detail.append(card);
+ }
  function renderDetail(kind,id,relatedEanId){
   if(kind==="member"){renderMemberWorkspace(id,null);return;}
   if(kind==="ean"){
@@ -1558,6 +1586,11 @@ body.members-analysis-open{overflow:hidden}
   const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
   const organizationBand=make("div","members-org-band");
   organizationBand.setAttribute("aria-label","Zastřešující organizace ENERKOM Jablonecko a EDC skupina EnerkomJBC_01");
+  organizationBand.setAttribute("role","button");
+  organizationBand.tabIndex=0;
+  organizationBand.setAttribute("title","Otevřít společnou kartu ENERKOM Jablonecko a EnerkomJBC_01");
+  organizationBand.addEventListener("click",renderOrganizationGroupWorkspace);
+  organizationBand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();renderOrganizationGroupWorkspace();}});
   const orgLogo=make("img","members-org-logo");
   orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
   orgLogo.alt="Logo ENERKOM";
