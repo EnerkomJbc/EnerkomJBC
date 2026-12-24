@@ -1169,6 +1169,9 @@ body.members-analysis-open{overflow:hidden}
      if(!rows.length)throw new Error("Sestava EDC je prázdná.");
      const headers=rows[0].map(value=>String(value||"").trim().toLowerCase());
      const col=name=>headers.indexOf(name);
+     const groupIndex=col("idskupinysdileni");
+     const groupIds=[...new Set(rows.slice(1).map(row=>String(groupIndex>=0?row[groupIndex]||"":"").trim()).filter(Boolean))];
+     const groupLabel=groupIds.length?groupIds.map(id=>id.padStart(10,"0")+" · "+String(archive.byMonth.get(month)?.group||"EnerkomJBC_01")).join(", "):"—";
      const consumer=col("eano"),from=col("datumod"),to=col("datumdo");
      const sourceIndexes=headers.map((name,index)=>/^eand\d+$/.test(name)?index:-1).filter(index=>index>=0);
      const matched=[];
@@ -1184,7 +1187,7 @@ body.members-analysis-open{overflow:hidden}
       }
      });
      if(!selectedTab())return;
-     results.replaceChildren(make("p","members-detail-kind","Sestava EDC · "+month+" · "+matched.length+" "+(isProduction?"odběrných vazeb":"výrobních vazeb")));
+     results.replaceChildren(make("p","members-detail-kind","Sestava EDC · "+month+" · "+matched.length+" "+(isProduction?"odběrných vazeb":"výrobních vazeb")+" · Skupina: "+groupLabel));
      if(!matched.length){results.append(make("p","members-edc-empty","Tento EAN nebyl v této sestavě EDC nalezen."));return;}
      const table=document.createElement("table");table.className="members-edc-table";
      const head=document.createElement("thead"),headRow=document.createElement("tr");
