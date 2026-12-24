@@ -1348,10 +1348,6 @@ body.members-analysis-open{overflow:hidden}
   activateGraph("year");
  }
  function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab){
-  const organizationTabs=document.getElementById("membersEdcSummary");
-  organizationTabs.hidden=true;
-  organizationTabs.classList.remove("members-edc-tabs");
-  organizationTabs.removeAttribute("role");
   currentMemberId=memberId;
   const member=byId(data.members,memberId);
   if(!member){detail.replaceChildren(make("div","members-error","Člen nebyl nalezen v načtené evidenci (ID: "+String(memberId||"—")+")."));return;}
