@@ -711,6 +711,23 @@ body.members-analysis-open{overflow:hidden}
   }else{grouping.disabled=true;period.disabled=true;limit.disabled=true;section.append(make("span","members-billing-readonly",(current.grouping==="spolecne"?"Společně v rámci člena":"Samostatně za EAN")+" · "+({mesicne:"Měsíční",ctvrtletne:"Čtvrtletní",rocne:"Roční",dle_limitu:"Dle limitu"}[current.periodicity]||"Roční")+(current.periodicity==="dle_limitu"&&current.limit?" · limit "+current.limit+" Kč":"")));}
   parent.append(section);
  }
+ function renderMemberBillingTab(member,parent){
+  renderBillingSettings(member,parent);
+  const fields=make("div","members-fields");
+  field(fields,"Fakturační adresa",member.billingAddress||"Zatím neevidováno");
+  field(fields,"Fakturační e-mail",member.billingEmail||"Zatím neevidováno");
+  const account=member.bankAccount||member.bankAccounts?.find(item=>item.primary)||member.bankAccounts?.[0];
+  const accountLabel=typeof account==="string"?account:account?[account.accountNumber||account.number,account.bankCode?"/ "+account.bankCode:"",account.iban?" · "+account.iban:""].filter(Boolean).join(" "):"Zatím neevidováno";
+  field(fields,"Bankovní účet",accountLabel);
+  const vat=member.vatPayer===true?"Plátce DPH":member.vatPayer===false?"Neplátce DPH":member.vatStatus||"Zatím neevidováno";
+  field(fields,"Plátce DPH",vat);
+  field(fields,"DIČ",member.dic||"Zatím neevidováno");
+  parent.append(fields);
+  const future=make("section","members-preference-section");
+  future.append(make("h3","","Faktury člena"));
+  future.append(make("p","members-preference-status","Zde bude přehled faktur vydaných ENERKOMEM tomuto členovi a faktur přijatých od tohoto člena. Evidence dokladů bude doplněna v další etapě."));
+  parent.append(future);
+ }
  const canEditBillingSettings=()=>activeRole==="ADMIN"||activeRole==="ADMIN-KARTOTEKA";
  function renderMemberCard(member,parent){
   parent=parent||detail;
@@ -795,11 +812,14 @@ body.members-analysis-open{overflow:hidden}
   const contacts=Array.isArray(member.contacts)?member.contacts:[];
   field(fields,"E-mail",contacts.filter(c=>c.type==="email").map(c=>c.value).join(", ")||"—");
   field(fields,"Telefon",contacts.filter(c=>/phone|tel/i.test(String(c.type||"")+" "+String(c.label||""))).map(c=>c.value).join(", ")||"—");
-  field(fields,"IČO",member.ico);field(fields,"DIČ",member.dic);
+  const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
+  const personTypeLabel=personType==="fyzicka_osoba_osvc"?"Fyzická osoba OSVČ":personType==="pravnicka_osoba"?"Právnická osoba":"Fyzická osoba";
+  field(fields,"Druh osoby",personTypeLabel);
+  if(personType==="pravnicka_osoba")field(fields,"IČO",member.ico);
+  else field(fields,"Datum narození",member.birthDate);
+  if(personType==="fyzicka_osoba_osvc")field(fields,"IČO",member.ico);
   parent.append(fields);
-  renderBillingSettings(member,parent);
   showAttributes(parent,member.customAttributes);
-  parent.append(make("p","members-source-note","Zdrojový záznam: "+(member.source?.file||"evidence Excel")+(member.source?.row?" · řádek "+member.source.row:"")));
  }
   function ownerSameLocation(ownerId,member,owner,site){
    if(ownerId!==member.id)return false;
@@ -1372,8 +1392,9 @@ body.members-analysis-open{overflow:hidden}
   const tabs=make("div","members-graphs-tabs");tabs.setAttribute("role","tablist");
   const yearTab=make("button","members-graphs-tab",String(new Date().getFullYear()));yearTab.type="button";yearTab.setAttribute("role","tab");yearTab.setAttribute("aria-selected","true");
   const periodTab=make("button","members-graphs-tab","Denní průběh");periodTab.type="button";periodTab.setAttribute("role","tab");periodTab.setAttribute("aria-selected","false");
+  const billingTab=make("button","members-graphs-tab","Fakturace");billingTab.type="button";billingTab.setAttribute("role","tab");billingTab.setAttribute("aria-selected","false");
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
-  tabs.append(yearTab,periodTab);root.append(tabs,body);panel.append(root);
+  tabs.append(yearTab,periodTab,billingTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
    const path="assets/js/clenove-analyza.js?v=20261223-period-nav-v3";
    Promise.all([
@@ -1387,6 +1408,7 @@ body.members-analysis-open{overflow:hidden}
   function activateGraph(which){
    yearTab.setAttribute("aria-selected",which==="year"?"true":"false");
    periodTab.setAttribute("aria-selected",which==="period"?"true":"false");
+   billingTab.setAttribute("aria-selected","false");
    body.replaceChildren();
    const loading=make("div","members-graph-card");
    loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
@@ -1399,6 +1421,10 @@ body.members-analysis-open{overflow:hidden}
   }
   yearTab.addEventListener("click",()=>activateGraph("year"));
   periodTab.addEventListener("click",()=>activateGraph("period"));
+  billingTab.addEventListener("click",()=>{
+   yearTab.setAttribute("aria-selected","false");periodTab.setAttribute("aria-selected","false");billingTab.setAttribute("aria-selected","true");
+   body.replaceChildren();renderMemberBillingTab(member,body);
+  });
   activateGraph("year");
  }
  function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab){
