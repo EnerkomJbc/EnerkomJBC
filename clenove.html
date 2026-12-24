@@ -375,6 +375,7 @@ body.members-analysis-open{overflow:hidden}
     <p><strong>3. Doba zpracování a poučení o právech:</strong> Tento souhlas uděluji dobrovolně na dobu mého zapojení do sdílení elektřiny v rámci spolku ENERKOM Jablonecko, z.s., nejdéle však do jeho odvolání. Beru na vědomí, že udělení souhlasu není podmínkou členství ve spolku ani účasti na sdílení elektřiny. Souhlas mohu kdykoliv bezplatně odvolat zasláním oznámení na e-mail <a href="mailto:info@enerkom-jablonecko.org">info@enerkom-jablonecko.org</a>; odvoláním souhlasu není dotčena zákonnost zpracování před jeho odvoláním. Dále mám právo požadovat od Správce přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz/" target="_blank" rel="noopener noreferrer">www.uoou.cz</a>).</p>
   </div>
 </div>
+<script src="assets/js/enerkom-data-core.js?v=86-sds-loader-1"></script>
 <script src="shared-layout.js?v=86-system-monitor-1"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 <script>
@@ -489,9 +490,7 @@ body.members-analysis-open{overflow:hidden}
   eanCheckResults.replaceChildren();
   try{
    const base="https://enerkomjbc.github.io/EnerkomJBC/";
-   const manifestResponse=await fetch(base+"DATA_WEB/manifest.json?v="+Date.now(),{cache:"no-store"});
-   if(!manifestResponse.ok)throw new Error("Manifest InfoUPLOAD se nepodařilo načíst (HTTP "+manifestResponse.status+").");
-   const manifest=await manifestResponse.json();
+   const manifest=await window.ENERKOM_DATA_CORE.manifest({force:true});
    if(!Array.isArray(manifest.files))throw new Error("Manifest InfoUPLOAD neobsahuje seznam souborů.");
    const edcFile=latestUploadFile(manifest.files,"edc_sestava");
    const marfyFile=latestUploadFile(manifest.files,"marfy_sestava");
@@ -1108,10 +1107,7 @@ body.members-analysis-open{overflow:hidden}
   content.replaceChildren(make("p","members-detail-kind","Načítám seznam sestav EDC…"));
   try{
    if(!edcArchiveCache.promise){
-    edcArchiveCache.promise=fetch(base+"DATA_WEB/manifest.json?v="+Date.now(),{cache:"no-store"}).then(response=>{
-     if(!response.ok)throw new Error("Manifest InfoUPLOAD se nepodařilo načíst (HTTP "+response.status+").");
-     return response.json();
-    }).then(manifest=>{
+    edcArchiveCache.promise=window.ENERKOM_DATA_CORE.manifest({force:true}).then(manifest=>{
      if(!Array.isArray(manifest.files))throw new Error("Manifest neobsahuje seznam souborů.");
      const byMonth=new Map();
      manifest.files.filter(file=>file&&file.type==="edc_sestava"&&file.group==="EnerkomJBC_01"&&file.status==="current").forEach(file=>{
