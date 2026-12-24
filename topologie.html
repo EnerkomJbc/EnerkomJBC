@@ -112,7 +112,7 @@
 @media(max-width:760px){.token-expiry{grid-template-columns:1fr}.audit-launch{border-left:0;border-top:1px solid #e1e9e1;padding:12px 0 0}.token-expiry-editor{width:100%}}
 
 
-.live-map-open{margin:16px 0;border:1px solid #8eae90;border-radius:7px;background:#edf5ed;color:#294d2c;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}.live-map-overlay{position:fixed;inset:0;z-index:10000;background:rgba(20,32,23,.62);padding:3vh 2vw;display:flex;align-items:center;justify-content:center}.live-map-overlay[hidden]{display:none}.live-map-window{width:min(1500px,100%);height:94vh;overflow:auto;background:#fff;border-radius:12px;padding:0 20px 20px}.live-map-window-top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;padding:12px 20px;margin:0 -20px;background:#f4f8f4;border-bottom:1px solid #dce6dc;color:#294d2c}.live-map-close{padding:7px 12px;border:1px solid #cbd9cb;border-radius:6px;background:#fff}.live-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0;padding:7px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:8px}.live-map-view{padding:9px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#465b49;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.live-map-view.is-active{background:#fff;border-color:#cbd9cb;color:#294d2c}.live-map-flow-note{padding:9px 11px;margin:0 0 10px;background:#fff9eb;border:1px solid #ead9b5;border-radius:7px;color:#795b22;font-size:13px}@media(max-width:600px){.live-map-overlay{padding:0}.live-map-window{height:100vh;border-radius:0;padding:0 10px}.live-map-window-top{margin:0 -10px}}.live-map{margin-top:22px;padding-top:18px;border-top:1px solid #dfe8df}
+CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0;padding:7px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:8px}.live-map-view{padding:9px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#465b49;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.live-map-view.is-active{background:#fff;border-color:#cbd9cb;color:#294d2c}.live-map-flow-note{padding:9px 11px;margin:0 0 10px;background:#fff9eb;border:1px solid #ead9b5;border-radius:7px;color:#795b22;font-size:13px}@media(max-width:600px){.live-map-overlay{padding:0}.live-map-window{height:100vh;border-radius:0;padding:0 10px}.live-map-window-top{margin:0 -10px}}.live-map{margin-top:22px;padding-top:18px;border-top:1px solid #dfe8df}
 .live-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
 .live-map-head h3{margin:0;color:#294d2c;font-size:19px}
 .live-map-head p{margin:4px 0 0;color:#64748b;font-size:15px;line-height:1.45}
@@ -144,6 +144,19 @@
 .live-map-detail a{color:#315f37}
 .live-map-empty{padding:16px;border:1px dashed #cbd9cb;border-radius:7px;color:#64748b}
 .live-map-foot{margin:12px 0 0;color:#77848a;font-size:13px;line-height:1.5}
+.live-map-network{grid-column:1/-1;min-width:0;overflow:auto;border:1px solid #dfe8df;border-radius:8px;background:#fbfdfb;padding:10px}
+.live-map-network[hidden]{display:none}
+.live-network-svg{display:block;width:100%;min-width:900px;height:auto}
+.live-network-edge{stroke:#9aab9b;stroke-width:1.8;opacity:.72}
+.live-network-node{cursor:pointer}
+.live-network-node circle{stroke-width:2}
+.live-network-node.code circle{fill:#e8eef5;stroke:#9aafc4}
+.live-network-node.group circle{fill:#dceedd;stroke:#86a987}
+.live-network-node text{font-family:Arial,sans-serif;fill:#334b36;font-size:13px}
+.live-network-node .network-count{font-size:11px;fill:#64748b}
+.live-network-node:focus{outline:none}
+.live-network-node:focus circle,.live-network-node:hover circle{stroke:#294d2c;stroke-width:4}
+.live-network-caption{margin:7px 0 0;color:#64748b;font-size:13px;line-height:1.5}
 @media(max-width:850px){.live-map-layout{grid-template-columns:1fr}.live-map-detail{position:static}.live-map-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.live-map-edge{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.live-map-node{font-size:12px;padding:6px}}
 
@@ -213,8 +226,6 @@
   <div class="flow-note"><strong>MARFY – konkrétní datová cesta:</strong> zdrojové přehledy a sestavy jsou v <code>DATA_WEB/2026/data_marfy/</code> a <code>DATA_WEB/2027/data_marfy/</code>. Členská evidence je samostatně vedena v <code>DATA_WEB/CLENOVE/</code> – zejména <code>clenove.json</code>, <code>eany.json</code>, <code>energeticka-mista.json</code> a <code>vazby.json</code>. Nejde o totožné úložiště: importní zdroje MARFY a provozní kartotéka mají odlišné role.</div>
   <div class="flow-note"><strong>SPOT – konkrétní datová cesta:</strong> v aktuálním repozitáři jsou zdrojové měsíční soubory v <code>DATA_WEB/2026/data_spot/</code> a hodinové soubory pro graf v <code>DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv</code>. Grafový modul <code>graph-tabs.js</code> načítá hodinový soubor. Případná samostatná cesta <code>DATA_WEB/SPOT/</code> se zobrazí až tehdy, pokud v repozitáři skutečně existuje.</div>
   <div class="flow-note"><strong>Členové a fakturace:</strong> <code>clenove.html</code> čte členskou evidenci z <code>DATA_WEB/CLENOVE/</code> a nastavení fakturace z <code>DATA_WEB/fakturace-nastaveni.json</code>. Zápis nastavení fakturace zajišťuje serverová služba <code>ENERKOM-Kartoteka.gs</code> přes operaci <code>saveBillingSettings</code>.</div>
-  <button type="button" class="live-map-open" id="liveMapOpen">Otevřít interaktivní mapu architektury ↗</button>
-  <div class="live-map-overlay" id="liveMapOverlay" hidden><div class="live-map-window" role="dialog" aria-modal="true"><div class="live-map-window-top"><b>Interaktivní mapa ENERKOM</b><button type="button" id="liveMapClose" class="live-map-close">✕ Zavřít</button></div>
   <section class="live-map" aria-labelledby="liveMapTitle">
    <div class="live-map-head">
     <div><h3 id="liveMapTitle">Dynamická mapa repozitáře a datových vazeb</h3><p>Inventář souborů a textové reference v aktuálním zdrojovém kódu načítané přímo z veřejného GitHub repozitáře.</p></div>
@@ -222,15 +233,15 @@
    </div>
    <div class="live-map-status" id="liveMapStatus" role="status">Načítám aktuální strukturu repozitáře…</div>
    <div class="live-map-legend"><span><i class="live-dot live-dot-file"></i> Soubor nalezený v repozitáři</span><span><i class="live-dot live-dot-code"></i> Zdrojový kód</span><span><i class="live-dot live-dot-link"></i> Textová reference nalezená v kódu</span></div>
-   <div class="live-map-viewbar"><button type="button" class="live-map-view is-active" data-view="all">Celá architektura</button><button type="button" class="live-map-view" data-view="flow">Tok dat</button><button type="button" class="live-map-view" data-view="files">Soubory JSON/CSV</button><button type="button" class="live-map-view" data-view="code">Stránky a skripty</button></div>
+   <div class="live-map-viewbar"><button type="button" class="live-map-view is-active" data-view="all">Celá architektura</button><button type="button" class="live-map-view" data-view="flow">Tok dat</button><button type="button" class="live-map-view" data-view="files">Soubory JSON/CSV</button><button type="button" class="live-map-view" data-view="code">Stránky a skripty</button><button type="button" class="live-map-view" data-view="network">Interaktivní síťový diagram</button></div>
    <div class="live-map-summary" id="liveMapSummary"></div>
    <div class="live-map-layout">
     <div class="live-map-results" id="liveMapResults"><div class="live-map-empty">Probíhá načítání inventáře a zdrojového kódu.</div></div>
+    <div class="live-map-network" id="liveMapNetwork" hidden aria-label="Interaktivní síťový diagram"></div>
     <aside class="live-map-detail" id="liveMapDetail"><strong>Detail uzlu</strong><p>Vyber soubor nebo datovou skupinu v mapě.</p></aside>
    </div>
    <p class="live-map-foot">Metodika: inventář souborů je získán z GitHub Git Trees API. Vazby vznikají hledáním skutečných cest a názvů datových souborů v aktuálních HTML, JavaScript a Apps Script souborech. Nález textové reference dokládá odkaz v kódu, nikoli automaticky úspěšné provedení za běhu. Dynamická mapa proto rozlišuje nalezenou referenci od neprokázané či nepřímé vazby. Obnov tlačítkem načte aktuální stav větve <code>main</code>.</p>
   </section>
-  </div></div>
  </section>
  <section class="topology-panel" id="topology-er" role="tabpanel" hidden>
   <h2>ER model kartotéky</h2>
@@ -352,6 +363,23 @@
    (n.refs&&n.refs.length?'<p><b>Nalezené reference v kódu:</b></p><ul>'+n.refs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>V prohledaných souborech nebyla nalezena přímá textová reference. To samo o sobě neznamená, že vazba neexistuje – může být sestavena dynamicky.</p>')+
    (n.url?'<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">Otevřít soubor na GitHubu ↗</a></p>':'');
  }
+ function renderNetwork(sourceResults,groupLabels,edges,grouped){
+  const host=$('liveMapNetwork');if(!host)return;
+  const left=sourceResults.map(s=>({id:'code:'+s.path,label:s.path,refs:edges.filter(e=>e.source===s.path).length}));
+  const right=groupLabels.map(g=>({id:'group:'+g,label:g,refs:edges.filter(e=>e.target===g).length,count:(grouped.get(g)||[]).length}));
+  const height=Math.max(520,Math.max(left.length,right.length)*76+80),width=1500,leftX=210,rightX=1080,top=55;
+  const yL=new Map(left.map((n,i)=>[n.id,top+i*(height-110)/Math.max(1,left.length)]));
+  const yR=new Map(right.map((n,i)=>[n.id,top+i*(height-110)/Math.max(1,right.length)]));
+  let svg='<svg class="live-network-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Síť vazeb mezi zdrojovými soubory a datovými skupinami">';
+  svg+='<text x="'+leftX+'" y="25" text-anchor="middle" fill="#40566a" font-size="15" font-weight="700">STRÁNKY A SKRIPTY</text><text x="'+rightX+'" y="25" text-anchor="middle" fill="#294d2c" font-size="15" font-weight="700">DATOVÉ SKUPINY</text>';
+  edges.forEach(e=>{const a=yL.get('code:'+e.source),b=yR.get('group:'+e.target);if(a!==undefined&&b!==undefined)svg+='<path class="live-network-edge" d="M '+(leftX+12)+' '+a+' C 500 '+a+', 800 '+b+', '+(rightX-12)+' '+b+'"/>';});
+  left.forEach(n=>{const y=yL.get(n.id),r=16+Math.min(n.refs,6)*1.5;svg+='<g class="live-network-node code" data-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(n.label)+'"><circle cx="'+leftX+'" cy="'+y+'" r="'+r+'"/><text x="'+(leftX+30)+'" y="'+(y+4)+'">'+esc(n.label)+'</text><text class="network-count" x="'+(leftX+30)+'" y="'+(y+20)+'">'+n.refs+' nalezených referencí</text></g>';});
+  right.forEach(n=>{const y=yR.get(n.id),r=17+Math.min(Math.log2(n.count+1)*2,12);svg+='<g class="live-network-node group" data-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(n.label)+'"><circle cx="'+rightX+'" cy="'+y+'" r="'+r+'"/><text x="'+(rightX+30)+'" y="'+(y+4)+'">'+esc(n.label)+'</text><text class="network-count" x="'+(rightX+30)+'" y="'+(y+20)+'">'+n.count+' souborů · '+n.refs+' referencí</text></g>';});
+  svg+='</svg><p class="live-network-caption">Velikost uzlu vlevo vyjadřuje počet nalezených textových referencí, vpravo počet souborů ve skupině. Spojnice znamená pouze nalezenou textovou referenci; nepotvrzuje běhové čtení ani zápis. Kliknutím na uzel zobrazíš podrobnosti a zdrojové vazby.</p>';
+  host.innerHTML=svg;
+  host.onclick=e=>{const n=e.target.closest('[data-node]');if(n)showDetail(n.getAttribute('data-node'));};
+  host.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-node]')){e.preventDefault();showDetail(e.target.closest('[data-node]').getAttribute('data-node'));}};
+ }
  async function load(){
   refresh.disabled=true;refresh.textContent='Načítám…';status.classList.remove('is-error');status.textContent='Načítám aktuální strom repozitáře a prohledávám zdrojové soubory…';results.innerHTML='<div class="live-map-empty">Načítání…</div>';summary.innerHTML='';nodeData=new Map();
   try{
@@ -396,6 +424,7 @@
     out+='</section>';
    });
    results.innerHTML=out||'<div class="live-map-empty">Ve stromu nebyly nalezeny známé datové skupiny.</div>';
+   renderNetwork(sourceResults,groupLabels,edges,grouped);
    summary.innerHTML='<span class="live-map-count"><b>'+blobs.length+'</b> souborů v repozitáři</span><span class="live-map-count"><b>'+grouped.size+'</b> datových skupin</span><span class="live-map-count"><b>'+sourceResults.filter(s=>s.ok).length+'</b> prohledaných zdrojových souborů</span><span class="live-map-count"><b>'+edges.length+'</b> nalezených vazeb</span><span class="live-map-count">Větev <b>main</b> · '+esc(tree.sha?tree.sha.slice(0,7):'aktuální')+'</span>';
    status.textContent='Aktualizováno z GitHubu. Zobrazen je aktuální inventář a reference nalezené ve zdrojovém kódu. Klikni na uzel pro detail.';
    detail.innerHTML='<strong>Detail uzlu</strong><p>Vyber soubor nebo datovou skupinu v mapě. Odkaz na GitHub otevře příslušný zdroj.</p>';
@@ -404,15 +433,8 @@
  }
  results.addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b)showDetail(b.getAttribute('data-node'));});
  refresh.addEventListener('click',load);
- const overlay=document.getElementById('liveMapOverlay');
- const openBtn=document.getElementById('liveMapOpen');
- const closeBtn=document.getElementById('liveMapClose');
- function closeMap(){overlay.hidden=true;document.body.style.overflow='';openBtn.focus();}
- openBtn.addEventListener('click',()=>{overlay.hidden=false;document.body.style.overflow='hidden';closeBtn.focus();});
- closeBtn.addEventListener('click',closeMap);
- overlay.addEventListener('click',e=>{if(e.target===overlay)closeMap();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeMap();});
- document.querySelectorAll('.live-map-view').forEach(b=>b.addEventListener('click',()=>{
+ function setView(mode){
+  document.querySelectorAll('.live-map-view').forEach(x=>x.classList.toggle('is-active',x.dataset.view===mode));
   document.querySelectorAll('.live-map-view').forEach(x=>x.classList.toggle('is-active',x===b));
   const mode=b.dataset.view;
   document.querySelectorAll('.live-map-group').forEach(g=>{
@@ -421,10 +443,14 @@
    const data=heading.includes('data_web')||heading.includes('vstupy')||heading.includes('fakturace')||heading.includes('alokací')||heading.includes('manifest');
    g.hidden=(mode==='code'&&!code)||(mode==='files'&&!data);
   });
+  const network=$('liveMapNetwork');
+  results.hidden=mode==='network';
+  network.hidden=mode!=='network';
   let note=document.getElementById('liveMapFlowNote');
   if(mode==='flow'&&!note){note=document.createElement('div');note.id='liveMapFlowNote';note.className='live-map-flow-note';note.textContent='Tok je odvozen z textových referencí v prohledaném kódu. Reference sama o sobě nedokazuje skutečné čtení ani zápis dat.';results.prepend(note);}
   if(mode!=='flow'&&note)note.remove();
- }));
+ }
+ document.querySelectorAll('.live-map-view').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
  load();
 })();
 </script>
