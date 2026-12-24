@@ -37,6 +37,7 @@
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2}),fmtK=n=>Number(n||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' Kč';
 const urls={prices:'DATA_WEB/EKONOMIKA/cenove-skupiny.json',eans:'DATA_WEB/CLENOVE/eany.json',members:'DATA_WEB/CLENOVE/clenove.json'};
 let model={sources:[],consumers:[],period:'2026-11'};
+function roundMoney(value){const scaled=Number(value||0)*100,lower=Math.floor(scaled),fraction=scaled-lower;const cents=Math.abs(fraction-0.5)<1e-7?(lower%2===0?lower:lower+1):Math.round(scaled);return cents/100;}
 function stateKey(){return 'enerkom-billing-v87-'+model.period}
 function stateFor(kind,id){try{return JSON.parse(localStorage.getItem(stateKey())||'{}')[kind]?.[id]||'review'}catch(e){return'review'}}
 function setState(kind,id,state){let s={};try{s=JSON.parse(localStorage.getItem(stateKey())||'{}')}catch(e){}s[kind]=s[kind]||{};s[kind][id]=state;localStorage.setItem(stateKey(),JSON.stringify(s));renderRows()}
@@ -53,7 +54,7 @@ const sourceAgg=new Map(),consumerAgg=new Map();let totalKwh=0,realSource=0,real
 for(const pair of p.pairs){const key=pair.eanD+'-'+pair.eanO,kwh=pairKwh.get(key)||0;if(!kwh)continue;totalKwh+=kwh;
 const src=eanMap.get(pair.eanD),con=eanMap.get(pair.eanO);if(!src||!con)continue;
 const srcMember=memMap.get(src.memberId),conMember=memMap.get(con.memberId);const sKey=src.memberId||pair.eanD,cKey=con.memberId||pair.eanO;
-const sReal=kwh*pair.sourceRate,cReal=kwh*pair.consumerRate,sMarfy=Math.round((sReal+1e-8)*100)/100,cMarfy=Math.round((cReal+1e-8)*100)/100;
+const sReal=kwh*pair.sourceRate,cReal=kwh*pair.consumerRate,sMarfy=roundMoney(sReal),cMarfy=roundMoney(cReal);
 realSource+=sReal;realConsumer+=cReal;marfySource+=sMarfy;marfyConsumer+=cMarfy;
 function add(map,id,obj,amount,rounded){if(!map.has(id))map.set(id,{id,name:obj?.name||id,detail:'',ean:[],kwh:0,real:0,rounded:0});const x=map.get(id);x.ean.push(obj?.ean||'');x.kwh+=kwh;x.real+=amount;x.rounded+=rounded}
 add(sourceAgg,sKey,{name:srcMember?.name||src.sourceData?.['Člen-majitel']||src.ean,ean:pair.eanD},sReal,sMarfy);
