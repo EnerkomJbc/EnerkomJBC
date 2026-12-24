@@ -455,12 +455,12 @@
         .upload-info-compare-row .upload-month-chip:not(.complete){border-color:#e1e5e1;background:#f1f3f5;color:#7b8580}
         .upload-info-compare-mark{font-size:15px;font-weight:900;line-height:1}
 </style>
-<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=86-system-monitor-1"><link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
+<link rel="stylesheet" href="https://enerkomjbc.github.io/EnerkomJBC/shared-layout.css?v=87-fakturace-system-monitor-1"><link rel="stylesheet" href="graph-tabs.css?v=82-css-unify-2">
 </head>
 <body>
 
 
-<script src="shared-layout.js?v=86-system-monitor-1"></script>
+<script src="shared-layout.js?v=87-fakturace-system-monitor-1"></script>
 <script src="member-access.js?v=83-menu-hover-1"></script>
 <div class="container">
     <!-- Návrh 1 + Návrh 4: Firemní hlavička s logem vlevo a tlačítkem nahrání vpravo -->
@@ -699,6 +699,7 @@ window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
             <li><strong>Povinná kontrola před nasazením:</strong> načti aktuální celý dotčený celek a všechny související definice, uprav originál, zkontroluj duplicity a konflikty a porovnej změny. Ověř, že diff obsahuje pouze výslovně požadovanou změnu a že se nezměnilo nic dalšího. Bez této kontroly nenasazuj.</li>
           </ol>
         </section>
+        <section class="edit-guidance-section" id="billingGuidance"><h3>Fakturace – V87</h3><p><strong>Aktuální stav:</strong> Nová stránka <code>fakturace.html</code> je dostupná z nabídky Členové. V87 zakládá návazné JSON období <code>DATA_WEB/FAKTURACE/2026-10.json</code> a <code>2026-11.json</code>. Říjen 2026 je uzavřený počáteční stav; listopad slouží ke kontrole výpočtu proti MARFY a k ověření individuálního i hromadného odložení. Generování PDF faktur je mimo rozsah této etapy.</p><p><strong>Výpočty:</strong> skutečný sklad uchovává nezaokrouhlené částky; kontrolní řada napodobuje zaokrouhlení MARFY. EDC dodává skutečné kWh po relacích EANd→EANo, sazby pocházejí z archivovaných cenových skupin. Fakturační partner se přebírá z připravené struktury členů, nikoli odvozením pouze z vlastníka EAN.</p><p><strong>Číslování:</strong> odběratelé mají jednu společnou roční řadu; po <code>O-260035</code> následuje <code>O-260036</code>, od roku 2027 <code>O-270001</code>. Dodavatelé mají samostatnou řadu pro každého a v lednu začínají <code>faktura_202700001-xxx</code>. Číslo se posouvá až při skutečném vystavení, ne při odložení.</p></section>
         <section class="edit-guidance-section" id="membersRegistryGuidance">
           <h3>Členové – kartotéka</h3>
           <p><strong>Aktuální stav V86:</strong> Kartotéka je samostatná stránka <code>clenove.html</code> se stromem členů a detailními kartami. Aktuální datové soubory obsahují 37 evidovaných členů, 36 odběrných EANo, 10 výrobních EANd, 38 energetických míst a 136 evidovaných vazeb. Tyto počty vycházejí z JSON souborů v <code>DATA_WEB/CLENOVE/</code> a mohou se změnit dalším importem. V archivu zvýhodnění lze v aktuálním období relace přidávat, upravovat a mazat; historická období jsou pouze pro čtení a změny vyžadují roli ADMIN nebo ADMIN-kartotéka. Neveřejné dokumentové úložiště zatím není aktivní.</p>
@@ -709,7 +710,7 @@ window.ENERKOM_GET_ALLOCATION_LAST_RUN = (() => {
         </section>
         <h4>Aktuální pravidla pro další úpravy</h4>
         <p><strong>Jeden aktuální soubor pravidel:</strong> tato část popisuje platný stav a platný způsob práce, nikoli kroniku starých pokynů. Novější výslovně dohodnuté pravidlo nahrazuje starší; překonané znění se upraví nebo odstraní. Neudržuj vedle sebe protichůdné pokyny ani duplicitní historii. Úplná chronologie verzí a buildů patří pouze do společné Historie verzí v zápatí. Pracovní záznam v zápatí obsahuje pouze aktuální stav, dohody a otevřené úkoly.</p>
-        <p><strong>Aktuální technický základ:</strong> celý web je ve verzi <strong>V86</strong>; algoritmus ALOKACE je samostatně označen <strong>OPT-2.06</strong>. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, jediná pracovní větev je <strong>main</strong>. Hlavní verze se mění pouze po výslovném společném potvrzení. Pokud není jasné, zda jde o pokračování stejné verze, nebo novou verzi, před úpravou se zeptej.</p>
+        <p><strong>Aktuální technický základ:</strong> celý web je ve verzi <strong>V87</strong>; algoritmus ALOKACE je samostatně označen <strong>OPT-2.06</strong>. Repozitář je <strong>EnerkomJbc/EnerkomJBC</strong>, jediná pracovní větev je <strong>main</strong>. Hlavní verze se mění pouze po výslovném společném potvrzení. Pokud není jasné, zda jde o pokračování stejné verze, nebo novou verzi, před úpravou se zeptej.</p>
         <p><strong>Systémový monitor V86:</strong> zapíná se na stránce <code>topologie.html</code> a po zapnutí zůstává plovoucí i při přechodu mezi hlavními stránkami. Lze jej přesouvat do volného okraje a minimalizovat. Zobrazuje dostupnou JavaScriptovou haldu a její zbývající limit, velikosti načtených zdrojů (včetně rozlišení JS, CSS a CSV/JSON), počet DOM prvků, webové úložiště a dlouhé úlohy. Celková RAM počítače ani úplná paměť všech procesů prohlížeče nejsou z webové stránky dostupné. Počty datových záznamů a časy konkrétních výpočtů vyžadují napojení příslušných modulů.</p>
         <ol>
           <li><strong>Nejprve aktuální GitHub:</strong> před každou prací načti nejnovější dotčené soubory z větve <code>main</code>. Starší souhrny, lokální kopie a dřívější dohody nepovažuj za aktuální, pokud je novější rozhodnutí nebo stav repozitáře nahradily. Na začátku navazující práce ověř také pracovní záznam v zápatí proti skutečným souborům.</li>
