@@ -31,5 +31,6282 @@
       }
     ]
   },
-  "periods": []
+  "periods": [
+    {
+      "period": "2026-02",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-03",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-04",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-05",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-06",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402025958",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-07",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-08",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407782252",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408872754",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401901765",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-09",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407782252",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408872754",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401901765",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408314322",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400701191712",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400304423630",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402360967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-10",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407782252",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408872754",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401901765",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408314322",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400701191712",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400304423630",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402360967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472950",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-11",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407782252",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408872754",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400400730571",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401901765",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408314322",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400701191712",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400304423630",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402360967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472950",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    },
+    {
+      "period": "2026-12",
+      "status": "open",
+      "pairs": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400407782252",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400408872754",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400408872747",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400035621",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400400730571",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400401901765",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409088024",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408314322",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409109149",
+          "eanO": "859182400701191712",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400035621",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401748117",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401749442",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409166289",
+          "eanO": "859182400408434037",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400304423630",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402360967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472950",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409410382",
+          "eanO": "859182400402472967",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400304423630",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400400204102",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401618885",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401619509",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401762090",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400401901765",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402360967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400402472967",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400407782252",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408314322",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400408872754",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400610978060",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409417916",
+          "eanO": "859182400701191712",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400204102",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401313001",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401418218",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401581226",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401748117",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401749442",
+          "sourceRate": 0,
+          "consumerRate": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401761437",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403067063",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407495473",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "sourceRate": 0.8,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407995423",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408075667",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408295843",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400408434037",
+          "sourceRate": 0.9,
+          "consumerRate": 1.8
+        }
+      ]
+    }
+  ]
 }
