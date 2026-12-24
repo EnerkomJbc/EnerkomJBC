@@ -177,7 +177,7 @@ function saveBillingSettings_(memberId, settings) {
     }
     Object.assign(record, { grouping: grouping, periodicity: periodicity, limit: limit });
     data.updatedAt = new Date().toISOString();
-    githubPut_(CFG.billingPath, JSON.stringify(data, null, 2) + '\\n',
+    githubPut_(CFG.billingPath, JSON.stringify(data, null, 2) + '\n',
       file.sha, 'Fakturace: nastavení člena ' + memberId);
     return { memberId: memberId, settings: { grouping: grouping, periodicity: periodicity, limit: limit }, updatedAt: data.updatedAt };
   });
