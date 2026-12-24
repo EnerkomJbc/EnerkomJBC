@@ -1262,6 +1262,7 @@ body.members-analysis-open{overflow:hidden}
     field(fields,"Platnost od",ean.validFrom);
     if(isProduction)field(fields,"Platnost do",ean.validTo);
     field(fields,"Adresa",site?.address||ean.sourceData?.Adresa||"");
+    field(fields,"Skupina sdílení","0000036406\nEnerkomJBC_01");
     content.append(fields);
    }else if(active.id==="owner"){
     if(owner){
@@ -1352,6 +1353,8 @@ body.members-analysis-open{overflow:hidden}
  }
  function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab){
   currentMemberId=memberId;
+  const edcSummary=document.getElementById("membersEdcSummary");
+  if(edcSummary)edcSummary.hidden=true;
   const member=byId(data.members,memberId);
   if(!member){detail.replaceChildren(make("div","members-error","Člen nebyl nalezen v načtené evidenci (ID: "+String(memberId||"—")+")."));return;}
   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
