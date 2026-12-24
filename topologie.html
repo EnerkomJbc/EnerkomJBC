@@ -161,24 +161,17 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 @media(max-width:560px){.live-map-edge{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.live-map-node{font-size:12px;padding:6px}}
 
 
-/* Přehledný pavouk – samostatné okno */
-.spider-launch{border:1px solid #789d7b;border-radius:6px;background:#e8f2e8;color:#294d2c;padding:8px 15px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
-.spider-overlay{position:fixed;inset:0;z-index:10000;background:rgba(20,32,22,.58);display:none;align-items:center;justify-content:center;padding:24px}
-.spider-overlay.is-open{display:flex}
-.spider-window{width:min(1100px,96vw);max-height:90vh;overflow:auto;background:#fff;border:1px solid #cbd9cb;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.24);padding:20px}
-.spider-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.spider-window-head h2{margin:0;color:#294d2c;font-size:22px}
+/* Interaktivní pavouk datových propojení */
+.spider-overlay{position:fixed;inset:0;z-index:10000;background:rgba(20,32,22,.58);display:none;align-items:center;justify-content:center;padding:18px}.spider-overlay.is-open{display:flex}
+.spider-window{width:min(1280px,98vw);height:min(900px,94vh);overflow:auto;background:#fff;border:1px solid #cbd9cb;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.24);padding:20px}
+.spider-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.spider-window-head h2{margin:0;color:#294d2c;font-size:22px}
 .spider-close{border:1px solid #cbd9cb;border-radius:6px;background:#f7faf7;color:#405647;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
-.spider-sub{margin:0 0 16px;color:#64748b;font-size:14px}
-.spider-map{display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:auto auto;gap:14px;align-items:center;max-width:900px;margin:12px auto 18px}
-.spider-node{min-height:74px;border:1px solid #b8cbb8;border-radius:10px;background:#f3f8f3;color:#294d2c;padding:12px;text-align:center;font:inherit;cursor:pointer}
-.spider-node strong{display:block;font-size:16px}.spider-node small{display:block;margin-top:4px;color:#64748b;font-size:12px}
-.spider-node.core{background:#dceedd;border:2px solid #719b74;min-height:104px;display:grid;place-content:center}
-.spider-node.external{background:#f3f6f9;border-color:#bdc9d4;color:#40566a}
-.spider-node.selected{outline:3px solid #9ab99c;outline-offset:2px}
-.spider-detail{max-width:900px;margin:0 auto;padding:13px 15px;border:1px solid #dce6dc;border-radius:8px;background:#f8fbf8;color:#526357;line-height:1.55;min-height:52px}
-.spider-method{max-width:900px;margin:12px auto 0;color:#7b8790;font-size:12px;line-height:1.45}
-@media(max-width:650px){.spider-overlay{padding:8px}.spider-window{padding:13px}.spider-map{grid-template-columns:1fr 1fr;gap:9px}.spider-node.core{grid-column:1/-1;grid-row:1}}
+.spider-sub{margin:0 0 14px;color:#64748b;font-size:14px;line-height:1.5}.spider-legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px;color:#64748b;font-size:13px}.spider-legend span{display:flex;align-items:center;gap:6px}.spider-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#dceedd;border:1px solid #86a987}.spider-legend i.external{background:#edf1f5;border-color:#aab8c5}.spider-legend i.page{background:#fff5df;border:1px dashed #c49a46}
+.spider-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:14px;align-items:start}.spider-canvas{min-height:440px;padding:14px;border:1px solid #dfe8df;border-radius:9px;background:#fbfdfb}.spider-roots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.spider-node{width:100%;min-height:70px;border:1px solid #b8cbb8;border-radius:8px;background:#f3f8f3;color:#294d2c;padding:10px;text-align:left;font:inherit;cursor:pointer}.spider-node strong{display:block;font-size:15px}.spider-node small{display:block;margin-top:4px;color:#64748b;font-size:12px;line-height:1.35}.spider-node.external{background:#f3f6f9;border-color:#bdc9d4;color:#40566a}.spider-node.primary{background:#e8f2e8;border-color:#86a987}.spider-node.page{background:#fff9eb;border-color:#d8bd7c;color:#795b22}.spider-node.selected{outline:3px solid #9ab99c;outline-offset:1px}
+.spider-branches{display:grid;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid #dfe8df}.spider-branch-title{margin:0 0 2px;color:#526357;font-size:13px;font-weight:750}.spider-branch{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:7px;align-items:center}.spider-branch-arrow{border:0;background:transparent;color:#719274;font-weight:800;font-size:20px;cursor:pointer}.spider-branch .spider-node{min-height:58px}
+.spider-detail{position:sticky;top:8px;padding:14px;border:1px solid #d7e3d7;border-radius:8px;background:#f8fbf8;color:#526357;font-size:14px;line-height:1.55;min-height:190px;overflow-wrap:anywhere}.spider-detail h3{margin:0 0 7px;color:#294d2c;font-size:17px}.spider-detail p{margin:7px 0}.spider-detail ul{margin:7px 0;padding-left:20px}.spider-detail li{margin:4px 0}.spider-detail .spider-kind{display:inline-block;margin-bottom:7px;padding:3px 7px;border-radius:4px;background:#e8f0e8;color:#456c49;font-size:12px;font-weight:700}.spider-hint{margin:12px 0 0;color:#7b8790;font-size:12px;line-height:1.5}
+@media(max-width:850px){.spider-layout{grid-template-columns:1fr}.spider-detail{position:static}.spider-roots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.spider-overlay{padding:5px}.spider-window{width:100%;height:100%;border-radius:7px;padding:12px}.spider-roots{grid-template-columns:1fr}.spider-branch{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}.spider-node{padding:8px}.spider-canvas{padding:9px}}
 </style>
 </head>
 <body>
@@ -337,22 +330,12 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <p class="topology-footnote">Tento přehled je nyní dokumentační. Není automaticky synchronizován s Google účtem; po změně nasazení nebo endpointu se musí evidence aktualizovat.</p>
  </section>
 
-<div class="spider-overlay" id="spiderOverlay" aria-hidden="true">
- <section class="spider-window" role="dialog" aria-modal="true" aria-labelledby="spiderTitle">
-  <div class="spider-window-head"><h2 id="spiderTitle">Pavouk propojení ENERKOM</h2><button type="button" class="spider-close" id="spiderClose">Zavřít ✕</button></div>
-  <p class="spider-sub">Základní přehled hlavních částí. Vyber uzel a zobrazí se jeho role v architektuře.</p>
-  <div class="spider-map" id="spiderMap">
-   <button class="spider-node external" data-spider="edc"><strong>EDC</strong><small>výroba · sdílení · sestavy</small></button>
-   <button class="spider-node external" data-spider="marfy"><strong>MARFY</strong><small>přehledy a sestavy</small></button>
-   <button class="spider-node external" data-spider="spot"><strong>SPOT</strong><small>spotové ceny</small></button>
-   <button class="spider-node core" data-spider="sds"><strong>SDS · DATA_WEB</strong><small>společná datová vrstva</small></button>
-   <button class="spider-node" data-spider="pages"><strong>Stránky ENERKOM</strong><small>alokace · členové · ekonomika · grafy</small></button>
-   <button class="spider-node" data-spider="scripts"><strong>Apps Script služby</strong><small>import · aktualizace · zápisy</small></button>
-  </div>
-  <div class="spider-detail" id="spiderDetail" aria-live="polite">Klikni na hlavní část architektury. Zobrazí se stručný popis její role a návazností.</div>
-  <p class="spider-method">Zobrazení je záměrně na úrovni hlavních komponent, nikoli jednotlivých souborů. Spojení vyjadřují koncepční návaznosti podle dokumentované architektury; nejde o živé měření provozu ani o potvrzení každého jednotlivého volání.</p>
- </section>
-</div>
+<div class="spider-overlay" id="spiderOverlay" aria-hidden="true"><section class="spider-window" role="dialog" aria-modal="true" aria-labelledby="spiderTitle">
+<div class="spider-window-head"><h2 id="spiderTitle">Pavouk datových propojení ENERKOM</h2><button type="button" class="spider-close" id="spiderClose">Zavřít ✕</button></div>
+<p class="spider-sub">Základ odpovídá toku v části Datové propojení. Vyber systém nebo datovou vrstvu; zobrazí se přímo navázané části a konkrétní směr předávání dat. Kliknutím na další uzel pokračuješ hlouběji.</p>
+<div class="spider-legend"><span><i class="external"></i> Externí zdroj</span><span><i></i> Datová vrstva / služba</span><span><i class="page"></i> Stránka / výstup</span></div>
+<div class="spider-layout"><div class="spider-canvas"><div class="spider-roots" id="spiderRoots"></div><div class="spider-branches" id="spiderBranches"><p class="spider-branch-title">Klikni na hlavní uzel – zobrazí se jeho datové propoje.</p></div><p class="spider-hint">Spojnice jsou klikací. Zobrazují popis konkrétní vazby; kliknutím na koncový uzel se pavouk rozvine v daném směru.</p></div>
+<aside class="spider-detail" id="spiderDetail" aria-live="polite"><h3>Datové propojení</h3><p>Vyber EDC, MARFY, SPOT, DATA_WEB, společné skripty nebo stránku ENERKOM.</p></aside></div></section></div>
 </main>
 
 <script>
@@ -507,15 +490,43 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 
 <script>
 (()=>{
- const overlay=document.getElementById('spiderOverlay'),open=document.getElementById('spiderOpen'),close=document.getElementById('spiderClose'),detail=document.getElementById('spiderDetail');
- if(!overlay||!open||!close||!detail)return;
- const descriptions={edc:'EDC je externí zdroj oficiálních dat o výrobě, sdílení a sestavách. Data vstupují do datové vrstvy ENERKOMU a slouží dalším zpracováním.',marfy:'MARFY dodává přehledy a sestavy skupiny. Je jedním ze zdrojů vstupních dat, která se ukládají a dále zpracovávají v DATA_WEB.',spot:'SPOT poskytuje spotové ceny. Archiv cen je uložen v DATA_WEB/SPOT a využívají jej příslušné grafy a přehledy.',sds:'SDS / DATA_WEB je společná datová vrstva ENERKOMU. Uchovává připravená zdrojová a agregovaná data, aby je jednotlivé stránky nemusely znovu samostatně zpracovávat.',pages:'Webové stránky ENERKOMU čtou připravená data z DATA_WEB a zobrazují je v agendách, například alokace, členové, ekonomika a grafy.',scripts:'Apps Script služby zajišťují vybrané serverové operace, například import, aktualizaci archivů a řízené zápisy do společných dat.'};
- const show=()=>{overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');close.focus()};
- const hide=()=>{overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');open.focus()};
- open.addEventListener('click',show);close.addEventListener('click',hide);
- overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))hide()});
- document.getElementById('spiderMap').addEventListener('click',e=>{const node=e.target.closest('[data-spider]');if(!node)return;document.querySelectorAll('.spider-node').forEach(n=>n.classList.toggle('selected',n===node));detail.textContent=descriptions[node.dataset.spider]||'';});
+const overlay=document.getElementById('spiderOverlay'),open=document.getElementById('spiderOpen'),close=document.getElementById('spiderClose'),roots=document.getElementById('spiderRoots'),branches=document.getElementById('spiderBranches'),detail=document.getElementById('spiderDetail');if(!overlay||!open||!close||!roots||!branches||!detail)return;
+const N={
+edc:['EDC','Externí zdroj','external','Výroba · sdílení · sestavy EAN','Oficiální exporty výroby, sdílení a sestav vstupují do ENERKOMU jako zdrojové soubory.',['Vstupní CSV','DATA_WEB/2026/data_edc/ a DATA_WEB/2027/data_edc/']],
+marfy:['MARFY','Externí zdroj','external','Přehledy a sestavy skupiny','Importní přehledy a sestavy MARFY jsou oddělené od provozní členské kartotéky.',['DATA_WEB/2026/data_marfy/ a DATA_WEB/2027/data_marfy/','Podklady pro kontrolu členů, EAN a sdílení']],
+spot:['SPOT','Externí zdroj','external','Spotové ceny','Měsíční zdrojové ceny se připravují do hodinových souborů pro grafy.',['DATA_WEB/2026/data_spot/','DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv']],
+data:['DATA_WEB','Společná datová vrstva','primary','Zdrojová data · katalog · kartotéka · hodinové výstupy','Společná datová vrstva obsahuje zdrojové importy, katalog souborů, strukturovanou evidenci členů a připravené hodinové výstupy.',['manifest.json – katalog CSV souborů','CLENOVE/ – členové, EAN, energetická místa a vazby','HOURLY/ – hodinová výroba, sdílení a SPOT','Plná SDS je cílový princip, zatím není plně implementována']],
+scripts:['Společné skripty / Apps Script','Zpracování a zápisy','primary','Importy · aktualizace · serverové operace','Skripty zajišťují importy, aktualizace archivů, načítání modulů a řízené zápisy do společných dat.',['ENERKOM-Kartoteka.gs → saveBillingSettings','Společné JS: načítání dat, hlavička, kartotéka a grafy']],
+index:['index.html','Stránka ENERKOM','page','Hlavní přehled · mapa · grafy','Hlavní stránka využívá připravená provozní data pro přehledy, mapu a grafy.',['DATA_WEB/HOURLY/ – hodinová výroba a sdílení']],
+allocation:['alokace.html','Stránka ENERKOM','page','Výpočty a pracovní rozhraní alokací','Alokace pracují s výrobou, sdílením, spotřebou a vazbami EAN.',['Hodinové soubory EDC výroby a sdílení','Vstupní sestavy MARFY','Evidence EAN z DATA_WEB/CLENOVE/']],
+members:['clenove.html','Stránka ENERKOM','page','Kartotéka · členové · EAN · fakturace','Kartotéka čte strukturovanou evidenci členů a energetických míst; nastavení fakturace ukládá serverová služba.',['DATA_WEB/CLENOVE/clenove.json, eany.json, energeticka-mista.json, vazby.json','DATA_WEB/fakturace-nastaveni.json','ENERKOM-Kartoteka.gs → saveBillingSettings']],
+economy:['ekonomika-sdileni.html','Stránka ENERKOM','page','Ekonomika sdílení','Ekonomika využívá hodinová EDC CSV; část měsíčních relací se podle dokumentace stále zpracovává v prohlížeči.',['DATA_WEB/HOURLY/ – hodinová EDC CSV','Plná SDS zatím není dokončena']]
+};
+const E=[
+['edc','data','EDC exporty → vstupní data EDC','Exporty výroby, sdílení a sestavy EAN se ukládají do složek data_edc pro příslušné období.'],
+['data','allocation','Hodinová výroba a sdílení → Alokace','Alokace používají edc_vyroba a edc_sdileni pro práci s výrobou, sdílením a spotřebou.'],
+['data','index','Provozní data → Hlavní přehled','Index využívá připravené provozní soubory a zobrazuje přehledy, mapu a grafy.'],
+['data','economy','Hodinová EDC data → Ekonomika','Ekonomika načítá hodinová EDC CSV; část měsíčních relací se stále zpracovává v prohlížeči.'],
+['marfy','data','MARFY přehledy a sestavy → vstupy MARFY','Zdrojové sestavy se ukládají do oddělených složek data_marfy; nejsou totožné s členskou kartotékou.'],
+['marfy','allocation','MARFY sestavy → kontrola alokací','Vstupní sestavy MARFY jsou podkladem pro kontrolu sdílení a vazeb v alokační agendě.'],
+['marfy','members','MARFY údaje ↔ členská evidence','Údaje MARFY slouží ke kontrole členských a EAN vazeb; provozní evidence je samostatně v DATA_WEB/CLENOVE/.'],
+['spot','data','SPOT měsíční ceny → hodinový archiv','Měsíční ceny jsou v data_spot; hodinové soubory pro grafy jsou v DATA_WEB/HOURLY/{rok}/.'],
+['spot','index','Hodinové SPOT ceny → grafy','Grafový modul graph-tabs.js načítá hodinový soubor spot_YYYY-MM.csv.'],
+['data','members','CLENOVE JSON → Kartotéka','clenove.html čte evidenci členů, EAN, energetických míst a vazeb z DATA_WEB/CLENOVE/.'],
+['scripts','data','Apps Script → řízené zápisy a aktualizace','Serverové služby provádějí vybrané importy, aktualizace archivů a řízené zápisy do společné datové vrstvy.'],
+['scripts','members','ENERKOM-Kartoteka.gs → nastavení fakturace','Operace saveBillingSettings zapisuje DATA_WEB/fakturace-nastaveni.json.']
+];
+let selected=null;const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function node(id){const n=N[id];return '<button type="button" class="spider-node '+n[2]+(selected===id?' selected':'')+'" data-node="'+id+'"><strong>'+esc(n[0])+'</strong><small>'+esc(n[3])+'</small></button>';}
+function rootsRender(){roots.innerHTML=Object.keys(N).map(node).join('');}
+function select(id){selected=id;rootsRender();const n=N[id],links=E.map((e,i)=>({e,i})).filter(x=>x.e[0]===id||x.e[1]===id);branches.innerHTML='<p class="spider-branch-title">Přímá propojení: '+esc(n[0])+' ('+links.length+')</p>'+links.map(x=>{const other=x.e[0]===id?x.e[1]:x.e[0];return '<div class="spider-branch">'+node(id)+'<button class="spider-branch-arrow" type="button" data-edge="'+x.i+'" aria-label="Detail datového propojení">↔</button>'+node(other)+'</div>';}).join('')||'<p>Žádné popsané přímé propojení.</p>';detail.innerHTML='<span class="spider-kind">'+esc(n[1])+'</span><h3>'+esc(n[0])+'</h3><p>'+esc(n[4])+'</p><ul>'+n[5].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><b>Přímé vazby:</b> '+links.length+'. Klikni na spoj pro jeho význam nebo na sousední uzel pro další větev.</p>';}
+function edgeDetail(i){const e=E[i];if(!e)return;detail.innerHTML='<span class="spider-kind">Datové propojení</span><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><p><b>Odkud:</b> '+esc(N[e[0]][0])+'</p><p><b>Kam:</b> '+esc(N[e[1]][0])+'</p><p>Vyber uzel v pavouku a zobraz jeho další návaznosti.</p>';}
+function show(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');close.focus();if(!selected)select('data');}
+function hide(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');open.focus();}
+open.addEventListener('click',show);close.addEventListener('click',hide);overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))hide();});
+roots.addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b)select(b.dataset.node);});
+branches.addEventListener('click',e=>{const b=e.target.closest('[data-edge]');if(b)edgeDetail(Number(b.dataset.edge));else{const n=e.target.closest('[data-node]');if(n)select(n.dataset.node);}});
+rootsRender();
 })();
 </script>
 
