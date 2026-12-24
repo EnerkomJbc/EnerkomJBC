@@ -67,7 +67,14 @@
 @media(max-width:900px){.topology-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.entity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.file-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.topology-page{padding:92px 9px 28px}.topology-head{align-items:flex-start;flex-direction:column}.topology-state{white-space:normal}.topology-flow,.entity-grid,.catalog-grid,.file-groups,.gas-list{grid-template-columns:1fr}.topology-panel{padding:12px}.topology-tab{flex:1 1 auto;padding:9px 8px}}
 
-.token-expiry{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border:1px solid #d8e2d8;border-radius:8px;background:#fff}
+.token-expiry{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.9fr);gap:16px;margin:0 0 16px;padding:12px 14px;border:1px solid #d8e2d8;border-radius:8px;background:#fff}
+.token-expiry-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.audit-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 4px 16px;border-left:1px solid #e1e9e1;min-width:0}
+.audit-launch strong,.audit-launch span,.audit-launch small{display:block}
+.audit-launch strong{color:#294d2c;font-size:17px;margin-bottom:4px}
+.audit-launch span{color:#526357;font-size:15px;font-weight:700}
+.audit-launch small{color:#7b8790;font-size:14px;margin-top:4px;line-height:1.4}
+.audit-launch-btn{display:inline-block;flex:0 0 auto;padding:9px 12px;border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;text-decoration:none;font:inherit;font-size:16px;font-weight:700;white-space:nowrap}
 .token-expiry-alert{display:flex;align-items:center;gap:8px;color:#b42318;font-weight:800;font-size:16px}
 .token-expiry-alert .mark{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fee4e2;font-size:17px}
 .token-expiry-alert.is-blinking .mark{animation:tokenExpiryBlink 1s steps(2,start) infinite}
@@ -80,7 +87,7 @@
 .token-expiry-editor button{padding:7px 10px;border:1px solid #9fbea1;border-radius:5px;background:#edf5ed;color:#294d2c;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .token-expiry-note{width:100%;margin:0;color:#7b8790;font-size:16px}
 @keyframes tokenExpiryBlink{to{visibility:hidden}}
-@media(max-width:650px){.token-expiry{align-items:flex-start;flex-direction:column}.token-expiry-editor{width:100%}}
+@media(max-width:760px){.token-expiry{grid-template-columns:1fr}.audit-launch{border-left:0;border-top:1px solid #e1e9e1;padding:12px 0 0}.token-expiry-editor{width:100%}}
 
 </style>
 </head>
@@ -92,10 +99,16 @@
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
-  <div class="token-expiry-alert is-blinking" id="tokenExpiryAlert"><span class="mark">!</span><span id="tokenExpiryStatus">EXPIRACE TOKENU – DATUM NENÍ ZADÁNO</span></div>
-  <div class="token-expiry-detail" id="tokenExpiryDetail">Zadej datum expirace GitHub tokenu. Upozornění zmizí, pokud do expirace zbývá více než 30 dní.</div>
-  <div class="token-expiry-editor"><label for="tokenExpiryDate">Expirace tokenu</label><input id="tokenExpiryDate" type="date"><button type="button" id="tokenExpirySave">Uložit datum</button></div>
-  <p class="token-expiry-note">Datum se ukládá pouze v tomto prohlížeči na tomto počítači. Po výměně tokenu datum aktualizuj.</p>
+  <div class="token-expiry-side">
+   <div class="token-expiry-alert is-blinking" id="tokenExpiryAlert"><span class="mark">!</span><span id="tokenExpiryStatus">EXPIRACE TOKENU – DATUM NENÍ ZADÁNO</span></div>
+   <div class="token-expiry-detail" id="tokenExpiryDetail">Zadej datum expirace GitHub tokenu. Upozornění zmizí, pokud do expirace zbývá více než 30 dní.</div>
+   <div class="token-expiry-editor"><label for="tokenExpiryDate">Expirace tokenu</label><input id="tokenExpiryDate" type="date"><button type="button" id="tokenExpirySave">Uložit datum</button></div>
+   <p class="token-expiry-note">Datum se ukládá pouze v tomto prohlížeči na tomto počítači. Po výměně tokenu datum aktualizuj.</p>
+  </div>
+  <div class="audit-launch">
+   <div><strong>Kontrolní audit</strong><span>Poslední zaznamenaný průchod: 24. 12. 2026</span><small>Výsledky, otevřené body a zadání pro příští audit.</small></div>
+   <a href="DATA_WEB/DOKUMENTACE/AUDIT/" class="audit-launch-btn">Otevřít audit <span aria-hidden="true">→</span></a>
+  </div>
  </section>
  
  <nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
