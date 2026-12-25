@@ -1,0 +1,6 @@
+{
+  "createdAt": "2026-12-25T10:25:02.260Z",
+  "action": "analyzeDocument",
+  "error": "Neznámá operace.",
+  "stack": "Error: Neznámá operace.\n    at doPost (Kód:56:13)\n    at __GS_INTERNAL_top_function_call__.gs:1:8"
+}\n
