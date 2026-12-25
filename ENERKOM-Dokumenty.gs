@@ -212,12 +212,22 @@ function analyzeWithGemini_(bytes, mimeType, fileName) {
     contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: Utilities.base64Encode(bytes) } }] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
   };
-  var response = UrlFetchApp.fetch(url, {
-    method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true
-  });
-  var code = response.getResponseCode();
-  var responseText = response.getContentText();
-  if (code < 200 || code >= 300) throw new Error('Gemini API vrátilo HTTP ' + code + ': ' + responseText.slice(0, 500));
+  var response;
+  var code;
+  var responseText;
+  var retryDelays = [2000, 5000, 10000];
+  for (var attempt = 0; attempt <= retryDelays.length; attempt++) {
+    response = UrlFetchApp.fetch(url, {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true
+    });
+    code = response.getResponseCode();
+    responseText = response.getContentText();
+    if (code >= 200 && code < 300) break;
+    if (code !== 503 || attempt === retryDelays.length) {
+      throw new Error('Gemini API vrátilo HTTP ' + code + ': ' + responseText.slice(0, 500));
+    }
+    Utilities.sleep(retryDelays[attempt]);
+  }
   var result = JSON.parse(responseText);
   var text = result && result.candidates && result.candidates[0] && result.candidates[0].content &&
     result.candidates[0].content.parts && result.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('');
