@@ -268,52 +268,69 @@ function authorizeDocumentTriggers() {
 }
 
 function runDocumentDiagnostic_() {
-  var result = {
-    testedAt: new Date().toISOString(),
-    script: 'ENERKOM-Dokumenty',
-    checks: {}
-  };
+  var result = { testedAt: new Date().toISOString(), script: 'ENERKOM-Dokumenty', checks: {}, jobs: [] };
   try {
     var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
     result.checks.geminiApiKey = apiKey ? 'OK – klíč je uložen' : 'CHYBA – chybí GEMINI_API_KEY';
-
     var folder = getDocumentUploadFolder_();
     result.checks.driveFolder = 'OK – ' + folder.getName();
     var files = folder.getFilesByType('application/json');
-    var queued = [];
+    var queued = [], processing = 0, ready = 0, errors = 0;
     while (files.hasNext()) {
       var file = files.next();
-      if (file.getName().indexOf('AI-') !== 0) continue;
+      if (file.getName().indexOf('AI-') !== 0 || file.getName().slice(-5) !== '.json') continue;
       try {
         var job = JSON.parse(file.getBlob().getDataAsString('UTF-8'));
-        if (job && job.status === 'queued') queued.push(job.jobId || file.getName());
-      } catch (ignore) {}
+        if (!job) continue;
+        if (job.status === 'queued') queued.push(job.jobId || file.getName());
+        if (job.status === 'processing') processing++;
+        if (job.status === 'ready') ready++;
+        if (job.status === 'error') errors++;
+        if (job.status === 'queued' || job.status === 'processing') {
+          var item = {
+            jobId: job.jobId || null, fileName: job.fileName || null, status: job.status,
+            stage: job.stage || null, stageUpdatedAt: job.stageUpdatedAt || null,
+            geminiInteractionId: job.geminiInteractionId || null,
+            geminiSubmittedAt: job.geminiSubmittedAt || null
+          };
+          if (job.status === 'processing' && job.geminiInteractionId) {
+            try {
+              var interaction = getGeminiInteraction_(String(job.geminiInteractionId));
+              item.geminiStatus = interaction.status || 'unknown';
+              if (interaction.error || interaction.errors) item.geminiError = interaction.error || interaction.errors;
+            } catch (pollError) {
+              item.geminiCheckError = String(pollError && pollError.message || pollError);
+            }
+          }
+          result.jobs.push(item);
+        }
+      } catch (jobError) {
+        result.jobs.push({ fileName: file.getName(), readError: String(jobError.message || jobError) });
+      }
     }
     result.checks.queuedJobs = queued.length;
+    result.checks.processingJobs = processing;
+    result.checks.readyJobs = ready;
+    result.checks.errorJobs = errors;
     result.queuedJobIds = queued;
-
     try {
       var members = getDocumentMembers_();
       result.checks.memberList = 'OK – načteno ' + members.length + ' členů';
     } catch (memberError) {
       result.checks.memberList = 'CHYBA – ' + String(memberError.message || memberError);
     }
-
     var triggers = ScriptApp.getProjectTriggers();
-    var workerTrigger = triggers.some(function (trigger) {
-      return trigger.getHandlerFunction() === 'processDocumentQueue_';
-    });
-    if (queued.length && !workerTrigger) {
+    var workerTriggers = triggers.filter(function (trigger) { return trigger.getHandlerFunction() === 'processDocumentQueue_'; });
+    if (queued.length && !workerTriggers.length) {
       ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
       result.checks.workerTrigger = 'VYTVOŘEN – spuštění fronty bylo právě naplánováno';
-    } else if (workerTrigger) {
-      result.checks.workerTrigger = 'OK – spouštěč processDocumentQueue_ existuje';
+    } else if (workerTriggers.length) {
+      result.checks.workerTrigger = 'OK – ' + workerTriggers.length + ' spouštěč(e) processDocumentQueue_ existuje';
     } else {
       result.checks.workerTrigger = 'NENÍ – žádná čekající úloha, proto nebyl vytvořen';
     }
     result.ok = result.checks.geminiApiKey.indexOf('OK') === 0 &&
-      result.checks.driveFolder.indexOf('OK') === 0 &&
-      result.checks.memberList.indexOf('OK') === 0;
+      result.checks.driveFolder.indexOf('OK') === 0 && result.checks.memberList.indexOf('OK') === 0;
   } catch (err) {
     result.ok = false;
     result.error = String(err && err.stack || err);
