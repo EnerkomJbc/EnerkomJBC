@@ -15,8 +15,29 @@ function doPost(e) {
   try {
     var body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
     if (String(body.action || '') !== 'analyzeDocument') throw new Error('Neznámá operace.');
-    var result = analyzeDocument_(body);
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, result: result }))
+    var jobId = String(body.jobId || '');
+    if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID úlohy.');
+    var name = String(body.name || 'dokument').replace(/[\\\\/:*?"<>|]/g, '_').slice(0, 180);
+    var mimeType = String(body.mimeType || '').toLowerCase();
+    if (['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].indexOf(mimeType) < 0) {
+      throw new Error('První verze podporuje PDF, JPG, PNG a WEBP.');
+    }
+    var encoded = String(body.base64 || '');
+    if (!encoded || encoded.length > 11500000) throw new Error('Soubor je prázdný nebo překračuje limit 8 MB.');
+    var bytes = Utilities.base64Decode(encoded);
+    if (bytes.length > 8 * 1024 * 1024) throw new Error('Soubor překračuje limit 8 MB.');
+
+    var uploadFolder = getDocumentUploadFolder_();
+    var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
+    var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
+    uploadFolder.createFile('AI-' + jobId + '.json',
+      JSON.stringify({
+        jobId: jobId, status: 'queued', fileName: name,
+        mimeType: mimeType, driveFileId: original.getId(), createdAt: new Date().toISOString()
+      }, null, 2), MimeType.JSON);
+
+    ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, jobId: jobId, status: 'queued' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     Logger.log('DOKUMENTY POST | ERROR | ' + String(err && err.stack || err));
@@ -24,7 +45,6 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
-
 function doGet(e) {
   var callback = String(e && e.parameter && e.parameter.callback || '');
   var jobId = String(e && e.parameter && e.parameter.jobId || '');
@@ -36,45 +56,50 @@ function doGet(e) {
     .setMimeType(ContentService.MimeType.JAVASCRIPT);
 }
 
-function analyzeDocument_(body) {
-  var jobId = String(body.jobId || '');
-  if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID úlohy.');
-  var name = String(body.name || 'dokument').replace(/[\\\\/:*?"<>|]/g, '_').slice(0, 180);
-  var mimeType = String(body.mimeType || '').toLowerCase();
-  if (['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].indexOf(mimeType) < 0) {
-    throw new Error('První verze podporuje PDF, JPG, PNG a WEBP.');
-  }
-  var encoded = String(body.base64 || '');
-  if (!encoded || encoded.length > 11500000) throw new Error('Soubor je prázdný nebo překračuje limit 8 MB.');
-  var bytes = Utilities.base64Decode(encoded);
-  if (bytes.length > 8 * 1024 * 1024) throw new Error('Soubor překračuje limit 8 MB.');
-
-  var uploadFolder = getDocumentUploadFolder_();
-  var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
-  var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
-  var statusFile = uploadFolder.createFile('AI-' + jobId + '.json',
-    JSON.stringify({ jobId: jobId, status: 'processing', fileName: name, driveFileId: original.getId(), createdAt: new Date().toISOString() }, null, 2),
-    MimeType.JSON);
-
+function processDocumentQueue_() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
   try {
-    var analysis = analyzeWithGemini_(bytes, mimeType, name);
-    var members = getDocumentMembers_();
-    var matched = members.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
-    analysis.memberId = matched ? matched.id : null;
-    analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
-    analysis.status = 'ready';
-    analysis.jobId = jobId;
-    analysis.fileName = name;
-    analysis.driveFileId = original.getId();
-    analysis.createdAt = new Date().toISOString();
-    statusFile.setContent(JSON.stringify(analysis, null, 2));
-    return { jobId: jobId, status: 'ready' };
-  } catch (err) {
-    statusFile.setContent(JSON.stringify({
-      jobId: jobId, status: 'error', fileName: name, driveFileId: original.getId(),
-      error: String(err && err.message || err), createdAt: new Date().toISOString()
-    }, null, 2));
-    throw err;
+    var uploadFolder = getDocumentUploadFolder_();
+    var files = uploadFolder.getFilesByType(MimeType.JSON);
+    while (files.hasNext()) {
+      var statusFile = files.next();
+      var statusName = statusFile.getName();
+      if (statusName.indexOf('AI-') !== 0 || statusName.slice(-5) !== '.json') continue;
+      var job;
+      try { job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8')); }
+      catch (readError) { continue; }
+      if (!job || job.status !== 'queued') continue;
+
+      job.status = 'processing';
+      job.processingStartedAt = new Date().toISOString();
+      statusFile.setContent(JSON.stringify(job, null, 2));
+      try {
+        var original = DriveApp.getFileById(String(job.driveFileId || ''));
+        var blob = original.getBlob();
+        var bytes = blob.getBytes();
+        var analysis = analyzeWithGemini_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()));
+        var members = getDocumentMembers_();
+        var matched = members.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
+        analysis.memberId = matched ? matched.id : null;
+        analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
+        analysis.status = 'ready';
+        analysis.jobId = job.jobId;
+        analysis.fileName = job.fileName;
+        analysis.driveFileId = job.driveFileId;
+        analysis.createdAt = job.createdAt;
+        analysis.completedAt = new Date().toISOString();
+        statusFile.setContent(JSON.stringify(analysis, null, 2));
+      } catch (err) {
+        statusFile.setContent(JSON.stringify({
+          jobId: job.jobId, status: 'error', fileName: job.fileName,
+          driveFileId: job.driveFileId, error: String(err && err.message || err),
+          createdAt: job.createdAt, failedAt: new Date().toISOString()
+        }, null, 2));
+      }
+    }
+  } finally {
+    lock.releaseLock();
   }
 }
 
