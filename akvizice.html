@@ -102,6 +102,11 @@ body{margin:0;background:#f4f7f4;color:#26352a;font-family:Arial,sans-serif}
  </div>
  <p class="acq-status">Stejné pořadí a klíč se použijí samostatně pro výrobní a odběrné EANy. Provize se počítá pouze z kWh na relacích s kladnou marží převzatou z uloženého ekonomického reportu.</p>
 </section>
+<details class="acq-card acq-help" open><summary><strong>Jak funguje evidence Akvizice – NÁPOVĚDA</strong></summary>
+<h3>Aktuální stav stránky</h3><p>Stránka je zatím pouze připravené rozhraní. Zobrazené tabulky a souhrnné hodnoty jsou prázdné ukázkové plochy. Výběr období a záložky mění pouze zobrazený panel; tlačítko Obnovit data je záměrně neaktivní. Stránka zatím nenačítá členy, EANy ani uložené ekonomické reporty a nic neukládá.</p>
+<h3>Datový základ a pravidlo marže</h3><p>Po doplnění napojení bude akviziční základ vycházet z již uložené marže každé relace v měsíčním ekonomickém reportu. Relace s marží 0 Kč se vynechá; relace s kladnou marží se započítá. Akvizice nebude marži znovu počítat ani odvozovat vlastní spotřebu podle shody vlastníků EAN.</p>
+<h3>Pravidla pro rok 2027</h3><p>Klíč zobrazený na této stránce je schválené rozdělení sazby mezi nadřízeného / sponzora a přímého akvizitora. Pořadí výrobních EANů a odběrných EANů se vede odděleně. Pořadí přidělené při získání EANu má zůstat trvalé. Člen může být evidován i bez vlastního EANu.</p>
+<h3>Uzávěrky a výplaty</h3><p>Cílový postup počítá s měsíčním uzavřením provizí a roční evidencí výplat. Tyto operace zatím nejsou implementované. Stránka proto v současnosti nevypočítává nároky, neprovádí uzávěrky a neeviduje platby.</p></details>
 </main>
 <script src="shared-layout.js?v=88-akvizice"></script>
 <script>
