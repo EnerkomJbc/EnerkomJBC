@@ -345,36 +345,14 @@ body.members-analysis-open{overflow:hidden}
  <div class="info-dialog">
   <button type="button" class="info-close" data-members-modal-close aria-label="Zavřít">×</button>
   <h2 id="membersPrinciplesTitle">Popis a princip kartotéky - NÁPOVĚDA</h2>
-  <p>Toto okno je pracovní dokumentace kartotéky. Budeme zde postupně zapisovat její principy, pravidla, plánované funkce i dlouhodobé vize. Text bude sloužit jako společné zadání pro další rozvoj.</p>
-  <h3>Pracovní struktura DATA_WEB/</h3>
-  <p><strong>Společná datová vrstva webu</strong> – centrální evidence, ze které čerpá kartotéka i Alokace. Struktura se může dále vyvíjet bez závislosti na původním Excelu.</p>
-  <h3>CLENOVE/ – hlavní evidence kartotéky</h3>
-  <ul>
-   <li><strong>clenove.json</strong> – členové a jejich kontaktní údaje</li>
-   <li><strong>energeticka-mista.json</strong> – odběrná a výrobní místa</li>
-   <li><strong>eany.json</strong> – evidence EAN včetně doplňujících údajů ze zdrojového seznamu; přístupové údaje do MARFY zde nejsou ukládány</li>
-   <li><strong>vazby.json</strong> – aktuální unikátní vazby členů, míst a EAN</li>
-   <li><strong>historie.json</strong> – skutečné změny evidence; nezačíná uměle vytvořenou historií z jednorázového importu</li>
-   <li><strong>pravidla.json</strong> – skupiny, cenová pravidla a zachované výběrové seznamy</li>
-  </ul>
-  <h3>Samostatná evidence zvýhodnění</h3>
-  <p>Soupiska zvýhodnění obsahuje konkrétní vazby mezi výrobním zdrojem (EANd) a odběrným místem (EANo), popis vztahu a procento zvýhodnění. Jde o samostatnou evidenci relací, která se spravuje nezávisle na výpočtu Alokace. Napojení vybraných dat do Alokace bude řešeno samostatně v další etapě.</p>
-  <p>Soupisku mohou měnit pouze role ADMIN a ADMIN-kartotéka. Ostatní uživatelé ji vidí pouze pro čtení.</p>
-  <h3>Archiv zvýhodnění podle období</h3>
-  <p>Soupiska zvýhodnění je vedena po jednotlivých kalendářních měsících. Každé období obsahuje vlastní uloženou podobu relací mezi výrobním EANd a odběrným EANo, včetně popisu vztahu a procenta zvýhodnění.</p>
-  <p>Nové období se založí automaticky při prvním otevření kartotéky v novém měsíci a převezme konečnou podobu předchozího období. Předchozí měsíc se uzavře a jeho data zůstanou zachována jako neměnná historie. Upravovat lze pouze aktuální období.</p>
-  <p>V okně Soupiska zvýhodnění lze vybírat a prohlížet aktuální i všechna historická období. Historická období jsou pouze pro čtení. Přidávání, změny a mazání relací v aktuálním období jsou dostupné pouze rolím ADMIN a ADMIN-kartotéka; ostatní uživatelé data pouze prohlížejí.</p>
-  <h3>Volba dat určených pro Alokaci</h3>
-  <p>V okně zvýhodnění je vždy vidět zvolená varianta. <strong>AKTUÁLNÍ</strong> označuje seznam relací aktuálního období. <strong>NULOVÉ</strong> označuje prázdný seznam bez jediné relace EANo–EANd. Přepínač je viditelný všem, měnit jeho stav mohou pouze role ADMIN a ADMIN-kartotéka. Samotné napojení této volby do výpočtu Alokace bude provedeno samostatně; v této etapě se Alokace neupravuje.</p>
-  <h3>Semafor velikosti archivu</h3>
-  <p>Semafor sleduje skutečnou velikost souboru zvyhodneni.json, nikoli stáří nebo počet období. Zelená znamená běžnou velikost, oranžová upozorňuje na růst od 200 kB a červená označuje velikost od 500 kB. Historická data se bez rozhodnutí administrátora nemažou.</p>
-  <h3>Plánovaná funkce – přístup do MARFY</h3>
-   <p>Do budoucna chceme u každého člena evidovat přihlašovací údaje do MARFY: login a heslo. Tyto údaje mají být dostupné ADMINOVI v kartotéce, přičemž heslo bude možné zobrazit nebo skrýt pomocí ikony oka. Evidence má sloužit k přehledu o přístupech členů do MARFY; jejich přístup je určen pouze k nahlížení.</p>
-   <p><strong>Stav:</strong> jde o plán, nikoli o již vytvořenou funkci. Login ani hesla se nyní v kartotéce neevidují. Před realizací bude navrženo zabezpečené šifrované ukládání mimo veřejné JSON soubory na GitHubu a ověřování oprávnění ADMIN.</p>
-   <h3>EDC/ – podklady získané z EDC</h3>
-  <h3>MARFY/ – podklady získané z MARFY</h3>
-  <h3>HOURLY/ – již existující hodinová data</h3>
-  <h3>pribeh/ – již existující data příběhu</h3>
+  <h2 id="membersPrinciplesTitle">Jak používat kartotéku členů – NÁPOVĚDA</h2>
+  <h3>Strom a detail</h3><p>V levém stromu vybírej člena, energetické místo nebo konkrétní EAN. Rozbalovací šipky otevírají a zavírají větve; ovládací prvky nad stromem umožňují změnit řazení, otevřít všechny položky nebo sbalit seznam. Po výběru se v pravé části zobrazí detail zvoleného záznamu. Karty EAN obsahují samostatné záložky s evidovanými údaji a souvisejícími přehledy.</p>
+  <h3>Evidence a vazby</h3><p>Kartotéka pracuje s oddělenými záznamy členů, energetických míst, EANů a jejich vazeb. Výrobní EANd a odběrné EANo nejsou zaměnitelné a jejich vlastník, smluvní zákazník ani fyzické místo nemusí být totožné osoby nebo objekty. Údaje zobrazené v detailu vycházejí z JSON evidence v <code>DATA_WEB/CLENOVE/</code>.</p>
+  <h3>Soupiska zvýhodnění</h3><p>Samostatné tlačítko se seznamem otevře měsíční soupisku relací mezi výrobními a odběrnými EANy včetně popisu vztahu a procenta zvýhodnění. Soupiska má aktuální období a archiv předchozích měsíců. Historická období jsou určena pouze k prohlížení; změny aktuálního období jsou dostupné v pracovním režimu oprávněné role. Volba AKTUÁLNÍ / NULOVÉ určuje, zda je jako pracovní varianta zvolen aktuální seznam relací, nebo prázdný seznam.</p>
+  <h3>Kontrola EANů</h3><p>Tlačítko kontroly načte z manifestu InfoUPLOAD nejnovější dostupnou sestavu EDC a MARFY, vytáhne z nich seznamy EANů a porovná je s kartotékou. Výsledek ukazuje rozdíly mezi evidencemi; nejde o automatickou opravu. Před změnou kartotéky je nutné každý rozdíl ověřit podle zdrojového dokladu.</p>
+  <h3>Simulace rolí a oprávnění</h3><p>Tlačítka ADMIN a ADMIN-kartotéka přepínají pracovní režim rozhraní pro ověření dostupnosti funkcí. Nejde o skutečné přihlášení ani bezpečnostní ochranu dat. Veřejné soubory GitHub Pages nejsou neveřejným úložištěm; hesla, přístupové tokeny a soukromé dokumenty do nich nepatří.</p>
+  <h3>Grafy a historie</h3><p>U člena a jeho EANů jsou dostupné samostatné grafové pohledy, pokud jsou pro dané období k dispozici odpovídající EDC data. Zobrazení grafu je analytický pohled nad načtenými podklady; samo nemění evidenci ani alokace.</p>
+  <h3>Co kartotéka nedělá</h3><p>Kontrola EANů pouze hlásí rozdíly a nic automaticky nepřepisuje. Kartotéka sama nevystavuje faktury, nemění skutečné nastavení EDC a neprovádí finanční výpočty Ekonomiky. Údaj „Provize“ v evidovaných údajích je zdrojovým přiřazením akvizitora; samostatná výpočetní a výplatní evidence Akvizice se připravuje na vlastní stránce.</p>
  </div>
 </div>
 <div class="info-modal" id="membersEanCheckModal" role="dialog" aria-modal="true" aria-labelledby="membersEanCheckTitle">
