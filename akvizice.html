@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akvizice – ENERKOM Jablonecko</title>
+<link rel="stylesheet" href="shared-layout.css?v=88-akvizice">
+<style>
+body{margin:0;background:#f4f7f4;color:#26352a;font-family:Arial,sans-serif}
+.acq-page{max-width:1450px;margin:0 auto;padding:108px 14px 28px}
+.acq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.acq-head h1{margin:0;color:#294d2c;font-size:22px}
+.acq-subtitle{margin:6px 0 0;color:#64748b;font-size:14px}
+.acq-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acq-tools input,.acq-tools select,.acq-btn{min-height:37px;padding:7px 10px;border:1px solid #c8d6c8;border-radius:6px;background:#fff;color:#294d2c;font:inherit}
+.acq-btn{font-weight:600;cursor:pointer}
+.acq-card{margin-bottom:14px;padding:15px;background:#fff;border:1px solid #d5e2d5;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.035)}
+.acq-card h2{margin:0 0 12px;color:#345a37;font-size:17px}
+.acq-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.acq-stat{min-height:76px;padding:11px;border:1px solid #e1e9e1;border-radius:7px}
+.acq-stat small{display:block;color:#64748b;font-size:12px}
+.acq-stat strong{display:block;margin-top:8px;color:#294d2c;font-size:21px;font-variant-numeric:tabular-nums}
+.acq-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.acq-tab{padding:8px 13px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#355b36;font:inherit;cursor:pointer}
+.acq-tab[aria-selected=true]{background:#e8f1e8;border-color:#789d79;font-weight:700}
+.acq-panel{display:none}.acq-panel.active{display:block}
+.acq-table-wrap{overflow:auto}
+.acq-table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+.acq-table th,.acq-table td{padding:9px 10px;border-bottom:1px solid #e7eee7;text-align:left;white-space:nowrap}
+.acq-table th{background:#f3f8f3;color:#334b35;font-weight:700}
+.acq-table td.num,.acq-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.acq-muted{color:#64748b}
+.acq-note{padding:12px 14px;border-left:4px solid #83a984;border-radius:5px;background:#f3f8f3;color:#526652;font-size:13px;line-height:1.55}
+.acq-rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acq-rule{border:1px solid #e1e9e1;border-radius:7px;padding:12px}
+.acq-rule h3{margin:0 0 8px;color:#345a37;font-size:14px}
+.acq-rule table{width:100%;border-collapse:collapse;font-size:13px}
+.acq-rule td,.acq-rule th{padding:6px 4px;border-bottom:1px solid #edf1ed;text-align:right}
+.acq-rule td:first-child,.acq-rule th:first-child{text-align:left}
+.acq-rule th{color:#64748b;font-weight:600}
+.acq-status{min-height:18px;margin:10px 0 0;color:#64748b;font-size:12px}
+@media(max-width:850px){.acq-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.acq-rules{grid-template-columns:1fr}}
+@media(max-width:560px){.acq-page{padding:98px 9px 20px}.acq-head h1{font-size:19px}.acq-summary{gap:7px}.acq-stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="acq-page">
+<header class="acq-head">
+ <div><h1>Akvizice</h1><p class="acq-subtitle">Evidence akvizitorů, získaných EANů a měsíčních provizí.</p></div>
+ <div class="acq-tools"><label for="acqPeriod" class="acq-muted">Období</label><input id="acqPeriod" type="month" value="2026-11"><button class="acq-btn" type="button" disabled title="Datové napojení bude doplněno">Obnovit data</button></div>
+</header>
+
+<section class="acq-card">
+ <h2>Souhrn období</h2>
+ <div class="acq-summary">
+  <div class="acq-stat"><small>Sdílení s kladnou marží</small><strong>— kWh</strong></div>
+  <div class="acq-stat"><small>Provize zdrojů</small><strong>— Kč</strong></div>
+  <div class="acq-stat"><small>Provize odběrů</small><strong>— Kč</strong></div>
+  <div class="acq-stat"><small>Celkem k rozdělení</small><strong>— Kč</strong></div>
+ </div>
+ <p class="acq-status">Základ rozhraní · čeká na napojení uložených měsíčních ekonomických reportů.</p>
+</section>
+
+<section class="acq-card">
+ <nav class="acq-tabs" aria-label="Části evidence">
+  <button class="acq-tab" type="button" aria-selected="true" data-panel="members">Členové a akvizitoři</button>
+  <button class="acq-tab" type="button" aria-selected="false" data-panel="eans">Získané EANy</button>
+  <button class="acq-tab" type="button" aria-selected="false" data-panel="monthly">Měsíční uzávěrky</button>
+  <button class="acq-tab" type="button" aria-selected="false" data-panel="annual">Roční výplaty</button>
+ </nav>
+
+ <section class="acq-panel active" id="panel-members">
+  <h2>Členové a akvizitoři</h2>
+  <div class="acq-note">Každý člen může být evidován i bez vlastního výrobního nebo odběrného EANu. U člena se eviduje přímý akvizitor a nadřízený / sponzor. Vztahy se budou používat pro rozdělení provize podle pořadí získaných EANů.</div>
+  <div class="acq-table-wrap"><table class="acq-table"><thead><tr><th>Člen</th><th>Přímý akvizitor</th><th>Nadřízený / sponzor</th><th class="num">Výrobní EANy</th><th class="num">Odběrné EANy</th><th>Stav</th></tr></thead><tbody><tr><td colspan="6" class="acq-muted">Evidence členů se načte z kartotéky po doplnění datového napojení.</td></tr></tbody></table></div>
+ </section>
+
+ <section class="acq-panel" id="panel-eans">
+  <h2>Získané EANy a pořadí</h2>
+  <div class="acq-note">Pořadí se vede samostatně pro výrobní a odběrné EANy. Po přidělení zůstává trvalé a zpětně se nepřečíslovává. Akviziční základ tvoří pouze sdílení na relacích s marží vyšší než 0 Kč; relace s marží 0 Kč se nezapočítávají.</div>
+  <div class="acq-table-wrap"><table class="acq-table"><thead><tr><th>EAN</th><th>Typ</th><th>Člen</th><th>Přímý akvizitor</th><th>Nadřízený / sponzor</th><th class="num">Pořadí</th><th>Od období</th></tr></thead><tbody><tr><td colspan="7" class="acq-muted">Seznam EANů a jejich pořadí se doplní z evidence členů a akvizic.</td></tr></tbody></table></div>
+ </section>
+
+ <section class="acq-panel" id="panel-monthly">
+  <h2>Měsíční uzávěrky</h2>
+  <div class="acq-note">Měsíční uzávěrka uloží vypočtené provize jednotlivých akvizitorů a zachová podkladové hodnoty. Uzavřený měsíc se nebude zpětně přepočítávat bez řízené opravy.</div>
+  <div class="acq-table-wrap"><table class="acq-table"><thead><tr><th>Měsíc</th><th class="num">Základna zdrojů</th><th class="num">Základna odběrů</th><th class="num">Provize celkem</th><th>Stav uzávěrky</th></tr></thead><tbody><tr><td colspan="5" class="acq-muted">Měsíční souhrny se načtou z uložených ekonomických reportů.</td></tr></tbody></table></div>
+ </section>
+
+ <section class="acq-panel" id="panel-annual">
+  <h2>Roční výplaty</h2>
+  <div class="acq-note">Provize se průběžně uzavírají po měsících, výplata akvizitorům se eviduje souhrnně za kalendářní rok.</div>
+  <div class="acq-table-wrap"><table class="acq-table"><thead><tr><th>Akvizitor</th><th class="num">Uzavřené provize</th><th class="num">Vyplaceno</th><th class="num">Zbývá vyplatit</th><th>Stav</th></tr></thead><tbody><tr><td colspan="5" class="acq-muted">Roční výplaty se zobrazí po vytvoření měsíčních uzávěrek.</td></tr></tbody></table></div>
+ </section>
+</section>
+
+<section class="acq-card">
+ <h2>Klíč rozdělení akvizice 2027</h2>
+ <div class="acq-rules">
+  <div class="acq-rule"><h3>Vlastní FVE přímého akvizitora</h3><table><thead><tr><th>Podíl</th><th>Kč/kWh</th></tr></thead><tbody><tr><td>Nadřízený / sponzor</td><td>0,10</td></tr><tr><td>Přímý akvizitor</td><td>0,00</td></tr></tbody></table></div>
+  <div class="acq-rule"><h3>Další získané EANy</h3><table><thead><tr><th>Pořadí EANu</th><th>Nadřízený</th><th>Přímý</th></tr></thead><tbody><tr><td>1.</td><td>0,04</td><td>0,06</td></tr><tr><td>2.</td><td>0,03</td><td>0,07</td></tr><tr><td>3.</td><td>0,025</td><td>0,075</td></tr><tr><td>4.</td><td>0,02</td><td>0,08</td></tr><tr><td>5. a další</td><td>0,015</td><td>0,085</td></tr></tbody></table></div>
+ </div>
+ <p class="acq-status">Stejné pořadí a klíč se použijí samostatně pro výrobní a odběrné EANy. Provize se počítá pouze z kWh na relacích s kladnou marží převzatou z uloženého ekonomického reportu.</p>
+</section>
+</main>
+<script src="shared-layout.js?v=88-akvizice"></script>
+<script>
+document.querySelectorAll('.acq-tab').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.acq-tab').forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+ document.querySelectorAll('.acq-panel').forEach(panel=>panel.classList.toggle('active',panel.id==='panel-'+button.dataset.panel));
+}));
+</script>
+</body>
+</html>
