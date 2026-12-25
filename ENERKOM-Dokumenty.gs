@@ -75,7 +75,7 @@ function processDocumentQueue_() {
       var job;
       try { job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8')); }
       catch (readError) { continue; }
-      if (!job || (job.status !== 'queued' && job.status !== 'gemini_pending')) continue;
+      if (!job || (job.status !== 'queued' && !(job.status === 'processing' && job.geminiInteractionId))) continue;
 
       var workerStartedAt = Date.now();
       var timings = job.timings || { driveReadMs: 0, geminiTotalMs: 0, geminiRequestMs: 0, geminiAttempts: 0, membersFetchMs: 0, resultSaveMs: 0, workerTotalMs: 0 };
@@ -110,7 +110,7 @@ function processDocumentQueue_() {
           var interaction = startGeminiInteraction_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()), members);
           timings.geminiRequestMs = Date.now() - submitStartedAt;
           timings.geminiAttempts = 1;
-          job.status = 'gemini_pending';
+          job.status = 'processing';
           job.geminiInteractionId = interaction.id;
           job.geminiSubmittedAt = new Date().toISOString();
           job.stage = 'Gemini analyzuje dokument na pozadí';
