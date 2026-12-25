@@ -18,7 +18,7 @@ h1{font-size:25px;font-weight:600;margin:0 0 8px}
 .drop span{color:#66736a;font-size:14px}
 button{border:0;border-radius:5px;background:#236b43;color:#fff;padding:11px 18px;font-size:15px;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
-#status{margin-top:18px;padding:14px;background:#fff;border:1px solid #dce3dd;border-radius:6px;white-space:pre-wrap;line-height:1.5}
+#status{margin-top:18px;padding:14px;background:#fff;border:1px solid #dce3dd;border-radius:6px;white-space:pre-wrap;line-height:1.5}\n#status.busy::before{content:'';display:inline-block;width:15px;height:15px;margin:0 10px 0 0;border:2px solid #cbd8ce;border-top-color:#236b43;border-radius:50%;vertical-align:-3px;animation:doc-spin .8s linear infinite}\n@keyframes doc-spin{to{transform:rotate(360deg)}}
 #result{margin-top:16px;background:#fff;border:1px solid #dce3dd;border-radius:6px;padding:18px;display:none}
 #result h2{font-size:18px;margin:0 0 12px}
 .field{margin:9px 0;line-height:1.5}
@@ -49,7 +49,7 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 'use strict';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbycj6KHnPLHf9Z4K6YTsXoHXxNVZPqjt12_LFlr0fGGJdIrL18ZFGK0IfBWONGfFOBr/exec';
 const drop=document.getElementById('drop'),input=document.getElementById('file'),status=document.getElementById('status'),result=document.getElementById('result'),fields=document.getElementById('fields');
-function setStatus(text){status.textContent=text;}
+function setStatus(text,busy=false){status.textContent=text;status.classList.toggle('busy',busy);}
 drop.addEventListener('click',()=>input.click());
 drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
 input.addEventListener('change',()=>{if(input.files&&input.files[0])processFile(input.files[0]);});
@@ -126,12 +126,12 @@ async function processFile(file){
  if(file.size>8*1024*1024){setStatus('Soubor je větší než povolených 8 MB.');return;}
  if(!file.size){setStatus('Soubor je prázdný.');return;}
  drop.style.pointerEvents='none';
- setStatus('Připravuji dokument k nahrání…');
+ setStatus('Připravuji dokument k nahrání…',true);
  try{
   const base64=await toBase64(file);
   const jobId=crypto.randomUUID();
   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'analyzeDocument',jobId:jobId,name:file.name,mimeType:file.type,base64:base64})});
-  setStatus('Dokument se ukládá na Google Drive…');
+  setStatus('Dokument se ukládá na Google Drive…',true);
   const data=await waitForResult(jobId);
   showResult(data);
   setStatus('Dokument je uložen a analýza je připravena ke kontrole.');
