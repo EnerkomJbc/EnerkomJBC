@@ -257,7 +257,7 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .header-members-popover{min-width:220px}
 #headerDataWrap:hover>#headerDataPopover,
 #headerDataWrap:focus-within>#headerDataPopover,
-.header-members-wrap:hover>.header-menu-popover,
+
 
 .header-allocation-wrap:hover>.header-menu-popover,
 .header-allocation-wrap:focus-within>.header-menu-popover{display:block}
