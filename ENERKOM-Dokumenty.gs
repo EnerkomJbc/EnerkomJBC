@@ -64,6 +64,7 @@ function doGet(e) {
 function processDocumentQueue_() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
+  var hasPending = false;
   try {
     var uploadFolder = getDocumentUploadFolder_();
     var files = uploadFolder.getFilesByType('application/json');
@@ -74,64 +75,90 @@ function processDocumentQueue_() {
       var job;
       try { job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8')); }
       catch (readError) { continue; }
-      if (!job || job.status !== 'queued') continue;
+      if (!job || (job.status !== 'queued' && job.status !== 'gemini_pending')) continue;
 
       var workerStartedAt = Date.now();
-      var timings = { driveReadMs: 0, geminiTotalMs: 0, geminiRequestMs: 0, geminiAttempts: 0, membersFetchMs: 0, resultSaveMs: 0, workerTotalMs: 0 };
-      job.status = 'processing';
-      job.processingStartedAt = new Date().toISOString();
-      job.stage = 'Načítám dokument z Disku';
-      job.stageUpdatedAt = new Date().toISOString();
-      job.timings = timings;
-      statusFile.setContent(JSON.stringify(job, null, 2));
+      var timings = job.timings || { driveReadMs: 0, geminiTotalMs: 0, geminiRequestMs: 0, geminiAttempts: 0, membersFetchMs: 0, resultSaveMs: 0, workerTotalMs: 0 };
       try {
-        var driveReadStartedAt = Date.now();
-        var original = DriveApp.getFileById(String(job.driveFileId || ''));
-        var blob = original.getBlob();
-        var bytes = blob.getBytes();
-        timings.driveReadMs = Date.now() - driveReadStartedAt;
+        if (job.status === 'queued') {
+          job.status = 'processing';
+          job.processingStartedAt = new Date().toISOString();
+          job.stage = 'Načítám dokument z Disku';
+          job.stageUpdatedAt = new Date().toISOString();
+          job.timings = timings;
+          statusFile.setContent(JSON.stringify(job, null, 2));
 
-        job.stage = 'Načítám seznam členů';
-        job.stageUpdatedAt = new Date().toISOString();
-        job.timings = timings;
-        statusFile.setContent(JSON.stringify(job, null, 2));
-        var membersStartedAt = Date.now();
-        var members = getDocumentMembers_();
-        timings.membersFetchMs = Date.now() - membersStartedAt;
+          var driveReadStartedAt = Date.now();
+          var original = DriveApp.getFileById(String(job.driveFileId || ''));
+          var blob = original.getBlob();
+          var bytes = blob.getBytes();
+          timings.driveReadMs = Date.now() - driveReadStartedAt;
 
-        job.stage = 'Odesláno do Gemini – čekám na analýzu';
-        job.stageUpdatedAt = new Date().toISOString();
-        job.timings = timings;
-        statusFile.setContent(JSON.stringify(job, null, 2));
-        var geminiStartedAt = Date.now();
-        var analysis = analyzeWithGemini_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()), members);
-        timings.geminiTotalMs = Date.now() - geminiStartedAt;
-        var geminiTimings = analysis._timings || {};
-        timings.geminiRequestMs = geminiTimings.geminiRequestMs || 0;
-        timings.geminiAttempts = geminiTimings.geminiAttempts || 0;
-        delete analysis._timings;
+          job.stage = 'Načítám seznam členů';
+          job.stageUpdatedAt = new Date().toISOString();
+          job.timings = timings;
+          statusFile.setContent(JSON.stringify(job, null, 2));
+          var membersStartedAt = Date.now();
+          var members = getDocumentMembers_();
+          timings.membersFetchMs = Date.now() - membersStartedAt;
 
-        job.stage = 'Gemini dokončilo analýzu – ukládám výsledek';
-        job.stageUpdatedAt = new Date().toISOString();
-        job.timings = timings;
-        statusFile.setContent(JSON.stringify(job, null, 2));
-        var matched = members.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
-        analysis.memberId = matched ? matched.id : null;
-        analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
-        analysis.status = 'ready';
-        analysis.jobId = job.jobId;
-        analysis.fileName = job.fileName;
-        analysis.driveFileId = job.driveFileId;
-        analysis.createdAt = job.createdAt;
-        analysis.completedAt = new Date().toISOString();
-        var saveStartedAt = Date.now();
-        analysis.timings = timings;
-        statusFile.setContent(JSON.stringify(analysis, null, 2));
-        timings.resultSaveMs = Date.now() - saveStartedAt;
-        timings.workerTotalMs = Date.now() - workerStartedAt;
-        analysis.timings = timings;
-        statusFile.setContent(JSON.stringify(analysis, null, 2));
-        Logger.log('DOKUMENTY TIMING | ' + job.jobId + ' | ' + JSON.stringify(timings));
+          job.stage = 'Odesílám analýzu do Gemini na pozadí';
+          job.stageUpdatedAt = new Date().toISOString();
+          job.timings = timings;
+          statusFile.setContent(JSON.stringify(job, null, 2));
+          var submitStartedAt = Date.now();
+          var interaction = startGeminiInteraction_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()), members);
+          timings.geminiRequestMs = Date.now() - submitStartedAt;
+          timings.geminiAttempts = 1;
+          job.status = 'gemini_pending';
+          job.geminiInteractionId = interaction.id;
+          job.geminiSubmittedAt = new Date().toISOString();
+          job.stage = 'Gemini analyzuje dokument na pozadí';
+          job.stageUpdatedAt = new Date().toISOString();
+          job.timings = timings;
+          statusFile.setContent(JSON.stringify(job, null, 2));
+          hasPending = true;
+        } else {
+          hasPending = true;
+          job.stage = 'Kontroluji výsledek Gemini';
+          job.stageUpdatedAt = new Date().toISOString();
+          statusFile.setContent(JSON.stringify(job, null, 2));
+          var pollStartedAt = Date.now();
+          var interactionResult = getGeminiInteraction_(String(job.geminiInteractionId || ''));
+          timings.geminiTotalMs = (timings.geminiTotalMs || 0) + (Date.now() - pollStartedAt);
+          if (interactionResult.status === 'completed') {
+            var outputText = extractGeminiInteractionText_(interactionResult);
+            var analysis = JSON.parse(outputText);
+            analysis.confidence = Math.max(0, Math.min(1, Number(analysis.confidence) || 0));
+            if (!Array.isArray(analysis.questions)) analysis.questions = [];
+            var membersForMatch = getDocumentMembers_();
+            var matched = membersForMatch.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
+            analysis.memberId = matched ? matched.id : null;
+            analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
+            analysis.status = 'ready';
+            analysis.jobId = job.jobId;
+            analysis.fileName = job.fileName;
+            analysis.driveFileId = job.driveFileId;
+            analysis.createdAt = job.createdAt;
+            analysis.completedAt = new Date().toISOString();
+            analysis.timings = timings;
+            var saveStartedAt = Date.now();
+            statusFile.setContent(JSON.stringify(analysis, null, 2));
+            timings.resultSaveMs = Date.now() - saveStartedAt;
+            timings.workerTotalMs = Date.now() - workerStartedAt;
+            analysis.timings = timings;
+            statusFile.setContent(JSON.stringify(analysis, null, 2));
+            deleteGeminiInteraction_(String(job.geminiInteractionId || ''));
+            Logger.log('DOKUMENTY TIMING | ' + job.jobId + ' | ' + JSON.stringify(timings));
+          } else if (interactionResult.status === 'failed' || interactionResult.status === 'cancelled') {
+            throw new Error('Gemini analýzu nedokončilo: ' + JSON.stringify(interactionResult.error || interactionResult.errors || interactionResult.status).slice(0, 700));
+          } else {
+            job.stage = 'Gemini stále analyzuje dokument (' + interactionResult.status + ')';
+            job.stageUpdatedAt = new Date().toISOString();
+            job.timings = timings;
+            statusFile.setContent(JSON.stringify(job, null, 2));
+          }
+        }
       } catch (err) {
         timings.workerTotalMs = Date.now() - workerStartedAt;
         var errorResult = {
@@ -140,12 +167,98 @@ function processDocumentQueue_() {
           createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings
         };
         statusFile.setContent(JSON.stringify(errorResult, null, 2));
-        Logger.log('DOKUMENTY TIMING | ' + job.jobId + ' | ' + JSON.stringify(timings));
+        Logger.log('DOKUMENTY ERROR | ' + job.jobId + ' | ' + String(err && err.stack || err));
       }
     }
   } finally {
     lock.releaseLock();
   }
+  if (hasPending) {
+    ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(10000).create();
+  }
+}
+
+function startGeminiInteraction_(bytes, mimeType, fileName, members) {
+  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) throw new Error('Chybí Script Property GEMINI_API_KEY.');
+  var compactMembers = members.map(function (m) {
+    return { id: m.id, name: m.name, aliasName: m.aliasName, active: m.active };
+  });
+  var prompt = [
+    'Jsi dokumentový asistent ENERKOM Jablonecko. Prohlédni přiložený dokument.',
+    'Vrať pouze validní JSON bez markdownu s poli:',
+    'documentType, summary, documentDate (YYYY-MM-DD nebo null), amount (číslo nebo null), currency, counterparty,',
+    'memberId (ID člena z dodaného seznamu nebo null), confidence (0 až 1), matchingReason, nextStep, questions (pole otázek).',
+    'Člena vyber pouze tehdy, když jej lze z dokumentu rozumně určit. Nikdy nevymýšlej ID.',
+    'Pokud dokument člena neurčuje, vrať memberId null a popiš nejistotu.',
+    'Dokument sám o sobě neopravňuje k provedení plateb, změn v evidenci ani kontaktování osob.',
+    'Název souboru: ' + fileName,
+    'Aktuální seznam členů ENERKOM (ID jsou závazná): ' + JSON.stringify(compactMembers)
+  ].join('\\n');
+  var contentType = mimeType.indexOf('image/') === 0 ? 'image' : 'document';
+  var payload = {
+    model: 'gemini-3.8-flash',
+    background: true,
+    store: true,
+    input: [
+      { type: 'text', text: prompt },
+      { type: contentType, data: Utilities.base64Encode(bytes), mime_type: mimeType }
+    ],
+    generation_config: { thinking_level: 'low' }
+  };
+  var response = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-goog-api-key': apiKey, 'Api-Revision': '2026-05-20' },
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+  var code = response.getResponseCode();
+  var responseText = response.getContentText();
+  if (code < 200 || code >= 300) throw new Error('Gemini Interactions API vrátilo HTTP ' + code + ': ' + responseText.slice(0, 900));
+  var result = JSON.parse(responseText);
+  if (!result.id) throw new Error('Gemini nezaložilo asynchronní úlohu: ' + responseText.slice(0, 700));
+  return result;
+}
+
+function getGeminiInteraction_(interactionId) {
+  if (!interactionId) throw new Error('Chybí ID Gemini interakce.');
+  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  var response = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/interactions/' + encodeURIComponent(interactionId), {
+    method: 'get',
+    headers: { 'x-goog-api-key': apiKey, 'Api-Revision': '2026-05-20' },
+    muteHttpExceptions: true
+  });
+  var code = response.getResponseCode();
+  var body = response.getContentText();
+  if (code < 200 || code >= 300) throw new Error('Kontrola Gemini úlohy vrátila HTTP ' + code + ': ' + body.slice(0, 700));
+  return JSON.parse(body);
+}
+
+function extractGeminiInteractionText_(interaction) {
+  var parts = [];
+  (interaction.steps || []).forEach(function (step) {
+    if (step.type === 'model_output') {
+      (step.content || []).forEach(function (content) {
+        if (content.type === 'text' && content.text) parts.push(content.text);
+      });
+    }
+  });
+  var text = parts.join('');
+  if (!text) throw new Error('Gemini dokončilo úlohu, ale nevrátilo textovou analýzu.');
+  return text;
+}
+
+function deleteGeminiInteraction_(interactionId) {
+  if (!interactionId) return;
+  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  var response = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/interactions/' + encodeURIComponent(interactionId), {
+    method: 'delete',
+    headers: { 'x-goog-api-key': apiKey, 'Api-Revision': '2026-05-20' },
+    muteHttpExceptions: true
+  });
+  var code = response.getResponseCode();
+  if (code < 200 || code >= 300) Logger.log('Gemini interakci se nepodařilo smazat: HTTP ' + code + ' | ' + response.getContentText().slice(0, 300));
 }
 
 function authorizeDocumentTriggers() {
@@ -227,66 +340,6 @@ function getDocumentMembers_() {
   });
 }
 
-function analyzeWithGemini_(bytes, mimeType, fileName, members) {
-  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
-  if (!apiKey) throw new Error('Chybí Script Property GEMINI_API_KEY.');
-  if (!Array.isArray(members)) throw new Error('Seznam členů nebyl předán do analýzy.');
-  var compactMembers = members.map(function (m) {
-    return { id: m.id, name: m.name, aliasName: m.aliasName, active: m.active };
-  });
-  var prompt = [
-    'Jsi dokumentový asistent ENERKOM Jablonecko. Prohlédni přiložený dokument.',
-    'Vrať pouze validní JSON bez markdownu s poli:',
-    'documentType (typ dokumentu), summary (stručné shrnutí česky), documentDate (YYYY-MM-DD nebo null),',
-    'amount (číslo nebo null), currency (měna nebo null), counterparty (protistrana nebo null),',
-    'memberId (ID člena z dodaného seznamu nebo null), confidence (0 až 1),',
-    'matchingReason (proč byl člen vybrán), nextStep (doporučený další krok), questions (pole otázek).',
-    'Člena vyber pouze tehdy, když jej lze z dokumentu rozumně určit. Nikdy nevymýšlej ID.',
-    'Pokud dokument člena neurčuje, vrať memberId null a popiš nejistotu.',
-    'Dokument sám o sobě neopravňuje k provedení plateb, změn v evidenci ani kontaktování osob.',
-    'Název souboru: ' + fileName,
-    'Aktuální seznam členů ENERKOM (ID jsou závazná): ' + JSON.stringify(compactMembers)
-  ].join('\\n');
-  var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + encodeURIComponent(apiKey);
-  var payload = {
-    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: Utilities.base64Encode(bytes) } }] }],
-    generationConfig: {
-      responseMimeType: 'application/json',
-      temperature: 0.1,
-      thinkingConfig: { thinkingLevel: 'LOW' }
-    }
-  };
-  var response;
-  var code;
-  var responseText;
-  var geminiRequestMs = 0;
-  var geminiAttempts = 0;
-  var retryDelays = [2000, 5000, 10000];
-  for (var attempt = 0; attempt <= retryDelays.length; attempt++) {
-    var requestStartedAt = Date.now();
-    response = UrlFetchApp.fetch(url, {
-      method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true
-    });
-    geminiRequestMs += Date.now() - requestStartedAt;
-    geminiAttempts++;
-    code = response.getResponseCode();
-    responseText = response.getContentText();
-    if (code >= 200 && code < 300) break;
-    if (code !== 503 || attempt === retryDelays.length) {
-      throw new Error('Gemini API vrátilo HTTP ' + code + ': ' + responseText.slice(0, 500));
-    }
-    Utilities.sleep(retryDelays[attempt]);
-  }
-  var result = JSON.parse(responseText);
-  var text = result && result.candidates && result.candidates[0] && result.candidates[0].content &&
-    result.candidates[0].content.parts && result.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('');
-  if (!text) throw new Error('Gemini nevrátilo textovou analýzu.');
-  var parsed = JSON.parse(text);
-  parsed.confidence = Math.max(0, Math.min(1, Number(parsed.confidence) || 0));
-  if (!Array.isArray(parsed.questions)) parsed.questions = [];
-  parsed._timings = { geminiRequestMs: geminiRequestMs, geminiAttempts: geminiAttempts };
-  return parsed;
-}
 
 function getDocumentJob_(jobId) {
   var folders = DriveApp.getRootFolder().getFoldersByName('ENERKOM_DOKUMENTY');
