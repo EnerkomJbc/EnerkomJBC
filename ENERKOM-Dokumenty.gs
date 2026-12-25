@@ -76,15 +76,29 @@ function processDocumentQueue_() {
       catch (readError) { continue; }
       if (!job || job.status !== 'queued') continue;
 
+      var workerStartedAt = Date.now();
+      var timings = { driveReadMs: 0, geminiTotalMs: 0, geminiRequestMs: 0, geminiAttempts: 0, membersFetchMs: 0, resultSaveMs: 0, workerTotalMs: 0 };
       job.status = 'processing';
       job.processingStartedAt = new Date().toISOString();
       statusFile.setContent(JSON.stringify(job, null, 2));
       try {
+        var driveReadStartedAt = Date.now();
         var original = DriveApp.getFileById(String(job.driveFileId || ''));
         var blob = original.getBlob();
         var bytes = blob.getBytes();
+        timings.driveReadMs = Date.now() - driveReadStartedAt;
+
+        var geminiStartedAt = Date.now();
         var analysis = analyzeWithGemini_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()));
+        timings.geminiTotalMs = Date.now() - geminiStartedAt;
+        var geminiTimings = analysis._timings || {};
+        timings.geminiRequestMs = geminiTimings.geminiRequestMs || 0;
+        timings.geminiAttempts = geminiTimings.geminiAttempts || 0;
+        delete analysis._timings;
+
+        var membersStartedAt = Date.now();
         var members = getDocumentMembers_();
+        timings.membersFetchMs = Date.now() - membersStartedAt;
         var matched = members.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
         analysis.memberId = matched ? matched.id : null;
         analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
@@ -94,13 +108,23 @@ function processDocumentQueue_() {
         analysis.driveFileId = job.driveFileId;
         analysis.createdAt = job.createdAt;
         analysis.completedAt = new Date().toISOString();
+        var saveStartedAt = Date.now();
+        analysis.timings = timings;
         statusFile.setContent(JSON.stringify(analysis, null, 2));
+        timings.resultSaveMs = Date.now() - saveStartedAt;
+        timings.workerTotalMs = Date.now() - workerStartedAt;
+        analysis.timings = timings;
+        statusFile.setContent(JSON.stringify(analysis, null, 2));
+        Logger.log('DOKUMENTY TIMING | ' + job.jobId + ' | ' + JSON.stringify(timings));
       } catch (err) {
-        statusFile.setContent(JSON.stringify({
+        timings.workerTotalMs = Date.now() - workerStartedAt;
+        var errorResult = {
           jobId: job.jobId, status: 'error', fileName: job.fileName,
           driveFileId: job.driveFileId, error: String(err && err.message || err),
-          createdAt: job.createdAt, failedAt: new Date().toISOString()
-        }, null, 2));
+          createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings
+        };
+        statusFile.setContent(JSON.stringify(errorResult, null, 2));
+        Logger.log('DOKUMENTY TIMING | ' + job.jobId + ' | ' + JSON.stringify(timings));
       }
     }
   } finally {
@@ -215,11 +239,16 @@ function analyzeWithGemini_(bytes, mimeType, fileName) {
   var response;
   var code;
   var responseText;
+  var geminiRequestMs = 0;
+  var geminiAttempts = 0;
   var retryDelays = [2000, 5000, 10000];
   for (var attempt = 0; attempt <= retryDelays.length; attempt++) {
+    var requestStartedAt = Date.now();
     response = UrlFetchApp.fetch(url, {
       method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true
     });
+    geminiRequestMs += Date.now() - requestStartedAt;
+    geminiAttempts++;
     code = response.getResponseCode();
     responseText = response.getContentText();
     if (code >= 200 && code < 300) break;
@@ -235,6 +264,7 @@ function analyzeWithGemini_(bytes, mimeType, fileName) {
   var parsed = JSON.parse(text);
   parsed.confidence = Math.max(0, Math.min(1, Number(parsed.confidence) || 0));
   if (!Array.isArray(parsed.questions)) parsed.questions = [];
+  parsed._timings = { geminiRequestMs: geminiRequestMs, geminiAttempts: geminiAttempts };
   return parsed;
 }
 
