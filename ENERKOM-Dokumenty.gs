@@ -176,8 +176,19 @@ function processDocumentQueue_() {
             statusFile.setContent(JSON.stringify(analysis, null, 2));
             deleteGeminiInteraction_(String(job.geminiInteractionId || ''));
             Logger.log('DOKUMENTY TIMING | ' + job.jobId + ' | ' + JSON.stringify(timings));
-          } else if (interactionResult.status === 'failed' || interactionResult.status === 'cancelled') {
-            throw new Error('Gemini analýzu nedokončilo: ' + JSON.stringify(interactionResult.error || interactionResult.errors || interactionResult.status).slice(0, 700));
+          } else if (interactionResult.status === 'failed' || interactionResult.status === 'cancelled' ||
+                     interactionResult.status === 'incomplete') {
+            throw new Error('Gemini analýzu nedokončilo (' + interactionResult.status + '): ' +
+              JSON.stringify(interactionResult.error || interactionResult.errors ||
+                interactionResult.incomplete_details || interactionResult.status).slice(0, 700));
+          } else if (interactionResult.status === 'requires_continuation' ||
+                     interactionResult.status === 'requires_action') {
+            throw new Error('Gemini vrátilo stav ' + interactionResult.status +
+              ', který aktuální worker neumí automaticky dokončit. Interakce: ' +
+              JSON.stringify({
+                continuation_token: interactionResult.continuation_token ? '[přítomen]' : null,
+                error: interactionResult.error || interactionResult.errors || null
+              }).slice(0, 500));
           } else {
             job.stage = 'Gemini stále analyzuje dokument (' + interactionResult.status + ')';
             job.stageUpdatedAt = new Date().toISOString();
@@ -361,6 +372,9 @@ function runDocumentDiagnostic_() {
               var interaction = getGeminiInteraction_(String(job.geminiInteractionId));
               item.geminiStatus = interaction.status || 'unknown';
               if (interaction.error || interaction.errors) item.geminiError = interaction.error || interaction.errors;
+              if (interaction.incomplete_details) item.geminiIncompleteDetails = interaction.incomplete_details;
+              if (interaction.continuation_token) item.geminiContinuationTokenPresent = true;
+              item.geminiStepTypes = (interaction.steps || []).map(function (step) { return step.type || 'unknown'; });
             } catch (pollError) {
               item.geminiCheckError = String(pollError && pollError.message || pollError);
             }
