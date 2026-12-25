@@ -36,7 +36,7 @@ function doPost(e) {
         mimeType: mimeType, driveFileId: original.getId(), createdAt: new Date().toISOString()
       }, null, 2), 'application/json');
 
-    ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
+    scheduleDocumentWorker_(1000);
     return ContentService.createTextOutput(JSON.stringify({ ok: true, jobId: jobId, status: 'queued' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
@@ -75,7 +75,15 @@ function processDocumentQueue_() {
       var job;
       try { job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8')); }
       catch (readError) { continue; }
-      if (!job || (job.status !== 'queued' && !(job.status === 'processing' && job.geminiInteractionId))) continue;
+      if (!job) continue;
+      // Obnova úloh přerušených před odesláním do Gemini.
+      if (job.status === 'processing' && !job.geminiInteractionId) {
+        job.status = 'queued';
+        job.stage = 'Obnovuji přerušené zpracování';
+        job.stageUpdatedAt = new Date().toISOString();
+        statusFile.setContent(JSON.stringify(job, null, 2));
+      }
+      if (job.status !== 'queued' && !(job.status === 'processing' && job.geminiInteractionId)) continue;
 
       var workerStartedAt = Date.now();
       var timings = job.timings || { driveReadMs: 0, geminiTotalMs: 0, geminiRequestMs: 0, geminiAttempts: 0, membersFetchMs: 0, resultSaveMs: 0, workerTotalMs: 0 };
@@ -174,7 +182,7 @@ function processDocumentQueue_() {
     lock.releaseLock();
   }
   if (hasPending) {
-    ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(10000).create();
+    scheduleDocumentWorker_(10000);
   }
 }
 
@@ -262,9 +270,18 @@ function deleteGeminiInteraction_(interactionId) {
 }
 
 function authorizeDocumentTriggers() {
-  ScriptApp.getProjectTriggers();
-  ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
-  return 'Oprávnění pro časové spouštěče bylo uděleno.';
+  scheduleDocumentWorker_(1000);
+  return 'Spouštěč byl sjednocen; oprávnění pro časové spouštěče je uděleno.';
+}
+
+function scheduleDocumentWorker_(delayMs) {
+  var triggers = ScriptApp.getProjectTriggers();
+  triggers.forEach(function (trigger) {
+    if (trigger.getHandlerFunction() === 'processDocumentQueue_') {
+      ScriptApp.deleteTrigger(trigger);
+    }
+  });
+  ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(delayMs).create();
 }
 
 function runDocumentDiagnostic_() {
@@ -322,7 +339,7 @@ function runDocumentDiagnostic_() {
     var triggers = ScriptApp.getProjectTriggers();
     var workerTriggers = triggers.filter(function (trigger) { return trigger.getHandlerFunction() === 'processDocumentQueue_'; });
     if (queued.length && !workerTriggers.length) {
-      ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
+      scheduleDocumentWorker_(1000);
       result.checks.workerTrigger = 'VYTVOŘEN – spuštění fronty bylo právě naplánováno';
     } else if (workerTriggers.length) {
       result.checks.workerTrigger = 'OK – ' + workerTriggers.length + ' spouštěč(e) processDocumentQueue_ existuje';
