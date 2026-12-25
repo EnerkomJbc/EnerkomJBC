@@ -19,7 +19,8 @@ h1{font-size:25px;font-weight:600;margin:0 0 8px}
 button{border:0;border-radius:5px;background:#236b43;color:#fff;padding:11px 18px;font-size:15px;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
 #status{margin-top:18px;padding:14px;background:#fff;border:1px solid #dce3dd;border-radius:6px;white-space:pre-wrap;line-height:1.5}
-#status.busy::before{content:'';display:inline-block;width:15px;height:15px;margin:0 10px 0 0;border:2px solid #cbd8ce;border-top-color:#236b43;border-radius:50%;vertical-align:-3px;animation:doc-spin .8s linear infinite}\n@keyframes doc-spin{to{transform:rotate(360deg)}}
+#status.busy::before{content:'';display:inline-block;width:15px;height:15px;margin:0 10px 0 0;border:2px solid #cbd8ce;border-top-color:#236b43;border-radius:50%;vertical-align:-3px;animation:doc-spin .8s linear infinite}
+@keyframes doc-spin{to{transform:rotate(360deg)}}
 #result{margin-top:16px;background:#fff;border:1px solid #dce3dd;border-radius:6px;padding:18px;display:none}
 #result h2{font-size:18px;margin:0 0 12px}
 .field{margin:9px 0;line-height:1.5}
@@ -79,13 +80,13 @@ async function waitForResult(jobId){
   if(data.status==='error')throw new Error(data.error||'Analýza selhala.');
   const seconds=Math.floor((Date.now()-started)/1000);
   if(data.status==='queued'){
-   setStatus('Dokument je uložen. Čeká ve frontě na spuštění analýzy.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+   setStatus('Dokument je uložen. Čeká ve frontě na spuštění analýzy.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
   }else if(data.status==='processing'){
-   setStatus('Analýza byla spuštěna. Gemini zpracovává dokument.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+   setStatus('Analýza byla spuštěna. Gemini zpracovává dokument.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
   }else if(data.status==='waiting'){
-   setStatus('Server zatím nepotvrdil založení úlohy. Dokument ani analýzu zatím nelze považovat za potvrzené.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+   setStatus('Server zatím nepotvrdil založení úlohy. Dokument ani analýzu zatím nelze považovat za potvrzené.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
   }else{
-   setStatus('Server odpověděl stavem: '+String(data.status||'neznámý')+'.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+   setStatus('Server odpověděl stavem: '+String(data.status||'neznámý')+'.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
   }
  }
  throw new Error('Po 5 minutách nepřišel výsledek analýzy. Poslední stav serveru je uveden výše.');
