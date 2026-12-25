@@ -46,6 +46,11 @@ function doPost(e) {
   }
 }
 function doGet(e) {
+  if (String(e && e.parameter && e.parameter.test || '') === '1') {
+    var diagnostic = runDocumentDiagnostic_();
+    return ContentService.createTextOutput(JSON.stringify(diagnostic, null, 2))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   var callback = String(e && e.parameter && e.parameter.callback || '');
   var jobId = String(e && e.parameter && e.parameter.jobId || '');
   if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback) || !/^[0-9a-f-]{20,50}$/i.test(jobId)) {
@@ -101,6 +106,60 @@ function processDocumentQueue_() {
   } finally {
     lock.releaseLock();
   }
+}
+
+function runDocumentDiagnostic_() {
+  var result = {
+    testedAt: new Date().toISOString(),
+    script: 'ENERKOM-Dokumenty',
+    checks: {}
+  };
+  try {
+    var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+    result.checks.geminiApiKey = apiKey ? 'OK – klíč je uložen' : 'CHYBA – chybí GEMINI_API_KEY';
+
+    var folder = getDocumentUploadFolder_();
+    result.checks.driveFolder = 'OK – ' + folder.getName();
+    var files = folder.getFilesByType(MimeType.JSON);
+    var queued = [];
+    while (files.hasNext()) {
+      var file = files.next();
+      if (file.getName().indexOf('AI-') !== 0) continue;
+      try {
+        var job = JSON.parse(file.getBlob().getDataAsString('UTF-8'));
+        if (job && job.status === 'queued') queued.push(job.jobId || file.getName());
+      } catch (ignore) {}
+    }
+    result.checks.queuedJobs = queued.length;
+    result.queuedJobIds = queued;
+
+    try {
+      var members = getDocumentMembers_();
+      result.checks.memberList = 'OK – načteno ' + members.length + ' členů';
+    } catch (memberError) {
+      result.checks.memberList = 'CHYBA – ' + String(memberError.message || memberError);
+    }
+
+    var triggers = ScriptApp.getProjectTriggers();
+    var workerTrigger = triggers.some(function (trigger) {
+      return trigger.getHandlerFunction() === 'processDocumentQueue_';
+    });
+    if (queued.length && !workerTrigger) {
+      ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
+      result.checks.workerTrigger = 'VYTVOŘEN – spuštění fronty bylo právě naplánováno';
+    } else if (workerTrigger) {
+      result.checks.workerTrigger = 'OK – spouštěč processDocumentQueue_ existuje';
+    } else {
+      result.checks.workerTrigger = 'NENÍ – žádná čekající úloha, proto nebyl vytvořen';
+    }
+    result.ok = result.checks.geminiApiKey.indexOf('OK') === 0 &&
+      result.checks.driveFolder.indexOf('OK') === 0 &&
+      result.checks.memberList.indexOf('OK') === 0;
+  } catch (err) {
+    result.ok = false;
+    result.error = String(err && err.stack || err);
+  }
+  return result;
 }
 
 function getDocumentUploadFolder_() {
