@@ -108,6 +108,12 @@ function processDocumentQueue_() {
   }
 }
 
+function authorizeDocumentTriggers() {
+  ScriptApp.getProjectTriggers();
+  ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
+  return 'Oprávnění pro časové spouštěče bylo uděleno.';
+}
+
 function runDocumentDiagnostic_() {
   var result = {
     testedAt: new Date().toISOString(),
