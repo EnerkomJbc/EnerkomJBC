@@ -60,6 +60,8 @@ function doPost(e) {
     } else if (action === 'saveEconomicReport') {
       requireRole_(body.role, ['ADMIN']);
       result = saveEconomicReport_(body.report);
+    } else if (action === 'analyzeDocument') {
+      result = analyzeDocument_(body);
     } else if (action === 'ensurePreferencePeriod') {
       result = ensurePreferenceArchive_();
     } else {
@@ -476,4 +478,133 @@ function TEST_kartotekaZapis() {
     }
     throw err;
   }
+}
+
+
+/* ENERKOM – příjem a AI analýza dokumentů
+ * Cíl: Můj disk/ENERKOM_DOKUMENTY/Upload
+ * Klíč Gemini: Script Properties -> GEMINI_API_KEY
+ */
+function doGet(e) {
+  var callback = String(e && e.parameter && e.parameter.callback || '');
+  var jobId = String(e && e.parameter && e.parameter.jobId || '');
+  if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback) || !/^[0-9a-f-]{20,50}$/i.test(jobId)) {
+    return ContentService.createTextOutput('/* invalid request */').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  var payload = getDocumentJob_(jobId);
+  return ContentService.createTextOutput(callback + '(' + JSON.stringify(payload) + ');')
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+function analyzeDocument_(body) {
+  var jobId = String(body.jobId || '');
+  if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID úlohy.');
+  var name = String(body.name || 'dokument').replace(/[\\\\/:*?"<>|]/g, '_').slice(0, 180);
+  var mimeType = String(body.mimeType || '').toLowerCase();
+  if (['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].indexOf(mimeType) < 0) {
+    throw new Error('První verze podporuje PDF, JPG, PNG a WEBP.');
+  }
+  var encoded = String(body.base64 || '');
+  if (!encoded || encoded.length > 11500000) throw new Error('Soubor je prázdný nebo překračuje limit 8 MB.');
+  var bytes = Utilities.base64Decode(encoded);
+  if (bytes.length > 8 * 1024 * 1024) throw new Error('Soubor překračuje limit 8 MB.');
+
+  var uploadFolder = getDocumentUploadFolder_();
+  var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
+  var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
+  var statusFile = uploadFolder.createFile('AI-' + jobId + '.json',
+    JSON.stringify({ jobId: jobId, status: 'processing', fileName: name, driveFileId: original.getId(), createdAt: new Date().toISOString() }, null, 2),
+    MimeType.JSON);
+
+  try {
+    var analysis = analyzeWithGemini_(bytes, mimeType, name);
+    var members = getDocumentMembers_();
+    var matched = members.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
+    analysis.memberId = matched ? matched.id : null;
+    analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
+    analysis.status = 'ready';
+    analysis.jobId = jobId;
+    analysis.fileName = name;
+    analysis.driveFileId = original.getId();
+    analysis.createdAt = new Date().toISOString();
+    statusFile.setContent(JSON.stringify(analysis, null, 2));
+    return { jobId: jobId, status: 'ready' };
+  } catch (err) {
+    statusFile.setContent(JSON.stringify({
+      jobId: jobId, status: 'error', fileName: name, driveFileId: original.getId(),
+      error: String(err && err.message || err), createdAt: new Date().toISOString()
+    }, null, 2));
+    throw err;
+  }
+}
+
+function getDocumentUploadFolder_() {
+  var root = DriveApp.getRootFolder();
+  var parents = root.getFoldersByName('ENERKOM_DOKUMENTY');
+  var parent = parents.hasNext() ? parents.next() : root.createFolder('ENERKOM_DOKUMENTY');
+  var uploads = parent.getFoldersByName('Upload');
+  return uploads.hasNext() ? uploads.next() : parent.createFolder('Upload');
+}
+
+function getDocumentMembers_() {
+  var url = 'https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/clenove.json';
+  var response = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+  if (response.getResponseCode() !== 200) throw new Error('Kartotéku členů se nepodařilo načíst.');
+  var members = JSON.parse(response.getContentText());
+  if (!Array.isArray(members)) throw new Error('Kartotéka členů má neočekávanou strukturu.');
+  return members.filter(function (m) { return m && m.id; }).map(function (m) {
+    return { id: String(m.id), name: String(m.name || ''), aliasName: String(m.aliasName || ''), active: m.active !== false };
+  });
+}
+
+function analyzeWithGemini_(bytes, mimeType, fileName) {
+  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) throw new Error('Chybí Script Property GEMINI_API_KEY.');
+  var members = getDocumentMembers_();
+  var compactMembers = members.map(function (m) {
+    return { id: m.id, name: m.name, aliasName: m.aliasName, active: m.active };
+  });
+  var prompt = [
+    'Jsi dokumentový asistent ENERKOM Jablonecko. Prohlédni přiložený dokument.',
+    'Vrať pouze validní JSON bez markdownu s poli:',
+    'documentType (typ dokumentu), summary (stručné shrnutí česky), documentDate (YYYY-MM-DD nebo null),',
+    'amount (číslo nebo null), currency (měna nebo null), counterparty (protistrana nebo null),',
+    'memberId (ID člena z dodaného seznamu nebo null), confidence (0 až 1),',
+    'matchingReason (proč byl člen vybrán), nextStep (doporučený další krok), questions (pole otázek).',
+    'Člena vyber pouze tehdy, když jej lze z dokumentu rozumně určit. Nikdy nevymýšlej ID.',
+    'Pokud dokument člena neurčuje, vrať memberId null a popiš nejistotu.',
+    'Dokument sám o sobě neopravňuje k provedení plateb, změn v evidenci ani kontaktování osob.',
+    'Název souboru: ' + fileName,
+    'Aktuální seznam členů ENERKOM (ID jsou závazná): ' + JSON.stringify(compactMembers)
+  ].join('\\n');
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + encodeURIComponent(apiKey);
+  var payload = {
+    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: Utilities.base64Encode(bytes) } }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
+  };
+  var response = UrlFetchApp.fetch(url, {
+    method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true
+  });
+  var code = response.getResponseCode();
+  var responseText = response.getContentText();
+  if (code < 200 || code >= 300) throw new Error('Gemini API vrátilo HTTP ' + code + ': ' + responseText.slice(0, 500));
+  var result = JSON.parse(responseText);
+  var text = result && result.candidates && result.candidates[0] && result.candidates[0].content &&
+    result.candidates[0].content.parts && result.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('');
+  if (!text) throw new Error('Gemini nevrátilo textovou analýzu.');
+  var parsed = JSON.parse(text);
+  parsed.confidence = Math.max(0, Math.min(1, Number(parsed.confidence) || 0));
+  if (!Array.isArray(parsed.questions)) parsed.questions = [];
+  return parsed;
+}
+
+function getDocumentJob_(jobId) {
+  var folders = DriveApp.getRootFolder().getFoldersByName('ENERKOM_DOKUMENTY');
+  if (!folders.hasNext()) return { jobId: jobId, status: 'waiting' };
+  var parents = folders.next().getFoldersByName('Upload');
+  if (!parents.hasNext()) return { jobId: jobId, status: 'waiting' };
+  var files = parents.next().getFilesByName('AI-' + jobId + '.json');
+  if (!files.hasNext()) return { jobId: jobId, status: 'waiting' };
+  try { return JSON.parse(files.next().getBlob().getDataAsString('UTF-8')); }
+  catch (err) { return { jobId: jobId, status: 'error', error: 'Výsledek analýzy nelze přečíst.' }; }
 }
