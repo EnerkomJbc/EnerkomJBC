@@ -80,6 +80,9 @@ function processDocumentQueue_() {
       var timings = { driveReadMs: 0, geminiTotalMs: 0, geminiRequestMs: 0, geminiAttempts: 0, membersFetchMs: 0, resultSaveMs: 0, workerTotalMs: 0 };
       job.status = 'processing';
       job.processingStartedAt = new Date().toISOString();
+      job.stage = 'Načítám dokument z Disku';
+      job.stageUpdatedAt = new Date().toISOString();
+      job.timings = timings;
       statusFile.setContent(JSON.stringify(job, null, 2));
       try {
         var driveReadStartedAt = Date.now();
@@ -88,17 +91,30 @@ function processDocumentQueue_() {
         var bytes = blob.getBytes();
         timings.driveReadMs = Date.now() - driveReadStartedAt;
 
+        job.stage = 'Načítám seznam členů';
+        job.stageUpdatedAt = new Date().toISOString();
+        job.timings = timings;
+        statusFile.setContent(JSON.stringify(job, null, 2));
+        var membersStartedAt = Date.now();
+        var members = getDocumentMembers_();
+        timings.membersFetchMs = Date.now() - membersStartedAt;
+
+        job.stage = 'Odesláno do Gemini – čekám na analýzu';
+        job.stageUpdatedAt = new Date().toISOString();
+        job.timings = timings;
+        statusFile.setContent(JSON.stringify(job, null, 2));
         var geminiStartedAt = Date.now();
-        var analysis = analyzeWithGemini_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()));
+        var analysis = analyzeWithGemini_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()), members);
         timings.geminiTotalMs = Date.now() - geminiStartedAt;
         var geminiTimings = analysis._timings || {};
         timings.geminiRequestMs = geminiTimings.geminiRequestMs || 0;
         timings.geminiAttempts = geminiTimings.geminiAttempts || 0;
         delete analysis._timings;
 
-        var membersStartedAt = Date.now();
-        var members = getDocumentMembers_();
-        timings.membersFetchMs = Date.now() - membersStartedAt;
+        job.stage = 'Gemini dokončilo analýzu – ukládám výsledek';
+        job.stageUpdatedAt = new Date().toISOString();
+        job.timings = timings;
+        statusFile.setContent(JSON.stringify(job, null, 2));
         var matched = members.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
         analysis.memberId = matched ? matched.id : null;
         analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
@@ -211,10 +227,10 @@ function getDocumentMembers_() {
   });
 }
 
-function analyzeWithGemini_(bytes, mimeType, fileName) {
+function analyzeWithGemini_(bytes, mimeType, fileName, members) {
   var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   if (!apiKey) throw new Error('Chybí Script Property GEMINI_API_KEY.');
-  var members = getDocumentMembers_();
+  if (!Array.isArray(members)) throw new Error('Seznam členů nebyl předán do analýzy.');
   var compactMembers = members.map(function (m) {
     return { id: m.id, name: m.name, aliasName: m.aliasName, active: m.active };
   });
@@ -234,7 +250,11 @@ function analyzeWithGemini_(bytes, mimeType, fileName) {
   var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + encodeURIComponent(apiKey);
   var payload = {
     contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: Utilities.base64Encode(bytes) } }] }],
-    generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: 0.1,
+      thinkingConfig: { thinkingLevel: 'LOW' }
+    }
   };
   var response;
   var code;
