@@ -34,7 +34,7 @@ function doPost(e) {
       JSON.stringify({
         jobId: jobId, status: 'queued', fileName: name,
         mimeType: mimeType, driveFileId: original.getId(), createdAt: new Date().toISOString()
-      }, null, 2), MimeType.JSON);
+      }, null, 2), 'application/json');
 
     ScriptApp.newTrigger('processDocumentQueue_').timeBased().after(1000).create();
     return ContentService.createTextOutput(JSON.stringify({ ok: true, jobId: jobId, status: 'queued' }))
@@ -66,7 +66,7 @@ function processDocumentQueue_() {
   if (!lock.tryLock(1000)) return;
   try {
     var uploadFolder = getDocumentUploadFolder_();
-    var files = uploadFolder.getFilesByType(MimeType.JSON);
+    var files = uploadFolder.getFilesByType('application/json');
     while (files.hasNext()) {
       var statusFile = files.next();
       var statusName = statusFile.getName();
@@ -120,7 +120,7 @@ function runDocumentDiagnostic_() {
 
     var folder = getDocumentUploadFolder_();
     result.checks.driveFolder = 'OK – ' + folder.getName();
-    var files = folder.getFilesByType(MimeType.JSON);
+    var files = folder.getFilesByType('application/json');
     var queued = [];
     while (files.hasNext()) {
       var file = files.next();
