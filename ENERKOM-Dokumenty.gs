@@ -83,6 +83,10 @@ function processDocumentQueue_() {
         job.stageUpdatedAt = new Date().toISOString();
         statusFile.setContent(JSON.stringify(job, null, 2));
       }
+      if (job.status === 'queued' && job.retryAfter && new Date(job.retryAfter).getTime() > Date.now()) {
+        hasPending = true;
+        continue;
+      }
       if (job.status !== 'queued' && !(job.status === 'processing' && job.geminiInteractionId)) continue;
 
       var workerStartedAt = Date.now();
@@ -112,12 +116,14 @@ function processDocumentQueue_() {
 
           job.stage = 'Odesílám analýzu do Gemini na pozadí';
           job.stageUpdatedAt = new Date().toISOString();
+          job.geminiAttempts = Number(job.geminiAttempts || 0) + 1;
+          delete job.retryAfter;
+          timings.geminiAttempts = job.geminiAttempts;
           job.timings = timings;
           statusFile.setContent(JSON.stringify(job, null, 2));
           var submitStartedAt = Date.now();
           var interaction = startGeminiInteraction_(bytes, String(job.mimeType || blob.getContentType()), String(job.fileName || original.getName()), members);
           timings.geminiRequestMs = Date.now() - submitStartedAt;
-          timings.geminiAttempts = 1;
           job.status = 'processing';
           job.geminiInteractionId = interaction.id;
           job.geminiSubmittedAt = new Date().toISOString();
@@ -169,13 +175,29 @@ function processDocumentQueue_() {
         }
       } catch (err) {
         timings.workerTotalMs = Date.now() - workerStartedAt;
-        var errorResult = {
-          jobId: job.jobId, status: 'error', fileName: job.fileName,
-          driveFileId: job.driveFileId, error: String(err && err.message || err),
-          createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings
-        };
-        statusFile.setContent(JSON.stringify(errorResult, null, 2));
-        Logger.log('DOKUMENTY ERROR | ' + job.jobId + ' | ' + String(err && err.stack || err));
+        var errorMessage = String(err && err.message || err);
+        var attemptsUsed = Number(job.geminiAttempts || timings.geminiAttempts || 1);
+        if (isRetryableGeminiError_(errorMessage) && attemptsUsed < 3) {
+          if (job.geminiInteractionId) deleteGeminiInteraction_(String(job.geminiInteractionId));
+          job.status = 'queued';
+          delete job.geminiInteractionId;
+          delete job.geminiSubmittedAt;
+          job.retryAfter = new Date(Date.now() + 30000 * attemptsUsed).toISOString();
+          job.stage = 'Gemini je dočasně nedostupné – opakuji pokus ' + (attemptsUsed + 1) + '/3';
+          job.stageUpdatedAt = new Date().toISOString();
+          job.timings = timings;
+          statusFile.setContent(JSON.stringify(job, null, 2));
+          hasPending = true;
+          Logger.log('DOKUMENTY RETRY | ' + job.jobId + ' | pokus ' + (attemptsUsed + 1) + '/3 | ' + errorMessage);
+        } else {
+          var errorResult = {
+            jobId: job.jobId, status: 'error', fileName: job.fileName,
+            driveFileId: job.driveFileId, error: errorMessage,
+            createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings
+          };
+          statusFile.setContent(JSON.stringify(errorResult, null, 2));
+          Logger.log('DOKUMENTY ERROR | ' + job.jobId + ' | ' + String(err && err.stack || err));
+        }
       }
     }
   } finally {
@@ -184,6 +206,18 @@ function processDocumentQueue_() {
   if (hasPending) {
     scheduleDocumentWorker_(10000);
   }
+}
+
+function isRetryableGeminiError_(message) {
+  var text = String(message || '').toUpperCase();
+  return text.indexOf('UNAVAILABLE') >= 0 ||
+    text.indexOf('HIGH DEMAND') >= 0 ||
+    text.indexOf('HTTP 503') >= 0 ||
+    text.indexOf('RESOURCE_EXHAUSTED') >= 0 ||
+    text.indexOf('HTTP 429') >= 0 ||
+    text.indexOf('HTTP 500') >= 0 ||
+    text.indexOf('HTTP 502') >= 0 ||
+    text.indexOf('HTTP 504') >= 0;
 }
 
 function startGeminiInteraction_(bytes, mimeType, fileName, members) {
