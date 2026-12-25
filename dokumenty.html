@@ -44,6 +44,16 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 <h2>Výsledek analýzy</h2>
 <div id="fields"></div>
 </section>
+<details class="document-help">
+<summary>Nápověda a stav vývoje</summary>
+<div>
+<p><strong>Jak stránka pracuje:</strong> Vybraný PDF nebo obrázek (JPG, PNG, WEBP, nejvýše 8 MB) se ukládá do Google Drive do složky ENERKOM_DOKUMENTY/Upload. Samostatný Apps Script ENERKOM-Dokumenty předá dokument službě Gemini k analýze. Výsledek je pouze návrh; Kartotéka ani účetní evidence se automaticky nemění.</p>
+<p><strong>Co je hotové:</strong> Samostatný Apps Script a úložiště na Drive, načítání seznamu členů z DATA_WEB/CLENOVE/clenove.json, asynchronní předání analýzy Gemini a průběžná kontrola stavu. Diagnostika v dřívějším testu potvrdila uložený API klíč, složku Upload, načtení 37 členů a existenci spouštěče. Nejméně jedna faktura byla úspěšně analyzována.</p>
+<p><strong>Co nyní nefunguje spolehlivě:</strong> Některé analýzy zůstávají dlouho ve stavu processing, zatímco Gemini vrací in_progress. Stránka čeká nejvýše 5 minut a poté zobrazí timeout, ale tím se běžící úloha na serveru nezastaví. Worker zatím nemá vlastní časový limit pro dlouho běžící interakci a opakuje kontroly přibližně po 10 sekundách. Aktuální živý stav jednotlivých úloh nebyl při posledním ověření potvrzen.</p>
+<p><strong>Kde jsme skončili:</strong> Poslední změna Apps Scriptu je commit fa73deced03af77c527c6120018c496debcdff97 v souboru ENERKOM-Dokumenty.gs. Ošetřuje konečné stavy failed, cancelled, incomplete a neobsloužené stavy requires_continuation/requires_action. Neřeší dlouhé setrvání ve stavu in_progress. Změna byla uživatelem nasazena.</p>
+<p><strong>Pokračování příště:</strong> Nejprve zjistit skutečný stav existujících Gemini interakcí přes diagnostiku Apps Scriptu. Běžící interakce nemažte ani znovu neodesílejte naslepo. Poté upravit pouze ENERKOM-Dokumenty.gs: bezpečně ošetřit dlouhé zpracování a plánování kontrol, zachovat existující interakci a zabránit nekonečnému stavu processing. Před nasazením zkontrolovat, že diff obsahuje jen požadovanou změnu.</p>
+</div>
+</details>
 <small>Analýza je pouze návrh. Kartotéka ani účetní evidence se automaticky nemění.</small>
 </main>
 <script>
