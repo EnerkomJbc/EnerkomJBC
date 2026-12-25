@@ -83,6 +83,18 @@ function processDocumentQueue_() {
         job.stageUpdatedAt = new Date().toISOString();
         statusFile.setContent(JSON.stringify(job, null, 2));
       }
+      // Jednorázová obnova již chybových úloh po dočasné nedostupnosti Gemini.
+      if (job.status === 'error' && isRetryableGeminiError_(job.error) &&
+          Number(job.timings && job.timings.geminiAttempts || 1) < 3) {
+        job.geminiAttempts = Number(job.timings && job.timings.geminiAttempts || 1);
+        job.status = 'queued';
+        job.retryAfter = new Date(Date.now() + 30000 * job.geminiAttempts).toISOString();
+        job.stage = 'Gemini bylo dočasně nedostupné – zařazuji opakování';
+        job.stageUpdatedAt = new Date().toISOString();
+        delete job.error;
+        delete job.failedAt;
+        statusFile.setContent(JSON.stringify(job, null, 2));
+      }
       if (job.status === 'queued' && job.retryAfter && new Date(job.retryAfter).getTime() > Date.now()) {
         hasPending = true;
         continue;
