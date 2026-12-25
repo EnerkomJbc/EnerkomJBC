@@ -113,8 +113,8 @@ if(membersWrap&&membersTrigger&&membersPopover){
   membersTrigger.addEventListener('click',event=>{
     event.preventDefault();
     event.stopPropagation();
-    const open=membersPopover.classList.toggle('open');
-    membersTrigger.setAttribute('aria-expanded',String(open));
+    membersPopover.classList.add('open');
+    membersTrigger.setAttribute('aria-expanded','true');
   });
   document.addEventListener('click',event=>{
     if(!membersWrap.contains(event.target)){
