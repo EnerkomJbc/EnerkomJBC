@@ -69,14 +69,25 @@ function jsonp(jobId){return new Promise((resolve,reject)=>{
  });}
 async function waitForResult(jobId){
  const started=Date.now();
+ let checks=0;
  while(Date.now()-started<300000){
   await new Promise(resolve=>setTimeout(resolve,3000));
+  checks++;
   const data=await jsonp(jobId);
   if(data.status==='ready')return data;
   if(data.status==='error')throw new Error(data.error||'Analýza selhala.');
-  setStatus('Dokument je uložen. Gemini ho právě čte…');
+  const seconds=Math.floor((Date.now()-started)/1000);
+  if(data.status==='queued'){
+   setStatus('Dokument je uložen. Čeká ve frontě na spuštění analýzy.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+  }else if(data.status==='processing'){
+   setStatus('Analýza byla spuštěna. Gemini zpracovává dokument.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+  }else if(data.status==='waiting'){
+   setStatus('Server zatím nepotvrdil založení úlohy. Dokument ani analýzu zatím nelze považovat za potvrzené.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+  }else{
+   setStatus('Server odpověděl stavem: '+String(data.status||'neznámý')+'.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.');
+  }
  }
- throw new Error('Analýza trvá příliš dlouho. Originál zůstal uložený na Google Drive.');
+ throw new Error('Po 5 minutách nepřišel výsledek analýzy. Poslední stav serveru je uveden výše.');
 }
 function addField(label,value){
  const row=document.createElement('div');row.className='field';
