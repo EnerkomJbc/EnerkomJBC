@@ -65,6 +65,7 @@ function processDocumentQueue_() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
   var hasPending = false;
+  var nextWorkerDelayMs = null;
   try {
     var uploadFolder = getDocumentUploadFolder_();
     var files = uploadFolder.getFilesByType('application/json');
@@ -83,6 +84,18 @@ function processDocumentQueue_() {
         job.stageUpdatedAt = new Date().toISOString();
         statusFile.setContent(JSON.stringify(job, null, 2));
       }
+      // Obnova úloh odložených kvůli dennímu limitu Gemini.
+      if (job.status === 'error' && isGeminiRateLimitError_(job.error)) {
+        var failedAtMs = job.failedAt ? new Date(job.failedAt).getTime() : Date.now();
+        var rateLimitRetryAt = getGeminiRateLimitRetryAt_(job.error, failedAtMs);
+        job.status = 'queued';
+        job.retryAfter = new Date(Math.max(Date.now(), rateLimitRetryAt)).toISOString();
+        job.stage = 'Čekám na obnovení denního limitu Gemini';
+        job.stageUpdatedAt = new Date().toISOString();
+        delete job.error;
+        delete job.failedAt;
+        statusFile.setContent(JSON.stringify(job, null, 2));
+      }
       // Jednorázová obnova již chybových úloh po dočasné nedostupnosti Gemini.
       if (job.status === 'error' && isRetryableGeminiError_(job.error) &&
           Number(job.timings && job.timings.geminiAttempts || 1) < 3) {
@@ -97,6 +110,8 @@ function processDocumentQueue_() {
       }
       if (job.status === 'queued' && job.retryAfter && new Date(job.retryAfter).getTime() > Date.now()) {
         hasPending = true;
+        var remainingDelayMs = new Date(job.retryAfter).getTime() - Date.now();
+        if (nextWorkerDelayMs === null || remainingDelayMs < nextWorkerDelayMs) nextWorkerDelayMs = remainingDelayMs;
         continue;
       }
       if (job.status !== 'queued' && !(job.status === 'processing' && job.geminiInteractionId)) continue;
@@ -144,8 +159,10 @@ function processDocumentQueue_() {
           job.timings = timings;
           statusFile.setContent(JSON.stringify(job, null, 2));
           hasPending = true;
+          nextWorkerDelayMs = 10000;
         } else {
           hasPending = true;
+          nextWorkerDelayMs = 10000;
           job.stage = 'Kontroluji výsledek Gemini';
           job.stageUpdatedAt = new Date().toISOString();
           statusFile.setContent(JSON.stringify(job, null, 2));
@@ -200,7 +217,22 @@ function processDocumentQueue_() {
         timings.workerTotalMs = Date.now() - workerStartedAt;
         var errorMessage = String(err && err.message || err);
         var attemptsUsed = Number(job.geminiAttempts || timings.geminiAttempts || 1);
-        if (isRetryableGeminiError_(errorMessage) && attemptsUsed < 3) {
+        if (isGeminiRateLimitError_(errorMessage)) {
+          var retryAt = getGeminiRateLimitRetryAt_(errorMessage, Date.now());
+          if (job.geminiInteractionId) deleteGeminiInteraction_(String(job.geminiInteractionId));
+          job.status = 'queued';
+          delete job.geminiInteractionId;
+          delete job.geminiSubmittedAt;
+          job.retryAfter = new Date(retryAt).toISOString();
+          job.stage = 'Čekám na obnovení denního limitu Gemini';
+          job.stageUpdatedAt = new Date().toISOString();
+          job.timings = timings;
+          statusFile.setContent(JSON.stringify(job, null, 2));
+          hasPending = true;
+          var rateLimitDelayMs = Math.max(10000, retryAt - Date.now());
+          if (nextWorkerDelayMs === null || rateLimitDelayMs < nextWorkerDelayMs) nextWorkerDelayMs = rateLimitDelayMs;
+          Logger.log('DOKUMENTY RATE LIMIT | ' + job.jobId + ' | další pokus ' + job.retryAfter + ' | ' + errorMessage);
+        } else if (isRetryableGeminiError_(errorMessage) && attemptsUsed < 3) {
           if (job.geminiInteractionId) deleteGeminiInteraction_(String(job.geminiInteractionId));
           job.status = 'queued';
           delete job.geminiInteractionId;
@@ -227,8 +259,22 @@ function processDocumentQueue_() {
     lock.releaseLock();
   }
   if (hasPending) {
-    scheduleDocumentWorker_(10000);
+    scheduleDocumentWorker_(nextWorkerDelayMs === null ? 10000 : Math.max(10000, nextWorkerDelayMs));
   }
+}
+
+function isGeminiRateLimitError_(message) {
+  var text = String(message || '').toUpperCase();
+  return text.indexOf('HTTP 429') >= 0 || text.indexOf('TOO_MANY_REQUESTS') >= 0 ||
+    text.indexOf('RATE LIMIT EXCEEDED') >= 0 || text.indexOf('RESOURCE_EXHAUSTED') >= 0;
+}
+
+function getGeminiRateLimitRetryAt_(message, referenceTime) {
+  var text = String(message || '');
+  var match = text.match(/retry in\s+(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/i);
+  if (!match) return Date.now() + 60 * 60 * 1000;
+  var delayMs = (Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0)) * 1000;
+  return Number(referenceTime || Date.now()) + Math.max(delayMs, 60000);
 }
 
 function isRetryableGeminiError_(message) {
