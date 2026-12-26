@@ -179,7 +179,7 @@
         </svg>
         <div class="stat-info">
           <div class="stat-value-row">
-            <span class="stat-number" id="stat-zdroje-cislo">10</span>
+            <span class="stat-number" id="stat-zdroje-cislo">—</span>
           </div>
           <span class="stat-label" id="stat-zdroje-popisek">zdrojů</span>
         </div>
@@ -196,7 +196,7 @@
         </svg>
         <div class="stat-info">
           <div class="stat-value-row">
-            <span class="stat-number" id="stat-om-cislo">34</span>
+            <span class="stat-number" id="stat-om-cislo">—</span>
           </div>
           <span class="stat-label" id="stat-om-popisek">odběrných míst</span>
         </div>
@@ -209,7 +209,7 @@
         </svg>
         <div class="stat-info">
           <div class="stat-value-row">
-            <span class="stat-number" id="stat-energie-hodnota">12,31</span>
+            <span class="stat-number" id="stat-energie-hodnota">—</span>
             <span class="stat-unit" id="stat-energie-jednotka">MWh</span>
           </div>
           <span class="stat-label" id="stat-energie-popisek">sdílené energie</span>
@@ -228,7 +228,7 @@
         </svg>
         <div class="stat-info">
           <div class="stat-value-row">
-            <span class="stat-number" id="stat-clenove-cislo">44</span>
+            <span class="stat-number" id="stat-clenove-cislo">—</span>
           </div>
           <span class="stat-label" id="stat-clenove-popisek">členů</span>
         </div>
@@ -244,34 +244,21 @@
     const statEnergie = document.getElementById("stat-energie-hodnota");
     const statClenove = document.getElementById("stat-clenove-cislo");
 
-    function cisloStatistiky(value) {
-      const parsed = Number(String(value ?? "").replace(/\s/g, "").replace(",", "."));
-      return Number.isFinite(parsed) ? parsed : 0;
-    }
-
-    function zobrazStatistiky(progress = 1) {
-      const p = Math.max(0, Math.min(1, progress));
-      const zdroje = cisloStatistiky(WEB_DATA.statistiky.zdroje.cislo);
-      const odbery = cisloStatistiky(WEB_DATA.statistiky.odbernaMista.cislo);
-      const energie = cisloStatistiky(WEB_DATA.statistiky.sdilenaEnergie.hodnota);
-      const clenove = cisloStatistiky(WEB_DATA.statistiky.clenove.cislo);
-      statZdroje.textContent = Math.round(zdroje * p).toLocaleString("cs-CZ");
-      statOdbery.textContent = Math.round(odbery * p).toLocaleString("cs-CZ");
-      statEnergie.textContent = (energie * p).toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      statClenove.textContent = Math.round(clenove * p).toLocaleString("cs-CZ");
+    function zobrazStatistiky() {
+      // Statistiky se zobrazují pouze z aktuálního JSON; animace budíku je na nich nezávislá.
     }
 
     function nastavAktualniStatistiky(payload) {
       const aktualni = payload && payload.aktualni;
       const s = aktualni && aktualni.statistiky;
-      if (!s) return;
+      if (!s) throw new Error("V aktuálním JSON chybí statistiky.");
       const values = [s.zdroje, s.odbernaMista, s.sdilenaEnergieMWh, s.clenove].map(Number);
-      if (!values.every(Number.isFinite)) return;
+      if (!values.every(Number.isFinite)) throw new Error("Aktuální JSON obsahuje neplatné statistiky.");
 
-      WEB_DATA.statistiky.zdroje.cislo = String(values[0]);
-      WEB_DATA.statistiky.odbernaMista.cislo = String(values[1]);
-      WEB_DATA.statistiky.sdilenaEnergie.hodnota = values[2].toFixed(2).replace(".", ",");
-      WEB_DATA.statistiky.clenove.cislo = String(values[3]);
+      statZdroje.textContent = values[0].toLocaleString("cs-CZ");
+      statOdbery.textContent = values[1].toLocaleString("cs-CZ");
+      statEnergie.textContent = values[2].toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      statClenove.textContent = values[3].toLocaleString("cs-CZ");
 
       const posledni = WEB_DATA.milniky[WEB_DATA.milniky.length - 1];
       if (posledni && posledni.id === "soucasnost") {
@@ -289,7 +276,8 @@
         if (!response.ok) throw new Error("Aktuální statistiky nejsou dostupné.");
         nastavAktualniStatistiky(await response.json());
       } catch (error) {
-        console.info("Příběh používá poslední uložené statistiky z data.js.", error);
+        [statZdroje, statOdbery, statEnergie, statClenove].forEach(function(element) { element.textContent = "—"; });
+        throw error;
       }
     }
 
@@ -572,9 +560,11 @@
       }, delayMs);
     }
 
-    // Animace začne z okamžitě dostupných záložních dat. Aktuální JSON se načítá souběžně
-    // a případná novější čísla se bezpečně promítnou do právě probíhající animace.
-    nactiAktualniStatistiky().then(() => startAnimation(400));
+    // Nejdříve načíst aktuální uložený JSON, teprve potom spustit příběh.
+    // Při chybě načtení se zastaralá čísla nezobrazí.
+    nactiAktualniStatistiky()
+      .then(() => startAnimation(400))
+      .catch(error => console.error("Příběh se nepodařilo načíst z aktuálního JSON.", error));
 
     // Dvě překryté varianty slova se prolínají současně, bez prázdného okamžiku.
     // Jablonecku 2 s, přechod 1 s, Liberecku 1 s, přechod 1 s.
