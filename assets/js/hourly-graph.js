@@ -52,7 +52,7 @@ function hourlyParseCSV(text){text=String(text??'').replace(/^\uFEFF/,'');let li
  else init();
 })();
 
-const HOURLY_HOURLY_DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
+const HOURLY_DATA_BASE_URL='https://enerkomjbc.github.io/EnerkomJBC/';
 function hourlyGetElement(id){return document.getElementById(id)}
 function hourlyParseCSV(text){text=String(text??'').replace(/^\uFEFF/,'');let lines=text.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];let delim=lines[0].includes(';')?';':',';function split(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(v);v=''}else v+=c}a.push(v);return a}let h=split(lines.shift()).map(x=>x.trim().replace(/^\uFEFF/,''));let seen={};h=h.map(k=>{let n=seen[k]||0;seen[k]=n+1;return n?k+'.'+n:k});return lines.map(line=>{let row=split(line),o={};h.forEach((k,i)=>o[k]=row[i]??'');return o})}
 
