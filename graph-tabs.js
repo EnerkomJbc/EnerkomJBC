@@ -61,7 +61,7 @@ function initSwitcher(){
  const panelRemote=document.createElement('div');panelRemote.className='shared-graph-panel';panelRemote.id='sharedGraphPanelRemote';panelRemote.setAttribute('role','tabpanel');panelRemote.hidden=true;
  const panelSpot=document.createElement('div');panelSpot.className='shared-graph-panel shared-spot-panel';panelSpot.id='sharedGraphPanelSpot';panelSpot.setAttribute('role','tabpanel');panelSpot.hidden=true;
  const remoteType=localType==='monthly'?'hourly':'monthly';
- const remoteUrl=remoteType==='hourly'?'hourly-graph.html?graphView=hourly&v=84-reveal-ready-1':'index.html?graphView=monthly&v=84-reveal-ready-1';
+ const remoteUrl=remoteType==='hourly'?'hourly-graph.html?graphView=hourly&v=1-shared-hourly-module-1':'index.html?graphView=monthly&v=84-reveal-ready-1';
  const frame=document.createElement('iframe');frame.className='shared-graph-frame';frame.title=remoteType==='hourly'?'Hodinová data z EDC':'Měsíční data z ECM';frame.loading='eager';frame.referrerPolicy='same-origin';
  panelRemote.appendChild(frame);
  const spotIntro=document.createElement('div');spotIntro.className='spot-preview-intro';
