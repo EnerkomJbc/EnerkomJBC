@@ -172,7 +172,43 @@ function showResult(data){
   const link=document.createElement('a');link.href='https://drive.google.com/open?id='+encodeURIComponent(data.driveFileId);link.target='_blank';link.rel='noopener';link.textContent='Otevřít uložený originál na Google Drive';
   row.append(link);fields.append(row);
  }
+ if(isAdmin()&&data.jobId&&data.status==='ready'){
+  const controls=document.createElement('div');controls.className='field';
+  const label=document.createElement('label');label.textContent='Cílový člen: ';label.htmlFor='documentMemberChoice';
+  const select=document.createElement('select');select.id='documentMemberChoice';
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Vyber člena';select.append(placeholder);
+  const confirm=document.createElement('button');confirm.type='button';confirm.textContent='Potvrdit zatřídění';
+  confirm.disabled=true;
+  fetch('DATA_WEB/CLENOVE/clenove.json?v='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Kartotéku členů se nepodařilo načíst.');return response.json();}).then(members=>{
+   members.filter(member=>member&&member.id&&member.name).sort((a,b)=>String(a.name).localeCompare(String(b.name),'cs')).forEach(member=>{
+    const option=document.createElement('option');option.value=String(member.id);option.textContent=String(member.name);select.append(option);
+   });
+   if(data.memberId)select.value=String(data.memberId);
+   confirm.disabled=!select.value;
+  }).catch(error=>{const message=document.createElement('span');message.textContent=' '+String(error&&error.message||error);controls.append(message);});
+  select.addEventListener('change',()=>{confirm.disabled=!select.value;});
+  confirm.addEventListener('click',()=>approveClassification(data.jobId,select.value,confirm));
+  controls.append(label,select,document.createTextNode(' '),confirm);fields.append(controls);
+ }
  result.style.display='block';
+}
+async function approveClassification(jobId,memberId,button){
+ if(!memberId)return;
+ button.disabled=true;
+ setStatus('Přesouvám originál do Kartotéky…',true);
+ try{
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'approveClassification',jobId:jobId,memberId:memberId})});
+  let moved=false;
+  for(let attempt=0;attempt<5;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,1000));
+   const data=await listPending();
+   if(!(data.documents||[]).some(item=>item.jobId===jobId)){moved=true;break;}
+  }
+  if(!moved)throw new Error('Server nepotvrdil přesun. Dokument zůstává v seznamu Upload.');
+  setStatus('Dokument byl zatříděn do Kartotéky člena.'); 
+  window.dispatchEvent(new Event('enerkom-documents-updated'));
+  refreshPending();
+ }catch(error){setStatus('Zatřídění nebylo potvrzeno: '+String(error&&error.message||error));button.disabled=false;}
 }
 async function processFile(file){
  result.style.display='none';
