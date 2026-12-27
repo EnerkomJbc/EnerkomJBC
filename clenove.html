@@ -390,9 +390,12 @@ body.members-analysis-open{overflow:hidden}
  const roleAdmin=document.getElementById("membersRoleAdmin");
  const roleCatalogAdmin=document.getElementById("membersRoleCatalogAdmin");
  const roleStatus=document.getElementById("membersRoleStatus");
- let activeRole="";
+ const ROLE_KEY="enerkomMembersRoleV1";
+ let activeRole=(()=>{try{return localStorage.getItem(ROLE_KEY)||""}catch(_){return ""}})();
  function setRole(role){
   activeRole=activeRole===role?"":role;
+  try{localStorage.setItem(ROLE_KEY,activeRole||"USER")}catch(_){}
+  window.dispatchEvent(new Event("enerkom-member-role-changed"));
   const adminOn=activeRole==="ADMIN",catalogOn=activeRole==="ADMIN-KARTOTEKA";
   roleAdmin.setAttribute("aria-pressed",String(adminOn));
   roleCatalogAdmin.setAttribute("aria-pressed",String(catalogOn));
@@ -404,6 +407,11 @@ body.members-analysis-open{overflow:hidden}
  }
  roleAdmin.addEventListener("click",()=>setRole("ADMIN"));
  roleCatalogAdmin.addEventListener("click",()=>setRole("ADMIN-KARTOTEKA"));
+ const initialAdmin=activeRole==="ADMIN",initialCatalog=activeRole==="ADMIN-KARTOTEKA";
+ roleAdmin.setAttribute("aria-pressed",String(initialAdmin));roleCatalogAdmin.setAttribute("aria-pressed",String(initialCatalog));
+ roleAdmin.querySelector(".role-state-dot").hidden=!initialAdmin;roleCatalogAdmin.querySelector(".role-state-dot").hidden=!initialCatalog;
+ roleStatus.textContent=initialAdmin?"Aktivní simulace: ADMIN – všechna připravovaná oprávnění":initialCatalog?"Aktivní simulace: ADMIN-kartotéka – správa kartotéky a zvýhodnění":"Simulace rolí: žádná role není aktivní";
+ document.documentElement.dataset.membersRole=activeRole||"NONE";
  const eanCheckOpen=document.getElementById("membersEanCheckOpen");
  const closeMemberModals=()=>document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal,#gdprModal").forEach(modal=>modal.style.display="none");
  const openMemberModal=id=>{closeMemberModals();const modal=document.getElementById(id);if(modal)modal.style.display="flex";};
