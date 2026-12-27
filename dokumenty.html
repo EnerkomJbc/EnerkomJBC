@@ -78,6 +78,13 @@ async function refreshPending(){
    const row=document.createElement('div');row.className='field';
    const label=document.createElement('strong');label.textContent=doc.fileName+' · '+doc.status;
    row.append(label);
+   if(doc.isDuplicate){
+    const note=document.createElement('span');note.textContent=' – duplicitní obsah, ponechat: '+String(doc.duplicateOfFileName||'původní kopie');row.append(note);
+    if(doc.status==='uploaded'||!doc.jobId){
+     const remove=document.createElement('button');remove.type='button';remove.textContent='Smazat duplicitní kopii';
+     remove.addEventListener('click',()=>deleteDuplicate(doc,remove));row.append(document.createTextNode(' '),remove);
+    }
+   }
    if(doc.status==='uploaded'&&doc.jobId){
     const button=document.createElement('button');button.type='button';button.textContent='Spustit analýzu';
     button.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,button));row.append(document.createTextNode(' '),button);
@@ -92,6 +99,27 @@ async function refreshPending(){
   if(!data.documents||!data.documents.length)pendingList.textContent='Ve složce Upload nejsou žádné čekající dokumenty.';
  }catch(error){pendingList.textContent=String(error&&error.message||error);}
 }
+async function deleteDuplicate(doc,button){
+ if(!doc.isDuplicate||!doc.duplicateOfDriveFileId)return;
+ const confirmation=window.confirm('Opravdu přesunout do koše duplicitní soubor „'+doc.fileName+'“? Zachována bude kopie „'+doc.duplicateOfFileName+'“. Obsah obou souborů server ještě jednou ověří.');
+ if(!confirmation)return;
+ button.disabled=true;
+ setStatus('Ověřuji a odstraňuji duplicitní kopii…',true);
+ try{
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'deleteDuplicate',driveFileId:doc.driveFileId,keepDriveFileId:doc.duplicateOfDriveFileId})});
+  let deleted=false;
+  for(let attempt=0;attempt<6;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,1000));
+   const data=await listPending();
+   if(!(data.documents||[]).some(item=>item.driveFileId===doc.driveFileId)){deleted=true;break;}
+  }
+  if(!deleted)throw new Error('Server nepotvrdil odstranění. Kopie zůstává v seznamu.');
+  setStatus('Duplicitní kopie byla přesunuta do koše. Zachovaná kopie zůstala beze změny.');
+  window.dispatchEvent(new Event('enerkom-documents-updated'));
+  refreshPending();
+ }catch(error){setStatus('Duplicitní kopii se nepodařilo odstranit: '+String(error&&error.message||error));button.disabled=false;}
+}
+
 async function startAnalysis(jobId,fileName,button){
  button.disabled=true;
  setStatus('Spouštím analýzu dokumentu: '+fileName,true);
@@ -112,6 +140,7 @@ input.addEventListener('change',()=>{if(input.files&&input.files[0])processFile(
 ['dragleave','drop'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag');}));
 drop.addEventListener('drop',e=>{const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(file)processFile(file);});
 function toBase64(file){return file.arrayBuffer().then(buffer=>{const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary);});}
+async function sha256File(file){const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());return Array.from(new Uint8Array(digest)).map(value=>value.toString(16).padStart(2,'0')).join('');}
 function jsonp(jobId){return new Promise((resolve,reject)=>{
  const callback='enerkomDoc_'+jobId.replace(/-/g,'');
  const script=document.createElement('script');
@@ -219,11 +248,19 @@ async function processFile(file){
  drop.style.pointerEvents='none';
  setStatus('Připravuji dokument k nahrání…',true);
  try{
+  const sha256=await sha256File(file);
+  const before=await listPending();
+  if((before.documents||[]).some(item=>item.sha256===sha256)){
+   setStatus('Stejný obsah už je uložen. Nová kopie nebyla vytvořena.');
+   window.dispatchEvent(new Event('enerkom-documents-updated'));
+   if(isAdmin())refreshPending();
+   return;
+  }
   const base64=await toBase64(file);
   const jobId=crypto.randomUUID();
   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'uploadOnly',jobId:jobId,name:file.name,mimeType:file.type,base64:base64})});
   const uploaded=await listPending();
-  if(!uploaded.ok||!(uploaded.documents||[]).some(item=>item.jobId===jobId))throw new Error('Server nepotvrdil uložení originálu do složky Upload.');
+  if(!uploaded.ok||!(uploaded.documents||[]).some(item=>item.sha256===sha256))throw new Error('Server nepotvrdil uložení originálu do složky Upload.');
   setStatus(isAdmin()?'Originál je uložen v Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
   window.dispatchEvent(new Event('enerkom-documents-updated'));
   if(isAdmin())refreshPending();
