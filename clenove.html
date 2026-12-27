@@ -382,7 +382,7 @@ body.members-analysis-open{overflow:hidden}
 </div>
 <script src="assets/js/enerkom-data-core.js?v=86-sds-loader-1"></script>
 <script src="shared-layout.js?v=88-role-indicator-1"></script>
-<script src="member-access.js?v=89-no-reload-unified"></script>
+<script src="member-access.js?v=89-unified-no-reload-2"></script>
 <script>
 (function(){
  "use strict";
@@ -412,6 +412,7 @@ body.members-analysis-open{overflow:hidden}
  roleAdmin.querySelector(".role-state-dot").hidden=!initialAdmin;roleCatalogAdmin.querySelector(".role-state-dot").hidden=!initialCatalog;
  roleStatus.textContent=initialAdmin?"Aktivní simulace: ADMIN – všechna připravovaná oprávnění":initialCatalog?"Aktivní simulace: ADMIN-kartotéka – správa kartotéky a zvýhodnění":"Simulace rolí: žádná role není aktivní";
  document.documentElement.dataset.membersRole=activeRole||"NONE";
+ window.addEventListener("enerkom-member-role-changed",()=>{const next=(()=>{try{return localStorage.getItem(ROLE_KEY)||"USER"}catch(_){return "USER"}})();if(next===activeRole)return;activeRole=next;const adminOn=activeRole==="ADMIN",catalogOn=activeRole==="ADMIN-KARTOTEKA";roleAdmin.setAttribute("aria-pressed",String(adminOn));roleCatalogAdmin.setAttribute("aria-pressed",String(catalogOn));roleAdmin.querySelector(".role-state-dot").hidden=!adminOn;roleCatalogAdmin.querySelector(".role-state-dot").hidden=!catalogOn;roleStatus.textContent=adminOn?"Aktivní simulace: ADMIN – všechna připravovaná oprávnění":catalogOn?"Aktivní simulace: ADMIN-kartotéka – správa kartotéky a zvýhodnění":"Simulace rolí: žádná role není aktivní";document.documentElement.dataset.membersRole=activeRole==="USER"?"NONE":activeRole;if(currentMemberId)renderMemberWorkspace(currentMemberId,null);});
  const eanCheckOpen=document.getElementById("membersEanCheckOpen");
  const closeMemberModals=()=>document.querySelectorAll("#membersPrinciplesModal,#membersEanCheckModal,#gdprModal").forEach(modal=>modal.style.display="none");
  const openMemberModal=id=>{closeMemberModals();const modal=document.getElementById(id);if(modal)modal.style.display="flex";};
