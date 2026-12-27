@@ -746,8 +746,41 @@ function initSystemMonitor(){
  if(enabled){panel.hidden=false;setCollapsed(collapsed);}
  render();setInterval(render,1000);
 }
+function initDocumentPendingBadge(){
+ const link=document.querySelector('.document-upload-btn');
+ if(!link)return;
+ const badge=document.createElement('span');
+ badge.className='document-pending-count';
+ badge.hidden=true;
+ badge.setAttribute('aria-label','Počet dokumentů čekajících na zatřídění');
+ link.append(badge);
+ const endpoint='https://script.google.com/macros/s/AKfycbycj6KHnPLHf9Z4K6YTsXoHXxNVZPqjt12_LFlr0fGGJdIrL18ZFGK0IfBWONGfFOBr/exec';
+ let requestPending=false;
+ function refresh(){
+  if(requestPending)return;
+  requestPending=true;
+  const callback='enerkomPendingBadge_'+Date.now();
+  const script=document.createElement('script');
+  const cleanup=()=>{delete window[callback];script.remove();requestPending=false;};
+  const timer=setTimeout(cleanup,15000);
+  window[callback]=data=>{
+   clearTimeout(timer);
+   const count=Math.max(0,Number(data&&data.count)||0);
+   badge.textContent=count>99?'99+':String(count);
+   badge.hidden=count===0;
+   link.setAttribute('aria-label',count?'Dokumenty – '+count+' čekajících na zatřídění':'Nahrát dokument');
+   cleanup();
+  };
+  script.onerror=()=>{clearTimeout(timer);cleanup();};
+  script.src=endpoint+'?action=listPending&callback='+callback+'&t='+Date.now();
+  document.head.append(script);
+ }
+ refresh();
+ window.addEventListener('enerkom-documents-updated',refresh);
+}
 document.addEventListener('DOMContentLoaded',()=>{
  if(!document.getElementById('sharedSiteHeader')&&!document.querySelector('.brand-header')) document.body.insertAdjacentHTML('afterbegin',HEADER);
+ initDocumentPendingBadge();
  window.ENERKOM_RENDER_FOOTER?.();
  initSystemMonitor();
 });
