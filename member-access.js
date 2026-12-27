@@ -22,7 +22,7 @@ function init(){
  members.addEventListener('click',event=>{if(!isUnlocked()){event.preventDefault();showLogin();}});
  backdrop.addEventListener('click',event=>{if(event.target===backdrop)close();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop.classList.contains('open'))close();});
- window.addEventListener('enerkom-member-role-changed',refresh);window.addEventListener('storage',event=>{if(event.key===KEY||event.key===ROLE_KEY){refresh();window.dispatchEvent(new Event('enerkom-member-role-changed'));}});refresh();if(/\/(clenove|cenove-skupiny|ekonomika-sdileni)\.html$/i.test(location.pathname)&&!isUnlocked())showLogin();
+ window.addEventListener('enerkom-member-role-changed',refresh);window.addEventListener('storage',event=>{if(event.key===KEY||event.key===ROLE_KEY){refresh();window.dispatchEvent(new Event('enerkom-member-role-changed'));}});refresh();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
