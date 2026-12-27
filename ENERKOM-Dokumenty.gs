@@ -18,6 +18,7 @@ function doPost(e) {
     if (action === 'uploadOnly') return uploadDocumentOnly_(body);
     if (action === 'startAnalysis') return startDocumentAnalysis_(body);
     if (action === 'approveClassification') return approveDocumentClassification_(body);
+    if (action === 'deleteDuplicate') return deleteDuplicateDocument_(body);
     if (action !== 'analyzeDocument') throw new Error('Neznámá operace.');
     var jobId = String(body.jobId || '');
     if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID úlohy.');
@@ -84,15 +85,27 @@ function uploadDocumentOnly_(body) {
   if (!encoded || encoded.length > 11500000) throw new Error('Soubor je prázdný nebo překračuje limit 8 MB.');
   var bytes = Utilities.base64Decode(encoded);
   if (bytes.length > 8 * 1024 * 1024) throw new Error('Soubor překračuje limit 8 MB.');
-  var uploadFolder = getDocumentUploadFolder_();
-  var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
-  var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
-  uploadFolder.createFile('AI-' + jobId + '.json', JSON.stringify({
-    jobId: jobId, status: 'uploaded', fileName: name, mimeType: mimeType,
-    driveFileId: original.getId(), createdAt: new Date().toISOString()
-  }, null, 2), 'application/json');
-  return ContentService.createTextOutput(JSON.stringify({ok:true, jobId:jobId, status:'uploaded'}))
-    .setMimeType(ContentService.MimeType.JSON);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) throw new Error('Probíhá jiná operace. Zkus to za chvíli.');
+  try {
+    var uploadFolder = getDocumentUploadFolder_();
+    var sha256 = getDocumentSha256_(bytes);
+    var existing = findDocumentByHash_(uploadFolder, sha256);
+    if (existing) {
+      return ContentService.createTextOutput(JSON.stringify({ok:true, duplicate:true, driveFileId:existing.getId(), sha256:sha256}))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
+    var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
+    uploadFolder.createFile('AI-' + jobId + '.json', JSON.stringify({
+      jobId: jobId, status: 'uploaded', fileName: name, mimeType: mimeType,
+      driveFileId: original.getId(), sha256: sha256, createdAt: new Date().toISOString()
+    }, null, 2), 'application/json');
+    return ContentService.createTextOutput(JSON.stringify({ok:true, jobId:jobId, status:'uploaded'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function startDocumentAnalysis_(body) {
@@ -137,6 +150,7 @@ function listPendingDocuments_() {
       driveFileId: file.getId(),
       createdAt: job ? job.createdAt : file.getDateCreated().toISOString(),
       status: job ? job.status : 'uploaded',
+      sha256: getDocumentSha256_(file.getBlob().getBytes()),
       documentType: job && job.documentType || null,
       summary: job && job.summary || null,
       documentDate: job && job.documentDate || null,
@@ -153,7 +167,92 @@ function listPendingDocuments_() {
     });
   }
   documents.sort(function(a,b){return String(b.createdAt).localeCompare(String(a.createdAt));});
+  var duplicateGroups = {};
+  documents.forEach(function(document) {
+    if (!document.sha256) return;
+    if (!duplicateGroups[document.sha256]) duplicateGroups[document.sha256] = [];
+    duplicateGroups[document.sha256].push(document);
+  });
+  Object.keys(duplicateGroups).forEach(function(hash) {
+    var group = duplicateGroups[hash];
+    if (group.length < 2) return;
+    group.sort(function(a,b) {
+      var rank = {ready:0, processing:1, queued:1, error:2, uploaded:3};
+      var rankDifference = (rank[a.status] === undefined ? 4 : rank[a.status]) -
+        (rank[b.status] === undefined ? 4 : rank[b.status]);
+      return rankDifference || String(a.createdAt).localeCompare(String(b.createdAt));
+    });
+    var original = group[0];
+    group.slice(1).forEach(function(duplicate) {
+      duplicate.isDuplicate = true;
+      duplicate.duplicateOfDriveFileId = original.driveFileId;
+      duplicate.duplicateOfFileName = original.fileName;
+    });
+  });
   return {ok:true, count:documents.length, documents:documents};
+}
+
+function deleteDuplicateDocument_(body) {
+  var duplicateId = String(body.driveFileId || '');
+  var keepId = String(body.keepDriveFileId || '');
+  if (!duplicateId || !keepId || duplicateId === keepId) throw new Error('Neplatné určení duplicitní kopie.');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) throw new Error('Probíhá jiná operace. Zkus to za chvíli.');
+  try {
+    var folder = getDocumentUploadFolder_();
+    var duplicateFile = null, keepFile = null;
+    var files = folder.getFiles();
+    while (files.hasNext()) {
+      var file = files.next();
+      if (file.getId() === duplicateId) duplicateFile = file;
+      if (file.getId() === keepId) keepFile = file;
+    }
+    if (!duplicateFile || !keepFile) throw new Error('Obě kopie musí být stále ve složce Upload.');
+    var duplicateHash = getDocumentSha256_(duplicateFile.getBlob().getBytes());
+    var keepHash = getDocumentSha256_(keepFile.getBlob().getBytes());
+    if (duplicateHash !== keepHash) throw new Error('Obsah souborů se neshoduje. Mazání bylo zastaveno.');
+    var statusFiles = folder.getFilesByType('application/json');
+    var metadataFile = null;
+    while (statusFiles.hasNext()) {
+      var candidate = statusFiles.next();
+      if (candidate.getName().indexOf('AI-') !== 0 || candidate.getName().slice(-5) !== '.json') continue;
+      try {
+        var job = JSON.parse(candidate.getBlob().getDataAsString('UTF-8'));
+        if (String(job.driveFileId || '') !== duplicateId) continue;
+        if (job.status !== 'uploaded') {
+          throw new Error('Tuto kopii nelze bezpečně odstranit: analytická úloha je ve stavu ' + job.status + '.');
+        }
+        metadataFile = candidate;
+        break;
+      } catch (metadataError) {
+        if (String(metadataError.message || '').indexOf('Tuto kopii nelze bezpečně odstranit') === 0) throw metadataError;
+      }
+    }
+    duplicateFile.setTrashed(true);
+    if (metadataFile) metadataFile.setTrashed(true);
+    return ContentService.createTextOutput(JSON.stringify({ok:true, deletedDriveFileId:duplicateId}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getDocumentSha256_(bytes) {
+  var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, bytes);
+  return digest.map(function(value) {
+    var byte = (value + 256) % 256;
+    return ('0' + byte.toString(16)).slice(-2);
+  }).join('');
+}
+
+function findDocumentByHash_(folder, sha256) {
+  var files = folder.getFiles();
+  while (files.hasNext()) {
+    var file = files.next();
+    if (file.getMimeType() === 'application/json' && /^AI-.*\.json$/i.test(file.getName())) continue;
+    if (getDocumentSha256_(file.getBlob().getBytes()) === sha256) return file;
+  }
+  return null;
 }
 
 function approveDocumentClassification_(body) {
