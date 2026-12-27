@@ -186,7 +186,9 @@ async function processFile(file){
   const base64=await toBase64(file);
   const jobId=crypto.randomUUID();
   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'uploadOnly',jobId:jobId,name:file.name,mimeType:file.type,base64:base64})});
-  setStatus(isAdmin()?'Originál je předán do Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
+  const uploaded=await listPending();
+  if(!uploaded.ok||!(uploaded.documents||[]).some(item=>item.jobId===jobId))throw new Error('Server nepotvrdil uložení originálu do složky Upload.');
+  setStatus(isAdmin()?'Originál je uložen v Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
   if(isAdmin())refreshPending();
  }catch(error){setStatus('Zpracování se nepodařilo dokončit: '+String(error&&error.message||error));}
  finally{drop.style.pointerEvents='auto';input.value='';}
