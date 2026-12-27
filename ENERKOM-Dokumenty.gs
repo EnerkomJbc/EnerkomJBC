@@ -17,6 +17,7 @@ function doPost(e) {
     var action = String(body.action || '');
     if (action === 'uploadOnly') return uploadDocumentOnly_(body);
     if (action === 'startAnalysis') return startDocumentAnalysis_(body);
+    if (action === 'approveClassification') return approveDocumentClassification_(body);
     if (action !== 'analyzeDocument') throw new Error('Neznámá operace.');
     var jobId = String(body.jobId || '');
     if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID úlohy.');
@@ -153,6 +154,45 @@ function listPendingDocuments_() {
   }
   documents.sort(function(a,b){return String(b.createdAt).localeCompare(String(a.createdAt));});
   return {ok:true, count:documents.length, documents:documents};
+}
+
+function approveDocumentClassification_(body) {
+  var jobId = String(body.jobId || '');
+  var memberId = String(body.memberId || '');
+  if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID dokumentu.');
+  if (!memberId) throw new Error('Vyber člena pro zatřídění.');
+  var members = getDocumentMembers_();
+  var member = members.filter(function(item){return item.id === memberId;})[0];
+  if (!member) throw new Error('Vybraný člen nebyl nalezen v kartotéce.');
+  var rootFolders = DriveApp.getRootFolder().getFoldersByName('ENERKOM_DOKUMENTY');
+  if (!rootFolders.hasNext()) throw new Error('Složka ENERKOM_DOKUMENTY nebyla nalezena.');
+  var kartotekaFolders = rootFolders.next().getFoldersByName('Kartoteka');
+  if (!kartotekaFolders.hasNext()) throw new Error('Složka Kartoteka nebyla nalezena. Nové složky se automaticky nezakládají.');
+  var memberFolders = kartotekaFolders.next().getFoldersByName(member.name);
+  if (!memberFolders.hasNext()) throw new Error('Složka člena "' + member.name + '" neexistuje. Dokument zůstává v Uploadu; nová složka nebyla založena.');
+  var uploadFolder = getDocumentUploadFolder_();
+  var statusFiles = uploadFolder.getFilesByName('AI-' + jobId + '.json');
+  if (!statusFiles.hasNext()) throw new Error('Dokument nebyl nalezen ve složce Upload.');
+  var statusFile = statusFiles.next();
+  var job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
+  if (job.status !== 'ready') throw new Error('Zatřídit lze pouze dokument s dokončenou analýzou.');
+  var original = null;
+  var uploadFiles = uploadFolder.getFiles();
+  while (uploadFiles.hasNext()) {
+    var candidate = uploadFiles.next();
+    if (candidate.getId() === String(job.driveFileId || '')) { original = candidate; break; }
+  }
+  if (!original) throw new Error('Originál už není ve složce Upload.');
+  var destination = memberFolders.next();
+  original.moveTo(destination);
+  job.status = 'classified';
+  job.memberId = member.id;
+  job.memberName = member.name;
+  job.targetFolder = 'ENERKOM_DOKUMENTY/Kartoteka/' + member.name;
+  job.classificationConfirmedAt = new Date().toISOString();
+  statusFile.setContent(JSON.stringify(job, null, 2));
+  return ContentService.createTextOutput(JSON.stringify({ok:true,jobId:jobId,status:'classified',memberName:member.name}))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function processDocumentQueue_() {
