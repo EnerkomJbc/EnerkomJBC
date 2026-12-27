@@ -180,7 +180,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V86</div></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V89</div></div>
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
@@ -270,7 +270,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <h2>ER model kartotéky</h2>
   <p class="topology-intro">Model vychází z aktuálních polí JSON souborů v <code>DATA_WEB/CLENOVE/</code>. Zobrazuje doložené identifikátory a přímé odkazy; nevymýšlí samostatné databázové klíče, které v datech nejsou.</p>
   <div class="entity-grid">
-   <article class="entity"><h3>ČLENOVÉ · clenove.json</h3><div class="entity-sub">33 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>kind, name</li><li>firstName, lastName, companyName</li><li>ico, dic, birthDate, address</li><li>contacts[], customAttributes[]</li><li>credentials[], source</li></ul></article>
+   <article class="entity"><h3>ČLENOVÉ · clenove.json</h3><div class="entity-sub">37 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>kind, name</li><li>firstName, lastName, companyName</li><li>ico, dic, birthDate, address</li><li>contacts[], customAttributes[]</li><li>credentials[], source</li></ul></article>
    <article class="entity"><h3>ENERGETICKÁ MÍSTA · energeticka-mista.json</h3><div class="entity-sub">38 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>name, address, description</li><li>customAttributes[]</li><li>source</li></ul></article>
    <article class="entity"><h3>EAN · eany.json</h3><div class="entity-sub">46 záznamů · PK: id</div><ul><li><span class="key">id</span>, ean, direction</li><li>validFrom, validTo</li><li><span class="key">memberId</span> → clenove.id</li><li><span class="key">energySiteId</span> → energeticka-mista.id</li><li>meteringPointId</li><li>customAttributes[], source, sourceData</li></ul></article>
    <article class="entity"><h3>VAZBY · vazby.json</h3><div class="entity-sub">136 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li><span class="key">fromEntity</span>, <span class="key">toEntity</span></li><li>role</li><li>validFrom, validTo</li><li>recordedAt, source</li></ul></article>
@@ -286,8 +286,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>clenove.html</strong><p>Kartotéka; načítá JSON evidenci CLENOVE a používá společnou hlavičku i přístupový modul.</p></div></article>
     <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>cenove-skupiny.html</strong><p>Evidence cenových pravidel pro relace EANd → EANo; načítá měsíční pravidla a hodinové součty EDC.</p></div></article>
     <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>ekonomika-sdileni.html</strong><p>Finanční přehled sdílení; propojuje skutečné množství z EDC s cenovými pravidly a připravuje reporty a CSV.</p></div></article>
-   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>topologie.html</strong><p>Technický přehled datových toků, ER modelu, stránek a programových součástí.</p></div></article>
-   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>hourly-graph.html</strong><p>Samostatný pohled hodinových dat; používá jej grafový přepínač v rámci vloženého pohledu.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>fakturace.html</strong><p>Pracovní přehled částek, číselných řad a kontrolních soupisů MARFY; stavy se ukládají lokálně v prohlížeči.</p></div></article> <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>akvizice.html</strong><p>Připravené rozhraní se schváleným klíčem provizí 2027; výpočty, načítání reportů a uzávěrky zatím nejsou implementované.</p></div></article> <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>topologie.html</strong><p>Technický přehled datových toků, ER modelu, stránek a programových součástí.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>dokumenty.html</strong><p>Nahrávání originálů do soukromého Google Drive/Upload a asynchronní analýza Gemini; zatřiďování čeká na schvalovací workflow ADMIN.</p></div></article> <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>hourly-graph.html</strong><p>Samostatný pohled hodinových dat; používá jej grafový přepínač v rámci vloženého pohledu.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>DATA_WEB/pribeh/index.html</strong><p>Samostatná prezentační část příběhu ENERKOM, otevíraná z loga v hlavičce.</p></div></article>
   </div>
   <details class="topology-footnote"><summary>Historické a pomocné HTML soubory v repozitáři</summary><p><code>49-enerkom-jablonecko-struktura-a-cistota-dat.html</code>, <code>52-enerkom-jablonecko.html</code>, <code>53-enerkom-jablonecko.html</code>, <code>56-enerkom-jablonecko-semafor.html</code>, <code>56-enerkom-jablonecko-semafor-6-mesicu.html</code> a <code>preview-v54.html</code>. Nejsou součástí běžné hlavní navigace.</p></details>
@@ -298,7 +298,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <div class="catalog-grid">
    <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>shared-layout.js</strong><p>Vkládá společnou hlavičku a zápatí, ovládá nabídky v hlavičce, historii, společné informační panely a navigační akce.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>member-access.js</strong><p>Přihlášení a lokální stav přístupu do kartotéky; používá se na hlavních stránkách.</p></div></article>
-   <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>graph-tabs.js</strong><p>Přepíná měsíční, hodinový a SPOT grafový pohled; hodinová data vkládá jako samostatnou stránku.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>DATA_WEB/pribeh/rozcestnik.js</strong><p>Společný rozcestník pro hlavní stránky mimo Příběh; obsahuje lokální FAQ chatbot, nikoli napojenou externí AI službu.</p></div></article> <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>graph-tabs.js</strong><p>Přepíná měsíční, hodinový a SPOT grafový pohled; hodinová data vkládá jako samostatnou stránku.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>allocation-worker-2.1.js</strong><p>Aktivní výpočetní worker používaný stránkou Alokace. Soubory allocation-worker.js a allocation-worker-2.0.js jsou historické varianty.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">CSS</div><div><strong>shared-layout.css</strong><p>Společný vzhled hlavičky, zápatí, menu a sdílených překryvných oken.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">CSS</div><div><strong>alokace.css</strong><p>Rozvržení a vizuální pravidla stránky Alokace.</p></div></article>
@@ -315,7 +315,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    <article class="file-group"><h3>DATA_WEB/2026/</h3><p>Zdrojová data podle systému a období.</p><span class="file-chip"><code>data_edc/</code> · CSV z EDC</span><span class="file-chip"><code>data_marfy/</code> · CSV z MARFY</span><span class="file-chip"><code>data_spot/</code> · archiv SPOT</span></article>
    <article class="file-group"><h3>DATA_WEB/HOURLY/</h3><p>Hodinové soubory pro grafy.</p><span class="file-chip"><code>edc_vyroba_YYYY-MM.csv</code></span><span class="file-chip"><code>edc_sdileni_YYYY-MM.csv</code></span><span class="file-chip"><code>spot_YYYY-MM.csv</code></span></article>
    <article class="file-group"><h3>DATA_WEB/manifest.json</h3><p>Katalog CSV souborů, aktualizovaný spolu s evidencí souborů.</p><span class="file-chip">schema_version · updated · files[] · purged_paths[]</span></article>
-   <article class="file-group"><h3>DATA_WEB/pribeh/</h3><p>Prezentační data a podklady pro příběh.</p><span class="file-chip"><code>aktualni-stav.json</code></span><span class="file-chip"><code>index.html</code> · samostatný pohled</span></article>
+   <article class="file-group"><h3>DATA_WEB/pribeh/</h3><p>Prezentační data a podklady pro příběh.</p><span class="file-chip"><code>aktualni-stav.json</code></span><span class="file-chip"><code>index.html</code> · samostatný pohled</span><span class="file-chip"><code>rozcestnik.js</code> · společný průvodce a FAQ prototyp</span><span class="file-chip"><code>assets/plugboy.png</code> · aktivní obrázek průvodce</span><span class="file-chip"><code>assets/logo-enerkom.png</code> · společné logo</span></article>
   </div>
   <p class="topology-footnote">Stav seznamu souborů odpovídá načtené větvi main při přípravě této stránky. Nové soubory se mohou průběžně přidávat; tento přehled je proto dokumentací struktury, nikoli automaticky generovaným živým inventářem.</p>
  </section>
@@ -329,9 +329,9 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    </article>
    <article class="gas-item">
     <div class="gas-item-head"><div><strong>ENERKOM – SPOT</strong><p>Samostatná služba pro aktualizaci archivu spotových cen.</p></div><span class="gas-status gas-status-live">Nasazeno · V78</span></div>
-    <dl><div><dt>Nasazení</dt><dd>Google Apps Script „ENERKOM – SPOT“, nasazení pro přístup „kdokoliv“; evidovaný build 1208.</dd></div><div><dt>Volající stránky / procesy</dt><dd>Graf SPOT a semafor při požadavku na aktualizaci archivu. Přesné URL volání a konkrétní funkce doplníme z nasazeného zdroje.</dd></div><div><dt>Data</dt><dd><code>DATA_WEB/SPOT/{rok}/spot_RRRR-MM.csv</code> – archiv spotových cen.</dd></div></dl>
+    <dl><div><dt>Nasazení</dt><dd>Google Apps Script „ENERKOM – SPOT“, nasazení pro přístup „kdokoliv“; evidovaný build 1208.</dd></div><div><dt>Volající stránky / procesy</dt><dd>Graf SPOT a semafor při požadavku na aktualizaci archivu. Přesné URL volání a konkrétní funkce doplníme z nasazeného zdroje.</dd></div><div><dt>Data</dt><dd><code>DATA_WEB/2026/data_spot/</code> a <code>DATA_WEB/HOURLY/{rok}/spot_{rok}-{měsíc}.csv</code> – zdrojové a hodinové soubory spotových cen.</dd></div></dl>
    </article>
-   <article class="gas-item">
+   <article class="gas-item"><div class="gas-item-head"><div><strong>ENERKOM – Dokumenty</strong><p>Služba volaná stránkou dokumenty.html pro uložení originálu a asynchronní analýzu Gemini.</p></div><span class="gas-status gas-status-live">Služba volána · retry nasazení neověřeno</span></div><dl><div><dt>Úložiště a vstup</dt><dd>Soukromá složka Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>; stránka přijímá PDF/JPG/PNG/WEBP do 8 MB.</dd></div><div><dt>Fronta a trigger</dt><dd>Poslední potvrzená diagnostika 26. 12. 2026: trigger <code>processDocumentQueue_</code>, 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery kód v GitHubu nemá potvrzené nasazení ani autorizaci triggeru.</dd></div><div><dt>Otevřené části</dt><dd>Role ADMIN zatím neřídí spuštění analýzy; návrhy členských složek, potvrzení přesunů/založení ADMIN, opakovaná kontrola celého Uploadu a červený počet nezařazených dokumentů v menu nejsou dokončeny. Bez potvrzení ADMIN se nic nepřesouvá ani nezakládá.</dd></div></dl></article> <article class="gas-item">
     <div class="gas-item-head"><div><strong>ENERKOM – Kartotéka</strong><p>Samostatný server pro centrální správu kartotéky.</p></div><span class="gas-status gas-status-plan">Připravuje se</span></div>
     <dl><div><dt>Plánované volání</dt><dd><code>clenove.html</code> – požadavek na změnu aliasu podle stabilního ID člena.</dd></div><div><dt>Plánovaný zápis</dt><dd><code>DATA_WEB/CLENOVE/clenove.json</code> – změna výhradně pole <code>aliasName</code> u určeného člena; později také evidence rolí.</dd></div><div><dt>Stav</dt><dd>Projekt zatím není vytvořen ani nasazen. Zdroj a endpoint se doplní až po skutečném vytvoření a nasazení.</dd></div></dl>
    </article>
@@ -346,7 +346,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 (()=> {
  const API='https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
  const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
- const sourceCandidates=['index.html','alokace.html','clenove.html','ekonomika-sdileni.html','cenove-skupiny.html','hourly-graph.html','topologie.html','graph-tabs.js','shared-layout.js','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs'];
+ const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','fakturace.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs'];
  const $=id=>document.getElementById(id);
  const status=$('liveMapStatus'),results=$('liveMapResults'),detail=$('liveMapDetail'),summary=$('liveMapSummary'),refresh=$('liveMapRefresh');
  if(!status||!results||!refresh)return;
@@ -566,7 +566,7 @@ rootsRender();
 })();
 </script>
 
-<script src="shared-layout.js?v=88-role-indicator-1"></script>
+<script src="shared-layout.js?v=89-v89"></script>
 <script src="member-access.js?v=89-unified-no-reload-2"></script>
 <script src="DATA_WEB/pribeh/rozcestnik.js" defer></script>
 </body>
