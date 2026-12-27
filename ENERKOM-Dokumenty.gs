@@ -14,7 +14,10 @@
 function doPost(e) {
   try {
     var body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
-    if (String(body.action || '') !== 'analyzeDocument') throw new Error('Neznámá operace.');
+    var action = String(body.action || '');
+    if (action === 'uploadOnly') return uploadDocumentOnly_(body);
+    if (action === 'startAnalysis') return startDocumentAnalysis_(body);
+    if (action !== 'analyzeDocument') throw new Error('Neznámá operace.');
     var jobId = String(body.jobId || '');
     if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID úlohy.');
     var name = String(body.name || 'dokument').replace(/[\\\\/:*?"<>|]/g, '_').slice(0, 180);
@@ -52,6 +55,13 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
   var callback = String(e && e.parameter && e.parameter.callback || '');
+  if (String(e && e.parameter && e.parameter.action || '') === 'listPending') {
+    if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) {
+      return ContentService.createTextOutput('/* invalid request */').setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(callback + '(' + JSON.stringify(listPendingDocuments_()) + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
   var jobId = String(e && e.parameter && e.parameter.jobId || '');
   if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback) || !/^[0-9a-f-]{20,50}$/i.test(jobId)) {
     return ContentService.createTextOutput('/* invalid request */').setMimeType(ContentService.MimeType.JAVASCRIPT);
@@ -59,6 +69,90 @@ function doGet(e) {
   var payload = getDocumentJob_(jobId);
   return ContentService.createTextOutput(callback + '(' + JSON.stringify(payload) + ');')
     .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+function uploadDocumentOnly_(body) {
+  var jobId = String(body.jobId || '');
+  if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID dokumentu.');
+  var name = String(body.name || 'dokument').replace(/[\\/:*?"<>|]/g, '_').slice(0, 180);
+  var mimeType = String(body.mimeType || '').toLowerCase();
+  if (['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].indexOf(mimeType) < 0) {
+    throw new Error('Podporované jsou PDF, JPG, PNG a WEBP.');
+  }
+  var encoded = String(body.base64 || '');
+  if (!encoded || encoded.length > 11500000) throw new Error('Soubor je prázdný nebo překračuje limit 8 MB.');
+  var bytes = Utilities.base64Decode(encoded);
+  if (bytes.length > 8 * 1024 * 1024) throw new Error('Soubor překračuje limit 8 MB.');
+  var uploadFolder = getDocumentUploadFolder_();
+  var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
+  var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
+  uploadFolder.createFile('AI-' + jobId + '.json', JSON.stringify({
+    jobId: jobId, status: 'uploaded', fileName: name, mimeType: mimeType,
+    driveFileId: original.getId(), createdAt: new Date().toISOString()
+  }, null, 2), 'application/json');
+  return ContentService.createTextOutput(JSON.stringify({ok:true, jobId:jobId, status:'uploaded'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function startDocumentAnalysis_(body) {
+  var jobId = String(body.jobId || '');
+  if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID dokumentu.');
+  var folder = getDocumentUploadFolder_();
+  var files = folder.getFilesByName('AI-' + jobId + '.json');
+  if (!files.hasNext()) throw new Error('Dokument nebyl nalezen ve složce Upload.');
+  var statusFile = files.next();
+  var job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
+  if (job.status !== 'uploaded') throw new Error('Analýzu lze spustit pouze u nově nahraného dokumentu.');
+  job.status = 'queued';
+  job.stage = 'Čeká na spuštění analýzy ADMIN';
+  job.stageUpdatedAt = new Date().toISOString();
+  statusFile.setContent(JSON.stringify(job, null, 2));
+  scheduleDocumentWorker_(1000);
+  return ContentService.createTextOutput(JSON.stringify({ok:true, jobId:jobId, status:'queued'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function listPendingDocuments_() {
+  var folder = getDocumentUploadFolder_();
+  var jobsByFileId = {};
+  var statusFiles = folder.getFilesByType('application/json');
+  while (statusFiles.hasNext()) {
+    var statusFile = statusFiles.next();
+    if (statusFile.getName().indexOf('AI-') !== 0 || statusFile.getName().slice(-5) !== '.json') continue;
+    try {
+      var job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
+      if (job && job.driveFileId) jobsByFileId[String(job.driveFileId)] = job;
+    } catch (ignored) {}
+  }
+  var documents = [];
+  var files = folder.getFiles();
+  while (files.hasNext()) {
+    var file = files.next();
+    if (file.getMimeType() === 'application/json' && /^AI-.*\.json$/i.test(file.getName())) continue;
+    var job = jobsByFileId[file.getId()] || null;
+    documents.push({
+      jobId: job ? job.jobId : null,
+      fileName: job ? job.fileName : file.getName(),
+      driveFileId: file.getId(),
+      createdAt: job ? job.createdAt : file.getDateCreated().toISOString(),
+      status: job ? job.status : 'uploaded',
+      documentType: job && job.documentType || null,
+      summary: job && job.summary || null,
+      documentDate: job && job.documentDate || null,
+      amount: job && job.amount != null ? job.amount : null,
+      currency: job && job.currency || null,
+      counterparty: job && job.counterparty || null,
+      memberId: job && job.memberId || null,
+      memberName: job && job.memberName || null,
+      confidence: job && job.confidence || 0,
+      matchingReason: job && job.matchingReason || null,
+      nextStep: job && job.nextStep || null,
+      questions: job && job.questions || [],
+      error: job && job.error || null
+    });
+  }
+  documents.sort(function(a,b){return String(b.createdAt).localeCompare(String(a.createdAt));});
+  return {ok:true, count:documents.length, documents:documents};
 }
 
 function processDocumentQueue_() {
