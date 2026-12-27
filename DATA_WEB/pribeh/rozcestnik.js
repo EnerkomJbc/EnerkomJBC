@@ -56,18 +56,19 @@
   const back = root.querySelector('.ek-guide-back-top');
   const checkbox = root.querySelector('.ek-guide-suppress');
   const views = [...root.querySelectorAll('.ek-guide-view')];
-  let optedOut = false;
-  try { optedOut = localStorage.getItem(key) === '1'; } catch (_) {}
-  checkbox.checked = optedOut;
+  let storedChoice = null;
+  try { storedChoice = localStorage.getItem(key); } catch (_) {}
+  checkbox.checked = storedChoice === null ? true : storedChoice === '1';
+  function saveChoice() {
+    try { localStorage.setItem(key, checkbox.checked ? '1' : '0'); } catch (_) {}
+  }
   function showView(name) {
     views.forEach(v => v.hidden = v.dataset.view !== name);
     back.hidden = name === 'menu';
   }
   function open() { showView('menu'); backdrop.hidden = false; }
-  function dismiss() { backdrop.hidden = true; }
-  checkbox.addEventListener('change', () => {
-    try { if (checkbox.checked) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch (_) {}
-  });
+  function dismiss() { saveChoice(); backdrop.hidden = true; }
+  checkbox.addEventListener('change', saveChoice);
   fab.addEventListener('click', open);
   close.addEventListener('click', dismiss);
   chatOpen.addEventListener('click', () => showView('chat'));
@@ -92,5 +93,5 @@
     const bot = document.createElement('p'); bot.className = 'ek-guide-chatmsg'; bot.textContent = answer; log.appendChild(bot);
     log.scrollTop = log.scrollHeight; input.value = '';
   });
-  if (!optedOut) open();
+  if (storedChoice !== '1') open();
 })();
