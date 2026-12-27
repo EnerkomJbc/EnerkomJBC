@@ -40,6 +40,7 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 <input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden>
 </div>
 <div id="status" aria-live="polite">Čekám na dokument.</div>
+<section id="adminPanel" hidden><h2>Dokumenty čekající na kontrolu</h2><button type="button" id="refreshDocuments">Obnovit seznam</button><div id="pendingList"></div></section>
 <section id="result">
 <h2>Výsledek analýzy</h2>
 <div id="fields"></div>
@@ -52,6 +53,57 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 'use strict';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbycj6KHnPLHf9Z4K6YTsXoHXxNVZPqjt12_LFlr0fGGJdIrL18ZFGK0IfBWONGfFOBr/exec';
 const drop=document.getElementById('drop'),input=document.getElementById('file'),status=document.getElementById('status'),result=document.getElementById('result'),fields=document.getElementById('fields');
+const adminPanel=document.getElementById('adminPanel'),pendingList=document.getElementById('pendingList');
+const ROLE_KEY='enerkomMembersRoleV1';
+function isAdmin(){try{return localStorage.getItem(ROLE_KEY)==='ADMIN'}catch(_){return false;}}
+function syncRole(){adminPanel.hidden=!isAdmin();if(isAdmin())refreshPending();}
+window.addEventListener('enerkom-member-role-changed',syncRole);
+document.getElementById('refreshDocuments').addEventListener('click',refreshPending);
+function listPending(){return new Promise((resolve,reject)=>{
+ const callback='enerkomDocList_'+Date.now(),script=document.createElement('script');
+ const timer=setTimeout(()=>{cleanup();reject(new Error('Seznam dokumentů se nepodařilo načíst.'));},20000);
+ function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
+ window[callback]=data=>{cleanup();resolve(data);};
+ script.onerror=()=>{cleanup();reject(new Error('Seznam dokumentů se nepodařilo načíst.'));};
+ script.src=ENDPOINT+'?action=listPending&callback='+callback+'&t='+Date.now();
+ document.head.appendChild(script);
+ });}
+async function refreshPending(){
+ if(!isAdmin())return;
+ pendingList.textContent='Načítám dokumenty…';
+ try{
+  const data=await listPending();
+  pendingList.replaceChildren();
+  (data.documents||[]).forEach(doc=>{
+   const row=document.createElement('div');row.className='field';
+   const label=document.createElement('strong');label.textContent=doc.fileName+' · '+doc.status;
+   row.append(label);
+   if(doc.status==='uploaded'&&doc.jobId){
+    const button=document.createElement('button');button.type='button';button.textContent='Spustit analýzu';
+    button.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,button));row.append(document.createTextNode(' '),button);
+   }else if(doc.status==='ready'){
+    const button=document.createElement('button');button.type='button';button.textContent='Zobrazit návrh';
+    button.addEventListener('click',()=>showResult(doc));row.append(document.createTextNode(' '),button);
+   }else if(doc.status==='error'){
+    const detail=document.createElement('span');detail.textContent=' – '+String(doc.error||'Analýza skončila chybou');row.append(detail);
+   }
+   pendingList.append(row);
+  });
+  if(!data.documents||!data.documents.length)pendingList.textContent='Ve složce Upload nejsou žádné čekající dokumenty.';
+ }catch(error){pendingList.textContent=String(error&&error.message||error);}
+}
+async function startAnalysis(jobId,fileName,button){
+ button.disabled=true;
+ setStatus('Spouštím analýzu dokumentu: '+fileName,true);
+ try{
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'startAnalysis',jobId:jobId})});
+  const data=await waitForResult(jobId);
+  showResult(data);
+  setStatus('Analýza je připravena ke kontrole. Dokument zůstává ve složce Upload.');
+ }catch(error){setStatus('Analýzu se nepodařilo dokončit: '+String(error&&error.message||error));}
+ finally{button.disabled=false;refreshPending();}
+}
+
 function setStatus(text,busy=false){status.textContent=text;status.classList.toggle('busy',busy);}
 drop.addEventListener('click',()=>input.click());
 drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
@@ -133,14 +185,13 @@ async function processFile(file){
  try{
   const base64=await toBase64(file);
   const jobId=crypto.randomUUID();
-  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'analyzeDocument',jobId:jobId,name:file.name,mimeType:file.type,base64:base64})});
-  setStatus('Dokument se ukládá na Google Drive…',true);
-  const data=await waitForResult(jobId);
-  showResult(data);
-  setStatus('Dokument je uložen a analýza je připravena ke kontrole.');
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'uploadOnly',jobId:jobId,name:file.name,mimeType:file.type,base64:base64})});
+  setStatus(isAdmin()?'Originál je předán do Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
+  if(isAdmin())refreshPending();
  }catch(error){setStatus('Zpracování se nepodařilo dokončit: '+String(error&&error.message||error));}
  finally{drop.style.pointerEvents='auto';input.value='';}
 }
+syncRole();
 })();
 </script>
 <script src="shared-layout.js?v=89-v89"></script>
