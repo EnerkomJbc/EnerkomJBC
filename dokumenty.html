@@ -189,6 +189,8 @@ async function processFile(file){
   const uploaded=await listPending();
   if(!uploaded.ok||!(uploaded.documents||[]).some(item=>item.jobId===jobId))throw new Error('Server nepotvrdil uložení originálu do složky Upload.');
   setStatus(isAdmin()?'Originál je uložen v Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
+  window.dispatchEvent(new Event('enerkom-documents-updated'));
+  window.dispatchEvent(new Event('enerkom-documents-updated'));
   if(isAdmin())refreshPending();
  }catch(error){setStatus('Zpracování se nepodařilo dokončit: '+String(error&&error.message||error));}
  finally{drop.style.pointerEvents='auto';input.value='';}
