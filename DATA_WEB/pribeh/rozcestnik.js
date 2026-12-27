@@ -1,4 +1,6 @@
 (() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('graphView') === 'monthly' || params.get('graphView') === 'hourly' || params.get('graphReveal') === '1') return;
   if (window.__enerkomGuideLoaded) return;
   window.__enerkomGuideLoaded = true;
   const script = document.currentScript;
