@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="shared-layout.css?v=88-role-help-2">
+<link rel="stylesheet" href="shared-layout.css?v=89-documents-badge-1">
 <title>ENERKOM – Dokumenty</title>
 <style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#202820;background:#f4f6f4}
@@ -190,7 +190,6 @@ async function processFile(file){
   if(!uploaded.ok||!(uploaded.documents||[]).some(item=>item.jobId===jobId))throw new Error('Server nepotvrdil uložení originálu do složky Upload.');
   setStatus(isAdmin()?'Originál je uložen v Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
   window.dispatchEvent(new Event('enerkom-documents-updated'));
-  window.dispatchEvent(new Event('enerkom-documents-updated'));
   if(isAdmin())refreshPending();
  }catch(error){setStatus('Zpracování se nepodařilo dokončit: '+String(error&&error.message||error));}
  finally{drop.style.pointerEvents='auto';input.value='';}
@@ -198,7 +197,7 @@ async function processFile(file){
 syncRole();
 })();
 </script>
-<script src="shared-layout.js?v=89-v89"></script>
+<script src="shared-layout.js?v=89-documents-badge-1"></script>
 <script src="member-access.js?v=89-unified-no-reload-2"></script>
 <script src="DATA_WEB/pribeh/rozcestnik.js" defer></script>
 </body>
