@@ -281,10 +281,10 @@ function approveDocumentClassification_(body) {
   while(files.hasNext()){var f=files.next();if(f.getId()===String(job.driveFileId||'')){original=f;break;}}
   if(!original)throw new Error('Originál už není ve složce Upload.');
   original.moveTo(destination);
-  job.status='classified';job.memberId=member.id;job.memberName=member.name;
+  job.status='classified';job.memberId=member.id;job.memberName=getDocumentMemberDisplayName_(member);
   job.targetFolderId=destination.getId();job.targetFolder=getMemberFolderPath_(root,destination.getId());
   job.classificationConfirmedAt=new Date().toISOString();statusFile.setContent(JSON.stringify(job,null,2));
-  return ContentService.createTextOutput(JSON.stringify({ok:true,jobId:jobId,status:'classified',memberName:member.name,targetFolder:job.targetFolder})).setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify({ok:true,jobId:jobId,status:'classified',memberName:getDocumentMemberDisplayName_(member),targetFolder:job.targetFolder})).setMimeType(ContentService.MimeType.JSON);
 }
 
 function processDocumentQueue_() {
@@ -695,14 +695,43 @@ function runDocumentDiagnostic_() {
 
 function getDocumentKartotekaFolder_(){var r=DriveApp.getRootFolder().getFoldersByName('ENERKOM_DOKUMENTY');if(!r.hasNext())throw Error('Složka ENERKOM_DOKUMENTY nebyla nalezena.');var k=r.next().getFoldersByName('Kartoteka');if(!k.hasNext())throw Error('Složka Kartoteka nebyla nalezena.');return k.next();}
 function getDocumentMemberById_(id){var m=getDocumentMembers_().filter(function(x){return x.id===String(id);})[0];if(!m)throw Error('Vybraný člen nebyl nalezen v kartotéce.');return m;}
-function getDocumentMemberRootFolder_(m){var f=getDocumentKartotekaFolder_().getFoldersByName(m.name);if(!f.hasNext())throw Error('Složka člena "'+m.name+'" neexistuje.');return f.next();}
+function getDocumentMemberDisplayName_(m){return String(m.aliasName||m.name||'').trim();}
+function getDocumentMemberRootFolder_(m){
+  var displayName=getDocumentMemberDisplayName_(m);
+  if(!displayName)throw Error('Člen nemá vyplněný Alias ani oficiální jméno.');
+  var parent=getDocumentKartotekaFolder_(), marker='ENERKOM_MEMBER_ID:'+String(m.id), matches=[], folders=parent.getFolders();
+  while(folders.hasNext()){
+    var folder=folders.next(), description=String(folder.getDescription()||'');
+    if(description.split('\n').indexOf(marker)>=0)matches.push(folder);
+  }
+  if(matches.length>1)throw Error('Pro člena '+displayName+' existuje více označených hlavních složek. Je nutná ruční kontrola.');
+  var root=matches.length?matches[0]:null;
+  if(!root){
+    var candidates=[], names=[displayName,String(m.name||'').trim()];
+    names.filter(function(name,index){return name&&names.indexOf(name)===index;}).forEach(function(name){
+      var found=parent.getFoldersByName(name);
+      while(found.hasNext())candidates.push(found.next());
+    });
+    if(candidates.length>1)throw Error('Nelze bezpečně určit hlavní složku člena '+displayName+': existuje více možných složek.');
+    if(candidates.length===0)throw Error('Hlavní složka člena "'+displayName+'" neexistuje.');
+    root=candidates[0];
+    var description=String(root.getDescription()||'');
+    root.setDescription((description?description+'\n':'')+marker);
+  }
+  if(root.getName()!==displayName){
+    var collision=parent.getFoldersByName(displayName);
+    while(collision.hasNext())if(collision.next().getId()!==root.getId())throw Error('Nelze přejmenovat hlavní složku na "'+displayName+'": jiná složka s tímto názvem už existuje.');
+    root.setName(displayName);
+  }
+  return root;
+}
 function findMemberFolder_(root,id,path){if(root.getId()===String(id))return {folder:root,path:path||root.getName()};var it=root.getFolders();while(it.hasNext()){var c=it.next(),r=findMemberFolder_(c,id,(path||root.getName())+'/'+c.getName());if(r)return r;}return null;}
 function getValidatedMemberFolder_(root,id){if(!id||String(id)===root.getId())return root;var r=findMemberFolder_(root,id,root.getName());return r?r.folder:null;}
 function getMemberFolderPath_(root,id){var r=findMemberFolder_(root,id,root.getName());return r?r.path:root.getName();}
 function getValidatedMemberFile_(root,id){var stack=[root];while(stack.length){var f=stack.pop(),files=f.getFiles();while(files.hasNext()){var x=files.next();if(x.getId()===String(id))return x;}var dirs=f.getFolders();while(dirs.hasNext())stack.push(dirs.next());}return null;}
 function buildMemberTree_(folder,path){var out={id:folder.getId(),name:folder.getName(),path:path,folders:[],files:[]},dirs=folder.getFolders();while(dirs.hasNext()){var d=dirs.next();out.folders.push(buildMemberTree_(d,path+'/'+d.getName()));}var files=folder.getFiles();while(files.hasNext()){var f=files.next();out.files.push({id:f.getId(),name:f.getName(),mimeType:f.getMimeType(),url:'https://drive.google.com/open?id='+f.getId()});}out.folders.sort(function(a,b){return a.name.localeCompare(b.name);});out.files.sort(function(a,b){return a.name.localeCompare(b.name);});return out;}
-function listMemberFiles_(id){var m=getDocumentMemberById_(id),root=getDocumentMemberRootFolder_(m);return {ok:true,memberId:m.id,memberName:m.name,tree:buildMemberTree_(root,root.getName())};}
-function getAllMemberFolderOptions_(members){return members.map(function(m){try{var root=getDocumentMemberRootFolder_(m),items=[];function walk(f,p){var it=f.getFolders();while(it.hasNext()){var c=it.next(),cp=p+'/'+c.getName();items.push({id:c.getId(),path:cp});walk(c,cp);}}walk(root,root.getName());return {memberId:m.id,memberName:m.name,folders:items};}catch(e){return {memberId:m.id,memberName:m.name,folders:[]};}});}
+function listMemberFiles_(id){var m=getDocumentMemberById_(id),root=getDocumentMemberRootFolder_(m);return {ok:true,memberId:m.id,memberName:getDocumentMemberDisplayName_(m),tree:buildMemberTree_(root,root.getName())};}
+function getAllMemberFolderOptions_(members){return members.map(function(m){try{var root=getDocumentMemberRootFolder_(m),items=[];function walk(f,p){var it=f.getFolders();while(it.hasNext()){var c=it.next(),cp=p+'/'+c.getName();items.push({id:c.getId(),path:cp});walk(c,cp);}}walk(root,root.getName());return {memberId:m.id,memberName:getDocumentMemberDisplayName_(m),folders:items};}catch(e){return {memberId:m.id,memberName:getDocumentMemberDisplayName_(m),folders:[]};}});}
 function validMemberFolderName_(v){var n=String(v||'').trim();if(!n||n.length>100||/[\\\\/:*?"<>|]/.test(n)||n==='.'||n==='..')throw Error('Název složky není platný.');return n;}
 function createMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),p=getValidatedMemberFolder_(r,b.parentFolderId||r.getId());if(!p)throw Error('Nadřazená složka nepatří členu.');var n=validMemberFolderName_(b.name);if(p.getFoldersByName(n).hasNext())throw Error('Podsložka se stejným názvem už existuje.');var f=p.createFolder(n);return ContentService.createTextOutput(JSON.stringify({ok:true,folderId:f.getId()})).setMimeType(ContentService.MimeType.JSON);}
 function renameMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),id=String(b.folderId||'');if(!id||id===r.getId())throw Error('Hlavní složku člena nelze přejmenovat.');var f=getValidatedMemberFolder_(r,id);if(!f)throw Error('Složka nepatří členu.');var n=validMemberFolderName_(b.name),p=f.getParents();if(p.hasNext()&&p.next().getFoldersByName(n).hasNext())throw Error('Ve stejné úrovni už složka existuje.');f.setName(n);return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}
