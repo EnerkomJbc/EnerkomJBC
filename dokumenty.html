@@ -77,7 +77,7 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
   <iframe id="documentPreviewFrame" title="Náhled dokumentu" allow="autoplay"></iframe>
  </div>
 </div>
-<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;alias člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN může dokument prohlédnout v náhledu, kdykoliv ho ručně zařadit nebo spustit AI analýzu. Analýza je poradní, její výsledek nepřesouvá dokument. Po odeslání požadavku běží analýza na pozadí; seznam se automaticky obnovuje každých 15 sekund. Během stavu <code>queued</code> nebo <code>processing</code> nelze spustit duplicitní pokus. Opakování je dostupné až po dokončení nebo chybě. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
+<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;alias člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN může dokument prohlédnout v náhledu, kdykoliv ho ručně zařadit nebo spustit AI analýzu. Analýza je poradní, její výsledek nepřesouvá dokument. Po odeslání požadavku běží analýza na pozadí; seznam se automaticky obnovuje každých 15 sekund. Během stavu <code>queued</code> nebo <code>processing</code> nelze spustit duplicitní pokus. Zelený stav „Analýza se podařila“ znamená, že je dostupný náhled analýzy; oranžová akce „Opakovat analýzu“ spustí nový pokus a jeho úspěšný výsledek nahradí předchozí. Červený stav „Analýza se nezdařila“ označuje neúspěšný pokus. Pokud příčinou byl denní limit Gemini, zobrazí se informace o čekání na obnovení limitu a opakování se do té doby nenabízí; u ostatních chyb je dostupná oranžová akce „Opakovat analýzu“. Před prvním pokusem je dostupná zelená akce „Spustit analýzu“. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
 <small>Analýza je pouze návrh. Kartotéka ani účetní evidence se automaticky nemění.</small>
 </main>
 <script>
@@ -166,13 +166,16 @@ function updatePendingRow(doc){
   let label,icon,kind;
   if(doc.status==='queued'){label='Analýza čeká';icon='clock';kind='action-wait';}
   else if(doc.status==='processing'){label='Analýza probíhá';icon='loader';kind='action-running';}
-  else if(doc.status==='ready'){label='Analýza dokončena';icon='check';kind='action-ready';}
+  else if(doc.status==='ready'){
+   actions.append(makeAction('Analýza se podařila','check','action-ready',null,true));
+   actions.append(makeAction('Náhled analýzy','eye','action-preview',()=>showResult(doc)));
+   actions.append(makeAction('Opakovat analýzu','refresh','action-repeat',button=>startAnalysis(doc.jobId,doc.fileName,button)));
+  }
   else if(doc.status==='error'){
    const errorText=String(doc.error||'');
-   const quotaLimited=/Rate limit exceeded|requests per day|Free Tier/i.test(errorText);
-   actions.append(makeAction('Analýza se nepodařila','alert','action-error',null,true));
-   label=quotaLimited?'Opakování po obnovení kvóty':'Opakovat analýzu';icon=quotaLimited?'clock':'refresh';kind='action-repeat';
-   actions.append(makeAction(label,icon,kind,quotaLimited?null:button=>startAnalysis(doc.jobId,doc.fileName,button),quotaLimited));
+   const quotaLimited=/Rate limit exceeded|requests per day|Free Tier|quota exceeded|daily limit/i.test(errorText);
+   actions.append(makeAction('Analýza se nezdařila','alert','action-error',null,true));
+   if(!quotaLimited)actions.append(makeAction('Opakovat analýzu','refresh','action-repeat',button=>startAnalysis(doc.jobId,doc.fileName,button)));
   }
   else{
    if(doc.status==='ready'){label='Analýza dokončena';icon='check';kind='action-ready';}
@@ -180,7 +183,7 @@ function updatePendingRow(doc){
    if(!analysisInProgress&&analysisAlreadyRun&&doc.status!=='error'){label='Spustit analýzu znovu';icon='refresh';kind='action-repeat';}
    actions.append(makeAction(label,icon,kind,analysisInProgress?null:button=>startAnalysis(doc.jobId,doc.fileName,button),analysisInProgress));
   }
-  if(doc.status==='ready')actions.append(makeAction('Zobrazit návrh','eye','action-preview',()=>showResult(doc)));
+
  }
  actions.append(makeAction('Ruční zařazení','folder','action-manual',()=>showManualClassification(doc,row)));
  row.__duplicate.replaceChildren();
@@ -191,7 +194,9 @@ function updatePendingRow(doc){
    row.__duplicate.append(document.createTextNode(' '),remove);
   }
  }
- row.__detail.textContent=doc.status==='error'?'Poslední analýza se nepodařila: '+String(doc.error||'neznámá chyba'):(doc.status==='processing'||doc.status==='queued'?'Analýza běží na pozadí. Opakování bude možné až po dokončení nebo neúspěchu.':'');
+ const errorText=String(doc.error||'');
+ const quotaLimited=doc.status==='error'&&/Rate limit exceeded|requests per day|Free Tier|quota exceeded|daily limit/i.test(errorText);
+ row.__detail.textContent=doc.status==='error'?(quotaLimited?'Čeká se na obnovení denního limitu Gemini. Opakování analýzy bude možné až po obnovení limitu. ':'')+'Poslední analýza se nepodařila: '+(errorText||'neznámá chyba'):(doc.status==='processing'||doc.status==='queued'?'Analýza běží na pozadí. Opakování bude možné až po dokončení nebo neúspěchu.':'');
  row.__detail.hidden=!row.__detail.textContent;
  return row;
 }
