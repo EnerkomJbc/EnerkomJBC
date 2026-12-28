@@ -439,9 +439,6 @@ function processDocumentQueue_() {
           nextWorkerDelayMs = 10000;
         } else {
           var submittedAtMs = job.geminiSubmittedAt ? new Date(job.geminiSubmittedAt).getTime() : 0;
-          if (submittedAtMs && Date.now() - submittedAtMs >= 10000) {
-            throw new Error('Časový limit analýzy překročen (10 sekund). Analýzu lze spustit znovu ručně.');
-          }
           hasPending = true;
           nextWorkerDelayMs = 10000;
           job.stage = 'Kontroluji výsledek Gemini';
@@ -493,6 +490,9 @@ function processDocumentQueue_() {
                 error: interactionResult.error || interactionResult.errors || null
               }).slice(0, 500));
           } else {
+            if (submittedAtMs && Date.now() - submittedAtMs >= 10000) {
+              throw new Error('Časový limit analýzy překročen (10 sekund). Analýzu lze spustit znovu ručně.');
+            }
             job.stage = 'Gemini stále analyzuje dokument (' + interactionResult.status + ')';
             job.stageUpdatedAt = new Date().toISOString();
             job.timings = timings;
