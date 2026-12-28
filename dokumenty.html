@@ -47,6 +47,7 @@ a{color:#17643a}
 .pending-detail{margin-top:8px;color:#58645b;font-size:13px}
 .manual-box{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}
 .manual-box select{max-width:100%;padding:7px;border:1px solid #bac8bd;border-radius:4px;font-size:14px}
+.manual-box .manual-gptdata{background:#2878c8;color:#fff;padding:8px 12px;font-size:14px;border-radius:4px}.manual-box .manual-gptdata:hover{background:#1e66ad}
 .preview-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(20,30,22,.72);display:none;align-items:center;justify-content:center;padding:3vh 3vw}
 .preview-window{width:min(1100px,96vw);height:min(92vh,900px);background:#fff;border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
 .preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #dce3dd}
@@ -251,6 +252,7 @@ async function showManualClassification(doc,row){
   });
   const folderSelect=document.createElement('select');folderSelect.setAttribute('aria-label','Cílová složka');
   const rootChoice=document.createElement('option');rootChoice.value='';rootChoice.textContent='Hlavní složka člena';folderSelect.append(rootChoice);
+  const gptButton=document.createElement('button');gptButton.type='button';gptButton.className='manual-gptdata';gptButton.textContent=doc.githubUploadUrl?'Otevřít v GPT-data':'GPT-data';gptButton.title=doc.githubUploadUrl?'Soubor už je uložen v GitHubu':'Nahrát originál do veřejné složky GPT-data na GitHubu';gptButton.addEventListener('click',()=>{if(doc.githubUploadUrl){window.open(doc.githubUploadUrl,'_blank','noopener');return;}uploadDocumentToGithub(doc,gptButton);});
   const confirm=document.createElement('button');confirm.type='button';confirm.textContent='Potvrdit zařazení';confirm.disabled=true;
   memberSelect.addEventListener('change',async()=>{
    confirm.disabled=true;folderSelect.replaceChildren(rootChoice);
@@ -265,7 +267,7 @@ async function showManualClassification(doc,row){
    }
   });
   confirm.addEventListener('click',()=>approveClassification(doc.jobId,memberSelect.value,folderSelect.value,confirm,doc.driveFileId));
-  box.append(memberSelect,folderSelect,confirm);
+  box.append(gptButton,memberSelect,folderSelect,confirm);
  }catch(error){box.textContent='Ruční zařazení není dostupné: '+String(error&&error.message||error);}
 }
 
@@ -438,6 +440,31 @@ async function offerMissingMemberFolder(memberId,host,folderSelect,confirm,sugge
  });
  host.append(create);
 }
+async function uploadDocumentToGithub(doc,button){
+ if(!doc.driveFileId)return;
+ button.disabled=true;button.textContent='Nahrávám…';
+ setStatus('Nahrávám originál do GitHubu – GPT-data…',true);
+ try{
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'uploadToGithub',driveFileId:doc.driveFileId})});
+  let uploaded=null,uploadError='';
+  for(let attempt=0;attempt<20;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,1000));
+   const data=await listPending();
+   const current=(data.documents||[]).find(item=>item.driveFileId===doc.driveFileId);
+   if(current&&current.githubUploadUrl){uploaded=current;break;}
+   if(current&&current.githubUploadError){uploadError=current.githubUploadError;break;}
+  }
+  if(!uploaded)throw new Error(uploadError||'GitHub zatím nepotvrdil uložení souboru. Zkontroluj seznam Uploadu, soubor neposílej znovu bez ověření.');
+  doc.githubUploadUrl=uploaded.githubUploadUrl;doc.githubUploadPath=uploaded.githubUploadPath;
+  button.disabled=false;button.textContent='Otevřít v GPT-data';
+  setStatus('Originál je uložen v GitHubu: '+uploaded.githubUploadPath+'\\n'+uploaded.githubUploadUrl);
+  refreshPending();
+ }catch(error){
+  button.disabled=false;button.textContent='GPT-data';
+  setStatus('Nahrání do GPT-data se nepodařilo potvrdit: '+String(error&&error.message||error));
+ }
+}
+
 async function approveClassification(jobId,memberId,targetFolderId,button,driveFileId){
  if(!memberId)return;
  button.disabled=true;
