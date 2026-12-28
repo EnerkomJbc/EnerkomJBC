@@ -210,6 +210,7 @@ function listPendingDocuments_() {
       analysisAttemptedAt: job && job.analysisAttemptedAt || null,
       fileSizeBytes: job && Number(job.fileSizeBytes || 0) || file.getSize(),
       analysisDurationMs: job && Number(job.analysisDurationMs || 0) || null,
+      totalDurationMs: job && job.analysisAttemptedAt ? Math.max(0, new Date(job.status === 'ready' ? job.completedAt : job.status === 'error' ? job.failedAt : new Date().toISOString()).getTime() - new Date(job.analysisAttemptedAt).getTime()) : null,
       matchingReason: job && job.matchingReason || null,
       nextStep: job && job.nextStep || null,
       questions: job && job.questions || [],
