@@ -542,7 +542,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
    const history=[];let loaded=0;
    for(const p of periods){
     const y=p.slice(0,4),base=ALLOCATION_RAW_BASE+'DATA_WEB/HOURLY/'+y+'/';
-    const fetchHourly=async(type)=>{const url=base+'edc_'+type+'_'+p+'.csv';const response=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Chybí hodinový soubor '+url+' (HTTP '+response.status+').');return response.text()};
+    const fetchHourly=async(type)=>{const cached=window.__ENERKOM_HOURLY_CSV_CACHE?.get(p+':'+type);if(typeof cached==='string')return cached;const url=base+'edc_'+type+'_'+p+'.csv';const response=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Chybí hodinový soubor '+url+' (HTTP '+response.status+').');return response.text()};
     const [production,sharing]=await Promise.all([fetchHourly('vyroba'),fetchHourly('sdileni')]);
     history.push({period:p,production,sharing});loaded+=2;
     updateAllocationProgress(5+Math.round(history.length/6*12),'Načítám hodinová data EDC','Načteno období '+p+' · '+loaded+' / 12 souborů.');
