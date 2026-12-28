@@ -167,10 +167,19 @@ function updatePendingRow(doc){
   if(doc.status==='queued'){label='Analýza čeká';icon='clock';kind='action-wait';}
   else if(doc.status==='processing'){label='Analýza probíhá';icon='loader';kind='action-running';}
   else if(doc.status==='ready'){label='Analýza dokončena';icon='check';kind='action-ready';}
-  else if(doc.status==='error'){label='Opakovat analýzu';icon='refresh';kind='action-repeat';}
-  else{label='Spustit analýzu';icon='play';kind='action-start';}
-  if(!analysisInProgress&&analysisAlreadyRun&&doc.status!=='error'){label='Spustit analýzu znovu';icon='refresh';kind='action-repeat';}
-  actions.append(makeAction(label,icon,kind,analysisInProgress?null:button=>startAnalysis(doc.jobId,doc.fileName,button),analysisInProgress));
+  else if(doc.status==='error'){
+   const errorText=String(doc.error||'');
+   const quotaLimited=/Rate limit exceeded|requests per day|Free Tier/i.test(errorText);
+   actions.append(makeAction('Analýza se nepodařila','alert','action-error',null,true));
+   label=quotaLimited?'Opakování po obnovení kvóty':'Opakovat analýzu';icon=quotaLimited?'clock':'refresh';kind='action-repeat';
+   actions.append(makeAction(label,icon,kind,quotaLimited?null:button=>startAnalysis(doc.jobId,doc.fileName,button),quotaLimited));
+  }
+  else{
+   if(doc.status==='ready'){label='Analýza dokončena';icon='check';kind='action-ready';}
+   else{label='Spustit analýzu';icon='play';kind='action-start';}
+   if(!analysisInProgress&&analysisAlreadyRun&&doc.status!=='error'){label='Spustit analýzu znovu';icon='refresh';kind='action-repeat';}
+   actions.append(makeAction(label,icon,kind,analysisInProgress?null:button=>startAnalysis(doc.jobId,doc.fileName,button),analysisInProgress));
+  }
   if(doc.status==='ready')actions.append(makeAction('Zobrazit návrh','eye','action-preview',()=>showResult(doc)));
  }
  actions.append(makeAction('Ruční zařazení','folder','action-manual',()=>showManualClassification(doc,row)));
