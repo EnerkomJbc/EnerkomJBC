@@ -62,7 +62,7 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 <p class="lead">Přetáhni sem PDF nebo obrázek. Originál se uloží na Google Drive. Můžeš si ho prohlédnout, nechat analyzovat nebo ho kdykoliv zařadit ručně.</p>
 <div class="drop" id="drop" role="button" tabindex="0">
 <strong>Přetáhni dokument sem</strong>
-<span>nebo klikni a vyber PDF, JPG, PNG či WEBP · maximálně 8 MB</span>
+<span>nebo klikni a vyber PDF, JPG, PNG či WEBP · nebo vlož obrázek Ctrl+V · maximálně 8 MB</span>
 <input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden>
 </div>
 <div id="status" aria-live="polite">Čekám na dokument.</div>
@@ -186,14 +186,17 @@ function updatePendingRow(doc){
 
  }
  actions.append(makeAction('Ruční zařazení','folder','action-manual',()=>showManualClassification(doc,row)));
+ let hasDeleteAction=false;
  row.__duplicate.replaceChildren();
  if(doc.isDuplicate){
   row.__duplicate.textContent='Duplicitní obsah – ponechat: '+String(doc.duplicateOfFileName||'původní kopie');
   if(doc.status==='uploaded'||!doc.jobId){
    const remove=makeAction('Smazat duplicitní kopii','alert','action-error',()=>deleteDuplicate(doc,remove));
    row.__duplicate.append(document.createTextNode(' '),remove);
+   hasDeleteAction=true;
   }
  }
+ if(!hasDeleteAction)actions.append(makeAction('Smazat soubor','alert','action-error',()=>deleteUploadDocument(doc,row)));
  const errorText=String(doc.error||'');
  const quotaLimited=doc.status==='error'&&/Rate limit exceeded|requests per day|Free Tier|quota exceeded|daily limit/i.test(errorText);
  row.__detail.textContent=doc.status==='error'?(quotaLimited?'Čeká se na obnovení denního limitu Gemini. Opakování analýzy bude možné až po obnovení limitu. ':'')+'Poslední analýza se nepodařila: '+(errorText||'neznámá chyba'):(doc.status==='processing'||doc.status==='queued'?'Analýza běží na pozadí. Opakování bude možné až po dokončení nebo neúspěchu.':'');
@@ -287,6 +290,31 @@ async function deleteDuplicate(doc,button){
  }catch(error){setStatus('Duplicitní kopii se nepodařilo odstranit: '+String(error&&error.message||error));button.disabled=false;}
 }
 
+async function deleteUploadDocument(doc,row){
+ if(!doc.driveFileId)return;
+ const confirmation=window.confirm('Opravdu přesunout soubor „'+doc.fileName+'“ ze složky Upload do koše?');
+ if(!confirmation)return;
+ const button=row.querySelector('button[aria-label="Smazat soubor"]');
+ if(button)button.disabled=true;
+ setStatus('Odstraňuji soubor ze složky Upload…',true);
+ try{
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'deleteUploadDocument',driveFileId:doc.driveFileId})});
+  let deleted=false;
+  for(let attempt=0;attempt<8;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,1000));
+   const data=await listPending();
+   if(!(data.documents||[]).some(item=>item.driveFileId===doc.driveFileId)){deleted=true;break;}
+  }
+  if(!deleted)throw new Error('Server nepotvrdil odstranění. Soubor zůstává v seznamu.');
+  setStatus('Soubor byl přesunut do koše Google Disku.');
+  window.dispatchEvent(new Event('enerkom-documents-updated'));
+  await refreshPending();
+ }catch(error){
+  setStatus('Soubor se nepodařilo odstranit: '+String(error&&error.message||error));
+  if(button)button.disabled=false;
+ }
+}
+
 async function startAnalysis(jobId,fileName,button){
  button.disabled=true;
  setStatus('Odesílám analýzu dokumentu na pozadí: '+fileName,true);
@@ -305,6 +333,18 @@ async function startAnalysis(jobId,fileName,button){
 function setStatus(text,busy=false){status.textContent=text;status.classList.toggle('busy',busy);}
 drop.addEventListener('click',()=>input.click());
 drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+document.addEventListener('paste',event=>{
+ const items=Array.from(event.clipboardData&&event.clipboardData.items||[]);
+ const imageItem=items.find(item=>item.kind==='file'&&/^image\\//i.test(item.type));
+ if(!imageItem)return;
+ const blob=imageItem.getAsFile();
+ if(!blob)return;
+ event.preventDefault();
+ const mimeType=blob.type||'image/png';
+ const extension=mimeType==='image/jpeg'?'jpg':mimeType==='image/webp'?'webp':'png';
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+ processFile(new File([blob],'screenshot-'+stamp+'.'+extension,{type:mimeType,lastModified:Date.now()}));
+});
 input.addEventListener('change',()=>{if(input.files&&input.files[0])processFile(input.files[0]);});
 ['dragenter','dragover'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('drag');}));
 ['dragleave','drop'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag');}));
