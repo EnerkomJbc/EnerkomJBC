@@ -41,7 +41,7 @@ body{margin:0;background:#f6f8f6;color:#26352a;font-family:inherit}
 <body>
 <main class="audit-page">
 <header class="audit-head">
- <div><h1>Kontrolní audit ENERKOM</h1><p>Jeden aktuální přehled. Starší průchody jsou uložené níže v uzavřené historii.</p></div>
+ <div><h1>Kontrolní audit ENERKOM</h1><p>Jeden aktuální přehled. Starší průchody jsou uložené níže v uzavřené historii.</p><p>Otevření auditu nespouští automaticky Příběh ENERKOM; ten lze otevřít ručně kliknutím na logo.</p></div>
  <a class="audit-back" href="topologie.html">← Zpět na topologii</a>
 </header>
 
@@ -94,12 +94,13 @@ body{margin:0;background:#f6f8f6;color:#26352a;font-family:inherit}
 </section>
 
 <section class="audit-card">
- <h2>Jak se bude dělat další audit</h2>
+ <h2>Pravidla dalšího auditu</h2>
  <ol>
-  <li>Načíst pouze poslední audit jako seznam bodů k opětovnému prověření, nikoli jako seznam platných závad.</li>
-  <li>Prověřit aktuální commit, soubory, datové toky, výpočty, odkazy a dostupné provozní důkazy. Zohlednit změny od posledního auditu.</li>
-  <li>Každý starší bod označit podle důkazů jako vyřešený, stále platný, změněný nebo neověřitelný. Duplicitní body sloučit.</li>
-  <li>Nově určit priority a vytvořit jeden stručný aktuální přehled. Starý audit přesunout do historie; jeho původní závěry ponechat beze změny.</li>
+  <li>Vzít poslední dokončený audit pouze jako kontrolní seznam k novému prověření; jeho nálezy nepovažovat automaticky za stále platné.</li>
+  <li>Prověřit aktuální commit, soubory, datové toky, výpočty, odkazy a dostupné provozní důkazy; zohlednit všechny relevantní změny od posledního auditu.</li>
+  <li>Vyřadit prokazatelně vyřešené body, stále platné znovu potvrdit, změněné upravit a neověřitelné výslovně označit. Shodné a související nálezy sloučit.</li>
+  <li>Doplnit nové nálezy, znovu určit priority a vytvořit jeden stručný aktuální přehled s doporučeným krokem. Starší audit uzavřít do sbalené historie a zachovat jej beze změny.</li>
+  <li>Platnost nového auditu vztáhnout výhradně ke konkrétnímu kontrolovanému commitu a okamžiku dokončení; pozdější buildy ani změny jej zpětně nepřepisují.</li>
  </ol>
  <p><strong>Audit nic sám neschvaluje.</strong> U každého otevřeného bodu je uveden doporučený krok; o jeho provedení rozhoduje správce ENERKOMu.</p>
 </section>
