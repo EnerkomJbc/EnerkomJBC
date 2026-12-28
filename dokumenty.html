@@ -191,7 +191,10 @@ async function showManualClassification(doc,row){
     rootChoice.textContent=tree.tree.path||'Hlavní složka člena';
     function addFolders(folder){(folder.folders||[]).forEach(child=>{const option=document.createElement('option');option.value=child.id;option.textContent=child.path;folderSelect.append(option);addFolders(child);});}
     addFolders(tree.tree);confirm.disabled=false;
-   }catch(error){setStatus('Cílové složky se nepodařilo načíst: '+String(error&&error.message||error));}
+   }catch(error){
+    setStatus('Cílové složky se nepodařilo načíst: '+String(error&&error.message||error));
+    offerMissingMemberFolder(memberSelect.value,box,folderSelect,confirm,null);
+   }
   });
   confirm.addEventListener('click',()=>approveClassification(doc.jobId,memberSelect.value,folderSelect.value,confirm,doc.driveFileId));
   box.append(memberSelect,folderSelect,confirm);
@@ -319,15 +322,46 @@ function showResult(data){
    });
    if(data.memberId)select.value=String(data.memberId);
    confirm.disabled=!select.value;
-   if(select.value)loadClassificationFolders(select.value,folderSelect,data.targetFolderId);
+   if(select.value)loadClassificationFolders(select.value,folderSelect,data.targetFolderId,controls,confirm);
   }).catch(error=>{const message=document.createElement('span');message.textContent=' '+String(error&&error.message||error);controls.append(message);});
-  select.addEventListener('change',()=>{confirm.disabled=!select.value;folderSelect.replaceChildren(rootChoice);if(select.value)loadClassificationFolders(select.value,folderSelect,null);});
+  select.addEventListener('change',()=>{confirm.disabled=!select.value;folderSelect.replaceChildren(rootChoice);if(select.value)loadClassificationFolders(select.value,folderSelect,null,controls,confirm);});
   confirm.addEventListener('click',()=>approveClassification(data.jobId,select.value,folderSelect.value,confirm));
   controls.append(label,select,folderLabel,folderSelect,document.createTextNode(' '),confirm);fields.append(controls);
  }
  result.style.display='block';
 }
-async function loadClassificationFolders(memberId,select,suggestedId){try{const d=await memberTreeJsonp(memberId);if(!d.ok)throw Error(d.error);const rootChoice=select.querySelector('option[value=""]');if(rootChoice&&d.tree&&d.tree.path)rootChoice.textContent=d.tree.path;function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;select.append(o);add(c);});}add(d.tree);if(suggestedId)select.value=String(suggestedId);}catch(e){const o=document.createElement('option');o.textContent='Složky nelze načíst';o.disabled=true;select.append(o);}}
+async function loadClassificationFolders(memberId,select,suggestedId,host,confirm){
+ try{
+  const d=await memberTreeJsonp(memberId);if(!d.ok)throw Error(d.error);
+  const rootChoice=select.querySelector('option[value=""]');
+  if(rootChoice&&d.tree&&d.tree.path)rootChoice.textContent=d.tree.path;
+  function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;select.append(o);add(c);});}
+  add(d.tree);if(suggestedId)select.value=String(suggestedId);
+ }catch(e){
+  const o=document.createElement('option');o.textContent='Složky zatím nejsou dostupné';o.disabled=true;select.append(o);
+  if(host&&confirm)offerMissingMemberFolder(memberId,host,select,confirm,suggestedId);
+ }
+}
+async function offerMissingMemberFolder(memberId,host,folderSelect,confirm,suggestedId){
+ if(host.querySelector('.create-missing-member-folder'))return;
+ const create=document.createElement('button');create.type='button';create.className='create-missing-member-folder';
+ create.textContent='Založit chybějící složku člena';
+ create.addEventListener('click',async()=>{
+  create.disabled=true;setStatus('Zakládám chybějící složku člena…',true);
+  try{
+   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'createMissingMemberFolder',memberId:memberId})});
+   await new Promise(resolve=>setTimeout(resolve,700));
+   const d=await memberTreeJsonp(memberId);
+   if(!d.ok)throw Error(d.error||'Novou složku se nepodařilo načíst.');
+   folderSelect.replaceChildren();
+   const rootChoice=document.createElement('option');rootChoice.value='';rootChoice.textContent=d.tree.path||'Hlavní složka člena';folderSelect.append(rootChoice);
+   function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;folderSelect.append(o);add(c);});}
+   add(d.tree);if(suggestedId)folderSelect.value=String(suggestedId);
+   confirm.disabled=false;create.remove();setStatus('Složka byla založena. Nyní potvrď zatřídění dokumentu.');
+  }catch(error){create.disabled=false;setStatus('Složku se nepodařilo založit: '+String(error&&error.message||error));}
+ });
+ host.append(create);
+}
 async function approveClassification(jobId,memberId,targetFolderId,button,driveFileId){
  if(!memberId)return;
  button.disabled=true;
