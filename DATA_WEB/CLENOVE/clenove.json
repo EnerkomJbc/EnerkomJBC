@@ -1021,5 +1021,41 @@
     "aliasName": "Emílie Turociová",
     "showInMainList": false,
     "memberSince": "2026-04-01"
+  },
+  {
+    "id": "member-martin-bernklau",
+    "kind": "osoba",
+    "name": "Martin Bernklau",
+    "firstName": "Martin",
+    "lastName": "Bernklau",
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "aliasName": "Martin Bernklau",
+    "memberSince": null
+  },
+  {
+    "id": "member-enerkom-jablonecko",
+    "kind": "firma",
+    "name": "ENERKOM Jablonecko",
+    "firstName": null,
+    "lastName": null,
+    "companyName": "ENERKOM Jablonecko",
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "aliasName": "ENERKOM Jablonecko",
+    "personType": "pravnicka_osoba",
+    "memberSince": null,
+    "edcGroupOwner": true
   }
 ]
