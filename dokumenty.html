@@ -193,7 +193,7 @@ async function showManualClassification(doc,row){
     addFolders(tree.tree);confirm.disabled=false;
    }catch(error){
     setStatus('Cílové složky se nepodařilo načíst: '+String(error&&error.message||error));
-    offerMissingMemberFolder(memberSelect.value,box,folderSelect,confirm,null);
+    offerMissingMemberFolder(memberSelect.value,box,folderSelect,confirm,null,doc.jobId,doc.driveFileId);
    }
   });
   confirm.addEventListener('click',()=>approveClassification(doc.jobId,memberSelect.value,folderSelect.value,confirm,doc.driveFileId));
@@ -322,30 +322,31 @@ function showResult(data){
    });
    if(data.memberId)select.value=String(data.memberId);
    confirm.disabled=!select.value;
-   if(select.value)loadClassificationFolders(select.value,folderSelect,data.targetFolderId,controls,confirm);
+   if(select.value)loadClassificationFolders(select.value,folderSelect,data.targetFolderId,controls,confirm,data.jobId,data.driveFileId);
   }).catch(error=>{const message=document.createElement('span');message.textContent=' '+String(error&&error.message||error);controls.append(message);});
-  select.addEventListener('change',()=>{confirm.disabled=!select.value;folderSelect.replaceChildren(rootChoice);if(select.value)loadClassificationFolders(select.value,folderSelect,null,controls,confirm);});
+  select.addEventListener('change',()=>{confirm.disabled=!select.value;folderSelect.replaceChildren(rootChoice);if(select.value)loadClassificationFolders(select.value,folderSelect,null,controls,confirm,data.jobId,data.driveFileId);});
   confirm.addEventListener('click',()=>approveClassification(data.jobId,select.value,folderSelect.value,confirm));
   controls.append(label,select,folderLabel,folderSelect,document.createTextNode(' '),confirm);fields.append(controls);
  }
  result.style.display='block';
 }
-async function loadClassificationFolders(memberId,select,suggestedId,host,confirm){
+async function loadClassificationFolders(memberId,select,suggestedId,host,confirm,jobId,driveFileId){
+ if(confirm)confirm.disabled=true;
  try{
   const d=await memberTreeJsonp(memberId);if(!d.ok)throw Error(d.error);
   const rootChoice=select.querySelector('option[value=""]');
   if(rootChoice&&d.tree&&d.tree.path)rootChoice.textContent=d.tree.path;
   function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;select.append(o);add(c);});}
-  add(d.tree);if(suggestedId)select.value=String(suggestedId);
+  add(d.tree);if(suggestedId)select.value=String(suggestedId);if(confirm)confirm.disabled=false;
  }catch(e){
   const o=document.createElement('option');o.textContent='Složky zatím nejsou dostupné';o.disabled=true;select.append(o);
-  if(host&&confirm)offerMissingMemberFolder(memberId,host,select,confirm,suggestedId);
+  if(host&&confirm)offerMissingMemberFolder(memberId,host,select,confirm,suggestedId,jobId,driveFileId);
  }
 }
-async function offerMissingMemberFolder(memberId,host,folderSelect,confirm,suggestedId){
+async function offerMissingMemberFolder(memberId,host,folderSelect,confirm,suggestedId,jobId,driveFileId){
  if(host.querySelector('.create-missing-member-folder'))return;
  const create=document.createElement('button');create.type='button';create.className='create-missing-member-folder';
- create.textContent='Založit chybějící složku člena';
+ create.textContent='Založit chybějící složku a zatřídit dokument';
  create.addEventListener('click',async()=>{
   create.disabled=true;setStatus('Zakládám chybějící složku člena…',true);
   try{
@@ -357,7 +358,7 @@ async function offerMissingMemberFolder(memberId,host,folderSelect,confirm,sugge
    const rootChoice=document.createElement('option');rootChoice.value='';rootChoice.textContent=d.tree.path||'Hlavní složka člena';folderSelect.append(rootChoice);
    function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;folderSelect.append(o);add(c);});}
    add(d.tree);if(suggestedId)folderSelect.value=String(suggestedId);
-   confirm.disabled=false;create.remove();setStatus('Složka byla založena. Nyní potvrď zatřídění dokumentu.');
+   create.remove();setStatus('Složka byla založena. Zatřiďuji dokument…',true);await approveClassification(jobId,memberId,'',confirm,driveFileId);
   }catch(error){create.disabled=false;setStatus('Složku se nepodařilo založit: '+String(error&&error.message||error));}
  });
  host.append(create);
