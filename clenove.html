@@ -300,14 +300,14 @@ body.members-analysis-open{overflow:hidden}
 
 .members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}
 /* Kompaktní dvouřádková značka organizace a EDC skupiny v levém panelu */
-.members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden;cursor:pointer;transition:filter .15s ease,box-shadow .15s ease}
+.members-org-band{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;margin:0;min-height:48px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden;cursor:pointer;transition:filter .15s ease,box-shadow .15s ease}
 .members-org-band:hover{filter:brightness(1.05);box-shadow:0 0 0 2px rgba(20,83,45,.18)}
 .members-org-band:focus-visible{outline:3px solid #7ab77e;outline-offset:2px}
 .members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}
-.members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
+.members-org-wordmark{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
 .members-edc-group{grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:3px 8px 3px 58px;min-width:0;box-sizing:border-box;border-top:1px solid rgba(20,83,45,.22);background:#dcecdf;color:#214b2e}
 .members-edc-group-icon{width:17px;height:17px;flex:0 0 17px;display:block}
-.members-edc-group-name{font-size:16px;font-weight:700;overflow-wrap:anywhere;white-space:nowrap}
+.members-edc-group-name{font-size:16px;font-weight:700;overflow-wrap:anywhere;white-space:nowrap}.members-tree-group-select{margin-left:8px;color:#175b91}.members-tree-group-select[aria-current="true"]{background:#eaf3fb;color:#155b91}.members-tree-group-icon{width:24px;height:24px;flex:0 0 24px;display:block;color:#1672c5}.members-tree-group-icon svg{width:100%;height:100%;display:block}
 .members-edc-members{min-width:0}
 .members-edc-summary[hidden]{display:none!important}
 .members-edc-summary{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #e5ece5;background:#f7faf7;color:#315d3b;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
@@ -1396,20 +1396,22 @@ body.members-analysis-open{overflow:hidden}
  function mountMemberGraphs(panel,member,memberEans,mode){
   const isGroupOwner=member.edcGroupOwner===true&&!!member.edcGroupId;
   const groupEans=isGroupOwner?data.eans.filter(e=>String(e.edcGroupId||"")===String(member.edcGroupId)):memberEans;
+  const hasOwnEans=memberEans.length>0;
   const hasAcquisition=data.eans.some(e=>e.acquisitionMemberId===member.id)||member.edcGroupOwner===true;
   const showGroupGraphs=mode==="group"&&isGroupOwner;
-  const showMemberAcquisition=mode==="member"&&hasAcquisition;
-  if(!showGroupGraphs&&!showMemberAcquisition)return;
+  const showOwnerAcquisition=mode==="member"&&isGroupOwner&&hasAcquisition;
+  const showRegularGraphs=mode==="member"&&!isGroupOwner;
+  if(!showGroupGraphs&&!showOwnerAcquisition&&!(showRegularGraphs&&(hasOwnEans||hasAcquisition)))return;
   const root=make("section","members-graphs");root.id="members-graphs-root";
   if(showGroupGraphs)root.classList.add("members-graphs-group-owner");
-  root.setAttribute("aria-label",showGroupGraphs?"Grafy skupiny sdílení":"Akvizice člena");
+  root.setAttribute("aria-label",showGroupGraphs?"Grafy skupiny sdílení":showOwnerAcquisition?"Akvizice člena":"Grafy člena");
   const tabs=make("div","members-graphs-tabs");tabs.setAttribute("role","tablist");
   const analyticsEans=showGroupGraphs?groupEans:memberEans;
   const graphMember=showGroupGraphs?{...member,name:member.edcGroupName||"Skupina sdílení",aliasName:member.edcGroupName||"Skupina sdílení"}:member;
-  const yearTab=showGroupGraphs?make("button","members-graphs-tab members-graphs-group-tab",String(new Date().getFullYear())):null;
-  const periodTab=showGroupGraphs?make("button","members-graphs-tab members-graphs-group-tab","Denní průběh"):null;
-  const billingTab=null;
-  const acquisitionTab=showMemberAcquisition?make("button","members-graphs-tab","Akvizice"):null;
+  const yearTab=(showGroupGraphs||(showRegularGraphs&&hasOwnEans))?make("button","members-graphs-tab"+(showGroupGraphs?" members-graphs-group-tab":""),String(new Date().getFullYear())):null;
+  const periodTab=(showGroupGraphs||(showRegularGraphs&&hasOwnEans))?make("button","members-graphs-tab"+(showGroupGraphs?" members-graphs-group-tab":""),"Denní průběh"):null;
+  const billingTab=showRegularGraphs&&hasOwnEans?make("button","members-graphs-tab","Fakturace"):null;
+  const acquisitionTab=hasAcquisition&&(showOwnerAcquisition||showRegularGraphs)?make("button","members-graphs-tab","Akvizice"):null;
   [yearTab,periodTab,billingTab,acquisitionTab].filter(Boolean).forEach((tab,index)=>{tab.type="button";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",index===0?"true":"false");tabs.append(tab);});
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
   root.append(tabs,body);panel.append(root);
@@ -1441,7 +1443,7 @@ body.members-analysis-open{overflow:hidden}
   if(yearTab)activateGraph("year");
   else if(acquisitionTab)acquisitionTab.click();
  }
- function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab){
+ function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab,activeCardTab){
   currentMemberId=memberId;
   const edcSummary=document.getElementById("membersEdcSummary");
   if(edcSummary)edcSummary.hidden=true;
@@ -1537,7 +1539,7 @@ body.members-analysis-open{overflow:hidden}
    tabs.append(button);
   });
   detail.append(makeTabScroller(tabs,"members-record-tabs"),panel);
-  const selected=activeEanId&&memberEans.some(e=>e.id===activeEanId)?activeEanId:"member";
+  const selected=activeCardTab==="group"&&member.edcGroupOwner===true?"group":activeEanId&&memberEans.some(e=>e.id===activeEanId)?activeEanId:"member";
   activate(selected);
   tree.querySelectorAll(".members-tree-select").forEach(button=>{
    const selectedMember=button.dataset.kind==="member"&&button.dataset.id===member.id;
@@ -1780,29 +1782,45 @@ body.members-analysis-open{overflow:hidden}
   count.textContent=visibleMembers.length+" členů · "+data.eans.filter(e=>e.direction==="výroba").length+" EANd · "+data.eans.filter(e=>e.direction==="spotřeba").length+" EANo";
   const productionCount=data.eans.filter(e=>e.direction==="výroba").length;
   const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
-  const organizationBand=make("div","members-org-band");
-  organizationBand.setAttribute("aria-label","Zastřešující organizace ENERKOM Jablonecko a EDC skupina EnerkomJBC_01");
-  organizationBand.setAttribute("role","button");
-  organizationBand.tabIndex=0;
-  organizationBand.setAttribute("title","Otevřít společnou kartu ENERKOM Jablonecko a EnerkomJBC_01");
-  organizationBand.addEventListener("click",renderOrganizationGroupWorkspace);
-  organizationBand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();renderOrganizationGroupWorkspace();}});
-  const orgLogo=make("img","members-org-logo");
-  orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
-  orgLogo.alt="Logo ENERKOM";
-  const orgWordmark=make("div","members-org-wordmark","ENERKOM Jablonecko");
-  const groupBand=make("div","members-edc-group");
-  groupBand.setAttribute("aria-label","EDC skupina EnerkomJBC_01");
-  const groupIcon=make("span","members-edc-group-icon");
-  groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
-  groupBand.append(groupIcon,make("span","members-edc-group-name","EnerkomJBC_01"));
-  organizationBand.append(orgWordmark,groupBand,orgLogo);
+   const organizationEntry=make("div","members-tree-entry members-org-entry");
+   const organizationRow=make("div","members-tree-node");
+   const organizationToggle=make("button","members-tree-toggle","›");
+   organizationToggle.type="button";
+   organizationToggle.setAttribute("aria-label","Rozbalit skupiny ENERKOM Jablonecko");
+   const organizationBand=make("button","members-org-band");
+   organizationBand.type="button";
+   organizationBand.setAttribute("aria-label","Otevřít kartu člena ENERKOM Jablonecko");
+   organizationBand.setAttribute("title","Otevřít kartu člena ENERKOM Jablonecko");
+   const orgLogo=make("img","members-org-logo");
+   orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
+   orgLogo.alt="Logo ENERKOM";
+   const orgWordmark=make("span","members-org-wordmark","ENERKOM Jablonecko");
+   organizationBand.append(orgWordmark,orgLogo);
+   const organizationGroups=make("div","members-tree-children");
+   organizationGroups.dataset.depth="1";
+   organizationGroups.hidden=true;
+   const ownerMember=data.members.find(member=>member.edcGroupOwner===true&&member.edcGroupId);
+   if(ownerMember){
+    const groupButton=make("button","members-tree-select members-tree-group-select","");
+    groupButton.type="button";
+    groupButton.dataset.kind="group";
+    groupButton.dataset.id=String(ownerMember.edcGroupId);
+    const groupIcon=make("span","members-tree-group-icon");
+    groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
+    groupButton.append(groupIcon,make("span","members-tree-label",ownerMember.edcGroupName||"EnerkomJBC_01"));
+    groupButton.addEventListener("click",()=>renderMemberWorkspace(ownerMember.id,null,null,"group"));
+    organizationGroups.append(groupButton);
+   }
+   organizationBand.addEventListener("click",()=>{if(ownerMember)renderMemberWorkspace(ownerMember.id);});
+   organizationToggle.addEventListener("click",()=>{organizationGroups.hidden=!organizationGroups.hidden;organizationToggle.textContent=organizationGroups.hidden?"›":"⌄";organizationToggle.setAttribute("aria-label",organizationGroups.hidden?"Rozbalit skupiny ENERKOM Jablonecko":"Sbalit skupiny ENERKOM Jablonecko");updateGlobalTreeToggle();});
+   organizationRow.append(organizationToggle,organizationBand);
+   organizationEntry.append(organizationRow,organizationGroups);
   const summary=document.getElementById("membersEdcSummary");
   if(summary){
    summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
   }
   const memberList=make("div","members-edc-members");
-  tree.append(organizationBand,memberList);
+  tree.append(organizationEntry,memberList);
   if(!visibleMembers.length){memberList.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
