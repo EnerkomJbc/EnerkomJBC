@@ -303,7 +303,7 @@ body.members-analysis-open{overflow:hidden}
 .members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden;cursor:pointer;transition:filter .15s ease,box-shadow .15s ease}
 .members-org-band:hover{filter:brightness(1.05);box-shadow:0 0 0 2px rgba(20,83,45,.18)}
 .members-org-band:focus-visible{outline:3px solid #7ab77e;outline-offset:2px}
-.members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}.members-org-tree-toggle{position:absolute;z-index:3;left:56px;top:5px;width:24px;height:24px;display:grid;place-items:center;color:#fff;font-size:25px;line-height:1;font-weight:700}.members-org-owner-icon{position:absolute;z-index:3;left:80px;top:5px;width:27px;height:23px;display:block;overflow:visible}
+.members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}
 .members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
 .members-edc-group{grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:3px 8px 3px 58px;min-width:0;box-sizing:border-box;border-top:1px solid rgba(20,83,45,.22);background:#dcecdf;color:#214b2e}
 .members-edc-group-icon{width:17px;height:17px;flex:0 0 17px;display:block}
@@ -1778,17 +1778,13 @@ body.members-analysis-open{overflow:hidden}
   const orgLogo=make("img","members-org-logo");
   orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
   orgLogo.alt="Logo ENERKOM";
-  const orgToggle=make("span","members-org-tree-toggle","›");
-  orgToggle.setAttribute("aria-hidden","true");
-  const orgOwnerIcon=memberRoleIcon("#1672c5",true,true);
-  orgOwnerIcon.setAttribute("class","members-org-owner-icon");
   const orgWordmark=make("div","members-org-wordmark","ENERKOM Jablonecko");
   const groupBand=make("div","members-edc-group");
   groupBand.setAttribute("aria-label","EDC skupina EnerkomJBC_01");
   const groupIcon=make("span","members-edc-group-icon");
   groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
   groupBand.append(groupIcon,make("span","members-edc-group-name","EnerkomJBC_01"));
-  organizationBand.append(orgToggle,orgOwnerIcon,orgWordmark,groupBand,orgLogo);
+  organizationBand.append(orgWordmark,groupBand,orgLogo);
   const summary=document.getElementById("membersEdcSummary");
   if(summary){
    summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
