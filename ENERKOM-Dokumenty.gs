@@ -43,7 +43,7 @@ function doPost(e) {
     uploadFolder.createFile('AI-' + jobId + '.json',
       JSON.stringify({
         jobId: jobId, status: 'queued', fileName: name,
-        mimeType: mimeType, driveFileId: original.getId(), createdAt: new Date().toISOString()
+        mimeType: mimeType, driveFileId: original.getId(), fileSizeBytes: bytes.length, createdAt: new Date().toISOString()
       }, null, 2), 'application/json');
 
     scheduleDocumentWorker_(1000);
@@ -111,7 +111,7 @@ function uploadDocumentOnly_(body) {
     var original = uploadFolder.createFile(Utilities.newBlob(bytes, mimeType, stamp + '_' + name));
     uploadFolder.createFile('AI-' + jobId + '.json', JSON.stringify({
       jobId: jobId, status: 'uploaded', fileName: name, mimeType: mimeType,
-      driveFileId: original.getId(), sha256: sha256, createdAt: new Date().toISOString()
+      driveFileId: original.getId(), sha256: sha256, fileSizeBytes: bytes.length, createdAt: new Date().toISOString()
     }, null, 2), 'application/json');
     return ContentService.createTextOutput(JSON.stringify({ok:true, jobId:jobId, status:'uploaded'}))
       .setMimeType(ContentService.MimeType.JSON);
@@ -205,6 +205,8 @@ function listPendingDocuments_() {
       confidence: job && job.confidence || 0,
       analysisAttempts: job && Number(job.analysisAttempts || 0) || 0,
       analysisAttemptedAt: job && job.analysisAttemptedAt || null,
+      fileSizeBytes: job && Number(job.fileSizeBytes || 0) || file.getSize(),
+      analysisDurationMs: job && Number(job.analysisDurationMs || 0) || null,
       matchingReason: job && job.matchingReason || null,
       nextStep: job && job.nextStep || null,
       questions: job && job.questions || [],
@@ -476,6 +478,8 @@ function processDocumentQueue_() {
             analysis.driveFileId = job.driveFileId;
             analysis.createdAt = job.createdAt;
             analysis.completedAt = new Date().toISOString();
+            analysis.analysisDurationMs = job.geminiSubmittedAt ? Math.max(0, Date.now() - new Date(job.geminiSubmittedAt).getTime()) : null;
+            analysis.fileSizeBytes = Number(job.fileSizeBytes || 0) || null;
             analysis.timings = timings;
             var saveStartedAt = Date.now();
             statusFile.setContent(JSON.stringify(analysis, null, 2));
@@ -499,10 +503,12 @@ function processDocumentQueue_() {
                 error: interactionResult.error || interactionResult.errors || null
               }).slice(0, 500));
           } else {
-            if (submittedAtMs && Date.now() - submittedAtMs >= 10000) {
-              throw new Error('Časový limit analýzy překročen (10 sekund). Analýzu lze spustit znovu ručně.');
-            }
-            job.stage = 'Gemini stále analyzuje dokument (' + interactionResult.status + ')';
+            var elapsedAnalysisMs = submittedAtMs ? Math.max(0, Date.now() - submittedAtMs) : 0;
+            var elapsedAnalysisSeconds = Math.floor(elapsedAnalysisMs / 1000);
+            job.analysisDurationMs = elapsedAnalysisMs;
+            job.stage = elapsedAnalysisSeconds >= 60 ?
+              'Gemini stále analyzuje dokument (' + elapsedAnalysisSeconds + ' s; déle než 1 minuta)' :
+              'Gemini stále analyzuje dokument (' + interactionResult.status + ')';
             job.stageUpdatedAt = new Date().toISOString();
             job.timings = timings;
             statusFile.setContent(JSON.stringify(job, null, 2));
@@ -518,6 +524,8 @@ function processDocumentQueue_() {
         var errorResult = {
           jobId: job.jobId, status: 'error', fileName: job.fileName,
           driveFileId: job.driveFileId, error: errorMessage,
+          fileSizeBytes: Number(job.fileSizeBytes || 0) || null,
+          analysisDurationMs: job.geminiSubmittedAt ? Math.max(0, Date.now() - new Date(job.geminiSubmittedAt).getTime()) : null,
           createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings,
           analysisAttempts: Number(job.analysisAttempts || 1),
           analysisAttemptedAt: job.analysisAttemptedAt || null
