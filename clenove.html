@@ -50,7 +50,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 
 /* Strom kartotéky – vizuální hierarchie podle seznamu MARFY; data zůstávají beze změny */
-.members-tree-entry{min-width:0}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}
+.members-tree-entry{min-width:0}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-member-icons{position:relative;display:block;width:34px;height:25px;flex:0 0 34px}.members-tree-member-icons>.members-tree-member-icon{position:absolute;left:0;top:1px}.members-tree-acquisition-icon{position:absolute;right:-1px;bottom:-1px;width:17px;height:19px;display:block;overflow:visible}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}
 .members-record-tabs{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:8px 12px 0;margin:0;background:#f5f8f5;border-bottom:1px solid #b9cbb9;scrollbar-width:none}
 .members-record-tabs::-webkit-scrollbar{display:none}.members-record-tab{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;flex:0 0 auto;width:max-content;max-width:none;padding:9px 13px 10px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:16px;font-weight:600;white-space:nowrap;overflow:visible;text-overflow:clip;cursor:pointer}.members-record-tab[aria-selected="true"]{z-index:1;margin-bottom:-1px;padding-bottom:11px;border-color:#a9bea9;background:#fff;color:#244b29}.members-record-tab .members-tree-socket{width:27px;height:23px;flex:0 0 27px;display:block;margin:0}.members-record-tab-label{display:inline-block;white-space:nowrap}.members-record-tab .members-ean-owner-icon{width:27px;height:23px;flex:0 0 27px}.members-tree-owner-name{color:#dc2626;font-weight:inherit;white-space:nowrap}
 .members-record-tab-consumption{border-color:#e8c39f;background:#fbf0e5;color:#9a5a20}.members-record-tab-consumption[aria-selected="true"]{border-color:#e2a66d;background:#fff;color:#9a5419;box-shadow:inset 0 3px 0 #ed963b}.members-record-tab-production{border-color:#b9d8c3;background:#eaf4ed;color:#286c43}.members-record-tab-production[aria-selected="true"]{border-color:#8fbea0;background:#fff;color:#24683e;box-shadow:inset 0 3px 0 #269b72}.members-record-card{min-width:0;padding:18px;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 9px 9px;background:#fff}.members-detail-content:empty{display:none}.members-alias-editor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:12px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8}.members-alias-editor label{font-size:16px;color:#526452;font-weight:650}.members-alias-editor input{flex:1 1 220px;min-width:140px;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:16px}.members-alias-editor button{padding:8px 12px;border:1px solid #9db59f;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:16px;font-weight:650;cursor:pointer}.members-alias-note{flex-basis:100%;margin:0;color:#64748b;font-size:16px}.members-card-person{display:flex;align-items:center;gap:12px;margin:0 0 16px}.members-card-person svg{width:44px;height:36px;flex:0 0 44px}.members-inactive-label{margin-top:4px;color:#7b8490;font-size:16px;font-weight:650}
@@ -351,7 +351,7 @@ body.members-analysis-open{overflow:hidden}
   <h3>Kontrola EANů</h3><p>Tlačítko kontroly načte z manifestu InfoUPLOAD nejnovější dostupnou sestavu EDC a MARFY, vytáhne z nich seznamy EANů a porovná je s kartotékou. Výsledek ukazuje rozdíly mezi evidencemi; nejde o automatickou opravu. Před změnou kartotéky je nutné každý rozdíl ověřit podle zdrojového dokladu.</p>
   <h3>Simulace rolí a oprávnění</h3><p>Tlačítka ADMIN a ADMIN-kartotéka přepínají pracovní režim rozhraní pro ověření dostupnosti funkcí. Nejde o skutečné přihlášení ani bezpečnostní ochranu dat. Veřejné soubory GitHub Pages nejsou neveřejným úložištěm; hesla, přístupové tokeny a soukromé dokumenty do nich nepatří.</p>
   <h3>Grafy a historie</h3><p>U člena a jeho EANů jsou dostupné samostatné grafové pohledy, pokud jsou pro dané období k dispozici odpovídající EDC data. Zobrazení grafu je analytický pohled nad načtenými podklady; samo nemění evidenci ani alokace.</p>
-  <h3>Co kartotéka nedělá</h3><p>Kontrola EANů pouze hlásí rozdíly a nic automaticky nepřepisuje. Kartotéka sama nevystavuje faktury, nemění skutečné nastavení EDC a neprovádí finanční výpočty Ekonomiky. Údaj „Provize“ v evidovaných údajích je zdrojovým přiřazením akvizitora; samostatná výpočetní a výplatní evidence Akvizice se připravuje na vlastní stránce.</p>
+  <h3>Co kartotéka nedělá</h3><p>Kontrola EANů pouze hlásí rozdíly a nic automaticky nepřepisuje. Kartotéka sama nevystavuje faktury, nemění skutečné nastavení EDC a neprovádí finanční výpočty Ekonomiky. Údaj „Provize“ v evidovaných údajích je historický zdroj přiřazení akvizitora z původní evidence. Toto přiřazení bylo převedeno do samostatného pole Akvizice; původní údaj Provize zatím zůstává zachován pro dohledatelnost. Aktuální přímý akvizitor se zobrazuje na základní kartě EAN.</p>
  </div>
 </div>
 <div class="info-modal" id="membersEanCheckModal" role="dialog" aria-modal="true" aria-labelledby="membersEanCheckTitle">
@@ -697,7 +697,17 @@ body.members-analysis-open{overflow:hidden}
   }else{grouping.disabled=true;period.disabled=true;limit.disabled=true;section.append(make("span","members-billing-readonly",(current.grouping==="spolecne"?"Společně v rámci člena":"Samostatně za EAN")+" · "+({mesicne:"Měsíční",ctvrtletne:"Čtvrtletní",rocne:"Roční",dle_limitu:"Dle limitu"}[current.periodicity]||"Roční")+(current.periodicity==="dle_limitu"&&current.limit?" · limit "+current.limit+" Kč":"")));}
   parent.append(section);
  }
- function renderMemberBillingTab(member,parent){
+ function renderMemberAcquisitionTab(member,parent){
+   const acquired=data.eans.filter(e=>e.acquisitionMemberId===member.id);
+   const production=acquired.filter(e=>e.direction==="výroba").length;
+   const consumption=acquired.filter(e=>e.direction==="spotřeba").length;
+   const fields=make("div","members-fields");
+   field(fields,"Výrobní zdroje (EANd)",String(production));
+   field(fields,"Odběrná místa (EANo)",String(consumption));
+   parent.append(fields);
+   parent.append(make("p","members-source-note",acquired.length?"Počty vyjadřují EANy, u kterých je tento člen veden jako přímý akvizitor. Nejde o evidenční vlastnictví EANu.":"Tento člen zatím nemá akvizičně přiřazené žádné EANy."));
+  }
+  function renderMemberBillingTab(member,parent){
   renderBillingSettings(member,parent);
   const fields=make("div","members-fields");
   field(fields,"Fakturační adresa",member.billingAddress||"Zatím neevidováno");
@@ -1326,6 +1336,8 @@ body.members-analysis-open{overflow:hidden}
     if(isProduction)field(fields,"Platnost do",ean.validTo);
     field(fields,"Adresa",site?.address||ean.sourceData?.Adresa||"");
     field(fields,"Skupina sdílení","0000036406\nEnerkomJBC_01");
+     const acquisitionMember=ean.acquisitionMemberId?byId(data.members,ean.acquisitionMemberId):null;
+     field(fields,"Akvizitor",acquisitionMember?memberDisplayName(acquisitionMember):"ENERKOM Jablonecko");
     content.append(fields);
    }else if(active.id==="owner"){
     if(owner){
@@ -1386,8 +1398,10 @@ body.members-analysis-open{overflow:hidden}
   const yearTab=make("button","members-graphs-tab",String(new Date().getFullYear()));yearTab.type="button";yearTab.setAttribute("role","tab");yearTab.setAttribute("aria-selected","true");
   const periodTab=make("button","members-graphs-tab","Denní průběh");periodTab.type="button";periodTab.setAttribute("role","tab");periodTab.setAttribute("aria-selected","false");
   const billingTab=make("button","members-graphs-tab","Fakturace");billingTab.type="button";billingTab.setAttribute("role","tab");billingTab.setAttribute("aria-selected","false");
+  const hasAcquisition=data.eans.some(e=>e.acquisitionMemberId===member.id)||member.edcGroupOwner===true;
+  const acquisitionTab=hasAcquisition?make("button","members-graphs-tab","Akvizice"):null;if(acquisitionTab){acquisitionTab.type="button";acquisitionTab.setAttribute("role","tab");acquisitionTab.setAttribute("aria-selected","false");}
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
-  tabs.append(yearTab,periodTab,billingTab);root.append(tabs,body);panel.append(root);
+  tabs.append(yearTab,periodTab,billingTab);if(acquisitionTab)tabs.append(acquisitionTab);root.append(tabs,body);panel.append(root);
   function openAnalytics(which){
    const path="assets/js/clenove-analyza.js?v=20261223-period-nav-v3";
    Promise.all([
@@ -1401,7 +1415,7 @@ body.members-analysis-open{overflow:hidden}
   function activateGraph(which){
    yearTab.setAttribute("aria-selected",which==="year"?"true":"false");
    periodTab.setAttribute("aria-selected",which==="period"?"true":"false");
-   billingTab.setAttribute("aria-selected","false");
+   billingTab.setAttribute("aria-selected","false");if(acquisitionTab)acquisitionTab.setAttribute("aria-selected","false");
    body.replaceChildren();
    const loading=make("div","members-graph-card");
    loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
@@ -1415,8 +1429,12 @@ body.members-analysis-open{overflow:hidden}
   yearTab.addEventListener("click",()=>activateGraph("year"));
   periodTab.addEventListener("click",()=>activateGraph("period"));
   billingTab.addEventListener("click",()=>{
-   yearTab.setAttribute("aria-selected","false");periodTab.setAttribute("aria-selected","false");billingTab.setAttribute("aria-selected","true");
+   yearTab.setAttribute("aria-selected","false");periodTab.setAttribute("aria-selected","false");billingTab.setAttribute("aria-selected","true");if(acquisitionTab)acquisitionTab.setAttribute("aria-selected","false");
    body.replaceChildren();renderMemberBillingTab(member,body);
+  });
+  if(acquisitionTab)acquisitionTab.addEventListener("click",()=>{
+   yearTab.setAttribute("aria-selected","false");periodTab.setAttribute("aria-selected","false");billingTab.setAttribute("aria-selected","false");acquisitionTab.setAttribute("aria-selected","true");
+   body.replaceChildren();renderMemberAcquisitionTab(member,body);
   });
   activateGraph("year");
  }
@@ -1624,7 +1642,15 @@ body.members-analysis-open{overflow:hidden}
   });
   return svg;
  }
- function ownerPersonIcon(isSame){
+ function memberAcquisitionIcon(isGroupOwner){
+   const ns="http://www.w3.org/2000/svg";
+   const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 20 24");svg.setAttribute("class","members-tree-acquisition-icon");svg.setAttribute("aria-hidden","true");
+   const color="#1672c5";
+   const head=document.createElementNS(ns,"circle");head.setAttribute("cx","10");head.setAttribute("cy","5");head.setAttribute("r","3.4");head.setAttribute("fill",isGroupOwner?color:"none");head.setAttribute("stroke",color);head.setAttribute("stroke-width","1.7");
+   const body=document.createElementNS(ns,"path");body.setAttribute("d","M2 22c.3-5.8 2.8-9 8-9s7.7 3.2 8 9Z");body.setAttribute("fill",isGroupOwner?color:"none");body.setAttribute("stroke",color);body.setAttribute("stroke-width","1.7");body.setAttribute("stroke-linejoin","round");
+   svg.append(head,body);return svg;
+  }
+  function ownerPersonIcon(isSame){
   const ns="http://www.w3.org/2000/svg";
   const svg=document.createElementNS(ns,"svg");
   svg.setAttribute("viewBox","0 0 28 28");
@@ -1670,7 +1696,10 @@ body.members-analysis-open{overflow:hidden}
   toggle.type="button";toggle.disabled=!children.length;toggle.setAttribute("aria-label",children.length?"Rozbalit nebo sbalit":"Bez podřízených záznamů");
   const button=make("button","members-tree-select","");button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
   if(kind==="member"){
-   button.append(memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false),make("span","members-tree-label",label));
+   const icons=make("span","members-tree-member-icons");
+   icons.append(memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false));
+   if(item.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===item.id))icons.append(memberAcquisitionIcon(item.edcGroupOwner===true));
+   button.append(icons,make("span","members-tree-label",label));
   }else if(kind==="ean"){
    const color=item.direction==="výroba"?"#269b72":"#ed963b";
    const labelNode=make("span","members-tree-label members-tree-ean-label",label);
