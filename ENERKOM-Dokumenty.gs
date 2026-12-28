@@ -142,6 +142,9 @@ function startDocumentAnalysis_(body) {
     delete job.geminiInteractionId;
     delete job.geminiSubmittedAt;
     delete job.retryAfter;
+    delete job.analysisDurationMs;
+    delete job.geminiPollErrors;
+    delete job.geminiPollLastError;
     delete job.error;
     delete job.failedAt;
     delete job.documentType;
@@ -449,8 +452,27 @@ function processDocumentQueue_() {
           job.stageUpdatedAt = new Date().toISOString();
           statusFile.setContent(JSON.stringify(job, null, 2));
           var pollStartedAt = Date.now();
-          var interactionResult = getGeminiInteraction_(String(job.geminiInteractionId || ''));
-          timings.geminiTotalMs = (timings.geminiTotalMs || 0) + (Date.now() - pollStartedAt);
+          var interactionResult;
+          try {
+            interactionResult = getGeminiInteraction_(String(job.geminiInteractionId || ''));
+            timings.geminiTotalMs = (timings.geminiTotalMs || 0) + (Date.now() - pollStartedAt);
+            job.geminiPollErrors = 0;
+            delete job.geminiPollLastError;
+          } catch (pollError) {
+            var pollDurationMs = Date.now() - pollStartedAt;
+            timings.geminiTotalMs = (timings.geminiTotalMs || 0) + pollDurationMs;
+            timings.workerTotalMs = Date.now() - workerStartedAt;
+            job.geminiPollErrors = Number(job.geminiPollErrors || 0) + 1;
+            job.geminiPollLastError = String(pollError && pollError.message || pollError).slice(0, 500);
+            var elapsedPollMs = submittedAtMs ? Math.max(0, Date.now() - submittedAtMs) : 0;
+            job.analysisDurationMs = elapsedPollMs;
+            job.stage = 'Dočasná chyba při kontrole Gemini (opakování ' + job.geminiPollErrors + '); analýza pokračuje';
+            job.stageUpdatedAt = new Date().toISOString();
+            job.timings = timings;
+            statusFile.setContent(JSON.stringify(job, null, 2));
+            Logger.log('DOKUMENTY GEMINI POLL RETRY | ' + job.jobId + ' | ' + job.geminiPollLastError);
+            continue;
+          }
           if (interactionResult.status === 'completed') {
             var outputText = extractGeminiInteractionText_(interactionResult);
             var analysis = JSON.parse(outputText);
