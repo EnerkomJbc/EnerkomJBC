@@ -326,13 +326,13 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:520px){.members-edc-summary{gap:7px 10px;padding:9px}.members-edc-summary span+span{padding-left:8px}.members-edc-tab{padding:8px 10px;font-size:16px}.members-org-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-<body>
+<body class="members-compact-mode">
 <main class="members-page">
  <div class="members-heading"><div><h1>Kartotéka členů</h1><p class="members-subtitle">Členové s odběrnými EANo i výrobními EANd a společnými fyzickými místy.</p></div><div class="members-heading-tools"><div class="members-admin-controls" role="group" aria-label="Simulace administrátorských rolí"><button class="members-role-toggle" id="membersRoleAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN" title="ADMIN – nejvyšší simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg><span class="role-state-dot" hidden></span></button><button class="members-role-toggle" id="membersRoleCatalogAdmin" type="button" aria-label="Zapnout nebo vypnout režim ADMIN-kartotéka" title="ADMIN-kartotéka – omezená simulační role" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="M9 12h6"/></svg><span class="role-state-dot" hidden></span></button></div><button class="members-heading-icon-action" id="membersPreferenceSummaryOpen" type="button" aria-label="Soupiska zvýhodnění" title="Soupiska zvýhodnění"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 2 2 3-3M12 7h8M4 13l2 2 3-3m3 2h8M4 20l2 1 3-3m3 2h8"/></svg></button><button class="members-heading-icon-action" id="membersEanCheckOpen" type="button" aria-label="Kontrola EANů v kartotéce, EDC a MARFY" title="Kontrola EANů v kartotéce, EDC a MARFY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l2 2v14H6V4h2Z"/><path d="M9 4V2h6v2M9 12l2 2 4-4M9 17h6"/></svg></button><button class="members-heading-icon-action" id="membersPrinciplesOpen" type="button" aria-label="Nápověda" title="Nápověda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4 4 4 0 0 1 4-4h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z"/><path d="M16 8h2M16 11h2"/></svg></button><p class="members-role-status" id="membersRoleStatus" aria-live="polite">Simulace rolí: žádná role není aktivní</p></div></div>
  <div class="members-workspace">
   <section class="members-tree-panel" aria-label="Strom kartotéky">
-   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-sort" id="membersTreeSortToggle" type="button" aria-label="Řadit abecedně" title="Řazení: abecedně" aria-pressed="false"><svg viewBox="0 0 40 30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="7" r="5.5" stroke="#269b72" stroke-width="2"/><path d="M1 28c.4-7.5 3.5-11.5 10-11.5S20.6 20.5 21 28" stroke="#269b72" stroke-width="2"/><path d="M29 5v18m-5-5 5 5 5-5" stroke="#269b72" stroke-width="2.2"/></svg></button><button class="members-tree-global" id="membersTreeGlobalToggle" type="button" aria-label="Otevřít všechny položky seznamu" title="Otevřít všechny položky seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="true" aria-controls="membersTree" aria-label="Zmenšit seznam členů"><svg class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5 12 5l9 12.5Z" fill="currentColor"/></svg></button></div></div>
-   <div class="members-tree" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
+   <div class="members-panel-head"><div class="members-tree-controls"><span id="membersTreeCount">Načítám…</span><button class="members-tree-sort" id="membersTreeSortToggle" type="button" aria-label="Řadit abecedně" title="Řazení: abecedně" aria-pressed="false"><svg viewBox="0 0 40 30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="7" r="5.5" stroke="#269b72" stroke-width="2"/><path d="M1 28c.4-7.5 3.5-11.5 10-11.5S20.6 20.5 21 28" stroke="#269b72" stroke-width="2"/><path d="M29 5v18m-5-5 5 5 5-5" stroke="#269b72" stroke-width="2.2"/></svg></button><button class="members-tree-global" id="membersTreeGlobalToggle" type="button" aria-label="Otevřít všechny položky seznamu" title="Otevřít všechny položky seznamu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><button class="members-tree-collapse" id="membersTreeCollapse" type="button" aria-expanded="false" aria-controls="membersTree" aria-label="Rozbalit celý seznam členů"><svg class="members-tree-collapse-arrow" id="membersTreeCollapseArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 19l9-12.5Z" fill="currentColor"/></svg></button></div></div>
+   <div class="members-tree is-compact" id="membersTree"><div class="members-loading">Načítám data kartotéky…</div></div>
   </section>
   <section class="members-detail-panel" aria-live="polite">
    <div class="members-panel-head"><strong id="membersDetailTitle">Kartotéka člena nebo skupiny</strong></div>
@@ -584,6 +584,8 @@ body.members-analysis-open{overflow:hidden}
  let sourceFirstSort=false;
  const treeCollapseArrow=document.getElementById("membersTreeCollapseArrow");
  const treeGlobalToggle=document.getElementById("membersTreeGlobalToggle");
+ tree.classList.add("is-compact");
+ document.body.classList.add("members-compact-mode");
  function sizeCompactTree(){
   if(!tree.classList.contains("is-compact"))return;
   const panel=tree.closest(".members-tree-panel");
@@ -596,8 +598,8 @@ body.members-analysis-open{overflow:hidden}
   tree.style.maxHeight=Math.max(120,available)+"px";
  }
  treeCollapse.addEventListener("click",()=>{
-  const expanded=treeCollapse.getAttribute("aria-expanded")==="true";
-  if(expanded){
+  const compact=treeCollapse.getAttribute("aria-expanded")==="false";
+  if(!compact){
    document.body.classList.add("members-compact-mode");
    tree.classList.add("is-compact");
    treeCollapse.setAttribute("aria-expanded","false");
@@ -614,6 +616,13 @@ body.members-analysis-open{overflow:hidden}
   }
  });
  window.addEventListener("resize",sizeCompactTree);
+ function scrollTreeMemberIntoView(memberId){
+  if(!memberId)return;
+  requestAnimationFrame(()=>{
+   const button=Array.from(tree.querySelectorAll('.members-tree-select[data-kind="member"]')).find(item=>item.dataset.id===memberId);
+   if(button)button.scrollIntoView({block:"nearest",inline:"nearest"});
+  });
+ }
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
  let data={members:[],sites:[],eans:[]};
@@ -1452,6 +1461,7 @@ body.members-analysis-open{overflow:hidden}
   const memberEans=data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
   detail.replaceChildren();
   detailTitle.textContent=memberDisplayName(member)||member.name||"Člen";
+  scrollTreeMemberIntoView(member.id);
   const tabs=make("div","members-record-tabs");
   tabs.setAttribute("role","tablist");
   tabs.setAttribute("aria-label","Karty člena");
@@ -1556,6 +1566,7 @@ body.members-analysis-open{overflow:hidden}
   const groupOwner=data.members.find(member=>member.edcGroupOwner===true&&member.edcGroupId);
   detail.replaceChildren();
   detailTitle.textContent="ENERKOM Jablonecko · "+(groupOwner?.edcGroupName||"Skupina sdílení");
+  scrollTreeMemberIntoView(organizationMember?.id);
   summary.hidden=false;
   summary.classList.add("members-edc-tabs");
   summary.setAttribute("role","tablist");
@@ -1781,6 +1792,7 @@ body.members-analysis-open{overflow:hidden}
   }
   const memberList=make("div","members-edc-members");
   tree.append(organizationBand,memberList);
+  requestAnimationFrame(sizeCompactTree);
   if(!visibleMembers.length){memberList.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
