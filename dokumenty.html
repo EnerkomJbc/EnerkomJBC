@@ -152,8 +152,11 @@ function updatePendingRow(doc){
  row.__label.textContent=doc.fileName+' · '+doc.status;
  const sizeBytes=Number(doc.fileSizeBytes||0),durationMs=Number(doc.analysisDurationMs||0),metrics=[];
  if(sizeBytes>0)metrics.push('Velikost: '+(sizeBytes>=1048576?(sizeBytes/1048576).toFixed(2)+' MB':(sizeBytes/1024).toFixed(0)+' kB'));
- if(durationMs>0){const seconds=Math.round(durationMs/1000);metrics.push('Analýza: '+(seconds>=60?Math.floor(seconds/60)+' min '+(seconds%60)+' s':seconds+' s'));}
- else if(doc.status==='processing'||doc.status==='queued')metrics.push('Analýza: probíhá / čeká');
+ const totalMs=Number(doc.totalDurationMs||0);
+ const formatDuration=ms=>{const seconds=Math.round(ms/1000);return seconds>=60?Math.floor(seconds/60)+' min '+(seconds%60)+' s':seconds+' s';};
+ if(totalMs>0)metrics.push('Celkem: '+formatDuration(totalMs));
+ if(durationMs>0)metrics.push('Gemini: '+formatDuration(durationMs));
+ if(!totalMs&&(doc.status==='processing'||doc.status==='queued'))metrics.push('Celkem: probíhá / čeká');
  row.__meta.textContent=metrics.join(' · ');row.__meta.hidden=!metrics.length;
  const actions=row.__actions;actions.replaceChildren();
  actions.append(makeAction('Náhled','eye','action-preview',()=>openDocumentPreview(doc)));
