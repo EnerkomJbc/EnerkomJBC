@@ -134,7 +134,8 @@
         "column": "C",
         "value": "odpojeno III/26"
       }
-    ]
+    ],
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400402360967",
@@ -267,7 +268,8 @@
       "ORP ENERKOM": "Jablonec nad Nisou"
     },
     "ownerMemberId": "member-88be2a25154e",
-    "ownerName": "Filip Provazník"
+    "ownerName": "Filip Provazník",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400407747534",
@@ -398,7 +400,8 @@
       "Návaznosti2": "vlastní zdroj Palackého",
       "Adresa": "Palackého 2345/29, 466 01 Jablonec nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400402472967",
@@ -529,7 +532,8 @@
       "Návaznosti2": "vlastní zdroj Dafina",
       "Adresa": "Mlýnská 896/8, 466 01 Jablonec nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400403274478",
@@ -626,7 +630,8 @@
       "Návaznosti2": "vlastní zdroj  Pajant",
       "Adresa": "Malá 460, 463 12 Liberec XXV-Vesec",
       "ORP ENERKOM": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400402472660",
@@ -745,7 +750,8 @@
       "Provize": "Filip",
       "Adresa": "Palackého 2397/27, 466 01 Jablonec nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400402144550",
@@ -876,7 +882,8 @@
       "Návaznosti2": "vlastní zdroj Palackého",
       "Adresa": "Okružní 3347/6, 466 01 Jablonec nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400304423630",
@@ -1007,7 +1014,8 @@
       "Návaznosti2": "vlastní zdroj Dafina",
       "Adresa": "Stoupající 801/26, 190 00 Praha 9 - Prosek",
       "ORP ENERKOM": "Hlavní město Praha"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400400721692",
@@ -1104,7 +1112,8 @@
       "Návaznosti2": "vlastní zdroj Palackého",
       "Adresa": "Kokonínská 233/65, 466 06 Jablonec nad Nisou - Vrkoslavice",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401769136",
@@ -1223,7 +1232,8 @@
       "Provize": "Filip",
       "Adresa": "Maršovice 133, 468 01 Maršovice",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400403067063",
@@ -1342,7 +1352,8 @@
       "Provize": "Filip",
       "Adresa": "Družby 83, 460 10 Liberec XX-Ostašov",
       "ORP ENERKOM": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401748117",
@@ -1453,7 +1464,8 @@
       "ORP ENERKOM": "Tanvald"
     },
     "ownerMemberId": "member-433a65fa4bf1",
-    "ownerRelation": "Sestra"
+    "ownerRelation": "Sestra",
+    "acquisitionMemberId": "member-jan-bejdak"
   },
   {
     "id": "ean-859182400407995423",
@@ -1572,7 +1584,8 @@
       "Provize": "Filip",
       "Adresa": "Dlouhomostecká 1147, 463 11 Liberec XXX-Vratislavice nad Nisou",
       "ORP ENERKOM": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401761437",
@@ -1706,7 +1719,8 @@
     },
     "ownerMemberId": "member-cab360efbe7f",
     "ownerName": "Markéta Lachmanová",
-    "ownerRelation": "Sám sobě"
+    "ownerRelation": "Sám sobě",
+    "acquisitionMemberId": "member-martin-bernklau"
   },
   {
     "id": "ean-859182400401581226",
@@ -1841,7 +1855,8 @@
     "ownerMemberId": "member-cab360efbe7f",
     "ownerName": "Markéta Lachmanová",
     "ownerRelation": "Sám sobě",
-    "ownerDisplayLabel": "ChataHoral"
+    "ownerDisplayLabel": "ChataHoral",
+    "acquisitionMemberId": "member-martin-bernklau"
   },
   {
     "id": "ean-859182400401749442",
@@ -1952,7 +1967,8 @@
       "ORP ENERKOM": "Tanvald"
     },
     "ownerMemberId": "member-c39ad89c13d1",
-    "ownerRelation": "Sestra"
+    "ownerRelation": "Sestra",
+    "acquisitionMemberId": "member-jan-bejdak"
   },
   {
     "id": "ean-859182400401313001",
@@ -2083,7 +2099,8 @@
       "Návaznosti2": "2 odběry, má vlastní FS",
       "Adresa": "Jindřichov 115, 466 02 Lučany nad Nisou - Jindřichov",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401762090",
@@ -2192,7 +2209,8 @@
       "Provize": "Filip",
       "Adresa": "Krásná 51, 468 21 Pěnčín - Krásná",
       "ORP ENERKOM": "Železný Brod"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400408314322",
@@ -2295,7 +2313,8 @@
         "column": "B",
         "value": "převod od Wojty k 1.4."
       }
-    ]
+    ],
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400701191712",
@@ -2413,7 +2432,8 @@
     ],
     "ownerMemberId": "member-emilie-turociova",
     "ownerName": "Emílie Turociová",
-    "ownerRelation": "Tchyně"
+    "ownerRelation": "Tchyně",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400400035621",
@@ -2536,7 +2556,8 @@
       "ORP ENERKOM": "Jablonec nad Nisou"
     },
     "ownerMemberId": "member-b4df1a2af624",
-    "ownerRelation": "Matka"
+    "ownerRelation": "Matka",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400408434037",
@@ -2646,7 +2667,8 @@
       "ORP ENERKOM": "Jablonec nad Nisou"
     },
     "ownerMemberId": "member-e2a9702167de",
-    "ownerRelation": "Sám sobě"
+    "ownerRelation": "Sám sobě",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400408075667",
@@ -2730,7 +2752,8 @@
       "Provize": "Filip",
       "Adresa": "Pražského povstání 324/58, 466 04 Jablonec nad Nisou - Mšeno nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400408295843",
@@ -2830,7 +2853,8 @@
     "ownerMemberId": "member-2a1f95556312",
     "ownerName": "Stanislav Vaistauer",
     "ownerRelation": "Sám sobě",
-    "ownerDisplayLabel": "PILAservis"
+    "ownerDisplayLabel": "PILAservis",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400407495473",
@@ -2914,7 +2938,8 @@
       "Provize": "Filip",
       "Adresa": "Lučany nad Nisou 775, 468 71 Lučany nad Nisou",
       "ORP ENERKOM": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400400204102",
@@ -3010,7 +3035,8 @@
       "Návaznosti2": "vlastní zdroj Březnická a palackého",
       "Adresa": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov",
       "ORP ENERKOM": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401418218",
@@ -3082,7 +3108,8 @@
       "email": "hofino@seznam.cz",
       "Provize": "Jenda",
       "Adresa": "Bedřichov 53, 468 12 Bedřichov"
-    }
+    },
+    "acquisitionMemberId": "member-jan-bejdak"
   },
   {
     "id": "ean-859182400408872754",
@@ -3201,7 +3228,8 @@
       "Návaznosti2": "2 odběry, má vlastní FS",
       "Adresa": "Milířská 406, 463 12 Jeřmanice",
       "ORP ENERKOM": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-martin-bernklau"
   },
   {
     "id": "ean-859182400407782252",
@@ -3297,7 +3325,8 @@
       "Návaznosti2": "vlastní odběr ze STEEL",
       "Adresa": "Zapadlá 1720, 463 11 Liberec XXX-Vratislavice nad Nisou",
       "ORP ENERKOM": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-martin-bernklau"
   },
   {
     "id": "ean-859182400401619509",
@@ -3415,7 +3444,8 @@
       "Provize": "Filip",
       "Návaznosti2": "vlastní zdroj Palackého",
       "Adresa": "Pulečný 88, 468 02 Pulečný"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401618885",
@@ -3521,7 +3551,8 @@
       "Dadavatel": "D45D/ČEZ",
       "Provize": "Filip",
       "Adresa": "Pulečný 137, 468 02 Pulečný"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400401901765",
@@ -3639,7 +3670,8 @@
       "Provize": "Filip",
       "Návaznosti2": "vlasní zdroj haďák domů",
       "Adresa": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400402472950",
@@ -3723,7 +3755,8 @@
       "Provize": "Filip",
       "Návaznosti2": "bez odběru,jen z Janova za 0",
       "Adresa": "Mlýnská 896/8, 466 01 Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400610978060",
@@ -3829,7 +3862,8 @@
       "Dadavatel": "D57d/PRE",
       "Provize": "Filip",
       "Adresa": "Na Radouči 1503, 293 01 Mladá Boleslav II"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400400730571",
@@ -3915,7 +3949,8 @@
       "Adresa": "Růžová 1234/15, 466 01 Jablonec nad Nisou"
     },
     "ownerMemberId": "member-ilonka-musil",
-    "ownerRelation": "Matka"
+    "ownerRelation": "Matka",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400408264436",
@@ -3987,7 +4022,8 @@
       "Provize": "Filip",
       "Návaznosti2": "vlastní odběr od Pajanta",
       "Adresa": "Doubí 129, 463 45 Čtveřín - Doubí"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400407773137",
@@ -4093,7 +4129,8 @@
         "column": "A",
         "value": "F"
       }
-    ]
+    ],
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400409087119",
@@ -4200,7 +4237,8 @@
         "value": "F"
       }
     ],
-    "ownerMemberId": "member-eed63ddb3e3e"
+    "ownerMemberId": "member-eed63ddb3e3e",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400409410382",
@@ -4307,7 +4345,8 @@
         "value": "F"
       }
     ],
-    "ownerMemberId": "member-88be2a25154e"
+    "ownerMemberId": "member-88be2a25154e",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400409509710",
@@ -4413,7 +4452,8 @@
         "column": "A",
         "value": "B"
       }
-    ]
+    ],
+    "acquisitionMemberId": "member-jan-bejdak"
   },
   {
     "id": "ean-859182400409369109",
@@ -4519,7 +4559,8 @@
         "column": "A",
         "value": "B"
       }
-    ]
+    ],
+    "acquisitionMemberId": "member-jan-bejdak"
   },
   {
     "id": "ean-859182400409109149",
@@ -4619,7 +4660,8 @@
       "Sloupec1": "2 vl.odběry Wojtta, Smrčí",
       "Adresa": "Alšovice 245, 468 21 Pěnčín - Alšovice",
       "ORP": "Železný Brod"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400409166289",
@@ -4721,7 +4763,8 @@
       "ORP": "Liberec"
     },
     "ownerMemberId": "member-e2a9702167de",
-    "ownerRelation": "Sám sobě"
+    "ownerRelation": "Sám sobě",
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400408872747",
@@ -4822,7 +4865,8 @@
       "Adresa": "Milířská 406, 463 12 Jeřmanice",
       "ORP": "Liberec"
     },
-    "ownerMemberId": "member-69c79db65161"
+    "ownerMemberId": "member-69c79db65161",
+    "acquisitionMemberId": "member-martin-bernklau"
   },
   {
     "id": "ean-859182400409417916",
@@ -4922,7 +4966,8 @@
       "Sloupec1": "vl.odběr Březnická",
       "Adresa": "Březnická 574, 460 08 Liberec VIII-Dolní Hanychov",
       "ORP": "Liberec"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   },
   {
     "id": "ean-859182400409088024",
@@ -5022,6 +5067,7 @@
       "Sloupec1": "vl.odběr Nad Školkou",
       "Adresa": "Nad Školkou 4895, 468 04 Jablonec nad Nisou - Proseč nad Nisou",
       "ORP": "Jablonec nad Nisou"
-    }
+    },
+    "acquisitionMemberId": "member-88be2a25154e"
   }
 ]
