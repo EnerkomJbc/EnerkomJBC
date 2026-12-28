@@ -299,10 +299,10 @@ body.members-analysis-open{overflow:hidden}
 @media(max-width:650px){.members-analysis-series-group{flex-wrap:wrap}.members-analysis-right-controls{margin-left:auto}.members-analysis-spot-settings{flex-wrap:wrap}}
 
 .members-analysis-add-member svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.members-analysis-add-member{display:inline-flex;align-items:center;justify-content:center}.members-analysis-member-picker{height:36px;max-width:230px;padding:5px 8px;border:1px solid #cbd8cb;border-radius:7px;background:#fff;color:#294d2c;font:inherit;font-size:13px}.members-analysis-member-picker[hidden]{display:none!important}
-/* Zastřešující značka organizace nad stromem členů */
-.members-org-band{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;margin:0;min-height:48px;box-sizing:border-box;border:1px solid #c9ddcb;border-radius:7px;background:#dcecdf;color:#214b2e;overflow:hidden}
+/* Dvouřádková značka organizace a EDC skupiny; logo překrývá oba řádky */
+.members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden}
 .members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}
-.members-org-wordmark{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#214b2e;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
+.members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
 .members-edc-group{grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:3px 8px 3px 58px;min-width:0;box-sizing:border-box;border-top:1px solid rgba(20,83,45,.22);background:#dcecdf;color:#214b2e}
 .members-edc-group-icon{width:17px;height:17px;flex:0 0 17px;display:block}
 .members-edc-group-name{font-size:16px;font-weight:700;overflow-wrap:anywhere;white-space:nowrap}.members-tree-group-select{margin-left:8px;color:#175b91}.members-tree-group-select[aria-current="true"]{background:#eaf3fb;color:#155b91}.members-tree-group-icon{width:24px;height:24px;flex:0 0 24px;display:block;color:#1672c5}.members-tree-group-icon svg{width:100%;height:100%;display:block}
@@ -1781,12 +1781,19 @@ body.members-analysis-open{overflow:hidden}
   const productionCount=data.eans.filter(e=>e.direction==="výroba").length;
   const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
   const organizationBand=make("div","members-org-band");
-  organizationBand.setAttribute("aria-label","Zastřešující organizace ENERKOM Jablonecko");
+  organizationBand.setAttribute("aria-label","ENERKOM Jablonecko a skupina sdílení");
   const orgLogo=make("img","members-org-logo");
   orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
   orgLogo.alt="Logo ENERKOM";
-  const orgWordmark=make("span","members-org-wordmark","ENERKOM Jablonecko");
-  organizationBand.append(orgWordmark,orgLogo);
+  const orgWordmark=make("div","members-org-wordmark","ENERKOM Jablonecko");
+  const groupBand=make("div","members-edc-group");
+  const ownerMember=data.members.find(member=>member.edcGroupOwner===true&&member.edcGroupId);
+  if(ownerMember){
+   const groupIcon=make("span","members-edc-group-icon");
+   groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
+   groupBand.append(groupIcon,make("span","members-edc-group-name",ownerMember.edcGroupName||"Skupina sdílení"));
+  }
+  organizationBand.append(orgWordmark,groupBand,orgLogo);
   const summary=document.getElementById("membersEdcSummary");
   if(summary){
    summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
@@ -1828,19 +1835,7 @@ body.members-analysis-open{overflow:hidden}
    });
    const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
    const memberConsumptionCount=new Set(memberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
-   const memberChildren=eanNodes.slice();
-   if(member.edcGroupOwner===true&&member.edcGroupId){
-    const groupButton=make("button","members-tree-select members-tree-group-select","");
-    groupButton.type="button";
-    groupButton.dataset.kind="group";
-    groupButton.dataset.id=String(member.edcGroupId);
-    const groupIcon=make("span","members-tree-group-icon");
-    groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
-    groupButton.append(groupIcon,make("span","members-tree-label",member.edcGroupName||"Skupina sdílení"));
-    groupButton.addEventListener("click",()=>renderMemberWorkspace(member.id,null,null,"group"));
-    memberChildren.push(groupButton);
-   }
-   memberList.append(node(memberDisplayName(member)||member.name,"member",member,memberChildren,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
+   memberList.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
   });
  }
  // Základní evidence se načte nezávisle na pomocných souborech.
