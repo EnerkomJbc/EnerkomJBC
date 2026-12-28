@@ -33,13 +33,28 @@ button:disabled{opacity:.55;cursor:wait}
 .field b{display:inline-block;min-width:145px}
 #questions{margin:8px 0 0;padding-left:22px}
 a{color:#17643a}
+.pending-row{margin:10px 0;padding:12px;background:#fff;border:1px solid #dce3dd;border-radius:6px}
+.pending-title{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.pending-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.pending-actions button{padding:7px 11px;font-size:14px}
+button.analysis-first{background:#236b43}
+button.analysis-repeat{background:#b4232f}
+button.preview-action{background:#365b72}
+.manual-box{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.manual-box select{max-width:100%;padding:7px;border:1px solid #bac8bd;border-radius:4px;font-size:14px}
+.preview-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(20,30,22,.72);display:none;align-items:center;justify-content:center;padding:3vh 3vw}
+.preview-window{width:min(1100px,96vw);height:min(92vh,900px);background:#fff;border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #dce3dd}
+.preview-head strong{overflow-wrap:anywhere}
+.preview-head button{padding:7px 12px}
+#documentPreviewFrame{width:100%;height:100%;border:0;background:#f4f6f4}
 small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 </style>
 </head>
 <body>
 <main>
 <h1>Dokumenty ENERKOM</h1>
-<p class="lead">Přetáhni sem PDF nebo obrázek. Originál se uloží na Google Drive a Gemini připraví návrh zařazení.</p>
+<p class="lead">Přetáhni sem PDF nebo obrázek. Originál se uloží na Google Drive. Můžeš si ho prohlédnout, nechat analyzovat nebo ho kdykoliv zařadit ručně.</p>
 <div class="drop" id="drop" role="button" tabindex="0">
 <strong>Přetáhni dokument sem</strong>
 <span>nebo klikni a vyber PDF, JPG, PNG či WEBP · maximálně 8 MB</span>
@@ -51,7 +66,13 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 <h2>Výsledek analýzy</h2>
 <div id="fields"></div>
 </section>
-<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;alias člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN vidí seznam dokumentů a může u jednotlivého dokumentu spustit asynchronní analýzu Gemini. Stránka zobrazuje návrh AI a odkaz na originál. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
+<div id="documentPreview" class="preview-backdrop" role="dialog" aria-modal="true" aria-label="Náhled dokumentu">
+ <div class="preview-window">
+  <div class="preview-head"><strong id="documentPreviewTitle">Náhled dokumentu</strong><button type="button" id="closeDocumentPreview">Zavřít</button></div>
+  <iframe id="documentPreviewFrame" title="Náhled dokumentu" allow="autoplay"></iframe>
+ </div>
+</div>
+<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;alias člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN může dokument prohlédnout v náhledu, kdykoliv ho ručně zařadit nebo spustit AI analýzu. Analýza je poradní, její výsledek nepřesouvá dokument. Čekání v rozhraní je omezeno na 10 sekund; po limitu zůstává dokument v Uploadu a analýzu lze spustit znovu. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
 <small>Analýza je pouze návrh. Kartotéka ani účetní evidence se automaticky nemění.</small>
 </main>
 <script>
@@ -97,30 +118,84 @@ async function refreshPending(){
   const data=await listPending();
   pendingList.replaceChildren();
   (data.documents||[]).forEach(doc=>{
-   const row=document.createElement('div');row.className='field';
-   const label=document.createElement('strong');label.textContent=doc.fileName+' · '+doc.status;
+   const row=document.createElement('div');row.className='pending-row';
+   const label=document.createElement('strong');label.className='pending-title';label.textContent=doc.fileName+' · '+doc.status;
    row.append(label);
-   if(doc.isDuplicate){
-    const note=document.createElement('span');note.textContent=' – duplicitní obsah, ponechat: '+String(doc.duplicateOfFileName||'původní kopie');row.append(note);
-    if(doc.status==='uploaded'||!doc.jobId){
-     const remove=document.createElement('button');remove.type='button';remove.textContent='Smazat duplicitní kopii';
-     remove.addEventListener('click',()=>deleteDuplicate(doc,remove));row.append(document.createTextNode(' '),remove);
+   const actions=document.createElement('div');actions.className='pending-actions';
+   const preview=document.createElement('button');preview.type='button';preview.className='preview-action';preview.textContent='Náhled';
+   preview.addEventListener('click',()=>openDocumentPreview(doc));actions.append(preview);
+   if(doc.jobId){
+    const analyze=document.createElement('button');analyze.type='button';
+    analyze.className=Number(doc.analysisAttempts||0)>0?'analysis-repeat':'analysis-first';
+    analyze.textContent=Number(doc.analysisAttempts||0)>0?'Spustit analýzu znovu':'Spustit analýzu';
+    analyze.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,analyze));actions.append(analyze);
+    if(doc.status==='ready'){
+     const show=document.createElement('button');show.type='button';show.textContent='Zobrazit návrh';
+     show.addEventListener('click',()=>showResult(doc));actions.append(show);
     }
    }
-   if(doc.status==='uploaded'&&doc.jobId){
-    const button=document.createElement('button');button.type='button';button.textContent='Spustit analýzu';
-    button.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,button));row.append(document.createTextNode(' '),button);
-   }else if(doc.status==='ready'){
-    const button=document.createElement('button');button.type='button';button.textContent='Zobrazit návrh';
-    button.addEventListener('click',()=>showResult(doc));row.append(document.createTextNode(' '),button);
-   }else if(doc.status==='error'){
-    const detail=document.createElement('span');detail.textContent=' – '+String(doc.error||'Analýza skončila chybou');row.append(detail);
+   const manual=document.createElement('button');manual.type='button';manual.textContent='Ruční zařazení';
+   manual.addEventListener('click',()=>showManualClassification(doc,row));actions.append(manual);
+   row.append(actions);
+   if(doc.isDuplicate){
+    const note=document.createElement('div');note.textContent='Duplicitní obsah – ponechat: '+String(doc.duplicateOfFileName||'původní kopie');row.append(note);
+    if(doc.status==='uploaded'||!doc.jobId){
+     const remove=document.createElement('button');remove.type='button';remove.textContent='Smazat duplicitní kopii';
+     remove.addEventListener('click',()=>deleteDuplicate(doc,remove));row.append(remove);
+    }
+   }
+   if(doc.status==='error'){
+    const detail=document.createElement('div');detail.textContent='Poslední analýza se nepodařila: '+String(doc.error||'neznámá chyba');row.append(detail);
+   }else if(doc.status==='processing'||doc.status==='queued'){
+    const detail=document.createElement('div');detail.textContent='Analýza běží na pozadí. Můžeš pokračovat ručně nebo ji spustit znovu.';row.append(detail);
    }
    pendingList.append(row);
   });
   if(!data.documents||!data.documents.length)pendingList.textContent='Ve složce Upload nejsou žádné čekající dokumenty.';
  }catch(error){pendingList.textContent=String(error&&error.message||error);}
 }
+function openDocumentPreview(doc){
+ const modal=document.getElementById('documentPreview');
+ const frame=document.getElementById('documentPreviewFrame');
+ document.getElementById('documentPreviewTitle').textContent=doc.fileName||'Náhled dokumentu';
+ frame.src='https://drive.google.com/file/d/'+encodeURIComponent(doc.driveFileId)+'/preview';
+ modal.style.display='flex';
+}
+function closeDocumentPreview(){
+ document.getElementById('documentPreview').style.display='none';
+ document.getElementById('documentPreviewFrame').src='about:blank';
+}
+document.getElementById('closeDocumentPreview').addEventListener('click',closeDocumentPreview);
+document.getElementById('documentPreview').addEventListener('click',event=>{if(event.target.id==='documentPreview')closeDocumentPreview();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDocumentPreview();});
+async function showManualClassification(doc,row){
+ const existing=row.querySelector('.manual-box');if(existing){existing.remove();return;}
+ const box=document.createElement('div');box.className='manual-box';box.textContent='Načítám členy…';row.append(box);
+ try{
+  const response=await fetch('DATA_WEB/CLENOVE/clenove.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Kartotéku členů se nepodařilo načíst.');
+  const members=await response.json();box.replaceChildren();
+  const memberSelect=document.createElement('select');memberSelect.setAttribute('aria-label','Člen');
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Vyber člena';memberSelect.append(placeholder);
+  members.filter(member=>member&&member.id&&(member.aliasName||member.name)).sort((a,b)=>String(a.aliasName||a.name).localeCompare(String(b.aliasName||b.name),'cs')).forEach(member=>{
+   const option=document.createElement('option');option.value=String(member.id);option.textContent=String(member.aliasName||member.name);memberSelect.append(option);
+  });
+  const folderSelect=document.createElement('select');folderSelect.setAttribute('aria-label','Cílová složka');
+  const rootChoice=document.createElement('option');rootChoice.value='';rootChoice.textContent='Hlavní složka člena';folderSelect.append(rootChoice);
+  const confirm=document.createElement('button');confirm.type='button';confirm.textContent='Potvrdit zařazení';confirm.disabled=true;
+  memberSelect.addEventListener('change',async()=>{
+   confirm.disabled=true;folderSelect.replaceChildren(rootChoice);
+   if(!memberSelect.value)return;
+   try{const tree=await memberTreeJsonp(memberSelect.value);if(!tree.ok)throw Error(tree.error||'Složky nelze načíst.');
+    function addFolders(folder){(folder.folders||[]).forEach(child=>{const option=document.createElement('option');option.value=child.id;option.textContent=child.path;folderSelect.append(option);addFolders(child);});}
+    addFolders(tree.tree);confirm.disabled=false;
+   }catch(error){setStatus('Cílové složky se nepodařilo načíst: '+String(error&&error.message||error));}
+  });
+  confirm.addEventListener('click',()=>approveClassification(doc.jobId,memberSelect.value,folderSelect.value,confirm,doc.driveFileId));
+  box.append(memberSelect,folderSelect,confirm);
+ }catch(error){box.textContent='Ruční zařazení není dostupné: '+String(error&&error.message||error);}
+}
+
 async function deleteDuplicate(doc,button){
  if(!doc.isDuplicate||!doc.duplicateOfDriveFileId)return;
  const confirmation=window.confirm('Opravdu přesunout do koše duplicitní soubor „'+doc.fileName+'“? Zachována bude kopie „'+doc.duplicateOfFileName+'“. Obsah obou souborů server ještě jednou ověří.');
@@ -150,7 +225,7 @@ async function startAnalysis(jobId,fileName,button){
   const data=await waitForResult(jobId);
   showResult(data);
   setStatus('Analýza je připravena ke kontrole. Dokument zůstává ve složce Upload.');
- }catch(error){setStatus('Analýzu se nepodařilo dokončit: '+String(error&&error.message||error));}
+ }catch(error){setStatus('Analýza nedala do 10 sekund použitelný výsledek: '+String(error&&error.message||error)+'. Dokument zůstává v Uploadu; můžeš pokračovat ručně nebo analýzu spustit znovu.');}
  finally{button.disabled=false;refreshPending();}
 }
 
@@ -176,25 +251,26 @@ function jsonp(jobId){return new Promise((resolve,reject)=>{
 async function waitForResult(jobId){
  const started=Date.now();
  let checks=0;
- while(Date.now()-started<300000){
-  await new Promise(resolve=>setTimeout(resolve,3000));
+ while(Date.now()-started<10000){
+  await new Promise(resolve=>setTimeout(resolve,1000));
   checks++;
   const data=await jsonp(jobId);
   if(data.status==='ready')return data;
   if(data.status==='error')throw new Error(data.error||'Analýza selhala.');
   const seconds=Math.floor((Date.now()-started)/1000);
   if(data.status==='queued'){
-   setStatus('Dokument je uložen. Čeká ve frontě na spuštění analýzy.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
+   setStatus('Analýza čeká na spuštění. Kontrola '+checks+' · '+seconds+' s.',true);
   }else if(data.status==='processing'){
-   setStatus('Analýza byla spuštěna. Gemini zpracovává dokument.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
+   setStatus('Gemini analyzuje na pozadí. Za chvíli můžeš pokračovat ručně. Kontrola '+checks+' · '+seconds+' s.',true);
   }else if(data.status==='waiting'){
-   setStatus('Server zatím nepotvrdil založení úlohy. Dokument ani analýzu zatím nelze považovat za potvrzené.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
+   setStatus('Čekám na potvrzení úlohy. Kontrola '+checks+' · '+seconds+' s.',true);
   }else{
-   setStatus('Server odpověděl stavem: '+String(data.status||'neznámý')+'.\nKontrola serveru: '+checks+' · uplynulo '+seconds+' s.',true);
+   setStatus('Stav analýzy: '+String(data.status||'neznámý')+'. Kontrola '+checks+' · '+seconds+' s.',true);
   }
  }
- throw new Error('Po 5 minutách nepřišel výsledek analýzy. Poslední stav serveru je uveden výše.');
+ throw new Error('Limit čekání vypršel.');
 }
+
 function addField(label,value){
  const row=document.createElement('div');row.className='field';
  const b=document.createElement('b');b.textContent=label;
@@ -248,24 +324,26 @@ function showResult(data){
  result.style.display='block';
 }
 async function loadClassificationFolders(memberId,select,suggestedId){try{const d=await memberTreeJsonp(memberId);if(!d.ok)throw Error(d.error);function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;select.append(o);add(c);});}add(d.tree);if(suggestedId)select.value=String(suggestedId);}catch(e){const o=document.createElement('option');o.textContent='Složky nelze načíst';o.disabled=true;select.append(o);}}
-async function approveClassification(jobId,memberId,targetFolderId,button){
+async function approveClassification(jobId,memberId,targetFolderId,button,driveFileId){
  if(!memberId)return;
  button.disabled=true;
  setStatus('Přesouvám originál do Kartotéky…',true);
  try{
-  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'approveClassification',jobId:jobId,memberId:memberId,targetFolderId:targetFolderId})});
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'approveClassification',jobId:jobId||'',driveFileId:driveFileId||'',memberId:memberId,targetFolderId:targetFolderId})});
   let moved=false;
-  for(let attempt=0;attempt<5;attempt++){
+  for(let attempt=0;attempt<6;attempt++){
    await new Promise(resolve=>setTimeout(resolve,1000));
    const data=await listPending();
-   if(!(data.documents||[]).some(item=>item.jobId===jobId)){moved=true;break;}
+   if(!(data.documents||[]).some(item=>item.driveFileId===driveFileId|| (jobId&&item.jobId===jobId))){moved=true;break;}
   }
   if(!moved)throw new Error('Server nepotvrdil přesun. Dokument zůstává v seznamu Upload.');
-  setStatus('Dokument byl zatříděn do Kartotéky člena.'); 
+  setStatus('Dokument byl zařazen do Kartotéky.'); 
   window.dispatchEvent(new Event('enerkom-documents-updated'));
   refreshPending();
- }catch(error){setStatus('Zatřídění nebylo potvrzeno: '+String(error&&error.message||error));button.disabled=false;}
+  if(result.style.display!=='none')result.style.display='none';
+ }catch(error){setStatus('Zařazení nebylo potvrzeno: '+String(error&&error.message||error));button.disabled=false;}
 }
+
 async function processFile(file){
  result.style.display='none';
  const allowed=['application/pdf','image/jpeg','image/png','image/webp'];
