@@ -18,6 +18,7 @@ function doPost(e) {
     if (action === 'uploadOnly') return uploadDocumentOnly_(body);
     if (action === 'startAnalysis') return startDocumentAnalysis_(body);
     if (action === 'approveClassification') return approveDocumentClassification_(body);
+    if (action === 'createMissingMemberFolder') return createMissingMemberFolder_(body);
     if (action === 'deleteDuplicate') return deleteDuplicateDocument_(body);
     if (action === 'createMemberFolder') return createMemberFolder_(body);
     if (action === 'renameMemberFolder') return renameMemberFolder_(body);
@@ -819,6 +820,61 @@ function getAllMemberFolderOptions_(members){
 }
 function validMemberFolderName_(v){var n=String(v||'').trim();if(!n||n.length>100||/[\\\\/:*?"<>|]/.test(n)||n==='.'||n==='..')throw Error('Název složky není platný.');return n;}
 function createMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),p=getValidatedMemberFolder_(r,b.parentFolderId||r.getId());if(!p)throw Error('Nadřazená složka nepatří členu.');var n=validMemberFolderName_(b.name);if(p.getFoldersByName(n).hasNext())throw Error('Podsložka se stejným názvem už existuje.');var f=p.createFolder(n);return ContentService.createTextOutput(JSON.stringify({ok:true,folderId:f.getId()})).setMimeType(ContentService.MimeType.JSON);}
+
+function createMissingMemberFolder_(b) {
+  var m = getDocumentMemberById_(b.memberId);
+  var displayName = getDocumentMemberDisplayName_(m);
+  if (!displayName) throw new Error('Člen nemá vyplněný Alias ani oficiální jméno.');
+  var folder;
+  if (m.showInMainList === false) {
+    var parentIds = [];
+    getDocumentEans_().forEach(function(ean) {
+      if (String(ean.ownerMemberId || '') === String(m.id) &&
+          ean.memberId && String(ean.memberId) !== String(m.id)) {
+        var parentId = String(ean.memberId);
+        if (parentIds.indexOf(parentId) < 0) parentIds.push(parentId);
+      }
+    });
+    if (parentIds.length !== 1) {
+      throw new Error(parentIds.length ? 'Nelze bezpečně určit hlavního člena pro podsložku.' :
+        'Pro tohoto člena není v evidenci EAN určen hlavní člen.');
+    }
+    var parentMember = getDocumentMemberById_(parentIds[0]);
+    if (parentMember.showInMainList === false) throw new Error('Nadřazený záznam není hlavním členem.');
+    var parentRoot = getDocumentMemberRootFolder_(parentMember);
+    var existingChild = parentRoot.getFoldersByName(displayName);
+    if (existingChild.hasNext()) throw new Error('Podsložka už existuje. Obnov seznam složek a pokračuj zatříděním.');
+    folder = parentRoot.createFolder(displayName);
+  } else {
+    var parent = getDocumentKartotekaFolder_();
+    var marker = 'ENERKOM_MEMBER_ID:' + String(m.id);
+    var marked = [], dirs = parent.getFolders();
+    while (dirs.hasNext()) {
+      var candidate = dirs.next();
+      if (String(candidate.getDescription() || '').split('\\n').indexOf(marker) >= 0) marked.push(candidate);
+    }
+    if (marked.length > 1) throw new Error('Pro člena existuje více označených hlavních složek. Je nutná ruční kontrola.');
+    if (marked.length === 1) throw new Error('Hlavní složka už existuje. Obnov seznam složek a pokračuj zatříděním.');
+    var names = [displayName, String(m.name || '').trim()].filter(function(name, index, all) {
+      return name && all.indexOf(name) === index;
+    });
+    var candidates = [];
+    names.forEach(function(name) {
+      var found = parent.getFoldersByName(name);
+      while (found.hasNext()) {
+        var item = found.next();
+        if (candidates.every(function(existing) { return existing.getId() !== item.getId(); })) candidates.push(item);
+      }
+    });
+    if (candidates.length) throw new Error('Složka se jménem člena už existuje, ale není bezpečně označena. Je nutná ruční kontrola.');
+    folder = parent.createFolder(displayName);
+    folder.setDescription(marker);
+  }
+  return ContentService.createTextOutput(JSON.stringify({
+    ok:true, folderId:folder.getId(), folderName:folder.getName()
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
 function renameMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),id=String(b.folderId||'');if(!id||id===r.getId())throw Error('Hlavní složku člena nelze přejmenovat.');var f=getValidatedMemberFolder_(r,id);if(!f)throw Error('Složka nepatří členu.');var n=validMemberFolderName_(b.name),p=f.getParents();if(p.hasNext()&&p.next().getFoldersByName(n).hasNext())throw Error('Ve stejné úrovni už složka existuje.');f.setName(n);return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}
 function deleteEmptyMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),id=String(b.folderId||'');if(!id||id===r.getId())throw Error('Hlavní složku člena nelze smazat.');var f=getValidatedMemberFolder_(r,id);if(!f)throw Error('Složka nepatří členu.');if(f.getFiles().hasNext()||f.getFolders().hasNext())throw Error('Smazat lze pouze prázdnou podsložku.');f.setTrashed(true);return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}
 function moveMemberFile_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),f=getValidatedMemberFile_(r,b.fileId),t=getValidatedMemberFolder_(r,b.targetFolderId||r.getId());if(!f)throw Error('Dokument nepatří do Kartotéky člena.');if(!t)throw Error('Cílová složka nepatří členu.');f.moveTo(t);return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}
