@@ -306,6 +306,9 @@ function approveDocumentClassification_(body) {
   var targetId = String(body.targetFolderId || '');
   if (!memberId) throw new Error('Vyber člena pro zatřídění.');
   if (!jobId && !driveFileId) throw new Error('Chybí identifikace dokumentu.');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) throw new Error('Probíhá jiná operace. Zkus to za chvíli.');
+  try {
   var member = getDocumentMemberById_(memberId);
   var root = getDocumentMemberRootFolder_(member);
   var destination = targetId ? getValidatedMemberFolder_(root, targetId) : root;
@@ -353,6 +356,9 @@ function approveDocumentClassification_(body) {
     memberName:getDocumentMemberDisplayName_(member),
     targetFolder:getMemberFolderPath_(root,destination.getId())
   })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function processDocumentQueue_() {
@@ -376,30 +382,6 @@ function processDocumentQueue_() {
         job.status = 'queued';
         job.stage = 'Obnovuji přerušené zpracování';
         job.stageUpdatedAt = new Date().toISOString();
-        statusFile.setContent(JSON.stringify(job, null, 2));
-      }
-      // Obnova úloh odložených kvůli dennímu limitu Gemini.
-      if (job.status === 'error' && isGeminiRateLimitError_(job.error)) {
-        var failedAtMs = job.failedAt ? new Date(job.failedAt).getTime() : Date.now();
-        var rateLimitRetryAt = getGeminiRateLimitRetryAt_(job.error, failedAtMs);
-        job.status = 'queued';
-        job.retryAfter = new Date(Math.max(Date.now(), rateLimitRetryAt)).toISOString();
-        job.stage = 'Čekám na obnovení denního limitu Gemini';
-        job.stageUpdatedAt = new Date().toISOString();
-        delete job.error;
-        delete job.failedAt;
-        statusFile.setContent(JSON.stringify(job, null, 2));
-      }
-      // Jednorázová obnova již chybových úloh po dočasné nedostupnosti Gemini.
-      if (job.status === 'error' && isRetryableGeminiError_(job.error) &&
-          Number(job.timings && job.timings.geminiAttempts || 1) < 3) {
-        job.geminiAttempts = Number(job.timings && job.timings.geminiAttempts || 1);
-        job.status = 'queued';
-        job.retryAfter = new Date(Date.now() + 30000 * job.geminiAttempts).toISOString();
-        job.stage = 'Gemini bylo dočasně nedostupné – zařazuji opakování';
-        job.stageUpdatedAt = new Date().toISOString();
-        delete job.error;
-        delete job.failedAt;
         statusFile.setContent(JSON.stringify(job, null, 2));
       }
       if (job.status === 'queued' && job.retryAfter && new Date(job.retryAfter).getTime() > Date.now()) {
@@ -456,6 +438,10 @@ function processDocumentQueue_() {
           hasPending = true;
           nextWorkerDelayMs = 10000;
         } else {
+          var submittedAtMs = job.geminiSubmittedAt ? new Date(job.geminiSubmittedAt).getTime() : 0;
+          if (submittedAtMs && Date.now() - submittedAtMs >= 10000) {
+            throw new Error('Časový limit analýzy překročen (10 sekund). Analýzu lze spustit znovu ručně.');
+          }
           hasPending = true;
           nextWorkerDelayMs = 10000;
           job.stage = 'Kontroluji výsledek Gemini';
@@ -516,45 +502,19 @@ function processDocumentQueue_() {
       } catch (err) {
         timings.workerTotalMs = Date.now() - workerStartedAt;
         var errorMessage = String(err && err.message || err);
-        var attemptsUsed = Number(job.geminiAttempts || timings.geminiAttempts || 1);
-        if (isGeminiRateLimitError_(errorMessage)) {
-          var retryAt = getGeminiRateLimitRetryAt_(errorMessage, Date.now());
-          if (job.geminiInteractionId) deleteGeminiInteraction_(String(job.geminiInteractionId));
-          job.status = 'queued';
-          delete job.geminiInteractionId;
-          delete job.geminiSubmittedAt;
-          job.retryAfter = new Date(retryAt).toISOString();
-          job.stage = 'Čekám na obnovení denního limitu Gemini';
-          job.stageUpdatedAt = new Date().toISOString();
-          job.timings = timings;
-          statusFile.setContent(JSON.stringify(job, null, 2));
-          hasPending = true;
-          var rateLimitDelayMs = Math.max(10000, retryAt - Date.now());
-          if (nextWorkerDelayMs === null || rateLimitDelayMs < nextWorkerDelayMs) nextWorkerDelayMs = rateLimitDelayMs;
-          Logger.log('DOKUMENTY RATE LIMIT | ' + job.jobId + ' | další pokus ' + job.retryAfter + ' | ' + errorMessage);
-        } else if (isRetryableGeminiError_(errorMessage) && attemptsUsed < 3) {
-          if (job.geminiInteractionId) deleteGeminiInteraction_(String(job.geminiInteractionId));
-          job.status = 'queued';
-          delete job.geminiInteractionId;
-          delete job.geminiSubmittedAt;
-          job.retryAfter = new Date(Date.now() + 30000 * attemptsUsed).toISOString();
-          job.stage = 'Gemini je dočasně nedostupné – opakuji pokus ' + (attemptsUsed + 1) + '/3';
-          job.stageUpdatedAt = new Date().toISOString();
-          job.timings = timings;
-          statusFile.setContent(JSON.stringify(job, null, 2));
-          hasPending = true;
-          Logger.log('DOKUMENTY RETRY | ' + job.jobId + ' | pokus ' + (attemptsUsed + 1) + '/3 | ' + errorMessage);
-        } else {
-          var errorResult = {
-            jobId: job.jobId, status: 'error', fileName: job.fileName,
-            driveFileId: job.driveFileId, error: errorMessage,
-            createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings,
-            analysisAttempts: Number(job.analysisAttempts || 1),
-            analysisAttemptedAt: job.analysisAttemptedAt || null
-          };
-          statusFile.setContent(JSON.stringify(errorResult, null, 2));
-          Logger.log('DOKUMENTY ERROR | ' + job.jobId + ' | ' + String(err && err.stack || err));
+        if (job.geminiInteractionId) {
+          try { deleteGeminiInteraction_(String(job.geminiInteractionId)); }
+          catch (cleanupError) { Logger.log('DOKUMENTY INTERACTION CLEANUP | ' + job.jobId + ' | ' + String(cleanupError)); }
         }
+        var errorResult = {
+          jobId: job.jobId, status: 'error', fileName: job.fileName,
+          driveFileId: job.driveFileId, error: errorMessage,
+          createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings,
+          analysisAttempts: Number(job.analysisAttempts || 1),
+          analysisAttemptedAt: job.analysisAttemptedAt || null
+        };
+        statusFile.setContent(JSON.stringify(errorResult, null, 2));
+        Logger.log('DOKUMENTY ERROR | ' + job.jobId + ' | ' + String(err && err.stack || err));
       }
     }
   } finally {
