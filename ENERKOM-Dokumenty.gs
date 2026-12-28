@@ -525,32 +525,6 @@ function processDocumentQueue_() {
   }
 }
 
-function isGeminiRateLimitError_(message) {
-  var text = String(message || '').toUpperCase();
-  return text.indexOf('HTTP 429') >= 0 || text.indexOf('TOO_MANY_REQUESTS') >= 0 ||
-    text.indexOf('RATE LIMIT EXCEEDED') >= 0 || text.indexOf('RESOURCE_EXHAUSTED') >= 0;
-}
-
-function getGeminiRateLimitRetryAt_(message, referenceTime) {
-  var text = String(message || '');
-  var match = text.match(/retry in\s+(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/i);
-  if (!match) return Date.now() + 60 * 60 * 1000;
-  var delayMs = (Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0)) * 1000;
-  return Number(referenceTime || Date.now()) + Math.max(delayMs, 60000);
-}
-
-function isRetryableGeminiError_(message) {
-  var text = String(message || '').toUpperCase();
-  return text.indexOf('UNAVAILABLE') >= 0 ||
-    text.indexOf('HIGH DEMAND') >= 0 ||
-    text.indexOf('HTTP 503') >= 0 ||
-    text.indexOf('RESOURCE_EXHAUSTED') >= 0 ||
-    text.indexOf('HTTP 429') >= 0 ||
-    text.indexOf('HTTP 500') >= 0 ||
-    text.indexOf('HTTP 502') >= 0 ||
-    text.indexOf('HTTP 504') >= 0;
-}
-
 function startGeminiInteraction_(bytes, mimeType, fileName, members, folderOptions) {
   var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   if (!apiKey) throw new Error('Chybí Script Property GEMINI_API_KEY.');
