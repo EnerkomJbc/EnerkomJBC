@@ -55,6 +55,7 @@ body{margin:0;background:#f6f8f6;color:#26352a;font-family:inherit}
 
 <section class="audit-card">
  <h2>Aktuální závěry – co stojí za řešení</h2>
+ <p><strong>Priorita:</strong> P1 = kritické / bezodkladné, P2 = střední dopad, P3 = dlouhodobý nebo architektonický úkol. V tomto průchodu nebyl potvrzen nález P1.</p>
  <div class="audit-item">
   <strong>P2 · Chyba odolnosti cache SDS – zápis do localStorage</strong>
   <p>V <code>assets/js/enerkom-data-core.js</code> funkce <code>eans()</code> a <code>sharing()</code> zapisují přes <code>localStorage.setItem()</code> mimo ochranný blok. Pokud je úložiště zakázané nebo plné, může funkce skončit chybou, přestože síťová data byla načtena.</p>
