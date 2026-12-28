@@ -66,6 +66,13 @@ body{margin:0;background:#f6f8f6;color:#26352a}
   <p><strong>Doporučený krok:</strong> provozně ověřit dokončení původního 2,8MB PDF a dalších několika souborů, sbírat velikost a dobu zpracování. Následně řešit pouze bezpečné opakování dočasných chyb a reset metriky při novém pokusu. Změna je potvrzena ve zdrojovém kódu, nikoli zatím v samostatném nasazení Apps Scriptu.</p>
  </div>
  <div class="audit-item">
+  <strong>P2 · Úkol č. 2 – Ověřit využívání předpočítaných denních, měsíčních a ročních dat ze skladu SDS</strong>
+  <p>Prověřit napříč datovými moduly a grafy, zda se pro sdílení, spotřebu, odběr i SPOT používají již vypočtené a uložené součty v datovém skladu, nebo zda je prohlížeč při zobrazování znovu agreguje z hodinových či denních záznamů.</p>
+  <p><strong>Požadovaný princip:</strong> při importu a ukládání dat se mají potřebné denní, měsíční a případně roční součty dopočítat a uložit do SDS. Prohlížeč má tyto hotové agregace načítat a zobrazovat. U posledního a aktivního období se počítá s průběžnými opravami a přepočty při dalších importech; předchozí období mají být po opakovaných přepočtech stabilní.</p>
+  <p><strong>Přípustný výpočet v prohlížeči:</strong> sečíst již hotové denní hodnoty pro uživatelem zvolené vlastní období. <strong>Nepřípustné je:</strong> při běžném denním, měsíčním nebo ročním pohledu znovu počítat tyto agregace z podkladových hodinových či denních záznamů.</p>
+  <p><strong>Rozsah kontroly:</strong> ověřit nejen existenci souborů agregací, ale také skutečné napojení všech příslušných grafů a modulů na správnou úroveň uložených dat. Zatím jde o otevřený kontrolní úkol; bez schválení správce nic nepřesouvat ani neměnit.</p>
+ </div>
+ <div class="audit-item">
   <strong>P2 · Založení členské složky se nabízí i při obecné chybě načtení</strong>
   <p>V <code>dokumenty.html</code> vede jakákoli chyba načtení stromu členských složek k nabídce „Založit chybějící složku“. Samotné založení používá požadavek <code>fetch</code> v režimu <code>no-cors</code>, takže frontend neověří odpověď Apps Scriptu; po krátkém čekání pouze zkouší složku znovu načíst. Síťová nebo přístupová chyba se tak může tvářit jako chybějící složka.</p>
   <p><strong>Doporučený krok:</strong> nabídku zakládání zobrazovat pouze při jednoznačně potvrzeném chybějícím cíli a ověřit výsledek akce před automatickým zatříděním. Zatím neopravováno.</p>
