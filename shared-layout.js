@@ -131,7 +131,7 @@ if(path.endsWith('clenove.html')){
   document.getElementById('headerInfoUpload')?.addEventListener('click',()=>go('infoupload'));
 }
 if(isSubpage){const homeLink=document.querySelector('.header-home-btn');if(homeLink)homeLink.addEventListener('click',()=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}});}
-if(isClenove||isTopologie||isFakturace){
+if(isClenove||isTopologie||isFakturace||path.endsWith('/dokumenty.html')||path.endsWith('dokumenty.html')){
   document.getElementById('historyBtn')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go('history');});
   document.getElementById('allHistoryGraphBtn')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go('graph');});
 }
@@ -646,8 +646,8 @@ function initSystemMonitor(){
   <div class="ek-sm-head" data-drag-handle>
    <span class="ek-sm-title"><span class="ek-sm-dot"></span> Systémový monitor</span>
    <span class="ek-sm-actions">
-    <button type="button" data-sm-min title="Minimalizovat" aria-label="Minimalizovat monitor">−</button>
-    <button type="button" data-sm-close title="Vypnout monitor" aria-label="Vypnout monitor">×</button>
+    <button type="button" data-sm-min title="Minimalizovat" aria-label="Minimalizovat monitor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" data-sm-close title="Vypnout monitor" aria-label="Vypnout monitor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
    </span>
   </div>
   <div class="ek-sm-body">
