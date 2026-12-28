@@ -122,6 +122,8 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 .members-graphs-tabs{display:flex;gap:4px;padding:8px 10px 0;background:#f5f8f5;border-bottom:1px solid #b9cbb9}
 .members-graphs-tab{padding:9px 16px 10px;border:1px solid #cbd8cb;border-bottom:0;border-radius:7px 7px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
 .members-graphs-tab[aria-selected="true"]{background:#fff;color:#244b29;border-color:#a9bea9;box-shadow:inset 0 2px 0 #6e9a72}
+.members-graphs-group-tab{border-color:#b6cde2;background:#eaf3fb;color:#225f96}
+.members-graphs-group-tab[aria-selected="true"]{background:#fff;color:#15558d;border-color:#8fb6d8;box-shadow:inset 0 2px 0 #2878c8}
 .members-graphs-panel{padding:8px 14px 0}
 .members-graph-card{border:1px solid #e1e9e1;border-radius:8px;padding:12px 14px 4px;background:#fff}
 .members-graph-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -1392,51 +1394,51 @@ body.members-analysis-open{overflow:hidden}
   return memberGraphModulePromises[path];
  }
  function mountMemberGraphs(panel,member,memberEans){
-  const root=make("section","members-graphs");root.id="members-graphs-root";
-  root.setAttribute("aria-label","Grafy člena");
-  const tabs=make("div","members-graphs-tabs");tabs.setAttribute("role","tablist");
-  const yearTab=make("button","members-graphs-tab",String(new Date().getFullYear()));yearTab.type="button";yearTab.setAttribute("role","tab");yearTab.setAttribute("aria-selected","true");
-  const periodTab=make("button","members-graphs-tab","Denní průběh");periodTab.type="button";periodTab.setAttribute("role","tab");periodTab.setAttribute("aria-selected","false");
-  const billingTab=make("button","members-graphs-tab","Fakturace");billingTab.type="button";billingTab.setAttribute("role","tab");billingTab.setAttribute("aria-selected","false");
+  const isGroupOwner=member.edcGroupOwner===true&&!!member.edcGroupId;
+  const groupEans=isGroupOwner?data.eans.filter(e=>String(e.edcGroupId||"")===String(member.edcGroupId)):memberEans;
+  const hasOwnEans=memberEans.length>0;
   const hasAcquisition=data.eans.some(e=>e.acquisitionMemberId===member.id)||member.edcGroupOwner===true;
-  const acquisitionTab=hasAcquisition?make("button","members-graphs-tab","Akvizice"):null;if(acquisitionTab){acquisitionTab.type="button";acquisitionTab.setAttribute("role","tab");acquisitionTab.setAttribute("aria-selected","false");}
+  if(!hasOwnEans&&!isGroupOwner&&!hasAcquisition)return;
+  const root=make("section","members-graphs");root.id="members-graphs-root";
+  if(isGroupOwner)root.classList.add("members-graphs-group-owner");
+  root.setAttribute("aria-label",isGroupOwner?"Grafy skupiny sdílení":"Grafy člena");
+  const tabs=make("div","members-graphs-tabs");tabs.setAttribute("role","tablist");
+  const analyticsEans=isGroupOwner?groupEans:memberEans;
+  const graphMember=isGroupOwner?{...member,name:member.edcGroupName||"Skupina sdílení",aliasName:member.edcGroupName||"Skupina sdílení"}:member;
+  const yearTab=hasOwnEans||isGroupOwner?make("button","members-graphs-tab"+(isGroupOwner?" members-graphs-group-tab":""),String(new Date().getFullYear())):null;
+  const periodTab=hasOwnEans||isGroupOwner?make("button","members-graphs-tab"+(isGroupOwner?" members-graphs-group-tab":""),"Denní průběh"):null;
+  const billingTab=hasOwnEans?make("button","members-graphs-tab","Fakturace"):null;
+  const acquisitionTab=hasAcquisition?make("button","members-graphs-tab","Akvizice"):null;
+  [yearTab,periodTab,billingTab,acquisitionTab].filter(Boolean).forEach((tab,index)=>{tab.type="button";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",index===0?"true":"false");tabs.append(tab);});
   const body=make("div","members-graphs-panel");body.setAttribute("role","tabpanel");
-  tabs.append(yearTab,periodTab,billingTab);if(acquisitionTab)tabs.append(acquisitionTab);root.append(tabs,body);panel.append(root);
+  root.append(tabs,body);panel.append(root);
+  function setSelected(active){[yearTab,periodTab,billingTab,acquisitionTab].filter(Boolean).forEach(tab=>tab.setAttribute("aria-selected",tab===active?"true":"false"));}
   function openAnalytics(which){
    const path="assets/js/clenove-analyza.js?v=20261223-period-nav-v3";
    Promise.all([
     loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),
     loadMemberGraphModule(path,"EnerkomMemberAnalytics")
-   ]).then(([dataApi,module])=>module.open({member,eans:memberEans,members:data.members,allEans:data.eans,dataApi,initialMode:which,year:new Date().getFullYear()})).catch(error=>{
-    const message=make("div","members-error","Analytické okno se nepodařilo otevřít: "+String(error.message||error));
-    body.append(message);
+   ]).then(([dataApi,module])=>module.open({member:graphMember,eans:analyticsEans,members:data.members,allEans:data.eans,dataApi,initialMode:which,year:new Date().getFullYear()})).catch(error=>{
+    body.replaceChildren(make("div","members-error","Analytické okno se nepodařilo otevřít: "+String(error.message||error)));
    });
   }
   function activateGraph(which){
-   yearTab.setAttribute("aria-selected",which==="year"?"true":"false");
-   periodTab.setAttribute("aria-selected",which==="period"?"true":"false");
-   billingTab.setAttribute("aria-selected","false");if(acquisitionTab)acquisitionTab.setAttribute("aria-selected","false");
-   body.replaceChildren();
+   const active=which==="year"?yearTab:periodTab;setSelected(active);body.replaceChildren();
    const loading=make("div","members-graph-card");
-   loading.append(make("div","members-graph-loader"),make("div","","Připravuji graf člena…"));
+   loading.append(make("div","members-graph-loader"),make("div","","Připravuji "+(isGroupOwner?"graf skupiny sdílení…":"graf člena…")));
    body.append(loading);
-   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261222-analytics-v2":"assets/js/clenove-graf-obdobi.js?v=20261222-analytics-v2";
+   const path=which==="year"?"assets/js/clenove-graf-rok.js?v=20261228-group-analytics-v1":"assets/js/clenove-graf-obdobi.js?v=20261228-group-analytics-v1";
    const globalName=which==="year"?"EnerkomMemberYearGraph":"EnerkomMemberPeriodGraph";
-   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member,eans:memberEans,dataApi,onExpand:()=>openAnalytics(which)})).catch(error=>{
+   Promise.all([loadMemberGraphModule("assets/js/clenove-graf-data.js?v=20261223-fve-overlay","EnerkomMemberGraphData"),loadMemberGraphModule(path,globalName)]).then(([dataApi,module])=>module.render(body,{member:graphMember,eans:analyticsEans,dataApi,groupLabel:isGroupOwner?member.edcGroupName:"",onExpand:()=>openAnalytics(which)})).catch(error=>{
     body.replaceChildren(make("div","members-error","Graf se nepodařilo načíst: "+String(error.message||error)));
    });
   }
-  yearTab.addEventListener("click",()=>activateGraph("year"));
-  periodTab.addEventListener("click",()=>activateGraph("period"));
-  billingTab.addEventListener("click",()=>{
-   yearTab.setAttribute("aria-selected","false");periodTab.setAttribute("aria-selected","false");billingTab.setAttribute("aria-selected","true");if(acquisitionTab)acquisitionTab.setAttribute("aria-selected","false");
-   body.replaceChildren();renderMemberBillingTab(member,body);
-  });
-  if(acquisitionTab)acquisitionTab.addEventListener("click",()=>{
-   yearTab.setAttribute("aria-selected","false");periodTab.setAttribute("aria-selected","false");billingTab.setAttribute("aria-selected","false");acquisitionTab.setAttribute("aria-selected","true");
-   body.replaceChildren();renderMemberAcquisitionTab(member,body);
-  });
-  activateGraph("year");
+  if(yearTab)yearTab.addEventListener("click",()=>activateGraph("year"));
+  if(periodTab)periodTab.addEventListener("click",()=>activateGraph("period"));
+  if(billingTab)billingTab.addEventListener("click",()=>{setSelected(billingTab);body.replaceChildren();renderMemberBillingTab(member,body);});
+  if(acquisitionTab)acquisitionTab.addEventListener("click",()=>{setSelected(acquisitionTab);body.replaceChildren();renderMemberAcquisitionTab(member,body);});
+  if(yearTab)activateGraph("year");
+  else if(acquisitionTab)acquisitionTab.click();
  }
  function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab){
   currentMemberId=memberId;
@@ -1461,7 +1463,9 @@ body.members-analysis-open{overflow:hidden}
    if(tabId==="member"){
     const person=make("div","members-card-person");
     const personName=make("div","members-card-person-name",memberDisplayName(member)||member.name);
-    person.append(memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length,member.active!==false),personName);
+    const personIcon=memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length,member.active!==false);
+    if(personIcon)person.append(personIcon);
+    person.append(personName);
     if(member.active===false)personName.append(make("div","members-inactive-label","Neaktivní"));
     panel.append(person);
     const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
@@ -1485,7 +1489,9 @@ body.members-analysis-open{overflow:hidden}
   }
   const memberTab=make("button","members-record-tab","");
   memberTab.type="button";memberTab.dataset.tabId="member";memberTab.dataset.kind="member";
-  memberTab.append(memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length,member.active!==false),make("span","members-record-tab-label","Člen"));
+  const memberTabIcon=memberPeopleIcon(memberEans.filter(e=>e.direction==="spotřeba").length,memberEans.filter(e=>e.direction==="výroba").length,member.active!==false);
+  if(memberTabIcon)memberTab.append(memberTabIcon);
+  memberTab.append(make("span","members-record-tab-label","Člen"));
   memberTab.setAttribute("role","tab");
   memberTab.setAttribute("aria-selected","false");
   memberTab.tabIndex=-1;
@@ -1617,6 +1623,7 @@ body.members-analysis-open{overflow:hidden}
   }
  }
  function memberPeopleIcon(consumptionCount,productionCount,active){
+  if(!(Number(consumptionCount)>0||Number(productionCount)>0))return null;
   const ns="http://www.w3.org/2000/svg";
   const svg=document.createElementNS(ns,"svg");
   svg.setAttribute("viewBox","0 0 40 30");
@@ -1697,7 +1704,8 @@ body.members-analysis-open{overflow:hidden}
   const button=make("button","members-tree-select","");button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
   if(kind==="member"){
    const icons=make("span","members-tree-member-icons");
-   icons.append(memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false));
+   const peopleIcon=memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false);
+   if(peopleIcon)icons.append(peopleIcon);
    if(item.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===item.id))icons.append(memberAcquisitionIcon(item.edcGroupOwner===true));
    button.append(icons,make("span","members-tree-label",label));
   }else if(kind==="ean"){
@@ -1771,8 +1779,18 @@ body.members-analysis-open{overflow:hidden}
   if(!visibleMembers.length){memberList.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
-  visibleMembers.slice().sort((a,b)=>{const aSource=data.eans.some(e=>e.memberId===a.id&&e.direction==="výroba");const bSource=data.eans.some(e=>e.memberId===b.id&&e.direction==="výroba");if(sourceFirstSort&&aSource!==bSource)return aSource?-1:1;return Number(a.active===false)-Number(b.active===false)||(a.name||"").localeCompare(b.name||"","cs");}).forEach(member=>{
-   const memberEans=data.eans.filter(e=>e.memberId===member.id);
+  const ownEansFor=member=>data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
+  const acquisitionOrGroupOwner=member=>member.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===member.id);
+  visibleMembers.slice().sort((a,b)=>{
+   const aOwn=ownEansFor(a),bOwn=ownEansFor(b);
+   const aPriority=a.active===false?2:(aOwn.length?0:(acquisitionOrGroupOwner(a)?1:0));
+   const bPriority=b.active===false?2:(bOwn.length?0:(acquisitionOrGroupOwner(b)?1:0));
+   if(aPriority!==bPriority)return aPriority-bPriority;
+   const aSource=aOwn.some(e=>e.direction==="výroba"),bSource=bOwn.some(e=>e.direction==="výroba");
+   if(sourceFirstSort&&aSource!==bSource)return aSource?-1:1;
+   return (a.name||"").localeCompare(b.name||"","cs");
+  }).forEach(member=>{
+   const memberEans=ownEansFor(member);
    const eanNodes=memberEans.map(e=>{
     const site=byId(data.sites,e.energySiteId);
     const isProduction=e.direction==="výroba";
@@ -1800,7 +1818,7 @@ body.members-analysis-open{overflow:hidden}
  Promise.all([
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/clenove.json",{force:true,cacheBust:true}).then(JSON.parse),
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/energeticka-mista.json",{force:true,cacheBust:true}).then(JSON.parse),
-  window.ENERKOM_DATA_CORE.eans(),
+  window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/eany.json",{force:true,cacheBust:true}).then(JSON.parse),
   fetch(BILLING_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fakturace-nastaveni.json (HTTP "+r.status+")");return r.json();})
  ]).then(([members,sites,eans,loadedBillingSettings])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
