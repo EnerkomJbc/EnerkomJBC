@@ -335,7 +335,7 @@ drop.addEventListener('click',()=>input.click());
 drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
 document.addEventListener('paste',event=>{
  const items=Array.from(event.clipboardData&&event.clipboardData.items||[]);
- const imageItem=items.find(item=>item.kind==='file'&&/^image\\//i.test(item.type));
+ const imageItem=items.find(item=>item.kind==='file'&&/^image\//i.test(item.type));
  if(!imageItem)return;
  const blob=imageItem.getAsFile();
  if(!blob)return;
