@@ -22,6 +22,12 @@ button:disabled{opacity:.55;cursor:wait}
 #status.busy::before{content:'';display:inline-block;width:15px;height:15px;margin:0 10px 0 0;border:2px solid #cbd8ce;border-top-color:#236b43;border-radius:50%;vertical-align:-3px;animation:doc-spin .8s linear infinite}
 @keyframes doc-spin{to{transform:rotate(360deg)}}
 #result{margin-top:16px;background:#fff;border:1px solid #dce3dd;border-radius:6px;padding:18px;display:none}
+#adminPanel{margin-top:24px;padding:18px;background:#fff;border:1px solid #dce3dd;border-radius:6px}
+#adminPanel h2{font-size:18px;margin:0 0 12px}
+#memberFilesPanel{margin-top:22px;padding-top:18px;border-top:1px solid #dce3dd}
+.folder-row,.file-row{margin:7px 0;padding:7px 9px;border-left:2px solid #dce3dd}.folder-children{margin-left:18px}
+.folder-actions,.file-actions{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 0}
+.folder-actions button,.file-actions button{padding:6px 10px;font-size:13px}
 #result h2{font-size:18px;margin:0 0 12px}
 .field{margin:9px 0;line-height:1.5}
 .field b{display:inline-block;min-width:145px}
@@ -40,12 +46,12 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 <input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden>
 </div>
 <div id="status" aria-live="polite">Čekám na dokument.</div>
-<section id="adminPanel" hidden><h2>Dokumenty čekající na kontrolu</h2><button type="button" id="refreshDocuments">Obnovit seznam</button><div id="pendingList"></div></section>
+<section id="adminPanel" hidden><h2>Dokumenty čekající na kontrolu</h2><button type="button" id="refreshDocuments">Obnovit seznam</button><div id="pendingList"></div><section id="memberFilesPanel"><h2>Správa Kartotéky</h2><label for="memberFilesChoice">Člen: </label><select id="memberFilesChoice"><option value="">Vyber člena</option></select><button type="button" id="refreshMemberFiles">Obnovit Kartotéku</button><div id="memberFilesTree"></div></section></section>
 <section id="result">
 <h2>Výsledek analýzy</h2>
 <div id="fields"></div>
 </section>
-<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;celé jméno člena&gt;</code>. AI pouze navrhuje člena; přesun vždy výslovně potvrzuje ADMIN. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN vidí seznam dokumentů a může u jednotlivého dokumentu spustit asynchronní analýzu Gemini. Stránka zobrazuje návrh AI a odkaz na originál. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky <code>Kartoteka/&lt;celé jméno člena&gt;</code>. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
+<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;celé jméno člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN vidí seznam dokumentů a může u jednotlivého dokumentu spustit asynchronní analýzu Gemini. Stránka zobrazuje návrh AI a odkaz na originál. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
 <small>Analýza je pouze návrh. Kartotéka ani účetní evidence se automaticky nemění.</small>
 </main>
 <script>
@@ -54,11 +60,27 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
 const ENDPOINT='https://script.google.com/macros/s/AKfycbycj6KHnPLHf9Z4K6YTsXoHXxNVZPqjt12_LFlr0fGGJdIrL18ZFGK0IfBWONGfFOBr/exec';
 const drop=document.getElementById('drop'),input=document.getElementById('file'),status=document.getElementById('status'),result=document.getElementById('result'),fields=document.getElementById('fields');
 const adminPanel=document.getElementById('adminPanel'),pendingList=document.getElementById('pendingList');
+const memberFilesChoice=document.getElementById('memberFilesChoice'),memberFilesTree=document.getElementById('memberFilesTree');
 const ROLE_KEY='enerkomMembersRoleV1';
 function isAdmin(){try{return localStorage.getItem(ROLE_KEY)==='ADMIN'}catch(_){return false;}}
-function syncRole(){adminPanel.hidden=!isAdmin();if(isAdmin())refreshPending();}
+function syncRole(){adminPanel.hidden=!isAdmin();if(isAdmin()){refreshPending();loadMemberChoices();}}
 window.addEventListener('enerkom-member-role-changed',syncRole);
 document.getElementById('refreshDocuments').addEventListener('click',refreshPending);
+document.getElementById('refreshMemberFiles').addEventListener('click',refreshMemberFiles);
+memberFilesChoice.addEventListener('change',refreshMemberFiles);
+
+function memberTreeJsonp(id){return new Promise((resolve,reject)=>{const cb='enerkomTree_'+Date.now(),s=document.createElement('script'),t=setTimeout(()=>{clean();reject(Error('Načtení Kartotéky vypršelo.'));},20000);function clean(){clearTimeout(t);delete window[cb];s.remove();}window[cb]=d=>{clean();resolve(d);};s.onerror=()=>{clean();reject(Error('Kartotéku se nepodařilo načíst.'));};s.src=ENDPOINT+'?action=listMemberFiles&memberId='+encodeURIComponent(id)+'&callback='+cb+'&t='+Date.now();document.head.appendChild(s);});}
+async function loadMemberChoices(){if(memberFilesChoice.options.length>1)return;try{const r=await fetch('DATA_WEB/CLENOVE/clenove.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Kartotéku členů nelze načíst.');const m=await r.json();m.filter(x=>x&&x.id&&x.name).sort((a,b)=>a.name.localeCompare(b.name,'cs')).forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;memberFilesChoice.append(o);});}catch(e){memberFilesTree.textContent=e.message;}}
+let currentMemberTree=null;
+function folderOptions(root,select){const o=document.createElement('option');o.value=root.id;o.textContent=root.path;select.append(o);(root.folders||[]).forEach(f=>folderOptions(f,select));}
+function drawFolder(folder,memberId,host,rootId){const box=document.createElement('div');box.className='folder-row';const title=document.createElement('strong');title.textContent='Složka: '+folder.name;box.append(title);const actions=document.createElement('div');actions.className='folder-actions';if(folder.id!==rootId){const rn=document.createElement('button');rn.textContent='Přejmenovat';rn.addEventListener('click',()=>folderRename(memberId,folder.id,folder.name));actions.append(rn);const del=document.createElement('button');del.textContent='Smazat prázdnou';del.addEventListener('click',()=>folderDelete(memberId,folder.id,folder.name));actions.append(del);}const add=document.createElement('button');add.textContent='Nová podsložka zde';add.addEventListener('click',()=>folderCreate(memberId,folder.id));actions.append(add);box.append(actions);const children=document.createElement('div');children.className='folder-children';(folder.folders||[]).forEach(f=>drawFolder(f,memberId,children,rootId));(folder.files||[]).forEach(file=>{const row=document.createElement('div');row.className='file-row';const a=document.createElement('a');a.href=file.url;a.target='_blank';a.rel='noopener';a.textContent='Dokument: '+file.name;row.append(a);const controls=document.createElement('div');controls.className='file-actions';const sel=document.createElement('select');sel.setAttribute('aria-label','Cílová složka');folderOptions(currentMemberTree,sel);sel.value=folder.id;const move=document.createElement('button');move.textContent='Přesunout';move.addEventListener('click',()=>fileMove(memberId,file.id,sel.value));controls.append(sel,move);row.append(controls);children.append(row);});box.append(children);host.append(box);}
+async function refreshMemberFiles(){const id=memberFilesChoice.value;if(!id){memberFilesTree.textContent='Vyber člena.';return;}memberFilesTree.textContent='Načítám…';try{const d=await memberTreeJsonp(id);if(!d.ok)throw Error(d.error||'Načtení selhalo.');currentMemberTree=d.tree;memberFilesTree.replaceChildren();drawFolder(d.tree,id,memberFilesTree,d.tree.id);}catch(e){memberFilesTree.textContent=e.message;}}
+async function postMemberAction(payload){await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});await new Promise(r=>setTimeout(r,700));await refreshMemberFiles();}
+async function folderCreate(memberId,parentFolderId){const name=prompt('Název nové podsložky:');if(name===null)return;await postMemberAction({action:'createMemberFolder',memberId,parentFolderId,name});}
+async function folderRename(memberId,folderId,oldName){const name=prompt('Nový název složky:',oldName);if(name===null||name===oldName)return;await postMemberAction({action:'renameMemberFolder',memberId,folderId,name});}
+async function folderDelete(memberId,folderId,name){if(!confirm('Smazat prázdnou podsložku „'+name+'“?'))return;await postMemberAction({action:'deleteEmptyMemberFolder',memberId,folderId});}
+async function fileMove(memberId,fileId,targetFolderId){await postMemberAction({action:'moveMemberFile',memberId,fileId,targetFolderId});}
+
 function listPending(){return new Promise((resolve,reject)=>{
  const callback='enerkomDocList_'+Date.now(),script=document.createElement('script');
  const timer=setTimeout(()=>{cleanup();reject(new Error('Seznam dokumentů se nepodařilo načíst.'));},20000);
@@ -206,6 +228,9 @@ function showResult(data){
   const label=document.createElement('label');label.textContent='Cílový člen: ';label.htmlFor='documentMemberChoice';
   const select=document.createElement('select');select.id='documentMemberChoice';
   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Vyber člena';select.append(placeholder);
+  const folderLabel=document.createElement('label');folderLabel.textContent=' Cílová složka: ';
+  const folderSelect=document.createElement('select');
+  const rootChoice=document.createElement('option');rootChoice.value='';rootChoice.textContent='Hlavní složka člena';folderSelect.append(rootChoice);
   const confirm=document.createElement('button');confirm.type='button';confirm.textContent='Potvrdit zatřídění';
   confirm.disabled=true;
   fetch('DATA_WEB/CLENOVE/clenove.json?v='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Kartotéku členů se nepodařilo načíst.');return response.json();}).then(members=>{
@@ -214,19 +239,21 @@ function showResult(data){
    });
    if(data.memberId)select.value=String(data.memberId);
    confirm.disabled=!select.value;
+   if(select.value)loadClassificationFolders(select.value,folderSelect,data.targetFolderId);
   }).catch(error=>{const message=document.createElement('span');message.textContent=' '+String(error&&error.message||error);controls.append(message);});
-  select.addEventListener('change',()=>{confirm.disabled=!select.value;});
-  confirm.addEventListener('click',()=>approveClassification(data.jobId,select.value,confirm));
-  controls.append(label,select,document.createTextNode(' '),confirm);fields.append(controls);
+  select.addEventListener('change',()=>{confirm.disabled=!select.value;folderSelect.replaceChildren(rootChoice);if(select.value)loadClassificationFolders(select.value,folderSelect,null);});
+  confirm.addEventListener('click',()=>approveClassification(data.jobId,select.value,folderSelect.value,confirm));
+  controls.append(label,select,folderLabel,folderSelect,document.createTextNode(' '),confirm);fields.append(controls);
  }
  result.style.display='block';
 }
-async function approveClassification(jobId,memberId,button){
+async function loadClassificationFolders(memberId,select,suggestedId){try{const d=await memberTreeJsonp(memberId);if(!d.ok)throw Error(d.error);function add(f){(f.folders||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.path;select.append(o);add(c);});}add(d.tree);if(suggestedId)select.value=String(suggestedId);}catch(e){const o=document.createElement('option');o.textContent='Složky nelze načíst';o.disabled=true;select.append(o);}}
+async function approveClassification(jobId,memberId,targetFolderId,button){
  if(!memberId)return;
  button.disabled=true;
  setStatus('Přesouvám originál do Kartotéky…',true);
  try{
-  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'approveClassification',jobId:jobId,memberId:memberId})});
+  await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'approveClassification',jobId:jobId,memberId:memberId,targetFolderId:targetFolderId})});
   let moved=false;
   for(let attempt=0;attempt<5;attempt++){
    await new Promise(resolve=>setTimeout(resolve,1000));
