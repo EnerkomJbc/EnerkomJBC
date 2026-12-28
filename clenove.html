@@ -635,6 +635,22 @@ body.members-analysis-open{overflow:hidden}
  }
  const detail=document.getElementById("membersDetail");
  const detailTitle=document.getElementById("membersDetailTitle");
+ const initialDetailMarkup=detail.innerHTML;
+ const initialDetailTitle=detailTitle.textContent;
+ const MEMBERS_HISTORY_KEY="enerkomMembers";
+ let restoringMembersHistory=false;
+ let currentMembersHistoryView={view:"initial"};
+ function writeMembersHistory(view,replace=false){
+  currentMembersHistoryView=view;
+  if(restoringMembersHistory)return;
+  const state={...(history.state||{}),[MEMBERS_HISTORY_KEY]:view};
+  if(replace)history.replaceState(state,"",location.href);
+  else history.pushState(state,"",location.href);
+ }
+ function updateMembersHistory(patch){
+  if(restoringMembersHistory||currentMembersHistoryView.view!=="member")return;
+  writeMembersHistory({...currentMembersHistoryView,...patch},true);
+ }
  let data={members:[],sites:[],eans:[]};
  let billingSettings={schemaVersion:1,defaults:{grouping:"samostatne",periodicity:"rocne",limit:null},members:[]};
  let permissions={schemaVersion:1,members:[]};
@@ -1372,6 +1388,7 @@ body.members-analysis-open{overflow:hidden}
   ];
   function activate(tabId){
    const active=definitions.find(item=>item.id===tabId)||definitions[0];
+   updateMembersHistory({activeEanSubtab:active.id});
    tabs.querySelectorAll("button").forEach(button=>{
     const selected=button.dataset.tabId===active.id;
     button.setAttribute("aria-selected",selected?"true":"false");
@@ -1487,7 +1504,7 @@ body.members-analysis-open{overflow:hidden}
    });
   }
   function activateGraph(which){
-   const active=which==="year"?yearTab:periodTab;setSelected(active);body.replaceChildren();
+   const active=which==="year"?yearTab:periodTab;setSelected(active);updateMembersHistory({graphTab:which});body.replaceChildren();
    const loading=make("div","members-graph-card");
    loading.append(make("div","members-graph-loader"),make("div","","Připravuji "+(showGroupGraphs?"graf skupiny sdílení…":"graf člena…")));
    body.append(loading);
@@ -1499,13 +1516,16 @@ body.members-analysis-open{overflow:hidden}
   }
   if(yearTab)yearTab.addEventListener("click",()=>activateGraph("year"));
   if(periodTab)periodTab.addEventListener("click",()=>activateGraph("period"));
-  if(billingTab)billingTab.addEventListener("click",()=>{setSelected(billingTab);body.replaceChildren();renderMemberBillingTab(member,body);});
-  if(acquisitionTab)acquisitionTab.addEventListener("click",()=>{setSelected(acquisitionTab);body.replaceChildren();renderMemberAcquisitionTab(member,body);});
+  if(billingTab)billingTab.addEventListener("click",()=>{setSelected(billingTab);updateMembersHistory({activeCardTab:"billing",graphTab:null});body.replaceChildren();renderMemberBillingTab(member,body);});
+  if(acquisitionTab)acquisitionTab.addEventListener("click",()=>{setSelected(acquisitionTab);updateMembersHistory({activeCardTab:"acquisition",graphTab:null});body.replaceChildren();renderMemberAcquisitionTab(member,body);});
   if(initialMode==="acquisition"&&acquisitionTab)acquisitionTab.click();
+  else if(initialMode==="billing"&&billingTab)billingTab.click();
+  else if(initialMode==="period"&&periodTab)activateGraph("period");
   else if(yearTab)activateGraph("year");
   else if(acquisitionTab)acquisitionTab.click();
  }
  function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab,activeCardTab){
+  writeMembersHistory({view:"member",memberId,activeEanId:activeEanId||null,activeEanSubtab:activeEanSubtab||"basic",activeCardTab:activeCardTab||null,graphTab:null});
   currentMemberId=memberId;
   const edcSummary=document.getElementById("membersEdcSummary");
   if(edcSummary)edcSummary.hidden=true;
@@ -1520,6 +1540,16 @@ body.members-analysis-open{overflow:hidden}
   tabs.setAttribute("aria-label","Karty člena");
   const panel=make("div","members-record-card");
   function activate(tabId){
+   const previousEanId=currentMembersHistoryView.activeEanId;
+   const isEanTab=tabId!=="member"&&tabId!=="group";
+   updateMembersHistory({
+    view:"member",
+    memberId,
+    activeEanId:isEanTab?tabId:null,
+    activeEanSubtab:isEanTab&&previousEanId===tabId?(currentMembersHistoryView.activeEanSubtab||"basic"):"basic",
+    activeCardTab:tabId==="group"?"group":null,
+    graphTab:null
+   });
    tabs.querySelectorAll("button").forEach(button=>{
     const active=button.dataset.tabId===tabId;
     button.setAttribute("aria-selected",active?"true":"false");
@@ -1537,7 +1567,7 @@ body.members-analysis-open{overflow:hidden}
     const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
     panel.append(make("p","members-detail-kind",personType==="fyzicka_osoba_osvc"?"Fyzická osoba OSVČ":personType==="pravnicka_osoba"?"Právnická osoba":"Fyzická osoba"));
     renderMemberCard(member,panel);
-    mountMemberGraphs(panel,member,memberEans,"member",activeCardTab==="acquisition"?"acquisition":null);
+    mountMemberGraphs(panel,member,memberEans,"member",activeCardTab==="acquisition"?"acquisition":activeCardTab==="billing"?"billing":null);
    }else if(tabId==="group"){
     mountMemberGraphs(panel,member,memberEans,"group");
    }else{
@@ -1611,6 +1641,7 @@ body.members-analysis-open{overflow:hidden}
   });
  }
  function renderOrganizationGroupWorkspace(){
+  writeMembersHistory({view:"organization"});
   const visibleMembers=data.members.filter(member=>member.showInMainList!==false);
   const productionCount=data.eans.filter(e=>e.direction==="výroba").length;
   const consumptionCount=data.eans.filter(e=>e.direction==="spotřeba").length;
@@ -1685,6 +1716,34 @@ body.members-analysis-open{overflow:hidden}
    }
   }
  }
+ function restoreMembersHistoryState(view){
+  restoringMembersHistory=true;
+  try{
+   if(!view||view.view==="initial"){
+    currentMembersHistoryView={view:"initial"};
+    currentMemberId="";
+    detailTitle.textContent=initialDetailTitle;
+    detail.innerHTML=initialDetailMarkup;
+    const summary=document.getElementById("membersEdcSummary");
+    if(summary)summary.hidden=true;
+    tree.querySelectorAll(".members-tree-select[aria-current]").forEach(button=>button.removeAttribute("aria-current"));
+   }else if(view.view==="organization"){
+    currentMembersHistoryView=view;
+    renderOrganizationGroupWorkspace();
+   }else if(view.view==="member"&&view.memberId){
+    currentMembersHistoryView=view;
+    renderMemberWorkspace(view.memberId,view.activeEanId||null,view.activeEanSubtab||"basic",view.activeCardTab||null);
+    if(view.graphTab&&view.activeCardTab!=="acquisition"&&view.activeCardTab!=="billing"){
+     const graphButton=Array.from(detail.querySelectorAll(".members-graphs-tab")).find(button=>button.textContent.trim()===(view.graphTab==="period"?"Denní průběh":String(new Date().getFullYear())));
+     if(graphButton)graphButton.click();
+    }
+   }
+  }finally{
+   restoringMembersHistory=false;
+  }
+ }
+ history.replaceState({...history.state,[MEMBERS_HISTORY_KEY]:{view:"initial"}},"",location.href);
+ window.addEventListener("popstate",event=>restoreMembersHistoryState(event.state?.[MEMBERS_HISTORY_KEY]||{view:"initial"}));
  function memberPeopleIcon(consumptionCount,productionCount,active){
   if(!(Number(consumptionCount)>0||Number(productionCount)>0))return null;
   const ns="http://www.w3.org/2000/svg";
