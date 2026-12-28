@@ -317,7 +317,7 @@ body.members-analysis-open{overflow:hidden}
 .members-edc-tab[aria-selected="true"]{position:relative;z-index:1;margin-bottom:-1px;padding-bottom:11px;border-color:#a9bea9;background:#fff;color:#244b29;box-shadow:inset 0 3px 0 #6e9a72}
 .members-edc-tab:focus-visible{outline:2px solid #477b4c;outline-offset:2px}
 .members-org-group-summary{margin-top:18px;padding:14px;border:1px solid #9fc4e5;border-radius:8px;background:#eaf3fb}
-.members-org-member-link,.members-org-group-link{display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;margin-left:5px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;vertical-align:middle}.members-org-member-link:hover,.members-org-group-link:hover{background:transparent;color:#1672c5}.members-org-member-link svg,.members-org-group-link svg{width:19px;height:19px;display:block}.members-org-group-title-row{display:flex;align-items:center;gap:5px;min-width:0}.members-org-group-title-icon{width:22px;height:22px;flex:0 0 22px;display:block;color:#1672c5}.members-org-group-title-icon svg{width:100%;height:100%;display:block}.members-org-group-title{margin:0;color:#175b91;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.members-org-member-link,.members-org-group-link,.members-field-link{display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;margin-left:5px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;vertical-align:middle}.members-org-member-link:hover,.members-org-group-link:hover,.members-field-link:hover{background:transparent;color:#1672c5}.members-org-member-link svg,.members-org-group-link svg,.members-field-link svg{width:19px;height:19px;display:block}.members-org-group-title-row{display:flex;align-items:center;gap:5px;min-width:0}.members-org-group-title-icon{width:22px;height:22px;flex:0 0 22px;display:block;color:#1672c5}.members-org-group-title-icon svg{width:100%;height:100%;display:block}.members-org-group-title{margin:0;color:#175b91;font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .members-org-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .members-org-fact{padding:10px;border:1px solid #e5ece5;border-radius:6px;background:#fff}
 .members-org-fact .members-detail-kind{margin-bottom:4px}
@@ -655,6 +655,10 @@ body.members-analysis-open{overflow:hidden}
   const item=make("div","members-field");
   item.append(make("span","members-field-label",label),make("div","members-field-value",value));
   parent.append(item);
+ }
+ function externalLinkButton(label,onClick){
+  const button=make("button","members-field-link");button.type="button";button.setAttribute("aria-label",label);button.title=label;
+  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>';button.addEventListener("click",onClick);return button;
  }
  function showAttributes(parent,attrs){
   if(!Array.isArray(attrs)||!attrs.length)return;
@@ -1346,9 +1350,22 @@ body.members-analysis-open{overflow:hidden}
     field(fields,"Platnost od",ean.validFrom);
     if(isProduction)field(fields,"Platnost do",ean.validTo);
     field(fields,"Adresa",site?.address||ean.sourceData?.Adresa||"");
-    field(fields,"Skupina sdílení","0000036406\nEnerkomJBC_01");
-     const acquisitionMember=ean.acquisitionMemberId?byId(data.members,ean.acquisitionMemberId):null;
-     field(fields,"Akvizitor",acquisitionMember?memberDisplayName(acquisitionMember):"ENERKOM Jablonecko");
+    const groupOwner=ean.edcGroupId?data.members.find(item=>item.edcGroupOwner===true&&String(item.edcGroupId||"")===String(ean.edcGroupId)):null;
+    if(groupOwner){
+     const groupField=make("div","members-field");groupField.append(make("span","members-field-label","Skupina sdílení"));
+     const groupValue=make("div","members-field-value");groupValue.style.display="flex";groupValue.style.alignItems="center";groupValue.style.flexWrap="wrap";
+     groupValue.append(make("span","",String(ean.edcGroupId)),make("span",""," "+(groupOwner.edcGroupName||"")));
+     groupValue.append(externalLinkButton("Otevřít skupinu sdílení "+(groupOwner.edcGroupName||""),()=>renderMemberWorkspace(groupOwner.id,null,null,"group")));
+     groupField.append(groupValue);fields.append(groupField);
+    }
+    const acquisitionMember=ean.acquisitionMemberId?byId(data.members,ean.acquisitionMemberId):null;
+    if(acquisitionMember){
+     const acquisitionField=make("div","members-field");acquisitionField.append(make("span","members-field-label","Akvizitor"));
+     const acquisitionValue=make("div","members-field-value");acquisitionValue.style.display="flex";acquisitionValue.style.alignItems="center";acquisitionValue.style.flexWrap="wrap";
+     acquisitionValue.append(make("span","",memberDisplayName(acquisitionMember)||acquisitionMember.name||""));
+     acquisitionValue.append(externalLinkButton("Otevřít Akvizici člena "+(memberDisplayName(acquisitionMember)||acquisitionMember.name||""),()=>renderMemberWorkspace(acquisitionMember.id,null,null,"acquisition")));
+     acquisitionField.append(acquisitionValue);fields.append(acquisitionField);
+    }else field(fields,"Akvizitor","ENERKOM Jablonecko");
     content.append(fields);
    }else if(active.id==="owner"){
     if(owner){
@@ -1402,7 +1419,7 @@ body.members-analysis-open{overflow:hidden}
   }
   return memberGraphModulePromises[path];
  }
- function mountMemberGraphs(panel,member,memberEans,mode){
+ function mountMemberGraphs(panel,member,memberEans,mode,initialMode){
   const isGroupOwner=member.edcGroupOwner===true&&!!member.edcGroupId;
   const groupEans=isGroupOwner?data.eans.filter(e=>String(e.edcGroupId||"")===String(member.edcGroupId)):memberEans;
   const hasOwnEans=memberEans.length>0;
@@ -1449,7 +1466,8 @@ body.members-analysis-open{overflow:hidden}
   if(periodTab)periodTab.addEventListener("click",()=>activateGraph("period"));
   if(billingTab)billingTab.addEventListener("click",()=>{setSelected(billingTab);body.replaceChildren();renderMemberBillingTab(member,body);});
   if(acquisitionTab)acquisitionTab.addEventListener("click",()=>{setSelected(acquisitionTab);body.replaceChildren();renderMemberAcquisitionTab(member,body);});
-  if(yearTab)activateGraph("year");
+  if(initialMode==="acquisition"&&acquisitionTab)acquisitionTab.click();
+  else if(yearTab)activateGraph("year");
   else if(acquisitionTab)acquisitionTab.click();
  }
  function renderMemberWorkspace(memberId,activeEanId,activeEanSubtab,activeCardTab){
@@ -1484,7 +1502,7 @@ body.members-analysis-open{overflow:hidden}
     const personType=member.personType||(member.kind==="firma"?"pravnicka_osoba":"fyzicka_osoba");
     panel.append(make("p","members-detail-kind",personType==="fyzicka_osoba_osvc"?"Fyzická osoba OSVČ":personType==="pravnicka_osoba"?"Právnická osoba":"Fyzická osoba"));
     renderMemberCard(member,panel);
-    mountMemberGraphs(panel,member,memberEans,"member");
+    mountMemberGraphs(panel,member,memberEans,"member",activeCardTab==="acquisition"?"acquisition":null);
    }else if(tabId==="group"){
     mountMemberGraphs(panel,member,memberEans,"group");
    }else{
