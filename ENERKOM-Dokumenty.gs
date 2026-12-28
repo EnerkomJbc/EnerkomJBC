@@ -310,8 +310,9 @@ function approveDocumentClassification_(body) {
   if (!lock.tryLock(5000)) throw new Error('Probíhá jiná operace. Zkus to za chvíli.');
   try {
   var member = getDocumentMemberById_(memberId);
-  var root = getDocumentMemberRootFolder_(member);
-  var destination = targetId ? getValidatedMemberFolder_(root, targetId) : root;
+  var context = getDocumentMemberFolderContext_(member);
+  var root = context.root;
+  var destination = targetId ? getValidatedMemberFolder_(context.scope, targetId) : context.scope;
   if (!destination) throw new Error('Cílová složka nepatří do Kartotéky vybraného člena.');
   var upload = getDocumentUploadFolder_();
   var statusFile = null;
@@ -456,9 +457,16 @@ function processDocumentQueue_() {
             var matched = membersForMatch.filter(function (m) { return m.id === String(analysis.memberId || ''); })[0] || null;
             analysis.memberId = matched ? matched.id : null;
             analysis.memberName = matched ? String(matched.aliasName || matched.name || '') : null;
-            var suggested = matched && analysis.targetFolderId ? getValidatedMemberFolder_(getDocumentMemberRootFolder_(matched),String(analysis.targetFolderId)) : null;
+            var matchedContext = null;
+            if (matched) {
+              try { matchedContext = getDocumentMemberFolderContext_(matched); }
+              catch (contextError) { Logger.log('DOKUMENTY MEMBER FOLDER CONTEXT | ' + matched.id + ' | ' + String(contextError)); }
+            }
+            var suggested = matchedContext && analysis.targetFolderId ?
+              getValidatedMemberFolder_(matchedContext.scope,String(analysis.targetFolderId)) : null;
             analysis.targetFolderId = suggested ? suggested.getId() : null;
-            analysis.targetFolderPath = suggested ? getMemberFolderPath_(getDocumentMemberRootFolder_(matched),suggested.getId()) : null;
+            analysis.targetFolderPath = suggested && matchedContext ?
+              getMemberFolderPath_(matchedContext.root,suggested.getId()) : null;
             analysis.status = 'ready';
             analysis.analysisAttempts = Number(job.analysisAttempts || 1);
             analysis.analysisAttemptedAt = job.analysisAttemptedAt || null;
@@ -702,6 +710,56 @@ function runDocumentDiagnostic_() {
 function getDocumentKartotekaFolder_(){var r=DriveApp.getRootFolder().getFoldersByName('ENERKOM_DOKUMENTY');if(!r.hasNext())throw Error('Složka ENERKOM_DOKUMENTY nebyla nalezena.');var k=r.next().getFoldersByName('Kartoteka');if(!k.hasNext())throw Error('Složka Kartoteka nebyla nalezena.');return k.next();}
 function getDocumentMemberById_(id){var m=getDocumentMembers_().filter(function(x){return x.id===String(id);})[0];if(!m)throw Error('Vybraný člen nebyl nalezen v kartotéce.');return m;}
 function getDocumentMemberDisplayName_(m){return String(m.aliasName||m.name||'').trim();}
+var DOCUMENT_EANS_CACHE_ = null;
+function getDocumentEans_() {
+  if (DOCUMENT_EANS_CACHE_) return DOCUMENT_EANS_CACHE_;
+  var url = 'https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/eany.json';
+  var response = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+  if (response.getResponseCode() !== 200) throw new Error('Evidence EAN se nepodařila načíst pro určení vlastníka složky.');
+  var eans = JSON.parse(response.getContentText());
+  if (!Array.isArray(eans)) throw new Error('Evidence EAN má neočekávanou strukturu.');
+  DOCUMENT_EANS_CACHE_ = eans;
+  return eans;
+}
+function getDocumentMemberFolderContext_(m) {
+  var displayName = getDocumentMemberDisplayName_(m);
+  if (m.showInMainList === false) {
+    var parentIds = [];
+    getDocumentEans_().forEach(function (ean) {
+      if (String(ean.ownerMemberId || '') === String(m.id) &&
+          ean.memberId && String(ean.memberId) !== String(m.id)) {
+        var parentId = String(ean.memberId);
+        if (parentIds.indexOf(parentId) < 0) parentIds.push(parentId);
+      }
+    });
+    if (parentIds.length > 1) {
+      throw new Error('U osoby "' + displayName + '" je v evidenci více hlavních členů. Je nutné ruční určení složky.');
+    }
+    if (parentIds.length === 1) {
+      var parentMember = getDocumentMemberById_(parentIds[0]);
+      if (parentMember.showInMainList === false) {
+        throw new Error('Nadřazený záznam osoby "' + displayName + '" není hlavním členem.');
+      }
+      var parentRoot = getDocumentMemberRootFolder_(parentMember);
+      var matches = parentRoot.getFoldersByName(displayName);
+      if (!matches.hasNext()) {
+        throw new Error('Podsložka "' + displayName + '" ve složce "' +
+          getDocumentMemberDisplayName_(parentMember) + '" neexistuje. Nejdřív ji vytvoř v části Správa Kartotéky.');
+      }
+      var ownerFolder = matches.next();
+      if (matches.hasNext()) {
+        throw new Error('Ve složce "' + getDocumentMemberDisplayName_(parentMember) +
+          '" existuje více podsložek "' + displayName + '". Je nutná ruční kontrola.');
+      }
+      return {
+        member: m, parentMember: parentMember, root: parentRoot,
+        scope: ownerFolder, scopePath: getMemberFolderPath_(parentRoot, ownerFolder.getId())
+      };
+    }
+  }
+  var root = getDocumentMemberRootFolder_(m);
+  return { member: m, parentMember: null, root: root, scope: root, scopePath: root.getName() };
+}
 function getDocumentMemberRootFolder_(m){
   var displayName=getDocumentMemberDisplayName_(m);
   if(!displayName)throw Error('Člen nemá vyplněný Alias ani oficiální jméno.');
@@ -736,8 +794,29 @@ function getValidatedMemberFolder_(root,id){if(!id||String(id)===root.getId())re
 function getMemberFolderPath_(root,id){var r=findMemberFolder_(root,id,root.getName());return r?r.path:root.getName();}
 function getValidatedMemberFile_(root,id){var stack=[root];while(stack.length){var f=stack.pop(),files=f.getFiles();while(files.hasNext()){var x=files.next();if(x.getId()===String(id))return x;}var dirs=f.getFolders();while(dirs.hasNext())stack.push(dirs.next());}return null;}
 function buildMemberTree_(folder,path){var out={id:folder.getId(),name:folder.getName(),path:path,folders:[],files:[]},dirs=folder.getFolders();while(dirs.hasNext()){var d=dirs.next();out.folders.push(buildMemberTree_(d,path+'/'+d.getName()));}var files=folder.getFiles();while(files.hasNext()){var f=files.next();out.files.push({id:f.getId(),name:f.getName(),mimeType:f.getMimeType(),url:'https://drive.google.com/open?id='+f.getId()});}out.folders.sort(function(a,b){return a.name.localeCompare(b.name);});out.files.sort(function(a,b){return a.name.localeCompare(b.name);});return out;}
-function listMemberFiles_(id){var m=getDocumentMemberById_(id),root=getDocumentMemberRootFolder_(m);return {ok:true,memberId:m.id,memberName:getDocumentMemberDisplayName_(m),tree:buildMemberTree_(root,root.getName())};}
-function getAllMemberFolderOptions_(members){return members.map(function(m){try{var root=getDocumentMemberRootFolder_(m),items=[];function walk(f,p){var it=f.getFolders();while(it.hasNext()){var c=it.next(),cp=p+'/'+c.getName();items.push({id:c.getId(),path:cp});walk(c,cp);}}walk(root,root.getName());return {memberId:m.id,memberName:getDocumentMemberDisplayName_(m),folders:items};}catch(e){return {memberId:m.id,memberName:getDocumentMemberDisplayName_(m),folders:[]};}});}
+function listMemberFiles_(id){
+  var m=getDocumentMemberById_(id),context=getDocumentMemberFolderContext_(m);
+  return {ok:true,memberId:m.id,memberName:getDocumentMemberDisplayName_(m),tree:buildMemberTree_(context.scope,context.scopePath)};
+}
+function getAllMemberFolderOptions_(members){
+  return members.map(function(m){
+    try {
+      var context=getDocumentMemberFolderContext_(m),items=[];
+      function walk(folder,path){
+        var it=folder.getFolders();
+        while(it.hasNext()){
+          var child=it.next(),childPath=path+'/'+child.getName();
+          items.push({id:child.getId(),path:childPath});
+          walk(child,childPath);
+        }
+      }
+      walk(context.scope,context.scopePath);
+      return {memberId:m.id,memberName:getDocumentMemberDisplayName_(m),folders:items};
+    } catch(e) {
+      return {memberId:m.id,memberName:getDocumentMemberDisplayName_(m),folders:[]};
+    }
+  });
+}
 function validMemberFolderName_(v){var n=String(v||'').trim();if(!n||n.length>100||/[\\\\/:*?"<>|]/.test(n)||n==='.'||n==='..')throw Error('Název složky není platný.');return n;}
 function createMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),p=getValidatedMemberFolder_(r,b.parentFolderId||r.getId());if(!p)throw Error('Nadřazená složka nepatří členu.');var n=validMemberFolderName_(b.name);if(p.getFoldersByName(n).hasNext())throw Error('Podsložka se stejným názvem už existuje.');var f=p.createFolder(n);return ContentService.createTextOutput(JSON.stringify({ok:true,folderId:f.getId()})).setMimeType(ContentService.MimeType.JSON);}
 function renameMemberFolder_(b){var m=getDocumentMemberById_(b.memberId),r=getDocumentMemberRootFolder_(m),id=String(b.folderId||'');if(!id||id===r.getId())throw Error('Hlavní složku člena nelze přejmenovat.');var f=getValidatedMemberFolder_(r,id);if(!f)throw Error('Složka nepatří členu.');var n=validMemberFolderName_(b.name),p=f.getParents();if(p.hasNext()&&p.next().getFoldersByName(n).hasNext())throw Error('Ve stejné úrovni už složka existuje.');f.setName(n);return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}
@@ -759,7 +838,10 @@ function getDocumentMembers_() {
   var members = JSON.parse(response.getContentText());
   if (!Array.isArray(members)) throw new Error('Kartotéka členů má neočekávanou strukturu.');
   return members.filter(function (m) { return m && m.id; }).map(function (m) {
-    return { id: String(m.id), name: String(m.name || ''), aliasName: String(m.aliasName || ''), active: m.active !== false };
+    return {
+      id: String(m.id), name: String(m.name || ''), aliasName: String(m.aliasName || ''),
+      active: m.active !== false, showInMainList: m.showInMainList !== false
+    };
   });
 }
 
