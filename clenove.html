@@ -1783,8 +1783,9 @@ body.members-analysis-open{overflow:hidden}
   const acquisitionOrGroupOwner=member=>member.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===member.id);
   visibleMembers.slice().sort((a,b)=>{
    const aOwn=ownEansFor(a),bOwn=ownEansFor(b);
-   const aPriority=a.active===false?2:(aOwn.length?0:(acquisitionOrGroupOwner(a)?1:0));
-   const bPriority=b.active===false?2:(bOwn.length?0:(acquisitionOrGroupOwner(b)?1:0));
+   const aRole=acquisitionOrGroupOwner(a),bRole=acquisitionOrGroupOwner(b);
+   const aPriority=aRole?(aOwn.length?0:1):(a.active===false?2:0);
+   const bPriority=bRole?(bOwn.length?0:1):(b.active===false?2:0);
    if(aPriority!==bPriority)return aPriority-bPriority;
    const aSource=aOwn.some(e=>e.direction==="výroba"),bSource=bOwn.some(e=>e.direction==="výroba");
    if(sourceFirstSort&&aSource!==bSource)return aSource?-1:1;
