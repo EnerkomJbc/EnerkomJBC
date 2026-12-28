@@ -46,16 +46,29 @@ body{margin:0;background:#f6f8f6;color:#26352a}
 </header>
 
 <section class="audit-card">
- <h2>Aktuální audit – 28. 12. 2026</h2>
- <p><strong>Kontrolovaný stav:</strong> větev <code>main</code>, commit <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/1986b2913711730657e47703fb7114a7dc183340">1986b291</a>.</p>
+ <h2>Aktuální audit – 28. 12. 2026 · opakovaný průchod</h2>
+ <p><strong>Kontrolovaný stav:</strong> větev <code>main</code>, commit <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/c29880d64234d29fd0f752eeb37dcbbbb5f30218">c29880d</a>. </p>
  <p>Tento audit je snímek repozitáře v uvedeném okamžiku. Pozdější změny, buildy ani nasazení jeho závěry zpětně nemění. Pro rozhodování o nových pracích platí vždy pouze nejnovější dokončený audit.</p>
  <div class="audit-meta"><span class="pill">Nový kontrolní průchod</span><span class="pill neutral">Bez změn aplikačního kódu</span><span class="pill warn">Nálezy čekají na rozhodnutí správce</span></div>
- <p><strong>Rozsah:</strong> porovnání 15 commitů od předchozího auditu; kontrola souvisejících změn v Alokaci, hodinovém grafu a ENERKOM-Dokumenty; přímá kontrola datového jádra SDS, odkazu na návod EDC, stránky <code>sestava.html</code> a workflow <code>.github/workflows/main.yml</code>. Nejde o úplný bezpečnostní audit ani o provozní test všech funkcí.</p>
+ <p><strong>Rozsah:</strong> porovnání 12 commitů od předchozího auditu; změny se týkaly souborů <code>ENERKOM-Dokumenty.gs</code>, <code>dokumenty.html</code>, <code>shared-layout.js</code> a tohoto auditu. Znovu byly prověřeny předchozí nálezy, datové jádro SDS, odkazy, workflow EDC, sdílení hodinových CSV a aktuální tok nahrávání a analýzy dokumentů. Nejde o úplný bezpečnostní audit ani o provozní test všech funkcí.</p>
+ <p><strong>Datové kontroly:</strong> 37 členů (31 hlavních, 6 skrytých), 46 EAN, 38 energetických míst a 136 vazeb; bez nalezených neplatných odkazů v kontrolovaných vazbách. Cenová evidence: 11 období, 1&nbsp;035 dvojic EANd → EANo; bez duplicitních dvojic a bez odkazů na neexistující EAN. Manifest: 63 evidovaných cest, všechny existují v repozitáři; 33 cest je odděleně vedeno jako odstraněné.</p>
 </section>
 
 <section class="audit-card">
  <h2>Aktuální závěry – co stojí za řešení</h2>
  <p><strong>Priorita:</strong> P1 = kritické / bezodkladné, P2 = střední dopad, P3 = dlouhodobý nebo architektonický úkol. V tomto průchodu nebyl potvrzen nález P1.</p>
+ <div class="audit-item">
+  <strong>P2 · ENERKOM-Dokumenty – dlouhé analýzy a měření doby zpracování</strong>
+  <p>Původní pevný limit 10 sekund, který označoval dosud běžící analýzu jako chybu, byl v aktuálním zdrojovém kódu odstraněn. Worker nyní kontroluje Gemini přibližně po 10 sekundách; po 60 sekundách pouze změní stavovou zprávu na upozornění, že analýza trvá déle než minutu. Úloha se tím automaticky neukončuje.</p>
+  <p>Velikost souboru se ukládá v <code>fileSizeBytes</code> a doba od odeslání do Gemini do zjištění dokončení v <code>analysisDurationMs</code>; obě hodnoty se zobrazují v seznamu Upload. Změny jsou v commitech <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/b3ba6e3185f085e9b5bacec4bdc90c56e1c14843">b3ba6e3</a> a <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/c29880d64234d29fd0f752eeb37dcbbbb5f30218">c29880d</a>.</p>
+  <p><strong>Zbývající rizika:</strong> obecná chyba při dotazu na Gemini se stále zachytí jako fatální chyba a worker při ní maže Gemini interakci; dočasný síťový/API výpadek tak může ukončit i jinak běžící úlohu. Při opakovaném spuštění se navíc stará hodnota <code>analysisDurationMs</code> výslovně nemaže, takže se může krátce zobrazovat čas předchozího pokusu.</p>
+  <p><strong>Doporučený krok:</strong> provozně ověřit dokončení původního 2,8MB PDF a dalších několika souborů, sbírat velikost a dobu zpracování. Následně řešit pouze bezpečné opakování dočasných chyb a reset metriky při novém pokusu. Změna je potvrzena ve zdrojovém kódu, nikoli zatím v samostatném nasazení Apps Scriptu.</p>
+ </div>
+ <div class="audit-item">
+  <strong>P2 · Založení členské složky se nabízí i při obecné chybě načtení</strong>
+  <p>V <code>dokumenty.html</code> vede jakákoli chyba načtení stromu členských složek k nabídce „Založit chybějící složku“. Samotné založení používá požadavek <code>fetch</code> v režimu <code>no-cors</code>, takže frontend neověří odpověď Apps Scriptu; po krátkém čekání pouze zkouší složku znovu načíst. Síťová nebo přístupová chyba se tak může tvářit jako chybějící složka.</p>
+  <p><strong>Doporučený krok:</strong> nabídku zakládání zobrazovat pouze při jednoznačně potvrzeném chybějícím cíli a ověřit výsledek akce před automatickým zatříděním. Zatím neopravováno.</p>
+ </div>
  <div class="audit-item">
   <strong>P2 · Chyba odolnosti cache SDS – zápis do localStorage</strong>
   <p>V <code>assets/js/enerkom-data-core.js</code> funkce <code>eans()</code> a <code>sharing()</code> zapisují přes <code>localStorage.setItem()</code> mimo ochranný blok. Pokud je úložiště zakázané nebo plné, může funkce skončit chybou, přestože síťová data byla načtena.</p>
@@ -88,7 +101,7 @@ body{margin:0;background:#f6f8f6;color:#26352a}
  <div class="audit-item">
   <strong>Provozní stav ENERKOM-Dokumenty – nelze potvrdit z GitHubu</strong>
   <p>Zdrojový backend a frontend jsou v repozitáři, ale GitHub sám nepotvrzuje, jaká verze backendu je právě nasazena v samostatném Google Apps Script projektu. Tento audit proto neoznačuje aktuální backend za nasazený ani za nenasazený.</p>
-  <p><strong>Zbývá:</strong> při nejbližší provozní kontrole porovnat nasazenou verzi Apps Scriptu s aktuálním zdrojem a ověřit skutečné chování na Drive.</p>
+  <p><strong>Zbývá:</strong> aktuální zdroj obsahuje průběžné pollování bez pevného 10sekundového ukončení, evidenci velikosti a dobu analýzy. Je nutné porovnat nasazenou verzi Apps Scriptu s commitem <code>c29880d</code> a ověřit skutečné dokončení analýzy i přesun dokumentu na Drive.</p>
  </div>
  <div class="audit-note"><strong>Mimo seznam závad:</strong> <code>sestava.html</code> v repozitáři zůstává, ale v provedeném hledání nebyl nalezen odkaz na ni. Není důvod ji v rámci tohoto auditu mazat. Historické workery se rovněž nemažou bez samostatného ověření a souhlasu.</div>
 </section>
