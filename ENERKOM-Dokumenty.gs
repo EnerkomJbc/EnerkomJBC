@@ -122,18 +122,49 @@ function uploadDocumentOnly_(body) {
 function startDocumentAnalysis_(body) {
   var jobId = String(body.jobId || '');
   if (!/^[0-9a-f-]{20,50}$/i.test(jobId)) throw new Error('Neplatné ID dokumentu.');
-  var folder = getDocumentUploadFolder_();
-  var files = folder.getFilesByName('AI-' + jobId + '.json');
-  if (!files.hasNext()) throw new Error('Dokument nebyl nalezen ve složce Upload.');
-  var statusFile = files.next();
-  var job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
-  if (job.status !== 'uploaded') throw new Error('Analýzu lze spustit pouze u nově nahraného dokumentu.');
-  job.status = 'queued';
-  job.stage = 'Čeká na spuštění analýzy ADMIN';
-  job.stageUpdatedAt = new Date().toISOString();
-  statusFile.setContent(JSON.stringify(job, null, 2));
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) throw new Error('Probíhá jiná operace. Zkus to za chvíli.');
+  var oldInteractionId = '';
+  try {
+    var folder = getDocumentUploadFolder_();
+    var files = folder.getFilesByName('AI-' + jobId + '.json');
+    if (!files.hasNext()) throw new Error('Dokument nebyl nalezen ve složce Upload.');
+    var statusFile = files.next();
+    var job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
+    if (job.status === 'classified') throw new Error('Dokument už je zařazený v Kartotéce.');
+    if (job.status === 'processing' && job.geminiInteractionId) oldInteractionId = String(job.geminiInteractionId);
+    job.status = 'queued';
+    job.analysisAttempts = Number(job.analysisAttempts || 0) + 1;
+    job.analysisAttemptedAt = new Date().toISOString();
+    job.stage = 'Čeká na spuštění analýzy';
+    job.stageUpdatedAt = new Date().toISOString();
+    delete job.geminiInteractionId;
+    delete job.geminiSubmittedAt;
+    delete job.retryAfter;
+    delete job.error;
+    delete job.failedAt;
+    delete job.documentType;
+    delete job.summary;
+    delete job.documentDate;
+    delete job.amount;
+    delete job.currency;
+    delete job.counterparty;
+    delete job.memberId;
+    delete job.memberName;
+    delete job.confidence;
+    delete job.matchingReason;
+    delete job.nextStep;
+    delete job.questions;
+    statusFile.setContent(JSON.stringify(job, null, 2));
+  } finally {
+    lock.releaseLock();
+  }
+  if (oldInteractionId) {
+    try { deleteGeminiInteraction_(oldInteractionId); }
+    catch (cleanupError) { Logger.log('DOKUMENTY OLD INTERACTION CLEANUP | ' + jobId + ' | ' + String(cleanupError)); }
+  }
   scheduleDocumentWorker_(1000);
-  return ContentService.createTextOutput(JSON.stringify({ok:true, jobId:jobId, status:'queued'}))
+  return ContentService.createTextOutput(JSON.stringify({ok:true,jobId:jobId,status:'queued'}))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -171,6 +202,8 @@ function listPendingDocuments_() {
       memberId: job && job.memberId || null,
       memberName: job && job.memberName || null,
       confidence: job && job.confidence || 0,
+      analysisAttempts: job && Number(job.analysisAttempts || 0) || 0,
+      analysisAttemptedAt: job && job.analysisAttemptedAt || null,
       matchingReason: job && job.matchingReason || null,
       nextStep: job && job.nextStep || null,
       questions: job && job.questions || [],
@@ -267,24 +300,59 @@ function findDocumentByHash_(folder, sha256) {
 }
 
 function approveDocumentClassification_(body) {
-  var jobId=String(body.jobId||''), memberId=String(body.memberId||''), targetId=String(body.targetFolderId||'');
-  if(!/^[0-9a-f-]{20,50}$/i.test(jobId))throw new Error('Neplatné ID dokumentu.');
-  if(!memberId)throw new Error('Vyber člena pro zatřídění.');
-  var member=getDocumentMemberById_(memberId), root=getDocumentMemberRootFolder_(member);
-  var destination=targetId?getValidatedMemberFolder_(root,targetId):root;
-  if(!destination)throw new Error('Cílová složka nepatří do Kartotéky vybraného člena.');
-  var upload=getDocumentUploadFolder_(), statuses=upload.getFilesByName('AI-'+jobId+'.json');
-  if(!statuses.hasNext())throw new Error('Dokument nebyl nalezen ve složce Upload.');
-  var statusFile=statuses.next(), job=JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
-  if(job.status!=='ready')throw new Error('Zatřídit lze pouze dokument s dokončenou analýzou.');
-  var original=null, files=upload.getFiles();
-  while(files.hasNext()){var f=files.next();if(f.getId()===String(job.driveFileId||'')){original=f;break;}}
-  if(!original)throw new Error('Originál už není ve složce Upload.');
+  var jobId = String(body.jobId || '');
+  var driveFileId = String(body.driveFileId || '');
+  var memberId = String(body.memberId || '');
+  var targetId = String(body.targetFolderId || '');
+  if (!memberId) throw new Error('Vyber člena pro zatřídění.');
+  if (!jobId && !driveFileId) throw new Error('Chybí identifikace dokumentu.');
+  var member = getDocumentMemberById_(memberId);
+  var root = getDocumentMemberRootFolder_(member);
+  var destination = targetId ? getValidatedMemberFolder_(root, targetId) : root;
+  if (!destination) throw new Error('Cílová složka nepatří do Kartotéky vybraného člena.');
+  var upload = getDocumentUploadFolder_();
+  var statusFile = null;
+  var job = null;
+  if (jobId) {
+    var statuses = upload.getFilesByName('AI-' + jobId + '.json');
+    if (statuses.hasNext()) {
+      statusFile = statuses.next();
+      job = JSON.parse(statusFile.getBlob().getDataAsString('UTF-8'));
+      if (job.status === 'classified') throw new Error('Dokument už je zařazený.');
+      if (job.driveFileId) driveFileId = String(job.driveFileId);
+    }
+  }
+  if (!driveFileId) throw new Error('Dokument nebyl nalezen.');
+  var original = null;
+  var files = upload.getFiles();
+  while (files.hasNext()) {
+    var file = files.next();
+    if (file.getId() === driveFileId) { original = file; break; }
+  }
+  if (!original) throw new Error('Originál už není ve složce Upload.');
+  var oldInteractionId = job && job.geminiInteractionId ? String(job.geminiInteractionId) : '';
   original.moveTo(destination);
-  job.status='classified';job.memberId=member.id;job.memberName=getDocumentMemberDisplayName_(member);
-  job.targetFolderId=destination.getId();job.targetFolder=getMemberFolderPath_(root,destination.getId());
-  job.classificationConfirmedAt=new Date().toISOString();statusFile.setContent(JSON.stringify(job,null,2));
-  return ContentService.createTextOutput(JSON.stringify({ok:true,jobId:jobId,status:'classified',memberName:getDocumentMemberDisplayName_(member),targetFolder:job.targetFolder})).setMimeType(ContentService.MimeType.JSON);
+  if (statusFile && job) {
+    job.status = 'classified';
+    job.memberId = member.id;
+    job.memberName = getDocumentMemberDisplayName_(member);
+    job.targetFolderId = destination.getId();
+    job.targetFolder = getMemberFolderPath_(root, destination.getId());
+    job.classificationConfirmedAt = new Date().toISOString();
+    job.classificationMode = 'manual-or-approved';
+    delete job.geminiInteractionId;
+    delete job.geminiSubmittedAt;
+    statusFile.setContent(JSON.stringify(job, null, 2));
+  }
+  if (oldInteractionId) {
+    try { deleteGeminiInteraction_(oldInteractionId); }
+    catch (cleanupError) { Logger.log('DOKUMENTY CLASSIFICATION CLEANUP | ' + driveFileId + ' | ' + String(cleanupError)); }
+  }
+  return ContentService.createTextOutput(JSON.stringify({
+    ok:true,jobId:jobId||null,status:'classified',driveFileId:driveFileId,
+    memberName:getDocumentMemberDisplayName_(member),
+    targetFolder:getMemberFolderPath_(root,destination.getId())
+  })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function processDocumentQueue_() {
@@ -409,6 +477,8 @@ function processDocumentQueue_() {
             analysis.targetFolderId = suggested ? suggested.getId() : null;
             analysis.targetFolderPath = suggested ? getMemberFolderPath_(getDocumentMemberRootFolder_(matched),suggested.getId()) : null;
             analysis.status = 'ready';
+            analysis.analysisAttempts = Number(job.analysisAttempts || 1);
+            analysis.analysisAttemptedAt = job.analysisAttemptedAt || null;
             analysis.jobId = job.jobId;
             analysis.fileName = job.fileName;
             analysis.driveFileId = job.driveFileId;
@@ -478,7 +548,9 @@ function processDocumentQueue_() {
           var errorResult = {
             jobId: job.jobId, status: 'error', fileName: job.fileName,
             driveFileId: job.driveFileId, error: errorMessage,
-            createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings
+            createdAt: job.createdAt, failedAt: new Date().toISOString(), timings: timings,
+            analysisAttempts: Number(job.analysisAttempts || 1),
+            analysisAttemptedAt: job.analysisAttemptedAt || null
           };
           statusFile.setContent(JSON.stringify(errorResult, null, 2));
           Logger.log('DOKUMENTY ERROR | ' + job.jobId + ' | ' + String(err && err.stack || err));
