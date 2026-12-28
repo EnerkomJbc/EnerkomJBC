@@ -93,3 +93,21 @@ V repozitáři je nyní dohledán uživatelem dodaný export `GPT-data/Code-opra
 Export zatím neobsahuje centrální denní, měsíční a roční EDC agregace ani agregace sdílení podle EANd → EANo. To je další samostatná fáze po existujícím hodinovém převodu. Přesná shoda exportu s aktuálně nasazeným Apps Scriptem není z textového souboru nezávisle ověřitelná; před náhradou produkčního kódu se musí porovnat s aktuálním Code.gs.
 
 Kontrola archivu 24. 12. 2026 navíc zjistila, že hodinová výroba existuje pro leden–prosinec 2026, ale hodinové sdílení pouze pro únor–prosinec 2026. Leden sdílení se při backfillu nesmí považovat za nulový měsíc; musí být veden jako chybějící zdroj, dokud nebude dohledán nebo doplněn.
+
+
+## 12. Univerzální pravidla seznamů, stromů a vztahů
+
+Tato pravidla platí pro seznam Členové i pro další evidenční a navigační seznamy ENERKOMu. Jde o závazný princip návrhu; konkrétní implementace se mu musí přizpůsobit podle skutečného datového modelu.
+
+1. **Data jsou jediným zdrojem struktury.** Organizace, skupiny, členové, energetická místa, EANy, propoje a další položky se zobrazují podle skutečných záznamů a jejich vazeb v datech. Názvy, osoby, identifikátory, počty ani pořadí konkrétních položek se nesmějí natvrdo zapisovat do zobrazovací logiky.
+2. **Bez předpokladu pevného počtu a hloubky.** Řešení nesmí předpokládat, že existuje právě jedna skupina, určitý počet členů nebo jen jedna úroveň vztahů, pokud to výslovně nevyplývá z ověřeného datového modelu. Přidání další organizace, skupiny, člena, energetického místa nebo propoje nesmí vyžadovat ruční dopisování další podmínky pro konkrétní záznam.
+3. **Vazby určují hierarchii.** Nadřazenost, členství, vlastnictví a propojení se odvozují z explicitních identifikátorů a relací v datech. Nesmějí se odhadovat podle názvu, pozice v seznamu, pořadového čísla ani podobnosti textu.
+4. **Identita není popisek.** Pro výběr, aktualizaci a navigaci se používají stabilní identifikátory z datového modelu. Zobrazovaný název je pouze popisek a může se změnit, aniž by se tím změnila identita záznamu.
+5. **Rozhraní se generuje z obecných pravidel.** Stejná pravidla vykreslení a chování se uplatní na všechny záznamy odpovídající danému typu a vztahu. Výjimka je přípustná pouze tehdy, když ji odůvodňuje skutečný a zdokumentovaný rozdíl v datech nebo oprávněních, nikoli konkrétní jméno či současný stav seznamu.
+6. **Nezaměňovat nepřítomnost a nulovou hodnotu.** Chybějící, neznámý, neaktivní a nulový údaj jsou odlišné stavy. Zobrazovací logika ani výpočty je nesmějí svévolně slévat.
+7. **Zachovat existující funkce.** Úprava stromu, seznamu nebo karty nesmí bez výslovného zadání odstranit či skrýt dosavadní záložky, akce, údaje, oprávnění ani chování jiných typů záznamů. Pokud navržená změna může mít takový dopad, musí být dopad předem popsán a vyžádat si rozhodnutí uživatele.
+8. **Nejasnost se neřeší domněnkou.** Pokud není zřejmá datová struktura, význam vztahu, rozsah změny nebo očekávané chování, práce se pozastaví a položí se konkrétní otázka. Totéž platí, pokud zadání připouští více výkladů nebo vypadá, že požaduje odstranění již nasazené funkčnosti.
+9. **Před změnou ověřit skutečnost.** Nejprve se prohlédne aktuální datový model, zdrojový kód a existující chování. Teprve poté se navrhne a provede nejmenší změna odpovídající zadání. Nesmí se vytvářet paralelní či zjednodušený model jen proto, že je momentálně snazší jej implementovat.
+10. **Ověřit rozšiřitelnost a regresi.** Před nasazením se kontroluje, že změna funguje nad kolekcí záznamů, ne pouze nad dnešními konkrétními položkami, a že zachovává dosavadní funkce nesouvisejících typů záznamů. Diff musí obsahovat pouze schválený rozsah změny.
+
+**Pracovní pravidlo pro asistenta:** plnit výslovné zadání bez improvizací. Při nejasnosti, dvojznačnosti nebo podezření, že změna odstraní či naruší již nasazenou funkčnost, nejprve upozornit uživatele a vyžádat si upřesnění. Univerzální řešení musí vycházet z ověřených dat a vztahů, nikoli z natvrdo zapsaných současných položek.
