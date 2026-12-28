@@ -121,6 +121,14 @@ async function refreshPending(){
    const row=document.createElement('div');row.className='pending-row';
    const label=document.createElement('strong');label.className='pending-title';label.textContent=doc.fileName+' · '+doc.status;
    row.append(label);
+   const meta=document.createElement('div');meta.className='pending-meta';
+   const sizeBytes=Number(doc.fileSizeBytes||0);
+   const metrics=[];
+   if(sizeBytes>0)metrics.push('Velikost: '+(sizeBytes>=1048576?(sizeBytes/1048576).toFixed(2)+' MB':(sizeBytes/1024).toFixed(0)+' kB'));
+   const durationMs=Number(doc.analysisDurationMs||0);
+   if(durationMs>0){const seconds=Math.round(durationMs/1000);metrics.push('Analýza: '+(seconds>=60?Math.floor(seconds/60)+' min '+(seconds%60)+' s':seconds+' s'));}
+   else if(doc.status==='processing'||doc.status==='queued')metrics.push('Analýza: probíhá / čeká');
+   if(metrics.length){meta.textContent=metrics.join(' · ');row.append(meta);}
    const actions=document.createElement('div');actions.className='pending-actions';
    const preview=document.createElement('button');preview.type='button';preview.className='preview-action';preview.textContent='Náhled';
    preview.addEventListener('click',()=>openDocumentPreview(doc));actions.append(preview);
