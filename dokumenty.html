@@ -239,10 +239,10 @@ input.addEventListener('change',()=>{if(input.files&&input.files[0])processFile(
 drop.addEventListener('drop',e=>{const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(file)processFile(file);});
 function toBase64(file){return file.arrayBuffer().then(buffer=>{const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary);});}
 async function sha256File(file){const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());return Array.from(new Uint8Array(digest)).map(value=>value.toString(16).padStart(2,'0')).join('');}
-function jsonp(jobId){return new Promise((resolve,reject)=>{
+function jsonp(jobId,timeoutMs){return new Promise((resolve,reject)=>{
  const callback='enerkomDoc_'+jobId.replace(/-/g,'');
  const script=document.createElement('script');
- const timer=setTimeout(()=>{cleanup();reject(new Error('Vypršel čas čekání na výsledek.'));},20000);
+ const timer=setTimeout(()=>{cleanup();reject(new Error('Vypršel čas čekání na výsledek.'));},Math.max(1,Number(timeoutMs)||20000));
  function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
  window[callback]=data=>{cleanup();resolve(data);};
  script.onerror=()=>{cleanup();reject(new Error('Výsledek z Apps Scriptu se nepodařilo načíst.'));};
@@ -254,8 +254,10 @@ async function waitForResult(jobId){
  let checks=0;
  while(Date.now()-started<10000){
   await new Promise(resolve=>setTimeout(resolve,1000));
+  const remainingMs=10000-(Date.now()-started);
+  if(remainingMs<=0)break;
   checks++;
-  const data=await jsonp(jobId);
+  const data=await jsonp(jobId,remainingMs);
   if(data.status==='ready')return data;
   if(data.status==='error')throw new Error(data.error||'Analýza selhala.');
   const seconds=Math.floor((Date.now()-started)/1000);
