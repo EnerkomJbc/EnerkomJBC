@@ -126,8 +126,9 @@ async function refreshPending(){
    preview.addEventListener('click',()=>openDocumentPreview(doc));actions.append(preview);
    if(doc.jobId){
     const analyze=document.createElement('button');analyze.type='button';
-    analyze.className=Number(doc.analysisAttempts||0)>0?'analysis-repeat':'analysis-first';
-    analyze.textContent=Number(doc.analysisAttempts||0)>0?'Spustit analýzu znovu':'Spustit analýzu';
+    const analysisAlreadyRun=Number(doc.analysisAttempts||0)>0||doc.status!=='uploaded';
+    analyze.className=analysisAlreadyRun?'analysis-repeat':'analysis-first';
+    analyze.textContent=analysisAlreadyRun?'Spustit analýzu znovu':'Spustit analýzu';
     analyze.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,analyze));actions.append(analyze);
     if(doc.status==='ready'){
      const show=document.createElement('button');show.type='button';show.textContent='Zobrazit návrh';
