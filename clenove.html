@@ -21,7 +21,7 @@
 .members-tree-toggle,.members-tree-select{border:0;background:transparent;color:#334155;font:inherit;cursor:pointer}
 .members-tree-toggle{width:36px;height:36px;min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:5px;color:#64748b;flex:0 0 36px;font-size:25px;line-height:1;font-weight:700}.members-tree-toggle-empty{font-size:14px;font-weight:400}
 .members-tree-toggle:hover,.members-tree-select:hover{background:#edf5ee}
-.members-tree-toggle:disabled{opacity:.2;cursor:default}.members-tree-toggle-empty-member{opacity:.65!important}
+.members-tree-toggle:disabled{opacity:.2;cursor:default}.members-tree-toggle:disabled.members-tree-toggle-empty-member{opacity:.65}
 .members-tree-select{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:34px;text-align:left;padding:6px 8px;border-radius:6px;font-size:16px;overflow-wrap:anywhere}
 .members-tree-select[aria-current="true"]{background:#e8f1e8;color:#244b29;font-weight:600}
 .members-tree-children{padding-left:25px;border-left:1px solid #e4ebe4;margin-left:12px}
@@ -1649,12 +1649,12 @@ body.members-analysis-open{overflow:hidden}
   });
   return svg;
  }
- function memberRoleIcon(color,active){
+ function memberRoleIcon(color,active,filled){
   const ns="http://www.w3.org/2000/svg";
   const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 40 30");svg.setAttribute("class","members-tree-role-icon");svg.setAttribute("aria-hidden","true");
   const stroke=active===false?"#9ca3af":color;
-  const head=document.createElementNS(ns,"circle");head.setAttribute("cx","20");head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill","none");head.setAttribute("stroke",stroke);head.setAttribute("stroke-width","2");
-  const body=document.createElementNS(ns,"path");body.setAttribute("d","M7 28c.5-8 4.5-12 13-12s12.5 4 13 12Z");body.setAttribute("fill","none");body.setAttribute("stroke",stroke);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
+  const head=document.createElementNS(ns,"circle");head.setAttribute("cx","20");head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill",filled?stroke:"none");head.setAttribute("stroke",stroke);head.setAttribute("stroke-width","2");
+  const body=document.createElementNS(ns,"path");body.setAttribute("d","M7 28c.5-8 4.5-12 13-12s12.5 4 13 12Z");body.setAttribute("fill",filled?stroke:"none");body.setAttribute("stroke",stroke);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
   svg.append(head,body);return svg;
  }
  function memberAcquisitionIcon(isGroupOwner){
@@ -1780,7 +1780,7 @@ body.members-analysis-open{overflow:hidden}
   orgLogo.alt="Logo ENERKOM";
   const orgToggle=make("span","members-org-tree-toggle","›");
   orgToggle.setAttribute("aria-hidden","true");
-  const orgOwnerIcon=memberRoleIcon("#1672c5",true);
+  const orgOwnerIcon=memberRoleIcon("#1672c5",true,true);
   orgOwnerIcon.setAttribute("class","members-org-owner-icon");
   const orgWordmark=make("div","members-org-wordmark","ENERKOM Jablonecko");
   const groupBand=make("div","members-edc-group");
