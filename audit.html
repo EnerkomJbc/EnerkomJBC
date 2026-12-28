@@ -100,6 +100,15 @@ body{margin:0;background:#f6f8f6;color:#26352a}
   <p><code>.github/workflows/main.yml</code> má pouze ruční spuštění <code>workflow_dispatch</code> a kontroluje dostupnost portálu a možnost přihlášení. Nejde o plánovaný import dat do ENERKOMu.</p>
   <p><strong>Doporučený krok:</strong> případný import řešit jako samostatný průzkumný úkol včetně podmínek EDC, zabezpečení údajů a provozní spolehlivosti. Zatím bez implementace.</p>
  </div>
+ <div class="audit-item">
+  <strong>P3 · Sjednocení navigační historie Zpět/Vpřed napříč ENERKOMem</strong>
+  <p>Aktuální kontrola zdrojového kódu ukázala, že Kartotéka členů má vlastní obnovu navigačního stavu pomocí <code>history.pushState</code>, <code>replaceState</code> a <code>popstate</code>. Ostatní moduly používají převážně běžné přechody mezi stránkami, ale nemají jednotně vyřešenou obnovu vnitřního pracovního kontextu. Společná hlavička navíc některé akce směruje přes Index pomocí parametru <code>?open=...</code>.</p>
+  <p><strong>Cíl:</strong> dosáhnout předvídatelného chování tlačítek Zpět a Vpřed v celém ENERKOMu. Návrat má obnovit předchozí stránku a tam, kde to odpovídá pracovnímu kontextu, také vybraný záznam, období, otevřenou kartu nebo detail. Vpřed má obnovit stav, ze kterého se uživatel vrátil.</p>
+  <p><strong>Pravidla historie:</strong> přechod na jinou stránku je standardní navigační krok; přechod na jiného člena nebo související záznam má zachovat návrat k původnímu záznamu a jeho kartě; změny záložek a filtrů zapisovat pouze tehdy, když uživatel oprávněně očekává návrat; pomocná okna, rozbalení seznamů a pouhé změny zobrazení bez změny kontextu do historie nepřidávat.</p>
+  <p><strong>Rozsah budoucího auditu:</strong> projít všechny aktivní stránky a moduly, zejména Index, Alokaci, Kartotéku, Topologii, Dokumenty, Fakturaci, Akvizici, Cenové skupiny a Ekonomiku-reporty. Zmapovat interní odkazy, přechody mezi stránkami, otevírání detailů, záložky, filtry a současné zacházení s URL a historií prohlížeče. U každého modulu určit, jaký stav je nutné obnovit a které akce naopak nemají vytvářet samostatný krok historie.</p>
+  <p><strong>Doporučený postup:</strong> nejprve dokončit mapu navigace a připravit jednotný návrh chování a technického řešení. Teprve po schválení správce postupně napojovat moduly a ověřit scénáře Zpět/Vpřed včetně přechodů mezi stránkami. Nezavádět samostatné nesourodé opravy v jednotlivých modulech.</p>
+  <p><strong>Hranice úkolu:</strong> jde o dlouhodobý architektonický úkol s nižší prioritou P3. Tento zápis nic nemění na aktuálním chování aplikace; žádný kód navigace, URL ani pracovních stavů se v rámci tohoto bodu neupravuje.</p>
+ </div>
 </section>
 
 <section class="audit-card">
