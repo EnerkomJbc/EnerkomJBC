@@ -295,7 +295,7 @@ body.is-clenove #headerMembersLink{border:2px solid #244b2c}
 .ek-sm-title{display:flex;align-items:center;gap:7px;color:#294d2c;font-weight:750;font-size:16px}
 .ek-sm-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dceedd}
 .ek-sm-actions{display:flex;gap:4px}
-.ek-sm-actions button{width:25px;height:23px;border:1px solid #cbd9cb;border-radius:5px;background:#fff;color:#365b39;font-size:17px;line-height:1;cursor:pointer}
+.ek-sm-actions button{display:grid;place-items:center;width:27px;height:25px;padding:0;border:1px solid #cbd9cb;border-radius:5px;background:#fff;color:#365b39;font:inherit;line-height:1;cursor:pointer}.ek-sm-actions button svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ek-sm-body{padding:9px;display:grid;gap:8px}
 .ek-sm-item,.ek-sm-grid>div{min-width:0;padding:7px 8px;border:1px solid #e2ebe2;border-radius:6px;background:#fbfdfb}
 .ek-sm-item>span,.ek-sm-grid span{display:block;color:#64748b;font-size:16px}
