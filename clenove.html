@@ -21,7 +21,7 @@
 .members-tree-toggle,.members-tree-select{border:0;background:transparent;color:#334155;font:inherit;cursor:pointer}
 .members-tree-toggle{width:36px;height:36px;min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:5px;color:#64748b;flex:0 0 36px;font-size:25px;line-height:1;font-weight:700}.members-tree-toggle-empty{font-size:14px;font-weight:400}
 .members-tree-toggle:hover,.members-tree-select:hover{background:#edf5ee}
-.members-tree-toggle:disabled{opacity:.2;cursor:default}
+.members-tree-toggle:disabled{opacity:.2;cursor:default}.members-tree-toggle-empty-member{opacity:.65!important}
 .members-tree-select{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:34px;text-align:left;padding:6px 8px;border-radius:6px;font-size:16px;overflow-wrap:anywhere}
 .members-tree-select[aria-current="true"]{background:#e8f1e8;color:#244b29;font-weight:600}
 .members-tree-children{padding-left:25px;border-left:1px solid #e4ebe4;margin-left:12px}
@@ -50,7 +50,7 @@ body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bott
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 
 /* Strom kartotéky – vizuální hierarchie podle seznamu MARFY; data zůstávají beze změny */
-.members-tree-entry{min-width:0}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-member-icons{position:relative;display:block;width:34px;height:25px;flex:0 0 34px}.members-tree-member-icons>.members-tree-member-icon{position:absolute;left:0;top:1px}.members-tree-acquisition-icon{position:absolute;right:-1px;bottom:-1px;width:17px;height:19px;display:block;overflow:visible}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}
+.members-tree-entry{min-width:0}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-member-icons{position:relative;display:block;width:34px;height:25px;flex:0 0 34px}.members-tree-member-icons>.members-tree-member-icon{position:absolute;left:0;top:1px}.members-tree-member-icons-three{width:53px;flex-basis:53px}.members-tree-member-icons-three>.members-tree-role-icon{position:absolute;top:1px;width:27px;height:23px;display:block;overflow:visible}.members-tree-member-icons-three>.members-tree-role-icon:nth-child(1){left:0}.members-tree-member-icons-three>.members-tree-role-icon:nth-child(2){left:13px}.members-tree-member-icons-three>.members-tree-role-icon:nth-child(3){left:26px}.members-tree-acquisition-icon{position:absolute;right:-1px;bottom:-1px;width:17px;height:19px;display:block;overflow:visible}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}.members-tree-node-production .members-tree-label{font-weight:600}.members-tree-node-consumption .members-tree-label{font-weight:550}
 .members-record-tabs{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:8px 12px 0;margin:0;background:#f5f8f5;border-bottom:1px solid #b9cbb9;scrollbar-width:none}
 .members-record-tabs::-webkit-scrollbar{display:none}.members-record-tab{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;flex:0 0 auto;width:max-content;max-width:none;padding:9px 13px 10px;border:1px solid #cbd8cb;border-bottom:0;border-radius:9px 9px 0 0;background:#e9efe9;color:#526452;font:inherit;font-size:16px;font-weight:600;white-space:nowrap;overflow:visible;text-overflow:clip;cursor:pointer}.members-record-tab[aria-selected="true"]{z-index:1;margin-bottom:-1px;padding-bottom:11px;border-color:#a9bea9;background:#fff;color:#244b29}.members-record-tab .members-tree-socket{width:27px;height:23px;flex:0 0 27px;display:block;margin:0}.members-record-tab-label{display:inline-block;white-space:nowrap}.members-record-tab .members-ean-owner-icon{width:27px;height:23px;flex:0 0 27px}.members-tree-owner-name{color:#dc2626;font-weight:inherit;white-space:nowrap}
 .members-record-tab-consumption{border-color:#e8c39f;background:#fbf0e5;color:#9a5a20}.members-record-tab-consumption[aria-selected="true"]{border-color:#e2a66d;background:#fff;color:#9a5419;box-shadow:inset 0 3px 0 #ed963b}.members-record-tab-production{border-color:#b9d8c3;background:#eaf4ed;color:#286c43}.members-record-tab-production[aria-selected="true"]{border-color:#8fbea0;background:#fff;color:#24683e;box-shadow:inset 0 3px 0 #269b72}.members-record-card{min-width:0;padding:18px;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 9px 9px;background:#fff}.members-detail-content:empty{display:none}.members-alias-editor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:12px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8}.members-alias-editor label{font-size:16px;color:#526452;font-weight:650}.members-alias-editor input{flex:1 1 220px;min-width:140px;padding:8px 10px;border:1px solid #cbd8cb;border-radius:6px;font:inherit;font-size:16px}.members-alias-editor button{padding:8px 12px;border:1px solid #9db59f;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:16px;font-weight:650;cursor:pointer}.members-alias-note{flex-basis:100%;margin:0;color:#64748b;font-size:16px}.members-card-person{display:flex;align-items:center;gap:12px;margin:0 0 16px}.members-card-person svg{width:44px;height:36px;flex:0 0 44px}.members-inactive-label{margin-top:4px;color:#7b8490;font-size:16px;font-weight:650}
@@ -303,7 +303,7 @@ body.members-analysis-open{overflow:hidden}
 .members-org-band{position:relative;display:grid;grid-template-rows:34px 32px;margin:0;min-height:66px;box-sizing:border-box;border:1px solid #14532d;border-radius:7px;background:#14532d;color:#fff;overflow:hidden;cursor:pointer;transition:filter .15s ease,box-shadow .15s ease}
 .members-org-band:hover{filter:brightness(1.05);box-shadow:0 0 0 2px rgba(20,83,45,.18)}
 .members-org-band:focus-visible{outline:3px solid #7ab77e;outline-offset:2px}
-.members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}
+.members-org-logo{position:absolute;z-index:2;left:9px;top:50%;bottom:auto;transform:translateY(-50%);display:block;width:43px;height:43px;object-fit:contain}.members-org-tree-toggle{position:absolute;z-index:3;left:56px;top:5px;width:24px;height:24px;display:grid;place-items:center;color:#fff;font-size:25px;line-height:1;font-weight:700}.members-org-owner-icon{position:absolute;z-index:3;left:80px;top:5px;width:27px;height:23px;display:block;overflow:visible}
 .members-org-wordmark{grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px 0 58px;color:#fff;font-family:'Audiowide',sans-serif;font-size:16px;font-weight:400;line-height:1;letter-spacing:.15px;white-space:nowrap}
 .members-edc-group{grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:3px 8px 3px 58px;min-width:0;box-sizing:border-box;border-top:1px solid rgba(20,83,45,.22);background:#dcecdf;color:#214b2e}
 .members-edc-group-icon{width:17px;height:17px;flex:0 0 17px;display:block}
@@ -1649,6 +1649,14 @@ body.members-analysis-open{overflow:hidden}
   });
   return svg;
  }
+ function memberRoleIcon(color,active){
+  const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 40 30");svg.setAttribute("class","members-tree-role-icon");svg.setAttribute("aria-hidden","true");
+  const stroke=active===false?"#9ca3af":color;
+  const head=document.createElementNS(ns,"circle");head.setAttribute("cx","20");head.setAttribute("cy","7");head.setAttribute("r","5.5");head.setAttribute("fill","none");head.setAttribute("stroke",stroke);head.setAttribute("stroke-width","2");
+  const body=document.createElementNS(ns,"path");body.setAttribute("d","M7 28c.5-8 4.5-12 13-12s12.5 4 13 12Z");body.setAttribute("fill","none");body.setAttribute("stroke",stroke);body.setAttribute("stroke-width","2");body.setAttribute("stroke-linecap","round");body.setAttribute("stroke-linejoin","round");
+  svg.append(head,body);return svg;
+ }
  function memberAcquisitionIcon(isGroupOwner){
    const ns="http://www.w3.org/2000/svg";
    const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 20 24");svg.setAttribute("class","members-tree-acquisition-icon");svg.setAttribute("aria-hidden","true");
@@ -1699,14 +1707,21 @@ body.members-analysis-open{overflow:hidden}
  function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId){
   const wrap=make("div","members-tree-entry");
   const row=make("div","members-tree-node"+(variant?" members-tree-node-"+variant:""));
-  const toggle=make("button","members-tree-toggle"+(children.length?"":" members-tree-toggle-empty"),children.length?"›":"·");
+  const toggle=make("button","members-tree-toggle"+(children.length?"":" members-tree-toggle-empty"+(kind==="member"?" members-tree-toggle-empty-member":"")),"›");
   toggle.type="button";toggle.disabled=!children.length;toggle.setAttribute("aria-label",children.length?"Rozbalit nebo sbalit":"Bez podřízených záznamů");
   const button=make("button","members-tree-select","");button.type="button";button.dataset.kind=kind;button.dataset.id=item.id;
   if(kind==="member"){
    const icons=make("span","members-tree-member-icons");
-   const peopleIcon=memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false);
-   if(peopleIcon)icons.append(peopleIcon);
-   if(item.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===item.id))icons.append(memberAcquisitionIcon(item.edcGroupOwner===true));
+   const hasConsumption=Number(memberCounts?.consumption)>0,hasProduction=Number(memberCounts?.production)>0;
+   const hasAcquisition=item.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===item.id);
+   if(hasConsumption&&hasProduction&&hasAcquisition){
+    icons.classList.add("members-tree-member-icons-three");
+    icons.append(memberRoleIcon("#269b72",item.active!==false),memberRoleIcon("#ed963b",item.active!==false),memberRoleIcon("#1672c5",true));
+   }else{
+    const peopleIcon=memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false);
+    if(peopleIcon)icons.append(peopleIcon);
+    if(hasAcquisition)icons.append(memberAcquisitionIcon(item.edcGroupOwner===true));
+   }
    button.append(icons,make("span","members-tree-label",label));
   }else if(kind==="ean"){
    const color=item.direction==="výroba"?"#269b72":"#ed963b";
@@ -1763,13 +1778,17 @@ body.members-analysis-open{overflow:hidden}
   const orgLogo=make("img","members-org-logo");
   orgLogo.src="DATA_WEB/pribeh/assets/ikona-budik.png";
   orgLogo.alt="Logo ENERKOM";
+  const orgToggle=make("span","members-org-tree-toggle","›");
+  orgToggle.setAttribute("aria-hidden","true");
+  const orgOwnerIcon=memberRoleIcon("#1672c5",true);
+  orgOwnerIcon.setAttribute("class","members-org-owner-icon");
   const orgWordmark=make("div","members-org-wordmark","ENERKOM Jablonecko");
   const groupBand=make("div","members-edc-group");
   groupBand.setAttribute("aria-label","EDC skupina EnerkomJBC_01");
   const groupIcon=make("span","members-edc-group-icon");
   groupIcon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.6 6.5-3.2M8.7 13.4l6.5 3.2"/></svg>';
   groupBand.append(groupIcon,make("span","members-edc-group-name","EnerkomJBC_01"));
-  organizationBand.append(orgWordmark,groupBand,orgLogo);
+  organizationBand.append(orgToggle,orgOwnerIcon,orgWordmark,groupBand,orgLogo);
   const summary=document.getElementById("membersEdcSummary");
   if(summary){
    summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
