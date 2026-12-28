@@ -100,6 +100,7 @@ function hourlyParseFile(text){
 }
 async function loadHourlyYearData(){
  if(hourlyLoadPromise)return hourlyLoadPromise;
+ const hourlyRawCsvCache=window.__ENERKOM_HOURLY_CSV_CACHE||(window.__ENERKOM_HOURLY_CSV_CACHE=new Map());
  hourlyLoadPromise=(async()=>{
   const [nameMapRes,...results]=await Promise.all([fetch(HOURLY_DATA_BASE_URL+'DATA_WEB/2026/data_marfy/sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('mapování názvů HTTP '+r.status);return r.text()}),...HOURLY_MONTHS.map(async month=>{
    const mm=String(month).padStart(2,'0'),base=HOURLY_BASE;
@@ -108,8 +109,10 @@ async function loadHourlyYearData(){
     fetch(base+'edc_sdileni_2026-'+mm+'.csv?v='+Date.now(),{cache:'no-store'}).catch(()=>null)
    ]);
    if(!prodRes.ok)throw Error('výroba '+mm+'/2026 HTTP '+prodRes.status);
-   const prod=hourlyParseFile(await prodRes.text());
-   const share=shareRes&&shareRes.ok?hourlyParseFile(await shareRes.text()):[];
+   const prodText=await prodRes.text();hourlyRawCsvCache.set('2026-'+mm+':vyroba',prodText);
+   const prod=hourlyParseFile(prodText);
+   let share=[];
+   if(shareRes&&shareRes.ok){const shareText=await shareRes.text();hourlyRawCsvCache.set('2026-'+mm+':sdileni',shareText);share=hourlyParseFile(shareText);}
    const pHeaders=Object.keys(prod[0]),sHeaders=share.length?Object.keys(share[0]):[];
    const sourceOut=pHeaders.filter(h=>/^OUT-\d{18}-D$/i.test(h));
    const sourceAllocationIn=pHeaders.filter(h=>/^IN-\d{18}-D$/i.test(h));
