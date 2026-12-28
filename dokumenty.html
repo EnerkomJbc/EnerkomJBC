@@ -72,7 +72,7 @@ small{display:block;color:#69756c;margin-top:18px;line-height:1.45}
   <iframe id="documentPreviewFrame" title="Náhled dokumentu" allow="autoplay"></iframe>
  </div>
 </div>
-<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;alias člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN může dokument prohlédnout v náhledu, kdykoliv ho ručně zařadit nebo spustit AI analýzu. Analýza je poradní, její výsledek nepřesouvá dokument. Čekání v rozhraní je omezeno na 10 sekund; po limitu zůstává dokument v Uploadu a analýzu lze spustit znovu. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
+<details class="document-help"><summary>Nápověda a stav a cíl vývoje</summary><div><p><strong>Cílové pravidlo:</strong> originály se ukládají do Google Drive <code>ENERKOM_DOKUMENTY/Upload</code>. Cílová struktura je <code>ENERKOM_DOKUMENTY/Kartoteka/&lt;alias člena&gt;</code>. AI může navrhnout existující podsložku; přesun vždy výslovně potvrzuje ADMIN. ADMIN může podsložky spravovat v části Správa Kartotéky. Nové členské složky se nezakládají a duplicity se nevytvářejí.</p><p><strong>Co funguje nyní:</strong> stránka přijímá PDF, JPG, PNG a WEBP do 8 MB a ukládá originál do <code>Upload</code> bez automatického spuštění analýzy. ADMIN může dokument prohlédnout v náhledu, kdykoliv ho ručně zařadit nebo spustit AI analýzu. Analýza je poradní, její výsledek nepřesouvá dokument. Po odeslání požadavku běží analýza na pozadí; seznam se automaticky obnovuje každých 15 sekund. Během stavu <code>queued</code> nebo <code>processing</code> nelze spustit duplicitní pokus. Opakování je dostupné až po dokončení nebo chybě. Seznam členů se načítá z <code>DATA_WEB/CLENOVE/clenove.json</code>.</p><p><strong>Role a skutečné chování:</strong> stránka používá společný pracovní stav rolí. Běžný uživatel pouze ukládá originály; analýzu a potvrzování zatřídění zpřístupňuje pouze role <code>ADMIN</code>. Role <code>ADMIN-kartotéka</code> tato oprávnění v modulu Dokumenty nepřebírá. Skutečné přihlášení a ověření identity je odloženo do budoucí etapy.</p><p><strong>Kontrola a zatřiďování – cílový postup:</strong> seznam a červené počítadlo v hlavičce vycházejí ze souborů, které jsou stále ve složce <code>Upload</code>. ADMIN může návrh AI potvrdit nebo ručně vybrat člena. Server přesune originál pouze do již existující složky člena nebo její podsložky. Pokud složka neexistuje nebo přiřazení není potvrzeno, dokument zůstává v <code>Upload</code>; žádná složka se automaticky nezakládá.</p><p><strong>Poslední potvrzená diagnostika:</strong> 26. 12. 2026 byla složka Drive/Upload dostupná, evidence obsahovala 37 členů a existoval trigger <code>processDocumentQueue_</code>. Stav úloh: 4 ready, 2 error, 0 queued a 0 processing. Novější retry/recovery změny v GitHub zdrojích nemají potvrzené nasazení do Apps Scriptu ani autorizaci přes <code>authorizeDocumentTriggers()</code>; jejich provozní funkčnost proto není potvrzena.</p><p><strong>Další technické kroky:</strong> zbývá ověřit a nasadit aktualizovaný Apps Script, provozně otestovat upload, analýzu, ruční výběr člena a přesun do existující složky. Bez výslovného potvrzení ADMIN se dokument nepřesouvá.</p><p><strong>Bezpečnost:</strong> skutečné přihlášení a ověření oprávnění bude doplněno samostatně v budoucí etapě.</p></div></details>
 <small>Analýza je pouze návrh. Kartotéka ani účetní evidence se automaticky nemění.</small>
 </main>
 <script>
@@ -86,6 +86,7 @@ const ROLE_KEY='enerkomMembersRoleV1';
 function isAdmin(){try{return localStorage.getItem(ROLE_KEY)==='ADMIN'}catch(_){return false;}}
 function syncRole(){adminPanel.hidden=!isAdmin();if(isAdmin()){refreshPending();loadMemberChoices();}}
 window.addEventListener('enerkom-member-role-changed',syncRole);
+window.setInterval(()=>{if(isAdmin())refreshPending();},15000);
 document.getElementById('refreshDocuments').addEventListener('click',refreshPending);
 document.getElementById('refreshMemberFiles').addEventListener('click',refreshMemberFiles);
 memberFilesChoice.addEventListener('change',refreshMemberFiles);
@@ -135,9 +136,12 @@ async function refreshPending(){
    if(doc.jobId){
     const analyze=document.createElement('button');analyze.type='button';
     const analysisAlreadyRun=Number(doc.analysisAttempts||0)>0||doc.status!=='uploaded';
+    const analysisInProgress=doc.status==='queued'||doc.status==='processing';
     analyze.className=analysisAlreadyRun?'analysis-repeat':'analysis-first';
-    analyze.textContent=analysisAlreadyRun?'Spustit analýzu znovu':'Spustit analýzu';
-    analyze.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,analyze));actions.append(analyze);
+    analyze.textContent=analysisInProgress?'Analýza probíhá':(analysisAlreadyRun?'Spustit analýzu znovu':'Spustit analýzu');
+    analyze.disabled=analysisInProgress;
+    if(!analysisInProgress)analyze.addEventListener('click',()=>startAnalysis(doc.jobId,doc.fileName,analyze));
+    actions.append(analyze);
     if(doc.status==='ready'){
      const show=document.createElement('button');show.type='button';show.textContent='Zobrazit návrh';
      show.addEventListener('click',()=>showResult(doc));actions.append(show);
@@ -156,7 +160,7 @@ async function refreshPending(){
    if(doc.status==='error'){
     const detail=document.createElement('div');detail.textContent='Poslední analýza se nepodařila: '+String(doc.error||'neznámá chyba');row.append(detail);
    }else if(doc.status==='processing'||doc.status==='queued'){
-    const detail=document.createElement('div');detail.textContent='Analýza běží na pozadí. Můžeš pokračovat ručně nebo ji spustit znovu.';row.append(detail);
+    const detail=document.createElement('div');detail.textContent='Analýza běží na pozadí. Opakování bude možné až po dokončení nebo neúspěchu.';row.append(detail);
    }
    pendingList.append(row);
   });
@@ -232,14 +236,17 @@ async function deleteDuplicate(doc,button){
 
 async function startAnalysis(jobId,fileName,button){
  button.disabled=true;
- setStatus('Spouštím analýzu dokumentu: '+fileName,true);
+ setStatus('Odesílám analýzu dokumentu na pozadí: '+fileName,true);
  try{
   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'startAnalysis',jobId:jobId})});
-  const data=await waitForResult(jobId);
-  showResult(data);
-  setStatus('Analýza je připravena ke kontrole. Dokument zůstává ve složce Upload.');
- }catch(error){setStatus('Analýza nedala do 10 sekund použitelný výsledek: '+String(error&&error.message||error)+'. Dokument zůstává v Uploadu; můžeš pokračovat ručně nebo analýzu spustit znovu.');}
- finally{button.disabled=false;refreshPending();}
+  setStatus('Požadavek na analýzu byl odeslán. Analýza pokračuje na pozadí; můžeš pokračovat v práci.');
+  await new Promise(resolve=>setTimeout(resolve,1200));
+  await refreshPending();
+ }catch(error){
+  setStatus('Požadavek na spuštění analýzy se nepodařilo odeslat: '+String(error&&error.message||error)+'. Ověř stav dokumentu obnovením seznamu.');
+  button.disabled=false;
+  refreshPending();
+ }
 }
 
 function setStatus(text,busy=false){status.textContent=text;status.classList.toggle('busy',busy);}
@@ -251,40 +258,7 @@ input.addEventListener('change',()=>{if(input.files&&input.files[0])processFile(
 drop.addEventListener('drop',e=>{const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(file)processFile(file);});
 function toBase64(file){return file.arrayBuffer().then(buffer=>{const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary);});}
 async function sha256File(file){const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());return Array.from(new Uint8Array(digest)).map(value=>value.toString(16).padStart(2,'0')).join('');}
-function jsonp(jobId,timeoutMs){return new Promise((resolve,reject)=>{
- const callback='enerkomDoc_'+jobId.replace(/-/g,'');
- const script=document.createElement('script');
- const timer=setTimeout(()=>{cleanup();reject(new Error('Vypršel čas čekání na výsledek.'));},Math.max(1,Number(timeoutMs)||20000));
- function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
- window[callback]=data=>{cleanup();resolve(data);};
- script.onerror=()=>{cleanup();reject(new Error('Výsledek z Apps Scriptu se nepodařilo načíst.'));};
- script.src=ENDPOINT+'?jobId='+encodeURIComponent(jobId)+'&callback='+callback+'&t='+Date.now();
- document.head.appendChild(script);
- });}
-async function waitForResult(jobId){
- const started=Date.now();
- let checks=0;
- while(Date.now()-started<10000){
-  await new Promise(resolve=>setTimeout(resolve,1000));
-  const remainingMs=10000-(Date.now()-started);
-  if(remainingMs<=0)break;
-  checks++;
-  const data=await jsonp(jobId,remainingMs);
-  if(data.status==='ready')return data;
-  if(data.status==='error')throw new Error(data.error||'Analýza selhala.');
-  const seconds=Math.floor((Date.now()-started)/1000);
-  if(data.status==='queued'){
-   setStatus('Analýza čeká na spuštění. Kontrola '+checks+' · '+seconds+' s.',true);
-  }else if(data.status==='processing'){
-   setStatus('Gemini analyzuje na pozadí. Za chvíli můžeš pokračovat ručně. Kontrola '+checks+' · '+seconds+' s.',true);
-  }else if(data.status==='waiting'){
-   setStatus('Čekám na potvrzení úlohy. Kontrola '+checks+' · '+seconds+' s.',true);
-  }else{
-   setStatus('Stav analýzy: '+String(data.status||'neznámý')+'. Kontrola '+checks+' · '+seconds+' s.',true);
-  }
- }
- throw new Error('Limit čekání vypršel.');
-}
+
 
 function addField(label,value){
  const row=document.createElement('div');row.className='field';
