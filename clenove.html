@@ -1566,7 +1566,6 @@ body.members-analysis-open{overflow:hidden}
   const groupOwner=data.members.find(member=>member.edcGroupOwner===true&&member.edcGroupId);
   detail.replaceChildren();
   detailTitle.textContent="ENERKOM Jablonecko · "+(groupOwner?.edcGroupName||"Skupina sdílení");
-  scrollTreeMemberIntoView(organizationMember?.id);
   summary.hidden=false;
   summary.classList.add("members-edc-tabs");
   summary.setAttribute("role","tablist");
