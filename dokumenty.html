@@ -210,7 +210,7 @@ async function refreshPending(){
   documents.forEach(doc=>{
    const key=String(doc.driveFileId||doc.jobId||doc.fileName);seen.add(key);
    const row=updatePendingRow(doc);
-   if(row.parentNode!==pendingList)pendingList.append(row);
+   pendingList.append(row);
   });
   for(const [key,row] of pendingRows){if(!seen.has(key)){row.remove();pendingRows.delete(key);}}
   let empty=pendingList.querySelector('.pending-empty');
@@ -478,8 +478,14 @@ async function processFile(file){
   const base64=await toBase64(file);
   const jobId=crypto.randomUUID();
   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'uploadOnly',jobId:jobId,name:file.name,mimeType:file.type,base64:base64})});
-  const uploaded=await listPending();
-  if(!uploaded.ok||!(uploaded.documents||[]).some(item=>item.sha256===sha256))throw new Error('Server nepotvrdil uložení originálu do složky Upload.');
+  let uploadedDocument=null;
+  for(let attempt=0;attempt<12;attempt++){
+   const uploaded=await listPending();
+   uploadedDocument=(uploaded.documents||[]).find(item=>String(item.jobId||'')===jobId)||null;
+   if(uploaded.ok&&uploadedDocument)break;
+   if(attempt<11)await new Promise(resolve=>setTimeout(resolve,1000));
+  }
+  if(!uploadedDocument)throw new Error('Server do 12 sekund nepotvrdil uložení originálu do složky Upload. Zkontroluj seznam Upload; pokud se v něm soubor zobrazuje, nahrání proběhlo a není nutné jej posílat znovu.');
   setStatus(isAdmin()?'Originál je uložen v Uploadu. Analýzu lze spustit v seznamu dokumentů.':'Originál je uložen ve složce Upload. Dokument byl předán administrátorovi ke kontrole.');
   window.dispatchEvent(new Event('enerkom-documents-updated'));
   if(isAdmin())refreshPending();
