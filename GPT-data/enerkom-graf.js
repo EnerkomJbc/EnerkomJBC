@@ -41,6 +41,7 @@
     const title = config.title || "ENERKOM JABLONECKO";
     const subtitle = config.subtitle || "Sdílení energie v komunitě";
     const currency = config.currency || "Kč";
+    const watermark = config.watermark || "";
     const items = Array.isArray(config.items) ? config.items : [];
 
     const totalAmount = items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
@@ -123,6 +124,7 @@
           </defs>
           ${slicesMarkup}
           <circle cx="${cx}" cy="${cy}" r="${innerR - 4}" fill="#ffffff" filter="url(#enerkom-center-shadow)" />
+          ${watermark ? `<image href="${watermark}" x="${cx - 58}" y="${cy - 58}" width="116" height="116" opacity="0.2" preserveAspectRatio="xMidYMid meet" />` : ""}
           <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="enerkom-center-total">${totalText}</text>
           ${labelsMarkup}
         </svg>
