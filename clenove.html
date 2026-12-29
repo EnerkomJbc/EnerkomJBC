@@ -756,6 +756,7 @@ body.members-analysis-open{overflow:hidden}
     field(values,"Předchozí odměna",money(result.previousAmount));
     field(values,"Aktuální odměna",money(result.currentAmount));
     field(values,"Celková odměna",money(result.totalAmount));
+    field(values,"Předchozí podíl kWh",energy(result.previousKwh));
     field(values,"Aktuální podíl kWh",energy(result.currentKwh));
     field(values,"Celkový podíl kWh",energy(result.totalKwh));
     summary.append(values);
