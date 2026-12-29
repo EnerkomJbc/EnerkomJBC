@@ -13,7 +13,7 @@
 - Při určeném nepřímém akvizitorovi platí sazby přímý/nepřímý: 1. EAN 0,060/0,040; 2. 0,070/0,030; 3. 0,075/0,025; 4. 0,080/0,020; 5.+ 0,085/0,015 Kč/kWh. Pokud nepřímý akvizitor není určen, má 0 % a přímý má 100 %. Součet vždy 0,10 Kč/kWh.
 - Ekonomika-report načte měsíční Akvizice JSON a podle něj rozdělí kvalifikované kWh a odměnu mezi oba akvizitory. Karta EAN načte stejné údaje ze stejného souboru. Hlavní Akvizice sečte reportované kWh a odměny podle akvizitorů; karty členů zobrazí stejné přiřazení a výsledky.
 - Přehled akvizitora: předchozí stav, aktuální přírůstek, celkem. Otevřený měsíc se aktualizuje.
-- Listopad 2026 uzavřen, prosinec 2026 otevřen. Období končí 31.10.2027; finální vyúčtování po EDC dopočtech v listopadu 2027.
+- Listopadový Ekonomika-report je založen jako otevřený pracovní report; prosincová evidence Akvizice je založena, ale prosincový Ekonomika-report zatím uložen není. Období končí 31.10.2027; finální vyúčtování po EDC dopočtech v listopadu 2027.
 - Oprava uzavřeného měsíce pouze po potvrzení administrátorem; vytvoří novou verzi, původní zůstává. Návazné měsíce se verzovaně přepočítají.
 - Karta EAN zobrazí přímého a nepřímého akvizitora a jejich měsíční podíly z Akvizice JSON; karta člena zobrazí přínos v Kč a kWh ze stejné měsíční evidence jako souhrnná tabulka.
 - Obchodní odpovědnost akvizitora za platby členů je pouze vysvětlující pravidlo; software platební morálku nekontroluje a nekrátí provize.
@@ -21,7 +21,7 @@
 ## Audit souvisejících modulů
 - ekonomika-sdileni.html posílá měsíční report do Apps Script služby.
 - GitHubový ENERKOM-Kartoteka.gs obsahuje saveEconomicReport a ukládání do DATA_WEB/EKONOMIKA/report-YYYY-MM.json.
-- V GitHubu nebyl při auditu nalezen žádný měsíční report-YYYY-MM.json; screenshot výpočtu nedokládá uložení.
+- V GitHubu je uložen DATA_WEB/EKONOMIKA/report-2026-11.json (otevřený pracovní report); prosincový report zatím uložen není.
 - Editorový Apps Script soubor dodaný uživatelem neobsahoval saveEconomicReport, zatímco GitHubový zdroj ano. Před nasazením řešit rozdíl a zachovat funkce Kartotéky/Dokumentů.
 - fakturace.html zatím znovu načítá hodinová EDC CSV a počítá relace a částky sama. Fakturace je ve fázi testování; nyní ji nepředělávat.
 
@@ -37,4 +37,4 @@
 9. Fakturaci řešit později; nyní je testovací.
 
 ## Rozsah první stránky
-akvizice.html je nahrazena jednotným návrhovým rozhraním, nikoli paralelní druhou verzí. akvizice-napoveda.html obsahuje úplné principy a postup. Prázdné tabulky a vypnuté načítání jsou záměrné, dokud nebude hotové datové napojení.
+akvizice.html je nahrazena jednotným návrhovým rozhraním, nikoli paralelní druhou verzí. akvizice-napoveda.html obsahuje úplné principy a postup. Hlavní tabulky již čtou měsíční evidenci a uložený Ekonomika-report. Uzávěrky, verzované opravy a roční výplaty zůstávají dalšími kroky.
