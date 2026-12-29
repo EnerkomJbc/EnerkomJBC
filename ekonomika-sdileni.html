@@ -10,15 +10,23 @@
 $("status").textContent="Načítám měsíční EDC data, cenová pravidla a předchozí Ekonomika-report…";
 try{
 const period=$("period").value,[y,m]=period.split("-").map(Number);
-const [edc,prices,eans]=await Promise.all([
+const [edc,prices,eans,acquisitionRules]=await Promise.all([
 ENERKOM_DATA_CORE.sharing(y,m,force),
 fetch("DATA_WEB/EKONOMIKA/cenove-skupiny.json").then(r=>r.ok?r.json():{periods:[]}),
-ENERKOM_DATA_CORE.eans()
+ENERKOM_DATA_CORE.eans(),
+fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>r.ok?r.json():null)
 ]);
 const pricePeriod=prices.periods.find(x=>x.period===period);
 const rules=new Map((pricePeriod?.pairs||[]).map(x=>[x.eanD+"-"+x.eanO,x]));
-const eanMap=new Map(eans.map(x=>[x.ean,{memberId:x.memberId||null,acquisitionMemberId:x.acquisitionMemberId||null}]));
+const acquisitionMap=new Map((acquisitionRules?.assignments||[]).map(x=>[x.ean,x]));
+if(!acquisitionRules||acquisitionRules.period!==period)throw Error("Chybí měsíční evidence Akvizice pro "+period+".");
+const missingAssignments=eans.filter(x=>!acquisitionMap.has(x.ean));
+if(missingAssignments.length)throw Error("V měsíční evidenci Akvizice chybí "+missingAssignments.length+" EAN.");
+const eanMap=new Map(eans.map(x=>[x.ean,{memberId:x.memberId||null}]));
 const prevDate=new Date(y,m-2,1),prevPeriod=prevDate.getFullYear()+"-"+String(prevDate.getMonth()+1).padStart(2,"0");
+let previousAcquisitionRules=null;
+if(period!=="2026-11"){try{const ar=await fetch("DATA_WEB/AKVIZICE/"+prevPeriod+".json",{cache:"no-store"});if(ar.ok)previousAcquisitionRules=await ar.json();}catch(_){}}
+const previousAcquisitionMap=new Map((previousAcquisitionRules?.assignments||[]).map(x=>[x.ean,x]));
 let previousReport=null,previousStatus="missing";
 if(period==="2026-11"){previousStatus="baseline-zero";}
 else{
@@ -51,19 +59,24 @@ for(const key of keys){
 const [eanD,eanO]=key.split("-"),old=previousMap.get(key)||zero(),now=currentMap.get(key)||{eanD,eanO,kwh:0,sourceRate:0,consumerRate:0,sourceExact:0,sourceRounded:0,consumerExact:0,consumerRounded:0,marginExact:0,marginRounded:0};
 const total={kwh:old.kwh+now.kwh,source:old.source+now.sourceExact,consumer:old.consumer+now.consumerExact,margin:old.margin+now.marginExact};
 const sourceInfo=eanMap.get(eanD)||{},consumerInfo=eanMap.get(eanO)||{},oldRelation=previousRelationMap.get(key)||{};
+const sourceAssignment=acquisitionMap.get(eanD)||{},consumerAssignment=acquisitionMap.get(eanO)||{};
 const oldSourceAcq=oldRelation.acquisition&&oldRelation.acquisition.source||null,oldConsumerAcq=oldRelation.acquisition&&oldRelation.acquisition.consumer||null;
+const oldSourceAssignment=previousAcquisitionMap.get(eanD)||{},oldConsumerAssignment=previousAcquisitionMap.get(eanO)||{};
 const eligibleNow=now.marginExact>0?now.kwh:0;
 const eligibleOldSource=oldSourceAcq?Number(oldSourceAcq.totalKwh??oldSourceAcq.currentKwh??0):(old.margin>0?old.kwh:0);
 const eligibleOldConsumer=oldConsumerAcq?Number(oldConsumerAcq.totalKwh??oldConsumerAcq.currentKwh??0):(old.margin>0?old.kwh:0);
 const sourcePrevPool=oldSourceAcq?Number(oldSourceAcq.totalAmount??0):eligibleOldSource*.10,consumerPrevPool=oldConsumerAcq?Number(oldConsumerAcq.totalAmount??0):eligibleOldConsumer*.10,sourceNowPool=eligibleNow*.10,consumerNowPool=eligibleNow*.10;
+const sourceDirectShare=Number(sourceAssignment.directSharePercent??100),sourceIndirectShare=Number(sourceAssignment.indirectSharePercent??0),consumerDirectShare=Number(consumerAssignment.directSharePercent??100),consumerIndirectShare=Number(consumerAssignment.indirectSharePercent??0);
+const sourceOldDirectShare=Number(oldSourceAcq?.directSharePercent??oldSourceAssignment.directSharePercent??100),sourceOldIndirectShare=Number(oldSourceAcq?.indirectSharePercent??oldSourceAssignment.indirectSharePercent??0),consumerOldDirectShare=Number(oldConsumerAcq?.directSharePercent??oldConsumerAssignment.directSharePercent??100),consumerOldIndirectShare=Number(oldConsumerAcq?.indirectSharePercent??oldConsumerAssignment.indirectSharePercent??0);
+const sourcePrevDirect=oldSourceAcq?.totalDirectAmount!=null?Number(oldSourceAcq.totalDirectAmount):sourcePrevPool*sourceOldDirectShare/100,sourcePrevIndirect=oldSourceAcq?.totalIndirectAmount!=null?Number(oldSourceAcq.totalIndirectAmount):sourcePrevPool*sourceOldIndirectShare/100,consumerPrevDirect=oldConsumerAcq?.totalDirectAmount!=null?Number(oldConsumerAcq.totalDirectAmount):consumerPrevPool*consumerOldDirectShare/100,consumerPrevIndirect=oldConsumerAcq?.totalIndirectAmount!=null?Number(oldConsumerAcq.totalIndirectAmount):consumerPrevPool*consumerOldIndirectShare/100;
 const row={
 eanD,eanO,kwh:now.kwh,sourceRate:now.sourceRate,consumerRate:now.consumerRate,
 sourceExact:now.sourceExact,sourceRounded:now.sourceRounded,consumerExact:now.consumerExact,consumerRounded:now.consumerRounded,marginExact:now.marginExact,marginRounded:now.marginRounded,
 previous:previousKnown?old:null,current:{kwh:now.kwh,source:now.sourceExact,consumer:now.consumerExact,margin:now.marginExact},total:previousKnown?total:null,
 acquisition:{
 eligible:now.marginExact>0,
-source:{memberId:sourceInfo.memberId,directAcquirerMemberId:sourceInfo.acquisitionMemberId,previousMemberId:oldSourceAcq?oldSourceAcq.memberId:null,previousDirectAcquirerMemberId:oldSourceAcq?oldSourceAcq.directAcquirerMemberId:null,identitySource:oldSourceAcq?"saved-previous-report":"current-ean-register",previousKwh:previousKnown?eligibleOldSource:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOldSource+eligibleNow:null,previousAmount:previousKnown?sourcePrevPool:null,currentAmount:sourceNowPool,totalAmount:previousKnown?sourcePrevPool+sourceNowPool:null},
-consumer:{memberId:consumerInfo.memberId,directAcquirerMemberId:consumerInfo.acquisitionMemberId,previousMemberId:oldConsumerAcq?oldConsumerAcq.memberId:null,previousDirectAcquirerMemberId:oldConsumerAcq?oldConsumerAcq.directAcquirerMemberId:null,identitySource:oldConsumerAcq?"saved-previous-report":"current-ean-register",previousKwh:previousKnown?eligibleOldConsumer:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOldConsumer+eligibleNow:null,previousAmount:previousKnown?consumerPrevPool:null,currentAmount:consumerNowPool,totalAmount:previousKnown?consumerPrevPool+consumerNowPool:null}
+source:{memberId:sourceInfo.memberId,directAcquirerMemberId:sourceAssignment.directAcquirerMemberId||null,indirectAcquirerMemberId:sourceAssignment.indirectAcquirerMemberId||null,directSharePercent:sourceDirectShare,indirectSharePercent:sourceIndirectShare,previousMemberId:oldSourceAcq?oldSourceAcq.memberId:null,previousDirectAcquirerMemberId:oldSourceAcq?oldSourceAcq.directAcquirerMemberId:(oldSourceAssignment.directAcquirerMemberId||null),previousIndirectAcquirerMemberId:oldSourceAcq?oldSourceAcq.indirectAcquirerMemberId:(oldSourceAssignment.indirectAcquirerMemberId||null),identitySource:"monthly-acquisition-json",previousKwh:previousKnown?eligibleOldSource:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOldSource+eligibleNow:null,previousAmount:previousKnown?sourcePrevPool:null,currentAmount:sourceNowPool,totalAmount:previousKnown?sourcePrevPool+sourceNowPool:null,previousDirectAmount:previousKnown?sourcePrevDirect:null,currentDirectAmount:sourceNowPool*sourceDirectShare/100,totalDirectAmount:previousKnown?sourcePrevDirect+sourceNowPool*sourceDirectShare/100:null,previousIndirectAmount:previousKnown?sourcePrevIndirect:null,currentIndirectAmount:sourceNowPool*sourceIndirectShare/100,totalIndirectAmount:previousKnown?sourcePrevIndirect+sourceNowPool*sourceIndirectShare/100:null},
+consumer:{memberId:consumerInfo.memberId,directAcquirerMemberId:consumerAssignment.directAcquirerMemberId||null,indirectAcquirerMemberId:consumerAssignment.indirectAcquirerMemberId||null,directSharePercent:consumerDirectShare,indirectSharePercent:consumerIndirectShare,previousMemberId:oldConsumerAcq?oldConsumerAcq.memberId:null,previousDirectAcquirerMemberId:oldConsumerAcq?oldConsumerAcq.directAcquirerMemberId:(oldConsumerAssignment.directAcquirerMemberId||null),previousIndirectAcquirerMemberId:oldConsumerAcq?oldConsumerAcq.indirectAcquirerMemberId:(oldConsumerAssignment.indirectAcquirerMemberId||null),identitySource:"monthly-acquisition-json",previousKwh:previousKnown?eligibleOldConsumer:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOldConsumer+eligibleNow:null,previousAmount:previousKnown?consumerPrevPool:null,currentAmount:consumerNowPool,totalAmount:previousKnown?consumerPrevPool+consumerNowPool:null,previousDirectAmount:previousKnown?consumerPrevDirect:null,currentDirectAmount:consumerNowPool*consumerDirectShare/100,totalDirectAmount:previousKnown?consumerPrevDirect+consumerNowPool*consumerDirectShare/100:null,previousIndirectAmount:previousKnown?consumerPrevIndirect:null,currentIndirectAmount:consumerNowPool*consumerIndirectShare/100,totalIndirectAmount:previousKnown?consumerPrevIndirect+consumerNowPool*consumerIndirectShare/100:null}
 }
 };
 current.push(row);
@@ -76,7 +89,7 @@ currentReport={
 schemaVersion:2,period,previousPeriod:prevPeriod,previousPeriodStatus:previousStatus,status:"open",
 source:{system:"EDC",url:edc.url,rows:edc.rows,bytes:edc.bytes},
 pricingSnapshot:JSON.parse(JSON.stringify(pricePeriod||{period,pairs:[]})),
-acquisitionBasis:{ratePerKwh:0.10,qualification:"marginExact > 0",sides:["source","consumer"],splitHandledBy:"Akvizice podle pořadí EAN ve větvi"},
+acquisitionBasis:{ratePerKwh:0.10,qualification:"marginExact > 0",sides:["source","consumer"],splitHandledBy:"měsíční evidence Akvizice JSON; podíl přímého a nepřímého akvizitora je uložen u každého EAN"},
 relations:current.map(r=>({
 eanD:r.eanD,eanO:r.eanO,kwhExact:r.kwh,sourceRate:r.sourceRate,consumerRate:r.consumerRate,
 sourceAmountExact:r.sourceExact,sourceAmountRounded:r.sourceRounded,consumerAmountExact:r.consumerExact,consumerAmountRounded:r.consumerRounded,marginExact:r.marginExact,marginRounded:r.marginRounded,
