@@ -760,39 +760,42 @@ body.members-analysis-open{overflow:hidden}
     field(values,"Celkový podíl kWh",energy(result.totalKwh));
     summary.append(values);
    }).catch(error=>{if(summary.isConnected)summaryStatus.textContent="Přínos akvizitora se nepodařilo načíst: "+String(error.message||error);});
-   const acquired=data.eans.filter(e=>e.acquisitionMemberId===member.id);
-   [
-    {direction:"výroba",label:"Výrobní zdroje (EANd)"},
-    {direction:"spotřeba",label:"Odběrná místa (EANo)"}
-   ].forEach(group=>{
-    const items=acquired.filter(e=>e.direction===group.direction);
-    const section=make("section","members-acquisition-group");
-    const toggle=make("button","members-acquisition-toggle");
-    toggle.type="button";toggle.setAttribute("aria-expanded","false");
-    const arrow=make("span","members-acquisition-arrow","▸");arrow.setAttribute("aria-hidden","true");
-    const title=make("span","",group.label);
-    const count=make("span","members-acquisition-count","("+items.length+")");
-    toggle.append(arrow,title,count);
-    const list=make("div","members-acquisition-list");list.hidden=true;
-    items.forEach(ean=>{
-     const site=byId(data.sites,ean.energySiteId);
-     const row=make("div","members-acquisition-item");
-     row.append(make("span","members-acquisition-name",eanDisplayName(ean,site)+" · "+String(ean.ean||"")));
-     const targetMemberId=ean.memberId||(Array.isArray(ean.memberIds)?ean.memberIds[0]:"")||ownerMemberIdFor(ean);
-     const link=externalLinkButton("Otevřít kartu EAN "+String(ean.ean||""),()=>{
-      if(targetMemberId)renderMemberWorkspace(targetMemberId,ean.id);
+   const acquiredStatus=make("p","members-source-note","Načítám seznam EANů z měsíční evidence Akvizice…");parent.append(acquiredStatus);
+   Promise.all(data.eans.map(async e=>{const loaded=await loadEanAcquisitionAssignment(e.ean);return {ean:e,assignment:loaded.assignment};})).then(items=>{
+    if(!acquiredStatus.isConnected)return;
+    const acquired=items.filter(item=>item.assignment?.directAcquirerMemberId===member.id).map(item=>item.ean);
+    acquiredStatus.remove();
+    [
+     {direction:"výroba",label:"Výrobní zdroje (EANd)"},
+     {direction:"spotřeba",label:"Odběrná místa (EANo)"}
+    ].forEach(group=>{
+     const groupItems=acquired.filter(e=>e.direction===group.direction);
+     const section=make("section","members-acquisition-group");
+     const toggle=make("button","members-acquisition-toggle");
+     toggle.type="button";toggle.setAttribute("aria-expanded","false");
+     const arrow=make("span","members-acquisition-arrow","▸");arrow.setAttribute("aria-hidden","true");
+     const title=make("span","",group.label);
+     const count=make("span","members-acquisition-count","("+groupItems.length+")");
+     toggle.append(arrow,title,count);
+     const list=make("div","members-acquisition-list");list.hidden=true;
+     groupItems.forEach(ean=>{
+      const site=byId(data.sites,ean.energySiteId);
+      const row=make("div","members-acquisition-item");
+      row.append(make("span","members-acquisition-name",eanDisplayName(ean,site)+" · "+String(ean.ean||"")));
+      const targetMemberId=ean.memberId||(Array.isArray(ean.memberIds)?ean.memberIds[0]:"")||ownerMemberIdFor(ean);
+      const link=externalLinkButton("Otevřít kartu EAN "+String(ean.ean||""),()=>{if(targetMemberId)renderMemberWorkspace(targetMemberId,ean.id);});
+      if(!targetMemberId)link.disabled=true;
+      row.append(link);list.append(row);
      });
-     if(!targetMemberId)link.disabled=true;
-     row.append(link);list.append(row);
+     toggle.addEventListener("click",()=>{
+      const expanded=toggle.getAttribute("aria-expanded")!=="true";
+      toggle.setAttribute("aria-expanded",String(expanded));
+      list.hidden=!expanded;arrow.textContent=expanded?"▾":"▸";
+     });
+     section.append(toggle,list);parent.append(section);
     });
-    toggle.addEventListener("click",()=>{
-     const expanded=toggle.getAttribute("aria-expanded")!=="true";
-     toggle.setAttribute("aria-expanded",String(expanded));
-     list.hidden=!expanded;arrow.textContent=expanded?"▾":"▸";
-    });
-    section.append(toggle,list);parent.append(section);
-   });
-   parent.append(make("p","members-source-note",acquired.length?"Počty a soupisky vycházejí z EANů, u kterých je tento člen veden jako přímý akvizitor. Nejde o evidenční vlastnictví EANu.":"Tento člen zatím nemá akvizičně přiřazené žádné EANy."));
+    parent.append(make("p","members-source-note",acquired.length?"Seznam vychází z měsíčního souboru Akvizice JSON; zobrazuje EANy, u kterých je tento člen veden jako přímý akvizitor. Nejde o evidenční vlastnictví EANu.":"Tento člen v aktuálním měsíci nemá žádné EANy přiřazené jako přímý akvizitor."));
+   }).catch(error=>{if(acquiredStatus.isConnected)acquiredStatus.textContent="Seznam EANů se nepodařilo načíst: "+String(error.message||error);});
   }
   function renderMemberBillingTab(member,parent){
   renderBillingSettings(member,parent);
