@@ -65,24 +65,24 @@ th:first-child,td:first-child{text-align:left}th{background:#f3f8f3}
 <p>Výpočet vychází z měsíčních Ekonomika-reportů ENERKOMu, které obsahují konkrétní relace, sdílené množství a marži.</p>
 
 <h2>5. Jak uvidíš svůj průběžný výsledek</h2>
-<p>Měsíční přehled bude u každého akvizitora oddělovat tři údaje:</p>
+<p>V kartě člena uvidíš tři řádky:</p>
 <ul>
-<li><strong>Předchozí období</strong> – konečný stav z minulých měsíců.</li>
-<li><strong>Aktuální měsíc</strong> – přírůstek za právě zpracovávaný měsíc; během otevřeného měsíce se může měnit.</li>
-<li><strong>Celkem</strong> – součet předchozího období a aktuálního měsíce.</li>
+<li><strong>Předchozí období</strong> – výsledek předchozího kalendářního měsíce.</li>
+<li><strong>Aktuální období</strong> – průběžný výsledek od začátku měsíce do posledního dne obsaženého v právě zpracovaných datech EDC.</li>
+<li><strong>Celkem</strong> – součet předchozího a aktuálního období.</li>
 </ul>
-<p>Při zahájení nového měsíce se dosavadní celkový stav převezme jako předchozí stav a nový měsíční přírůstek začíná od nuly.</p>
+<p>Každý řádek rozlišuje výrobní stranu <strong>EANd</strong> a odběrnou stranu <strong>EANo</strong>. U každé uvidíš připadající sdílené kWh a odměnu v Kč; poslední dvojice údajů sčítá obě strany. Jedna relace se pro akvizici počítá samostatně za EANd i EANo, takže součet obou stran není unikátní fyzicky sdílená energie. Aktuální řádek se mění po každém novém nahrání dat EDC.</p>
 
 <h2>6. Uzávěrky a pozdější změny dat EDC</h2>
-<p>Měsíční výsledek se po uzavření uchová. Data EDC se ale mohou zpětně změnit, například když EDC dodatečně upraví množství sdílené energie. ENERKOM proto porovná uzavřený výsledek s novými údaji v Ekonomika-reportu.</p>
-<p>Pokud se objeví rozdíl, systém nabídne opravu administrátorovi. Oprava se provede až po jeho potvrzení a vytvoří novou verzi výsledku. Původní uzavřená verze zůstane zachovaná a dohledatelná. Výsledek se tedy tiše nepřepisuje.</p>
+<p>Označení „uzavřené období“ znamená pouze to, že měsíc již proběhl. Neznamená zákaz zpětných změn. Nová, jiná nebo opravená data EDC mohou změnit výsledek kteréhokoli měsíce. Po jejich nahrání se znovu zpracuje dotčený měsíc a přepočítají se také navazující výsledky, které jeho data ovlivňují.</p>
+<p>Aktuální měsíc se průběžně aktualizuje po každé nové dávce EDC. U minulého měsíce se změna provede pouze tehdy, když se nahrají nová nebo opravená data EDC právě za toto období.</p>
 <p>Roční období je nyní stanoveno od 1. 11. 2026 do 31. 10. 2027. Po jeho skončení se v listopadu 2027 vyčkává na konečné dopočty EDC; teprve potom následuje finální vyúčtování a výplata. Přesný termín výplaty zde proto není slibován.</p>
 
 <h2>7. Odpovědnost akvizitora</h2>
 <p>Součástí obchodního pravidla je, že akvizitor svou akviziční odměnou a odpovědností ručí za to, že jím získaní noví členové budou ENERKOMu platit. Jde o pravidlo obchodní odpovědnosti. Aplikace sama nebude automaticky kontrolovat platební morálku, krátit provize ani podle ní spouštět další automatické zásahy.</p>
 
-<h2>8. Co je zatím připravené</h2>
-<p>Stránka Akvizice a její nápovědy nyní zachycují dohodnutý návrh pravidel. Datové napojení, automatický výpočet, měsíční ukládání, uzávěrky, opravy a roční vyúčtování se budou doplňovat postupně při programování. Dokud konkrétní funkce nebude hotová a ověřená, nelze prázdný přehled považovat za skutečný výsledek ani z něj odvozovat nárok na výplatu.</p>
+<h2>8. Co je v systému připravené</h2>
+<p>Evidence přímých a nepřímých akvizitorů je vedena samostatně pro každý měsíc. Ekonomika-report přebírá tato přiřazení a počítá nárok za výrobní i odběrnou stranu každé relace. Hlavní stránka Akvizice sčítá výsledky podle akvizitorů a karta člena zobrazuje jeho přínos v kWh a Kč, odděleně za EANd a EANo. Výsledky vycházejí z dat EDC uložených v ENERKOMu. Roční evidence skutečně vyplacených částek a konečné roční vyúčtování se doplní samostatně.</p>
 </article></main>
 <script src="shared-layout.js?v=89-documents-badge-1"></script>
 <script src="member-access.js?v=89-unified-no-reload-2"></script>
