@@ -48,21 +48,19 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .balance-metrics{margin:14px 0 0;padding-top:10px;border-top:1px solid #e5ece5;color:#526452;font-size:14px;line-height:1.8}
 .balance-metrics strong{font-variant-numeric:tabular-nums}
 .summary-foot{margin:10px 0 0;font-size:14px;color:#64748b;line-height:1.55}
-.pie-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:center}
- .pie{position:relative;isolation:isolate;width:min(200px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.42),transparent 54%),var(--pie-gradient,#e8eee8);margin:8px auto 18px;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 7px 15px rgba(31,54,34,.22));border:1px solid rgba(255,255,255,.9)}
-.pie::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pie-side-gradient,var(--pie-gradient,#e8eee8));filter:brightness(.66);transform:translateY(10px);z-index:-1;box-shadow:0 2px 0 rgba(50,55,50,.12)}
-.pie::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 45%,rgba(20,30,35,.12));pointer-events:none}
-.pie-period{margin:0 0 12px;color:#405c43;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
-.pie-legend{display:grid;gap:11px}
-.pie-item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:15px}
-.pie-swatch{width:13px;height:13px;border-radius:3px}
-.pie-name{min-width:0;overflow-wrap:anywhere}
-.pie-value{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.enerkom-chart-header{margin-bottom:8px}
+.enerkom-chart-title{margin:0;font:700 17px Arial,sans-serif;color:#345a37;line-height:normal}
+.enerkom-chart-subtitle{display:none}
+.enerkom-chart-svg-wrap{width:100%;display:flex;justify-content:center}
+.enerkom-chart-svg{width:100%;max-width:860px;height:auto;overflow:visible}
+.enerkom-label-line{font-family:inherit;font-size:19px;font-weight:700;fill:#111827}
+.enerkom-center-total{font-family:inherit;font-size:40px;font-weight:800;fill:#0f172a;letter-spacing:-.02em}
+@media(max-width:640px){.enerkom-label-line{font-size:21px}}
 .formula-note{margin:14px 0 0;padding:11px 13px;background:#f3f8f3;border-left:3px solid #83a984;color:#526452;font-size:14px;line-height:1.6}
 .status{margin:10px 0 0;color:#64748b;font-size:14px;line-height:1.5}
 .status.error{color:#9b2c2c}
-@media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.balance-left .card{min-width:0}.pie-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pie{width:min(200px,100%)}}
-@media(max-width:650px){.page{padding:98px 9px 20px}.balance-left{grid-template-columns:1fr}.pie-layout{grid-template-columns:1fr}.pie{width:min(200px,100%)}.pie-item{font-size:14px}.balance-table th,.balance-table td{padding:8px 5px;font-size:16px}.balance-table th:first-child,.balance-table td:first-child{width:34%}.detail-body{max-height:320px}.detail-table th,.detail-table td{padding:8px 6px;font-size:16px}}
+@media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.balance-left .card{min-width:0}}
+@media(max-width:650px){.page{padding:98px 9px 20px}.balance-left{grid-template-columns:1fr}.balance-table th,.balance-table td{padding:8px 5px;font-size:16px}.balance-table th:first-child,.balance-table td:first-child{width:34%}.detail-body{max-height:320px}.detail-table th,.detail-table td{padding:8px 6px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -75,11 +73,8 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <div class="tablewrap"><table class="balance-table revenue-table"><thead><tr><th>Tržby</th><th class="period-prev" id="periodPreviousLabel">Předchozí</th><th class="period-current" id="periodCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead><tbody><tr data-detail-hover="consumers" tabindex="0"><td>Odběratelé</td><td class="period-prev" id="revenuePrevious">— Kč</td><td class="period-current" id="revenueCurrent">— Kč</td><td class="period-total" id="revenueTotal">— Kč</td></tr></tbody></table></div>
 </section>
 <section class="card pie-card" data-detail-hover="sources">
-<h2>Koláč rozdělení tržeb</h2>
-<div class="pie-layout">
-<div><div class="pie" id="balancePie" role="img" aria-label="Koláč rozdělení tržeb"></div></div>
-<div><p class="pie-period" id="piePeriodNote">Načítám rozdělení…</p><div class="pie-legend" id="balancePieLegend"></div></div>
-</div>
+<div id="balanceDonutWidget" aria-live="polite">Načítám rozdělení tržeb…</div>
+<p class="pie-period" id="piePeriodNote">Načítám rozdělení…</p>
 </section>
 </div>
 <section class="card expenses-card">
@@ -109,6 +104,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <div class="detail-body" id="detailBody"><div class="detail-empty">Čekám na načtení měsíčních podkladů…</div></div>
 </section>
 </main>
+<script src="GPT-data/enerkom-graf.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -203,16 +199,6 @@ function appendDetailTable(headers,rows,totalAmount,kind){
  totalCells.forEach((value,i)=>{const td=document.createElement("td");td.textContent=value;if(i===totalCells.length-1||value==="100 %")td.className="num";fr.append(td)});
  tfoot.append(fr);table.append(tfoot);body.append(table);
 }
-function fitPieToColumns(){
- const pie=$("balancePie"),right=document.querySelector(".expenses-card"),revenue=document.querySelector(".revenue-card"),pieCard=document.querySelector(".pie-card"),heading=pieCard?.querySelector("h2"),legend=$("balancePieLegend");
- if(!pie||!right||!revenue||!pieCard||!heading)return;
- if(window.innerWidth<=950){pie.style.width="min(200px,100%)";return}
- const cardStyle=window.getComputedStyle(pieCard),headingStyle=window.getComputedStyle(heading);
- const chrome=parseFloat(cardStyle.paddingTop||0)+parseFloat(cardStyle.paddingBottom||0)+2+heading.offsetHeight+parseFloat(headingStyle.marginBottom||0);
- const available=right.getBoundingClientRect().height-revenue.getBoundingClientRect().height-14-chrome;
- const diameter=Math.max(140,available,legend?.getBoundingClientRect().height||0);
- pie.style.width=Math.floor(diameter)+"px";
-}
 function renderDetail(kind,details,totals){
  const titles={sources:"Výrobní zdroje",consumers:"Odběrná místa",acquisition:"Akviziční odměny",work:"Práce · sdílení s kladnou marží",marfy:"MARFY · veškeré sdílení",enerkom:"Zůstatek ENERKOMu"};
  const captions={sources:"Celkový soupis výrobních zdrojů. Procento vyjadřuje podíl zdroje na součtu všech tržeb výrobní strany.",consumers:"Celkový soupis odběrných míst. Procento vyjadřuje podíl odběru na součtu všech tržeb odběrné strany.",acquisition:"Přímé a nepřímé nároky podle uložených měsíčních Ekonomika-reportů; každá výrobní i odběrná strana je vedena samostatně.",work:"Pouze relace s kladnou marží. Částka odpovídá 0,25 Kč za každou sdílenou kWh na těchto relacích.",marfy:"Všechny relace se sdílenou energií. Částka odpovídá 0,20 Kč za každou sdílenou kWh.",enerkom:"Zůstatek je rozdíl po odečtení všech ostatních položek od celkových tržeb."};
@@ -255,34 +241,23 @@ function renderStats(previous,current,total,previousPeriod,period,loaded,missing
 }
 function renderPie(total,period,loaded){
  const values=[
-  {name:"Zdroje",value:total.sources,color:"#4f8a57",side:"#315d37"},
-  {name:"Akvizice",value:total.acquisition,color:"#2673a8",side:"#174b70"},
-  {name:"Práce",value:total.work,color:"#e58b2a",side:"#965514"},
-  {name:"MARFY",value:total.marfy,color:"#9270aa",side:"#60476f"},
-  {name:"ENERKOM",value:total.enerkom,color:"#7a817d",side:"#4d5550"}
- ];
- const positive=values.filter(x=>x.value>0),sum=positive.reduce((n,x)=>n+x.value,0);
+  {name:"Zdroje",amount:total.sources,color:"#4f8a57"},
+  {name:"Akvizice",amount:total.acquisition,color:"#2673a8"},
+  {name:"Práce",amount:total.work,color:"#e58b2a"},
+  {name:"MARFY",amount:total.marfy,color:"#9270aa"},
+  {name:"ENERKOM",amount:total.enerkom,color:"#7a817d"}
+ ].filter(item=>item.amount>0);
+ const sum=values.reduce((n,item)=>n+item.amount,0);
  if(!(sum>0))throw new Error("Tržby pro koláč jsou nulové nebo záporné.");
- let start=0;
- const slices=positive.map(item=>{
-  const end=start+item.value/sum*100,gap=Math.min(.85,(end-start)*.18);
-  const a=start.toFixed(3),b=(start+gap).toFixed(3),c=(end-gap).toFixed(3),d=end.toFixed(3);
-  const segment="transparent "+a+"% "+b+"%, "+item.color+" "+b+"% "+c+"%, transparent "+c+"% "+d+"%";
-  const sideSegment="transparent "+a+"% "+b+"%, "+item.side+" "+b+"% "+c+"%, transparent "+c+"% "+d+"%";
-  start=end;return {...item,segment,sideSegment};
+ if(!window.EnerkomDonutChart||typeof window.EnerkomDonutChart.render!=="function")throw new Error("Knihovna grafu EnerkomDonutChart se nenačetla.");
+ const first=START_PERIOD;
+ window.EnerkomDonutChart.render("#balanceDonutWidget",{
+  title:"Rozdělení tržeb · "+monthLabel(first)+" až "+monthLabel(period),
+  subtitle:"",
+  currency:"Kč",
+  items:values
  });
- $("balancePie").style.setProperty("--pie-gradient","conic-gradient("+slices.map(x=>x.segment).join(",")+")");
- $("balancePie").style.setProperty("--pie-side-gradient","conic-gradient("+slices.map(x=>x.sideSegment).join(",")+")");
- $("balancePie").setAttribute("aria-label",slices.map(x=>x.name+": "+money(x.value)+" Kč").join("; "));
- $("balancePieLegend").replaceChildren();
- for(const item of slices){
-  const line=document.createElement("div");line.className="pie-item";
-  const swatch=document.createElement("span");swatch.className="pie-swatch";swatch.style.background=item.color;
-  const name=document.createElement("span");name.className="pie-name";name.textContent=item.name;
-  const value=document.createElement("span");value.className="pie-value";value.textContent=money(item.value)+" Kč · "+(item.value/sum*100).toLocaleString("cs-CZ",{maximumFractionDigits:1})+" %";
-  line.append(swatch,name,value);$("balancePieLegend").append(line);
- }
- $("piePeriodNote").textContent="Celkem "+money(sum)+" Kč · "+loaded+" měsíční reporty · od 1.11.2026 do "+monthLabel(period);
+ $("piePeriodNote").textContent="Součet kladných položek "+money(sum)+" Kč · "+loaded+" měsíčních reportů · od 1.11.2026 do "+monthLabel(period);
  if(total.enerkom<0)$("piePeriodNote").textContent+=" · Náklady převyšují tržby o "+money(-total.enerkom)+" Kč.";
 }
 async function load(){
@@ -311,15 +286,12 @@ async function load(){
   renderStats(previous,current,total,previousPeriod,period,loaded,missing);
   renderPie(total,period,loaded);
   renderDetail("sources",details,total);
-  fitPieToColumns();
   window.__balanceDetailState={details,totals:total};
  }catch(error){
   $("summaryStatus").className="summary-foot status error";
   $("summaryStatus").textContent="Bilanci se nepodařilo sestavit: "+String(error.message||error);
   $("piePeriodNote").textContent="Rozdělení tržeb není dostupné.";
-  $("balancePieLegend").replaceChildren();
-  $("balancePie").style.setProperty("--pie-gradient","conic-gradient(#e8eee8 0 100%)");
-  $("balancePie").style.setProperty("--pie-side-gradient","conic-gradient(#aeb8ae 0 100%)");
+  $("balanceDonutWidget").textContent="Graf nelze načíst: "+String(error.message||error);
  }
 }
 load();
