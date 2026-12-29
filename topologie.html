@@ -198,6 +198,26 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .entity-link{display:inline-block;margin:4px 5px 0 0;padding:4px 7px;border:1px solid #b9cbb9;border-radius:5px;background:#edf5ed;color:#315f37;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .entity-link:hover,.entity-link:focus{outline:2px solid #86a987;outline-offset:1px}
 .entity-dialog-note{padding:10px 12px;border-left:3px solid #9fbea1;background:#f7faf7;color:#526357;font-size:13px;line-height:1.5}
+.entity-relation-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.entity-relation-stat{padding:6px 9px;border:1px solid #dce6dc;border-radius:6px;background:#f8fbf8;color:#405b43;font-size:13px;font-weight:700}
+.entity-relation-focus{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:9px 11px;border:1px solid #cbd9cb;border-radius:7px;background:#f6faf6;color:#405b43;font-size:13px}
+.entity-relation-clear{border:1px solid #b9cbb9;border-radius:5px;background:#fff;color:#315f37;padding:5px 8px;font:inherit;font-weight:700;cursor:pointer}
+.entity-relation-groups{display:grid;gap:7px}
+.entity-relation-group{border:1px solid #dce6dc;border-radius:7px;background:#fff;overflow:hidden}
+.entity-relation-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;cursor:pointer;color:#294d2c;font-size:14px;font-weight:700}
+.entity-relation-group summary small{color:#64748b;font-size:12px;font-weight:600;white-space:nowrap}
+.entity-relation-group[open] summary{background:#f5f9f5;border-bottom:1px solid #e4ebe4}
+.entity-relation-source{padding:9px 11px;border-bottom:1px solid #edf1ed;color:#64748b;font-size:12px}
+.entity-relation-edges{display:grid;gap:6px;padding:9px 11px}
+.entity-relation-edge{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:7px;align-items:center;padding:7px;border-radius:6px;background:#f8faf8}
+.entity-relation-node{min-width:0;border:1px solid #cbd9cb;border-radius:5px;background:#fff;color:#315f37;padding:6px 8px;text-align:left;font:inherit;font-size:13px;font-weight:700;overflow-wrap:anywhere;cursor:pointer}
+.entity-relation-node:hover,.entity-relation-node:focus{outline:2px solid #86a987;outline-offset:1px}
+.entity-relation-arrow{text-align:center;color:#648a67;font-size:18px;font-weight:800}
+.entity-relation-target{min-width:0}
+.entity-relation-target small{display:block;margin:3px 2px 0;color:#7b8790;font-size:11px;line-height:1.35}
+.entity-relation-source-label{color:#64748b;font-size:11px;font-weight:600}
+.entity-relation-foot{margin-top:9px;color:#7b8790;font-size:12px;line-height:1.45}
+@media(max-width:620px){.entity-relation-edge{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:4px;padding:5px}.entity-relation-node{padding:6px;font-size:12px}.entity-relation-group summary{align-items:flex-start;flex-direction:column;gap:3px}}
 .entity-dialog-empty{padding:12px;border:1px dashed #cbd9cb;border-radius:6px;color:#7b8790;font-size:13px}
 @media(max-width:620px){.entity-field{grid-template-columns:1fr;gap:4px}.entity-dialog-head{padding:12px}.entity-dialog-body{padding:12px}}
 
@@ -505,6 +525,94 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   if(id==='eans'&&name==='acquisitionMemberId')return ['members'];
   return targets[name]?[targets[name]]:[];
  }
+ const RELATION_PATHS={links:'DATA_WEB/CLENOVE/vazby.json',members:'DATA_WEB/CLENOVE/clenove.json',sites:'DATA_WEB/CLENOVE/energeticka-mista.json',eans:'DATA_WEB/CLENOVE/eany.json'};
+ let relationDataPromise=null;
+ function loadRelationData(){
+  if(!relationDataPromise){
+   relationDataPromise=Promise.all(Object.entries(RELATION_PATHS).map(async entry=>{
+    const response=await fetch(RAW+entry[1],{cache:'no-store'});
+    if(!response.ok)throw new Error('Nelze načíst '+entry[1]+' (HTTP '+response.status+').');
+    const data=await response.json();
+    if(!Array.isArray(data))throw new Error('Soubor '+entry[1]+' nemá očekávaný seznam záznamů.');
+    return data;
+   })).then(data=>{
+    const result={links:data[0],members:new Map(),sites:new Map(),eans:new Map()};
+    data[1].forEach(x=>result.members.set(x.id,x));
+    data[2].forEach(x=>result.sites.set(x.id,x));
+    data[3].forEach(x=>result.eans.set(x.id,x));
+    result.records=new Map();
+    [result.members,result.sites,result.eans].forEach(map=>map.forEach((value,key)=>result.records.set(key,value)));
+    return result;
+   });
+  }
+  return relationDataPromise;
+ }
+ function recordType(id){
+  if(String(id).startsWith('member-'))return 'members';
+  if(String(id).startsWith('site-'))return 'sites';
+  if(String(id).startsWith('ean-'))return 'eans';
+  return '';
+ }
+ function recordTypeLabel(type){
+  return type==='members'?'Člen':type==='sites'?'Energetické místo':type==='eans'?'EAN':'Neznámý záznam';
+ }
+ function recordLabel(id,data){
+  const type=recordType(id),record=data.records.get(id);
+  if(!record)return id+' · záznam nenalezen';
+  if(type==='members')return (record.aliasName||record.name||id)+' · člen';
+  if(type==='sites')return (record.name||id)+' · energetické místo';
+  if(type==='eans')return (record.ean||id)+' · '+(record.direction||'EAN');
+  return id;
+ }
+ function relationNode(id,data){
+  const type=recordType(id);
+  const title=recordLabel(id,data);
+  return '<button type="button" class="entity-relation-node" data-focus-record="'+esc(id)+'" title="'+esc(id)+'">'+esc(title)+'</button>';
+ }
+ async function renderRelationGraph(entityId,focusId){
+  const host=document.getElementById('entityRelationGraph');
+  if(!host)return;
+  host.innerHTML='<div class="entity-dialog-empty">Načítám skutečné datové vazby z JSON…</div>';
+  try{
+   const data=await loadRelationData(),all=data.links;
+   let selected=all;
+   if(focusId){
+    selected=all.filter(x=>x.fromEntity===focusId||x.toEntity===focusId);
+   }else if(entityId==='members'){
+    selected=all.filter(x=>recordType(x.fromEntity)==='members'||recordType(x.toEntity)==='members');
+   }else if(entityId==='sites'){
+    selected=all.filter(x=>recordType(x.fromEntity)==='sites'||recordType(x.toEntity)==='sites');
+   }else if(entityId==='eans'){
+    selected=all.filter(x=>recordType(x.fromEntity)==='eans'||recordType(x.toEntity)==='eans');
+   }else if(entityId!=='links'){
+    selected=[];
+   }
+   const sourceGroups=new Map();
+   selected.forEach(link=>{
+    if(!sourceGroups.has(link.fromEntity))sourceGroups.set(link.fromEntity,[]);
+    sourceGroups.get(link.fromEntity).push(link);
+   });
+   const multiSources=[...new Set(all.map(x=>x.fromEntity))].filter(id=>new Set(all.filter(x=>x.fromEntity===id).map(x=>x.toEntity)).size>1).length;
+   const sourceCount=new Set(all.map(x=>x.fromEntity)).size;
+   const roles=new Set(all.map(x=>x.role)).size;
+   const stats='<div class="entity-relation-summary"><span class="entity-relation-stat">'+all.length+' skutečných vazeb</span><span class="entity-relation-stat">'+roles+' typů vztahů</span><span class="entity-relation-stat">'+sourceCount+' výchozích záznamů</span><span class="entity-relation-stat">'+multiSources+' zdrojů s více cíli</span></div>';
+   const focusBar=focusId?'<div class="entity-relation-focus"><span>Zobrazené vazby kolem: <b>'+esc(recordLabel(focusId,data))+'</b></span><button type="button" class="entity-relation-clear" data-clear-focus>Ukázat všechny vazby entity</button></div>':'';
+   const groups=[...sourceGroups.entries()].sort((a,b)=>recordLabel(a[0],data).localeCompare(recordLabel(b[0],data),'cs'));
+   const markup=groups.map(([source,rows])=>{
+    const uniqueTargets=new Set(rows.map(x=>x.toEntity)).size;
+    const sourceTitle=recordLabel(source,data);
+    const edges=rows.slice().sort((a,b)=>recordLabel(a.toEntity,data).localeCompare(recordLabel(b.toEntity,data),'cs')).map(link=>{
+     const validity=link.validFrom||link.validTo?('Platnost: '+(link.validFrom||'od neurčena')+' – '+(link.validTo||'dosud')):'';
+     return '<div class="entity-relation-edge">'+relationNode(source,data)+'<span class="entity-relation-arrow" aria-hidden="true">→</span><div class="entity-relation-target">'+relationNode(link.toEntity,data)+'<small>'+esc(link.role||'Typ vztahu neuveden')+(validity?' · '+esc(validity):'')+'</small></div></div>';
+    }).join('');
+    return '<details class="entity-relation-group"><summary><span>'+esc(sourceTitle)+'</span><small>→ '+uniqueTargets+' '+(uniqueTargets===1?'cíl':'cíle')+' · '+rows.length+' '+(rows.length===1?'vazba':'vazeb')+'</small></summary><div class="entity-relation-source"><span class="entity-relation-source-label">Výchozí záznam:</span> '+relationNode(source,data)+'</div><div class="entity-relation-edges">'+edges+'</div></details>';
+   }).join('');
+   const empty=focusId?'Pro tento záznam nebyla v vazby.json nalezena žádná přímá vazba.':entityId==='links'?'Soubor vazeb neobsahuje žádné záznamy.':'V evidenci vazeb není pro tuto entitu nalezen žádný přímý vztah.';
+   host.innerHTML=stats+focusBar+(markup?'<div class="entity-relation-groups">'+markup+'</div>':'<div class="entity-dialog-empty">'+empty+'</div>')+'<p class="entity-relation-foot">Šipka vždy vede od <b>fromEntity</b> k <b>toEntity</b>. Počet cílů je počet různých cílových záznamů pro jeden zdroj. Kliknutím na libovolný uzel zobrazíš jeho další přímé vazby. Data se načítají z aktuálních JSON souborů větve main; kontrola referencí v tomto načtení: '+all.filter(x=>data.records.has(x.fromEntity)&&data.records.has(x.toEntity)).length+' / '+all.length+' vazeb má oba konce dohledané.</p>';
+  }catch(error){
+   host.innerHTML='<div class="entity-dialog-empty">Datové vazby se nepodařilo načíst. '+esc(error&&error.message?error.message:String(error))+'</div>';
+  }
+ }
  function openEntity(id){
   const d=defs[id];if(!d)return;
   document.getElementById('entityDialogTitle').textContent=d.title;
@@ -515,11 +623,17 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    return '<div class="entity-field"><div class="entity-field-name">'+esc(n)+'</div><div class="entity-field-desc">'+esc(desc)+(src?'<span class="entity-field-source">Zdroj / poznámka: '+esc(src)+'</span>':'')+links+'</div></div>';
   }).join('')+'</div>':'<div class="entity-dialog-empty">Soubor neobsahuje žádné záznamy. Strukturu záznamu nelze zatím ověřit.</div>';
   const incoming=d.incoming.length?'<ul>'+d.incoming.map(x=>'<li><b>'+esc(x[0])+'</b> – '+esc(x[1])+'</li>').join('')+'</ul>':'<p class="entity-dialog-empty">V aktuální evidenci není doložena další přímá návaznost.</p>';
-  body.innerHTML='<div class="entity-dialog-meta"><span class="entity-dialog-chip">Soubor: <code>'+esc(d.file)+'</code></span><span class="entity-dialog-chip">'+esc(d.count)+'</span><span class="entity-dialog-chip">Klíč: '+esc(d.pk)+'</span><span class="entity-dialog-chip"><a href="'+RAW+esc(d.file)+'" target="_blank" rel="noopener noreferrer">Otevřít zdrojový JSON ↗</a></span></div><div class="entity-dialog-section"><h4>Sloupce a jejich význam</h4>'+fields+'</div><div class="entity-dialog-section"><h4>Kam tato data odkazují a kdo je používá</h4>'+incoming+'</div><div class="entity-dialog-section"><div class="entity-dialog-note">Popis vychází ze struktury JSON na větvi main a z dohledaného používání v kódu. „Odkazuje“ znamená datovou vazbu; „používá“ znamená nalezené čtení v modulu. Textová reference sama o sobě nedokazuje úspěšné provedení za běhu. U prázdných souborů není struktura záznamu domýšlena.</div></div>';
+  body.innerHTML='<div class="entity-dialog-meta"><span class="entity-dialog-chip">Soubor: <code>'+esc(d.file)+'</code></span><span class="entity-dialog-chip">'+esc(d.count)+'</span><span class="entity-dialog-chip">Klíč: '+esc(d.pk)+'</span><span class="entity-dialog-chip"><a href="'+RAW+esc(d.file)+'" target="_blank" rel="noopener noreferrer">Otevřít zdrojový JSON ↗</a></span></div><div class="entity-dialog-section"><h4>Sloupce a jejich význam</h4>'+fields+'</div><div class="entity-dialog-section"><h4>Kam tato data odkazují a kdo je používá</h4>'+incoming+'</div><div class="entity-dialog-section"><h4>Skutečné datové vazby – směr a cíle</h4><div id="entityRelationGraph"></div></div><div class="entity-dialog-section"><div class="entity-dialog-note">Popis vychází ze struktury JSON na větvi main a z dohledaného používání v kódu. Šipky v mapě vycházejí ze skutečných záznamů vazby.json; rozlišení zdroje a cíle odpovídá polím fromEntity a toEntity. Kliknutím na uzel se zobrazí jeho další přímé vazby.</div></div>';
   dialog.showModal();
+  renderRelationGraph(id,null);
  }
  document.querySelectorAll('.entity-open[data-entity]').forEach(b=>b.addEventListener('click',()=>openEntity(b.dataset.entity)));
  body.addEventListener('click',e=>{const b=e.target.closest('[data-open-entity]');if(b)openEntity(b.dataset.openEntity);});
+ body.addEventListener('click',e=>{
+  const focus=e.target.closest('[data-focus-record]');
+  if(focus){renderRelationGraph(document.querySelector('.entity-open[aria-haspopup="dialog"]')?.dataset.entity||'links',focus.dataset.focusRecord);return;}
+  if(e.target.closest('[data-clear-focus]')){const activeTitle=document.getElementById('entityDialogTitle').textContent;const id=Object.keys(defs).find(key=>defs[key].title===activeTitle)||'links';renderRelationGraph(id,null);}
+ });
  document.getElementById('entityDialogClose').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 })();
