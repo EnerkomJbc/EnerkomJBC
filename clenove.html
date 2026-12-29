@@ -678,36 +678,31 @@ body.members-analysis-open{overflow:hidden}
      report=await previousResponse.json();if(report.period!==previousPeriod)return null;
      currentKnown=false;
     }
+    if(!Array.isArray(report.memberAcquisitionTotals))throw Error("Ekonomika-report "+report.period+" neobsahuje předpočítané souhrny členů.");
+    const aggregate=report.memberAcquisitionTotals.find(item=>item.memberId===memberId);
+    const zero={kwh:0,amount:0};
+    const read=(periodName,sideName)=>{
+     const direct=aggregate?.direct?.[periodName]?.[sideName]||zero;
+     const indirect=aggregate?.indirect?.[periodName]?.[sideName]||zero;
+     return {kwh:Number(direct.kwh||0)+Number(indirect.kwh||0),amount:Number(direct.amount||0)+Number(indirect.amount||0)};
+    };
     const previousKnown=currentKnown
      ?report.previousPeriodStatus!=="missing"&&report.previousPeriodStatus!=="incomplete"&&(report.previousPeriodStatus==="baseline-zero"||!!report.periodTotals?.previous)
      :true;
-    const sides={source:{previousKwh:0,currentKwh:currentKnown?0:null,previousAmount:0,currentAmount:currentKnown?0:null},consumer:{previousKwh:0,currentKwh:currentKnown?0:null,previousAmount:0,currentAmount:currentKnown?0:null}};
-    for(const relation of report.relations||[]){
-     for(const sideName of ["source","consumer"]){
-      const a=relation.acquisition?.[sideName];if(!a)continue;
-      const side=sides[sideName],roles=[];
-      if(a.directAcquirerMemberId===memberId)roles.push({name:"Direct",previousShare:Number(a.previousDirectSharePercent??100),currentShare:Number(a.directSharePercent??100)});
-      if(a.indirectAcquirerMemberId===memberId)roles.push({name:"Indirect",previousShare:Number(a.previousIndirectSharePercent??0),currentShare:Number(a.indirectSharePercent??0)});
-      for(const role of roles){
-       if(currentKnown){
-        if(previousKnown){
-         side.previousKwh+=Number(a["previous"+role.name+"Kwh"]??(Number(a.previousKwh||0)*role.previousShare/100));
-         side.previousAmount+=Number(a["previous"+role.name+"Amount"]??(Number(a.previousAmount||0)*role.previousShare/100));
-        }
-        side.currentKwh+=Number(a["current"+role.name+"Kwh"]??(Number(a.currentKwh||0)*role.currentShare/100));
-        side.currentAmount+=Number(a["current"+role.name+"Amount"]??(Number(a.currentAmount||0)*role.currentShare/100));
-       }else{
-        side.previousKwh+=Number(a["total"+role.name+"Kwh"]??(Number(a.totalKwh??a.currentKwh??0)*role.currentShare/100));
-        side.previousAmount+=Number(a["total"+role.name+"Amount"]??(Number(a.totalAmount??a.currentAmount??0)*role.currentShare/100));
-       }
-      }
+    const sides={source:{previousKwh:null,currentKwh:currentKnown?0:null,previousAmount:null,currentAmount:currentKnown?0:null},consumer:{previousKwh:null,currentKwh:currentKnown?0:null,previousAmount:null,currentAmount:currentKnown?0:null}};
+    for(const sideName of ["source","consumer"]){
+     const side=sides[sideName];
+     if(currentKnown){
+      if(previousKnown){const value=read("previous",sideName);side.previousKwh=value.kwh;side.previousAmount=value.amount;}
+      const value=read("current",sideName);side.currentKwh=value.kwh;side.currentAmount=value.amount;
+      if(previousKnown){const total=read("total",sideName);side.totalKwh=total.kwh;side.totalAmount=total.amount;}
+      else{side.totalKwh=null;side.totalAmount=null;}
+     }else{
+      const value=read("total",sideName);side.previousKwh=value.kwh;side.previousAmount=value.amount;
+      side.totalKwh=null;side.totalAmount=null;
      }
     }
-    for(const side of Object.values(sides)){
-     side.totalKwh=currentKnown&&previousKnown?side.previousKwh+side.currentKwh:null;
-     side.totalAmount=currentKnown&&previousKnown?side.previousAmount+side.currentAmount:null;
-    }
-    return {period,previousPeriod,previousPeriodStatus:currentKnown?report.previousPeriodStatus:"loaded",previousKnown,currentKnown,dateFrom:currentKnown?(report.source?.dateFrom||null):null,dateTo:currentKnown?(report.source?.dateTo||null):null,sides};
+    return {period,previousPeriod:currentKnown?previousPeriod:report.period,previousPeriodStatus:currentKnown?report.previousPeriodStatus:"loaded",previousKnown,currentKnown,dateFrom:currentKnown?(report.source?.dateFrom||null):null,dateTo:currentKnown?(report.source?.dateTo||null):null,sides};
    })());
   }
   return acquisitionSummaryCache.get(key);
