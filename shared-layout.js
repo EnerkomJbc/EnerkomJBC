@@ -196,7 +196,9 @@ const APP_VERSION_CURRENT_BUILD_START=3178;
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
   const footerBuild=document.getElementById('appBuildInfo');
-  const historyRange=document.getElementById('version91BuildRange');\n  const version90HistoryRange=document.getElementById('version90BuildRange');\n  const version89HistoryRange=document.getElementById('version89BuildRange');
+  const historyRange=document.getElementById('version91BuildRange');
+  const version90HistoryRange=document.getElementById('version90BuildRange');
+  const version89HistoryRange=document.getElementById('version89BuildRange');
   const version88HistoryRange=document.getElementById('version88BuildRange');
   const version87HistoryRange=document.getElementById('version87BuildRange');
   const version86HistoryRange=document.getElementById('version86BuildRange');
