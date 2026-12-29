@@ -32,9 +32,9 @@ const valuesFrom=(r)=>{
 if(r.cumulative)return {kwh:Number(r.cumulative.kwh||0),source:Number(r.cumulative.sourceAmountExact||0),consumer:Number(r.cumulative.consumerAmountExact||0),margin:Number(r.cumulative.marginExact||0)};
 return {kwh:Number(r.kwhExact||0),source:Number(r.sourceAmountExact||0),consumer:Number(r.consumerAmountExact||0),margin:Number(r.marginExact||0)};
 };
-const previousMap=new Map();
+const previousMap=new Map(),previousRelationMap=new Map();
 if(previousReport&&Array.isArray(previousReport.relations)){
-for(const r of previousReport.relations)previousMap.set(r.eanD+"-"+r.eanO,valuesFrom(r));
+for(const r of previousReport.relations){const key=r.eanD+"-"+r.eanO;previousMap.set(key,valuesFrom(r));previousRelationMap.set(key,r);}
 }
 const currentMap=new Map(),unpriced=[];
 for(const x of edc.relations){
@@ -50,17 +50,20 @@ current=[];
 for(const key of keys){
 const [eanD,eanO]=key.split("-"),old=previousMap.get(key)||zero(),now=currentMap.get(key)||{eanD,eanO,kwh:0,sourceRate:0,consumerRate:0,sourceExact:0,sourceRounded:0,consumerExact:0,consumerRounded:0,marginExact:0,marginRounded:0};
 const total={kwh:old.kwh+now.kwh,source:old.source+now.sourceExact,consumer:old.consumer+now.consumerExact,margin:old.margin+now.marginExact};
-const sourceInfo=eanMap.get(eanD)||{},consumerInfo=eanMap.get(eanO)||{};
-const eligibleNow=now.marginExact>0?now.kwh:0,eligibleOld=old.margin>0?old.kwh:0;
-const sourcePrevPool=eligibleOld*.10,consumerPrevPool=eligibleOld*.10,sourceNowPool=eligibleNow*.10,consumerNowPool=eligibleNow*.10;
+const sourceInfo=eanMap.get(eanD)||{},consumerInfo=eanMap.get(eanO)||{},oldRelation=previousRelationMap.get(key)||{};
+const oldSourceAcq=oldRelation.acquisition&&oldRelation.acquisition.source||null,oldConsumerAcq=oldRelation.acquisition&&oldRelation.acquisition.consumer||null;
+const eligibleNow=now.marginExact>0?now.kwh:0;
+const eligibleOldSource=oldSourceAcq?Number(oldSourceAcq.totalKwh??oldSourceAcq.currentKwh??0):(old.margin>0?old.kwh:0);
+const eligibleOldConsumer=oldConsumerAcq?Number(oldConsumerAcq.totalKwh??oldConsumerAcq.currentKwh??0):(old.margin>0?old.kwh:0);
+const sourcePrevPool=oldSourceAcq?Number(oldSourceAcq.totalAmount??0):eligibleOldSource*.10,consumerPrevPool=oldConsumerAcq?Number(oldConsumerAcq.totalAmount??0):eligibleOldConsumer*.10,sourceNowPool=eligibleNow*.10,consumerNowPool=eligibleNow*.10;
 const row={
 eanD,eanO,kwh:now.kwh,sourceRate:now.sourceRate,consumerRate:now.consumerRate,
 sourceExact:now.sourceExact,sourceRounded:now.sourceRounded,consumerExact:now.consumerExact,consumerRounded:now.consumerRounded,marginExact:now.marginExact,marginRounded:now.marginRounded,
 previous:previousKnown?old:null,current:{kwh:now.kwh,source:now.sourceExact,consumer:now.consumerExact,margin:now.marginExact},total:previousKnown?total:null,
 acquisition:{
 eligible:now.marginExact>0,
-source:{memberId:sourceInfo.memberId,directAcquirerMemberId:sourceInfo.acquisitionMemberId,previousKwh:previousKnown?eligibleOld:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOld+eligibleNow:null,previousAmount:previousKnown?sourcePrevPool:null,currentAmount:sourceNowPool,totalAmount:previousKnown?sourcePrevPool+sourceNowPool:null},
-consumer:{memberId:consumerInfo.memberId,directAcquirerMemberId:consumerInfo.acquisitionMemberId,previousKwh:previousKnown?eligibleOld:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOld+eligibleNow:null,previousAmount:previousKnown?consumerPrevPool:null,currentAmount:consumerNowPool,totalAmount:previousKnown?consumerPrevPool+consumerNowPool:null}
+source:{memberId:sourceInfo.memberId,directAcquirerMemberId:sourceInfo.acquisitionMemberId,previousMemberId:oldSourceAcq?oldSourceAcq.memberId:null,previousDirectAcquirerMemberId:oldSourceAcq?oldSourceAcq.directAcquirerMemberId:null,identitySource:oldSourceAcq?"saved-previous-report":"current-ean-register",previousKwh:previousKnown?eligibleOldSource:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOldSource+eligibleNow:null,previousAmount:previousKnown?sourcePrevPool:null,currentAmount:sourceNowPool,totalAmount:previousKnown?sourcePrevPool+sourceNowPool:null},
+consumer:{memberId:consumerInfo.memberId,directAcquirerMemberId:consumerInfo.acquisitionMemberId,previousMemberId:oldConsumerAcq?oldConsumerAcq.memberId:null,previousDirectAcquirerMemberId:oldConsumerAcq?oldConsumerAcq.directAcquirerMemberId:null,identitySource:oldConsumerAcq?"saved-previous-report":"current-ean-register",previousKwh:previousKnown?eligibleOldConsumer:null,currentKwh:eligibleNow,totalKwh:previousKnown?eligibleOldConsumer+eligibleNow:null,previousAmount:previousKnown?consumerPrevPool:null,currentAmount:consumerNowPool,totalAmount:previousKnown?consumerPrevPool+consumerNowPool:null}
 }
 };
 current.push(row);
