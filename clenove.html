@@ -659,7 +659,7 @@ body.members-analysis-open{overflow:hidden}
  let preferenceArchivePendingOverlay=null;
  let preferenceArchivePendingStatus=null;
  const acquisitionRulesCache=new Map();
- function activeAcquisitionPeriod(){if(/^\\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
+ function activeAcquisitionPeriod(){if(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
  async function loadEanAcquisitionAssignment(ean){const period=activeAcquisitionPeriod();if(!acquisitionRulesCache.has(period)){acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");return r.json();}));}const rules=await acquisitionRulesCache.get(period);if(rules.period!==period)throw Error("Měsíční evidence Akvizice neodpovídá období "+period+".");return {period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
  function memberHasAcquisition(memberId){return (data.acquisitionAssignments||[]).some(a=>a.directAcquirerMemberId===memberId||a.indirectAcquirerMemberId===memberId);}
  const acquisitionSummaryCache=new Map();
