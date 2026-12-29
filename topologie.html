@@ -209,37 +209,36 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <p class="topology-intro">Zjednodušený tok dat od zdrojových systémů přes společné úložiště až po stránky aplikace. Šipky ukazují hlavní směr předávání a využití dat, nikoli každé jednotlivé volání funkce.</p>
   <div class="topology-flow">
    <div class="flow-column">
-    <div class="flow-node external"><strong>EDC</strong><span>Exporty výroby, sdílení a sestavy EAN; vstupní CSV.</span></div>
-    <div class="flow-node external"><strong>MARFY</strong><span>Přehledy a sestavy skupiny; vstupní CSV.</span></div>
-    <div class="flow-node external"><strong>SPOT</strong><span>Spotové ceny; archivní měsíční CSV.</span></div>
+    <div class="flow-node external"><strong>EDC</strong><span>Zdrojové dávky s původními 15minutovými hodnotami. Originály se archivují; další ENERKOM zpracování používá hodinová data.</span></div>
+    <div class="flow-node external"><strong>MARFY</strong><span>Importní přehledy a sestavy skupiny. Slouží ke kontrole členských údajů a porovnání fakturace.</span></div>
+    <div class="flow-node external"><strong>SPOT</strong><span>Měsíční zdrojové ceny a hodinové soubory pro grafové přehledy.</span></div>
    </div>
    <div class="flow-column">
-    <div class="flow-arrow">→</div>
-    <div class="flow-node primary"><strong>DATA_WEB/2026</strong><span><code>data_edc/</code>, <code>data_marfy/</code>, <code>data_spot/</code>; zdrojové a archivní soubory.</span></div>
-    <div class="flow-node primary"><strong>DATA_WEB/manifest.json</strong><span>Katalog CSV: cesta, zdroj, typ, skupina, období a stav souboru.</span></div>
-    <div class="flow-node primary"><strong>DATA_WEB/CLENOVE</strong><span>Strukturovaná evidence členů, míst, EAN a jejich vazeb v JSON.</span></div>
+    <div class="flow-node primary"><strong>Zdrojové archivy DATA_WEB</strong><span><code>2026/data_edc/</code>, <code>2027/data_edc/</code>, <code>data_marfy/</code>, <code>data_spot/</code> – originální vstupy.</span></div>
+    <div class="flow-node primary"><strong>DATA_WEB/HOURLY/{rok}/</strong><span><code>edc_vyroba_YYYY-MM.csv</code>, <code>edc_sdileni_YYYY-MM.csv</code>, <code>spot_YYYY-MM.csv</code> – hodinové provozní podklady.</span></div>
+    <div class="flow-node primary"><strong>DATA_WEB/CLENOVE/</strong><span>Členové, energetická místa, EAN, časové vazby, oprávnění a zvýhodnění.</span></div>
+    <div class="flow-node"><strong>DATA_WEB/manifest.json</strong><span>Katalog souborů pro InfoUPLOAD; není sám o sobě datovým skladem.</span></div>
    </div>
    <div class="flow-column">
-    <div class="flow-arrow">→</div>
-    <div class="flow-node primary"><strong>SDS – Společná datová služba</strong><span>Cílová centrální vrstva: jednou zpracované a uložené hodinové, denní, měsíční a roční agregace pro všechny stránky.</span></div><div class="flow-node"><strong>DATA_WEB/HOURLY</strong><span>Současné hodinové soubory výroby, sdílení a SPOT; část vstupů se zatím dále zpracovává až v prohlížeči.</span></div>
-    <div class="flow-node"><strong>DATA_WEB/pribeh</strong><span>Aktuální stav příběhu a jeho prezentační obsah.</span></div>
-    <div class="flow-node"><strong>Společné skripty</strong><span>Načítání, ovládání hlavičky, přístup do kartotéky a grafové pohledy.</span></div>
+    <div class="flow-node primary"><strong>Ekonomika-report JSON</strong><span><code>DATA_WEB/EKONOMIKA/report-YYYY-MM.json</code> – měsíční relace, ceny, marže, kvalifikované kWh a kumulované hodnoty.</span></div>
+    <div class="flow-node primary"><strong>Předpočítané souhrny členů</strong><span><code>memberAcquisitionTotals</code> – součty podle člena, přímé/nepřímé role, EANd/EANo a předchozího, aktuálního a celkového období.</span></div>
+    <div class="flow-node primary"><strong>Měsíční Akvizice JSON</strong><span><code>DATA_WEB/AKVIZICE/YYYY-MM.json</code> – zdroj identity přímých/nepřímých akvizitorů a jejich podílů pro daný měsíc.</span></div>
+    <div class="flow-node"><strong>Cenová pravidla</strong><span><code>DATA_WEB/EKONOMIKA/cenove-skupiny.json</code> – sazby zdroje a odběratele pro dvojice EANd → EANo.</span></div>
    </div>
    <div class="flow-column">
-    <div class="flow-node primary"><strong>index.html</strong><span>Hlavní přehled, mapa a měsíční grafy.</span></div>
-    <div class="flow-node primary"><strong>alokace.html</strong><span>Výpočty a pracovní rozhraní alokací.</span></div>
-    <div class="flow-node primary"><strong>clenove.html</strong><span>Kartotéka a kontrola vazeb EAN vůči EDC a MARFY.</span></div>
-    <div class="flow-node primary"><strong>topologie.html</strong><span>Tento technický přehled.</span></div>
+    <div class="flow-node primary"><strong>Index</strong><span>Hlavní přehled, mapa, měsíční a hodinové grafy.</span></div>
+    <div class="flow-node primary"><strong>Alokace</strong><span>Pracovní výpočet a úprava sdílení; výpočetní část používá worker.</span></div>
+    <div class="flow-node primary"><strong>Členové / Kartotéka</strong><span>Čte evidenci a hotové akviziční souhrny členů z Ekonomika-reportu; znovu nesčítá relace.</span></div>
+    <div class="flow-node primary"><strong>Akvizice</strong><span>Čte měsíční pravidla a Ekonomika-report; souhrn akvizitorů zatím skládá z jednotlivých relací v prohlížeči.</span></div>
+    <div class="flow-node primary"><strong>Ekonomika · Fakturace</strong><span>Ekonomika vytváří reporty; Fakturace vede pracovní přehledy a kontrolu proti MARFY.</span></div>
+    <div class="flow-node"><strong>Dokumenty · Topologie</strong><span>Dokumenty komunikují se samostatnou Apps Script službou; Topologie zobrazuje strukturu a dohledané reference.</span></div>
    </div>
   </div>
-  <div class="flow-note"><strong>SDS – stav a princip:</strong> SDS je cílová společná datová vrstva, nikoli pouhá cache prohlížeče. Zdrojová data se mají zpracovat centrálně jednou, uložit jako hotové agregace a zpřístupnit všem modulům. Stránka načítá pouze potřebnou úroveň dat. Uzavřená období se znovu nepřepočítávají; otevřená se aktualizují při nových datech a opravách. <strong>Plná SDS zatím není implementována:</strong> současný modul Ekonomiky stále načítá hodinové EDC CSV a měsíční relace sčítá v prohlížeči; šestihodinová cache je pouze pomocná klientská cache. Návštěvník běžně pracuje s webem 5–10 minut, při podrobnější kontrole do 15 minut, proto optimalizujeme rychlé načtení a přepínání pohledů, nikoli dlouhodobé držení dat v paměti. <a href="PRINCIPY-WEBU-A-DAT-SDS.md">Principy webu a SDS</a> · <a href="SDS-AUDIT-DATOVYCH-ZDROJU.md">Audit datových zdrojů</a>.</div>
+  <div class="flow-note"><strong>SDS – skutečný stav:</strong> měsíční Ekonomika-report už ukládá hotové souhrny akvizičních přínosů podle člena. Kartotéka je pouze načítá. Plná SDS ale ještě není dokončená: Ekonomika při sestavení měsíce stále načítá hodinové EDC CSV a skládá měsíční relace v prohlížeči. Hotové souhrny členů jsou implementovanou částí SDS, nikoli důkazem, že už všechny moduly používají centrální předpočítané denní, měsíční a roční agregace.</div>
+  <div class="flow-note"><strong>Časová pravidla:</strong> aktuální měsíc je otevřený a doplňuje se novými dávkami EDC. Předchozí měsíce jsou proběhlá období, ale lze je opravit novými nebo opravenými daty. Oprava měsíce vyžaduje obnovit jeho report, navazující kumulované reporty a souhrny v dalších měsících.</div>
+  <div class="flow-note"><strong>Akviziční výpočet:</strong> každá relace EANd → EANo má samostatný nárok výrobní i odběrné strany. Odměna vzniká pouze při kladné marži. Měsíční JSON Akvizice určuje identitu a podíly akvizitorů; report ukládá výsledek po stranách a souhrny podle člena. Historické měsíce zachovávají tehdejší podíly.</div>
   <div class="flow-note monitor-measure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Měření dat a výpočtů je aktivní.</strong> Po zapnutí systémového monitoru tlačítkem GRAF se průběžně sledují datové záznamy a výpočetní časy stránek Index, Alokace a Členové.</span></div>
-  <div class="flow-note"><strong>Důležité rozlišení:</strong> <code>manifest.json</code> popisuje katalog CSV souborů v DATA_WEB; není to vlastní datový sklad ani úplný popis všech HTML, JS a CSS závislostí. Struktura souborů a volání aplikace se proto evidují v samostatných pohledech této stránky.</div>
-
-  <div class="flow-note"><strong>EDC – konkrétní datová cesta:</strong> vstupní exporty jsou ukládány do <code>DATA_WEB/2026/data_edc/</code> a <code>DATA_WEB/2027/data_edc/</code>. Provozní hodinové výstupy jsou v <code>DATA_WEB/HOURLY/{rok}/edc_vyroba_YYYY-MM.csv</code> a <code>edc_sdileni_YYYY-MM.csv</code>. Používají je zejména Index, Alokace a Ekonomika; konkrétní čtení jednotlivých modulů zobrazuje níže dynamická mapa.</div>
-  <div class="flow-note"><strong>MARFY – konkrétní datová cesta:</strong> zdrojové přehledy a sestavy jsou v <code>DATA_WEB/2026/data_marfy/</code> a <code>DATA_WEB/2027/data_marfy/</code>. Členská evidence je samostatně vedena v <code>DATA_WEB/CLENOVE/</code> – zejména <code>clenove.json</code>, <code>eany.json</code>, <code>energeticka-mista.json</code> a <code>vazby.json</code>. Nejde o totožné úložiště: importní zdroje MARFY a provozní kartotéka mají odlišné role.</div>
-  <div class="flow-note"><strong>SPOT – konkrétní datová cesta:</strong> v aktuálním repozitáři jsou zdrojové měsíční soubory v <code>DATA_WEB/2026/data_spot/</code> a hodinové soubory pro graf v <code>DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv</code>. Grafový modul <code>graph-tabs.js</code> načítá hodinový soubor. Případná samostatná cesta <code>DATA_WEB/SPOT/</code> se zobrazí až tehdy, pokud v repozitáři skutečně existuje.</div>
-  <div class="flow-note"><strong>Členové a fakturace:</strong> <code>clenove.html</code> čte členskou evidenci z <code>DATA_WEB/CLENOVE/</code> a nastavení fakturace z <code>DATA_WEB/fakturace-nastaveni.json</code>. Zápis nastavení fakturace zajišťuje serverová služba <code>ENERKOM-Kartoteka.gs</code> přes operaci <code>saveBillingSettings</code>.</div>
+  <div class="flow-note"><strong>Jak číst dynamickou mapu:</strong> níže uvedená mapa načítá inventář z GitHub větve <code>main</code> a hledá textové reference v aktuálních souborech. Nález cesty v kódu dokládá deklarovanou vazbu, nikoli sám o sobě úspěšné provedení za běhu.</div>
   <section class="live-map" aria-labelledby="liveMapTitle">
    <div class="live-map-tabs" role="tablist" aria-label="Zobrazení dynamické mapy">
     <button class="live-map-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="liveMapSpider">Datové vazby</button>
