@@ -43,7 +43,7 @@
 .members-loading{padding:18px;color:#64748b;font-size:16px}
 .members-error{padding:18px;color:#9b2c2c;font-size:16px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:16px}
-.members-acquisition-group{margin:0 0 12px;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}
+.members-acquisition-group{margin:0 0 12px;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}.members-acquisition-summary-wrap{overflow-x:auto;padding:0 10px 8px}.members-acquisition-summary-table{min-width:760px;font-size:14px}.members-acquisition-summary-table th,.members-acquisition-summary-table td{white-space:nowrap}.members-acquisition-summary-table th:not(:first-child),.members-acquisition-summary-table td:not(:first-child){text-align:right}.members-acquisition-summary-table .members-acquisition-total{font-weight:700}.members-acquisition-num{font-variant-numeric:tabular-nums}
 .members-acquisition-toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:8px 11px;border:0;background:#f7faf7;color:#334155;text-align:left;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
 .members-acquisition-toggle:hover{background:#edf5ee}
 .members-acquisition-arrow{width:18px;flex:0 0 18px;color:#64748b;font-size:20px;line-height:1;text-align:center}
@@ -663,7 +663,41 @@ body.members-analysis-open{overflow:hidden}
  async function loadEanAcquisitionAssignment(ean){const period=activeAcquisitionPeriod();if(!acquisitionRulesCache.has(period)){acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");return r.json();}));}const rules=await acquisitionRulesCache.get(period);if(rules.period!==period)throw Error("Měsíční evidence Akvizice neodpovídá období "+period+".");return {period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
  function memberHasAcquisition(memberId){return (data.acquisitionAssignments||[]).some(a=>a.directAcquirerMemberId===memberId||a.indirectAcquirerMemberId===memberId);}
  const acquisitionSummaryCache=new Map();
- async function loadMemberAcquisitionSummary(memberId){const period=activeAcquisitionPeriod(),key=period+"|"+memberId;if(!acquisitionSummaryCache.has(key)){acquisitionSummaryCache.set(key,fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"}).then(async r=>{if(!r.ok)return null;const report=await r.json();if(report.period!==period)return null;const result={period,previousAmount:0,currentAmount:0,totalAmount:0,previousKwh:0,currentKwh:0,totalKwh:0};for(const row of report.relations||[]){for(const side of ["source","consumer"]){const a=row.acquisition&&row.acquisition[side];if(!a)continue;const direct=a.directAcquirerMemberId===memberId,indirect=a.indirectAcquirerMemberId===memberId;if(!direct&&!indirect)continue;const share=direct?Number(a.directSharePercent??100):Number(a.indirectSharePercent??0),previousShare=direct?Number(a.previousDirectSharePercent??100):Number(a.previousIndirectSharePercent??0);const amountKey=direct?"Direct":"Indirect";result.previousAmount+=Number(a["previous"+amountKey+"Amount"]??(Number(a.previousAmount||0)*previousShare/100));result.currentAmount+=Number(a["current"+amountKey+"Amount"]??(Number(a.currentAmount||0)*share/100));result.totalAmount+=Number(a["total"+amountKey+"Amount"]??(Number(a.totalAmount||0)*share/100));result.previousKwh+=Number(a.previousKwh||0)*previousShare/100;result.currentKwh+=Number(a.currentKwh||0)*share/100;result.totalKwh+=Number(a.totalKwh||0)*share/100;}}return result;}));}return acquisitionSummaryCache.get(key);}
+ async function loadMemberAcquisitionSummary(memberId){
+  const period=activeAcquisitionPeriod(),key=period+"|"+memberId;
+  if(!acquisitionSummaryCache.has(key)){
+   acquisitionSummaryCache.set(key,fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"}).then(async response=>{
+    if(!response.ok)return null;
+    const report=await response.json();if(report.period!==period)return null;
+    const previousPeriod=report.previousPeriod||"";
+    const previousKnown=report.previousPeriodStatus!=="missing"&&report.previousPeriodStatus!=="incomplete"&&(report.previousPeriodStatus==="baseline-zero"||!!report.periodTotals?.previous);
+    const sides={source:{previousKwh:0,currentKwh:0,previousAmount:0,currentAmount:0},consumer:{previousKwh:0,currentKwh:0,previousAmount:0,currentAmount:0}};
+    for(const relation of report.relations||[]){
+     for(const sideName of ["source","consumer"]){
+      const a=relation.acquisition?.[sideName];if(!a)continue;
+      const side=sides[sideName];
+      const roles=[];
+      if(a.directAcquirerMemberId===memberId)roles.push({name:"Direct",previousShare:Number(a.previousDirectSharePercent??100),currentShare:Number(a.directSharePercent??100)});
+      if(a.indirectAcquirerMemberId===memberId)roles.push({name:"Indirect",previousShare:Number(a.previousIndirectSharePercent??0),currentShare:Number(a.indirectSharePercent??0)});
+      for(const role of roles){
+       if(previousKnown){
+        side.previousKwh+=Number(a.previousKwh||0)*role.previousShare/100;
+        side.previousAmount+=Number(a["previous"+role.name+"Amount"]??(Number(a.previousAmount||0)*role.previousShare/100));
+       }
+       side.currentKwh+=Number(a.currentKwh||0)*role.currentShare/100;
+       side.currentAmount+=Number(a["current"+role.name+"Amount"]??(Number(a.currentAmount||0)*role.currentShare/100));
+      }
+     }
+    }
+    for(const side of Object.values(sides)){
+     side.totalKwh=previousKnown?side.previousKwh+side.currentKwh:null;
+     side.totalAmount=previousKnown?side.previousAmount+side.currentAmount:null;
+    }
+    return {period,previousPeriod,previousKnown,dateFrom:report.source?.dateFrom||null,dateTo:report.source?.dateTo||null,sides};
+   }));
+  }
+  return acquisitionSummaryCache.get(key);
+ }
  let currentMemberId="";
  const PERMISSIONS_JSON_URL="DATA_WEB/CLENOVE/opravneni.json";
  const PERMISSIONS_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/opravneni.json";
@@ -753,14 +787,36 @@ body.members-analysis-open{overflow:hidden}
     if(!summary.isConnected)return;
     if(!result){summaryStatus.textContent="Ekonomika-report za "+activeAcquisitionPeriod()+" zatím není uložen.";return;}
     summaryStatus.remove();
-    const values=make("div","members-fields"),money=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" Kč",energy=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:3})+" kWh";
-    field(values,"Předchozí odměna",money(result.previousAmount));
-    field(values,"Aktuální odměna",money(result.currentAmount));
-    field(values,"Celková odměna",money(result.totalAmount));
-    field(values,"Předchozí podíl kWh",energy(result.previousKwh));
-    field(values,"Aktuální podíl kWh",energy(result.currentKwh));
-    field(values,"Celkový podíl kWh",energy(result.totalKwh));
-    summary.append(values);
+    const money=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" Kč";
+    const energy=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:3})+" kWh";
+    const dateLabel=value=>{if(!value)return "";const [y,m,d]=value.split("-");return Number(d)+"."+Number(m)+"."+y;};
+    const range=period=>{if(!period)return "Předchozí období";const [y,m]=period.split("-").map(Number),last=new Date(y,m,0).getDate();return "1."+m+"."+y+"–"+last+"."+m+"."+y;};
+    const currentLabel=result.dateFrom&&result.dateTo?dateLabel(result.dateFrom)+"–"+dateLabel(result.dateTo):"1."+Number(result.period.split("-")[1])+"."+result.period.split("-")[0]+"–průběžně";
+    const tableWrap=make("div","members-acquisition-summary-wrap");
+    const table=make("table","members-attributes members-acquisition-summary-table");
+    const head=make("thead"),headRow=make("tr");
+    ["Období","EANd – kWh","EANd – odměna","EANo – kWh","EANo – odměna","Celkem – kWh","Celkem – odměna"].forEach(label=>headRow.append(make("th","",label)));
+    head.append(headRow);table.append(head);
+    const body=make("tbody");
+    const addRow=(label,kind)=>{
+     const row=make("tr");row.append(make("td",kind==="total"?"members-acquisition-total":"",label));
+     const values=kind==="previous"||kind==="current"?[
+      result.sides.source[kind+"Kwh"],result.sides.source[kind+"Amount"],result.sides.consumer[kind+"Kwh"],result.sides.consumer[kind+"Amount"]
+     ]:[
+      result.sides.source.totalKwh,result.sides.source.totalAmount,result.sides.consumer.totalKwh,result.sides.consumer.totalAmount
+     ];
+     const totalKwh=values[0]===null||values[2]===null?null:Number(values[0]||0)+Number(values[2]||0);
+     const totalAmount=values[1]===null||values[3]===null?null:Number(values[1]||0)+Number(values[3]||0);
+     const cells=[values[0],values[1],values[2],values[3],totalKwh,totalAmount];
+     cells.forEach((value,index)=>{const formatted=value===null?"—":index%2===0?energy(value):money(value);const cell=make("td",index===5&&kind==="total"?"members-acquisition-total":"",formatted);cell.className=(index===0||index===2||index===4)?"members-acquisition-num":"members-acquisition-num";row.append(cell);});
+     body.append(row);
+    };
+    addRow(range(result.previousPeriod), "previous");
+    addRow(currentLabel,"current");
+    addRow("Celkem","total");
+    table.append(body);tableWrap.append(table);summary.append(tableWrap);
+    if(!result.previousKnown)summary.append(make("p","members-source-note","Předchozí období zatím nemá úplný uložený podklad; součet celkem proto není dopočítán."));
+    summary.append(make("p","members-source-note","EANd a EANo se vykazují samostatně. Každá strana relace má vlastní akviziční nárok; součet obou stran je ekonomický součet přínosu, nikoli unikátní fyzicky sdílená energie."));
    }).catch(error=>{if(summary.isConnected)summaryStatus.textContent="Přínos akvizitora se nepodařilo načíst: "+String(error.message||error);});
    const acquiredStatus=make("p","members-source-note","Načítám seznam EANů z měsíční evidence Akvizice…");parent.append(acquiredStatus);
    Promise.all(data.eans.map(async e=>{const loaded=await loadEanAcquisitionAssignment(e.ean);return {ean:e,assignment:loaded.assignment};})).then(items=>{
