@@ -14,8 +14,9 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .sub{color:#64748b;font-size:14px;margin:6px 0}
 .card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-bottom:14px}
 .balance-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-.balance-left{display:grid;gap:0;min-width:0}
-.balance-left .card{min-width:0}
+.balance-left{display:grid;gap:14px;min-width:0}
+.balance-left .card{min-width:0;margin:0}
+.expenses-card{margin:0}
 .revenue-card{align-self:start}
 .pie-card{min-height:0}
 .detail-card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-top:12px}
@@ -202,6 +203,16 @@ function appendDetailTable(headers,rows,totalAmount,kind){
  totalCells.forEach((value,i)=>{const td=document.createElement("td");td.textContent=value;if(i===totalCells.length-1||value==="100 %")td.className="num";fr.append(td)});
  tfoot.append(fr);table.append(tfoot);body.append(table);
 }
+function fitPieToColumns(){
+ const pie=$("balancePie"),right=document.querySelector(".expenses-card"),revenue=document.querySelector(".revenue-card"),pieCard=document.querySelector(".pie-card"),heading=pieCard?.querySelector("h2"),legend=$("balancePieLegend");
+ if(!pie||!right||!revenue||!pieCard||!heading)return;
+ if(window.innerWidth<=950){pie.style.width="min(200px,100%)";return}
+ const cardStyle=window.getComputedStyle(pieCard),headingStyle=window.getComputedStyle(heading);
+ const chrome=parseFloat(cardStyle.paddingTop||0)+parseFloat(cardStyle.paddingBottom||0)+2+heading.offsetHeight+parseFloat(headingStyle.marginBottom||0);
+ const available=right.getBoundingClientRect().height-revenue.getBoundingClientRect().height-14-chrome;
+ const diameter=Math.max(140,available,legend?.getBoundingClientRect().height||0);
+ pie.style.width=Math.floor(diameter)+"px";
+}
 function renderDetail(kind,details,totals){
  const titles={sources:"Výrobní zdroje",consumers:"Odběrná místa",acquisition:"Akviziční odměny",work:"Práce · sdílení s kladnou marží",marfy:"MARFY · veškeré sdílení",enerkom:"Zůstatek ENERKOMu"};
  const captions={sources:"Celkový soupis výrobních zdrojů. Procento vyjadřuje podíl zdroje na součtu všech tržeb výrobní strany.",consumers:"Celkový soupis odběrných míst. Procento vyjadřuje podíl odběru na součtu všech tržeb odběrné strany.",acquisition:"Přímé a nepřímé nároky podle uložených měsíčních Ekonomika-reportů; každá výrobní i odběrná strana je vedena samostatně.",work:"Pouze relace s kladnou marží. Částka odpovídá 0,25 Kč za každou sdílenou kWh na těchto relacích.",marfy:"Všechny relace se sdílenou energií. Částka odpovídá 0,20 Kč za každou sdílenou kWh.",enerkom:"Zůstatek je rozdíl po odečtení všech ostatních položek od celkových tržeb."};
@@ -300,6 +311,7 @@ async function load(){
   renderStats(previous,current,total,previousPeriod,period,loaded,missing);
   renderPie(total,period,loaded);
   renderDetail("sources",details,total);
+  fitPieToColumns();
   window.__balanceDetailState={details,totals:total};
  }catch(error){
   $("summaryStatus").className="summary-foot status error";
