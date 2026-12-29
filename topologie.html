@@ -527,6 +527,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  }
  const RELATION_PATHS={links:'DATA_WEB/CLENOVE/vazby.json',members:'DATA_WEB/CLENOVE/clenove.json',sites:'DATA_WEB/CLENOVE/energeticka-mista.json',eans:'DATA_WEB/CLENOVE/eany.json'};
  let relationDataPromise=null;
+ let activeEntityId=null;
  function loadRelationData(){
   if(!relationDataPromise){
    relationDataPromise=Promise.all(Object.entries(RELATION_PATHS).map(async entry=>{
@@ -615,6 +616,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  }
  function openEntity(id){
   const d=defs[id];if(!d)return;
+  activeEntityId=id;
   document.getElementById('entityDialogTitle').textContent=d.title;
   document.getElementById('entityDialogSubtitle').textContent=d.about;
   const fields=d.fields.length?'<div class="entity-field-list">'+d.fields.map(([n,desc,src])=>{
@@ -632,7 +634,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  body.addEventListener('click',e=>{
   const focus=e.target.closest('[data-focus-record]');
   if(focus){renderRelationGraph(document.querySelector('.entity-open[aria-haspopup="dialog"]')?.dataset.entity||'links',focus.dataset.focusRecord);return;}
-  if(e.target.closest('[data-clear-focus]')){const activeTitle=document.getElementById('entityDialogTitle').textContent;const id=Object.keys(defs).find(key=>defs[key].title===activeTitle)||'links';renderRelationGraph(id,null);}
+  if(e.target.closest('[data-clear-focus]')){renderRelationGraph(activeEntityId||'links',null);}
  });
  document.getElementById('entityDialogClose').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
