@@ -1025,6 +1025,10 @@ rootsRender();
  storyPage:{title:'Příběh ENERKOMu · stránka',sub:'DATA_WEB/pribeh/index.html',kind:'page',x:1930,y:740,w:220,h:78,level:1,status:'Aktivní obsahová stránka',description:'Samostatná obsahová stránka Příběhu. Načítá data.js a grafické podklady ze složky DATA_WEB/pribeh/.'},
  auditDocs:{title:'Dokumentace auditu',sub:'DATA_WEB/DOKUMENTACE/AUDIT/',kind:'data',x:1930,y:870,w:220,h:78,level:3,status:'Aktivní dokumentační obsah',description:'Webově dostupná dokumentace auditu; odkazuje na hlavní audit.html.'}
 
+ ,
+ githubApi:{title:'GitHub API · repozitář',sub:'git/trees/main',kind:'external',x:1450,y:1000,w:220,h:78,level:3,status:'Externí technický zdroj',description:'GitHub API poskytuje Topologii strom repozitáře větve main a metadata souborů.'},
+ storyData:{title:'Data Příběhu',sub:'DATA_WEB/pribeh/data.js',kind:'data',x:1690,y:1000,w:205,h:78,level:3,status:'Aktivní obsahová data',description:'Datový skript načítá JSON podklady Příběhu ENERKOMu pro samostatnou obsahovou stránku.'}
+
  };
  const storage={
  edc:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv'],'Archiv přijatých EDC exportů; originální exporty obsahují intervalová pole Datum, Čas od a Čas do.']],
@@ -1065,7 +1069,7 @@ rootsRender();
  {from:'acqRules',to:'acquisition',label:'Měsíční pravidla → Akvizice',detail:'Stránka zobrazuje přiřazení a podíly platné pro vybraný měsíc.'},
  {from:'report',to:'members',label:'Souhrny členů → Kartotéka',detail:'Kartotéka čte předpočítané memberAcquisitionTotals.'},
  {from:'hourly',to:'allocation',label:'Hodinová EDC výroba a sdílení → Alokace',detail:'OPT-2.06 načítá hodinové soubory výroby a sdílení za šest posledních období; nejde o archiv originálních 15minutových dat.'},
- {from:'edc',to:'allocation',label:'EDC sestavy a spotřební podklady → Alokace',detail:'Alokace načítá EDC sestavy vazeb a EDC spotřební podklady z manifestu DATA_WEB.'},
+ {from:'edcArchive',to:'allocation',label:'Archivní EDC sestavy a spotřební podklady → Alokace',detail:'Alokace čte uložené EDC sestavy vazeb a spotřební podklady z archivu DATA_WEB; nejde o přímé volání externího EDC.'},
  {from:'marfyFiles',to:'allocation',label:'Provozní a konfigurační sestavy MARFY → Alokace',detail:'Alokace z MARFY načítá skutečné sdílení, konfiguraci skupiny, priority a nastavená procenta vazeb.'},
  {from:'allocation',to:'allocationStore',label:'Výsledky OPT → sklad Alokace',detail:'Ukládá aktuální výsledek a historii do ALOKACE/aktualni.json a ALOKACE/historie.json přes Apps Script.'},
  {from:'allocation',to:'edcExport',label:'Vybraný OPT / finál → příprava EDC',detail:'Z přepočtu lze připravit exportní sestavu. Potvrzení finálu a vlastní import do EDC jsou ruční kroky.'},
@@ -1135,7 +1139,7 @@ rootsRender();
 
  ,
  {from:'topology',to:'audit',label:'Topologie → Kontrolní audit',detail:'Topologie otevírá samostatnou stránku kontrolního auditu.'},
- {from:'audit',to:'auditDocs',label:'Audit → dokumentace auditu',detail:'Dokumentace auditu je dostupná jako samostatný webový obsah.'},
+ {from:'auditDocs',to:'audit',label:'Dokumentace → Kontrolní audit',detail:'Dokumentační stránka odkazuje na hlavní audit.html.'},
  {from:'acquisition',to:'acqHelp',label:'Akvizice → nápověda',detail:'Hlavní stránka nabízí samostatnou nápovědu k práci s akvizicí.'},
  {from:'acquisition',to:'acqPortal',label:'Akvizice → přehled pro akvizitora',detail:'Z hlavní evidence vede návazná stránka pro akvizitora.'},
  {from:'hourlyGraph',to:'hourlyGraphPage',label:'Grafový modul → samostatná stránka',detail:'hourly-graph.html načítá stejný modul hourly-graph.js.'},
@@ -1144,10 +1148,20 @@ rootsRender();
  {from:'memberData',to:'memberGraphModules',label:'Členská evidence → grafové moduly',detail:'Grafové moduly pracují s EAN a další členskou evidencí.'},
  {from:'hourly',to:'memberGraphModules',label:'Hodinová EDC → grafy Členové',detail:'Analýzy a grafy Členové načítají hodinové EDC soubory a v prohlížeči skládají období.'},
  {from:'memberGraphModules',to:'members',label:'Grafové moduly → Kartotéka',detail:'Výsledky analýz a grafová data se zobrazují v Kartotéce.'},
- {from:'story',to:'storyPage',label:'Příběhová data → Příběh',detail:'Obsahová stránka načítá data.js a související soubory Příběhu.'},
+ {from:'storyData',to:'storyPage',label:'Příběhová data → stránka Příběhu',detail:'Samostatná stránka načítá DATA_WEB/pribeh/data.js a jeho JSON podklady.'},
  {from:'audit',to:'dataCore',label:'Audit → DATA_CORE',detail:'Kontrolní stránka načítá společný datový modul.'},
  {from:'audit',to:'hourlyGraph',label:'Audit → hodinový graf',detail:'Kontrolní stránka používá sdílený modul hodinového grafu.'},
  {from:'dataCore',to:'allocation',label:'DATA_CORE → Alokace',detail:'Alokace načítá společný datový modul pro sdílené datové funkce.'}
+
+ ,
+ {from:'githubApi',to:'topology',label:'GitHub API → Topologie',detail:'Topologie načítá strom větve main přes GitHub API a poté prohledává vybrané zdrojové soubory.'},
+ {from:'acqHelp',to:'acquisition',label:'Nápověda → Akvizice',detail:'Nápověda odkazuje zpět na hlavní evidenci Akvizice.'},
+ {from:'acqPortal',to:'acquisition',label:'Přehled akvizitora → Akvizice',detail:'Stránka pro akvizitora odkazuje na hlavní evidenci.'},
+ {from:'acqPortal',to:'acqHelp',label:'Přehled akvizitora → nápověda',detail:'Stránka pro akvizitora odkazuje na samostatnou nápovědu.'},
+ {from:'sharedLayout',to:'acqHelp',label:'Společná hlavička → nápověda Akvizice',detail:'akvizice-napoveda.html načítá shared-layout.js.'},
+ {from:'sharedLayout',to:'acqPortal',label:'Společná hlavička → přehled akvizitora',detail:'akvizice-pro-akvizitora.html načítá shared-layout.js.'},
+ {from:'memberAccess',to:'acqHelp',label:'Přístupová práva → nápověda Akvizice',detail:'Nápověda Akvizice načítá member-access.js.'},
+ {from:'memberAccess',to:'acqPortal',label:'Přístupová práva → přehled akvizitora',detail:'Přehled pro akvizitora načítá member-access.js.'}
 
  ];
  let selected='report',activeLevelFilter='all';
