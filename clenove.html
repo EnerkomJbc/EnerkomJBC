@@ -804,7 +804,7 @@ body.members-analysis-open{overflow:hidden}
     const money=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" Kč";
     const energy=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:3})+" kWh";
     const dateLabel=value=>{if(!value)return "";const [y,m,d]=value.split("-");return Number(d)+"."+Number(m)+"."+y;};
-    const range=period=>{if(!period)return "Předchozí období";const [y,m]=period.split("-").map(Number),last=new Date(y,m,0).getDate();return "1."+m+"."+y+"–"+last+"."+m+"."+y;};
+    const range=period=>{if(!period)return "Předchozí období";const [y,m]=period.split("-").map(Number),startYear=m>=11?y:y-1,last=new Date(y,m,0).getDate();return "1.11."+startYear+"–"+last+"."+m+"."+y;};
     const currentLabel=result.currentKnown?(result.dateFrom&&result.dateTo?dateLabel(result.dateFrom)+"–"+dateLabel(result.dateTo):"1."+Number(result.period.split("-")[1])+"."+result.period.split("-")[0]+"–průběžně"):"1."+Number(result.period.split("-")[1])+"."+result.period.split("-")[0]+"–čeká na Ekonomika-report";
     const tableWrap=make("div","members-acquisition-summary-wrap");
     const table=make("table","members-attributes members-acquisition-summary-table");
