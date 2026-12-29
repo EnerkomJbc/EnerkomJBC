@@ -10251,5 +10251,209 @@
     "Předchozí přenos je nulový podle účetního vyrovnání k 31. 10. 2026.",
     "Hodinový zdroj EDC obsahuje 720 řádků za listopad 2026.",
     "Report je pracovní a otevřený; nebyl účetně uzavřen."
+  ],
+  "memberAcquisitionTotalsVersion": 1,
+  "memberAcquisitionTotals": [
+    {
+      "memberId": "member-88be2a25154e",
+      "direct": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 92.19000000000003,
+            "amount": 9.219000000000001
+          },
+          "consumer": {
+            "kwh": 177.56000000000003,
+            "amount": 17.756
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 92.19000000000003,
+            "amount": 9.219000000000001
+          },
+          "consumer": {
+            "kwh": 177.56000000000003,
+            "amount": 17.756
+          }
+        }
+      },
+      "indirect": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        }
+      }
+    },
+    {
+      "memberId": "member-jan-bejdak",
+      "direct": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 115.3,
+            "amount": 11.530000000000001
+          },
+          "consumer": {
+            "kwh": 29.200000000000003,
+            "amount": 2.9200000000000004
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 115.3,
+            "amount": 11.530000000000001
+          },
+          "consumer": {
+            "kwh": 29.200000000000003,
+            "amount": 2.9200000000000004
+          }
+        }
+      },
+      "indirect": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        }
+      }
+    },
+    {
+      "memberId": "member-martin-bernklau",
+      "direct": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 52.60000000000002,
+            "amount": 5.260000000000001
+          },
+          "consumer": {
+            "kwh": 53.33,
+            "amount": 5.333
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 52.60000000000002,
+            "amount": 5.260000000000001
+          },
+          "consumer": {
+            "kwh": 53.33,
+            "amount": 5.333
+          }
+        }
+      },
+      "indirect": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        }
+      }
+    }
   ]
 }
