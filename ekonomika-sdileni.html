@@ -4,7 +4,7 @@
 <h3>Výpočet</h3><p>Zdrojová část = kWh × sazba zdroje. Odběratelská část = kWh × sazba odběratele. Marže ENERKOMU = odběratelská část − zdrojová část. Report ukládá přesné hodnoty i samostatné zaokrouhlené hodnoty pro kontrolu. Souhrny se počítají z přesných částek. Relace bez cenového pravidla se zobrazují odděleně a do oceněných součtů nevstupují.</p>
 <p>Pro akviziční základnu je rozhodující marže uložená u konkrétní relace: relace s marží 0 Kč se nezapočítává, relace s kladnou marží se započítává. Každá relace se posuzuje samostatně za výrobní i odběrnou stranu. Cílově Ekonomika-report načte měsíční soubor Akvizice JSON, který je jediným zdrojem pravdy pro přímého a nepřímého akvizitora a jejich podíly v daném měsíci. Identita obou akvizitorů je pevná; mění se pouze počet a pořadí EAN v konkrétní větvi, a tím procenta podle sazebníku. Nový měsíc převezme předchozí pravidla. Nový EAN upraví od následujícího měsíce pořadí a podíly všech EAN stejné větve; jiné větve neovlivní. Pokud nepřímý akvizitor není určen, má 0 % a přímý 100 %. Při určeném nepřímém platí sazebník 60/40, 70/30, 75/25, 80/20 a 85/15 %. Report podle měsíčního JSON rozdělí kvalifikované kWh a základ 0,10 Kč/kWh pro každou stranu zvlášť. Stejný JSON načte karta EAN; hlavní Akvizice následně sečte kWh a odměny jednotlivých akvizitorů. Toto napojení je cílové pravidlo a v současné stránce ještě není implementováno.</p><p>Finanční tabulka zobrazuje předchozí kumulovaný stav, aktuální měsíc a jejich součet. U listopadu 2026 je předchozí stav nulový podle účetního vyrovnání k 31. 10. 2026. U dalších měsíců se předchozí hodnoty načítají z uloženého reportu předchozího měsíce. Pokud předchozí report chybí, stránka to výslovně označí a nepředstírá, že jde o potvrzenou nulu.</p>
 <h3>Ovládání a výstupy</h3><ul><li><strong>Období</strong> vybere měsíc; <strong>Obnovit EDC</strong> znovu načte podklady a sestaví report v prohlížeči.</li><li><strong>Export CSV MARFY</strong> stáhne CSV s 11 sloupci kompatibilními názvy a pořadím MARFY. Jeden řádek představuje měsíční součet jedné dvojice EANd → EANo, nikoli jednotlivý čtvrthodinový interval.</li><li><strong>Uložit report JSON</strong> odešle aktuální report do Apps Script služby, která jej uloží do centrálního úložiště.</li><li><strong>Uzavřít měsíc</strong> nastaví stav reportu na uzavřený a odešle jej stejnou ukládací cestou. Před uzavřením zkontroluj období, oceněné relace i relace bez pravidla.</li></ul>
-<h3>Důležitá omezení současné implementace</h3><p>Stránka umí report sestavit, exportovat a uložit. Při sestavení vybraného měsíce stránka načítá uložený report předchozího měsíce a jeho kumulované hodnoty používá jako přenesený stav. Vybraný měsíc se stále znovu sestavuje z hodinových EDC dat a cenových pravidel; stránka zatím neobnovuje jeho vlastní uložený výsledek jako pracovní obrazovku. Také zde zatím není dokončena centrální SDS s předpočítanými měsíčními souhrny EAN; pro výpočet se stále stahují hodinová EDC data a měsíční relace se sčítají v prohlížeči.</p>
+<h3>Důležitá omezení současné implementace</h3><p>Stránka umí report sestavit, exportovat a uložit. Při sestavení vybraného měsíce načítá uložený report předchozího měsíce a jeho kumulované hodnoty používá jako přenesený stav. Součástí uloženého reportu jsou také předpočítané souhrny akvizičních přínosů podle člena, role přímého/nepřímého akvizitora a výrobní/odběrné strany, vždy za předchozí, aktuální a celkové období. Kartotéka tyto souhrny pouze načítá; neprochází jednotlivé relace a znovu je nesčítá. Plná centrální SDS zatím dokončena není: samotné sestavení aktuálního měsíce stále načítá hodinová EDC data a skládá měsíční relace v prohlížeči. Při opravě měsíce se musí znovu vytvořit jeho report i všechny navazující kumulované reporty a souhrny.</p>
 <p>Současná funkce sdílení zahrnuje do součtu pouze kladné číselné hodnoty; prázdné a záporné hodnoty se v aktuálním zpracování nezapočítávají. Výsledek proto vždy posuzuj společně se stavem zdrojového EDC souboru a kontrolou MARFY. Předchozí uložený report se načítá z archivu Ekonomika-reportů; jeho kumulované hodnoty tvoří předchozí stav pro další měsíc. Listopad 2026 má výslovně nastavený nulový výchozí přenos.</p></details></main><script src="assets/js/enerkom-data-core.js?v=86"></script><script src="shared-layout.js?v=89-documents-badge-1"></script><script src="member-access.js?v=89-unified-no-reload-2"></script><script>
 (()=>{const $=id=>document.getElementById(id);let current=null,currentReport=null,unpriced=[];const fmt=n=>Number(n).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" Kč";async function load(force){
 $("status").textContent="Načítám měsíční EDC data, cenová pravidla a předchozí Ekonomika-report…";
@@ -86,11 +86,50 @@ for(const [target,source] of [[totalsCurrent,row.current],[totalsPrevious,row.pr
 current.sort((a,b)=>(a.eanD+a.eanO).localeCompare(b.eanD+b.eanO));
 const currentOnly=[...currentMap.values()];
 const sums={kwh:totalsCurrent.kwh,src:totalsCurrent.source,con:totalsCurrent.consumer,margin:totalsCurrent.margin};
+const acquisitionMemberTotalsMap=new Map();
+const emptyAcquisitionSide=()=>({kwh:0,amount:0});
+const ensureAcquisitionMember=memberId=>{
+ if(!acquisitionMemberTotalsMap.has(memberId))acquisitionMemberTotalsMap.set(memberId,{
+  memberId,
+  direct:{previous:{source:emptyAcquisitionSide(),consumer:emptyAcquisitionSide()},current:{source:emptyAcquisitionSide(),consumer:emptyAcquisitionSide()}},
+  indirect:{previous:{source:emptyAcquisitionSide(),consumer:emptyAcquisitionSide()},current:{source:emptyAcquisitionSide(),consumer:emptyAcquisitionSide()}}
+ });
+ return acquisitionMemberTotalsMap.get(memberId);
+};
+for(const relation of current){
+ for(const sideName of ["source","consumer"]){
+  const acquisition=relation.acquisition?.[sideName];if(!acquisition)continue;
+  for(const role of ["direct","indirect"]){
+   const memberId=acquisition[role+"AcquirerMemberId"];if(!memberId)continue;
+   const capitalized=role==="direct"?"Direct":"Indirect",member=ensureAcquisitionMember(memberId),target=member[role];
+   for(const periodName of ["previous","current"]){
+    if(periodName==="previous"&&!previousKnown)continue;
+    const share=Number(acquisition[periodName==="previous"?"previous"+capitalized+"SharePercent":role+"SharePercent"]??(role==="direct"?100:0));
+    const kwh=acquisition[periodName+capitalized+"Kwh"]??(Number(acquisition[periodName+"Kwh"]||0)*share/100);
+    const amount=acquisition[periodName+capitalized+"Amount"]??(Number(acquisition[periodName+"Amount"]||0)*share/100);
+    target[periodName][sideName].kwh+=Number(kwh||0);
+    target[periodName][sideName].amount+=Number(amount||0);
+   }
+  }
+ }
+}
+const memberAcquisitionTotals=[...acquisitionMemberTotalsMap.values()].sort((a,b)=>a.memberId.localeCompare(b.memberId)).map(member=>{
+ const result={memberId:member.memberId};
+ for(const role of ["direct","indirect"]){
+  result[role]={previous:previousKnown?member[role].previous:null,current:member[role].current,total:null};
+  if(previousKnown)result[role].total={
+   source:{kwh:member[role].previous.source.kwh+member[role].current.source.kwh,amount:member[role].previous.source.amount+member[role].current.source.amount},
+   consumer:{kwh:member[role].previous.consumer.kwh+member[role].current.consumer.kwh,amount:member[role].previous.consumer.amount+member[role].current.consumer.amount}
+  };
+ }
+ return result;
+});
 currentReport={
 schemaVersion:2,period,previousPeriod:prevPeriod,previousPeriodStatus:previousStatus,status:"open",
 source:{system:"EDC",url:edc.url,rows:edc.rows,bytes:edc.bytes,dateFrom:edc.dateFrom||null,dateTo:edc.dateTo||null},
 pricingSnapshot:JSON.parse(JSON.stringify(pricePeriod||{period,pairs:[]})),
 acquisitionBasis:{ratePerKwh:0.10,qualification:"marginExact > 0",sides:["source","consumer"],splitHandledBy:"měsíční evidence Akvizice JSON; podíl přímého a nepřímého akvizitora je uložen u každého EAN"},
+memberAcquisitionTotals,
 relations:current.map(r=>({
 eanD:r.eanD,eanO:r.eanO,kwhExact:r.kwh,sourceRate:r.sourceRate,consumerRate:r.consumerRate,
 sourceAmountExact:r.sourceExact,sourceAmountRounded:r.sourceRounded,consumerAmountExact:r.consumerExact,consumerAmountRounded:r.consumerRounded,marginExact:r.marginExact,marginRounded:r.marginRounded,
