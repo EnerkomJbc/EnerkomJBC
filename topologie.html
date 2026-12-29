@@ -223,9 +223,9 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 
 
 /* Procesní relace – samostatný interaktivní diagram */
-.process-launch-row{display:flex;justify-content:flex-end;margin:-4px 0 12px}
 .process-launch-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #86a987;border-radius:7px;background:#e8f2e8;color:#294d2c;font:inherit;font-size:16px;font-weight:750;cursor:pointer}
 .process-launch-btn:hover,.process-launch-btn:focus{background:#dceedd;outline:2px solid #9ab99c;outline-offset:1px}
+.topology-tabs .process-launch-btn{margin-left:auto;align-self:center;white-space:nowrap;flex:0 0 auto}
 .process-dialog{width:min(1420px,calc(100vw - 28px));max-width:1420px;height:min(880px,calc(100vh - 34px));max-height:calc(100vh - 34px);padding:0;border:1px solid #a9c2aa;border-radius:11px;background:#fff;color:#334b36;box-shadow:0 20px 70px rgba(24,44,28,.3)}
 .process-dialog::backdrop{background:rgba(20,34,23,.58)}
 .process-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 20px;background:#edf4ed;border-bottom:1px solid #d5e2d5}
@@ -294,7 +294,6 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  </section>
  
  
-<div class="process-launch-row"><button type="button" class="process-launch-btn" id="openProcessRelations" aria-haspopup="dialog"><span aria-hidden="true">◉</span> Procesní relace</button></div>
 <nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
   <button class="topology-tab" type="button" role="tab" aria-selected="true" aria-controls="topology-flow">Datové propojení</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-er">ER model</button>
@@ -302,6 +301,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-code">Skripty a styly</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-storage">Datová úložiště</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-gas">Google Apps Script</button>
+  <button type="button" class="process-launch-btn" id="openProcessRelations" aria-haspopup="dialog"><span aria-hidden="true">◉</span> Procesní relace</button>
  </nav>
  <section class="topology-panel is-active" id="topology-flow" role="tabpanel">
   <h2>Datové propojení</h2>
