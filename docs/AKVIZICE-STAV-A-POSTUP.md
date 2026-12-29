@@ -7,11 +7,15 @@
 - Sazby přímý/nepřímý: 1. EAN 0,060/0,040; 2. 0,070/0,030; 3. 0,075/0,025; 4. 0,080/0,020; 5.+ 0,085/0,015 Kč/kWh. Součet vždy 0,10 Kč/kWh.
 - Po získání dalšího EANu se nový stupeň použije od následujícího měsíce pro celou větev. Větve jsou nezávislé.
 - Základ pouze z relací EANd→EANo s kladnou marží v uloženém Ekonomika-reportu. Akvizice nesmí znovu agregovat hodinová EDC data ani přepočítávat marži.
-- Každý měsíc vlastní soubor v DATA_WEB/AKVIZICE/. Sazby jsou součástí měsíčního souboru; nový měsíc dědí předchozí.
+- Každý měsíc má vlastní soubor Akvizice JSON v DATA_WEB/AKVIZICE/; je jediným zdrojem pravdy pro akvizitory a podíly daného měsíce.
+- Identita přímého i nepřímého akvizitora je pevná a běžným přechodem měsíce se nemění. Mění se pouze počet/pořadí EAN ve větvi a z něj odvozené podíly.
+- Nový měsíc převezme pravidla předchozího. Nově získaný EAN posune pořadí a od následujícího měsíce upraví podíly všech EAN v téže větvi; jiné větve zůstávají beze změny. Výrobní a odběrné EANy se počítají společně.
+- Při určeném nepřímém akvizitorovi platí sazby přímý/nepřímý: 1. EAN 0,060/0,040; 2. 0,070/0,030; 3. 0,075/0,025; 4. 0,080/0,020; 5.+ 0,085/0,015 Kč/kWh. Pokud nepřímý akvizitor není určen, má 0 % a přímý má 100 %. Součet vždy 0,10 Kč/kWh.
+- Ekonomika-report načte měsíční Akvizice JSON a podle něj rozdělí kvalifikované kWh a odměnu mezi oba akvizitory. Karta EAN načte stejné údaje ze stejného souboru. Hlavní Akvizice sečte reportované kWh a odměny podle akvizitorů; karty členů zobrazí stejné přiřazení a výsledky.
 - Přehled akvizitora: předchozí stav, aktuální přírůstek, celkem. Otevřený měsíc se aktualizuje.
 - Listopad 2026 uzavřen, prosinec 2026 otevřen. Období končí 31.10.2027; finální vyúčtování po EDC dopočtech v listopadu 2027.
 - Oprava uzavřeného měsíce pouze po potvrzení administrátorem; vytvoří novou verzi, původní zůstává. Návazné měsíce se verzovaně přepočítají.
-- Karta člena zobrazí současný přínos v Kč a kWh ze stejné evidence jako souhrnná tabulka.
+- Karta EAN zobrazí přímého a nepřímého akvizitora a jejich měsíční podíly z Akvizice JSON; karta člena zobrazí přínos v Kč a kWh ze stejné měsíční evidence jako souhrnná tabulka.
 - Obchodní odpovědnost akvizitora za platby členů je pouze vysvětlující pravidlo; software platební morálku nekontroluje a nekrátí provize.
 
 ## Audit souvisejících modulů
@@ -24,8 +28,8 @@
 ## Další postup
 1. Ověřit Apps Script editor vs. GitHub a zachovat všechny existující funkce.
 2. Ověřit skutečné ukládání/čtení reportů a tvar JSON; nezakládat druhé úložiště.
-3. Definovat měsíční formát Akvizice, verzování a bezpečný zápis/čtení.
-4. Připravit výchozí akviziční vztahy; acquisitionMemberId je jen současný výchozí zdroj, po migraci nebude zdrojem pravdy pro kartu EAN.
+3. Definovat měsíční formát Akvizice JSON, který uchová pevné identity akvizitorů a měsíční pořadí/podíly EAN, včetně verzování a bezpečného zápisu/čtení.
+4. Připravit výchozí akviziční vztahy a převést je do měsíčního Akvizice JSON; acquisitionMemberId je pouze výchozí zdroj pro migraci, po migraci nebude zdrojem pravdy pro kartu EAN ani Ekonomika-report.
 5. Implementovat výpočet pouze nad uloženými ekonomickými relacemi.
 6. Implementovat kumulativní stavy, uzávěrky, porovnání EDC změn a administrátorsky potvrzené opravy.
 7. Napojit kartu Akvizice v clenove.html na stejnou evidenci.
