@@ -174,6 +174,33 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .spider-branches{display:grid;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid #dfe8df}.spider-branch-title{margin:0 0 2px;color:#526357;font-size:13px;font-weight:750}.spider-branch{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:7px;align-items:center}.spider-branch-arrow{border:0;background:transparent;color:#719274;font-weight:800;font-size:20px;cursor:pointer}.spider-branch .spider-node{min-height:58px}
 .spider-detail{position:sticky;top:8px;padding:14px;border:1px solid #d7e3d7;border-radius:8px;background:#f8fbf8;color:#526357;font-size:14px;line-height:1.55;min-height:190px;overflow-wrap:anywhere}.spider-detail h3{margin:0 0 7px;color:#294d2c;font-size:17px}.spider-detail p{margin:7px 0}.spider-detail ul{margin:7px 0;padding-left:20px}.spider-detail li{margin:4px 0}.spider-detail .spider-kind{display:inline-block;margin-bottom:7px;padding:3px 7px;border-radius:4px;background:#e8f0e8;color:#456c49;font-size:12px;font-weight:700}.spider-hint{margin:12px 0 0;color:#7b8790;font-size:12px;line-height:1.5}
 @media(max-width:850px){.spider-layout{grid-template-columns:1fr}.spider-detail{position:static}.spider-roots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.spider-roots{grid-template-columns:1fr}.spider-branch{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}.spider-node{padding:8px}.spider-canvas{padding:9px}}
+
+/* Detail ER modelu – otevíratelné entity a návaznosti */
+.entity-open{display:block;width:100%;padding:0;text-align:left;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.entity-open:hover,.entity-open:focus{border-color:#86a987;box-shadow:0 0 0 2px #e3eee3;outline:none}
+.entity-open:after{content:"Otevřít strukturu a návaznosti →";display:block;padding:8px 12px;border-top:1px solid #e5ece5;background:#f8fbf8;color:#456c49;font-size:13px;font-weight:700}
+.entity-dialog{width:min(980px,calc(100vw - 28px));max-width:980px;max-height:min(88vh,900px);padding:0;border:1px solid #b9cbb9;border-radius:10px;background:#fff;color:#334b36;box-shadow:0 18px 55px rgba(24,44,28,.25)}
+.entity-dialog::backdrop{background:rgba(22,35,25,.48)}
+.entity-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px;background:#edf4ed;border-bottom:1px solid #d5e2d5}
+.entity-dialog-head h3{margin:0;color:#294d2c;font-size:20px}
+.entity-dialog-head p{margin:5px 0 0;color:#64748b;font-size:14px;line-height:1.45}
+.entity-dialog-close{flex:0 0 auto;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#294d2c;padding:7px 10px;font:inherit;font-weight:700;cursor:pointer}
+.entity-dialog-body{padding:16px 18px;overflow:auto}
+.entity-dialog-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.entity-dialog-chip{padding:5px 8px;border:1px solid #dce6dc;border-radius:5px;background:#f8fbf8;color:#526357;font-size:13px}
+.entity-dialog-section{margin:15px 0 0}
+.entity-dialog-section h4{margin:0 0 8px;color:#294d2c;font-size:16px}
+.entity-field-list{display:grid;gap:6px}
+.entity-field{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,2fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid #e4ebe4;border-radius:6px;background:#fff}
+.entity-field-name{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;font-weight:700;color:#294d2c;overflow-wrap:anywhere}
+.entity-field-desc{color:#526357;font-size:14px;line-height:1.45}
+.entity-field-source{display:block;margin-top:3px;color:#7b8790;font-size:12px}
+.entity-link{display:inline-block;margin:4px 5px 0 0;padding:4px 7px;border:1px solid #b9cbb9;border-radius:5px;background:#edf5ed;color:#315f37;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.entity-link:hover,.entity-link:focus{outline:2px solid #86a987;outline-offset:1px}
+.entity-dialog-note{padding:10px 12px;border-left:3px solid #9fbea1;background:#f7faf7;color:#526357;font-size:13px;line-height:1.5}
+.entity-dialog-empty{padding:12px;border:1px dashed #cbd9cb;border-radius:6px;color:#7b8790;font-size:13px}
+@media(max-width:620px){.entity-field{grid-template-columns:1fr;gap:4px}.entity-dialog-head{padding:12px}.entity-dialog-body{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -269,13 +296,17 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <h2>ER model kartotéky</h2>
   <p class="topology-intro">Model vychází z aktuálních polí JSON souborů v <code>DATA_WEB/CLENOVE/</code>. Zobrazuje doložené identifikátory a přímé odkazy; nevymýšlí samostatné databázové klíče, které v datech nejsou.</p>
   <div class="entity-grid">
-   <article class="entity"><h3>ČLENOVÉ · clenove.json</h3><div class="entity-sub">39 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>kind, name, firstName, lastName, companyName</li><li>ico, dic, birthDate, address</li><li>contacts[], customAttributes[], credentials[]</li><li>aliasName, source</li></ul></article>
-   <article class="entity"><h3>ENERGETICKÁ MÍSTA · energeticka-mista.json</h3><div class="entity-sub">38 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>name, address, description</li><li>customAttributes[], source</li></ul></article>
-   <article class="entity"><h3>EAN · eany.json</h3><div class="entity-sub">46 záznamů · PK: id</div><ul><li><span class="key">id</span>, ean, direction</li><li>validFrom, validTo</li><li>memberId → clenove.id</li><li>energySiteId → energeticka-mista.id</li><li>acquisitionMemberId → přímý akvizitor</li></ul></article>
-   <article class="entity"><h3>VAZBY · vazby.json</h3><div class="entity-sub">136 záznamů · PK: id</div><ul><li><span class="key">id</span>, fromEntity, toEntity</li><li>role, validFrom, validTo</li><li>recordedAt, source</li></ul></article>
-   <article class="entity"><h3>AKVIZICE · YYYY-MM.json</h3><div class="entity-sub">46 přiřazení v každém aktuálně uloženém měsíci</div><ul><li>period, previousPeriod, status</li><li>assignments[] – EAN a člen</li><li>directAcquirerMemberId</li><li>indirectAcquirerMemberId</li><li>podíly přímého a nepřímého akvizitora</li></ul></article>
-   <article class="entity"><h3>EKONOMIKA-REPORT · report-YYYY-MM.json</h3><div class="entity-sub">Měsíční ekonomický výsledek</div><ul><li>relations[] – dvojice EANd → EANo</li><li>kWh, sazby, částky a marže</li><li>previous, current, cumulative</li><li>acquisition – nároky obou stran</li><li>memberAcquisitionTotals[] – předpočítané souhrny členů</li></ul></article>
+   <button type="button" class="entity entity-open" data-entity="members" aria-haspopup="dialog"><h3>ČLENOVÉ · clenove.json</h3><div class="entity-sub">39 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>kind, name, firstName, lastName, companyName</li><li>ico, dic, birthDate, address</li><li>contacts[], customAttributes[], credentials[]</li><li>aliasName, source</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="sites" aria-haspopup="dialog"><h3>ENERGETICKÁ MÍSTA · energeticka-mista.json</h3><div class="entity-sub">38 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>name, address, description</li><li>customAttributes[], source</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="eans" aria-haspopup="dialog"><h3>EAN · eany.json</h3><div class="entity-sub">46 záznamů · PK: id</div><ul><li><span class="key">id</span>, ean, direction</li><li>validFrom, validTo</li><li>memberId → clenove.id</li><li>energySiteId → energeticka-mista.id</li><li>acquisitionMemberId → přímý akvizitor</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="links" aria-haspopup="dialog"><h3>VAZBY · vazby.json</h3><div class="entity-sub">136 záznamů · PK: id</div><ul><li><span class="key">id</span>, fromEntity, toEntity</li><li>role, validFrom, validTo</li><li>recordedAt, source</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="acquisition" aria-haspopup="dialog"><h3>AKVIZICE · YYYY-MM.json</h3><div class="entity-sub">46 přiřazení v každém aktuálně uloženém měsíci</div><ul><li>period, previousPeriod, status</li><li>assignments[] – EAN a člen</li><li>directAcquirerMemberId</li><li>indirectAcquirerMemberId</li><li>podíly přímého a nepřímého akvizitora</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="economics" aria-haspopup="dialog"><h3>EKONOMIKA-REPORT · report-YYYY-MM.json</h3><div class="entity-sub">Měsíční ekonomický výsledek</div><ul><li>relations[] – dvojice EANd → EANo</li><li>kWh, sazby, částky a marže</li><li>previous, current, cumulative</li><li>acquisition – nároky obou stran</li><li>memberAcquisitionTotals[] – předpočítané souhrny členů</li></ul></button>
   </div>
+  
+   <button type="button" class="entity entity-open" data-entity="history" aria-haspopup="dialog"><h3>HISTORIE · historie.json</h3><div class="entity-sub">0 záznamů · aktuálně prázdné pole historie</div><ul><li><span class="key">Pole zatím nejsou doložena</span></li><li>Strukturu je nutné doplnit až podle skutečných záznamů.</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="permissions" aria-haspopup="dialog"><h3>OPRÁVNĚNÍ · opravneni.json</h3><div class="entity-sub">0 členů · schemaVersion 1</div><ul><li>schemaVersion</li><li>members[] → memberId, roles[] (při naplnění)</li></ul></button>
+   <button type="button" class="entity entity-open" data-entity="rules" aria-haspopup="dialog"><h3>PRAVIDLA · pravidla.json</h3><div class="entity-sub">Konfigurační soubor · nikoli vazební tabulka</div><ul><li>groups[]</li><li>pricingRules[]</li><li>savedViews[]</li></ul></button>
   <div class="entity-relations"><strong>Doložené vztahy:</strong> jeden člen může být uveden u více EAN přes <code>memberId</code>; energetické místo se propojuje přes <code>energySiteId</code>. Přímý akvizitor EAN se vede samostatně přes <code>acquisitionMemberId</code> a měsíční Akvizice JSON. Ekonomika-report obsahuje relace EANd → EANo a z nich odvozené souhrny podle člena. Kartotéka čte souhrn <code>memberAcquisitionTotals</code>; Akvizice zatím sčítá hodnoty akvizitorů z jednotlivých reportových relací. <code>historie.json</code> je aktuálně prázdný a <code>pravidla.json</code> je konfigurační objekt, nikoli tabulka vztahů.</div>
  </section>
  <section class="topology-panel" id="topology-pages" role="tabpanel" hidden>
@@ -347,7 +378,153 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   <p class="topology-footnote">Topologie vychází z aktuálních souborů větve <code>main</code> a dříve zaznamenaných provozních kontrol. Google Apps Script projekty a jejich nasazené verze nejsou automaticky synchronizovány s GitHubem.</p>
  </section>
 
+
+<dialog class="entity-dialog" id="entityDialog" aria-labelledby="entityDialogTitle">
+ <div class="entity-dialog-head"><div><h3 id="entityDialogTitle">Detail datové entity</h3><p id="entityDialogSubtitle">Struktura, zdroje a návaznosti.</p></div><button type="button" class="entity-dialog-close" id="entityDialogClose">Zavřít ✕</button></div>
+ <div class="entity-dialog-body" id="entityDialogBody"></div>
+</dialog>
+
 </main>
+
+<script>
+(()=> {
+ const dialog=document.getElementById('entityDialog'),body=document.getElementById('entityDialogBody');
+ if(!dialog||!body)return;
+ const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
+ const defs={
+ members:{title:'Členové · clenove.json',file:'DATA_WEB/CLENOVE/clenove.json',count:'39 záznamů',pk:'id',about:'Základní evidence osob a organizací. EAN na člena odkazuje přes memberId; přímý akvizitor se vede odděleně.',fields:[
+ ['id','Jedinečný identifikátor člena; primární klíč.','Vytváří Kartotéka při založení záznamu.'],
+ ['kind','Druh záznamu, například osoba nebo firma.','Evidence člena.'],
+ ['name','Původní evidenční jméno nebo název.','Převzaté ze zdrojové evidence.'],
+ ['firstName, lastName, companyName','Rozpad jména osoby nebo název společnosti.','Doplňující identifikační údaje.'],
+ ['ico, dic, birthDate','Identifikační a datumové údaje podle typu člena.','Evidence člena; mohou být prázdné.'],
+ ['address','Adresa člena.','Převzatá a spravovaná v Kartotéce.'],
+ ['contacts[]','Kontaktní údaje; položka obsahuje type, label a value.','Vnořené položky kontaktů.'],
+ ['customAttributes[]','Rozšiřující vlastnosti člena.','Vnořené atributy s vlastním klíčem a hodnotou.'],
+ ['credentials[]','Přístupové nebo ověřovací údaje evidované u člena.','Vnořená struktura; citlivý obsah se v přehledu nezobrazuje.'],
+ ['source','Původ záznamu: soubor, list a řádek.','Zdrojová evidence Excel.'],
+ ['aliasName','Upravitelný zobrazovaný alias.','Správa v Kartotéce.'],
+ ['active','Příznak aktivního člena.','Stav evidence člena.'],
+ ['memberSince','Datum začátku členství.','Odvozeno z nejstaršího začátku jeho EAN.']
+ ],incoming:[['EAN.memberId','EAN → člen'],['Vazby.fromEntity / toEntity','Vazby mohou odkazovat na ID člena'],['Akvizice.assignments[].memberId','Měsíční přiřazení EAN k členovi'],['Ekonomika-report.memberAcquisitionTotals[].memberId','Předpočítané souhrny člena'],['EAN.acquisitionMemberId','Přímý akvizitor je také odkaz na člena']]},
+ sites:{title:'Energetická místa · energeticka-mista.json',file:'DATA_WEB/CLENOVE/energeticka-mista.json',count:'38 záznamů',pk:'id',about:'Fyzické místo odběru nebo výroby. EAN se k místu připojuje přes energySiteId.',fields:[
+ ['id','Jedinečný identifikátor energetického místa.','Vytváří Kartotéka.'],
+ ['name','Název místa, například označení odběru nebo výroby.','Převzatý ze zdrojové evidence.'],
+ ['address','Adresa fyzického místa.','Zdrojová evidence a Kartotéka.'],
+ ['description','Volný popis místa.','Doplňující údaj; může být prázdný.'],
+ ['customAttributes[]','Rozšiřující vlastnosti místa.','Vnořené atributy.'],
+ ['source','Původ záznamu: soubor, list a řádek.','Zdrojová evidence Excel.']
+ ],incoming:[['EAN.energySiteId','EAN → energetické místo'],['Vazby.fromEntity / toEntity','Vazby mohou odkazovat na ID místa']]},
+ eans:{title:'EAN · eany.json',file:'DATA_WEB/CLENOVE/eany.json',count:'46 záznamů',pk:'id',about:'Evidence odběrných a výrobních EAN. Propojuje člena, fyzické místo a přímého akvizitora. EAN má vlastní identifikátor id a číselný kód ean.',fields:[
+ ['id','Interní jedinečný identifikátor záznamu EAN.','Primární klíč.'],
+ ['ean','Osmnáctimístný identifikátor energetického místa v EDC.','Převzatý z evidence EAN.'],
+ ['direction','Směr EAN: spotřeba nebo výroba.','Zdrojová evidence.'],
+ ['validFrom, validTo','Časová platnost EAN; validTo může být prázdné.','Evidence a změny platnosti.'],
+ ['memberId','ID vlastníka EAN; odkazuje na clenove.json → id.','Přímá vazba na člena.'],
+ ['energySiteId','ID fyzického místa; odkazuje na energeticka-mista.json → id.','Přímá vazba na energetické místo.'],
+ ['meteringPointId','Volitelná vazba na samostatný měřicí bod.','V aktuálním vzorku prázdné.'],
+ ['customAttributes[]','Doplňující vlastnosti EAN včetně fakturační skupiny, dodavatele a dalších údajů.','Položky mají key, label, value, unit, platnost, zdroj a documentRef.'],
+ ['source','Původní soubor, list a řádek.','Zdrojová evidence Excel.'],
+ ['sourceData','Původní hodnoty načtené ze zdrojového řádku.','Zachovaný otisk zdrojových sloupců.'],
+ ['sourceMarkers[]','Poznámky nebo značky převzaté ze zdrojových sloupců.','Zachování původních značek.'],
+ ['acquisitionMemberId','ID přímého akvizitora; odkazuje na clenove.json → id. Není to vlastník EAN.','Samostatné ekonomické přiřazení akvizice.'],
+ ['edcGroupId','Identifikátor skupiny sdílení v EDC.','Evidence skupiny EDC.']
+ ],incoming:[['Vazby.fromEntity / toEntity','Vazby mohou odkazovat na ID EAN'],['Akvizice.assignments[].ean','Měsíční přiřazení pracuje s kódem EAN'],['Ekonomika-report.relations[].eanD / eanO','Ekonomická relace propojuje výrobní a spotřební EAN']]},
+ links:{title:'Vazby · vazby.json',file:'DATA_WEB/CLENOVE/vazby.json',count:'136 záznamů',pk:'id',about:'Samostatná evidence vztahů mezi entitami. Pole fromEntity a toEntity obsahují interní ID; typ cíle se pozná podle začátku ID a dohledání v příslušném souboru.',fields:[
+ ['id','Jedinečný identifikátor vazby.','Primární klíč vazby.'],
+ ['fromEntity','ID výchozí entity.','Odkazuje na id člena, energetického místa nebo EAN.'],
+ ['toEntity','ID cílové entity.','Odkazuje na id člena, energetického místa nebo EAN.'],
+ ['role','Slovní popis významu vazby, například člen – fyzické místo.','Popis vztahu.'],
+ ['validFrom, validTo','Časová platnost vztahu.','ValidTo může být prázdné.'],
+ ['recordedAt','Čas zaznamenání vazby.','Časová značka evidence.'],
+ ['source','Původ vazby.','V aktuálních záznamech Excel.']
+ ],incoming:[['Členové.id','Výchozí nebo cílový identifikátor člena'],['Energetická místa.id','Výchozí nebo cílový identifikátor místa'],['EAN.id','Výchozí nebo cílový identifikátor EAN']]},
+ acquisition:{title:'Měsíční Akvizice · YYYY-MM.json',file:'DATA_WEB/AKVIZICE/2026-12.json',count:'46 přiřazení v prosinci 2026',pk:'period + assignments[].ean',about:'Měsíční pravidla a přiřazení akvizitorů. Každý měsíc má vlastní soubor; další měsíc přebírá předchozí přiřazení a uchovává historická pravidla.',fields:[
+ ['schemaVersion','Verze struktury souboru.','Technická verze formátu.'],
+ ['period, previousPeriod, inheritedFromPeriod','Měsíc a návaznost na předchozí měsíční pravidla.','Měsíční evidence.'],
+ ['status, createdAt','Stav a čas vytvoření záznamu.','Měsíční evidence.'],
+ ['source','Popis původu měsíčního nastavení.','Metadata souboru.'],
+ ['rules.maxIndirectLevels','Maximální počet úrovní nepřímé akvizice.','Pravidlo: aktuálně jedna úroveň.'],
+ ['rules.indirectUnassignedValue','Zobrazení nepřiřazeného nepřímého akvizitora.','Pravidlo měsíce.'],
+ ['rules.noIndirectDirectSharePercent / noIndirectIndirectSharePercent','Podíly při neexistenci nepřímého akvizitora.','Pravidlo měsíce.'],
+ ['assignments[].ean','Kód EAN, kterého se přiřazení týká.','Odkazuje na eany.json → ean.'],
+ ['assignments[].direction','Výrobní nebo spotřební strana EAN.','Přebírá směr EAN.'],
+ ['assignments[].memberId','Vlastník EAN; ID člena.','Odkazuje na clenove.json → id.'],
+ ['assignments[].directAcquirerMemberId','ID přímého akvizitora.','Odkazuje na clenove.json → id.'],
+ ['assignments[].indirectAcquirerMemberId','ID nepřímého akvizitora; může být prázdné.','Odkazuje na clenove.json → id.'],
+ ['assignments[].directSharePercent / indirectSharePercent','Měsíční rozdělení odměny.','Podíly platné pro daný měsíc.'],
+ ['notes[]','Poznámky k měsíčnímu souboru.','Doplňující informace.']
+ ],incoming:[['Ekonomika-report.relations[].acquisition','Report přebírá měsíční identitu a podíly akvizitorů'],['Akvizice.html','Zobrazuje měsíční přiřazení a odměny'],['Ekonomika-report.memberAcquisitionTotals[]','Předpočítané souhrny podle člena']]},
+ economics:{title:'Ekonomika-report · report-YYYY-MM.json',file:'DATA_WEB/EKONOMIKA/report-2026-12.json',count:'143 relací v prosinci 2026',pk:'period + relations[]',about:'Měsíční ekonomický výsledek sestavený z hodinových dat EDC, cenových pravidel a měsíční evidence Akvizice. Obsahuje detail relací i předpočítané souhrny.',fields:[
+ ['schemaVersion, period, previousPeriod, previousPeriodStatus, status','Verze, období a stav měsíčního reportu.','Metadata reportu.'],
+ ['source','Zdroj hodinových dat EDC, rozsah řádků a období.','DATA_WEB/HOURLY/{rok}/edc_sdileni_YYYY-MM.csv.'],
+ ['pricingSnapshot','Použitá měsíční kopie cenových pravidel.','Cenová pravidla pro dvojice EANd → EANo.'],
+ ['acquisitionBasis','Základ výpočtu akvizičních nároků.','Pravidla odměny pro každou stranu relace.'],
+ ['relations[].eanD / eanO','Výrobní a spotřební EAN tvoří jednu sdílecí relaci.','Odkazuje na eany.json → ean.'],
+ ['relations[].kwhExact','Sdílená energie v relaci.','Hodinová EDC data.'],
+ ['relations[].sourceRate / consumerRate','Sazby zdrojové a odběratelské strany.','Cenový snapshot reportu.'],
+ ['relations[].*Amount* / *margin*','Částky a marže relace.','Vypočteno při tvorbě reportu.'],
+ ['relations[].previous / current / cumulative','Předchozí období, aktuální měsíc a kumulativní součet.','Měsíční návaznost reportů.'],
+ ['relations[].acquisition.source / consumer','Akviziční nárok samostatně pro výrobní a spotřební stranu.','Přiřazení a podíly z měsíčního Akvizice JSON.'],
+ ['totals, totalsRounded, periodTotals','Předpočítané souhrny kWh, částek a marže.','Report; web je znovu nesčítá.'],
+ ['memberAcquisitionTotals[]','Předpočítané akviziční souhrny po členech, přímých/nepřímých akvizitorech a stranách EANd/EANo.','Kartotéka je čte přímo z reportu.'],
+ ['unpricedRelations, unpricedTotals, notes','Relace bez cenového pravidla, jejich součty a poznámky.','Kontrolní a vysvětlující údaje reportu.']
+ ],incoming:[['Kartotéka','Čte memberAcquisitionTotals[] pro kartu člena'],['Akvizice','Čte relace a akviziční údaje reportu; souhrny akvizitorů zatím sčítá v prohlížeči'],['Fakturace','Navazuje na ekonomické částky reportu']]},
+ history:{title:'Historie · historie.json',file:'DATA_WEB/CLENOVE/historie.json',count:'0 záznamů',pk:'Není doložen',about:'Soubor v současnosti obsahuje prázdné pole. Nelze proto poctivě popsat sloupce ani tvrdit, jaké historické změny eviduje.',fields:[],incoming:[]},
+ permissions:{title:'Oprávnění · opravneni.json',file:'DATA_WEB/CLENOVE/opravneni.json',count:'0 členů',pk:'memberId (v položkách members)',about:'Konfigurační evidence oprávnění členů. Aktuální soubor má schemaVersion a prázdné pole members; jednotlivá oprávnění zatím nejsou vyplněna.',fields:[
+ ['schemaVersion','Verze datové struktury.','Konfigurační metadata.'],
+ ['members[]','Seznam členů s přidělenými rolemi; aktuálně prázdný.','Po naplnění položky obsahují memberId a roles[].'],
+ ['members[].memberId','ID člena, kterému se oprávnění přiřazuje.','Odkaz na clenove.json → id.'],
+ ['members[].roles[]','Seznam rolí člena.','Konfigurace přístupu.']
+ ],incoming:[['Členové.id','members[].memberId odkazuje na člena'],['clenove.html','Kartotéka načítá oprávnění pro správu rolí']]},
+ rules:{title:'Pravidla · pravidla.json',file:'DATA_WEB/CLENOVE/pravidla.json',count:'3 skupiny · 6 cenových pravidel · 1 uložený pohled',pk:'Konfigurační soubor',about:'Konfigurace kartotéky, nikoli samostatná tabulka vztahů. Obsahuje skupiny, cenová pravidla, poznámku a uložené pohledy.',fields:[
+ ['schemaVersion','Verze struktury.','Konfigurační metadata.'],
+ ['groups[]','Skupiny s poli code, name, owner a sourceRow.','Konfigurace skupin.'],
+ ['pricingRules[]','Cenová pravidla s code, description a sourceRow.','Konfigurace cenových pravidel.'],
+ ['pricingNote','Textová poznámka k cenám.','Konfigurace.'],
+ ['savedViews[]','Uložené pohledy s id, name a records[].','Konfigurace zobrazení.'],
+ ['savedViews[].records[]','Záznamy uloženého pohledu: ean, memberName, siteName, displayName, billingGroup, activeGroup, sourceRow.','Odkazuje hodnotami na EAN, člena a místo; jde o uložený výběr, nikoli cizí klíče.']
+ ],incoming:[['EAN.customAttributes[]','Některé údaje EAN mají obdobný význam, ale nejde o přímé ID propojení'],['clenove.html','Kartotéka načítá pravidla a uložené pohledy']]}
+ };
+ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function fieldLinks(id,name){
+  const targets={
+   'memberId':'members','energySiteId':'sites','acquisitionMemberId':'members',
+   'fromEntity':'members','toEntity':'members',
+   'assignments[].memberId':'members','assignments[].directAcquirerMemberId':'members','assignments[].indirectAcquirerMemberId':'members',
+   'relations[].eanD / eanO':'eans','relations[].acquisition.source / consumer':'members',
+   'memberAcquisitionTotals[].memberId':'members'
+  };
+  if(id==='links'&&name==='fromEntity / toEntity')return ['members','sites','eans'];
+  if(id==='acquisition'&&name.startsWith('assignments[].'))return ['members','eans'];
+  if(id==='economics'&&name.includes('eanD / eanO'))return ['eans'];
+  if(id==='economics'&&name.includes('acquisition.source'))return ['members'];
+  if(id==='economics'&&name.startsWith('memberAcquisitionTotals'))return ['members'];
+  if(id==='eans'&&name==='memberId')return ['members'];
+  if(id==='eans'&&name==='energySiteId')return ['sites'];
+  if(id==='eans'&&name==='acquisitionMemberId')return ['members'];
+  return targets[name]?[targets[name]]:[];
+ }
+ function openEntity(id){
+  const d=defs[id];if(!d)return;
+  document.getElementById('entityDialogTitle').textContent=d.title;
+  document.getElementById('entityDialogSubtitle').textContent=d.about;
+  const fields=d.fields.length?'<div class="entity-field-list">'+d.fields.map(([n,desc,src])=>{
+   const targets=fieldLinks(id,n);
+   const links=targets.map(t=>'<button type="button" class="entity-link" data-open-entity="'+t+'">Otevřít '+esc(defs[t].title.split(' · ')[0])+' →</button>').join('');
+   return '<div class="entity-field"><div class="entity-field-name">'+esc(n)+'</div><div class="entity-field-desc">'+esc(desc)+(src?'<span class="entity-field-source">Zdroj / poznámka: '+esc(src)+'</span>':'')+links+'</div></div>';
+  }).join('')+'</div>':'<div class="entity-dialog-empty">Soubor neobsahuje žádné záznamy. Strukturu záznamu nelze zatím ověřit.</div>';
+  const incoming=d.incoming.length?'<ul>'+d.incoming.map(x=>'<li><b>'+esc(x[0])+'</b> – '+esc(x[1])+'</li>').join('')+'</ul>':'<p class="entity-dialog-empty">V aktuální evidenci není doložena další přímá návaznost.</p>';
+  body.innerHTML='<div class="entity-dialog-meta"><span class="entity-dialog-chip">Soubor: <code>'+esc(d.file)+'</code></span><span class="entity-dialog-chip">'+esc(d.count)+'</span><span class="entity-dialog-chip">Klíč: '+esc(d.pk)+'</span><span class="entity-dialog-chip"><a href="'+RAW+esc(d.file)+'" target="_blank" rel="noopener noreferrer">Otevřít zdrojový JSON ↗</a></span></div><div class="entity-dialog-section"><h4>Sloupce a jejich význam</h4>'+fields+'</div><div class="entity-dialog-section"><h4>Kam tato data odkazují a kdo je používá</h4>'+incoming+'</div><div class="entity-dialog-section"><div class="entity-dialog-note">Popis vychází ze struktury JSON na větvi main a z dohledaného používání v kódu. „Odkazuje“ znamená datovou vazbu; „používá“ znamená nalezené čtení v modulu. Textová reference sama o sobě nedokazuje úspěšné provedení za běhu. U prázdných souborů není struktura záznamu domýšlena.</div></div>';
+  dialog.showModal();
+ }
+ document.querySelectorAll('.entity-open[data-entity]').forEach(b=>b.addEventListener('click',()=>openEntity(b.dataset.entity)));
+ body.addEventListener('click',e=>{const b=e.target.closest('[data-open-entity]');if(b)openEntity(b.dataset.openEntity);});
+ document.getElementById('entityDialogClose').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+})();
+</script>
+
 
 <script>
 (()=> {
