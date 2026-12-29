@@ -666,35 +666,49 @@ body.members-analysis-open{overflow:hidden}
  async function loadMemberAcquisitionSummary(memberId){
   const period=activeAcquisitionPeriod(),key=period+"|"+memberId;
   if(!acquisitionSummaryCache.has(key)){
-   acquisitionSummaryCache.set(key,fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"}).then(async response=>{
-    if(!response.ok)return null;
-    const report=await response.json();if(report.period!==period)return null;
-    const previousPeriod=report.previousPeriod||"";
-    const previousKnown=report.previousPeriodStatus!=="missing"&&report.previousPeriodStatus!=="incomplete"&&(report.previousPeriodStatus==="baseline-zero"||!!report.periodTotals?.previous);
-    const sides={source:{previousKwh:0,currentKwh:0,previousAmount:0,currentAmount:0},consumer:{previousKwh:0,currentKwh:0,previousAmount:0,currentAmount:0}};
+   acquisitionSummaryCache.set(key,(async()=>{
+    let report=null,currentKnown=true,previousPeriod="";
+    const response=await fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"});
+    if(response.ok){report=await response.json();if(report.period!==period)return null;previousPeriod=report.previousPeriod||"";}
+    else{
+     const [year,month]=period.split("-").map(Number),previousDate=new Date(year,month-2,1);
+     previousPeriod=previousDate.getFullYear()+"-"+String(previousDate.getMonth()+1).padStart(2,"0");
+     const previousResponse=await fetch("DATA_WEB/EKONOMIKA/report-"+previousPeriod+".json",{cache:"no-store"});
+     if(!previousResponse.ok)return null;
+     report=await previousResponse.json();if(report.period!==previousPeriod)return null;
+     currentKnown=false;
+    }
+    const previousKnown=currentKnown
+     ?report.previousPeriodStatus!=="missing"&&report.previousPeriodStatus!=="incomplete"&&(report.previousPeriodStatus==="baseline-zero"||!!report.periodTotals?.previous)
+     :true;
+    const sides={source:{previousKwh:0,currentKwh:currentKnown?0:null,previousAmount:0,currentAmount:currentKnown?0:null},consumer:{previousKwh:0,currentKwh:currentKnown?0:null,previousAmount:0,currentAmount:currentKnown?0:null}};
     for(const relation of report.relations||[]){
      for(const sideName of ["source","consumer"]){
       const a=relation.acquisition?.[sideName];if(!a)continue;
-      const side=sides[sideName];
-      const roles=[];
+      const side=sides[sideName],roles=[];
       if(a.directAcquirerMemberId===memberId)roles.push({name:"Direct",previousShare:Number(a.previousDirectSharePercent??100),currentShare:Number(a.directSharePercent??100)});
       if(a.indirectAcquirerMemberId===memberId)roles.push({name:"Indirect",previousShare:Number(a.previousIndirectSharePercent??0),currentShare:Number(a.indirectSharePercent??0)});
       for(const role of roles){
-       if(previousKnown){
-        side.previousKwh+=Number(a.previousKwh||0)*role.previousShare/100;
-        side.previousAmount+=Number(a["previous"+role.name+"Amount"]??(Number(a.previousAmount||0)*role.previousShare/100));
+       if(currentKnown){
+        if(previousKnown){
+         side.previousKwh+=Number(a.previousKwh||0)*role.previousShare/100;
+         side.previousAmount+=Number(a["previous"+role.name+"Amount"]??(Number(a.previousAmount||0)*role.previousShare/100));
+        }
+        side.currentKwh+=Number(a.currentKwh||0)*role.currentShare/100;
+        side.currentAmount+=Number(a["current"+role.name+"Amount"]??(Number(a.currentAmount||0)*role.currentShare/100));
+       }else{
+        side.previousKwh+=Number(a.totalKwh??a.currentKwh??0)*role.currentShare/100;
+        side.previousAmount+=Number(a["total"+role.name+"Amount"]??(Number(a.totalAmount??a.currentAmount??0)*role.currentShare/100));
        }
-       side.currentKwh+=Number(a.currentKwh||0)*role.currentShare/100;
-       side.currentAmount+=Number(a["current"+role.name+"Amount"]??(Number(a.currentAmount||0)*role.currentShare/100));
       }
      }
     }
     for(const side of Object.values(sides)){
-     side.totalKwh=previousKnown?side.previousKwh+side.currentKwh:null;
-     side.totalAmount=previousKnown?side.previousAmount+side.currentAmount:null;
+     side.totalKwh=currentKnown&&previousKnown?side.previousKwh+side.currentKwh:null;
+     side.totalAmount=currentKnown&&previousKnown?side.previousAmount+side.currentAmount:null;
     }
-    return {period,previousPeriod,previousKnown,dateFrom:report.source?.dateFrom||null,dateTo:report.source?.dateTo||null,sides};
-   }));
+    return {period,previousPeriod,previousKnown,currentKnown,dateFrom:currentKnown?(report.source?.dateFrom||null):null,dateTo:currentKnown?(report.source?.dateTo||null):null,sides};
+   })());
   }
   return acquisitionSummaryCache.get(key);
  }
@@ -791,7 +805,7 @@ body.members-analysis-open{overflow:hidden}
     const energy=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:3})+" kWh";
     const dateLabel=value=>{if(!value)return "";const [y,m,d]=value.split("-");return Number(d)+"."+Number(m)+"."+y;};
     const range=period=>{if(!period)return "Předchozí období";const [y,m]=period.split("-").map(Number),last=new Date(y,m,0).getDate();return "1."+m+"."+y+"–"+last+"."+m+"."+y;};
-    const currentLabel=result.dateFrom&&result.dateTo?dateLabel(result.dateFrom)+"–"+dateLabel(result.dateTo):"1."+Number(result.period.split("-")[1])+"."+result.period.split("-")[0]+"–průběžně";
+    const currentLabel=result.currentKnown?(result.dateFrom&&result.dateTo?dateLabel(result.dateFrom)+"–"+dateLabel(result.dateTo):"1."+Number(result.period.split("-")[1])+"."+result.period.split("-")[0]+"–průběžně"):"1."+Number(result.period.split("-")[1])+"."+result.period.split("-")[0]+"–čeká na Ekonomika-report";
     const tableWrap=make("div","members-acquisition-summary-wrap");
     const table=make("table","members-attributes members-acquisition-summary-table");
     const head=make("thead"),headRow=make("tr");
@@ -799,9 +813,11 @@ body.members-analysis-open{overflow:hidden}
     head.append(headRow);table.append(head);
     const body=make("tbody");
     const addRow=(label,kind)=>{
-     const row=make("tr");row.append(make("td",kind==="total"?"members-acquisition-total":"",label));
-     const values=kind==="previous"||kind==="current"?[
-      result.sides.source[kind+"Kwh"],result.sides.source[kind+"Amount"],result.sides.consumer[kind+"Kwh"],result.sides.consumer[kind+"Amount"]
+     const row=make("tr",kind==="total"?"members-acquisition-total":"");row.append(make("td","",label));
+     const values=kind==="previous"?[
+      result.sides.source.previousKwh,result.sides.source.previousAmount,result.sides.consumer.previousKwh,result.sides.consumer.previousAmount
+     ]:kind==="current"?[
+      result.currentKnown?result.sides.source.currentKwh:null,result.currentKnown?result.sides.source.currentAmount:null,result.currentKnown?result.sides.consumer.currentKwh:null,result.currentKnown?result.sides.consumer.currentAmount:null
      ]:[
       result.sides.source.totalKwh,result.sides.source.totalAmount,result.sides.consumer.totalKwh,result.sides.consumer.totalAmount
      ];
@@ -815,7 +831,7 @@ body.members-analysis-open{overflow:hidden}
     addRow(currentLabel,"current");
     addRow("Celkem","total");
     table.append(body);tableWrap.append(table);summary.append(tableWrap);
-    if(!result.previousKnown)summary.append(make("p","members-source-note","Předchozí období zatím nemá úplný uložený podklad; součet celkem proto není dopočítán."));
+    if(!result.previousKnown)summary.append(make("p","members-source-note","Předchozí období zatím nemá úplný uložený podklad; součet celkem proto není dopočítán."));if(!result.currentKnown)summary.append(make("p","members-source-note","Aktuální Ekonomika-report ještě není uložen. Předchozí výsledek je zobrazen, aktuální přírůstek a celkový součet se doplní po uložení reportu za tento měsíc."));
     summary.append(make("p","members-source-note","EANd a EANo se vykazují samostatně. Každá strana relace má vlastní akviziční nárok; součet obou stran je ekonomický součet přínosu, nikoli unikátní fyzicky sdílená energie."));
    }).catch(error=>{if(summary.isConnected)summaryStatus.textContent="Přínos akvizitora se nepodařilo načíst: "+String(error.message||error);});
    const acquiredStatus=make("p","members-source-note","Načítám seznam EANů z měsíční evidence Akvizice…");parent.append(acquiredStatus);
