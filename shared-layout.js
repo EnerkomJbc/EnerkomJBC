@@ -126,14 +126,23 @@ if(membersWrap&&membersTrigger&&membersPopover){
 }
 
 document.getElementById('headerCleanupDataAllocation')?.addEventListener('click',()=>go('cleanup'));
-if(path.endsWith('clenove.html')){
-  document.getElementById('headerCleanupData')?.addEventListener('click',()=>go('cleanup'));
-  document.getElementById('headerInfoUpload')?.addEventListener('click',()=>go('infoupload'));
-}
 if(isSubpage){const homeLink=document.querySelector('.header-home-btn');if(homeLink)homeLink.addEventListener('click',()=>{try{sessionStorage.setItem('enerkom-suppress-index-story','1');}catch(_){}});}
-if(isClenove||isTopologie||isFakturace||path.endsWith('/akvizice.html')||path.endsWith('akvizice.html')||path.endsWith('/dokumenty.html')||path.endsWith('dokumenty.html')){
-  document.getElementById('historyBtn')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go('history');});
-  document.getElementById('allHistoryGraphBtn')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go('graph');});
+if(isSubpage&&!isAlokace){
+  const headerRoutes={
+    historyBtn:'history',
+    allHistoryGraphBtn:'graph',
+    headerInfoUpload:'infoupload',
+    headerDownloadDataZip:'zip',
+    headerCleanupData:'cleanup',
+    headerSourceData:'source',
+    headerEditGuidance:'guidance'
+  };
+  Object.entries(headerRoutes).forEach(([id,action])=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(action);});
+  });
+  const uploadLabel=document.querySelector('label[for="fileInput"]');
+  if(uploadLabel)uploadLabel.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go('upload');});
 }
 if(isAlokace){
   const headerRoutes={
