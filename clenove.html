@@ -707,7 +707,7 @@ body.members-analysis-open{overflow:hidden}
      side.totalKwh=currentKnown&&previousKnown?side.previousKwh+side.currentKwh:null;
      side.totalAmount=currentKnown&&previousKnown?side.previousAmount+side.currentAmount:null;
     }
-    return {period,previousPeriod,previousKnown,currentKnown,dateFrom:currentKnown?(report.source?.dateFrom||null):null,dateTo:currentKnown?(report.source?.dateTo||null):null,sides};
+    return {period,previousPeriod,previousPeriodStatus:currentKnown?report.previousPeriodStatus:"loaded",previousKnown,currentKnown,dateFrom:currentKnown?(report.source?.dateFrom||null):null,dateTo:currentKnown?(report.source?.dateTo||null):null,sides};
    })());
   }
   return acquisitionSummaryCache.get(key);
@@ -827,7 +827,7 @@ body.members-analysis-open{overflow:hidden}
      cells.forEach((value,index)=>{const formatted=value===null?"—":index%2===0?energy(value):money(value);const cell=make("td",index===5&&kind==="total"?"members-acquisition-total":"",formatted);cell.className=(index===0||index===2||index===4)?"members-acquisition-num":"members-acquisition-num";row.append(cell);});
      body.append(row);
     };
-    addRow(range(result.previousPeriod), "previous");
+    addRow(result.previousPeriodStatus==="baseline-zero"?"Předchozí období – výchozí stav":range(result.previousPeriod), "previous");
     addRow(currentLabel,"current");
     addRow("Celkem","total");
     table.append(body);tableWrap.append(table);summary.append(tableWrap);
