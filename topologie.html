@@ -353,7 +353,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 (()=> {
  const API='https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
  const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
- const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','fakturace.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs'];
+ const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','fakturace.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
  const $=id=>document.getElementById(id);
  const status=$('liveMapStatus'),results=$('liveMapResults'),detail=$('liveMapDetail'),summary=$('liveMapSummary'),refresh=$('liveMapRefresh');
  if(!status||!results||!refresh)return;
@@ -361,6 +361,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function groupPath(p){
   if(p.startsWith('DATA_WEB/CLENOVE/'))return 'Kartotéka · DATA_WEB/CLENOVE';
+  if(p.startsWith('DATA_WEB/EKONOMIKA/'))return 'Ekonomika-reporty · DATA_WEB/EKONOMIKA';
+  if(p.startsWith('DATA_WEB/AKVIZICE/'))return 'Akvizice · DATA_WEB/AKVIZICE';
   if(p==='DATA_WEB/fakturace-nastaveni.json')return 'Fakturace';
   if(p==='DATA_WEB/manifest.json')return 'Manifest DATA_WEB';
   if(p.startsWith('DATA_WEB/HOURLY/'))return 'Hodinová data · DATA_WEB/HOURLY';
@@ -373,6 +375,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  function matches(text){
   const tests=[
    ['Kartotéka · DATA_WEB/CLENOVE',/DATA_WEB\/CLENOVE\/|clenove\.json|eany\.json|energeticka-mista\.json|vazby\.json|opravneni\.json|zvyhodneni\.json/i],
+   ['Ekonomika-reporty · DATA_WEB/EKONOMIKA',/DATA_WEB\/EKONOMIKA\/|report-\d{4}-\d{2}\.json|cenove-skupiny\.json/i],
+   ['Akvizice · DATA_WEB/AKVIZICE',/DATA_WEB\/AKVIZICE\/|AKVIZICE\/\d{4}-\d{2}\.json/i],
    ['Fakturace',/fakturace-nastaveni\.json|billingPath/i],
    ['Manifest DATA_WEB',/DATA_WEB\/manifest\.json|manifest\s*\(/i],
    ['Hodinová data · DATA_WEB/HOURLY',/DATA_WEB\/HOURLY\/|edc_vyroba_|edc_sdileni_|spot_\d{4}-\d{2}\.csv/i],
@@ -435,6 +439,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
     found.forEach(g=>{
      const patterns={
       'Kartotéka · DATA_WEB/CLENOVE':/DATA_WEB\/CLENOVE\/|clenove\.json|eany\.json|energeticka-mista\.json|vazby\.json|opravneni\.json|zvyhodneni\.json/gi,
+      'Ekonomika-reporty · DATA_WEB/EKONOMIKA':/DATA_WEB\/EKONOMIKA\/|report-\d{4}-\d{2}\.json|cenove-skupiny\.json/gi,
+      'Akvizice · DATA_WEB/AKVIZICE':/DATA_WEB\/AKVIZICE\/|AKVIZICE\/\d{4}-\d{2}\.json/gi,
       'Fakturace':/fakturace-nastaveni\.json|billingPath/gi,
       'Manifest DATA_WEB':/DATA_WEB\/manifest\.json|manifest\s*\(/gi,
       'Hodinová data · DATA_WEB/HOURLY':/DATA_WEB\/HOURLY\/|edc_vyroba_|edc_sdileni_|spot_\d{4}-\d{2}\.csv/gi,
@@ -503,29 +509,39 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 (()=>{
 const roots=document.getElementById('spiderRoots'),branches=document.getElementById('spiderBranches'),detail=document.getElementById('spiderDetail');if(!roots||!branches||!detail)return;
 const N={
-edc:['EDC','Externí zdroj','external','Výroba · sdílení · sestavy EAN','Oficiální exporty výroby, sdílení a sestav vstupují do ENERKOMU jako zdrojové soubory.',['Vstupní CSV','DATA_WEB/2026/data_edc/ a DATA_WEB/2027/data_edc/']],
-marfy:['MARFY','Externí zdroj','external','Přehledy a sestavy skupiny','Importní přehledy a sestavy MARFY jsou oddělené od provozní členské kartotéky.',['DATA_WEB/2026/data_marfy/ a DATA_WEB/2027/data_marfy/','Podklady pro kontrolu členů, EAN a sdílení']],
-spot:['SPOT','Externí zdroj','external','Spotové ceny','Měsíční zdrojové ceny se připravují do hodinových souborů pro grafy.',['DATA_WEB/2026/data_spot/','DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv']],
-data:['DATA_WEB','Společná datová vrstva','primary','Zdrojová data · katalog · kartotéka · hodinové výstupy','Společná datová vrstva obsahuje zdrojové importy, katalog souborů, strukturovanou evidenci členů a připravené hodinové výstupy.',['manifest.json – katalog CSV souborů','CLENOVE/ – členové, EAN, energetická místa a vazby','HOURLY/ – hodinová výroba, sdílení a SPOT','Plná SDS je cílový princip, zatím není plně implementována']],
-scripts:['Společné skripty / Apps Script','Zpracování a zápisy','primary','Importy · aktualizace · serverové operace','Skripty zajišťují importy, aktualizace archivů, načítání modulů a řízené zápisy do společných dat.',['ENERKOM-Kartoteka.gs → saveBillingSettings','Společné JS: načítání dat, hlavička, kartotéka a grafy']],
-index:['index.html','Stránka ENERKOM','page','Hlavní přehled · mapa · grafy','Hlavní stránka využívá připravená provozní data pro přehledy, mapu a grafy.',['DATA_WEB/HOURLY/ – hodinová výroba a sdílení']],
-allocation:['alokace.html','Stránka ENERKOM','page','Výpočty a pracovní rozhraní alokací','Alokace pracují s výrobou, sdílením, spotřebou a vazbami EAN.',['Hodinové soubory EDC výroby a sdílení','Vstupní sestavy MARFY','Evidence EAN z DATA_WEB/CLENOVE/']],
-members:['clenove.html','Stránka ENERKOM','page','Kartotéka · členové · EAN · fakturace','Kartotéka čte strukturovanou evidenci členů a energetických míst; nastavení fakturace ukládá serverová služba.',['DATA_WEB/CLENOVE/clenove.json, eany.json, energeticka-mista.json, vazby.json','DATA_WEB/fakturace-nastaveni.json','ENERKOM-Kartoteka.gs → saveBillingSettings']],
-economy:['ekonomika-sdileni.html','Stránka ENERKOM','page','Ekonomika sdílení','Ekonomika využívá hodinová EDC CSV; část měsíčních relací se podle dokumentace stále zpracovává v prohlížeči.',['DATA_WEB/HOURLY/ – hodinová EDC CSV','Plná SDS zatím není dokončena']]
+edc:['EDC','Externí zdroj','external','15minutové originály → hodinová data','EDC dávkuje původní 15minutová data. ENERKOM archivuje originály a pro další výpočty používá hodinové výstupy.',['DATA_WEB/2026/data_edc/ a DATA_WEB/2027/data_edc/','DATA_WEB/HOURLY/{rok}/edc_vyroba_YYYY-MM.csv','DATA_WEB/HOURLY/{rok}/edc_sdileni_YYYY-MM.csv']],
+marfy:['MARFY','Externí zdroj','external','Importní přehledy a sestavy','MARFY je samostatný kontrolní a importní zdroj; jeho evidence není totožná s Kartotékou.',['DATA_WEB/2026/data_marfy/ a DATA_WEB/2027/data_marfy/','Cenové a fakturační kontroly']],
+spot:['SPOT','Externí zdroj','external','Spotové ceny','Měsíční ceny se připravují do hodinových souborů pro grafy.',['DATA_WEB/2026/data_spot/','DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv']],
+data:['DATA_WEB','Datová vrstva','primary','Zdrojové archivy · hodinové soubory · JSON evidence','DATA_WEB obsahuje původní importy, hodinová data, katalog souborů i samostatné JSON evidence. Plná SDS není zatím dokončena.',['manifest.json – katalog CSV souborů','CLENOVE/ – členská evidence','HOURLY/ – hodinová EDC a SPOT data','EKONOMIKA/ a AKVIZICE/ – měsíční JSON']],
+scripts:['Společné skripty / Apps Script','Zpracování a zápisy','primary','Načítání · výpočty · řízené zápisy','Společné skripty zajišťují hlavičku, navigaci, datové načítání, grafy, výpočty a serverové operace.',['assets/js/enerkom-data-core.js','graph-tabs.js · allocation-worker-2.1.js','ENERKOM-Kartoteka.gs · ENERKOM-Dokumenty.gs']],
+index:['index.html','Stránka ENERKOM','page','Hlavní přehled · mapa · grafy','Hlavní stránka využívá připravená provozní data, mapu a grafové pohledy.',['DATA_WEB/HOURLY/ – hodinová výroba, sdílení a SPOT','graph-tabs.js']],
+allocation:['alokace.html','Stránka ENERKOM','page','Výpočet a úprava sdílení','Alokace pracují s výrobou, sdílením, spotřebou a vazbami EAN; výpočetní část používá worker.',['Hodinové soubory EDC','DATA_WEB/CLENOVE/eany.json','allocation-worker-2.1.js']],
+members:['clenove.html','Stránka ENERKOM','page','Kartotéka · členové · EAN · fakturace','Kartotéka čte strukturovanou evidenci a předpočítané souhrny člena z měsíčního Ekonomika-reportu.',['DATA_WEB/CLENOVE/','DATA_WEB/EKONOMIKA/report-YYYY-MM.json → memberAcquisitionTotals','DATA_WEB/fakturace-nastaveni.json']],
+economy:['ekonomika-sdileni.html','Stránka ENERKOM','page','Měsíční finanční reporty','Ekonomika načítá hodinová EDC data, cenová pravidla a měsíční Akvizice JSON; vytváří report s relacemi i souhrny členů.',['DATA_WEB/HOURLY/edc_sdileni_YYYY-MM.csv','DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/AKVIZICE/YYYY-MM.json','DATA_WEB/EKONOMIKA/report-YYYY-MM.json']],
+acquisition:['akvizice.html','Stránka ENERKOM','page','Akvizitoři · vztahy · odměny','Akvizice čte měsíční přiřazení a Ekonomika-report. Souhrny akvizitorů zatím sčítá z reportových relací v prohlížeči.',['DATA_WEB/AKVIZICE/YYYY-MM.json','DATA_WEB/EKONOMIKA/report-YYYY-MM.json']],
+finance:['fakturace.html','Stránka ENERKOM','page','Fakturace · doklady · kontrola MARFY','Pracovní přehled fakturačních částek, číselných řad, MARFY dokladů a stavů připravenosti.',['DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/CLENOVE/eany.json','DATA_WEB/CLENOVE/clenove.json','DATA_WEB/fakturace-nastaveni.json']],
+docs:['dokumenty.html','Stránka ENERKOM','page','Dokumenty · Upload · AI analýza','Stránka komunikuje se samostatnou Apps Script službou; zatřídění a přesuny podléhají potvrzení administrátora.',['ENERKOM-Dokumenty.gs','Google Drive/ENERKOM_DOKUMENTY/Upload']],
+topology:['topologie.html','Stránka ENERKOM','page','Technický přehled webu','Zobrazuje architekturu, datové struktury, stránky, skripty a aktuální textové reference v GitHubu.',['GitHub Trees API · větev main','Zdrojové soubory a datové JSON']],
+reports:['Ekonomika-report JSON','Měsíční datový výstup','primary','Relace · marže · nároky · souhrny členů','Měsíční report uchovává detailní relace i předpočítané souhrny akvizičních přínosů podle člena.',['relations[]','periodTotals','memberAcquisitionTotals[]']],
+acqRules:['Měsíční Akvizice JSON','Měsíční pravidla','primary','Identita a podíly akvizitorů','Jeden soubor pro měsíc určuje přímé a případné nepřímé přiřazení a podíly pro dané období.',['DATA_WEB/AKVIZICE/YYYY-MM.json','assignments[]']],
+priceRules:['Cenové skupiny JSON','Cenová pravidla','primary','Sazby pro dvojice EANd → EANo','Měsíční cenová pravidla určují cenu zdrojové a odběratelské strany.',['DATA_WEB/EKONOMIKA/cenove-skupiny.json']]
 };
 const E=[
-['edc','data','EDC exporty → vstupní data EDC','Exporty výroby, sdílení a sestavy EAN se ukládají do složek data_edc pro příslušné období.'],
-['data','allocation','Hodinová výroba a sdílení → Alokace','Alokace používají edc_vyroba a edc_sdileni pro práci s výrobou, sdílením a spotřebou.'],
-['data','index','Provozní data → Hlavní přehled','Index využívá připravené provozní soubory a zobrazuje přehledy, mapu a grafy.'],
-['data','economy','Hodinová EDC data → Ekonomika','Ekonomika načítá hodinová EDC CSV; část měsíčních relací se stále zpracovává v prohlížeči.'],
-['marfy','data','MARFY přehledy a sestavy → vstupy MARFY','Zdrojové sestavy se ukládají do oddělených složek data_marfy; nejsou totožné s členskou kartotékou.'],
-['marfy','allocation','MARFY sestavy → kontrola alokací','Vstupní sestavy MARFY jsou podkladem pro kontrolu sdílení a vazeb v alokační agendě.'],
-['marfy','members','MARFY údaje ↔ členská evidence','Údaje MARFY slouží ke kontrole členských a EAN vazeb; provozní evidence je samostatně v DATA_WEB/CLENOVE/.'],
-['spot','data','SPOT měsíční ceny → hodinový archiv','Měsíční ceny jsou v data_spot; hodinové soubory pro grafy jsou v DATA_WEB/HOURLY/{rok}/.'],
-['spot','index','Hodinové SPOT ceny → grafy','Grafový modul graph-tabs.js načítá hodinový soubor spot_YYYY-MM.csv.'],
-['data','members','CLENOVE JSON → Kartotéka','clenove.html čte evidenci členů, EAN, energetických míst a vazeb z DATA_WEB/CLENOVE/.'],
-['scripts','data','Apps Script → řízené zápisy a aktualizace','Serverové služby provádějí vybrané importy, aktualizace archivů a řízené zápisy do společné datové vrstvy.'],
-['scripts','members','ENERKOM-Kartoteka.gs → nastavení fakturace','Operace saveBillingSettings zapisuje DATA_WEB/fakturace-nastaveni.json.']
+['edc','data','EDC originály → hodinová data','Původní 15minutové dávky se archivují; provozní výpočty používají hodinové soubory.'],
+['data','allocation','Hodinová EDC data → Alokace','Alokace používají hodinovou výrobu a sdílení a evidenci EAN.'],
+['data','index','Provozní data → Index','Index zobrazuje připravené přehledy, mapu a grafy.'],
+['data','economy','Hodinová EDC data → Ekonomika','Ekonomika sestaví měsíční relace podle skutečného sdílení.'],
+['priceRules','economy','Cenové skupiny → Ekonomika','Sazby oceňují zdrojovou a odběratelskou stranu relace.'],
+['acqRules','economy','Měsíční Akvizice → Ekonomika-report','Report přebírá měsíční identitu akvizitorů a podíly.'],
+['economy','reports','Ekonomika → uložený report','Výstupem je měsíční JSON s relacemi, částkami, marží a souhrny.'],
+['reports','members','Předpočítané souhrny → Kartotéka','Kartotéka načítá memberAcquisitionTotals; jednotlivé relace znovu nesčítá.'],
+['reports','acquisition','Ekonomika-report → Akvizice','Akvizice čte relace a rozdělené nároky; vlastní souhrn zatím sčítá v prohlížeči.'],
+['acqRules','acquisition','Měsíční pravidla → Akvizice','Stránka zobrazuje přiřazení a podíly pro vybraný měsíc.'],
+['data','members','CLENOVE JSON → Kartotéka','Kartotéka čte členy, energetická místa, EAN a časové vazby.'],
+['scripts','members','Apps Script → Kartotéka','Serverové operace zajišťují vybrané řízené zápisy a ukládání reportů.'],
+['scripts','docs','Apps Script → Dokumenty','Samostatná služba zajišťuje příjem dokumentů a jejich zpracování.'],
+['marfy','finance','MARFY → kontrola Fakturace','MARFY vydané a přijaté doklady slouží ke kontrole fakturačního přehledu.'],
+['spot','index','SPOT → grafy','Hodinové SPOT soubory používá grafový přepínač.']
 ];
 let selected=null;const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 function node(id){const n=N[id];return '<button type="button" class="spider-node '+n[2]+(selected===id?' selected':'')+'" data-node="'+id+'"><strong>'+esc(n[0])+'</strong><small>'+esc(n[3])+'</small></button>';}
