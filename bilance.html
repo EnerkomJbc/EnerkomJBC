@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilance ENERKOMu – ENERKOM Jablonecko</title>
+<link rel="stylesheet" href="shared-layout.css?v=91-headerfix2">
+<style>
+body{margin:0;background:#f4f7f4;color:#26352a;font:16px Arial,sans-serif}
+.page{max-width:1450px;margin:auto;padding:108px 14px 28px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:22px;color:#294d2c;margin:0}
+h2{font-size:17px;color:#345a37;margin:0 0 12px}
+.sub{color:#64748b;font-size:14px;margin:6px 0}
+.card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stat{border:1px solid #e5ece5;border-radius:7px;padding:0;min-width:0;overflow:hidden;background:#fff}
+.stat>small{display:block;padding:10px 11px;background:#f7faf7;border-bottom:1px solid #e5ece5;color:#526452;font-size:16px;font-weight:700}
+.stat-lines{display:grid;gap:0;margin:0}
+.stat-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-bottom:1px solid #edf1ed;font-size:16px}
+.stat-line:last-child{border-bottom:0}
+.stat-line.previous{background:#eaf4ea;color:#35633a;border-left:3px solid #57945d;padding-left:7px}
+.stat-line.current{background:#fff5df;color:#8a641c;border-left:3px solid #d5a342;padding-left:7px}
+.stat-line.total{background:#f7faf7;color:#294d2c;font-weight:700;border-top:1px solid #dce7dc}
+.stat-line strong{font-size:16px;color:inherit;white-space:nowrap;margin:0;grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.period-label{font-size:16px;white-space:normal;text-align:left;grid-column:1;grid-row:1}
+.period-label.previous,.period-label.current,.period-label.total{color:inherit;font-weight:700}
+.summary-foot{margin:10px 0 0;font-size:14px;color:#64748b;line-height:1.55}
+.pie-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:center}
+.pie{position:relative;isolation:isolate;width:min(360px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.42),transparent 54%),var(--pie-gradient,#e8eee8);margin:8px auto 18px;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 7px 15px rgba(31,54,34,.22));border:1px solid rgba(255,255,255,.9)}
+.pie::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pie-side-gradient,var(--pie-gradient,#e8eee8));filter:brightness(.66);transform:translateY(10px);z-index:-1;box-shadow:0 2px 0 rgba(50,55,50,.12)}
+.pie::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 45%,rgba(20,30,35,.12));pointer-events:none}
+.pie-period{margin:0 0 12px;color:#405c43;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+.pie-legend{display:grid;gap:11px}
+.pie-item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:15px}
+.pie-swatch{width:13px;height:13px;border-radius:3px}
+.pie-name{min-width:0;overflow-wrap:anywhere}
+.pie-value{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.formula-note{margin:14px 0 0;padding:11px 13px;background:#f3f8f3;border-left:3px solid #83a984;color:#526452;font-size:14px;line-height:1.6}
+.status{margin:10px 0 0;color:#64748b;font-size:14px;line-height:1.5}
+.status.error{color:#9b2c2c}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pie-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pie{width:min(300px,100%)}}
+@media(max-width:560px){.page{padding:98px 9px 20px}.stats{grid-template-columns:1fr;gap:7px}.pie-layout{grid-template-columns:1fr}.pie{width:min(270px,100%)}.pie-item{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="head"><div><h1>Bilance ENERKOMu</h1><p class="sub">Rozdělení tržeb z odběrů mezi zdroje, akvizici, práci, MARFY a ENERKOM.</p></div></header>
+<section class="card">
+<h2>Souhrn tržeb a jejich rozdělení</h2>
+<div class="stats">
+<div class="stat"><small>Tržby od odběrů</small><div class="stat-lines"><div class="stat-line previous"><strong id="revenuePrevious">— Kč</strong><span class="period-label previous" id="labelPreviousRevenue">—</span></div><div class="stat-line current"><strong id="revenueCurrent">— Kč</strong><span class="period-label current" id="labelCurrentRevenue">—</span></div><div class="stat-line total"><strong id="revenueTotal">— Kč</strong><span class="period-label total">Celkem</span></div></div></div>
+<div class="stat"><small>Zdroje – dle Fakturace</small><div class="stat-lines"><div class="stat-line previous"><strong id="sourcesPrevious">— Kč</strong><span class="period-label previous" id="labelPreviousSources">—</span></div><div class="stat-line current"><strong id="sourcesCurrent">— Kč</strong><span class="period-label current" id="labelCurrentSources">—</span></div><div class="stat-line total"><strong id="sourcesTotal">— Kč</strong><span class="period-label total">Celkem</span></div></div></div>
+<div class="stat"><small>Akvizice – dle sekce Akvizice</small><div class="stat-lines"><div class="stat-line previous"><strong id="acquisitionPrevious">— Kč</strong><span class="period-label previous" id="labelPreviousAcquisition">—</span></div><div class="stat-line current"><strong id="acquisitionCurrent">— Kč</strong><span class="period-label current" id="labelCurrentAcquisition">—</span></div><div class="stat-line total"><strong id="acquisitionTotal">— Kč</strong><span class="period-label total">Celkem</span></div></div></div>
+<div class="stat"><small>Práce · 0,25 Kč / kvalifikovaná kWh</small><div class="stat-lines"><div class="stat-line previous"><strong id="workPrevious">— Kč</strong><span class="period-label previous" id="labelPreviousWork">—</span></div><div class="stat-line current"><strong id="workCurrent">— Kč</strong><span class="period-label current" id="labelCurrentWork">—</span></div><div class="stat-line total"><strong id="workTotal">— Kč</strong><span class="period-label total">Celkem</span></div></div></div>
+<div class="stat"><small>MARFY · 0,20 Kč / sdílená kWh</small><div class="stat-lines"><div class="stat-line previous"><strong id="marfyPrevious">— Kč</strong><span class="period-label previous" id="labelPreviousMarfy">—</span></div><div class="stat-line current"><strong id="marfyCurrent">— Kč</strong><span class="period-label current" id="labelCurrentMarfy">—</span></div><div class="stat-line total"><strong id="marfyTotal">— Kč</strong><span class="period-label total">Celkem</span></div></div></div>
+<div class="stat"><small>Zůstává ENERKOMu</small><div class="stat-lines"><div class="stat-line previous"><strong id="enerkomPrevious">— Kč</strong><span class="period-label previous" id="labelPreviousEnerkom">—</span></div><div class="stat-line current"><strong id="enerkomCurrent">— Kč</strong><span class="period-label current" id="labelCurrentEnerkom">—</span></div><div class="stat-line total"><strong id="enerkomTotal">— Kč</strong><span class="period-label total">Celkem</span></div></div></div>
+<div class="stat"><small>Sdíleno s nenulovou marží</small><div class="stat-lines"><div class="stat-line previous"><strong id="eligiblePrevious">— kWh</strong><span class="period-label previous" id="labelPreviousEligible">—</span></div><div class="stat-line current"><strong id="eligibleCurrent">— kWh</strong><span class="period-label current" id="labelCurrentEligible">—</span></div><div class="stat-line total"><strong id="eligibleTotal">— kWh</strong><span class="period-label total">Celkem</span></div></div></div>
+</div>
+<p class="summary-foot" id="summaryStatus">Načítám měsíční Ekonomika-reporty…</p>
+</section>
+<section class="card">
+<h2>Koláč rozdělení tržeb</h2>
+<div class="pie-layout">
+<div><div class="pie" id="balancePie" role="img" aria-label="Koláč rozdělení tržeb"></div></div>
+<div><p class="pie-period" id="piePeriodNote">Načítám rozdělení…</p><div class="pie-legend" id="balancePieLegend"></div></div>
+</div>
+<p class="formula-note">Výpočet: tržby jsou částky odběrné strany z měsíčních Ekonomika-reportů; zdroje vycházejí z částek pro výrobní stranu používaných ve Fakturaci; akvizice se přebírá z měsíčních nároků Akvizice. Práce se počítá jako 0,25 Kč za sdílenou kWh s kladnou marží. MARFY dostává 0,20 Kč za každou sdílenou kWh. Zbytek po odečtení těchto položek zůstává ENERKOMu.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const START_PERIOD="2026-11";
+const WORK_RATE=.25;
+const MARFY_RATE=.20;
+const money=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2});
+const energy=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2});
+const monthLabel=p=>{const [y,m]=p.split("-");return m+"/"+y};
+const shiftMonth=(p,delta)=>{const [y,m]=p.split("-").map(Number),d=new Date(y,m-1+delta,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const currentPeriod=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+async function getReport(period){
+ const response=await fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"});
+ if(!response.ok)throw new Error("Chybí Ekonomika-report za "+monthLabel(period)+".");
+ const report=await response.json();
+ if(report.period!==period||!Array.isArray(report.relations))throw new Error("Ekonomika-report za "+monthLabel(period)+" má neplatnou strukturu.");
+ return report;
+}
+function calculate(report,bucket){
+ let revenue=0,sources=0,acquisition=0,sharedKwh=0,eligibleKwh=0;
+ for(const relation of report.relations){
+  const values=relation[bucket]||{};
+  const kwh=Number(values.kwh||0),margin=Number(values.margin||0);
+  sharedKwh+=kwh;
+  if(margin>0)eligibleKwh+=kwh;
+  sources+=Number(values.source||0);
+  revenue+=Number(values.consumer||0);
+  for(const side of ["source","consumer"]){
+   const claim=relation.acquisition?.[side]||{};
+   const prefix=bucket==="previous"?"previous":"current";
+   acquisition+=Number(claim[prefix+"DirectAmount"]||0)+Number(claim[prefix+"IndirectAmount"]||0);
+  }
+ }
+ const work=eligibleKwh*WORK_RATE;
+ const marfy=sharedKwh*MARFY_RATE;
+ const enerkom=revenue-sources-acquisition-work-marfy;
+ return {revenue,sources,acquisition,work,marfy,enerkom,sharedKwh,eligibleKwh};
+}
+function add(a,b){
+ const out={};
+ for(const key of ["revenue","sources","acquisition","work","marfy","enerkom","sharedKwh","eligibleKwh"])out[key]=Number(a?.[key]||0)+Number(b?.[key]||0);
+ return out;
+}
+function setMoney(id,value){$(id).textContent=money(value)+" Kč"}
+function setKwh(id,value){$(id).textContent=energy(value)+" kWh"}
+function renderStats(previous,current,total,previousPeriod,period,loaded,missing){
+ const rows=[
+  ["revenue","revenue"],["sources","sources"],["acquisition","acquisition"],["work","work"],["marfy","marfy"],["enerkom","enerkom"]
+ ];
+ for(const [key,prefix] of rows){
+  setMoney(prefix+"Previous",previous[key]);setMoney(prefix+"Current",current[key]);setMoney(prefix+"Total",total[key]);
+  $("labelPrevious"+key[0].toUpperCase()+key.slice(1)).textContent=monthLabel(previousPeriod);
+  $("labelCurrent"+key[0].toUpperCase()+key.slice(1)).textContent=monthLabel(period);
+ }
+ setKwh("eligiblePrevious",previous.eligibleKwh);setKwh("eligibleCurrent",current.eligibleKwh);setKwh("eligibleTotal",total.eligibleKwh);
+ $("labelPreviousEligible").textContent=monthLabel(previousPeriod);$("labelCurrentEligible").textContent=monthLabel(period);
+ const rangeEnd=monthLabel(period);
+ $("summaryStatus").textContent="Podklady: "+loaded+" měsíční Ekonomika-reporty · období od 1.11.2026 do "+rangeEnd+(missing.length?" · chybí: "+missing.map(monthLabel).join(", "):"")+". Částky jsou počítány z uložených měsíčních relací; kWh pro práci odpovídají ukazateli „Sdíleno s nenulovou marží“ v Akvizici.";
+}
+function renderPie(total,period,loaded){
+ const values=[
+  {name:"Zdroje",value:total.sources,color:"#4f8a57",side:"#315d37"},
+  {name:"Akvizice",value:total.acquisition,color:"#2673a8",side:"#174b70"},
+  {name:"Práce",value:total.work,color:"#e58b2a",side:"#965514"},
+  {name:"MARFY",value:total.marfy,color:"#9270aa",side:"#60476f"},
+  {name:"ENERKOM",value:total.enerkom,color:"#7a817d",side:"#4d5550"}
+ ];
+ const positive=values.filter(x=>x.value>0),sum=positive.reduce((n,x)=>n+x.value,0);
+ if(!(sum>0))throw new Error("Tržby pro koláč jsou nulové nebo záporné.");
+ let start=0;
+ const slices=positive.map(item=>{
+  const end=start+item.value/sum*100,gap=Math.min(.32,(end-start)*.18);
+  const a=start.toFixed(3),b=(start+gap).toFixed(3),c=(end-gap).toFixed(3),d=end.toFixed(3);
+  const segment="transparent "+a+"% "+b+"%, "+item.color+" "+b+"% "+c+"%, transparent "+c+"% "+d+"%";
+  const sideSegment="transparent "+a+"% "+b+"%, "+item.side+" "+b+"% "+c+"%, transparent "+c+"% "+d+"%";
+  start=end;return {...item,segment,sideSegment};
+ });
+ $("balancePie").style.setProperty("--pie-gradient","conic-gradient("+slices.map(x=>x.segment).join(",")+")");
+ $("balancePie").style.setProperty("--pie-side-gradient","conic-gradient("+slices.map(x=>x.sideSegment).join(",")+")");
+ $("balancePie").setAttribute("aria-label",slices.map(x=>x.name+": "+money(x.value)+" Kč").join("; "));
+ $("balancePieLegend").replaceChildren();
+ for(const item of slices){
+  const line=document.createElement("div");line.className="pie-item";
+  const swatch=document.createElement("span");swatch.className="pie-swatch";swatch.style.background=item.color;
+  const name=document.createElement("span");name.className="pie-name";name.textContent=item.name;
+  const value=document.createElement("span");value.className="pie-value";value.textContent=money(item.value)+" Kč · "+(item.value/sum*100).toLocaleString("cs-CZ",{maximumFractionDigits:1})+" %";
+  line.append(swatch,name,value);$("balancePieLegend").append(line);
+ }
+ $("piePeriodNote").textContent="Celkem "+money(sum)+" Kč · "+loaded+" měsíční reporty · od 1.11.2026 do "+monthLabel(period);
+ if(total.enerkom<0)$("piePeriodNote").textContent+=" · Náklady převyšují tržby o "+money(-total.enerkom)+" Kč.";
+}
+async function load(){
+ const period=currentPeriod(),previousPeriod=shiftMonth(period,-1);
+ $("summaryStatus").className="summary-foot";
+ $("summaryStatus").textContent="Načítám měsíční Ekonomika-reporty…";
+ try{
+  const currentReport=await getReport(period);
+  const previous=calculate(currentReport,"previous");
+  const current=calculate(currentReport,"current");
+  let total={revenue:0,sources:0,acquisition:0,work:0,marfy:0,enerkom:0,sharedKwh:0,eligibleKwh:0},loaded=0,missing=[];
+  for(let p=START_PERIOD;p<=period;p=shiftMonth(p,1)){
+   try{const report=p===period?currentReport:await getReport(p);total=add(total,calculate(report,"current"));loaded++;}
+   catch(e){missing.push(p);}
+  }
+  if(!loaded)throw new Error("Není dostupný žádný měsíční report.");
+  renderStats(previous,current,total,previousPeriod,period,loaded,missing);
+  renderPie(total,period,loaded);
+ }catch(error){
+  $("summaryStatus").className="summary-foot status error";
+  $("summaryStatus").textContent="Bilanci se nepodařilo sestavit: "+String(error.message||error);
+  $("piePeriodNote").textContent="Rozdělení tržeb není dostupné.";
+  $("balancePieLegend").replaceChildren();
+  $("balancePie").style.setProperty("--pie-gradient","conic-gradient(#e8eee8 0 100%)");
+  $("balancePie").style.setProperty("--pie-side-gradient","conic-gradient(#aeb8ae 0 100%)");
+ }
+}
+load();
+})();
+</script>
+<script src="shared-layout.js?v=91-layoutfix2"></script>
+<script src="member-access.js?v=89-unified-no-reload-2"></script>
+<script src="DATA_WEB/pribeh/rozcestnik.js" defer></script>
+</body>
+</html>
