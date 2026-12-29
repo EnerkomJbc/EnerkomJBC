@@ -1,0 +1,1 @@
+Kořenová kopie byla přesunuta, protože je totožná s EDC/EDC-postup-6-pokracovani.pdf. Původní soubor zůstává zachován v EDC/.
