@@ -19,6 +19,7 @@
 - Obchodní odpovědnost akvizitora za platby členů je pouze vysvětlující pravidlo; software platební morálku nekontroluje a nekrátí provize.
 
 ## Audit souvisejících modulů
+- Importní workflow `.github/workflows/kartoteka-inspect.yml` generuje soubory do historické složky `clenove/data/`; živá stránka Kartotéky načítá `DATA_WEB/CLENOVE/`. Automatické přenesení nového člena/EAN do živé evidence a měsíční Akvizice JSON proto zatím není zapojené. Před napojením je nutné vyřešit skutečný publikační tok; nesmí se přepsat živá evidence staršími importními výstupy.
 - ekonomika-sdileni.html posílá měsíční report do Apps Script služby.
 - GitHubový ENERKOM-Kartoteka.gs obsahuje saveEconomicReport a ukládání do DATA_WEB/EKONOMIKA/report-YYYY-MM.json.
 - V GitHubu je uložen DATA_WEB/EKONOMIKA/report-2026-11.json (otevřený pracovní report); prosincový report zatím uložen není.
