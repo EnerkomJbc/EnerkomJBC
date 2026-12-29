@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topologie – ENERKOM Jablonecko, z.s.</title>
-<link rel="stylesheet" href="shared-layout.css?v=89-documents-graf-fix-1">
+<link rel="stylesheet" href="shared-layout.css?v=90-process-layout">
 <style>
 :root{color-scheme:light}
 .topology-page{max-width:1500px;margin:0 auto;padding:104px 14px 42px;color:#26352a}
@@ -226,14 +226,11 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .process-launch-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #86a987;border-radius:7px;background:#e8f2e8;color:#294d2c;font:inherit;font-size:16px;font-weight:750;cursor:pointer}
 .process-launch-btn:hover,.process-launch-btn:focus{background:#dceedd;outline:2px solid #9ab99c;outline-offset:1px}
 .topology-tabs .process-launch-btn{margin-left:auto;align-self:center;white-space:nowrap;flex:0 0 auto}
-.process-dialog{width:min(1420px,calc(100vw - 28px));max-width:1420px;height:min(880px,calc(100vh - 34px));max-height:calc(100vh - 34px);padding:0;border:1px solid #a9c2aa;border-radius:11px;background:#fff;color:#334b36;box-shadow:0 20px 70px rgba(24,44,28,.3)}
-.process-dialog::backdrop{background:rgba(20,34,23,.58)}
-.process-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 20px;background:#edf4ed;border-bottom:1px solid #d5e2d5}
-.process-dialog-head h2{margin:0;color:#294d2c;font-size:21px}
-.process-dialog-head p{margin:5px 0 0;color:#64748b;font-size:14px;line-height:1.45}
-.process-close{flex:0 0 auto;padding:8px 11px;border:1px solid #b9cbb9;border-radius:6px;background:#fff;color:#294d2c;font:inherit;font-weight:700;cursor:pointer}
-.process-body{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;height:calc(100% - 75px);padding:14px;overflow:auto}
-.process-canvas-wrap{min-width:0;min-height:520px;overflow:auto;border:1px solid #dfe8df;border-radius:8px;background:#fbfdfb;padding:10px}
+.process-section{margin:0 0 18px;padding:16px;border:1px solid #d9e3d9;border-radius:10px;background:#fff}
+.process-section-head{margin:0 0 12px}
+.process-section-head h2{margin:0;color:#294d2c;font-size:20px}
+.process-body{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
+.process-canvas-wrap{min-width:0;min-height:520px;max-height:690px;overflow:auto;border:1px solid #dfe8df;border-radius:8px;background:#fbfdfb;padding:10px}
 .process-canvas{display:block;width:100%;min-width:850px;height:auto}
 .process-edge{fill:none;stroke:#9aab9b;stroke-width:2.2;opacity:.72;marker-end:url(#processArrow)}
 .process-edge.is-related{stroke:#477d4d;stroke-width:3.4;opacity:1}
@@ -251,12 +248,14 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .process-node.is-selected rect{stroke:#244f2b;stroke-width:4}
 .process-node:focus{outline:none}
 .process-node:focus rect{stroke:#244f2b;stroke-width:4}
-.process-detail{align-self:start;position:sticky;top:0;padding:14px;border:1px solid #d7e3d7;border-radius:8px;background:#f8fbf8;color:#526357;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.process-help{align-self:start;padding:14px;border:1px solid #d7e3d7;border-radius:8px;background:#f8fbf8;color:#526357;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.process-help h3{margin:0 0 8px;color:#294d2c;font-size:17px}
+.process-help p{margin:7px 0}
 .process-detail h3{margin:0 0 6px;color:#294d2c;font-size:18px}
 .process-detail p{margin:7px 0}
 .process-status{display:inline-block;margin-bottom:8px;padding:4px 7px;border-radius:5px;background:#e6f1e6;color:#35633a;font-size:12px;font-weight:750}
 .process-status.plan{background:#fff1cf;color:#8a641c}
-.process-detail-section{margin-top:13px;padding-top:10px;border-top:1px solid #dfe8df}.process-storage{margin-top:14px;padding-top:12px;border-top:2px solid #d5e2d5}.process-storage h4{margin:0 0 8px;color:#294d2c;font-size:15px}.process-storage-group{margin:8px 0;padding:8px 9px;border:1px solid #dce7dc;border-radius:6px;background:#fff}.process-storage-path{display:block;margin:4px 0;color:#315b36;font:12px/1.45 Consolas,monospace;overflow-wrap:anywhere;text-decoration:none}.process-storage-note{margin:4px 0 0;color:#64748b;font-size:12px;line-height:1.4}.process-storage-tree{padding-left:12px;border-left:2px solid #dce7dc}.process-detail{max-height:100%;overflow:auto}
+.process-detail-section{margin-top:13px;padding-top:10px;border-top:1px solid #dfe8df}.process-storage{margin-top:14px;padding-top:12px;border-top:2px solid #d5e2d5}.process-storage h4{margin:0 0 8px;color:#294d2c;font-size:15px}.process-storage-group{margin:8px 0;padding:8px 9px;border:1px solid #dce7dc;border-radius:6px;background:#fff}.process-storage-path{display:block;margin:4px 0;color:#315b36;font:12px/1.45 Consolas,monospace;overflow-wrap:anywhere;text-decoration:none}.process-storage-note{margin:4px 0 0;color:#64748b;font-size:12px;line-height:1.4}.process-storage-tree{padding-left:12px;border-left:2px solid #dce7dc}.process-detail{max-height:520px;overflow:auto}
 .process-detail-section strong{display:block;margin-bottom:7px;color:#405b43}
 .process-link-list{display:grid;gap:6px}
 .process-link{width:100%;padding:8px 9px;border:1px solid #cbd9cb;border-radius:6px;background:#fff;color:#315b36;text-align:left;font:inherit;font-size:13px;cursor:pointer}
@@ -268,8 +267,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .process-legend i.external{background:#edf1f5;border-color:#aab8c5}
 .process-legend i.plan{background:#fff5df;border:1px dashed #c49a46}
 .process-hint{margin:9px 0 0;color:#7b8790;font-size:12px;line-height:1.45}
-@media(max-width:900px){.process-body{grid-template-columns:1fr;height:calc(100% - 75px)}.process-detail{position:static}.process-canvas-wrap{min-height:390px}}
-@media(max-width:600px){.process-dialog{width:100vw;height:100vh;max-height:100vh;border-radius:0}.process-dialog-head{padding:12px}.process-body{padding:8px;gap:9px}.process-canvas-wrap{min-height:350px;padding:6px}}
+@media(max-width:900px){.process-body{grid-template-columns:1fr}.process-canvas-wrap{min-height:390px}.process-help{position:static}}
+@media(max-width:600px){.process-section{padding:10px}.process-body{gap:9px}.process-canvas-wrap{min-height:350px;padding:6px}}
 
 </style>
 </head>
@@ -277,7 +276,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V89</div></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V90</div></div>
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
@@ -294,15 +293,24 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  </section>
  
  
-<nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
+<section class="process-section" aria-labelledby="processDialogTitle">
+  <div class="process-section-head"><h2 id="processDialogTitle">Procesní relace ENERKOM</h2></div>
+  <div class="process-body"><div class="process-canvas-wrap">
+   <div class="process-legend"><span><i class="external"></i> Externí zdroj</span><span><i></i> Aktivní modul / datový výstup</span><span><i class="plan"></i> Plánovaná návaznost</span></div>
+   <svg class="process-canvas" id="processCanvas" viewBox="0 0 1400 900" role="group" aria-label="Diagram procesních relací"><defs><marker id="processArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#719274"/></marker></defs><g id="processEdges"></g><g id="processNodes"></g></svg>
+  </div>
+  <aside class="process-help"><h3>Jak diagram používat</h3><p>Vyber uzel. Zvýrazní se jeho přímé vstupy a výstupy.</p><p>Šipky ukazují směr předání nebo využití dat. Plánované návaznosti jsou vyznačené žlutě.</p><p>Podrobnosti vybraného prvku se zobrazí ve spodní záložce <strong>Detail prvku</strong>.</p><p>V detailu lze pokračovat kliknutím na sousední uzly. Umístění souborů v repozitáři je součástí detailu.</p></aside></div>
+ </section>
+
+ <nav class="topology-tabs" role="tablist" aria-label="Pohledy topologie">
   <button class="topology-tab" type="button" role="tab" aria-selected="true" aria-controls="topology-flow">Datové propojení</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-er">ER model</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-pages">HTML stránky</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-code">Skripty a styly</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-storage">Datová úložiště</button>
   <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-gas">Google Apps Script</button>
-  <button type="button" class="process-launch-btn" id="openProcessRelations" aria-haspopup="dialog"><span aria-hidden="true">◉</span> Procesní relace</button>
- </nav>
+  <button class="topology-tab" type="button" role="tab" aria-selected="false" aria-controls="topology-process-detail">Detail prvku</button>
+  </nav>
  <section class="topology-panel is-active" id="topology-flow" role="tabpanel">
   <h2>Datové propojení</h2>
   <p class="topology-intro">Zjednodušený tok dat od zdrojových systémů přes společné úložiště až po stránky aplikace. Šipky ukazují hlavní směr předávání a využití dat, nikoli každé jednotlivé volání funkce.</p>
@@ -429,7 +437,11 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   </div>
   <p class="topology-footnote">Soubory JSON jsou samostatné zdroje pravdy pro jednotlivé oblasti. Manifest popisuje především CSV soubory; neobsahuje úplnou databázovou strukturu všech modulů. Dynamická mapa níže čte aktuální strom větve <code>main</code>.</p>
  </section>
- <section class="topology-panel" id="topology-gas" role="tabpanel" hidden>
+ <section class="topology-panel" id="topology-process-detail" role="tabpanel" hidden>
+   <h2>Detail prvku</h2>
+   <div class="process-detail" id="processDetail" aria-live="polite"><h3>Procesní relace</h3><p>Vyber uzel v diagramu výše.</p></div>
+  </section>
+  <section class="topology-panel" id="topology-gas" role="tabpanel" hidden>
   <h2>Google Apps Script – evidence služeb a napojení</h2>
   <p class="topology-intro">Přehled samostatných serverových projektů Google Apps Script. Záznamy rozlišují skutečně nasazené služby, připravované služby a vazby, které zatím nejsou ověřené v aktuálním zdrojovém kódu. Samotný JavaScript vložený v HTML sem nepatří.</p>
   <div class="gas-list">
@@ -452,14 +464,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 
 
 
-<dialog class="process-dialog" id="processRelationsDialog" aria-labelledby="processDialogTitle">
- <div class="process-dialog-head"><div><h2 id="processDialogTitle">Procesní relace ENERKOM</h2><p>Celkový tok dat a návazností mezi moduly. Vyber obdélník a prozkoumej vstupy, výstupy i další směry.</p></div><button type="button" class="process-close" id="closeProcessRelations">Zavřít ✕</button></div>
- <div class="process-body"><div class="process-canvas-wrap">
-  <div class="process-legend"><span><i class="external"></i> Externí zdroj</span><span><i></i> Aktivní modul / datový výstup</span><span><i class="plan"></i> Plánovaná návaznost</span></div>
-  <svg class="process-canvas" id="processCanvas" viewBox="0 0 1400 900" role="group" aria-label="Diagram procesních relací"><defs><marker id="processArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#719274"/></marker></defs><g id="processEdges"></g><g id="processNodes"></g></svg>
-  <p class="process-hint">Šipka ukazuje směr předání nebo využití dat. Kliknutím na uzel se zvýrazní všechny jeho přímé vstupy a výstupy. V pravém panelu můžeš pokračovat do sousedních uzlů.</p>
- </div><aside class="process-detail" id="processDetail" aria-live="polite"><h3>Procesní relace</h3><p>Vyber uzel v diagramu.</p></aside></div>
-</dialog>
+
 
 <dialog class="entity-dialog" id="entityDialog" aria-labelledby="entityDialogTitle">
  <div class="entity-dialog-head"><div><h3 id="entityDialogTitle">Detail datové entity</h3><p id="entityDialogSubtitle">Struktura, zdroje a návaznosti.</p></div><button type="button" class="entity-dialog-close" id="entityDialogClose">Zavřít ✕</button></div>
@@ -944,14 +949,14 @@ rootsRender();
 })();
 </script>
 
-<script src="shared-layout.js?v=89-documents-graf-fix-1"></script>
-<script src="member-access.js?v=89-unified-no-reload-2"></script>
+<script src="shared-layout.js?v=90-process-layout"></script>
+<script src="member-access.js?v=90-process-layout"></script>
 <script src="DATA_WEB/pribeh/rozcestnik.js" defer></script>
 
 <script>
 (()=>{
- const dialog=document.getElementById('processRelationsDialog'),open=document.getElementById('openProcessRelations'),close=document.getElementById('closeProcessRelations'),edgeHost=document.getElementById('processEdges'),nodeHost=document.getElementById('processNodes'),detail=document.getElementById('processDetail');
- if(!dialog||!open||!close||!edgeHost||!nodeHost||!detail)return;
+ const edgeHost=document.getElementById('processEdges'),nodeHost=document.getElementById('processNodes'),detail=document.getElementById('processDetail');
+ if(!edgeHost||!nodeHost||!detail)return;
  const nodes={
  edc:{title:'EDC – původní data',sub:'15minutové dávky',kind:'external',x:30,y:55,w:190,h:78,status:'Externí zdroj',description:'EDC poskytuje původní čtvrthodinová data. Přijaté exporty se ukládají do DATA_WEB/{rok}/data_edc/. Z těchto podkladů vznikají samostatné hodinové soubory.'},
  edcArchive:{title:'SKLAD ORIGINÁLŮ EDC',sub:'15min CSV · data_edc',kind:'data',x:285,y:55,w:205,h:78,status:'Samostatný archiv originálů · 15 min',description:'Samostatný sklad uchovává původní přijaté čtvrthodinové EDC soubory beze změny. Je oddělený od hodinového skladu a slouží jako archivní podklad pro kontrolu a opakované zpracování.'},
