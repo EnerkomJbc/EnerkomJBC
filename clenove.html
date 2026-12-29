@@ -661,6 +661,8 @@ body.members-analysis-open{overflow:hidden}
  const acquisitionRulesCache=new Map();
  function activeAcquisitionPeriod(){if(/^\\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
  async function loadEanAcquisitionAssignment(ean){const period=activeAcquisitionPeriod();if(!acquisitionRulesCache.has(period)){acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");return r.json();}));}const rules=await acquisitionRulesCache.get(period);if(rules.period!==period)throw Error("Měsíční evidence Akvizice neodpovídá období "+period+".");return {period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
+ const acquisitionSummaryCache=new Map();
+ async function loadMemberAcquisitionSummary(memberId){const period=activeAcquisitionPeriod(),key=period+"|"+memberId;if(!acquisitionSummaryCache.has(key)){acquisitionSummaryCache.set(key,fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"}).then(async r=>{if(!r.ok)return null;const report=await r.json();if(report.period!==period)return null;const result={period,previousAmount:0,currentAmount:0,totalAmount:0,previousKwh:0,currentKwh:0,totalKwh:0};for(const row of report.relations||[]){for(const side of ["source","consumer"]){const a=row.acquisition&&row.acquisition[side];if(!a)continue;const direct=a.directAcquirerMemberId===memberId,indirect=a.indirectAcquirerMemberId===memberId;if(!direct&&!indirect)continue;const share=direct?Number(a.directSharePercent??100):Number(a.indirectSharePercent??0),previousShare=direct?Number(a.previousDirectSharePercent??100):Number(a.previousIndirectSharePercent??0);const amountKey=direct?"Direct":"Indirect";result.previousAmount+=Number(a["previous"+amountKey+"Amount"]??(Number(a.previousAmount||0)*previousShare/100));result.currentAmount+=Number(a["current"+amountKey+"Amount"]??(Number(a.currentAmount||0)*share/100));result.totalAmount+=Number(a["total"+amountKey+"Amount"]??(Number(a.totalAmount||0)*share/100));result.previousKwh+=Number(a.previousKwh||0)*previousShare/100;result.currentKwh+=Number(a.currentKwh||0)*share/100;result.totalKwh+=Number(a.totalKwh||0)*share/100;}}return result;}));}return acquisitionSummaryCache.get(key);}
  let currentMemberId="";
  const PERMISSIONS_JSON_URL="DATA_WEB/CLENOVE/opravneni.json";
  const PERMISSIONS_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/opravneni.json";
@@ -742,6 +744,22 @@ body.members-analysis-open{overflow:hidden}
   parent.append(section);
  }
  function renderMemberAcquisitionTab(member,parent){
+   const summary=make("section","members-acquisition-group");
+   summary.append(make("h3","","Přínos akvizitora"));
+   const summaryStatus=make("p","members-detail-kind","Načítám uložený Ekonomika-report…");
+   summary.append(summaryStatus);parent.append(summary);
+   loadMemberAcquisitionSummary(member.id).then(result=>{
+    if(!summary.isConnected)return;
+    if(!result){summaryStatus.textContent="Ekonomika-report za "+activeAcquisitionPeriod()+" zatím není uložen.";return;}
+    summaryStatus.remove();
+    const values=make("div","members-fields"),money=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" Kč",energy=n=>Number(n||0).toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:3})+" kWh";
+    field(values,"Předchozí odměna",money(result.previousAmount));
+    field(values,"Aktuální odměna",money(result.currentAmount));
+    field(values,"Celková odměna",money(result.totalAmount));
+    field(values,"Aktuální podíl kWh",energy(result.currentKwh));
+    field(values,"Celkový podíl kWh",energy(result.totalKwh));
+    summary.append(values);
+   }).catch(error=>{if(summary.isConnected)summaryStatus.textContent="Přínos akvizitora se nepodařilo načíst: "+String(error.message||error);});
    const acquired=data.eans.filter(e=>e.acquisitionMemberId===member.id);
    [
     {direction:"výroba",label:"Výrobní zdroje (EANd)"},
