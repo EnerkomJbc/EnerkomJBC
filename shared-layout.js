@@ -217,7 +217,9 @@ const updatePagesBuildInfo=async()=>{
     if(headerBuild)headerBuild.textContent=build;
     if(buildLogNumber)buildLogNumber.textContent=build;
     if(footerBuild)footerBuild.textContent='V'+APP_VERSION+' | build '+build+(stamp?' | '+stamp:'');
-    if(historyRange)historyRange.textContent='Build '+APP_VERSION_CURRENT_BUILD_START+'-'+build;\n    if(version90HistoryRange)version90HistoryRange.textContent='Build 3176';\n    if(version89HistoryRange)version89HistoryRange.textContent='Build 2954-3172';
+    if(historyRange)historyRange.textContent='Build '+APP_VERSION_CURRENT_BUILD_START+'-'+build;
+    if(version90HistoryRange)version90HistoryRange.textContent='Build 3176';
+    if(version89HistoryRange)version89HistoryRange.textContent='Build 2954-3172';
     if(version88HistoryRange)version88HistoryRange.textContent='Build 2846-2953';
     if(version87HistoryRange)version87HistoryRange.textContent='Build 2796-2845';
     if(version86HistoryRange)version86HistoryRange.textContent='Build 2626-2795';
