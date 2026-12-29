@@ -16,8 +16,23 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .balance-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .balance-left{display:grid;gap:0;min-width:0}
 .balance-left .card{min-width:0}
-.balance-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
-.balance-table th,.balance-table td{padding:10px 9px;border-bottom:1px solid #e5ece5;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.revenue-card{align-self:start}
+.pie-card{min-height:0}
+.detail-card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-top:12px}
+.detail-card h2{margin-bottom:5px}
+.detail-caption{margin:0 0 10px;color:#64748b;font-size:14px;line-height:1.5}
+.detail-body{max-height:390px;overflow:auto}
+.detail-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:16px}
+.detail-table th,.detail-table td{padding:8px 10px;border-bottom:1px solid #e5ece5;text-align:left;font-size:16px}
+.detail-table th{position:sticky;top:0;background:#f3f8f3;color:#334b35;z-index:1}
+.detail-table td.num,.detail-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tfoot td{font-weight:700;background:#edf4ed;border-top:2px solid #9bb79c}
+.detail-empty{padding:14px;color:#64748b;font-size:16px}
+.detail-card .period-prev{background:#eaf4ea;color:#35633a}
+.detail-card .period-current{background:#fff5df;color:#8a641c}
+.detail-card .period-total{background:#f7faf7;color:#202820}
+.balance-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px}
+.balance-table th,.balance-table td{padding:10px 9px;border-bottom:1px solid #e5ece5;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
 .balance-table th:first-child,.balance-table td:first-child{text-align:left;width:36%}
 .balance-table thead th{background:#f3f8f3;color:#334b35;font-weight:700}
 .balance-table .period-prev{background:#eaf4ea;color:#35633a}
@@ -33,7 +48,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .balance-metrics strong{font-variant-numeric:tabular-nums}
 .summary-foot{margin:10px 0 0;font-size:14px;color:#64748b;line-height:1.55}
 .pie-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:center}
-.pie{position:relative;isolation:isolate;width:min(360px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.42),transparent 54%),var(--pie-gradient,#e8eee8);margin:8px auto 18px;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 7px 15px rgba(31,54,34,.22));border:1px solid rgba(255,255,255,.9)}
+ .pie{position:relative;isolation:isolate;width:min(200px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.42),transparent 54%),var(--pie-gradient,#e8eee8);margin:8px auto 18px;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 7px 15px rgba(31,54,34,.22));border:1px solid rgba(255,255,255,.9)}
 .pie::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pie-side-gradient,var(--pie-gradient,#e8eee8));filter:brightness(.66);transform:translateY(10px);z-index:-1;box-shadow:0 2px 0 rgba(50,55,50,.12)}
 .pie::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 45%,rgba(20,30,35,.12));pointer-events:none}
 .pie-period{margin:0 0 12px;color:#405c43;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
@@ -45,8 +60,8 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .formula-note{margin:14px 0 0;padding:11px 13px;background:#f3f8f3;border-left:3px solid #83a984;color:#526452;font-size:14px;line-height:1.6}
 .status{margin:10px 0 0;color:#64748b;font-size:14px;line-height:1.5}
 .status.error{color:#9b2c2c}
-@media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.balance-left .card{min-width:0}.pie-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pie{width:min(300px,100%)}}
-@media(max-width:650px){.page{padding:98px 9px 20px}.balance-left{grid-template-columns:1fr}.pie-layout{grid-template-columns:1fr}.pie{width:min(270px,100%)}.pie-item{font-size:14px}.balance-table th,.balance-table td{padding:8px 5px;font-size:13px}.balance-table th:first-child,.balance-table td:first-child{width:34%}}
+@media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.balance-left .card{min-width:0}.pie-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pie{width:min(200px,100%)}}
+@media(max-width:650px){.page{padding:98px 9px 20px}.balance-left{grid-template-columns:1fr}.pie-layout{grid-template-columns:1fr}.pie{width:min(200px,100%)}.pie-item{font-size:14px}.balance-table th,.balance-table td{padding:8px 5px;font-size:16px}.balance-table th:first-child,.balance-table td:first-child{width:34%}.detail-body{max-height:320px}.detail-table th,.detail-table td{padding:8px 6px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -54,11 +69,11 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <header class="head"><div><h1>Bilance ENERKOMu</h1><p class="sub">Rozdělení tržeb z odběrů mezi zdroje, akvizici, práci, MARFY a ENERKOM.</p></div></header>
 <section class="balance-layout">
 <div class="balance-left">
-<section class="card revenue-card">
+<section class="card revenue-card" data-detail-hover="sources">
 <h2>Tržby od odběrů</h2>
-<div class="tablewrap"><table class="balance-table revenue-table"><thead><tr><th>Tržby</th><th class="period-prev" id="periodPreviousLabel">Předchozí</th><th class="period-current" id="periodCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead><tbody><tr><td>Odběratelé</td><td class="period-prev" id="revenuePrevious">— Kč</td><td class="period-current" id="revenueCurrent">— Kč</td><td class="period-total" id="revenueTotal">— Kč</td></tr></tbody></table></div>
+<div class="tablewrap"><table class="balance-table revenue-table"><thead><tr><th>Tržby</th><th class="period-prev" id="periodPreviousLabel">Předchozí</th><th class="period-current" id="periodCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead><tbody><tr data-detail-hover="consumers" tabindex="0"><td>Odběratelé</td><td class="period-prev" id="revenuePrevious">— Kč</td><td class="period-current" id="revenueCurrent">— Kč</td><td class="period-total" id="revenueTotal">— Kč</td></tr></tbody></table></div>
 </section>
-<section class="card">
+<section class="card pie-card" data-detail-hover="sources">
 <h2>Koláč rozdělení tržeb</h2>
 <div class="pie-layout">
 <div><div class="pie" id="balancePie" role="img" aria-label="Koláč rozdělení tržeb"></div></div>
@@ -71,11 +86,11 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <div class="tablewrap"><table class="balance-table expense-table">
 <thead><tr><th>Položka</th><th class="period-prev">Předchozí</th><th class="period-current">Aktuální</th><th class="period-total">Celkem</th></tr></thead>
 <tbody>
-<tr><td>Zdroje – dle Fakturace</td><td class="period-prev" id="sourcesPrevious">— Kč</td><td class="period-current" id="sourcesCurrent">— Kč</td><td class="period-total" id="sourcesTotal">— Kč</td></tr>
-<tr><td>Akvizice</td><td class="period-prev" id="acquisitionPrevious">— Kč</td><td class="period-current" id="acquisitionCurrent">— Kč</td><td class="period-total" id="acquisitionTotal">— Kč</td></tr>
-<tr><td>Práce · 0,25 Kč/kWh</td><td class="period-prev" id="workPrevious">— Kč</td><td class="period-current" id="workCurrent">— Kč</td><td class="period-total" id="workTotal">— Kč</td></tr>
-<tr><td>MARFY · 0,20 Kč/kWh</td><td class="period-prev" id="marfyPrevious">— Kč</td><td class="period-current" id="marfyCurrent">— Kč</td><td class="period-total" id="marfyTotal">— Kč</td></tr>
-<tr><td>Zůstává ENERKOMu</td><td class="period-prev" id="enerkomPrevious">— Kč</td><td class="period-current" id="enerkomCurrent">— Kč</td><td class="period-total" id="enerkomTotal">— Kč</td></tr>
+<tr data-detail-hover="sources" tabindex="0"><td>Zdroje – dle Fakturace</td><td class="period-prev" id="sourcesPrevious">— Kč</td><td class="period-current" id="sourcesCurrent">— Kč</td><td class="period-total" id="sourcesTotal">— Kč</td></tr>
+<tr data-detail-hover="acquisition" tabindex="0"><td>Akvizice</td><td class="period-prev" id="acquisitionPrevious">— Kč</td><td class="period-current" id="acquisitionCurrent">— Kč</td><td class="period-total" id="acquisitionTotal">— Kč</td></tr>
+<tr data-detail-hover="work" tabindex="0"><td>Práce · 0,25 Kč/kWh</td><td class="period-prev" id="workPrevious">— Kč</td><td class="period-current" id="workCurrent">— Kč</td><td class="period-total" id="workTotal">— Kč</td></tr>
+<tr data-detail-hover="marfy" tabindex="0"><td>MARFY · 0,20 Kč/kWh</td><td class="period-prev" id="marfyPrevious">— Kč</td><td class="period-current" id="marfyCurrent">— Kč</td><td class="period-total" id="marfyTotal">— Kč</td></tr>
+<tr data-detail-hover="enerkom" tabindex="0"><td>Zůstává ENERKOMu</td><td class="period-prev" id="enerkomPrevious">— Kč</td><td class="period-current" id="enerkomCurrent">— Kč</td><td class="period-total" id="enerkomTotal">— Kč</td></tr>
 </tbody>
 <tfoot><tr><td>Rozděleno celkem</td><td class="period-prev" id="expensesPreviousTotal">— Kč</td><td class="period-current" id="expensesCurrentTotal">— Kč</td><td class="period-total" id="expensesGrandTotal">— Kč</td></tr></tfoot>
 </table></div>
@@ -87,6 +102,11 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </section>
 </section>
 <p class="summary-foot" id="summaryStatus">Načítám měsíční Ekonomika-reporty…</p>
+<section class="detail-card" id="detailPanel" aria-live="polite">
+<h2 id="detailTitle">Detail celkového rozdělení</h2>
+<p class="detail-caption" id="detailCaption">Najeďte myší na tržby, graf nebo některou položku výdajů. Zobrazí se podrobný soupis celkového součtu.</p>
+<div class="detail-body" id="detailBody"><div class="detail-empty">Čekám na načtení měsíčních podkladů…</div></div>
+</section>
 </main>
 <script>
 (function(){
@@ -133,6 +153,75 @@ function add(a,b){
  return out;
 }
 function setMoney(id,value){$(id).textContent=money(value)+" Kč"}
+function makeDetailMaps(){return {sources:new Map(),consumers:new Map(),acquisition:new Map(),work:new Map(),marfy:new Map()}}
+function memberLabel(id,memberMap){return memberMap.get(id)||id||"—"}
+function siteLabel(ean,eanMap,siteMap){const e=eanMap.get(ean);return e?.energySiteId?(siteMap.get(e.energySiteId)||ean):ean}
+function addDetailRow(map,key,row,amount,kwh=0){if(!(amount>0))return;let item=map.get(key);if(!item){item={...row,amount:0,kwh:0};map.set(key,item)}item.amount+=amount;item.kwh+=kwh}
+function collectDetails(report,details,memberMap,eanMap,siteMap){
+ for(const r of report.relations||[]){
+  const v=r.current||{},kwh=Number(v.kwh||0),margin=Number(v.margin||0);
+  const sourceSide=r.acquisition?.source||{},consumerSide=r.acquisition?.consumer||{};
+  const sourceMember=sourceSide.memberId||eanMap.get(r.eanD)?.memberId||"";
+  const consumerMember=consumerSide.memberId||eanMap.get(r.eanO)?.memberId||"";
+  const sourceName=memberLabel(sourceMember,memberMap),consumerName=memberLabel(consumerMember,memberMap);
+  const sourceSite=siteLabel(r.eanD,eanMap,siteMap),consumerSite=siteLabel(r.eanO,eanMap,siteMap);
+  addDetailRow(details.sources,r.eanD,{member:sourceName,site:sourceSite,ean:r.eanD},Number(v.source||0),kwh);
+  addDetailRow(details.consumers,r.eanO,{member:consumerName,site:consumerSite,ean:r.eanO},Number(v.consumer||0),kwh);
+  if(margin>0&&kwh>0)addDetailRow(details.work,r.eanD+"|"+r.eanO,{sourceMember:sourceName,consumerMember:consumerName,relation:sourceSite+" → "+consumerSite+" · "+r.eanD+" → "+r.eanO},kwh*WORK_RATE,kwh);
+  if(kwh>0)addDetailRow(details.marfy,r.eanD+"|"+r.eanO,{sourceMember:sourceName,consumerMember:consumerName,relation:sourceSite+" → "+consumerSite+" · "+r.eanD+" → "+r.eanO},kwh*MARFY_RATE,kwh);
+  for(const [side,label,ean,targetMember,claim] of [["source","Výroba · EANd",r.eanD,sourceMember,sourceSide],["consumer","Odběr · EANo",r.eanO,consumerMember,consumerSide]]){
+   for(const role of ["direct","indirect"]){
+    const acquirer=claim[role+"AcquirerMemberId"];
+    const amount=Number(claim["current"+(role==="direct"?"Direct":"Indirect")+"Amount"]||0);
+    if(!acquirer||!(amount>0))continue;
+    const key=[acquirer,targetMember,ean,role,side].join("|");
+    addDetailRow(details.acquisition,key,{acquirer:memberLabel(acquirer,memberMap),target:memberLabel(targetMember,memberMap),relation:label+" · "+siteLabel(ean,eanMap,siteMap)+" · "+ean,role:role==="direct"?"Přímá":"Nepřímá"},amount);
+   }
+  }
+ }
+}
+function appendDetailTable(headers,rows,totalAmount,kind){
+ const body=$("detailBody");body.replaceChildren();
+ if(kind==="enerkom"){
+  const p=document.createElement("p");p.className="detail-empty";p.textContent="Zůstatek ENERKOMu je vypočten jako rozdíl mezi celkovými tržbami a součtem zdrojů, akvizice, práce a MARFY. Není samostatně rozdělován mezi jednotlivé relace.";body.append(p);return;
+ }
+ if(!rows.length){const p=document.createElement("p");p.className="detail-empty";p.textContent="V této položce nejsou za sledované období žádné částky.";body.append(p);return}
+ const table=document.createElement("table");table.className="detail-table";
+ const thead=document.createElement("thead"),hr=document.createElement("tr");
+ for(const h of headers){const th=document.createElement("th");th.textContent=h;if(h==="Podíl")th.className="num";hr.append(th)}
+ thead.append(hr);table.append(thead);
+ const tbody=document.createElement("tbody");const total=rows.reduce((n,x)=>n+x.amount,0);
+ for(const row of rows){
+  const tr=document.createElement("tr");
+  for(const value of row.cells){const td=document.createElement("td");td.textContent=value;if(value===row.percent||value===row.amountText)td.className="num";tr.append(td)}
+  tbody.append(tr);
+ }
+ table.append(tbody);
+ const tfoot=document.createElement("tfoot"),fr=document.createElement("tr");
+ const totalCells=kind==="acquisition"?["Součet","","","100 %",money(total)+" Kč"]:kind==="sources"||kind==="consumers"?["Součet","","100 %",money(total)+" Kč"]:["Součet","","","100 %",money(total)+" Kč"];
+ totalCells.forEach((value,i)=>{const td=document.createElement("td");td.textContent=value;if(i===totalCells.length-1||value==="100 %")td.className="num";fr.append(td)});
+ tfoot.append(fr);table.append(tfoot);body.append(table);
+}
+function renderDetail(kind,details,totals){
+ const titles={sources:"Výrobní zdroje",consumers:"Odběrná místa",acquisition:"Akviziční odměny",work:"Práce · sdílení s kladnou marží",marfy:"MARFY · veškeré sdílení",enerkom:"Zůstatek ENERKOMu"};
+ const captions={sources:"Celkový soupis výrobních zdrojů. Procento vyjadřuje podíl zdroje na součtu všech tržeb výrobní strany.",consumers:"Celkový soupis odběrných míst. Procento vyjadřuje podíl odběru na součtu všech tržeb odběrné strany.",acquisition:"Přímé a nepřímé nároky podle uložených měsíčních Ekonomika-reportů; každá výrobní i odběrná strana je vedena samostatně.",work:"Pouze relace s kladnou marží. Částka odpovídá 0,25 Kč za každou sdílenou kWh na těchto relacích.",marfy:"Všechny relace se sdílenou energií. Částka odpovídá 0,20 Kč za každou sdílenou kWh.",enerkom:"Zůstatek je rozdíl po odečtení všech ostatních položek od celkových tržeb."};
+ $("detailTitle").textContent=titles[kind]||"Detail";
+ $("detailCaption").textContent=captions[kind]||"";
+ const map=details?.[kind],rows=map?[...map.values()]:[];
+ const totalAmount=Number(totals?.[kind]||0);
+ rows.sort((a,b)=>b.amount-a.amount);
+ if(kind==="sources"||kind==="consumers"){
+  const tableRows=rows.map(x=>{const percent=totalAmount>0?x.amount/totalAmount*100:0;const percentText=percent.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" %",amountText=money(x.amount)+" Kč";return {...x,percent:percentText,amountText,cells:[x.member,x.site,percentText,amountText]};});
+  appendDetailTable(["Člen","Název zdroje / odběru","Podíl","Tržba"],tableRows,totalAmount,kind);
+ }else if(kind==="acquisition"){
+  const tableRows=rows.map(x=>{const percent=totalAmount>0?x.amount/totalAmount*100:0;const percentText=percent.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" %",amountText=money(x.amount)+" Kč";return {...x,percent:percentText,amountText,cells:[x.acquirer,x.target,x.relation+" · "+x.role,percentText,amountText]};});
+  appendDetailTable(["Akvizitor","Získaný člen","Strana / zdroj / EAN","Podíl","Provize"],tableRows,totalAmount,kind);
+ }else{
+  const tableRows=rows.map(x=>{const percent=totalAmount>0?x.amount/totalAmount*100:0;const percentText=percent.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" %",amountText=money(x.amount)+" Kč";return {...x,percent:percentText,amountText,cells:[x.sourceMember,x.consumerMember,x.relation,percentText,amountText]};});
+  appendDetailTable(["Výrobní člen","Odběrný člen","Sdílená relace","Podíl","Částka"],tableRows,totalAmount,kind);
+ }
+}
+
 function setKwh(id,value){$(id).textContent=energy(value)+" kWh"}
 function renderStats(previous,current,total,previousPeriod,period,loaded,missing){
  const rows=["revenue","sources","acquisition","work","marfy","enerkom"];
@@ -194,13 +283,24 @@ async function load(){
   const previous=calculate(currentReport,"previous");
   const current=calculate(currentReport,"current");
   let total={revenue:0,sources:0,acquisition:0,work:0,marfy:0,enerkom:0,sharedKwh:0,eligibleKwh:0},loaded=0,missing=[];
+  const [members,eans,sites]=await Promise.all([
+   fetch("DATA_WEB/CLENOVE/clenove.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error("Nelze načíst seznam členů.");return x.json()}),
+   fetch("DATA_WEB/CLENOVE/eany.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error("Nelze načíst seznam EAN.");return x.json()}),
+   fetch("DATA_WEB/CLENOVE/energeticka-mista.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error("Nelze načíst energetická místa.");return x.json()})
+  ]);
+  const memberMap=new Map(members.map(m=>[m.id,m.aliasName||m.name||m.id]));
+  const eanMap=new Map(eans.map(e=>[e.ean,e]));
+  const siteMap=new Map(sites.map(x=>[x.id,x.name||x.id]));
+  const details=makeDetailMaps();
   for(let p=START_PERIOD;p<=period;p=shiftMonth(p,1)){
-   try{const report=p===period?currentReport:await getReport(p);total=add(total,calculate(report,"current"));loaded++;}
+   try{const report=p===period?currentReport:await getReport(p);total=add(total,calculate(report,"current"));collectDetails(report,details,memberMap,eanMap,siteMap);loaded++;}
    catch(e){missing.push(p);}
   }
   if(!loaded)throw new Error("Není dostupný žádný měsíční report.");
   renderStats(previous,current,total,previousPeriod,period,loaded,missing);
   renderPie(total,period,loaded);
+  renderDetail("sources",details,total);
+  window.__balanceDetailState={details,totals:total};
  }catch(error){
   $("summaryStatus").className="summary-foot status error";
   $("summaryStatus").textContent="Bilanci se nepodařilo sestavit: "+String(error.message||error);
@@ -211,6 +311,22 @@ async function load(){
  }
 }
 load();
+
+document.addEventListener("pointerover",event=>{
+ const target=event.target.closest("[data-detail-hover]");
+ if(!target||event.pointerType!=="mouse")return;
+ const kind=target.getAttribute("data-detail-hover"),state=window.__balanceDetailState;
+ if(state)renderDetail(kind,state.details,state.totals);
+});
+document.addEventListener("focusin",event=>{
+ const target=event.target.closest("[data-detail-hover]"),state=window.__balanceDetailState;
+ if(target&&state)renderDetail(target.getAttribute("data-detail-hover"),state.details,state.totals);
+});
+document.addEventListener("click",event=>{
+ const target=event.target.closest("[data-detail-hover]"),state=window.__balanceDetailState;
+ if(target&&state)renderDetail(target.getAttribute("data-detail-hover"),state.details,state.totals);
+});
+
 })();
 </script>
 <script src="shared-layout.js?v=92-bilance-menu"></script>
