@@ -87,7 +87,7 @@ const currentOnly=[...currentMap.values()];
 const sums={kwh:totalsCurrent.kwh,src:totalsCurrent.source,con:totalsCurrent.consumer,margin:totalsCurrent.margin};
 currentReport={
 schemaVersion:2,period,previousPeriod:prevPeriod,previousPeriodStatus:previousStatus,status:"open",
-source:{system:"EDC",url:edc.url,rows:edc.rows,bytes:edc.bytes},
+source:{system:"EDC",url:edc.url,rows:edc.rows,bytes:edc.bytes,dateFrom:edc.dateFrom||null,dateTo:edc.dateTo||null},
 pricingSnapshot:JSON.parse(JSON.stringify(pricePeriod||{period,pairs:[]})),
 acquisitionBasis:{ratePerKwh:0.10,qualification:"marginExact > 0",sides:["source","consumer"],splitHandledBy:"měsíční evidence Akvizice JSON; podíl přímého a nepřímého akvizitora je uložen u každého EAN"},
 relations:current.map(r=>({
