@@ -651,7 +651,7 @@ body.members-analysis-open{overflow:hidden}
   if(restoringMembersHistory||currentMembersHistoryView.view!=="member")return;
   writeMembersHistory({...currentMembersHistoryView,...patch},true);
  }
- let data={members:[],sites:[],eans:[]};
+ let data={members:[],sites:[],eans:[],acquisitionAssignments:[]};
  let billingSettings={schemaVersion:1,defaults:{grouping:"samostatne",periodicity:"rocne",limit:null},members:[]};
  let permissions={schemaVersion:1,members:[]};
  let preferenceData={schemaVersion:2,currentPeriod:"",allocationMode:null,notes:{},periods:[]};
@@ -661,6 +661,7 @@ body.members-analysis-open{overflow:hidden}
  const acquisitionRulesCache=new Map();
  function activeAcquisitionPeriod(){if(/^\\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
  async function loadEanAcquisitionAssignment(ean){const period=activeAcquisitionPeriod();if(!acquisitionRulesCache.has(period)){acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");return r.json();}));}const rules=await acquisitionRulesCache.get(period);if(rules.period!==period)throw Error("Měsíční evidence Akvizice neodpovídá období "+period+".");return {period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
+ function memberHasAcquisition(memberId){return (data.acquisitionAssignments||[]).some(a=>a.directAcquirerMemberId===memberId||a.indirectAcquirerMemberId===memberId);}
  const acquisitionSummaryCache=new Map();
  async function loadMemberAcquisitionSummary(memberId){const period=activeAcquisitionPeriod(),key=period+"|"+memberId;if(!acquisitionSummaryCache.has(key)){acquisitionSummaryCache.set(key,fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"}).then(async r=>{if(!r.ok)return null;const report=await r.json();if(report.period!==period)return null;const result={period,previousAmount:0,currentAmount:0,totalAmount:0,previousKwh:0,currentKwh:0,totalKwh:0};for(const row of report.relations||[]){for(const side of ["source","consumer"]){const a=row.acquisition&&row.acquisition[side];if(!a)continue;const direct=a.directAcquirerMemberId===memberId,indirect=a.indirectAcquirerMemberId===memberId;if(!direct&&!indirect)continue;const share=direct?Number(a.directSharePercent??100):Number(a.indirectSharePercent??0),previousShare=direct?Number(a.previousDirectSharePercent??100):Number(a.previousIndirectSharePercent??0);const amountKey=direct?"Direct":"Indirect";result.previousAmount+=Number(a["previous"+amountKey+"Amount"]??(Number(a.previousAmount||0)*previousShare/100));result.currentAmount+=Number(a["current"+amountKey+"Amount"]??(Number(a.currentAmount||0)*share/100));result.totalAmount+=Number(a["total"+amountKey+"Amount"]??(Number(a.totalAmount||0)*share/100));result.previousKwh+=Number(a.previousKwh||0)*previousShare/100;result.currentKwh+=Number(a.currentKwh||0)*share/100;result.totalKwh+=Number(a.totalKwh||0)*share/100;}}return result;}));}return acquisitionSummaryCache.get(key);}
  let currentMemberId="";
@@ -1512,7 +1513,7 @@ body.members-analysis-open{overflow:hidden}
   const isGroupOwner=member.edcGroupOwner===true&&!!member.edcGroupId;
   const groupEans=isGroupOwner?data.eans.filter(e=>String(e.edcGroupId||"")===String(member.edcGroupId)):memberEans;
   const hasOwnEans=memberEans.length>0;
-  const hasAcquisition=data.eans.some(e=>e.acquisitionMemberId===member.id)||member.edcGroupOwner===true;
+  const hasAcquisition=memberHasAcquisition(member.id)||member.edcGroupOwner===true;
   const showGroupGraphs=mode==="group"&&isGroupOwner;
   const showOwnerAcquisition=mode==="member"&&isGroupOwner&&hasAcquisition;
   const showRegularGraphs=mode==="member"&&!isGroupOwner;
@@ -1872,7 +1873,7 @@ body.members-analysis-open{overflow:hidden}
   if(kind==="member"){
    const icons=make("span","members-tree-member-icons");
    const hasConsumption=Number(memberCounts?.consumption)>0,hasProduction=Number(memberCounts?.production)>0;
-   const hasAcquisition=item.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===item.id);
+   const hasAcquisition=item.edcGroupOwner===true||memberHasAcquisition(item.id);
    if(hasConsumption&&hasProduction&&hasAcquisition){
     icons.classList.add("members-tree-member-icons-three");
     icons.append(memberRoleIcon("#269b72",item.active!==false),memberRoleIcon("#ed963b",item.active!==false),memberRoleIcon("#1672c5",true));
@@ -1958,7 +1959,7 @@ body.members-analysis-open{overflow:hidden}
   const shortEan=ean=>String(ean||"").slice(-4);
   const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
   const ownEansFor=member=>data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
-  const acquisitionOrGroupOwner=member=>member.edcGroupOwner===true||data.eans.some(e=>e.acquisitionMemberId===member.id);
+  const acquisitionOrGroupOwner=member=>member.edcGroupOwner===true||memberHasAcquisition(member.id);
   visibleMembers.slice().sort((a,b)=>{
    const aOwn=ownEansFor(a),bOwn=ownEansFor(b);
    const aRole=acquisitionOrGroupOwner(a),bRole=acquisitionOrGroupOwner(b);
@@ -1998,10 +1999,11 @@ body.members-analysis-open{overflow:hidden}
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/clenove.json",{force:true,cacheBust:true}).then(JSON.parse),
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/energeticka-mista.json",{force:true,cacheBust:true}).then(JSON.parse),
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/eany.json",{force:true,cacheBust:true}).then(JSON.parse),
-  fetch(BILLING_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fakturace-nastaveni.json (HTTP "+r.status+")");return r.json();})
- ]).then(([members,sites,eans,loadedBillingSettings])=>{
+  fetch(BILLING_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fakturace-nastaveni.json (HTTP "+r.status+")");return r.json();}),
+  fetch("DATA_WEB/AKVIZICE/"+activeAcquisitionPeriod()+".json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)
+ ]).then(([members,sites,eans,loadedBillingSettings,loadedAcquisitionRules])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
-  data={members,sites,eans};
+  data={members,sites,eans,acquisitionAssignments:Array.isArray(loadedAcquisitionRules?.assignments)?loadedAcquisitionRules.assignments:[]};
   if(!loadedBillingSettings||loadedBillingSettings.schemaVersion!==1||!Array.isArray(loadedBillingSettings.members))throw Error("fakturace-nastaveni.json má neočekávanou strukturu.");
   billingSettings=loadedBillingSettings;
   const memberDataBytes=(JSON.stringify(members).length+JSON.stringify(sites).length+JSON.stringify(eans).length)*2;
