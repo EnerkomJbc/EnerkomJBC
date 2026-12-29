@@ -43,7 +43,7 @@
 .members-loading{padding:18px;color:#64748b;font-size:16px}
 .members-error{padding:18px;color:#9b2c2c;font-size:16px}
 .members-source-note{margin-top:16px;color:#7b8790;font-size:16px}
-.members-acquisition-group{margin:0 0 12px;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}.members-acquisition-summary-wrap{overflow-x:auto;padding:0 10px 8px}.members-acquisition-summary-table{min-width:760px;font-size:14px}.members-acquisition-summary-table th,.members-acquisition-summary-table td{white-space:nowrap}.members-acquisition-summary-table th:not(:first-child),.members-acquisition-summary-table td:not(:first-child){text-align:right}.members-acquisition-summary-table .members-acquisition-total{font-weight:700}.members-acquisition-num{font-variant-numeric:tabular-nums}
+.members-acquisition-group{margin:0 0 12px;border:1px solid #e5ece5;border-radius:7px;overflow:hidden}.members-acquisition-summary-wrap{overflow-x:auto;padding:0 10px 8px}.members-acquisition-summary-table{min-width:760px;font-size:14px}.members-acquisition-summary-table th,.members-acquisition-summary-table td{white-space:nowrap}.members-acquisition-summary-table th:not(:first-child),.members-acquisition-summary-table td:not(:first-child){text-align:right}.members-acquisition-summary-table .members-acquisition-total{font-weight:700}.members-acquisition-num{font-variant-numeric:tabular-nums}.members-acquisition-period-closed td{background:#eaf4ea;color:#35633a}.members-acquisition-period-open td{background:#fff5df;color:#8a641c}.members-acquisition-period td:first-child{font-weight:700}.members-acquisition-period-closed td:first-child,.members-acquisition-period-open td:first-child{border-left:3px solid currentColor}
 .members-acquisition-toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:8px 11px;border:0;background:#f7faf7;color:#334155;text-align:left;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
 .members-acquisition-toggle:hover{background:#edf5ee}
 .members-acquisition-arrow{width:18px;flex:0 0 18px;color:#64748b;font-size:20px;line-height:1;text-align:center}
@@ -808,7 +808,7 @@ body.members-analysis-open{overflow:hidden}
     head.append(headRow);table.append(head);
     const body=make("tbody");
     const addRow=(label,kind)=>{
-     const row=make("tr",kind==="total"?"members-acquisition-total":"");row.append(make("td","",label));
+     const row=make("tr",kind==="total"?"members-acquisition-total":kind==="previous"?(result.previousKnown?"members-acquisition-period members-acquisition-period-closed":""):kind==="current"?"members-acquisition-period members-acquisition-period-open":"");row.append(make("td","",label));
      const values=kind==="previous"?[
       result.sides.source.previousKwh,result.sides.source.previousAmount,result.sides.consumer.previousKwh,result.sides.consumer.previousAmount
      ]:kind==="current"?[
