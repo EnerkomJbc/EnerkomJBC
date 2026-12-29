@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nápověda pro akvizitora – ENERKOM Jablonecko</title>
+<link rel="stylesheet" href="shared-layout.css?v=89-documents-badge-1">
+<style>
+body{margin:0;background:#f4f7f4;color:#26352a;font:16px/1.65 Arial,sans-serif}
+.page{max-width:1050px;margin:auto;padding:108px 16px 32px}
+.card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:20px}
+h1,h2{color:#294d2c}h1{font-size:23px;margin-top:0}h2{font-size:18px;margin:25px 0 8px}
+p,li{font-size:14px}a{color:#245eaa}
+.notice{background:#fff8e8;border-left:3px solid #c99a42;padding:11px 14px;font-size:13px;margin:14px 0}
+.example{background:#f3f8f3;border:1px solid #e1e9e1;border-radius:6px;padding:12px 15px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid #e4ece4;text-align:right}
+th:first-child,td:first-child{text-align:left}th{background:#f3f8f3}
+@media(max-width:600px){.card{padding:14px}.page{padding-left:9px;padding-right:9px}}
+</style>
+</head>
+<body>
+<main class="page"><article class="card">
+<h1>Nápověda pro akvizitora</h1>
+<p>Tento návod vysvětluje, co znamená tvoje role při získávání nových členů ENERKOMu, jak se určuje odměna a jak se její výše eviduje. Je určený všem akvizitorům; není vázaný na konkrétní osobu.</p>
+<p><a href="akvizice.html">Zpět na přehled Akvizice</a> · <a href="akvizice-napoveda.html">Podrobná pravidla a technická nápověda</a></p>
+<div class="notice"><strong>Pracovní verze:</strong> Tento návod vznikl podle dosud uloženého zadání. Jeho obsah se bude průběžně měnit a rozvíjet podle toho, jak budeme při programování upřesňovat jednotlivé detaily. Pokud se některé pravidlo během společné práce zpřesní, promítne se změna i sem.</div>
+
+<h2>1. Co jako akvizitor děláš</h2>
+<p>Jako akvizitor přivádíš do ENERKOMu nové členy. U každého člena se eviduje, kdo ho přímo získal. Za skutečně uskutečněné sdílení energie může podle pravidel vzniknout akviziční odměna. Samotné získání člena nebo přiřazení EANu ještě odměnu nevytváří.</p>
+
+<h2>2. Přímý a nepřímý akvizitor</h2>
+<p><strong>Přímý akvizitor</strong> je ten, kdo nového člena získal osobně. <strong>Nepřímý akvizitor</strong> je ten, kdo předtím získal přímého akvizitora. Eviduje se pouze jedna nepřímá úroveň – žádné další řetězení provizí.</p>
+<div class="example">
+<strong>Příklad:</strong>
+<ul>
+<li>Osoba A získá osobu B. U osoby B je A přímý akvizitor.</li>
+<li>Osoba B později získá osobu C. U osoby C je B přímý akvizitor a A nepřímý akvizitor.</li>
+<li>Kdyby osoba C získala dalšího člena D, u D bude C přímý akvizitor. Další starší články řetězce se už jako nepřímí akvizitoři nepřenášejí.</li>
+</ul>
+</div>
+<p>Pokud přímého akvizitora nikdo nezískal, nepřímý akvizitor se neuvede a jeho podíl je nulový. Přímým akvizitorem může být také ENERKOM Jablonecko – je to běžný účastník akviziční sítě, nikoli automatická náhradní možnost.</p>
+
+<h2>3. Jaká je sazba</h2>
+<p>Celková sazba je vždy <strong>0,10 Kč za kvalifikovanou sdílenou kWh</strong>. Rozděluje se mezi přímého a případného nepřímého akvizitora podle stupně dané větve:</p>
+<table>
+<thead><tr><th>Pořadí EANu ve větvi</th><th>Přímý akvizitor</th><th>Nepřímý akvizitor</th><th>Celkem</th></tr></thead>
+<tbody>
+<tr><td>1. EAN</td><td>0,060 Kč/kWh</td><td>0,040 Kč/kWh</td><td>0,100 Kč/kWh</td></tr>
+<tr><td>2. EAN</td><td>0,070 Kč/kWh</td><td>0,030 Kč/kWh</td><td>0,100 Kč/kWh</td></tr>
+<tr><td>3. EAN</td><td>0,075 Kč/kWh</td><td>0,025 Kč/kWh</td><td>0,100 Kč/kWh</td></tr>
+<tr><td>4. EAN</td><td>0,080 Kč/kWh</td><td>0,020 Kč/kWh</td><td>0,100 Kč/kWh</td></tr>
+<tr><td>5. a další EAN</td><td>0,085 Kč/kWh</td><td>0,015 Kč/kWh</td><td>0,100 Kč/kWh</td></tr>
+</tbody></table>
+<p>Výrobní i odběrné EANy se počítají dohromady. Nejsou to dvě oddělené řady. Když ve své větvi získáš další EAN, nový stupeň začne platit až od následujícího měsíce a použije se na všechny EANy v této větvi. Každá větev se posuzuje samostatně.</p>
+
+<h2>4. Za co odměnu dostáváš</h2>
+<p>Odměna se počítá pouze ze skutečně sdílené energie na konkrétní relaci <strong>výrobní EAN (EANd) → odběrný EAN (EANo)</strong>, pokud má tato relace kladnou marži.</p>
+<ul>
+<li>Počítají se skutečně sdílené kWh, ne pouze přihlášení nového člena.</li>
+<li>Neodměňuje se samotné vlastnictví nebo přidělení EANu.</li>
+<li>Nezapočítává se celá výroba ani celá spotřeba, pokud se daná energie skutečně nesdílela.</li>
+<li>Relace bez kladné marže se do provizního základu nezahrne.</li>
+</ul>
+<p>Výpočet vychází z měsíčních Ekonomika-reportů ENERKOMu, které obsahují konkrétní relace, sdílené množství a marži.</p>
+
+<h2>5. Jak uvidíš svůj průběžný výsledek</h2>
+<p>Měsíční přehled bude u každého akvizitora oddělovat tři údaje:</p>
+<ul>
+<li><strong>Předchozí období</strong> – konečný stav z minulých měsíců.</li>
+<li><strong>Aktuální měsíc</strong> – přírůstek za právě zpracovávaný měsíc; během otevřeného měsíce se může měnit.</li>
+<li><strong>Celkem</strong> – součet předchozího období a aktuálního měsíce.</li>
+</ul>
+<p>Při zahájení nového měsíce se dosavadní celkový stav převezme jako předchozí stav a nový měsíční přírůstek začíná od nuly.</p>
+
+<h2>6. Uzávěrky a pozdější změny dat EDC</h2>
+<p>Měsíční výsledek se po uzavření uchová. Data EDC se ale mohou zpětně změnit, například když EDC dodatečně upraví množství sdílené energie. ENERKOM proto porovná uzavřený výsledek s novými údaji v Ekonomika-reportu.</p>
+<p>Pokud se objeví rozdíl, systém nabídne opravu administrátorovi. Oprava se provede až po jeho potvrzení a vytvoří novou verzi výsledku. Původní uzavřená verze zůstane zachovaná a dohledatelná. Výsledek se tedy tiše nepřepisuje.</p>
+<p>Roční období je nyní stanoveno od 1. 11. 2026 do 31. 10. 2027. Po jeho skončení se v listopadu 2027 vyčkává na konečné dopočty EDC; teprve potom následuje finální vyúčtování a výplata. Přesný termín výplaty zde proto není slibován.</p>
+
+<h2>7. Odpovědnost akvizitora</h2>
+<p>Součástí obchodního pravidla je, že akvizitor svou akviziční odměnou a odpovědností ručí za to, že jím získaní noví členové budou ENERKOMu platit. Jde o pravidlo obchodní odpovědnosti. Aplikace sama nebude automaticky kontrolovat platební morálku, krátit provize ani podle ní spouštět další automatické zásahy.</p>
+
+<h2>8. Co je zatím připravené</h2>
+<p>Stránka Akvizice a její nápovědy nyní zachycují dohodnutý návrh pravidel. Datové napojení, automatický výpočet, měsíční ukládání, uzávěrky, opravy a roční vyúčtování se budou doplňovat postupně při programování. Dokud konkrétní funkce nebude hotová a ověřená, nelze prázdný přehled považovat za skutečný výsledek ani z něj odvozovat nárok na výplatu.</p>
+</article></main>
+<script src="shared-layout.js?v=89-documents-badge-1"></script>
+<script src="member-access.js?v=89-unified-no-reload-2"></script>
+</body></html>
