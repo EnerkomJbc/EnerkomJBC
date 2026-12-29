@@ -3,14 +3,14 @@
 ## Platné principy
 - Přímý akvizitor získal člena přímo; nepřímý akvizitor získal přímého akvizitora. Nejvýše jedna nepřímá úroveň.
 - ENERKOM Jablonecko je plnohodnotný přímý akvizitor.
-- Výrobní a odběrné EANy se počítají společně pro stupeň větve. Neprovádí se kontrola vyváženosti výroby a spotřeby.
-- Sazby přímý/nepřímý: 1. EAN 0,060/0,040; 2. 0,070/0,030; 3. 0,075/0,025; 4. 0,080/0,020; 5.+ 0,085/0,015 Kč/kWh. Součet vždy 0,10 Kč/kWh.
+- Stupeň se určuje počtem EAN v celé větvi jednoho přímého akvizitora; výrobní a odběrné EANy se počítají společně. Nový EAN posouvá stupeň až od následujícího měsíce. Počet vychází z data validFrom v kartotéce. Neprovádí se kontrola vyváženosti výroby a spotřeby.
+- Sazby přímý/nepřímý při určeném nepřímém akvizitorovi: 1 EAN 0,07/0,05; 2 EAN 0,08/0,04; 3 EAN 0,09/0,03; 4 a více EAN 0,10/0,02 Kč/kWh. Fond je 0,12 Kč/kWh samostatně za EANd i EANo, maximálně 0,24 Kč/kWh za obě strany relace.
 - Po získání dalšího EANu se nový stupeň použije od následujícího měsíce pro celou větev. Větve jsou nezávislé.
 - Základ pouze z relací EANd→EANo s kladnou marží v uloženém Ekonomika-reportu. Akvizice nesmí znovu agregovat hodinová EDC data ani přepočítávat marži.
 - Každý měsíc má vlastní soubor Akvizice JSON v DATA_WEB/AKVIZICE/; je jediným zdrojem pravdy pro akvizitory a podíly daného měsíce.
-- Identita přímého i nepřímého akvizitora je pevná a běžným přechodem měsíce se nemění. Mění se pouze počet/pořadí EAN ve větvi a z něj odvozené podíly.
-- Nový měsíc převezme pravidla předchozího. Nově získaný EAN posune pořadí a od následujícího měsíce upraví podíly všech EAN v téže větvi; jiné větve zůstávají beze změny. Výrobní a odběrné EANy se počítají společně.
-- Při určeném nepřímém akvizitorovi platí sazby přímý/nepřímý: 1. EAN 0,060/0,040; 2. 0,070/0,030; 3. 0,075/0,025; 4. 0,080/0,020; 5.+ 0,085/0,015 Kč/kWh. Pokud nepřímý akvizitor není určen, má 0 % a přímý má 100 %. Součet vždy 0,10 Kč/kWh.
+- Identita přímého i nepřímého akvizitora je pevná a běžným přechodem měsíce se nemění. Mění se počet EAN v celé větvi a z něj odvozený stupeň a podíly.
+- Nový měsíc převezme pravidla předchozího. Nově získaný EAN zvýší počet EAN v celé větvi a od následujícího měsíce změní stupeň a podíly všech EAN této větve; jiné větve zůstávají beze změny. Výrobní a odběrné EANy se počítají společně.
+- Při určeném nepřímém akvizitorovi platí sazby přímý/nepřímý: 1 EAN 0,07/0,05; 2 EAN 0,08/0,04; 3 EAN 0,09/0,03; 4 a více EAN 0,10/0,02 Kč/kWh. Pokud nepřímý akvizitor není určen, má 0 % a přímý má 100 % fondu 0,12 Kč/kWh. Výrobní a odběrná strana mají každá vlastní fond 0,12 Kč/kWh.
 - Ekonomika-report načte měsíční Akvizice JSON a podle něj rozdělí kvalifikované kWh a odměnu mezi oba akvizitory. Karta EAN načte stejné údaje ze stejného souboru. Hlavní Akvizice sečte reportované kWh a odměny podle akvizitorů; karty členů zobrazí stejné přiřazení a výsledky.
 - Karta člena v sekci „Přínos akvizitora“ zobrazuje tři řádky: předchozí období, aktuální období a celkem. Každý řádek samostatně vykazuje EANd a EANo, u každé strany připadající kWh a odměnu. Kumulované kWh se ukládají zvlášť pro přímého a nepřímého akvizitora, aby změna podílu v nové měsíční větvi zpětně nepřepočítala starší období.
 - EANd a EANo se v součtu vykazují dvakrát jako dva samostatné ekonomické nároky; tento součet není unikátní fyzicky sdílená energie.

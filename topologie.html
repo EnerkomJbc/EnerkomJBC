@@ -290,7 +290,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V91</div></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V92</div></div>
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
@@ -546,7 +546,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  ['recordedAt','Čas zaznamenání vazby.','Časová značka evidence.'],
  ['source','Původ vazby.','V aktuálních záznamech Excel.']
  ],incoming:[['Členové.id','Výchozí nebo cílový identifikátor člena'],['Energetická místa.id','Výchozí nebo cílový identifikátor místa'],['EAN.id','Výchozí nebo cílový identifikátor EAN']]},
- acquisition:{title:'Měsíční Akvizice · YYYY-MM.json',file:'DATA_WEB/AKVIZICE/2026-12.json',count:'46 přiřazení v prosinci 2026',pk:'period + assignments[].ean',about:'Měsíční pravidla a přiřazení akvizitorů. Každý měsíc má vlastní soubor; další měsíc přebírá předchozí přiřazení a uchovává historická pravidla.',fields:[
+ acquisition:{title:'Měsíční Akvizice · YYYY-MM.json',file:'DATA_WEB/AKVIZICE/2026-12.json',count:'46 přiřazení v prosinci 2026',pk:'period + assignments[].ean',about:'Měsíční pravidla a přiřazení akvizitorů. Každý měsíc má vlastní soubor; další měsíc přebírá předchozí přiřazení. Stupeň větve vychází z počtu EAN s validFrom před prvním dnem měsíce; EANd a EANo se počítají společně.',fields:[
  ['schemaVersion','Verze struktury souboru.','Technická verze formátu.'],
  ['period, previousPeriod, inheritedFromPeriod','Měsíc a návaznost na předchozí měsíční pravidla.','Měsíční evidence.'],
  ['status, createdAt','Stav a čas vytvoření záznamu.','Měsíční evidence.'],
@@ -559,7 +559,10 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
  ['assignments[].memberId','Vlastník EAN; ID člena.','Odkazuje na clenove.json → id.'],
  ['assignments[].directAcquirerMemberId','ID přímého akvizitora.','Odkazuje na clenove.json → id.'],
  ['assignments[].indirectAcquirerMemberId','ID nepřímého akvizitora; může být prázdné.','Odkazuje na clenove.json → id.'],
- ['assignments[].directSharePercent / indirectSharePercent','Měsíční rozdělení odměny.','Podíly platné pro daný měsíc.'],
+ ['assignments[].branchEanCount / branchStage','Počet EAN v celé větvi a dosažený stupeň.','Výroba a spotřeba se počítají společně; nový EAN posouvá stupeň od následujícího měsíce.'],
+ ['assignments[].directTierRatePerKwh / directRatePerKwh / indirectRatePerKwh','Sazby fondu na jednu stranu relace.','Fond 0,12 Kč/kWh; přímá sazba podle stupně, nepřímá zbytek.'],
+ ['assignments[].directSharePercent / indirectSharePercent','Měsíční rozdělení odměny.','Podíly platné pro daný měsíc; bez nepřímého akvizitora 100/0.'],
+ ['rules.perSideRatePerKwh / rules.directTierRatesPerKwh','Základ a sazebník akvizičního fondu.','0,12 Kč/kWh za výrobní i odběrnou stranu; přímý 0,07 / 0,08 / 0,09 / 0,10 Kč/kWh.'],
  ['notes[]','Poznámky k měsíčnímu souboru.','Doplňující informace.']
  ],incoming:[['Ekonomika-report.relations[].acquisition','Report přebírá měsíční identitu a podíly akvizitorů'],['Akvizice.html','Zobrazuje měsíční přiřazení a odměny'],['Ekonomika-report.memberAcquisitionTotals[]','Předpočítané souhrny podle člena']]},
  economics:{title:'Ekonomika-report · report-YYYY-MM.json',file:'DATA_WEB/EKONOMIKA/report-2026-12.json',count:'143 relací v prosinci 2026',pk:'period + relations[]',about:'Měsíční ekonomický výsledek sestavený z hodinových dat EDC, cenových pravidel a měsíční evidence Akvizice. Obsahuje detail relací i předpočítané souhrny.',fields:[
