@@ -912,9 +912,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -1008,9 +1008,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -1104,9 +1104,9 @@
       },
       "cumulative": {
         "kwh": 0.01,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -1200,9 +1200,9 @@
       },
       "cumulative": {
         "kwh": 0.06,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.054,
+        "consumer": 0.108,
+        "margin": 0.054
       },
       "acquisition": {
         "eligible": false,
@@ -1296,9 +1296,9 @@
       },
       "cumulative": {
         "kwh": 0.14,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.12600000000000003,
+        "consumer": 0.25200000000000006,
+        "margin": 0.12600000000000003
       },
       "acquisition": {
         "eligible": false,
@@ -1392,9 +1392,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -1488,9 +1488,9 @@
       },
       "cumulative": {
         "kwh": 0.28,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.25200000000000006,
+        "consumer": 0.5040000000000001,
+        "margin": 0.25200000000000006
       },
       "acquisition": {
         "eligible": false,
@@ -1584,9 +1584,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -1680,9 +1680,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -1776,9 +1776,9 @@
       },
       "cumulative": {
         "kwh": 0.29,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.261,
+        "consumer": 0.522,
+        "margin": 0.261
       },
       "acquisition": {
         "eligible": false,
@@ -1872,9 +1872,9 @@
       },
       "cumulative": {
         "kwh": 0.02,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.018000000000000002,
+        "consumer": 0.036000000000000004,
+        "margin": 0.018000000000000002
       },
       "acquisition": {
         "eligible": false,
@@ -1968,9 +1968,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -2064,9 +2064,9 @@
       },
       "cumulative": {
         "kwh": 0.06,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.054,
+        "consumer": 0.108,
+        "margin": 0.054
       },
       "acquisition": {
         "eligible": false,
@@ -2160,9 +2160,9 @@
       },
       "cumulative": {
         "kwh": 0.02,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.018000000000000002,
+        "consumer": 0.036000000000000004,
+        "margin": 0.018000000000000002
       },
       "acquisition": {
         "eligible": false,
@@ -2256,9 +2256,9 @@
       },
       "cumulative": {
         "kwh": 0.01,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.009000000000000001,
+        "consumer": 0.018000000000000002,
+        "margin": 0.009000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -2352,9 +2352,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -2448,9 +2448,9 @@
       },
       "cumulative": {
         "kwh": 2.9499999999999997,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 2.36,
+        "consumer": 5.31,
+        "margin": 2.9499999999999997
       },
       "acquisition": {
         "eligible": true,
@@ -2544,9 +2544,9 @@
       },
       "cumulative": {
         "kwh": 10.84,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 8.672,
+        "consumer": 19.512,
+        "margin": 10.839999999999998
       },
       "acquisition": {
         "eligible": true,
@@ -2640,9 +2640,9 @@
       },
       "cumulative": {
         "kwh": 9.42,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 7.5360000000000005,
+        "consumer": 16.956000000000003,
+        "margin": 9.420000000000002
       },
       "acquisition": {
         "eligible": true,
@@ -2736,9 +2736,9 @@
       },
       "cumulative": {
         "kwh": 4.88,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 3.9040000000000004,
+        "consumer": 8.784,
+        "margin": 4.880000000000001
       },
       "acquisition": {
         "eligible": true,
@@ -2832,9 +2832,9 @@
       },
       "cumulative": {
         "kwh": 4.02,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 3.216,
+        "consumer": 7.236,
+        "margin": 4.02
       },
       "acquisition": {
         "eligible": true,
@@ -2928,9 +2928,9 @@
       },
       "cumulative": {
         "kwh": 0.19,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.15200000000000002,
+        "consumer": 0.342,
+        "margin": 0.19
       },
       "acquisition": {
         "eligible": false,
@@ -3024,9 +3024,9 @@
       },
       "cumulative": {
         "kwh": 2.9099999999999997,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 2.328,
+        "consumer": 5.2379999999999995,
+        "margin": 2.9099999999999997
       },
       "acquisition": {
         "eligible": true,
@@ -3120,9 +3120,9 @@
       },
       "cumulative": {
         "kwh": 9.67,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 7.736000000000001,
+        "consumer": 17.406000000000002,
+        "margin": 9.670000000000002
       },
       "acquisition": {
         "eligible": true,
@@ -3216,9 +3216,9 @@
       },
       "cumulative": {
         "kwh": 0.32,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.256,
+        "consumer": 0.5760000000000001,
+        "margin": 0.32000000000000006
       },
       "acquisition": {
         "eligible": false,
@@ -3312,9 +3312,9 @@
       },
       "cumulative": {
         "kwh": 0.23,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.18400000000000002,
+        "consumer": 0.41400000000000003,
+        "margin": 0.23
       },
       "acquisition": {
         "eligible": true,
@@ -3408,9 +3408,9 @@
       },
       "cumulative": {
         "kwh": 9.76,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -3504,9 +3504,9 @@
       },
       "cumulative": {
         "kwh": 0.52,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.41600000000000004,
+        "consumer": 0.936,
+        "margin": 0.52
       },
       "acquisition": {
         "eligible": false,
@@ -3600,9 +3600,9 @@
       },
       "cumulative": {
         "kwh": 0.41,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -3696,9 +3696,9 @@
       },
       "cumulative": {
         "kwh": 1.05,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.8400000000000001,
+        "consumer": 1.8900000000000001,
+        "margin": 1.05
       },
       "acquisition": {
         "eligible": true,
@@ -3792,9 +3792,9 @@
       },
       "cumulative": {
         "kwh": 6.260000000000001,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 5.008000000000001,
+        "consumer": 11.268,
+        "margin": 6.26
       },
       "acquisition": {
         "eligible": true,
@@ -3888,9 +3888,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -3984,9 +3984,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4080,9 +4080,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4176,9 +4176,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4272,9 +4272,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4368,9 +4368,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4464,9 +4464,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4560,9 +4560,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4656,9 +4656,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4752,9 +4752,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4848,9 +4848,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -4944,9 +4944,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -5040,9 +5040,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -5136,9 +5136,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -5232,9 +5232,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -5328,9 +5328,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -5424,9 +5424,9 @@
       },
       "cumulative": {
         "kwh": 0.07,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.05600000000000001,
+        "consumer": 0.12600000000000003,
+        "margin": 0.07000000000000002
       },
       "acquisition": {
         "eligible": false,
@@ -5520,9 +5520,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -5616,9 +5616,9 @@
       },
       "cumulative": {
         "kwh": 0.5,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.4,
+        "consumer": 0.9,
+        "margin": 0.5
       },
       "acquisition": {
         "eligible": false,
@@ -5712,9 +5712,9 @@
       },
       "cumulative": {
         "kwh": 0.41,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.328,
+        "consumer": 0.738,
+        "margin": 0.41
       },
       "acquisition": {
         "eligible": false,
@@ -5808,9 +5808,9 @@
       },
       "cumulative": {
         "kwh": 0.29,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.23199999999999998,
+        "consumer": 0.522,
+        "margin": 0.29000000000000004
       },
       "acquisition": {
         "eligible": false,
@@ -5904,9 +5904,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -6000,9 +6000,9 @@
       },
       "cumulative": {
         "kwh": 0.46,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.36800000000000005,
+        "consumer": 0.8280000000000001,
+        "margin": 0.46
       },
       "acquisition": {
         "eligible": false,
@@ -6096,9 +6096,9 @@
       },
       "cumulative": {
         "kwh": 0.07,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.05600000000000001,
+        "consumer": 0.12600000000000003,
+        "margin": 0.07000000000000002
       },
       "acquisition": {
         "eligible": false,
@@ -6192,9 +6192,9 @@
       },
       "cumulative": {
         "kwh": 0.43,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.34400000000000003,
+        "consumer": 0.774,
+        "margin": 0.43
       },
       "acquisition": {
         "eligible": false,
@@ -6288,9 +6288,9 @@
       },
       "cumulative": {
         "kwh": 0.11,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.08800000000000001,
+        "consumer": 0.198,
+        "margin": 0.11
       },
       "acquisition": {
         "eligible": false,
@@ -6384,9 +6384,9 @@
       },
       "cumulative": {
         "kwh": 0.77,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.6160000000000001,
+        "consumer": 1.3860000000000001,
+        "margin": 0.77
       },
       "acquisition": {
         "eligible": false,
@@ -6480,9 +6480,9 @@
       },
       "cumulative": {
         "kwh": 0.18,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.144,
+        "consumer": 0.324,
+        "margin": 0.18000000000000002
       },
       "acquisition": {
         "eligible": false,
@@ -6576,9 +6576,9 @@
       },
       "cumulative": {
         "kwh": 0.33,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.264,
+        "consumer": 0.5940000000000001,
+        "margin": 0.33000000000000007
       },
       "acquisition": {
         "eligible": false,
@@ -6672,9 +6672,9 @@
       },
       "cumulative": {
         "kwh": 2.38,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.904,
+        "consumer": 4.284,
+        "margin": 2.38
       },
       "acquisition": {
         "eligible": true,
@@ -6768,9 +6768,9 @@
       },
       "cumulative": {
         "kwh": 7.119999999999999,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 5.696,
+        "consumer": 12.815999999999999,
+        "margin": 7.119999999999999
       },
       "acquisition": {
         "eligible": true,
@@ -6864,9 +6864,9 @@
       },
       "cumulative": {
         "kwh": 4.27,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 3.4160000000000004,
+        "consumer": 7.686,
+        "margin": 4.27
       },
       "acquisition": {
         "eligible": true,
@@ -6960,9 +6960,9 @@
       },
       "cumulative": {
         "kwh": 6.54,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 5.232,
+        "consumer": 11.772,
+        "margin": 6.540000000000001
       },
       "acquisition": {
         "eligible": true,
@@ -7056,9 +7056,9 @@
       },
       "cumulative": {
         "kwh": 6.15,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 4.92,
+        "consumer": 11.07,
+        "margin": 6.15
       },
       "acquisition": {
         "eligible": true,
@@ -7152,9 +7152,9 @@
       },
       "cumulative": {
         "kwh": 2.5,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 2,
+        "consumer": 4.5,
+        "margin": 2.5
       },
       "acquisition": {
         "eligible": true,
@@ -7248,9 +7248,9 @@
       },
       "cumulative": {
         "kwh": 4.52,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 3.6160000000000005,
+        "consumer": 8.136000000000001,
+        "margin": 4.52
       },
       "acquisition": {
         "eligible": true,
@@ -7344,9 +7344,9 @@
       },
       "cumulative": {
         "kwh": 0.22,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -7440,9 +7440,9 @@
       },
       "cumulative": {
         "kwh": 10.969999999999999,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 8.776,
+        "consumer": 19.746,
+        "margin": 10.969999999999999
       },
       "acquisition": {
         "eligible": true,
@@ -7536,9 +7536,9 @@
       },
       "cumulative": {
         "kwh": 0.38,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.30400000000000005,
+        "consumer": 0.684,
+        "margin": 0.38
       },
       "acquisition": {
         "eligible": true,
@@ -7632,9 +7632,9 @@
       },
       "cumulative": {
         "kwh": 7.85,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -7728,9 +7728,9 @@
       },
       "cumulative": {
         "kwh": 0.04,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -7824,9 +7824,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -7920,9 +7920,9 @@
       },
       "cumulative": {
         "kwh": 0.04,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.032,
+        "consumer": 0.07200000000000001,
+        "margin": 0.04000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -8016,9 +8016,9 @@
       },
       "cumulative": {
         "kwh": 0.17,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.136,
+        "consumer": 0.30600000000000005,
+        "margin": 0.17000000000000004
       },
       "acquisition": {
         "eligible": false,
@@ -8112,9 +8112,9 @@
       },
       "cumulative": {
         "kwh": 0.22,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.17600000000000002,
+        "consumer": 0.396,
+        "margin": 0.22
       },
       "acquisition": {
         "eligible": false,
@@ -8208,9 +8208,9 @@
       },
       "cumulative": {
         "kwh": 0.25,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.2,
+        "consumer": 0.45,
+        "margin": 0.25
       },
       "acquisition": {
         "eligible": false,
@@ -8304,9 +8304,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -8400,9 +8400,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -8496,9 +8496,9 @@
       },
       "cumulative": {
         "kwh": 0.34,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.272,
+        "consumer": 0.6120000000000001,
+        "margin": 0.3400000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -8592,9 +8592,9 @@
       },
       "cumulative": {
         "kwh": 0.04,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.032,
+        "consumer": 0.07200000000000001,
+        "margin": 0.04000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -8688,9 +8688,9 @@
       },
       "cumulative": {
         "kwh": 0.37,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.296,
+        "consumer": 0.666,
+        "margin": 0.37000000000000005
       },
       "acquisition": {
         "eligible": false,
@@ -8784,9 +8784,9 @@
       },
       "cumulative": {
         "kwh": 0.21,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.168,
+        "consumer": 0.378,
+        "margin": 0.21
       },
       "acquisition": {
         "eligible": false,
@@ -8880,9 +8880,9 @@
       },
       "cumulative": {
         "kwh": 0.02,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.016,
+        "consumer": 0.036000000000000004,
+        "margin": 0.020000000000000004
       },
       "acquisition": {
         "eligible": false,
@@ -8976,9 +8976,9 @@
       },
       "cumulative": {
         "kwh": 0.09,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.072,
+        "consumer": 0.162,
+        "margin": 0.09000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -9072,9 +9072,9 @@
       },
       "cumulative": {
         "kwh": 0.37,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.296,
+        "consumer": 0.666,
+        "margin": 0.37000000000000005
       },
       "acquisition": {
         "eligible": false,
@@ -9168,9 +9168,9 @@
       },
       "cumulative": {
         "kwh": 0.09,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.072,
+        "consumer": 0.162,
+        "margin": 0.09000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -9264,9 +9264,9 @@
       },
       "cumulative": {
         "kwh": 0.09,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.072,
+        "consumer": 0.162,
+        "margin": 0.09000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -9360,9 +9360,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -9456,9 +9456,9 @@
       },
       "cumulative": {
         "kwh": 0.38,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.15200000000000002,
+        "consumer": 0.5319999999999999,
+        "margin": 0.3799999999999999
       },
       "acquisition": {
         "eligible": false,
@@ -9552,9 +9552,9 @@
       },
       "cumulative": {
         "kwh": 0.74,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.666,
+        "consumer": 1.332,
+        "margin": 0.666
       },
       "acquisition": {
         "eligible": false,
@@ -9648,9 +9648,9 @@
       },
       "cumulative": {
         "kwh": 0.69,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.621,
+        "consumer": 1.242,
+        "margin": 0.621
       },
       "acquisition": {
         "eligible": false,
@@ -9744,9 +9744,9 @@
       },
       "cumulative": {
         "kwh": 0.22,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -9840,9 +9840,9 @@
       },
       "cumulative": {
         "kwh": 0.07,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -9936,9 +9936,9 @@
       },
       "cumulative": {
         "kwh": 0.98,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.882,
+        "consumer": 1.764,
+        "margin": 0.882
       },
       "acquisition": {
         "eligible": false,
@@ -10032,9 +10032,9 @@
       },
       "cumulative": {
         "kwh": 0.1,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.09000000000000001,
+        "consumer": 0.18000000000000002,
+        "margin": 0.09000000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -10128,9 +10128,9 @@
       },
       "cumulative": {
         "kwh": 0.14,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.05600000000000001,
+        "consumer": 0.196,
+        "margin": 0.14
       },
       "acquisition": {
         "eligible": false,
@@ -10224,9 +10224,9 @@
       },
       "cumulative": {
         "kwh": 1.26,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.1340000000000001,
+        "consumer": 2.2680000000000002,
+        "margin": 1.1340000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -10320,9 +10320,9 @@
       },
       "cumulative": {
         "kwh": 0.58,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.522,
+        "consumer": 1.044,
+        "margin": 0.522
       },
       "acquisition": {
         "eligible": false,
@@ -10416,9 +10416,9 @@
       },
       "cumulative": {
         "kwh": 0.03,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.027,
+        "consumer": 0.054,
+        "margin": 0.027
       },
       "acquisition": {
         "eligible": false,
@@ -10512,9 +10512,9 @@
       },
       "cumulative": {
         "kwh": 0.28,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.25200000000000006,
+        "consumer": 0.5040000000000001,
+        "margin": 0.25200000000000006
       },
       "acquisition": {
         "eligible": false,
@@ -10608,9 +10608,9 @@
       },
       "cumulative": {
         "kwh": 0.01,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.004,
+        "consumer": 0.013999999999999999,
+        "margin": 0.009999999999999998
       },
       "acquisition": {
         "eligible": false,
@@ -10704,9 +10704,9 @@
       },
       "cumulative": {
         "kwh": 1.26,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.1340000000000001,
+        "consumer": 2.2680000000000002,
+        "margin": 1.1340000000000001
       },
       "acquisition": {
         "eligible": false,
@@ -10800,9 +10800,9 @@
       },
       "cumulative": {
         "kwh": 0.4,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.36000000000000004,
+        "consumer": 0.7200000000000001,
+        "margin": 0.36000000000000004
       },
       "acquisition": {
         "eligible": false,
@@ -10896,9 +10896,9 @@
       },
       "cumulative": {
         "kwh": 0.41,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.369,
+        "consumer": 0.738,
+        "margin": 0.369
       },
       "acquisition": {
         "eligible": false,
@@ -10992,9 +10992,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -11088,9 +11088,9 @@
       },
       "cumulative": {
         "kwh": 2.45,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.9600000000000002,
+        "consumer": 4.41,
+        "margin": 2.45
       },
       "acquisition": {
         "eligible": false,
@@ -11184,9 +11184,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -11280,9 +11280,9 @@
       },
       "cumulative": {
         "kwh": 0,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -11376,9 +11376,9 @@
       },
       "cumulative": {
         "kwh": 0.28,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -11472,9 +11472,9 @@
       },
       "cumulative": {
         "kwh": 0.88,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.7040000000000001,
+        "consumer": 1.584,
+        "margin": 0.88
       },
       "acquisition": {
         "eligible": true,
@@ -11568,9 +11568,9 @@
       },
       "cumulative": {
         "kwh": 0.13,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -11664,9 +11664,9 @@
       },
       "cumulative": {
         "kwh": 9.069999999999999,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 7.256,
+        "consumer": 16.325999999999997,
+        "margin": 9.069999999999999
       },
       "acquisition": {
         "eligible": true,
@@ -11760,9 +11760,9 @@
       },
       "cumulative": {
         "kwh": 7.779999999999999,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 6.224,
+        "consumer": 14.004000000000001,
+        "margin": 7.780000000000001
       },
       "acquisition": {
         "eligible": true,
@@ -11856,9 +11856,9 @@
       },
       "cumulative": {
         "kwh": 4.7700000000000005,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 3.8160000000000003,
+        "consumer": 8.586,
+        "margin": 4.7700000000000005
       },
       "acquisition": {
         "eligible": true,
@@ -11952,9 +11952,9 @@
       },
       "cumulative": {
         "kwh": 4.28,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 3.4240000000000004,
+        "consumer": 7.704000000000001,
+        "margin": 4.28
       },
       "acquisition": {
         "eligible": true,
@@ -12048,9 +12048,9 @@
       },
       "cumulative": {
         "kwh": 0.29000000000000004,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.232,
+        "consumer": 0.522,
+        "margin": 0.29000000000000004
       },
       "acquisition": {
         "eligible": true,
@@ -12144,9 +12144,9 @@
       },
       "cumulative": {
         "kwh": 2.21,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.7679999999999998,
+        "consumer": 3.9779999999999998,
+        "margin": 2.2100000000000004
       },
       "acquisition": {
         "eligible": true,
@@ -12240,9 +12240,9 @@
       },
       "cumulative": {
         "kwh": 1.08,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.8640000000000001,
+        "consumer": 1.9440000000000002,
+        "margin": 1.08
       },
       "acquisition": {
         "eligible": true,
@@ -12336,9 +12336,9 @@
       },
       "cumulative": {
         "kwh": 5.760000000000001,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 4.6080000000000005,
+        "consumer": 10.368000000000002,
+        "margin": 5.760000000000002
       },
       "acquisition": {
         "eligible": true,
@@ -12432,9 +12432,9 @@
       },
       "cumulative": {
         "kwh": 1.64,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.312,
+        "consumer": 2.9519999999999995,
+        "margin": 1.6399999999999997
       },
       "acquisition": {
         "eligible": true,
@@ -12528,9 +12528,9 @@
       },
       "cumulative": {
         "kwh": 6.57,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 5.256000000000001,
+        "consumer": 11.826,
+        "margin": 6.57
       },
       "acquisition": {
         "eligible": true,
@@ -12624,9 +12624,9 @@
       },
       "cumulative": {
         "kwh": 1.1800000000000002,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.9440000000000001,
+        "consumer": 2.124,
+        "margin": 1.1800000000000002
       },
       "acquisition": {
         "eligible": true,
@@ -12720,9 +12720,9 @@
       },
       "cumulative": {
         "kwh": 5.34,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 4.272,
+        "consumer": 9.612,
+        "margin": 5.34
       },
       "acquisition": {
         "eligible": true,
@@ -12816,9 +12816,9 @@
       },
       "cumulative": {
         "kwh": 0.64,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.5760000000000001,
+        "consumer": 1.1520000000000001,
+        "margin": 0.5760000000000001
       },
       "acquisition": {
         "eligible": true,
@@ -12912,9 +12912,9 @@
       },
       "cumulative": {
         "kwh": 5.09,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 2.036,
+        "consumer": 7.1259999999999994,
+        "margin": 5.09
       },
       "acquisition": {
         "eligible": true,
@@ -13008,9 +13008,9 @@
       },
       "cumulative": {
         "kwh": 7.260000000000001,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 6.534000000000001,
+        "consumer": 13.068000000000001,
+        "margin": 6.534000000000001
       },
       "acquisition": {
         "eligible": true,
@@ -13104,9 +13104,9 @@
       },
       "cumulative": {
         "kwh": 12.71,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 11.439,
+        "consumer": 22.878,
+        "margin": 11.439
       },
       "acquisition": {
         "eligible": true,
@@ -13200,9 +13200,9 @@
       },
       "cumulative": {
         "kwh": 13.49,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 12.141000000000002,
+        "consumer": 24.282000000000004,
+        "margin": 12.141000000000002
       },
       "acquisition": {
         "eligible": true,
@@ -13296,9 +13296,9 @@
       },
       "cumulative": {
         "kwh": 4.2700000000000005,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -13392,9 +13392,9 @@
       },
       "cumulative": {
         "kwh": 1.34,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0,
+        "consumer": 0,
+        "margin": 0
       },
       "acquisition": {
         "eligible": false,
@@ -13488,9 +13488,9 @@
       },
       "cumulative": {
         "kwh": 18.86,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 16.974,
+        "consumer": 33.948,
+        "margin": 16.974
       },
       "acquisition": {
         "eligible": true,
@@ -13584,9 +13584,9 @@
       },
       "cumulative": {
         "kwh": 3.1100000000000003,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 2.799,
+        "consumer": 5.598,
+        "margin": 2.799
       },
       "acquisition": {
         "eligible": true,
@@ -13680,9 +13680,9 @@
       },
       "cumulative": {
         "kwh": 2.96,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.184,
+        "consumer": 4.144,
+        "margin": 2.96
       },
       "acquisition": {
         "eligible": true,
@@ -13776,9 +13776,9 @@
       },
       "cumulative": {
         "kwh": 20.61,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 18.549,
+        "consumer": 37.098,
+        "margin": 18.549
       },
       "acquisition": {
         "eligible": true,
@@ -13872,9 +13872,9 @@
       },
       "cumulative": {
         "kwh": 13.15,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 11.835,
+        "consumer": 23.67,
+        "margin": 11.835
       },
       "acquisition": {
         "eligible": true,
@@ -13968,9 +13968,9 @@
       },
       "cumulative": {
         "kwh": 1.42,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 1.278,
+        "consumer": 2.556,
+        "margin": 1.278
       },
       "acquisition": {
         "eligible": true,
@@ -14064,9 +14064,9 @@
       },
       "cumulative": {
         "kwh": 6.49,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 5.841,
+        "consumer": 11.682,
+        "margin": 5.841
       },
       "acquisition": {
         "eligible": true,
@@ -14160,9 +14160,9 @@
       },
       "cumulative": {
         "kwh": 1.54,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.6160000000000001,
+        "consumer": 2.156,
+        "margin": 1.54
       },
       "acquisition": {
         "eligible": true,
@@ -14256,9 +14256,9 @@
       },
       "cumulative": {
         "kwh": 20.830000000000002,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 18.747000000000003,
+        "consumer": 37.49400000000001,
+        "margin": 18.747000000000003
       },
       "acquisition": {
         "eligible": true,
@@ -14352,9 +14352,9 @@
       },
       "cumulative": {
         "kwh": 7.300000000000001,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 6.57,
+        "consumer": 13.14,
+        "margin": 6.57
       },
       "acquisition": {
         "eligible": true,
@@ -14448,9 +14448,9 @@
       },
       "cumulative": {
         "kwh": 4.8,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 4.32,
+        "consumer": 8.64,
+        "margin": 4.32
       },
       "acquisition": {
         "eligible": true,
@@ -14544,9 +14544,9 @@
       },
       "cumulative": {
         "kwh": 0.15000000000000002,
-        "source": null,
-        "consumer": null,
-        "margin": null
+        "source": 0.13500000000000004,
+        "consumer": 0.2700000000000001,
+        "margin": 0.13500000000000004
       },
       "acquisition": {
         "eligible": true,
@@ -14646,9 +14646,9 @@
     },
     "total": {
       "kwh": 330.46,
-      "source": null,
-      "consumer": null,
-      "margin": null
+      "source": 254.483,
+      "consumer": 546.5,
+      "margin": 292.017
     }
   },
   "createdAt": "2026-12-29T11:55:10.731Z",
