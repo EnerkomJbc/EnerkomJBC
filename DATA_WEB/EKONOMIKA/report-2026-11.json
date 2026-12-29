@@ -7581,11 +7581,11 @@
       "margin": 249.24300000000005
     }
   },
-  "createdAt": "2026-12-29T10:00:00.000Z",
+  "createdAt": "2026-12-29T10:47:36.594Z",
   "notes": [
     "Pracovní otevřený report za listopad 2026.",
     "Předchozí přenos je nulový podle účetního vyrovnání k 31. 10. 2026.",
     "Hodinový zdroj EDC obsahuje 720 řádků za listopad 2026.",
-    "Report nebyl uzavřen; po ověření lze dále upravovat."
+    "Report je pracovní a otevřený; nebyl účetně uzavřen."
   ]
 }
