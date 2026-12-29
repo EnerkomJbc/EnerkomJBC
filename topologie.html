@@ -954,7 +954,7 @@ rootsRender();
  if(!dialog||!open||!close||!edgeHost||!nodeHost||!detail)return;
  const nodes={
  edc:{title:'EDC – původní data',sub:'15minutové dávky',kind:'external',x:30,y:55,w:190,h:78,status:'Externí zdroj',description:'EDC poskytuje původní čtvrthodinová data. Přijaté exporty se ukládají do DATA_WEB/{rok}/data_edc/. Z těchto podkladů vznikají samostatné hodinové soubory.'},
- edcArchive:{title:'Archiv EDC originálů',sub:'DATA_WEB/{rok}/data_edc',kind:'data',x:285,y:55,w:205,h:78,status:'Uložená originální data',description:'Samostatná archivní větev uchovává přijaté původní EDC exporty. Není to hodinový sklad; navazující moduly používají hodinové soubory.'},
+ edcArchive:{title:'SKLAD ORIGINÁLŮ EDC',sub:'15min CSV · data_edc',kind:'data',x:285,y:55,w:205,h:78,status:'Samostatný archiv originálů · 15 min',description:'Samostatný sklad uchovává původní přijaté čtvrthodinové EDC soubory beze změny. Je oddělený od hodinového skladu a slouží jako archivní podklad pro kontrolu a opakované zpracování.'},
  hourly:{title:'Hodinový sklad EDC',sub:'DATA_WEB/HOURLY/{rok}',kind:'data',x:555,y:55,w:205,h:78,status:'Aktivní datová vrstva',description:'Hodinové soubory výroby a sdílení. Toto je provozní zdroj pro další výpočty ENERKOMu; originály zůstávají odděleně v archivu.'},
  economy:{title:'Ekonomika',sub:'ekonomika-sdileni.html',kind:'page',x:835,y:55,w:190,h:78,status:'Aktivní modul',description:'Načítá hodinové EDC sdílení, cenová pravidla a měsíční Akvizice JSON. Zpracuje relace, ceny a marže. MARFY je kontrolní podklad, nikoli zdroj výpočtových kWh.'},
  report:{title:'Ekonomika-report',sub:'report-YYYY-MM.json',kind:'report',x:1110,y:55,w:220,h:88,status:'Aktivní výstup · společný základ',description:'Měsíční JSON uchovává detail relací, ceny, marže, souhrny a předpočítané memberAcquisitionTotals.'},
@@ -975,7 +975,7 @@ rootsRender();
  };
  const storage={
  edc:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv'],'Archiv přijatých EDC exportů; originální exporty obsahují intervalová pole Datum, Čas od a Čas do.']],
- edcArchive:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv','edc_vyroba_sk-EnerkomJBC_01_2026-10.csv'],'Původní soubory jsou oddělené od hodinového skladu.']],
+ edcArchive:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv','edc_vyroba_sk-EnerkomJBC_01_2026-10.csv'],'Toto je samostatný SKLAD ORIGINÁLŮ EDC (15 min), nikoli hodinový sklad.']],
  hourly:[['DATA_WEB/HOURLY/2026/',['edc_sdileni_2026-11.csv','edc_sdileni_2026-12.csv','edc_vyroba_2026-12.csv'],'Hodinové CSV – sdílení po dvojicích EANd→EANo a výroba po EAN.']],
  economy:[['ekonomika-sdileni.html',[],'Čte hodinový EDC sklad, cenová pravidla a měsíční Akvizice JSON.'],['DATA_WEB/EKONOMIKA/',['cenove-skupiny.json'],'Cenová pravidla.'],['DATA_WEB/AKVIZICE/',['YYYY-MM.json'],'Měsíční pravidla akvizitorů.']],
  report:[['DATA_WEB/EKONOMIKA/',['report-2026-11.json','report-2026-12.json'],'Měsíční reporty – detail relací a předpočítané souhrny.']],
@@ -996,7 +996,7 @@ rootsRender();
  };
  const edges=[
  {from:'edc',to:'edcArchive',label:'EDC dávka → archiv originálů',detail:'Původní přijaté intervalové CSV se zachovávají v původní podobě.'},
- {from:'edcArchive',to:'hourly',label:'Originály → hodinové zpracování',detail:'Z archivních 15minutových exportů vznikají hodinové soubory výroby a sdílení.'},
+ {from:'edc',to:'hourly',label:'EDC 15 min → hodinový přepočet',detail:'Z přijatých originálních 15minutových dat se souběžně připravují hodinové soubory výroby a sdílení.'},
  {from:'hourly',to:'economy',label:'Hodinový EDC sklad → Ekonomika',detail:'Ekonomika čte hodinové sdílení; originální soubory znovu nezpracovává.'},
  {from:'prices',to:'economy',label:'Cenová pravidla → Ekonomika',detail:'Cenový snapshot se použije pro ocenění zdrojové a odběratelské strany.'},
  {from:'acqRules',to:'economy',label:'Měsíční Akvizice → Ekonomika',detail:'Report přebírá měsíční identity a podíly akvizitorů.'},
