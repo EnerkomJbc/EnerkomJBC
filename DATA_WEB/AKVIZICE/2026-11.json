@@ -15,20 +15,6 @@
     "noIndirectDirectSharePercent": 100,
     "noIndirectIndirectSharePercent": 0
   },
-  "branchCounts": [
-    {
-      "directAcquirerMemberId": "member-88be2a25154e",
-      "eanCount": 36
-    },
-    {
-      "directAcquirerMemberId": "member-jan-bejdak",
-      "eanCount": 5
-    },
-    {
-      "directAcquirerMemberId": "member-martin-bernklau",
-      "eanCount": 5
-    }
-  ],
   "assignments": [
     {
       "ean": "859182400402025958",
@@ -444,5 +430,9 @@
       "directSharePercent": 100,
       "indirectSharePercent": 0
     }
+  ],
+  "notes": [
+    "Nepřímá akvizice zatím u žádného EAN nevznikla; její přiřazení je null a podíl 0 %.",
+    "Pořadí EAN pro dělení provize se zatím neurčuje; nelze je odvozovat pouze z počtu aktuálních přímých přiřazení."
   ]
 }
