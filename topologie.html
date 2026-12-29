@@ -495,8 +495,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    'relations[].eanD / eanO':'eans','relations[].acquisition.source / consumer':'members',
    'memberAcquisitionTotals[].memberId':'members'
   };
-  if(id==='links'&&name==='fromEntity / toEntity')return ['members','sites','eans'];
-  if(id==='acquisition'&&name.startsWith('assignments[].'))return ['members','eans'];
+  if(id==='links'&&(name==='fromEntity'||name==='toEntity'))return ['members','sites','eans'];
+  if(id==='acquisition'&&name.startsWith('assignments[].'))return name==='assignments[].ean'?['eans']:['members'];
   if(id==='economics'&&name.includes('eanD / eanO'))return ['eans'];
   if(id==='economics'&&name.includes('acquisition.source'))return ['members'];
   if(id==='economics'&&name.startsWith('memberAcquisitionTotals'))return ['members'];
