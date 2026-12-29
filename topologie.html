@@ -1017,6 +1017,16 @@ rootsRender();
  story:{title:'Příběh ENERKOMu',sub:'DATA_WEB/pribeh/rozcestnik.js',kind:'data',x:1210,y:740,w:220,h:78,level:2,status:'Aktivní společný modul',description:'Rozcestník a informační panel načítaný napříč webem; obsah a grafické podklady má ve složce DATA_WEB/pribeh/.'},
  topology:{title:'Topologie',sub:'topologie.html',kind:'page',x:1450,y:870,w:205,h:78,level:1,status:'Aktivní diagnostický modul',description:'Načítá aktuální strom GitHub repozitáře a prohledává vybrané živé zdrojové soubory. Zobrazuje inventář a textově nalezené reference; dynamické cesty vyžadují kontrolu.'}
 
+
+ audit:{title:'Kontrolní audit',sub:'audit.html',kind:'page',x:1690,y:870,w:205,h:78,level:1,status:'Aktivní diagnostická stránka',description:'Kontrolní audit otevřený z Topologie. Sleduje datové zdroje, výpočty a provozní body; načítá společný datový modul a hodinový graf.'},
+ acqHelp:{title:'Nápověda Akvizice',sub:'akvizice-napoveda.html',kind:'page',x:1930,y:90,w:205,h:78,level:2,status:'Aktivní podpůrná stránka',description:'Samostatná nápověda k pravidlům a práci s měsíční evidencí Akvizice.'},
+ acqPortal:{title:'Přehled pro akvizitora',sub:'akvizice-pro-akvizitora.html',kind:'page',x:1930,y:220,w:220,h:78,level:1,status:'Aktivní stránka',description:'Zjednodušený přehled pro akvizitora; navazuje na hlavní Akvizici a její nápovědu.'},
+ hourlyGraphPage:{title:'Samostatný hodinový graf',sub:'hourly-graph.html',kind:'page',x:1930,y:350,w:220,h:78,level:2,status:'Aktivní podpůrná stránka',description:'Samostatná stránka pro zobrazení společného modulu hodinového grafu.'},
+ allocationWorker:{title:'Výpočetní worker OPT',sub:'allocation-worker-2.1.js',kind:'data',x:1930,y:480,w:220,h:78,level:2,status:'Aktivní výpočetní modul',description:'Web Worker odděluje výpočetní část optimalizace Alokace od hlavního UI; přijímá vstupní data a vrací výsledky výpočtu.'},
+ memberGraphModules:{title:'Analýzy a grafy Členové',sub:'assets/js/clenove-*.js',kind:'data',x:1930,y:610,w:220,h:78,level:2,status:'Aktivní výpočetní moduly',description:'Moduly analýzy a grafů Členové načítají hodinová EDC data a připravují grafová data pro členské přehledy.'},
+ storyPage:{title:'Příběh ENERKOMu · stránka',sub:'DATA_WEB/pribeh/index.html',kind:'page',x:1930,y:740,w:220,h:78,level:1,status:'Aktivní obsahová stránka',description:'Samostatná obsahová stránka Příběhu. Načítá data.js a grafické podklady ze složky DATA_WEB/pribeh/.'},
+ auditDocs:{title:'Dokumentace auditu',sub:'DATA_WEB/DOKUMENTACE/AUDIT/',kind:'data',x:1930,y:870,w:220,h:78,level:3,status:'Aktivní dokumentační obsah',description:'Webově dostupná dokumentace auditu; odkazuje na hlavní audit.html.'}
+
  };
  const storage={
  edc:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv'],'Archiv přijatých EDC exportů; originální exporty obsahují intervalová pole Datum, Čas od a Čas do.']],
@@ -1124,6 +1134,22 @@ rootsRender();
  {from:'story',to:'acquisition',label:'Rozcestník → Akvizice',detail:'Akvizice načítá společný rozcestník.'},
  {from:'story',to:'documents',label:'Rozcestník → Dokumenty',detail:'Dokumenty načítají společný rozcestník.'},
  {from:'manifest',to:'upload',label:'Manifest → InfoUPLOAD',detail:'Společná hlavička používá manifest jako katalog dostupných dat.'}
+
+ ,
+ {from:'topology',to:'audit',label:'Topologie → Kontrolní audit',detail:'Topologie otevírá samostatnou stránku kontrolního auditu.'},
+ {from:'audit',to:'auditDocs',label:'Audit → dokumentace auditu',detail:'Dokumentace auditu je dostupná jako samostatný webový obsah.'},
+ {from:'acquisition',to:'acqHelp',label:'Akvizice → nápověda',detail:'Hlavní stránka nabízí samostatnou nápovědu k práci s akvizicí.'},
+ {from:'acquisition',to:'acqPortal',label:'Akvizice → přehled pro akvizitora',detail:'Z hlavní evidence vede návazná stránka pro akvizitora.'},
+ {from:'hourlyGraph',to:'hourlyGraphPage',label:'Grafový modul → samostatná stránka',detail:'hourly-graph.html načítá stejný modul hourly-graph.js.'},
+ {from:'allocation',to:'allocationWorker',label:'Alokace → výpočetní worker',detail:'Alokace předává optimalizační výpočty do allocation-worker-2.1.js.'},
+ {from:'allocationWorker',to:'allocation',label:'Výsledek workeru → Alokace',detail:'Worker vrací vypočtené výsledky do hlavní stránky Alokace.'},
+ {from:'memberData',to:'memberGraphModules',label:'Členská evidence → grafové moduly',detail:'Grafové moduly pracují s EAN a další členskou evidencí.'},
+ {from:'hourly',to:'memberGraphModules',label:'Hodinová EDC → grafy Členové',detail:'Analýzy a grafy Členové načítají hodinové EDC soubory a v prohlížeči skládají období.'},
+ {from:'memberGraphModules',to:'members',label:'Grafové moduly → Kartotéka',detail:'Výsledky analýz a grafová data se zobrazují v Kartotéce.'},
+ {from:'story',to:'storyPage',label:'Příběhová data → Příběh',detail:'Obsahová stránka načítá data.js a související soubory Příběhu.'},
+ {from:'audit',to:'dataCore',label:'Audit → DATA_CORE',detail:'Kontrolní stránka načítá společný datový modul.'},
+ {from:'audit',to:'hourlyGraph',label:'Audit → hodinový graf',detail:'Kontrolní stránka používá sdílený modul hodinového grafu.'},
+ {from:'dataCore',to:'allocation',label:'DATA_CORE → Alokace',detail:'Alokace načítá společný datový modul pro sdílené datové funkce.'}
 
  ];
  let selected='report',activeLevelFilter='all';
