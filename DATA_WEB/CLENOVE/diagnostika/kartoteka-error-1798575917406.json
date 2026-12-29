@@ -1,0 +1,6 @@
+{
+  "createdAt": "2026-12-29T20:25:17.404Z",
+  "action": "saveEconomicReport",
+  "error": "Neznámá operace.",
+  "stack": "Error: Neznámá operace.\n    at doPost (Kód:56:13)\n    at __GS_INTERNAL_top_function_call__.gs:1:8"
+}\n
