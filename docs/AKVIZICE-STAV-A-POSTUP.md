@@ -29,14 +29,10 @@
 
 ## Další postup
 1. Ověřit Apps Script editor vs. GitHub a zachovat všechny existující funkce.
-2. Ověřit skutečné ukládání/čtení reportů a tvar JSON; nezakládat druhé úložiště.
-3. Definovat měsíční formát Akvizice JSON, který uchová pevné identity akvizitorů a měsíční pořadí/podíly EAN, včetně verzování a bezpečného zápisu/čtení.
-4. Připravit výchozí akviziční vztahy a převést je do měsíčního Akvizice JSON; acquisitionMemberId je pouze výchozí zdroj pro migraci, po migraci nebude zdrojem pravdy pro kartu EAN ani Ekonomika-report.
-5. Implementovat výpočet pouze nad uloženými ekonomickými relacemi.
-6. Ověřit přepočet při nové dávce EDC za aktuální měsíc i při opravě staršího měsíce; potvrdit aktualizaci všech navazujících reportů.
-7. Ověřit kartu člena a hlavní souhrn Akvizice na uloženém listopadovém a prosincovém reportu; zkontrolovat zvlášť kWh i Kč pro EANd a EANo.
-8. Ověřit nasazení stránek a načítání nových měsíčních reportů v GitHub Pages.
-9. Fakturaci napojit na společný Ekonomika-report až v samostatné etapě; její vlastní MARFY kontrola a fakturační logika zůstávají oddělené.
+2. Ověřit, že běžné nahrání nové dávky EDC vytvoří nebo aktualizuje správný měsíční Ekonomika-report a že oprava staršího měsíce přepočítá všechny navazující reporty.
+3. Po nasazení ověřit kartu člena a hlavní souhrn Akvizice na listopadovém a prosincovém reportu; zvlášť zkontrolovat EANd, EANo, kWh a Kč.
+4. Doplnit roční výplaty a evidenci skutečně vyplacených částek.
+5. Fakturaci napojit na společný Ekonomika-report až v samostatné etapě; její vlastní MARFY kontrola a fakturační logika zůstávají oddělené.
 
 ## Rozsah první stránky
-akvizice.html je nahrazena jednotným návrhovým rozhraním, nikoli paralelní druhou verzí. akvizice-napoveda.html obsahuje úplné principy a postup. Hlavní tabulky již čtou měsíční evidenci a uložený Ekonomika-report. Uzávěrky, verzované opravy a roční výplaty zůstávají dalšími kroky.
+akvizice.html je nahrazena jednotným návrhovým rozhraním, nikoli paralelní druhou verzí. akvizice-napoveda.html obsahuje úplné principy a postup. Hlavní tabulky již čtou měsíční evidenci a uložený Ekonomika-report. Karta člena zobrazuje předchozí, aktuální a celkový přínos odděleně za EANd a EANo. Zbývá provozně ověřit automatický přepočet po nových a opravných dávkách EDC a doplnit roční výplaty.
