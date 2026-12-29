@@ -658,6 +658,9 @@ body.members-analysis-open{overflow:hidden}
  let preferenceArchiveStatus="loading";
  let preferenceArchivePendingOverlay=null;
  let preferenceArchivePendingStatus=null;
+ const acquisitionRulesCache=new Map();
+ function activeAcquisitionPeriod(){if(/^\\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
+ async function loadEanAcquisitionAssignment(ean){const period=activeAcquisitionPeriod();if(!acquisitionRulesCache.has(period)){acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");return r.json();}));}const rules=await acquisitionRulesCache.get(period);if(rules.period!==period)throw Error("Měsíční evidence Akvizice neodpovídá období "+period+".");return {period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
  let currentMemberId="";
  const PERMISSIONS_JSON_URL="DATA_WEB/CLENOVE/opravneni.json";
  const PERMISSIONS_VERIFY_URL="https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/DATA_WEB/CLENOVE/opravneni.json";
@@ -1410,14 +1413,26 @@ body.members-analysis-open{overflow:hidden}
      groupValue.append(externalLinkButton("Otevřít skupinu sdílení "+(groupOwner.edcGroupName||""),()=>renderMemberWorkspace(groupOwner.id,null,null,"group")));
      groupField.append(groupValue);fields.append(groupField);
     }
-    const acquisitionMember=ean.acquisitionMemberId?byId(data.members,ean.acquisitionMemberId):null;
-    if(acquisitionMember){
-     const acquisitionField=make("div","members-field");acquisitionField.append(make("span","members-field-label","Akvizitor"));
-     const acquisitionValue=make("div","members-field-value");acquisitionValue.style.display="flex";acquisitionValue.style.alignItems="center";acquisitionValue.style.flexWrap="wrap";
-     acquisitionValue.append(make("span","",memberDisplayName(acquisitionMember)||acquisitionMember.name||""));
-     acquisitionValue.append(externalLinkButton("Otevřít Akvizici člena "+(memberDisplayName(acquisitionMember)||acquisitionMember.name||""),()=>renderMemberWorkspace(acquisitionMember.id,null,null,"acquisition")));
-     acquisitionField.append(acquisitionValue);fields.append(acquisitionField);
-    }else field(fields,"Akvizitor","ENERKOM Jablonecko");
+    const acquisitionField=make("div","members-field");acquisitionField.append(make("span","members-field-label","Akvizice"));
+    const acquisitionValue=make("div","members-field-value");acquisitionValue.style.display="grid";acquisitionValue.style.gap="5px";
+    acquisitionValue.append(make("span","","Načítám měsíční přiřazení…"));acquisitionField.append(acquisitionValue);fields.append(acquisitionField);
+    loadEanAcquisitionAssignment(ean.ean).then(({period,assignment})=>{
+     if(!acquisitionField.isConnected)return;
+     acquisitionValue.replaceChildren();
+     acquisitionValue.append(make("span","members-detail-kind","Období "+period));
+     if(!assignment){acquisitionValue.append(make("span","","Přímý akvizitor: –"),make("span","","Nepřímý akvizitor: – · 0 %"));return;}
+     const addAcquirerLine=(label,id,share)=>{
+      const line=make("div","members-field-value");line.style.display="flex";line.style.alignItems="center";line.style.flexWrap="wrap";line.style.gap="6px";
+      line.append(make("span","",label+": "));
+      const person=id?byId(data.members,id):null;
+      const name=person?(memberDisplayName(person)||person.name||id):"–";
+      line.append(make("span","",name+" · "+Number(share??0).toLocaleString("cs-CZ")+" %"));
+      if(person)line.append(externalLinkButton("Otevřít Akvizici člena "+name,()=>renderMemberWorkspace(person.id,null,null,"acquisition")));
+      acquisitionValue.append(line);
+     };
+     addAcquirerLine("Přímý akvizitor",assignment.directAcquirerMemberId,assignment.directSharePercent);
+     addAcquirerLine("Nepřímý akvizitor",assignment.indirectAcquirerMemberId,assignment.indirectSharePercent);
+    }).catch(error=>{if(acquisitionField.isConnected)acquisitionValue.replaceChildren(make("span","members-detail-kind",String(error.message||error)));});
     content.append(fields);
    }else if(active.id==="owner"){
     if(owner){
