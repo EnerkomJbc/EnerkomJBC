@@ -691,13 +691,13 @@ body.members-analysis-open{overflow:hidden}
       for(const role of roles){
        if(currentKnown){
         if(previousKnown){
-         side.previousKwh+=Number(a.previousKwh||0)*role.previousShare/100;
+         side.previousKwh+=Number(a["previous"+role.name+"Kwh"]??(Number(a.previousKwh||0)*role.previousShare/100));
          side.previousAmount+=Number(a["previous"+role.name+"Amount"]??(Number(a.previousAmount||0)*role.previousShare/100));
         }
-        side.currentKwh+=Number(a.currentKwh||0)*role.currentShare/100;
+        side.currentKwh+=Number(a["current"+role.name+"Kwh"]??(Number(a.currentKwh||0)*role.currentShare/100));
         side.currentAmount+=Number(a["current"+role.name+"Amount"]??(Number(a.currentAmount||0)*role.currentShare/100));
        }else{
-        side.previousKwh+=Number(a.totalKwh??a.currentKwh??0)*role.currentShare/100;
+        side.previousKwh+=Number(a["total"+role.name+"Kwh"]??(Number(a.totalKwh??a.currentKwh??0)*role.currentShare/100));
         side.previousAmount+=Number(a["total"+role.name+"Amount"]??(Number(a.totalAmount??a.currentAmount??0)*role.currentShare/100));
        }
       }
