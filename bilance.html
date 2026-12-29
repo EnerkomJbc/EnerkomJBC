@@ -140,7 +140,7 @@ function renderPie(total,period,loaded){
  if(!(sum>0))throw new Error("Tržby pro koláč jsou nulové nebo záporné.");
  let start=0;
  const slices=positive.map(item=>{
-  const end=start+item.value/sum*100,gap=Math.min(.32,(end-start)*.18);
+  const end=start+item.value/sum*100,gap=Math.min(.85,(end-start)*.18);
   const a=start.toFixed(3),b=(start+gap).toFixed(3),c=(end-gap).toFixed(3),d=end.toFixed(3);
   const segment="transparent "+a+"% "+b+"%, "+item.color+" "+b+"% "+c+"%, transparent "+c+"% "+d+"%";
   const sideSegment="transparent "+a+"% "+b+"%, "+item.side+" "+b+"% "+c+"%, transparent "+c+"% "+d+"%";
