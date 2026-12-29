@@ -14655,5 +14655,209 @@
   "notes": [
     "Průběžný report vytvořen z poslední dostupné dávky EDC. Období zůstává otevřené a bude se přepočítávat po dalších dávkách EDC.",
     "Předchozí hodnoty vycházejí z listopadového Ekonomika-reportu; výrobní EANd a odběrný EANo mají samostatný akviziční nárok."
+  ],
+  "memberAcquisitionTotalsVersion": 1,
+  "memberAcquisitionTotals": [
+    {
+      "memberId": "member-88be2a25154e",
+      "direct": {
+        "previous": {
+          "source": {
+            "kwh": 92.19000000000003,
+            "amount": 9.219000000000001
+          },
+          "consumer": {
+            "kwh": 177.56000000000003,
+            "amount": 17.756
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 12.74,
+            "amount": 1.274
+          },
+          "consumer": {
+            "kwh": 31.409999999999997,
+            "amount": 3.1410000000000005
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 104.93000000000002,
+            "amount": 10.493000000000002
+          },
+          "consumer": {
+            "kwh": 208.97000000000003,
+            "amount": 20.897000000000002
+          }
+        }
+      },
+      "indirect": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        }
+      }
+    },
+    {
+      "memberId": "member-jan-bejdak",
+      "direct": {
+        "previous": {
+          "source": {
+            "kwh": 115.3,
+            "amount": 11.530000000000001
+          },
+          "consumer": {
+            "kwh": 29.200000000000003,
+            "amount": 2.9200000000000004
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 32.37,
+            "amount": 3.2370000000000005
+          },
+          "consumer": {
+            "kwh": 3.64,
+            "amount": 0.36400000000000005
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 147.67,
+            "amount": 14.767000000000001
+          },
+          "consumer": {
+            "kwh": 32.84,
+            "amount": 3.2840000000000003
+          }
+        }
+      },
+      "indirect": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        }
+      }
+    },
+    {
+      "memberId": "member-martin-bernklau",
+      "direct": {
+        "previous": {
+          "source": {
+            "kwh": 52.60000000000002,
+            "amount": 5.260000000000001
+          },
+          "consumer": {
+            "kwh": 53.33,
+            "amount": 5.333
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0.6600000000000001,
+            "amount": 0.06600000000000002
+          },
+          "consumer": {
+            "kwh": 10.72,
+            "amount": 1.072
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 53.26000000000002,
+            "amount": 5.3260000000000005
+          },
+          "consumer": {
+            "kwh": 64.05,
+            "amount": 6.405
+          }
+        }
+      },
+      "indirect": {
+        "previous": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "current": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        },
+        "total": {
+          "source": {
+            "kwh": 0,
+            "amount": 0
+          },
+          "consumer": {
+            "kwh": 0,
+            "amount": 0
+          }
+        }
+      }
+    }
   ]
 }
