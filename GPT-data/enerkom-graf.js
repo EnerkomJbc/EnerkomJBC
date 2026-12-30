@@ -40,6 +40,17 @@
     const container = typeof selector === "string" ? document.querySelector(selector) : selector;
     if (!container) return;
 
+    let controller = rotationControllers.get(container);
+    if (!controller) {
+      controller = {
+        angle: Number.isFinite(Number(config.rotation)) ? Number(config.rotation) : 0,
+        mode: config.rotationMode || (config.autoRotate === true ? "auto" : "off"),
+        pointerAngle: null,
+        startAngle: null
+      };
+      rotationControllers.set(container, controller);
+    }
+
     const titleLead = config.titleLead || "";
     const titleSuffix = config.titleSuffix || "";
     const title = config.title || (titleLead + titleSuffix) || "ENERKOM JABLONECKO";
@@ -67,7 +78,7 @@
     const innerR = Number(config.innerRadius) > 0 ? Number(config.innerRadius) : 96;
     const gapDeg = 1.6;
 
-    const rotation = Number.isFinite(Number(config.rotation)) ? Number(config.rotation) : 0;
+    const rotation = controller.angle;
     let currentAngle = rotation;
     let slicesMarkup = "";
     let labelsMarkup = "";
@@ -107,8 +118,8 @@
       const minLabelY = 105;
       const maxLabelY = 430;
       const minLabelGap = sideLabels.length > 1
-        ? Math.min(82, (maxLabelY - minLabelY) / (sideLabels.length - 1))
-        : 82;
+        ? Math.min(100, (maxLabelY - minLabelY) / (sideLabels.length - 1))
+        : 100;
       sideLabels.forEach((label, index) => {
         label.labelY = Math.max(minLabelY, Math.min(maxLabelY, label.desiredY));
         if (index > 0) label.labelY = Math.max(label.labelY, sideLabels[index - 1].labelY + minLabelGap);
@@ -150,7 +161,14 @@
 
     container.innerHTML = `
       <header class="enerkom-chart-header">
-        <h2 class="enerkom-chart-title">${titleMarkup}</h2>
+        <div class="enerkom-chart-heading">
+          <h2 class="enerkom-chart-title">${titleMarkup}</h2>
+          ${config.rotationControls === true ? '<div class="enerkom-rotation-controls" role="group" aria-label="Režim otáčení grafu">' +
+            '<button class="enerkom-rotation-toggle' + (controller.mode === "manual" ? " is-active" : "") + '" type="button" data-rotation-mode="manual" aria-label="Ruční otáčení" title="Ruční otáčení" aria-pressed="' + (controller.mode === "manual") + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5a2 2 0 0 1 4 0v6-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-4a2 2 0 0 1 3-3l2 2Z"/><path d="M12 11V9"/></svg></button>' +
+            '<button class="enerkom-rotation-toggle' + (controller.mode === "auto" ? " is-active" : "") + '" type="button" data-rotation-mode="auto" aria-label="Automatické otáčení" title="Automatické otáčení" aria-pressed="' + (controller.mode === "auto") + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 17.5 6.5L20 12"/><path d="M18.4 15A7 7 0 0 1 6.5 17.5L4 12"/></svg></button></div>' : ""}
+        </div>
       </header>
       <div class="enerkom-chart-svg-wrap">
         <svg class="enerkom-chart-svg" viewBox="${viewBox}" role="img" aria-label="${title} – celkem ${totalText}">
@@ -182,23 +200,22 @@
       });
     }
 
-    if (config.autoRotate === true && config.__rotationFrame !== true) {
-      let controller = rotationControllers.get(container);
-      if (!controller) {
-        controller = {angle: rotation, manual: false, pointerAngle: null, startAngle: null};
-        rotationControllers.set(container, controller);
+    if (config.rotationControls === true || config.autoRotate === true) {
+      if (!controller.listenersReady) {
+        controller.listenersReady = true;
         container.style.touchAction = "none";
         container.addEventListener("pointerdown", (event) => {
+          if (controller.mode !== "manual") return;
           const svg = event.target.closest(".enerkom-chart-svg");
           if (!svg) return;
-          controller.manual = true;
           const rect = svg.getBoundingClientRect();
           controller.pointerAngle = Math.atan2(event.clientY - rect.top - rect.height / 2, event.clientX - rect.left - rect.width / 2) * 180 / Math.PI;
           controller.startAngle = controller.angle;
+          controller.pointerId = event.pointerId;
           if (container.setPointerCapture) container.setPointerCapture(event.pointerId);
         });
         container.addEventListener("pointermove", (event) => {
-          if (!controller.manual || controller.pointerAngle === null) return;
+          if (controller.mode !== "manual" || controller.pointerAngle === null || event.pointerId !== controller.pointerId) return;
           const svg = container.querySelector(".enerkom-chart-svg");
           if (!svg) return;
           const rect = svg.getBoundingClientRect();
@@ -207,19 +224,34 @@
           if (delta > 180) delta -= 360;
           if (delta < -180) delta += 360;
           controller.angle = controller.startAngle + delta;
-          render(container, {...config, rotation: controller.angle, __rotationFrame: true});
+          render(container, {...config, rotation: controller.angle});
         });
-        const finishRotation = () => { controller.pointerAngle = null; controller.startAngle = null; };
+        const finishRotation = (event) => {
+          if (event && controller.pointerId !== event.pointerId) return;
+          controller.pointerAngle = null;
+          controller.startAngle = null;
+          controller.pointerId = null;
+        };
         container.addEventListener("pointerup", finishRotation);
         container.addEventListener("pointercancel", finishRotation);
         global.setInterval(() => {
-          if (controller.manual || document.hidden) return;
-          controller.angle = (controller.angle + 0.15) % 360;
-          render(container, {...config, rotation: controller.angle, __rotationFrame: true});
+          if (controller.mode !== "auto" || document.hidden) return;
+          controller.angle = (controller.angle + 0.2) % 360;
+          render(container, {...config, rotation: controller.angle});
         }, 100);
-      } else {
-        controller.angle = rotation;
       }
+
+      container.querySelectorAll("[data-rotation-mode]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const selectedMode = button.getAttribute("data-rotation-mode");
+          controller.mode = controller.mode === selectedMode ? "off" : selectedMode;
+          controller.pointerAngle = null;
+          controller.startAngle = null;
+          controller.pointerId = null;
+          render(container, {...config, rotation: controller.angle});
+        });
+      });
     }
   }
 
