@@ -313,7 +313,7 @@ function renderSettledPie(){
   {name:"ENERKOM",amount:2821.72,color:"#7a817d"}
  ];
  if(!window.EnerkomDonutChart||typeof window.EnerkomDonutChart.render!=="function")throw new Error("Knihovna grafu EnerkomDonutChart se nenačetla.");
- window.EnerkomDonutChart.render("#settledDonutWidget",{titleLead:"Rozdělení tržeb",titleSuffix:" · vypořádáno do 31.10.2026 · Celkem 18 678,18 Kč",subtitle:"",currency:"Kč",watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",labelDetailsInline:false,rotation:-62,rotationControls:true,rotationMode:"auto",outerRadius:250,innerRadius:125,items:values,onItemClick:item=>{const kinds={Zdroje:"received",Akvizice:"acquisition",Back-office:"work",MARFY:"marfy",ENERKOM:"enerkom"};renderSettledDetail(kinds[item.name]||"issued");}});
+ window.EnerkomDonutChart.render("#settledDonutWidget",{titleLead:"Rozdělení tržeb",titleSuffix:" · vypořádáno do 31.10.2026 · Celkem 18 678,18 Kč",subtitle:"",currency:"Kč",watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",labelDetailsInline:false,rotation:-62,rotationControls:true,rotationMode:"auto",outerRadius:250,innerRadius:125,items:values,onItemClick:item=>{const kinds={Zdroje:"received",Akvizice:"acquisition","Back-office":"work",MARFY:"marfy",ENERKOM:"enerkom"};renderSettledDetail(kinds[item.name]||"issued");}});
 }
 function renderSettledDetail(kind){
  const data={
@@ -360,7 +360,7 @@ function renderPie(total,period,loaded){
   innerRadius:125,
   items:values,
   onItemClick:item=>{
-   const kinds={Zdroje:"sources",Akvizice:"acquisition",Back-office:"work",MARFY:"marfy",ENERKOM:"enerkom"};
+   const kinds={Zdroje:"sources",Akvizice:"acquisition","Back-office":"work",MARFY:"marfy",ENERKOM:"enerkom"};
    const kind=kinds[item.name],state=window.__balanceDetailState;
    if(kind&&state)renderDetail(kind,state.details,state.totals);
   }
