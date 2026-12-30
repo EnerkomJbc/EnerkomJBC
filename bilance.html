@@ -104,7 +104,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <div class="detail-body" id="detailBody"><div class="detail-empty">Čekám na načtení měsíčních podkladů…</div></div>
 </section>
 </main>
-<script src="GPT-data/enerkom-graf.js?v=2"></script>
+<script src="GPT-data/enerkom-graf.js?v=3"></script>
 <script>
 (function(){
 "use strict";
@@ -255,6 +255,8 @@ function renderPie(total,period,loaded){
   title:"Rozdělení tržeb · "+monthLabel(first)+" až "+monthLabel(period),
   subtitle:"",
   currency:"Kč",
+  watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",
+  labelDetailsInline:true,
   items:values
  });
  $("piePeriodNote").textContent="Součet kladných položek "+money(sum)+" Kč · "+loaded+" měsíčních reportů · od 1.11.2026 do "+monthLabel(period);
