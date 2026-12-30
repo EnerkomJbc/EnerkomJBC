@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": 1,
+  "period": "2026-02",
+  "status": "unknown",
+  "granularity": [
+    "day",
+    "month"
+  ],
+  "source": {
+    "system": "EDC",
+    "file": "DATA_WEB/HOURLY/2026/edc_sdileni_2026-02.csv",
+    "rows": 672,
+    "bytes": 162422,
+    "dateFrom": "2026-02-01",
+    "dateTo": "2026-02-28",
+    "intervals": 2688,
+    "columns": 25
+  },
+  "generatedAt": "2026-12-30",
+  "coverage": {
+    "days": 28,
+    "expectedDays": 28,
+    "missingCells": 0,
+    "complete": true
+  },
+  "monthly": {
+    "totalSharedKwh": 85.29,
+    "relations": [
+      {
+        "eanD": "859182400407773137",
+        "eanO": "859182400400721692",
+        "kwh": 1.17,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400407773137",
+        "eanO": "859182400401769136",
+        "kwh": 0.07,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400407773137",
+        "eanO": "859182400402025958",
+        "kwh": 3.8,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400407773137",
+        "eanO": "859182400402144550",
+        "kwh": 0.43,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400407773137",
+        "eanO": "859182400402472660",
+        "kwh": 8.37,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400407773137",
+        "eanO": "859182400407747534",
+        "kwh": 0.01,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409087119",
+        "eanO": "859182400400721692",
+        "kwh": 1.89,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409087119",
+        "eanO": "859182400402025958",
+        "kwh": 2.88,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409087119",
+        "eanO": "859182400402472660",
+        "kwh": 9.94,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409087119",
+        "eanO": "859182400403274478",
+        "kwh": 1.46,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400400721692",
+        "kwh": 0.21,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400401769136",
+        "kwh": 0.16,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400402025958",
+        "kwh": 0.24,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400402144550",
+        "kwh": 0.08,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400402472660",
+        "kwh": 1.02,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400403067063",
+        "kwh": 0,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400403274478",
+        "kwh": 0.04,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409369109",
+        "eanO": "859182400407747534",
+        "kwh": 0.04,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400400721692",
+        "kwh": 7.23,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400401769136",
+        "kwh": 3.88,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400402025958",
+        "kwh": 11.74,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400402144550",
+        "kwh": 2.41,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400402472660",
+        "kwh": 21.37,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400403274478",
+        "kwh": 3.64,
+        "missingIntervals": 0
+      },
+      {
+        "eanD": "859182400409509710",
+        "eanO": "859182400407747534",
+        "kwh": 3.21,
+        "missingIntervals": 0
+      }
+    ],
+    "eans": [
+      {
+        "ean": "859182400407773137",
+        "direction": "výroba",
+        "kwh": 13.85
+      },
+      {
+        "ean": "859182400400721692",
+        "direction": "spotřeba",
+        "kwh": 10.5
+      },
+      {
+        "ean": "859182400401769136",
+        "direction": "spotřeba",
+        "kwh": 4.11
+      },
+      {
+        "ean": "859182400402025958",
+        "direction": "spotřeba",
+        "kwh": 18.66
+      },
+      {
+        "ean": "859182400402144550",
+        "direction": "spotřeba",
+        "kwh": 2.92
+      },
+      {
+        "ean": "859182400402472660",
+        "direction": "spotřeba",
+        "kwh": 40.7
+      },
+      {
+        "ean": "859182400407747534",
+        "direction": "spotřeba",
+        "kwh": 3.26
+      },
+      {
+        "ean": "859182400409087119",
+        "direction": "výroba",
+        "kwh": 16.17
+      },
+      {
+        "ean": "859182400403274478",
+        "direction": "spotřeba",
+        "kwh": 5.14
+      },
+      {
+        "ean": "859182400409369109",
+        "direction": "výroba",
+        "kwh": 1.79
+      },
+      {
+        "ean": "859182400409509710",
+        "direction": "výroba",
+        "kwh": 53.48
+      }
+    ]
+  },
+  "daily": [
+    {
+      "date": "2026-02-01",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 0.16
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 0.02
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.02
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.04
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.04
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.02
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.02
+        }
+      ]
+    },
+    {
+      "date": "2026-02-02",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-03",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-04",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 0.06
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        }
+      ]
+    },
+    {
+      "date": "2026-02-05",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-06",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-07",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 0.06
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.03
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.03
+        }
+      ]
+    },
+    {
+      "date": "2026-02-08",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-09",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-10",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-11",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-12",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-13",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-14",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-15",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "kwh": 0.05,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 0.18,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 0.36,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 0.62
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 0.08
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.05
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.21
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.02
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.39
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 0.18
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.03
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.02
+        }
+      ]
+    },
+    {
+      "date": "2026-02-16",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-17",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-18",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 0.07
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.01
+        }
+      ]
+    },
+    {
+      "date": "2026-02-19",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.31,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.15,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.55,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.12,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.88,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.17,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.36,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 2.54
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 0.31
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.15
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.55
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.12
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.88
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.17
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.36
+        }
+      ]
+    },
+    {
+      "date": "2026-02-20",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 1.18,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.51,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 1.49,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.52,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 5.22,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.88,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 2.46,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 12.26
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 1.18
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.51
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 1.49
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.52
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 5.22
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.88
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 2.46
+        }
+      ]
+    },
+    {
+      "date": "2026-02-21",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-22",
+      "missingCells": 0,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-02-23",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 0.1,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 0.13
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.05
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 0.14
+        },
+        {
+          "ean": "859182400409087119",
+          "direction": "výroba",
+          "kwh": 0.07
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.03
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 0.02
+        }
+      ]
+    },
+    {
+      "date": "2026-02-24",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.7,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.15,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.48,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.13,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 1.23,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.27,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.12,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 0.02
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 0.49
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 1.24
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 3.08
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 0.7
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.15
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.13
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.27
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.12
+        }
+      ]
+    },
+    {
+      "date": "2026-02-25",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "kwh": 0.05,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 0.2,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 0.51,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "kwh": 0.53,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "kwh": 0.55,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "kwh": 3.99,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "kwh": 0.32,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "kwh": 0.06,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "kwh": 0.07,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 1.49,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.25,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.74,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.39,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 3.22,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.28,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.05,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 0.77
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 2.11
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 1.55
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.43
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 7.79
+        },
+        {
+          "ean": "859182400409087119",
+          "direction": "výroba",
+          "kwh": 5.39
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.63
+        },
+        {
+          "ean": "859182400409369109",
+          "direction": "výroba",
+          "kwh": 0.29
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.29
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.07
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 6.42
+        }
+      ]
+    },
+    {
+      "date": "2026-02-26",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "kwh": 0.38,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 0.71,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "kwh": 0.13,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 2.62,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400407747534",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "kwh": 0.19,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "kwh": 0.15,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "kwh": 1.37,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "kwh": 0.36,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "kwh": 0.12,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "kwh": 0.07,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "kwh": 0.14,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "kwh": 0.89,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.87,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.42,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 0.7,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.33,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 3.53,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.59,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.06,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 3.85
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 1.56
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 1.7
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.5
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 8.41
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.08
+        },
+        {
+          "ean": "859182400409087119",
+          "direction": "výroba",
+          "kwh": 2.07
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 0.95
+        },
+        {
+          "ean": "859182400409369109",
+          "direction": "výroba",
+          "kwh": 1.27
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.49
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 6.5
+        }
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "kwh": 0.2,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "kwh": 0.02,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 0.68,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "kwh": 0.06,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 1.65,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "kwh": 0.53,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "kwh": 0.34,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "kwh": 2.47,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "kwh": 0.4,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400400721692",
+          "kwh": 0.05,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400401769136",
+          "kwh": 0.05,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402025958",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402144550",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400402472660",
+          "kwh": 0.06,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400403274478",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409369109",
+          "eanO": "859182400407747534",
+          "kwh": 0.01,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 0.72,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 0.85,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 1.43,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.3,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 3.72,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.71,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.06,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 2.61
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 1.5
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 0.92
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 2.49
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.37
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 7.9
+        },
+        {
+          "ean": "859182400409087119",
+          "direction": "výroba",
+          "kwh": 3.74
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 1.12
+        },
+        {
+          "ean": "859182400409369109",
+          "direction": "výroba",
+          "kwh": 0.23
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.07
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 7.79
+        }
+      ]
+    },
+    {
+      "date": "2026-02-28",
+      "missingCells": 0,
+      "relations": [
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400400721692",
+          "kwh": 0.49,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400401769136",
+          "kwh": 0.03,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402025958",
+          "kwh": 1.99,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402144550",
+          "kwh": 0.22,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400407773137",
+          "eanO": "859182400402472660",
+          "kwh": 3.12,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400400721692",
+          "kwh": 0.64,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402025958",
+          "kwh": 1.83,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400402472660",
+          "kwh": 2.08,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409087119",
+          "eanO": "859182400403274478",
+          "kwh": 0.35,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400400721692",
+          "kwh": 1.89,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400401769136",
+          "kwh": 1.48,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402025958",
+          "kwh": 6.22,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402144550",
+          "kwh": 0.6,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400402472660",
+          "kwh": 3.44,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400403274478",
+          "kwh": 0.67,
+          "missingIntervals": 0
+        },
+        {
+          "eanD": "859182400409509710",
+          "eanO": "859182400407747534",
+          "kwh": 0.04,
+          "missingIntervals": 0
+        }
+      ],
+      "eans": [
+        {
+          "ean": "859182400407773137",
+          "direction": "výroba",
+          "kwh": 5.85
+        },
+        {
+          "ean": "859182400400721692",
+          "direction": "spotřeba",
+          "kwh": 3.02
+        },
+        {
+          "ean": "859182400401769136",
+          "direction": "spotřeba",
+          "kwh": 1.51
+        },
+        {
+          "ean": "859182400402025958",
+          "direction": "spotřeba",
+          "kwh": 10.04
+        },
+        {
+          "ean": "859182400402144550",
+          "direction": "spotřeba",
+          "kwh": 0.82
+        },
+        {
+          "ean": "859182400402472660",
+          "direction": "spotřeba",
+          "kwh": 8.64
+        },
+        {
+          "ean": "859182400409087119",
+          "direction": "výroba",
+          "kwh": 4.9
+        },
+        {
+          "ean": "859182400403274478",
+          "direction": "spotřeba",
+          "kwh": 1.02
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "kwh": 14.34
+        },
+        {
+          "ean": "859182400407747534",
+          "direction": "spotřeba",
+          "kwh": 0.04
+        }
+      ]
+    }
+  ]
+}

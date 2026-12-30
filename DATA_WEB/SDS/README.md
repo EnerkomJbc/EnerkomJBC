@@ -1,18 +1,18 @@
 # SDS – měsíční datový sklad
 
-**Stav ve V93:** schéma SDS v1 je zavedeno a první měsíční výstup za prosinec 2026 byl vytvořen a porovnán s Ekonomika-reportem. Automatické generování a napojení spotřebitelských modulů zatím hotové nejsou.
+**Stav ve V93:** schéma SDS v1 je zavedeno. Pro všechny dostupné hodinové soubory sdílení za únor–prosinec 2026 byly vytvořeny měsíční výstupy a ověřeny jejich energetické součty. Automatické generování a napojení spotřebitelských modulů zatím hotové nejsou.
 
 ## Umístění
 
 ```text
 DATA_WEB/SDS/
 ├── 2026/
-│   ├── 2026-01.json
+│   ├── 2026-01.json   (zatím chybí zdroj hodinového sdílení)
 │   ├── 2026-02.json
-│   └── ...
+│   ├── ...
+│   └── 2026-12.json
 └── 2027/
-    ├── 2027-01.json
-    └── ...
+    └── 2027-01.json
 ```
 
 Jeden soubor představuje jeden kalendářní měsíc. Roční JSON se nezakládá; roční pohled se skládá z měsíčních souborů.
@@ -28,41 +28,54 @@ SDS není náhradou původních zdrojových dat ani Ekonomika-reportu:
 - Ekonomika-report přebírá energetické hodnoty SDS a doplňuje ceny, částky, marže, akviziční nároky a kumulace;
 - Fakturace a Bilance následně spotřebovávají uložené společné výsledky.
 
-Souhrny podle EAN v tomto schématu vyjadřují energii započtenou do sdílení: `výroba` je součet relací, ve kterých EAN vystupuje jako EANd, a `spotřeba` jako EANo. Nejde o celkovou výrobu nebo celkovou spotřebu z měřidla.
+Souhrny podle EAN vyjadřují energii započtenou do sdílení: `výroba` je součet relací, ve kterých EAN vystupuje jako EANd, a `spotřeba` jako EANo. Nejde o celkovou výrobu nebo celkovou spotřebu z měřidla.
 
 ## Schéma měsíčního JSON – verze 1
 
-Každý soubor obsahuje tyto části:
+Každý soubor obsahuje:
+- `schemaVersion`, `period`, `status` a dostupné úrovně `granularity`;
+- `source`: původní hodinový EDC soubor, počet řádků, velikost, časové pokrytí, počet intervalů a počet relací;
+- `generatedAt`: datum vytvoření výstupu;
+- `coverage`: počet skutečně dostupných dnů, očekávaný počet kalendářních dnů, počet prázdných buněk a příznak úplnosti;
+- `monthly.totalSharedKwh`: celková energie sdílení v měsíci;
+- `monthly.relations`: měsíční součty všech dvojic `eanD` → `eanO`, včetně nulových relací a počtu chybějících intervalů;
+- `monthly.eans`: měsíční součty sdílené energie podle EAN a směru `výroba` / `spotřeba`;
+- `daily`: dostupné dny s denními součty, počty chybějících buněk, relacemi a souhrny podle EAN.
 
-- `schemaVersion`: verze struktury SDS.
-- `period`: kalendářní měsíc ve formátu `YYYY-MM`.
-- `status`: stav období, například `open` nebo `closed`.
-- `granularity`: dostupné úrovně agregace; nyní `day` a `month`.
-- `source`: původní hodinový EDC soubor, počet řádků, velikost, časové pokrytí, počet intervalů a počet relací.
-- `generatedAt`: datum vytvoření výstupu.
-- `coverage`: počet skutečně dostupných dnů, očekávaný počet kalendářních dnů a příznak úplnosti.
-- `monthly.totalSharedKwh`: celková energie sdílení v měsíci.
-- `monthly.relations`: měsíční součty všech dvojic `eanD` → `eanO`; obsahuje i dvojice s nulovým součtem.
-- `monthly.eans`: měsíční součty sdílené energie podle EAN a směru `výroba` / `spotřeba`.
-- `daily`: pole dostupných dnů. Každý den obsahuje datum, nenulové relace a denní součty podle EAN a směru.
+Energetické hodnoty jsou v kWh s přesností nejvýše devíti desetinných míst. Denní relace bez hodnoty a bez chybějících intervalů se neukládají. Prázdná buňka není nula: její počet se zachovává v `missingIntervals` a `missingCells`. Chybějící den se nesmí interpretovat jako den s nulovou spotřebou ani výrobou. `coverage.complete` je pravdivé pouze tehdy, když jsou dostupné všechny kalendářní dny a zdroj neobsahuje prázdné datové buňky.
 
-Energetické hodnoty jsou ukládány v kWh s přesností nejvýše devíti desetinných míst. Denní relace s nulovou hodnotou se neukládají; měsíční seznam relací naopak zachovává všechny dvojice zdrojového CSV. Chybějící den se nesmí interpretovat jako den s nulovou spotřebou ani výrobou.
+`status` popisuje uzavření období, nikoli úplnost souboru. Hodnoty `unknown`, `open` a `closed` se nesmějí zaměňovat.
 
-## První ověřený výstup
+## Vytvořené měsíční soubory
 
-Soubor `2026/2026-12.json` byl vytvořen z dostupného hodinového souboru `DATA_WEB/HOURLY/2026/edc_sdileni_2026-12.csv`.
+| Měsíc | Řádky | Relace | Dny | Chybějící buňky | Sdílení (kWh) | Stav |
+|---|---:|---:|---:|---:|---:|---|
+| 2026-02 | 672 | 25 | 28/28 | 0 | 85,29 | neověřený |
+| 2026-03 | 743 | 36 | 31/31 | 0 | 646,38 | neověřený |
+| 2026-04 | 720 | 60 | 30/30 | 0 | 1 168,19 | neověřený |
+| 2026-05 | 744 | 69 | 31/31 | 0 | 1 316,63 | neověřený |
+| 2026-06 | 720 | 89 | 30/30 | 3 480 | 1 420,43 | neúplné hodnoty |
+| 2026-07 | 744 | 86 | 31/31 | 0 | 1 532,73 | neověřený |
+| 2026-08 | 744 | 105 | 31/31 | 0 | 1 995,61 | neověřený |
+| 2026-09 | 720 | 137 | 30/30 | 0 | 1 624,19 | neověřený |
+| 2026-10 | 745 | 142 | 31/31 | 0 | 960,29 | uzavřený |
+| 2026-11 | 720 | 143 | 30/30 | 0 | 281,59 | uzavřený |
+| 2026-12 | 504 | 143 | 21/31 | 0 | 48,87 | otevřený |
 
-- Zdroj obsahoval 504 hodinových řádků za 1.–21. 12. 2026, tedy 21 z očekávaných 31 dnů.
-- Obsahoval 143 dvojic EANd → EANo a 2 016 dílčích intervalů.
-- SDS vypočítala celkem **48,87 kWh** sdílené energie.
-- Všech 143 měsíčních součtů relací se přesně shodovalo s odpovídajícími hodnotami `kwhExact` v `report-2026-12.json`; nebyl nalezen žádný rozdíl.
-- Prosinec je veden jako otevřený a neúplný (`coverage.complete=false`). Výstup proto není uzavřeným měsíčním výsledkem a musí být přepočítán po dodání dalších dat.
+### Kontrolní výsledky
+
+- Součty za listopad 2026: **281,59 kWh**; všech 111 nenulových relací se shoduje s Ekonomika-reportem. Zbývajících 32 dvojic je v hodinovém CSV nulových a v reportu nejsou uvedeny.
+- Součet za prosinec 2026: **48,87 kWh**; všech 143 dvojic se přesně shoduje s Ekonomika-reportem.
+- Červen 2026 obsahuje 3 480 prázdných buněk; záznamy jsou zachovány jako chybějící hodnoty, nikoli přepsány na nuly. Měsíc proto není označen jako úplný.
+- Prosinec 2026 obsahuje data pouze za 1.–21. 12.; měsíc je otevřený a neúplný.
+- Únor–listopad mají pokrytí všech kalendářních dnů. Březnových 743 a říjnových 745 řádků odpovídá přechodům letního a zimního času.
+- Leden 2026 nemá v repozitáři doložený hodinový soubor sdílení. SDS pro něj nevytváří nulový soubor.
 
 ## Etapy další práce
 
 1. Dohledat a ověřit aktuální produkční proces, který vytváří hodinové EDC soubory; SDS na něj musí navázat, nikoli vytvářet paralelní import.
 2. Doplnit centrální generování denních a měsíčních souborů SDS včetně řízeného přepočtu po nové dávce a historické opravě.
-3. Prověřit dostupnost a úplnost jednotlivých měsíců. Chybějící měsíc (zejména leden 2026, u kterého dosavadní audit nedoložil hodinové sdílení) se nesmí automaticky doplnit nulami.
+3. Prověřit a případně doplnit chybějící zdroj ledna 2026 a vyřešit prázdné buňky června.
 4. Ověřit další měsíční soubory proti hodinovým EDC zdrojům a odpovídajícím Ekonomika-reportům.
 5. Přepojovat moduly postupně, vždy po samostatném ověření shody.
 
@@ -71,7 +84,6 @@ Aktivní měsíc lze průběžně přepočítávat. Oprava staršího měsíce m
 ## Co zatím není hotové
 
 - Automatické generování SDS při importu nebo aktualizaci EDC.
-- Kompletní backfill všech dostupných měsíců.
 - Napojení Ekonomiky, Fakturace, Bilance, Členů a dalších modulů na SDS.
 - Řízená invalidace a přepočet navazujících reportů po změně zdroje.
 
