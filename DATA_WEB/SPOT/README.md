@@ -74,11 +74,11 @@ Prosinec má 30 dnů s daty a jeden kalendářní den bez dat (31. 12. v okamži
 
 ### Ověřené soubory a zdrojové identifikátory
 
-- [SPOT JSON 2026-11](2026-11.json)
-- [SPOT JSON 2026-12](2026-12.json)
-- [Hodinové CSV 2026-11](../../HOURLY/2026/spot_2026-11.csv)
+- [SPOT JSON 2026-11](2026/2026-11.json)
+- [SPOT JSON 2026-12](2026/2026-12.json)
+- [Hodinové CSV 2026-11](../HOURLY/2026/spot_2026-11.csv)
 - [Hodinové CSV 2026-12](../../HOURLY/2026/spot_2026-12.csv)
-- [Původní 15min CSV 2026-11](../../2026/data_spot/spot_2026-11.csv)
+- [Původní 15min CSV 2026-11](../2026/data_spot/spot_2026-11.csv)
 - [Původní 15min CSV 2026-12](../../2026/data_spot/spot_2026-12.csv)
 
 Ověřené JSONy mají `generatedAt` 2026-12-30T22:19:40.272Z (listopad) a 2026-12-30T22:19:51.335Z (prosinec). Pole `source.sha` odpovídají aktuálním původním 15min CSV. Obě hodinová CSV mají 720 datových řádků a obě původní CSV 2 880 datových řádků.
