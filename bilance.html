@@ -54,7 +54,13 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .expense-table th:first-child,.expense-table td:first-child{width:34%}
 .summary-foot{margin:10px 0 0;font-size:14px;color:#64748b;line-height:1.55}
 .enerkom-chart-header{margin-bottom:8px;flex:0 0 auto}
-.enerkom-chart-title{margin:0;font:700 17px Arial,sans-serif;color:#345a37;line-height:normal}
+.enerkom-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex-wrap:nowrap}
+.enerkom-chart-title{margin:0;font:700 17px Arial,sans-serif;color:#345a37;line-height:normal;white-space:nowrap;min-width:0}
+.enerkom-rotation-controls{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.enerkom-rotation-toggle{display:grid;place-items:center;width:27px;height:27px;padding:3px;border:1px solid #d5e2d5;border-radius:5px;background:#fff;color:#9aa3a0;cursor:pointer}
+.enerkom-rotation-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.enerkom-rotation-toggle.is-active{color:#31834a;border-color:#a9cbb0;background:#f0f7f1}
+.enerkom-rotation-toggle:focus-visible{outline:2px solid #2673a8;outline-offset:2px}
 .enerkom-chart-subtitle{display:none}
 .enerkom-chart-svg-wrap{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .enerkom-chart-svg{width:100%;height:100%;max-width:none;max-height:100%;overflow:visible;object-fit:contain}
@@ -132,7 +138,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </section>
 </section>
 </main>
-<script src="GPT-data/enerkom-graf.js?v=7"></script>
+<script src="GPT-data/enerkom-graf.js?v=8"></script>
 <script>
 (function(){
 "use strict";
@@ -297,7 +303,8 @@ function renderPie(total,period,loaded){
   watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",
   labelDetailsInline:false,
   rotation:-62,
-  autoRotate:true,
+  rotationControls:true,
+  rotationMode:"auto",
   outerRadius:202,
   innerRadius:110,
   items:values,
