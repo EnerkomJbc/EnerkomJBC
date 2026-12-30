@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "service": "ENERKOM SPOT archiv",
+  "period": "2026-01",
+  "timezone": "Europe/Prague",
+  "unit": "CZK/kWh",
+  "generatedAt": "2026-12-30T21:52:53.223Z",
+  "method": "Aritmetický průměr platných čtvrthodinových cen po deduplikaci podle absolutního časového okamžiku.",
+  "source": {
+    "provider": "Spotovky.cz",
+    "resolution": "PT15M",
+    "file": "DATA_WEB/2026/data_spot/spot_2026-01.csv",
+    "sha": "921ac7176d91c83499c1feac74753af1cc2621c6"
+  },
+  "coverage": {
+    "daysInMonth": 31,
+    "daysWithData": 31,
+    "daysMissing": 0,
+    "incompleteDays": 0,
+    "intervals": 2976,
+    "duplicateIntervals": 0,
+    "firstDate": "2026-01-01",
+    "lastDate": "2026-01-31"
+  },
+  "daily": [
+    {
+      "date": "2026-01-01",
+      "average": 2.140104167,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-02",
+      "average": 2.48,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-03",
+      "average": 2.228958333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-04",
+      "average": 2.29625,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-05",
+      "average": 3.335729167,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-06",
+      "average": 3.098958333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-07",
+      "average": 3.1990625,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-08",
+      "average": 4.0378125,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-09",
+      "average": 2.832083333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-10",
+      "average": 2.764375,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-11",
+      "average": 2.3875,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-12",
+      "average": 4.0871875,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-13",
+      "average": 4.341875,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-14",
+      "average": 3.190208333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-15",
+      "average": 3.383020833,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-16",
+      "average": 3.54125,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-17",
+      "average": 2.800208333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-18",
+      "average": 2.671875,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-19",
+      "average": 3.35625,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-20",
+      "average": 3.687916667,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-21",
+      "average": 3.362604167,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-22",
+      "average": 3.378958333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-23",
+      "average": 3.536770833,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-24",
+      "average": 2.917395833,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-25",
+      "average": 2.802395833,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-26",
+      "average": 3.7459375,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-27",
+      "average": 3.985,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-28",
+      "average": 3.739375,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-29",
+      "average": 3.405416667,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-30",
+      "average": 3.060833333,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    },
+    {
+      "date": "2026-01-31",
+      "average": 2.758229167,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    }
+  ],
+  "monthly": {
+    "average": 3.179146505,
+    "intervals": 2976
+  }
+}
