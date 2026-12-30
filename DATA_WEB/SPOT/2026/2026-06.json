@@ -4,7 +4,7 @@
   "period": "2026-06",
   "timezone": "Europe/Prague",
   "unit": "CZK/kWh",
-  "generatedAt": "2026-12-30T21:52:53.268Z",
+  "generatedAt": "2026-12-30T21:54:24.349Z",
   "method": "Aritmetický průměr platných čtvrthodinových cen po deduplikaci podle absolutního časového okamžiku.",
   "source": {
     "provider": "Spotovky.cz",
