@@ -61,8 +61,8 @@
 
     const cx = 450;
     const cy = 265;
-    const outerR = 176;
-    const innerR = 96;
+    const outerR = Number(config.outerRadius) > 0 ? Number(config.outerRadius) : 176;
+    const innerR = Number(config.innerRadius) > 0 ? Number(config.innerRadius) : 96;
     const gapDeg = 1.6;
 
     let currentAngle = 0;
