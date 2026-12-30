@@ -65,9 +65,11 @@
     const innerR = Number(config.innerRadius) > 0 ? Number(config.innerRadius) : 96;
     const gapDeg = 1.6;
 
-    let currentAngle = 0;
+    const rotation = Number.isFinite(Number(config.rotation)) ? Number(config.rotation) : 0;
+    let currentAngle = rotation;
     let slicesMarkup = "";
     let labelsMarkup = "";
+    const labelLayouts = [];
 
     enriched.forEach((item, index) => {
       const sweep = totalAmount > 0 ? (item.amount / totalAmount) * 360 : 0;
@@ -87,15 +89,37 @@
         </g>
       `;
 
-      // Ukazatel a popisek vně prstence
-      const pEdge = polarToCartesian(cx, cy, outerR + 6, midAngle);
-      const isRight = midAngle >= 0 && midAngle < 180;
+      const normalizedAngle = ((midAngle % 360) + 360) % 360;
+      const isRight = normalizedAngle < 180;
+      labelLayouts.push({
+        item,
+        pEdge: polarToCartesian(cx, cy, outerR + 6, midAngle),
+        isRight,
+        desiredY: polarToCartesian(cx, cy, outerR + 6, midAngle).y + (polarToCartesian(cx, cy, outerR + 6, midAngle).y < cy ? -24 : 24)
+      });
+    });
+
+    // Popisky na každé straně se řadí s pevným odstupem, aby se jejich řádky nepřekrývaly.
+    for (const side of [true, false]) {
+      const sideLabels = labelLayouts.filter(label => label.isRight === side).sort((a, b) => a.desiredY - b.desiredY);
+      const minLabelY = 105;
+      const maxLabelY = 430;
+      const minLabelGap = 82;
+      sideLabels.forEach((label, index) => {
+        label.labelY = Math.max(minLabelY, Math.min(maxLabelY, label.desiredY));
+        if (index > 0) label.labelY = Math.max(label.labelY, sideLabels[index - 1].labelY + minLabelGap);
+      });
+      if (sideLabels.length && sideLabels[sideLabels.length - 1].labelY > maxLabelY) {
+        const shiftUp = sideLabels[sideLabels.length - 1].labelY - maxLabelY;
+        sideLabels.forEach(label => label.labelY -= shiftUp);
+      }
+    }
+
+    labelLayouts.forEach(({item, pEdge, isRight, labelY}) => {
       const elbowX = isRight ? cx + outerR + 34 : cx - outerR - 34;
-      const elbowY = pEdge.y < cy ? Math.max(105, pEdge.y - 24) : Math.min(435, pEdge.y + 24);
       const dotX = isRight ? elbowX + 26 : elbowX - 26;
       const textX = isRight ? dotX + 16 : dotX - 16;
       const anchor = isRight ? "start" : "end";
-
       const line1 = item.name;
       const line2 = labelDetailsInline
         ? `${formatCzechNumber(item.percent, 1)} % · ${formatCzechNumber(item.amount, 2)} ${currency}`
@@ -104,10 +128,10 @@
 
       labelsMarkup += `
         <g class="enerkom-label-group">
-          <polyline points="${pEdge.x.toFixed(1)},${pEdge.y.toFixed(1)} ${elbowX.toFixed(1)},${elbowY.toFixed(1)} ${dotX.toFixed(1)},${elbowY.toFixed(1)}"
+          <polyline points="${pEdge.x.toFixed(1)},${pEdge.y.toFixed(1)} ${elbowX.toFixed(1)},${labelY.toFixed(1)} ${dotX.toFixed(1)},${labelY.toFixed(1)}"
                     fill="none" stroke="${item.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${dotX.toFixed(1)}" cy="${elbowY.toFixed(1)}" r="5.5" fill="${item.color}" />
-          <text x="${textX.toFixed(1)}" y="${(elbowY + 6).toFixed(1)}" text-anchor="${anchor}" class="enerkom-label-line">
+          <circle cx="${dotX.toFixed(1)}" cy="${labelY.toFixed(1)}" r="5.5" fill="${item.color}" />
+          <text x="${textX.toFixed(1)}" y="${(labelY + 6).toFixed(1)}" text-anchor="${anchor}" class="enerkom-label-line">
             <tspan x="${textX.toFixed(1)}" dy="0">${line1}</tspan>
             <tspan x="${textX.toFixed(1)}" dy="26">${line2}</tspan>
             ${labelDetailsInline ? "" : `<tspan x="${textX.toFixed(1)}" dy="26">${line3}</tspan>`}
