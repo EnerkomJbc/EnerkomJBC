@@ -42,6 +42,7 @@
     const subtitle = config.subtitle || "Sdílení energie v komunitě";
     const currency = config.currency || "Kč";
     const watermark = config.watermark || "";
+    const labelDetailsInline = config.labelDetailsInline === true;
     const items = Array.isArray(config.items) ? config.items : [];
 
     const totalAmount = items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
@@ -92,7 +93,9 @@
       const anchor = isRight ? "start" : "end";
 
       const line1 = item.name;
-      const line2 = `${formatCzechNumber(item.percent, 1)} %`;
+      const line2 = labelDetailsInline
+        ? `${formatCzechNumber(item.percent, 1)} % · ${formatCzechNumber(item.amount, 2)} ${currency}`
+        : `${formatCzechNumber(item.percent, 1)} %`;
       const line3 = `${formatCzechNumber(item.amount, 2)} ${currency}`;
 
       labelsMarkup += `
@@ -103,7 +106,7 @@
           <text x="${textX.toFixed(1)}" y="${(elbowY + 6).toFixed(1)}" text-anchor="${anchor}" class="enerkom-label-line">
             <tspan x="${textX.toFixed(1)}" dy="0">${line1}</tspan>
             <tspan x="${textX.toFixed(1)}" dy="26">${line2}</tspan>
-            <tspan x="${textX.toFixed(1)}" dy="26">${line3}</tspan>
+            ${labelDetailsInline ? "" : `<tspan x="${textX.toFixed(1)}" dy="26">${line3}</tspan>`}
           </text>
         </g>
       `;
