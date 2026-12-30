@@ -1,6 +1,10 @@
 # SDS – měsíční datový sklad
 
-**Stav ve V93:** schéma SDS v1 je zavedeno. Pro všechny dostupné hodinové soubory sdílení za únor–prosinec 2026 byly vytvořeny měsíční výstupy a ověřeny jejich energetické součty. Automatické generování a napojení spotřebitelských modulů zatím hotové nejsou.
+**Stav ve V93:** schéma SDS v1 je zavedeno. SDS je samostatná služba a není propojena se službou SPOT. Pro všechny dostupné hodinové soubory sdílení za únor–prosinec 2026 byly vytvořeny měsíční výstupy a ověřeny jejich energetické součty. Automatické generování a napojení spotřebitelských modulů zatím hotové nejsou.
+
+## Nezávislost na SPOT
+
+SDS obsahuje fyzická energetická data v kWh. SPOT obsahuje pouze cenová data. Nemají společný import, datové vstupy, výpočty ani vzájemné závislosti. Spotřebitelský modul může obě služby načíst odděleně podle své potřeby; tím se z nich nestává jedna služba.
 
 ## Umístění
 
