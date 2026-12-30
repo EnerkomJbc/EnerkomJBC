@@ -83,11 +83,11 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </section>
 <section class="card pie-card">
 <div id="balanceDonutWidget" aria-live="polite">Načítám rozdělení tržeb…</div>
-<p class="pie-period" id="piePeriodNote">Načítám rozdělení…</p>
+
 </section>
 </div>
 <section class="card expenses-card">
-<h2>Výdaje a zůstatek</h2>
+<h2>Výdaje a zůstatek pro ENERKOM</h2>
 <div class="tablewrap"><table class="balance-table expense-table">
 <thead><tr><th>Položka</th><th class="period-prev">Předchozí</th><th class="period-current">Aktuální</th><th class="period-total">Celkem</th><th class="period-total">Podíl</th></tr></thead>
 <tbody>
@@ -99,9 +99,14 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </tbody>
 <tfoot><tr><td>Rozděleno celkem</td><td class="period-prev" id="expensesPreviousTotal">— Kč</td><td class="period-current" id="expensesCurrentTotal">— Kč</td><td class="period-total" id="expensesGrandTotal">— Kč</td><td class="period-total">100 %</td></tr></tfoot>
 </table></div>
-<div class="balance-metrics">
-<div>Sdíleno s nenulovou marží (pro práci): <strong><span id="eligiblePrevious">—</span></strong> · <strong><span id="eligibleCurrent">—</span></strong> · <strong><span id="eligibleTotal">—</span></strong></div>
-<div>Celkem sdíleno (pro MARFY): <strong><span id="sharedPrevious">—</span></strong> · <strong><span id="sharedCurrent">—</span></strong> · <strong><span id="sharedTotal">—</span></strong></div>
+<div class="tablewrap">
+<table class="balance-table shared-table">
+<thead><tr><th>Objem sdílení</th><th class="period-prev" id="sharedPreviousLabel">Předchozí</th><th class="period-current" id="sharedCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead>
+<tbody>
+<tr><td>S nenulovou marží (pro práci)</td><td class="period-prev" id="eligiblePrevious">— kWh</td><td class="period-current" id="eligibleCurrent">— kWh</td><td class="period-total" id="eligibleTotal">— kWh</td></tr>
+<tr><td>Celkem sdíleno (pro MARFY)</td><td class="period-prev" id="sharedPrevious">— kWh</td><td class="period-current" id="sharedCurrent">— kWh</td><td class="period-total" id="sharedTotal">— kWh</td></tr>
+</tbody>
+</table>
 </div>
 <p class="formula-note">Výpočet: tržby jsou částky odběrné strany z měsíčních Ekonomika-reportů; zdroje vycházejí z částek pro výrobní stranu používaných ve Fakturaci; akvizice se přebírá z měsíčních nároků Akvizice. Práce se počítá jako 0,25 Kč za sdílenou kWh s kladnou marží. MARFY dostává 0,20 Kč za každou sdílenou kWh. Zbytek po odečtení těchto položek zůstává ENERKOMu.</p>
 </section>
@@ -256,12 +261,14 @@ function renderStats(previous,current,total,previousPeriod,period,loaded,missing
  $("expensesGrandTotal").textContent=money(total.sources+total.acquisition+total.work+total.marfy+total.enerkom)+" Kč";
  const distributionTotal=total.sources+total.acquisition+total.work+total.marfy+total.enerkom;
  for(const key of ["sources","acquisition","work","marfy","enerkom"]){const share=distributionTotal!==0?total[key]/distributionTotal*100:0;$(key+"Share").textContent=share.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";}
- $("eligiblePrevious").textContent=energy(previous.eligibleKwh)+" kWh ("+monthLabel(previousPeriod)+")";
- $("eligibleCurrent").textContent=energy(current.eligibleKwh)+" kWh ("+monthLabel(period)+")";
- $("eligibleTotal").textContent=energy(total.eligibleKwh)+" kWh (celkem)";
- $("sharedPrevious").textContent=energy(previous.sharedKwh)+" kWh ("+monthLabel(previousPeriod)+")";
- $("sharedCurrent").textContent=energy(current.sharedKwh)+" kWh ("+monthLabel(period)+")";
- $("sharedTotal").textContent=energy(total.sharedKwh)+" kWh (celkem)";
+ $("eligiblePrevious").textContent=energy(previous.eligibleKwh)+" kWh";
+ $("eligibleCurrent").textContent=energy(current.eligibleKwh)+" kWh";
+ $("eligibleTotal").textContent=energy(total.eligibleKwh)+" kWh";
+ $("sharedPrevious").textContent=energy(previous.sharedKwh)+" kWh";
+ $("sharedCurrent").textContent=energy(current.sharedKwh)+" kWh";
+ $("sharedTotal").textContent=energy(total.sharedKwh)+" kWh";
+ $("sharedPreviousLabel").textContent=monthLabel(previousPeriod);
+ $("sharedCurrentLabel").textContent=monthLabel(period);
  const rangeEnd=monthLabel(period);
  $("summaryStatus").textContent="Podklady: "+loaded+" měsíční Ekonomika-reporty · období od 1.11.2026 do "+rangeEnd+(missing.length?" · chybí: "+missing.map(monthLabel).join(", "):"")+". Částky jsou počítány z uložených měsíčních relací; kWh pro práci odpovídají ukazateli „Sdíleno s nenulovou marží“ v Akvizici.";
 }
@@ -278,7 +285,8 @@ function renderPie(total,period,loaded){
  if(!window.EnerkomDonutChart||typeof window.EnerkomDonutChart.render!=="function")throw new Error("Knihovna grafu EnerkomDonutChart se nenačetla.");
  const first=START_PERIOD;
  window.EnerkomDonutChart.render("#balanceDonutWidget",{
-  title:"Rozdělení tržeb · "+monthLabel(first)+" až "+monthLabel(period),
+  titleLead:"Rozdělení tržeb",
+  titleSuffix:" · "+monthLabel(first)+" až "+monthLabel(period)+" · "+loaded+" reporty · Celkem "+money(sum)+" Kč",
   subtitle:"",
   currency:"Kč",
   watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",
@@ -290,8 +298,7 @@ function renderPie(total,period,loaded){
    if(kind&&state)renderDetail(kind,state.details,state.totals);
   }
  });
- $("piePeriodNote").textContent="Součet kladných položek "+money(sum)+" Kč · "+loaded+" měsíčních reportů · od 1.11.2026 do "+monthLabel(period);
- if(total.enerkom<0)$("piePeriodNote").textContent+=" · Náklady převyšují tržby o "+money(-total.enerkom)+" Kč.";
+
 }
 async function load(){
  const period=currentPeriod(),previousPeriod=shiftMonth(period,-1);
@@ -323,7 +330,6 @@ async function load(){
  }catch(error){
   $("summaryStatus").className="summary-foot status error";
   $("summaryStatus").textContent="Bilanci se nepodařilo sestavit: "+String(error.message||error);
-  $("piePeriodNote").textContent="Rozdělení tržeb není dostupné.";
   $("balanceDonutWidget").textContent="Graf nelze načíst: "+String(error.message||error);
  }
 }
