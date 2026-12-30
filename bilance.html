@@ -91,14 +91,14 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <section class="card expenses-card"><h2>Výdaje a zůstatek pro ENERKOM</h2><div class="tablewrap"><table class="balance-table expense-table"><thead><tr><th>Položka</th><th class="period-total">Do 31.10.2026</th><th class="period-total">Podíl</th></tr></thead><tbody>
 <tr data-settled-detail="sources" tabindex="0" role="button"><td>Zdroje – přijaté faktury</td><td class="period-total">8 740,32 Kč</td><td class="period-total">46,79 %</td></tr>
 <tr data-settled-detail="acquisition" tabindex="0" role="button"><td>Akvizice</td><td class="period-total">2 097,20 Kč</td><td class="period-total">11,23 %</td></tr>
-<tr data-settled-detail="work" tabindex="0" role="button"><td>Práce</td><td class="period-total">2 621,50 Kč</td><td class="period-total">14,04 %</td></tr>
+<tr data-settled-detail="work" tabindex="0" role="button"><td>Back-office</td><td class="period-total">2 621,50 Kč</td><td class="period-total">14,04 %</td></tr>
 <tr data-settled-detail="marfy" tabindex="0" role="button"><td>MARFY · 0,20 Kč/kWh</td><td class="period-total">2 397,44 Kč</td><td class="period-total">12,84 %</td></tr>
 <tr><td>Zůstává ENERKOMu</td><td class="period-total">2 821,72 Kč</td><td class="period-total">15,11 %</td></tr>
 </tbody><tfoot><tr><td>Rozděleno celkem</td><td class="period-total">18 678,18 Kč</td><td class="period-total">100 %</td></tr></tfoot></table></div></section>
 <section class="card shared-card"><h2>Objem a typ sdílení v kWh</h2><div class="tablewrap"><table class="balance-table shared-table"><thead><tr><th>Objem sdílení</th><th class="period-total">Do 31.10.2026</th></tr></thead><tbody><tr><td>Celkem sdíleno (pro MARFY)</td><td class="period-total">11 987,21 kWh</td></tr></tbody></table></div><p class="summary-foot">Podklad MARFY: za období do 31.10.2026 je nasdíleno 11 987,21 kWh.</p></section>
-<p class="formula-note">Historické období je uzavřené a zobrazené z pevně zadaných podkladů Fakturace. MARFY je vypočteno sazbou 0,20 Kč za nasdílenou kWh. Částky se již nepřepočítávají z měsíčních reportů.</p>
+<p class="formula-note">Historické období je uzavřené a zobrazené z pevně zadaných podkladů Fakturace. MARFY je vypočteno sazbou 0,20 Kč za nasdílenou kWh. Částky se již nepřepočítávají z měsíčních reportů. Back-office zastřešuje činnosti Evidence · ECM MARFY · Fakturace · Alokace · WEB.</p>
 </div></section>
-<section class="detail-card" id="settledDetailPanel" aria-live="polite"><h2 id="settledDetailTitle">Vydané faktury</h2><nav class="detail-tabs" aria-label="Historické vypořádání"><button class="detail-tab" type="button" data-settled-tab="issued" aria-selected="true">Faktury vydané (33)</button><button class="detail-tab" type="button" data-settled-tab="received" aria-selected="false">Faktury přijaté (10)</button><button class="detail-tab" type="button" data-settled-tab="acquisition" aria-selected="false">Akvizice</button><button class="detail-tab" type="button" data-settled-tab="work" aria-selected="false">Práce</button><button class="detail-tab" type="button" data-settled-tab="marfy" aria-selected="false">MARFY</button></nav><p class="detail-caption" id="settledDetailCaption">Soupis vydaných faktur do 31.10.2026.</p><div class="detail-body" id="settledDetailBody"><div class="detail-empty">Načítám…</div></div></section>
+<section class="detail-card" id="settledDetailPanel" aria-live="polite"><h2 id="settledDetailTitle">Vydané faktury</h2><nav class="detail-tabs" aria-label="Historické vypořádání"><button class="detail-tab" type="button" data-settled-tab="issued" aria-selected="true">Faktury vydané (33)</button><button class="detail-tab" type="button" data-settled-tab="received" aria-selected="false">Faktury přijaté (10)</button><button class="detail-tab" type="button" data-settled-tab="acquisition" aria-selected="false">Akvizice</button><button class="detail-tab" type="button" data-settled-tab="work" aria-selected="false">Back-office</button><button class="detail-tab" type="button" data-settled-tab="marfy" aria-selected="false">MARFY</button></nav><p class="detail-caption" id="settledDetailCaption">Soupis vydaných faktur do 31.10.2026.</p><div class="detail-body" id="settledDetailBody"><div class="detail-empty">Načítám…</div></div></section>
 </section>
 
 <section class="main-panel active" id="unsettledPanel">
@@ -121,7 +121,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <tbody>
 <tr data-detail-select="sources" tabindex="0" role="button" aria-label="Zobrazit detail zdrojů"><td>Zdroje – dle Fakturace</td><td class="period-prev" id="sourcesPrevious">— Kč</td><td class="period-current" id="sourcesCurrent">— Kč</td><td class="period-total" id="sourcesTotal">— Kč</td><td class="period-total" id="sourcesShare">— %</td></tr>
 <tr data-detail-select="acquisition" tabindex="0" role="button" aria-label="Zobrazit detail akvizice"><td>Akvizice · 2× 0,12 Kč/kWh</td><td class="period-prev" id="acquisitionPrevious">— Kč</td><td class="period-current" id="acquisitionCurrent">— Kč</td><td class="period-total" id="acquisitionTotal">— Kč</td><td class="period-total" id="acquisitionShare">— %</td></tr>
-<tr data-detail-select="work" tabindex="0" role="button" aria-label="Zobrazit detail práce"><td>Práce · 0,25 Kč/kWh</td><td class="period-prev" id="workPrevious">— Kč</td><td class="period-current" id="workCurrent">— Kč</td><td class="period-total" id="workTotal">— Kč</td><td class="period-total" id="workShare">— %</td></tr>
+<tr data-detail-select="work" tabindex="0" role="button" aria-label="Zobrazit detail Back-office"><td>Back-office · 0,25 Kč/kWh</td><td class="period-prev" id="workPrevious">— Kč</td><td class="period-current" id="workCurrent">— Kč</td><td class="period-total" id="workTotal">— Kč</td><td class="period-total" id="workShare">— %</td></tr>
 <tr data-detail-select="marfy" tabindex="0" role="button" aria-label="Zobrazit detail MARFY"><td>MARFY · 0,20 Kč/kWh</td><td class="period-prev" id="marfyPrevious">— Kč</td><td class="period-current" id="marfyCurrent">— Kč</td><td class="period-total" id="marfyTotal">— Kč</td><td class="period-total" id="marfyShare">— %</td></tr>
 <tr data-detail-select="enerkom" tabindex="0" role="button" aria-label="Zobrazit detail ENERKOMu"><td>Zůstává ENERKOMu</td><td class="period-prev" id="enerkomPrevious">— Kč</td><td class="period-current" id="enerkomCurrent">— Kč</td><td class="period-total" id="enerkomTotal">— Kč</td><td class="period-total" id="enerkomShare">— %</td></tr>
 </tbody>
@@ -140,7 +140,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </table>
 </div>
 </section>
-<p class="formula-note">Výpočet: tržby jsou částky odběrné strany z měsíčních Ekonomika-reportů; zdroje vycházejí z částek pro výrobní stranu používaných ve Fakturaci; akvizice se přebírá z měsíčních nároků Akvizice. Práce se počítá jako 0,25 Kč za sdílenou kWh s kladnou marží. MARFY dostává 0,20 Kč za každou sdílenou kWh. Zbytek po odečtení těchto položek zůstává ENERKOMu.</p>
+<p class="formula-note">Výpočet: tržby jsou částky odběrné strany z měsíčních Ekonomika-reportů; zdroje vycházejí z částek pro výrobní stranu používaných ve Fakturaci; akvizice se přebírá z měsíčních nároků Akvizice. Back-office se počítá jako 0,25 Kč za sdílenou kWh s kladnou marží. MARFY dostává 0,20 Kč za každou sdílenou kWh. Back-office zastřešuje činnosti Evidence · ECM MARFY · Fakturace · Alokace · WEB. Zbytek po odečtení těchto položek zůstává ENERKOMu.</p>
 </div>
 </section>
 <p class="summary-foot" id="summaryStatus">Načítám měsíční Ekonomika-reporty…</p>
@@ -150,7 +150,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <button class="detail-tab" type="button" data-detail-tab="sources" aria-selected="true">Zdroje</button>
 <button class="detail-tab" type="button" data-detail-tab="consumers" aria-selected="false">Odběratelé</button>
 <button class="detail-tab" type="button" data-detail-tab="acquisition" aria-selected="false">Akvizice</button>
-<button class="detail-tab" type="button" data-detail-tab="work" aria-selected="false">Práce</button>
+<button class="detail-tab" type="button" data-detail-tab="work" aria-selected="false">Back-office</button>
 <button class="detail-tab" type="button" data-detail-tab="marfy" aria-selected="false">MARFY</button>
 <button class="detail-tab" type="button" data-detail-tab="enerkom" aria-selected="false">ENERKOM</button>
 </nav>
@@ -240,7 +240,7 @@ function collectDetails(report,details,memberMap,eanMap,siteMap){
 function appendDetailTable(headers,rows,totalAmount,kind){
  const body=$("detailBody");body.replaceChildren();
  if(kind==="enerkom"){
-  const p=document.createElement("p");p.className="detail-empty";p.textContent="Zůstatek ENERKOMu je vypočten jako rozdíl mezi celkovými tržbami a součtem zdrojů, akvizice, práce a MARFY. Není samostatně rozdělován mezi jednotlivé relace.";body.append(p);return;
+  const p=document.createElement("p");p.className="detail-empty";p.textContent="Zůstatek ENERKOMu je vypočten jako rozdíl mezi celkovými tržbami a součtem zdrojů, akvizice, Back-office a MARFY. Není samostatně rozdělován mezi jednotlivé relace.";body.append(p);return;
  }
  if(!rows.length){const p=document.createElement("p");p.className="detail-empty";p.textContent="V této položce nejsou za sledované období žádné částky.";body.append(p);return}
  const table=document.createElement("table");table.className="detail-table";
@@ -260,7 +260,7 @@ function appendDetailTable(headers,rows,totalAmount,kind){
  tfoot.append(fr);table.append(tfoot);body.append(table);
 }
 function renderDetail(kind,details,totals){
- const titles={sources:"Výrobní zdroje",consumers:"Odběrná místa",acquisition:"Akviziční odměny",work:"Práce · sdílení s kladnou marží",marfy:"MARFY · veškeré sdílení",enerkom:"Zůstatek ENERKOMu"};
+ const titles={sources:"Výrobní zdroje",consumers:"Odběrná místa",acquisition:"Akviziční odměny",work:"Back-office · sdílení s kladnou marží",marfy:"MARFY · veškeré sdílení",enerkom:"Zůstatek ENERKOMu"};
  const captions={sources:"Celkový soupis výrobních zdrojů. Procento vyjadřuje podíl zdroje na součtu všech tržeb výrobní strany.",consumers:"Celkový soupis odběrných míst. Procento vyjadřuje podíl odběru na součtu všech tržeb odběrné strany.",acquisition:"Přímé a nepřímé nároky podle uložených měsíčních Ekonomika-reportů; každá výrobní i odběrná strana je vedena samostatně.",work:"Pouze relace s kladnou marží. Částka odpovídá 0,25 Kč za každou sdílenou kWh na těchto relacích.",marfy:"Všechny relace se sdílenou energií. Částka odpovídá 0,20 Kč za každou sdílenou kWh.",enerkom:"Zůstatek je rozdíl po odečtení všech ostatních položek od celkových tržeb."};
  $("detailTitle").textContent=titles[kind]||"Detail";
  document.querySelectorAll("[data-detail-tab]").forEach(tab=>tab.setAttribute("aria-selected",tab.getAttribute("data-detail-tab")===kind?"true":"false"));
@@ -308,21 +308,21 @@ function renderSettledPie(){
  const values=[
   {name:"Zdroje",amount:8740.32,color:"#4f8a57"},
   {name:"Akvizice",amount:2097.2,color:"#2673a8"},
-  {name:"Práce",amount:2621.5,color:"#e58b2a"},
+  {name:"Back-office",amount:2621.5,color:"#e58b2a"},
   {name:"MARFY",amount:2397.44,color:"#9270aa"},
   {name:"ENERKOM",amount:2821.72,color:"#7a817d"}
  ];
  if(!window.EnerkomDonutChart||typeof window.EnerkomDonutChart.render!=="function")throw new Error("Knihovna grafu EnerkomDonutChart se nenačetla.");
- window.EnerkomDonutChart.render("#settledDonutWidget",{titleLead:"Rozdělení tržeb",titleSuffix:" · vypořádáno do 31.10.2026 · Celkem 18 678,18 Kč",subtitle:"",currency:"Kč",watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",labelDetailsInline:false,rotation:-62,rotationControls:true,rotationMode:"auto",outerRadius:250,innerRadius:125,items:values,onItemClick:item=>{const kinds={Zdroje:"received",Akvizice:"acquisition",Práce:"work",MARFY:"marfy",ENERKOM:"enerkom"};renderSettledDetail(kinds[item.name]||"issued");}});
+ window.EnerkomDonutChart.render("#settledDonutWidget",{titleLead:"Rozdělení tržeb",titleSuffix:" · vypořádáno do 31.10.2026 · Celkem 18 678,18 Kč",subtitle:"",currency:"Kč",watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",labelDetailsInline:false,rotation:-62,rotationControls:true,rotationMode:"auto",outerRadius:250,innerRadius:125,items:values,onItemClick:item=>{const kinds={Zdroje:"received",Akvizice:"acquisition",Back-office:"work",MARFY:"marfy",ENERKOM:"enerkom"};renderSettledDetail(kinds[item.name]||"issued");}});
 }
 function renderSettledDetail(kind){
  const data={
   issued:{title:"Vydané faktury",caption:"Vydané faktury podle pevně zadaného soupisu Fakturace do 31.10.2026.",headers:["Číslo faktury","Odběratel","Částka","Datum"],rows:[["O-260003","Petr Vojtěch",8.46],["O-260004","Karin Dotisková",1001.59],["O-260005","František Přichystal",273.14],["O-260006","Petr Vojtěch",131.47],["O-260007","DaFiNa",126.04],["O-260008","Petr Smrček",251.57],["O-260009","Karel Kominík",2745.23],["O-260010","Tomáš Wierczek",311.61],["O-260011","Ludmila Provazníková",72.29],["O-260012","Jaroslav Gřešula",132.06],["O-260013","Veronika Schierova",252.19],["O-260014","GREKO-ELEKTRO s.r.o.",2485.87],["O-260015","Jan Hojda",1805.93],["O-260016","Jan Bejdák",67.72],["O-260017","Markéta Lachmanová",1292.9],["O-260018","Markéta Lachmanová",2304.91],["O-260019","Jiří Jelínek",24.32],["O-260020","Stanislav Vaistauer",631.42],["O-260021","Jiří Jelínek",315.04],["O-260022","Stanislav Vaistauer",1052.86],["O-260023","Filip Provazník 2025",19.9],["O-260024","Jan Jelínek",586.25],["O-260025","Jan Hanzl",677.54],["O-260026","Jitka Brodská",122.92],["O-260027","Tomáš Hofman",419.82],["O-260028","SteelForm Technology s.r.o.",344.11],["O-260029","Radim Musil",10.75],["O-260030","Martin Kvapil",338.65],["O-260031","Zdeněk Mulač",297.19],["O-260032","Ivana Černá",560.48],["O-260033","Jiří Fiala",10.67],["O-260034","Jan Bejdák",3.28,"30.9.2026"],["O-260035","Jan Bejdák",0]].map(x=>[x[0],x[1],x[2],x[3]||"31.10.2026"])},
   received:{title:"Přijaté faktury",caption:"Přijaté faktury podle pevně zadaného soupisu Fakturace do 31.10.2026.",headers:["Číslo faktury","Dodavatel","Částka","Období"],rows:[["202600001","Petr Vojtěch",753.56],["202600001","DaFiNa Janov",79.98],["202600001","Filip Provazník 2025",2110.36],["202600001","Pavel Gřešula",1297.47],["202600001","Jan Bejdák",407.52],["202600002","Jan Bejdák",2413.97],["202600001","Jiří Jelínek",844.51],["202600001","Radim Musil",81.62],["202600001","SteelForm Technology s.r.o.",449.59],["202600001","Jitka Brodská",301.74]].map(x=>[x[0],x[1],x[2],"31.10.2026"])},
   acquisition:{title:"Akvizice",caption:"Souhrnný podklad převzatý z historického vypořádání. Členové a jednotlivé akviziční vazby nejsou v říjnovém Ekonomika-reportu k dispozici.",headers:["Položka","Podklad","Částka"],rows:[["Akviziční odměny","Souhrn do 31.10.2026",2097.2]]},
-  work:{title:"Práce",caption:"Souhrnný podklad převzatý z historického vypořádání. Rozpad práce po jednotlivých relacích není v uzavřeném říjnovém reportu k dispozici.",headers:["Položka","Podklad","Částka"],rows:[["Práce","Souhrn do 31.10.2026",2621.5]]},
+  work:{title:"Back-office",caption:"Souhrnný podklad převzatý z historického vypořádání. Rozpad Back-office po jednotlivých relacích není v uzavřeném říjnovém reportu k dispozici.",headers:["Položka","Podklad","Částka"],rows:[["Back-office","Souhrn do 31.10.2026",2621.5]]},
   marfy:{title:"MARFY",caption:"MARFY: 11 987,21 kWh nasdílené energie × 0,20 Kč/kWh. Výpočet podle pevně zadaného objemu za období do 31.10.2026.",headers:["Položka","Objem","Sazba","Částka"],rows:[["Nasdílená energie",11987.21,"0,20 Kč/kWh",2397.44]]},
-  enerkom:{title:"Zůstatek ENERKOMu",caption:"Rozdíl tržeb po odečtení zdrojů, akvizice, práce a MARFY.",headers:["Položka","Částka"],rows:[["Zůstatek ENERKOMu",2821.72]]}
+  enerkom:{title:"Zůstatek ENERKOMu",caption:"Rozdíl tržeb po odečtení zdrojů, akvizice, Back-office a MARFY.",headers:["Položka","Částka"],rows:[["Zůstatek ENERKOMu",2821.72]]}
  }[kind]||null;
  if(!data)return;
  $("settledDetailTitle").textContent=data.title;$("settledDetailCaption").textContent=data.caption;
@@ -338,7 +338,7 @@ function renderPie(total,period,loaded){
  const values=[
   {name:"Zdroje",amount:total.sources,color:"#4f8a57"},
   {name:"Akvizice",amount:total.acquisition,color:"#2673a8"},
-  {name:"Práce",amount:total.work,color:"#e58b2a"},
+  {name:"Back-office",amount:total.work,color:"#e58b2a"},
   {name:"MARFY",amount:total.marfy,color:"#9270aa"},
   {name:"ENERKOM",amount:total.enerkom,color:"#7a817d"}
  ].filter(item=>item.amount>0);
@@ -360,7 +360,7 @@ function renderPie(total,period,loaded){
   innerRadius:125,
   items:values,
   onItemClick:item=>{
-   const kinds={Zdroje:"sources",Akvizice:"acquisition",Práce:"work",MARFY:"marfy",ENERKOM:"enerkom"};
+   const kinds={Zdroje:"sources",Akvizice:"acquisition",Back-office:"work",MARFY:"marfy",ENERKOM:"enerkom"};
    const kind=kinds[item.name],state=window.__balanceDetailState;
    if(kind&&state)renderDetail(kind,state.details,state.totals);
   }
