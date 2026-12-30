@@ -132,7 +132,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </section>
 </section>
 </main>
-<script src="GPT-data/enerkom-graf.js?v=4"></script>
+<script src="GPT-data/enerkom-graf.js?v=5"></script>
 <script>
 (function(){
 "use strict";
@@ -296,6 +296,7 @@ function renderPie(total,period,loaded){
   currency:"Kč",
   watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",
   labelDetailsInline:false,
+  rotation:-102,
   items:values,
   onItemClick:item=>{
    const kinds={Zdroje:"sources",Akvizice:"acquisition",Práce:"work",MARFY:"marfy",ENERKOM:"enerkom"};
