@@ -98,7 +98,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </tbody><tfoot><tr><td>Rozděleno celkem</td><td class="period-total">18 785,52 Kč</td><td class="period-total">100 %</td></tr></tfoot></table></div></section>
 <section class="card shared-card"><h2>Objem a typ sdílení v kWh</h2><div class="tablewrap"><table class="balance-table shared-table"><thead><tr><th>Objem sdílení</th><th class="period-total">Do 31.10.2026</th></tr></thead><tbody><tr><td>Celkem sdíleno (pro MARFY)</td><td class="period-total">11 987,21 kWh</td></tr></tbody></table></div><p class="summary-foot">Podklad MARFY: za období do 31.10.2026 je nasdíleno 11 987,21 kWh.</p></section>
 <p class="formula-note">Historické období je uzavřené a zobrazené z pevně zadaných podkladů Fakturace. MARFY je vypočteno sazbou 0,20 Kč za nasdílenou kWh. Částky se již nepřepočítávají z měsíčních reportů. Back-office zastřešuje činnosti Evidence · ECM MARFY · Fakturace · Alokace · WEB.</p>
-<p class="formula-note"><span>Kontrolní přehled faktur MARFY:</span> <a class="formula-note-link" href="DATA_WEB/FAKTURACE/faktury-vydane.html" target="_blank" rel="noopener">Otevřít faktury vydané <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 8 21.07l1.71-1.71"></path></svg></a></p>
+<p class="formula-note"><span>Kontrolní přehled faktur MARFY:</span> <a class="formula-note-link issued-open" href="DATA_WEB/FAKTURACE/faktury-vydane.html" data-issued-modal>Otevřít faktury vydané <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path></svg></a></p>
 </div></section>
 <section class="detail-card" id="settledDetailPanel" aria-live="polite"><h2 id="settledDetailTitle">Vydané faktury</h2><nav class="detail-tabs" aria-label="Historické vypořádání"><button class="detail-tab" type="button" data-settled-tab="issued" aria-selected="true">Faktury vydané (35)</button><button class="detail-tab" type="button" data-settled-tab="received" aria-selected="false">Faktury přijaté (10)</button><button class="detail-tab" type="button" data-settled-tab="acquisition" aria-selected="false">Akvizice</button><button class="detail-tab" type="button" data-settled-tab="work" aria-selected="false">Back-office</button><button class="detail-tab" type="button" data-settled-tab="marfy" aria-selected="false">MARFY</button></nav><p class="detail-caption" id="settledDetailCaption">Soupis vydaných faktur do 31.10.2026.</p><div class="detail-body" id="settledDetailBody"><div class="detail-empty">Načítám…</div></div></section>
 </section>
@@ -430,5 +430,6 @@ document.addEventListener("keydown",event=>{
 <script src="shared-layout.js?v=92"></script>
 <script src="member-access.js?v=89-unified-no-reload-2"></script>
 <script src="DATA_WEB/pribeh/rozcestnik.js" defer></script>
+<script src="assets/js/issued-invoices-modal.js?v=1"></script>
 </body>
 </html>
