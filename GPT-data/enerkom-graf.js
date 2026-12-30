@@ -196,7 +196,6 @@
           controller.pointerAngle = Math.atan2(event.clientY - rect.top - rect.height / 2, event.clientX - rect.left - rect.width / 2) * 180 / Math.PI;
           controller.startAngle = controller.angle;
           if (container.setPointerCapture) container.setPointerCapture(event.pointerId);
-          event.preventDefault();
         });
         container.addEventListener("pointermove", (event) => {
           if (!controller.manual || controller.pointerAngle === null) return;
