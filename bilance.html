@@ -32,10 +32,11 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .detail-card .period-prev{background:#eaf4ea;color:#35633a}
 .detail-card .period-current{background:#fff5df;color:#8a641c}
 .detail-card .period-total{background:#f7faf7;color:#202820}
-.detail-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px;border-bottom:1px solid #dce7dc;padding-bottom:10px}
-.detail-tab{appearance:none;border:1px solid #cbd9cb;border-radius:6px;background:#f7faf7;color:#345a37;padding:8px 13px;font:600 16px Arial,sans-serif;cursor:pointer}
-.detail-tab[aria-selected="true"]{background:#e5f0e5;border-color:#789d7a;color:#234b28}
+.detail-tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:12px 0 0;border-bottom:1px solid #b9cbb9;padding:0 8px}
+.detail-tab{appearance:none;position:relative;top:1px;border:1px solid #cbd9cb;border-bottom:1px solid #b9cbb9;border-radius:7px 7px 0 0;background:#edf3ed;color:#405b42;padding:9px 15px 8px;font:600 16px Arial,sans-serif;cursor:pointer}
+.detail-tab[aria-selected="true"]{z-index:1;background:#fff;border-color:#b9cbb9;border-bottom-color:#fff;color:#234b28;padding-top:11px}
 .detail-tab:focus-visible{outline:2px solid #2673a8;outline-offset:2px}
+.detail-card .detail-caption{margin-top:14px}
 .balance-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px}
 .balance-table th,.balance-table td{padding:10px 9px;border-bottom:1px solid #e5ece5;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
 .balance-table th:first-child,.balance-table td:first-child{text-align:left;width:36%}
@@ -74,7 +75,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <div class="balance-left">
 <section class="card revenue-card">
 <h2>Tržby od odběrů</h2>
-<div class="tablewrap"><table class="balance-table revenue-table"><thead><tr><th>Tržby</th><th class="period-prev" id="periodPreviousLabel">Předchozí</th><th class="period-current" id="periodCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead><tbody><tr data-detail-hover="consumers" tabindex="0"><td>Odběratelé</td><td class="period-prev" id="revenuePrevious">— Kč</td><td class="period-current" id="revenueCurrent">— Kč</td><td class="period-total" id="revenueTotal">— Kč</td></tr></tbody></table></div>
+<div class="tablewrap"><table class="balance-table revenue-table"><thead><tr><th>Tržby</th><th class="period-prev" id="periodPreviousLabel">Předchozí</th><th class="period-current" id="periodCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead><tbody><tr data-detail-select="consumers" tabindex="0" role="button" aria-label="Zobrazit detail odběratelů"><td>Odběratelé</td><td class="period-prev" id="revenuePrevious">— Kč</td><td class="period-current" id="revenueCurrent">— Kč</td><td class="period-total" id="revenueTotal">— Kč</td></tr></tbody></table></div>
 </section>
 <section class="card pie-card">
 <div id="balanceDonutWidget" aria-live="polite">Načítám rozdělení tržeb…</div>
@@ -86,11 +87,11 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <div class="tablewrap"><table class="balance-table expense-table">
 <thead><tr><th>Položka</th><th class="period-prev">Předchozí</th><th class="period-current">Aktuální</th><th class="period-total">Celkem</th><th class="period-total">Podíl</th></tr></thead>
 <tbody>
-<tr><td>Zdroje – dle Fakturace</td><td class="period-prev" id="sourcesPrevious">— Kč</td><td class="period-current" id="sourcesCurrent">— Kč</td><td class="period-total" id="sourcesTotal">— Kč</td><td class="period-total" id="sourcesShare">— %</td></tr>
-<tr><td>Akvizice · 2× 0,12 Kč/kWh</td><td class="period-prev" id="acquisitionPrevious">— Kč</td><td class="period-current" id="acquisitionCurrent">— Kč</td><td class="period-total" id="acquisitionTotal">— Kč</td><td class="period-total" id="acquisitionShare">— %</td></tr>
-<tr><td>Práce · 0,25 Kč/kWh</td><td class="period-prev" id="workPrevious">— Kč</td><td class="period-current" id="workCurrent">— Kč</td><td class="period-total" id="workTotal">— Kč</td><td class="period-total" id="workShare">— %</td></tr>
-<tr><td>MARFY · 0,20 Kč/kWh</td><td class="period-prev" id="marfyPrevious">— Kč</td><td class="period-current" id="marfyCurrent">— Kč</td><td class="period-total" id="marfyTotal">— Kč</td><td class="period-total" id="marfyShare">— %</td></tr>
-<tr><td>Zůstává ENERKOMu</td><td class="period-prev" id="enerkomPrevious">— Kč</td><td class="period-current" id="enerkomCurrent">— Kč</td><td class="period-total" id="enerkomTotal">— Kč</td><td class="period-total" id="enerkomShare">— %</td></tr>
+<tr data-detail-select="sources" tabindex="0" role="button" aria-label="Zobrazit detail zdrojů"><td>Zdroje – dle Fakturace</td><td class="period-prev" id="sourcesPrevious">— Kč</td><td class="period-current" id="sourcesCurrent">— Kč</td><td class="period-total" id="sourcesTotal">— Kč</td><td class="period-total" id="sourcesShare">— %</td></tr>
+<tr data-detail-select="acquisition" tabindex="0" role="button" aria-label="Zobrazit detail akvizice"><td>Akvizice · 2× 0,12 Kč/kWh</td><td class="period-prev" id="acquisitionPrevious">— Kč</td><td class="period-current" id="acquisitionCurrent">— Kč</td><td class="period-total" id="acquisitionTotal">— Kč</td><td class="period-total" id="acquisitionShare">— %</td></tr>
+<tr data-detail-select="work" tabindex="0" role="button" aria-label="Zobrazit detail práce"><td>Práce · 0,25 Kč/kWh</td><td class="period-prev" id="workPrevious">— Kč</td><td class="period-current" id="workCurrent">— Kč</td><td class="period-total" id="workTotal">— Kč</td><td class="period-total" id="workShare">— %</td></tr>
+<tr data-detail-select="marfy" tabindex="0" role="button" aria-label="Zobrazit detail MARFY"><td>MARFY · 0,20 Kč/kWh</td><td class="period-prev" id="marfyPrevious">— Kč</td><td class="period-current" id="marfyCurrent">— Kč</td><td class="period-total" id="marfyTotal">— Kč</td><td class="period-total" id="marfyShare">— %</td></tr>
+<tr data-detail-select="enerkom" tabindex="0" role="button" aria-label="Zobrazit detail ENERKOMu"><td>Zůstává ENERKOMu</td><td class="period-prev" id="enerkomPrevious">— Kč</td><td class="period-current" id="enerkomCurrent">— Kč</td><td class="period-total" id="enerkomTotal">— Kč</td><td class="period-total" id="enerkomShare">— %</td></tr>
 </tbody>
 <tfoot><tr><td>Rozděleno celkem</td><td class="period-prev" id="expensesPreviousTotal">— Kč</td><td class="period-current" id="expensesCurrentTotal">— Kč</td><td class="period-total" id="expensesGrandTotal">— Kč</td><td class="period-total">100 %</td></tr></tfoot>
 </table></div>
@@ -318,9 +319,22 @@ async function load(){
 }
 load();
 
+function selectBalanceDetail(kind){
+ const state=window.__balanceDetailState;
+ if(state)renderDetail(kind,state.details,state.totals);
+}
 document.addEventListener("click",event=>{
- const tab=event.target.closest("[data-detail-tab]"),state=window.__balanceDetailState;
- if(tab&&state)renderDetail(tab.getAttribute("data-detail-tab"),state.details,state.totals);
+ const tab=event.target.closest("[data-detail-tab]");
+ const row=event.target.closest("[data-detail-select]");
+ const kind=tab?.getAttribute("data-detail-tab")||row?.getAttribute("data-detail-select");
+ if(kind)selectBalanceDetail(kind);
+});
+document.addEventListener("keydown",event=>{
+ if(event.key!=="Enter"&&event.key!==" ")return;
+ const row=event.target.closest("[data-detail-select]");
+ if(!row)return;
+ event.preventDefault();
+ selectBalanceDetail(row.getAttribute("data-detail-select"));
 });
 
 })();
