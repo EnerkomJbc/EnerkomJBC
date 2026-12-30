@@ -124,7 +124,7 @@
           </defs>
           ${slicesMarkup}
           <circle cx="${cx}" cy="${cy}" r="${innerR - 4}" fill="#ffffff" filter="url(#enerkom-center-shadow)" />
-          ${watermark ? `<image href="${watermark}" x="${cx - 58}" y="${cy - 58}" width="116" height="116" opacity="0.2" preserveAspectRatio="xMidYMid meet" />` : ""}
+          ${watermark ? `<image href="${watermark}" x="${cx - 66}" y="${cy - 66}" width="132" height="132" opacity="0.2" preserveAspectRatio="xMidYMid meet" />` : ""}
           <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="enerkom-center-total">${totalText}</text>
           ${labelsMarkup}
         </svg>
