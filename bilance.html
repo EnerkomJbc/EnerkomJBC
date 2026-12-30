@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="shared-layout.css?v=91-headerfix2">
 <style>
 body{margin:0;background:#f4f7f4;color:#26352a;font:16px Arial,sans-serif}
-.page{max-width:1450px;margin:auto;padding:108px 14px 28px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.page{max-width:1450px;margin:auto;padding:82px 14px 8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 h1{font-size:22px;color:#294d2c;margin:0}
 h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .sub{color:#64748b;font-size:14px;margin:6px 0}
@@ -66,11 +66,15 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .status.error{color:#9b2c2c}
 @media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.balance-left .card{min-width:0}}
 @media(max-width:650px){.page{padding:98px 9px 20px}.balance-left{grid-template-columns:1fr}.balance-table th,.balance-table td{padding:8px 5px;font-size:16px}.balance-table th:first-child,.balance-table td:first-child{width:34%}.detail-body{max-height:320px}.detail-table th,.detail-table td{padding:8px 6px;font-size:16px}}
+.main-tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:0;border-bottom:1px solid #b9cbb9;padding:0 8px;box-sizing:border-box}.main-tab{appearance:none;position:relative;top:1px;border:1px solid #cbd9cb;border-bottom:1px solid #b9cbb9;border-radius:7px 7px 0 0;background:#edf3ed;color:#405b42;padding:9px 15px 8px;font:600 16px Arial,sans-serif;cursor:pointer;white-space:nowrap}.main-tab[aria-selected="true"]{z-index:2;background:#fff;border-color:#b9cbb9;border-bottom-color:#fff;color:#234b28;padding-top:11px}.main-tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#fff;z-index:3}.main-tab:focus-visible{outline:2px solid #2673a8;outline-offset:2px}@media(max-width:600px){.main-tabs{gap:2px;padding:0 5px}.main-tab{padding:9px 10px;font-size:16px}}.main-panel{display:none}.main-panel.active{display:block;background:#fff;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 8px 8px;padding:12px;margin:0 0 16px;box-sizing:border-box}.settled-placeholder{min-height:180px}.settled-placeholder p{margin:0;color:#526452;line-height:1.6}
 </style>
 </head>
 <body>
 <main class="page">
 <header class="head"><div><h1>Bilance ENERKOMu</h1><p class="sub">Rozdělení tržeb z odběrů mezi zdroje, akvizici, práci, MARFY a ENERKOM.</p></div></header>
+<nav class="main-tabs" aria-label="Stav vypořádání"><button class="main-tab" type="button" aria-selected="true" data-main="unsettledPanel">Nevypořádáno od 1.11.2026</button><button class="main-tab" type="button" aria-selected="false" data-main="settledPanel">Vypořádáno do 31.10.2026</button></nav>
+<section class="main-panel" id="settledPanel"><section class="card settled-placeholder"><h2>Vypořádané období do 31.10.2026</h2><p>Prostor pro historickou bilanci vypořádaného období. Obsah této části bude doplněn samostatně.</p></section></section>
+<section class="main-panel active" id="unsettledPanel">
 <section class="balance-layout">
 <div class="balance-left">
 <section class="card revenue-card">
@@ -116,11 +120,17 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <p class="detail-caption" id="detailCaption">Celkový soupis výrobních zdrojů.</p>
 <div class="detail-body" id="detailBody"><div class="detail-empty">Čekám na načtení měsíčních podkladů…</div></div>
 </section>
+</section>
 </main>
 <script src="GPT-data/enerkom-graf.js?v=4"></script>
 <script>
 (function(){
 "use strict";
+const mainTabs=[...document.querySelectorAll(".main-tab")];
+mainTabs.forEach(button=>button.addEventListener("click",()=>{
+ mainTabs.forEach(tab=>tab.setAttribute("aria-selected",String(tab===button)));
+ document.querySelectorAll(".main-panel").forEach(panel=>panel.classList.toggle("active",panel.id===button.dataset.main));
+}));
 const $=id=>document.getElementById(id);
 const START_PERIOD="2026-11";
 const WORK_RATE=.25;
