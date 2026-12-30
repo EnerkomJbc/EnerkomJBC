@@ -141,3 +141,47 @@ Ekonomika-report přidává k energetickému základu cenová pravidla, částky
 Aktivní měsíc lze průběžně přepočítávat. Nová dávka EDC nebo oprava historických zdrojů musí cíleně znovu zpracovat dotčený měsíc a všechny navazující výstupy, které jsou na změně závislé. Kalendářní uzavření měsíce samo o sobě nebrání oprávněné opravě. Každý výstup musí uchovávat původ, období, verzi schématu a kontrolní součty.
 
 Existující `assets/js/enerkom-data-core.js` je pouze výchozí společný načítací modul. Jeho současná klientská agregace a šestihodinová localStorage cache nejsou cílovou podobou SDS. V93 nejprve vymezí datové schéma a vytvoří první ověřený měsíční výstup; následná migrace modulů bude samostatná etapa.
+
+## 13. Nezávislost datových služeb a pravidla popisu skriptů (30. 12. 2026)
+
+### SDS a SPOT jsou dvě samostatné služby
+
+- **SDS** obsahuje fyzická energetická data v kWh: sdílení EANd → EANo, a v navazující etapě také spotřebu EANo a výrobu EANd.
+- **SPOT** obsahuje cenová data: hodinové ceny, denní průměry a měsíční průměry.
+- Služby se **neprolínají**. Nemají společný import, datové vstupy, výpočty, archiv ani vzájemné závislosti.
+- Spotřebitelská aplikace může podle potřeby samostatně načíst SDS i SPOT, ale nesmí z toho vzniknout propojení těchto služeb.
+- Neúplnost, nepřesnost nebo provozní výpadek SPOT nesmí ovlivnit SDS a naopak.
+
+### Povinný způsob popisu hlaviček služeb a skriptů
+
+Každá upravovaná hlavička obsahuje pouze název služby a tyto tři údaje:
+
+- `DATUM ÚPRAVY`
+- `VERZE ENERKOMU`
+- `BUILD ENERKOMU`
+
+Příklad:
+```js
+/**
+ * ENERKOM – SPOT archiv
+ * DATUM ÚPRAVY: 30.12.2026
+ * VERZE ENERKOMU: V93
+ * BUILD ENERKOMU: 3406
+ */
+```
+
+**Zakázané položky:** `VERZE SLUŽBY`, `BUILD SLUŽBY`, vlastní číslování verzí/buildů skriptu a historie vzniku či úprav v hlavičce. Build ENERKOMU označuje ověřený build webové aplikace, nikoli samostatný build služby. Hodnoty se nikdy neodhadují; přebírají se pouze z ověřeného nasazení.
+
+### Povinný obsah technického popisu skriptu
+
+Hlavička je pouze stručná identifikace. Samostatná dokumentace skriptu musí podle skutečné implementace popsat:
+1. účel a odpovědnost skriptu;
+2. vstupní zdroje a jejich formát;
+3. výstupní soubory a přesné cesty úložiště;
+4. prováděné transformace a agregace včetně časové zóny, přesnosti a pravidel pro chybějící či duplicitní hodnoty;
+5. běžný způsob spuštění a případný ruční servisní způsob;
+6. kontrolní značky, podmínky přeskočení a chování při opakovaném/vynuceném běhu;
+7. návaznost na spotřebitelské moduly a výslovné hranice vůči jiným službám;
+8. ověřené provozní výsledky, známá omezení a datum poslední kontroly.
+
+Popis musí rozlišovat ověřený produkční kód od historické či pracovní kopie. Nesmí přisuzovat skriptu funkce, spouštěče ani automatizaci, které nebyly ověřeny v aktuálním zdroji nebo provozním výsledku. Změna skriptu se nesmí dokumentovat pouze změnou jeho hlavičky.
