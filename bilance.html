@@ -8,17 +8,20 @@
 <style>
 body{margin:0;background:#f4f7f4;color:#26352a;font:16px Arial,sans-serif}
 .page{max-width:1450px;margin:auto;padding:82px 14px 8px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;margin-bottom:10px}
 h1{font-size:22px;color:#294d2c;margin:0}
 h2{font-size:17px;color:#345a37;margin:0 0 12px}
-.sub{color:#64748b;font-size:14px;margin:6px 0}
+.sub{color:#64748b;font-size:14px;margin:0;text-align:right}
 .card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-bottom:14px}
-.balance-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-.balance-left{display:grid;gap:14px;min-width:0}
+.balance-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.balance-left{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;min-width:0;min-height:0}
 .balance-left .card{min-width:0;margin:0}
-.expenses-card{margin:0}
+.balance-right{display:grid;grid-template-rows:auto auto 1fr;align-content:stretch;gap:12px;min-width:0;min-height:0}
+.balance-right .card{margin:0;min-width:0}
 .revenue-card{align-self:start}
-.pie-card{min-height:0}
+.pie-card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#balanceDonutWidget{display:flex;flex:1;flex-direction:column;min-height:0}
+.balance-right .formula-note{align-self:start;margin:0;padding:0;background:none;border:0;color:#526452;font-size:14px;line-height:1.6}
 .detail-card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-top:12px}
 .detail-card h2{margin-bottom:5px}
 .detail-caption{margin:0 0 10px;color:#64748b;font-size:14px;line-height:1.5}
@@ -50,28 +53,26 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .balance-table tfoot td.period-total{background:#edf4ed;color:#202820}
 .revenue-table th:first-child,.revenue-table td:first-child{width:30%}
 .expense-table th:first-child,.expense-table td:first-child{width:34%}
-.balance-metrics{margin:14px 0 0;padding-top:10px;border-top:1px solid #e5ece5;color:#526452;font-size:14px;line-height:1.8}
-.balance-metrics strong{font-variant-numeric:tabular-nums}
 .summary-foot{margin:10px 0 0;font-size:14px;color:#64748b;line-height:1.55}
-.enerkom-chart-header{margin-bottom:8px}
+.enerkom-chart-header{margin-bottom:8px;flex:0 0 auto}
 .enerkom-chart-title{margin:0;font:700 17px Arial,sans-serif;color:#345a37;line-height:normal}
 .enerkom-chart-subtitle{display:none}
-.enerkom-chart-svg-wrap{width:100%;display:flex;justify-content:center}
-.enerkom-chart-svg{width:100%;max-width:860px;height:auto;overflow:visible}
+.enerkom-chart-svg-wrap{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.enerkom-chart-svg{width:100%;height:100%;max-width:860px;max-height:100%;overflow:visible;object-fit:contain}
 .enerkom-label-line{font-family:inherit;font-size:19px;font-weight:700;fill:#111827}
 .enerkom-center-total{font-family:inherit;font-size:40px;font-weight:800;fill:#0f172a;letter-spacing:-.02em}
 @media(max-width:640px){.enerkom-label-line{font-size:21px}}
 .formula-note{margin:14px 0 0;padding:11px 13px;background:#f3f8f3;border-left:3px solid #83a984;color:#526452;font-size:14px;line-height:1.6}
 .status{margin:10px 0 0;color:#64748b;font-size:14px;line-height:1.5}
 .status.error{color:#9b2c2c}
-@media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.balance-left .card{min-width:0}}
-@media(max-width:650px){.page{padding:98px 9px 20px}.balance-left{grid-template-columns:1fr}.balance-table th,.balance-table td{padding:8px 5px;font-size:16px}.balance-table th:first-child,.balance-table td:first-child{width:34%}.detail-body{max-height:320px}.detail-table th,.detail-table td{padding:8px 6px;font-size:16px}}
+@media(max-width:950px){.balance-layout{grid-template-columns:1fr}.balance-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:14px}.balance-right{grid-template-rows:auto auto auto}}
+@media(max-width:650px){.page{padding:98px 9px 20px}.head{align-items:flex-start;flex-wrap:wrap}.head .sub{max-width:none;text-align:left}.balance-left{grid-template-columns:1fr;grid-template-rows:auto auto}.pie-card{min-height:420px}.balance-table th,.balance-table td{padding:8px 5px;font-size:16px}.balance-table th:first-child,.balance-table td:first-child{width:34%}.detail-body{max-height:320px}.detail-table th,.detail-table td{padding:8px 6px;font-size:16px}}
 .main-tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:0;border-bottom:1px solid #b9cbb9;padding:0 clamp(5px,.6vw,8px);box-sizing:border-box}.main-tab{appearance:none;position:relative;top:1px;border:1px solid #cbd9cb;border-bottom:1px solid #b9cbb9;border-radius:7px 7px 0 0;background:#edf3ed;color:#405b42;padding:9px clamp(7px,1vw,15px) 8px;font:600 16px Arial,sans-serif;cursor:pointer;white-space:normal}.main-tab[aria-selected="true"]{z-index:2;background:#fff;border-color:#b9cbb9;border-bottom-color:#fff;color:#234b28;padding-top:11px}.main-tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#fff;z-index:3}.main-tab:focus-visible{outline:2px solid #2673a8;outline-offset:2px}.main-panel{display:none}.main-panel.active{display:block;background:#fff;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 8px 8px;padding:12px;margin:0 0 16px;box-sizing:border-box}.settled-placeholder{min-height:180px}.settled-placeholder p{margin:0;color:#526452;line-height:1.6}
 </style>
 </head>
 <body>
 <main class="page">
-<header class="head"><div><h1>Bilance ENERKOMu</h1><p class="sub">Rozdělení tržeb z odběrů mezi zdroje, akvizici, práci, MARFY a ENERKOM.</p></div></header>
+<header class="head"><h1>Bilance ENERKOMu</h1><p class="sub">Rozdělení tržeb z odběrů mezi zdroje, akvizici, práci, MARFY a ENERKOM.</p></header>
 <nav class="main-tabs" aria-label="Stav vypořádání"><button class="main-tab" type="button" aria-selected="true" data-main="unsettledPanel">Nevypořádáno od 1.11.2026</button><button class="main-tab" type="button" aria-selected="false" data-main="settledPanel">Vypořádáno do 31.10.2026</button></nav>
 <section class="main-panel" id="settledPanel"><section class="card settled-placeholder"><h2>Vypořádané období do 31.10.2026</h2><p>Prostor pro historickou bilanci vypořádaného období. Obsah této části bude doplněn samostatně.</p></section></section>
 <section class="main-panel active" id="unsettledPanel">
@@ -86,6 +87,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 
 </section>
 </div>
+<div class="balance-right">
 <section class="card expenses-card">
 <h2>Výdaje a zůstatek pro ENERKOM</h2>
 <div class="tablewrap"><table class="balance-table expense-table">
@@ -99,6 +101,9 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </tbody>
 <tfoot><tr><td>Rozděleno celkem</td><td class="period-prev" id="expensesPreviousTotal">— Kč</td><td class="period-current" id="expensesCurrentTotal">— Kč</td><td class="period-total" id="expensesGrandTotal">— Kč</td><td class="period-total">100 %</td></tr></tfoot>
 </table></div>
+</section>
+<section class="card shared-card">
+<h2>Objem a typ sdílení v kWh</h2>
 <div class="tablewrap">
 <table class="balance-table shared-table">
 <thead><tr><th>Objem sdílení</th><th class="period-prev" id="sharedPreviousLabel">Předchozí</th><th class="period-current" id="sharedCurrentLabel">Aktuální</th><th class="period-total">Celkem</th></tr></thead>
@@ -108,8 +113,9 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 </tbody>
 </table>
 </div>
-<p class="formula-note">Výpočet: tržby jsou částky odběrné strany z měsíčních Ekonomika-reportů; zdroje vycházejí z částek pro výrobní stranu používaných ve Fakturaci; akvizice se přebírá z měsíčních nároků Akvizice. Práce se počítá jako 0,25 Kč za sdílenou kWh s kladnou marží. MARFY dostává 0,20 Kč za každou sdílenou kWh. Zbytek po odečtení těchto položek zůstává ENERKOMu.</p>
 </section>
+<p class="formula-note">Výpočet: tržby jsou částky odběrné strany z měsíčních Ekonomika-reportů; zdroje vycházejí z částek pro výrobní stranu používaných ve Fakturaci; akvizice se přebírá z měsíčních nároků Akvizice. Práce se počítá jako 0,25 Kč za sdílenou kWh s kladnou marží. MARFY dostává 0,20 Kč za každou sdílenou kWh. Zbytek po odečtení těchto položek zůstává ENERKOMu.</p>
+</div>
 </section>
 <p class="summary-foot" id="summaryStatus">Načítám měsíční Ekonomika-reporty…</p>
 <section class="detail-card" id="detailPanel" aria-live="polite">
