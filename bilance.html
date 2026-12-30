@@ -20,7 +20,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .balance-right .card{margin:0;min-width:0}
 .revenue-card{align-self:start}
 .pie-card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-#balanceDonutWidget{display:flex;flex:1;flex-direction:column;min-height:0}
+#balanceDonutWidget,#settledDonutWidget{display:flex;flex:1;flex-direction:column;min-height:0}.settled-chart-card{min-height:520px}
 .detail-card{background:#fff;border:1px solid #d5e2d5;border-radius:8px;padding:15px;margin-top:12px}
 .detail-card h2{margin-bottom:5px}
 .detail-caption{margin:0 0 10px;color:#64748b;font-size:14px;line-height:1.5}
@@ -81,7 +81,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 <main class="page">
 <header class="head"><h1>Bilance ENERKOMu</h1><p class="sub">Rozdělení tržeb z odběrů mezi zdroje, akvizici, práci, MARFY a ENERKOM.</p></header>
 <nav class="main-tabs" aria-label="Stav vypořádání"><button class="main-tab" type="button" aria-selected="true" data-main="unsettledPanel">Nevypořádáno od 1.11.2026</button><button class="main-tab" type="button" aria-selected="false" data-main="settledPanel">Vypořádáno do 31.10.2026</button></nav>
-<section class="main-panel" id="settledPanel"><section class="card settled-placeholder"><h2>Vypořádané období do 31.10.2026</h2><p>Prostor pro historickou bilanci vypořádaného období. Obsah této části bude doplněn samostatně.</p></section></section>
+<section class="main-panel" id="settledPanel"><section class="card pie-card settled-chart-card"><div id="settledDonutWidget" aria-live="polite">Načítám historické vypořádání…</div><p class="summary-foot">Pevně zadané podklady z Fakturace do 31.10.2026: 33 vydaných faktur 18&nbsp;678,18 Kč, 10 přijatých faktur 8&nbsp;740,32 Kč, akvizice 2&nbsp;097,20 Kč (EANo 1&nbsp;048,60 Kč + EANd 1&nbsp;048,60 Kč) a práce 2&nbsp;621,50 Kč. Podklady pro MARFY zatím nejsou dodány. Zobrazený zůstatek ENERKOMu 5&nbsp;219,16 Kč je proto pouze zůstatek před odečtením MARFY, nikoli konečné vypořádání.</p></section></section>
 <section class="main-panel active" id="unsettledPanel">
 <section class="balance-layout">
 <div class="balance-left">
@@ -285,6 +285,29 @@ function renderStats(previous,current,total,previousPeriod,period,loaded,missing
  const rangeEnd=monthLabel(period);
  $("summaryStatus").textContent="Podklady: "+loaded+" měsíční Ekonomika-reporty · období od 1.11.2026 do "+rangeEnd+(missing.length?" · chybí: "+missing.map(monthLabel).join(", "):"")+". Částky jsou počítány z uložených měsíčních relací; kWh pro práci odpovídají ukazateli „Sdíleno s nenulovou marží“ v Akvizici.";
 }
+function renderSettledPie(){
+ const values=[
+  {name:"Zdroje",amount:8740.32,color:"#4f8a57"},
+  {name:"Akvizice",amount:2097.20,color:"#2673a8"},
+  {name:"Práce",amount:2621.50,color:"#e58b2a"},
+  {name:"ENERKOM (před MARFY)",amount:5219.16,color:"#7a817d"}
+ ];
+ if(!window.EnerkomDonutChart||typeof window.EnerkomDonutChart.render!=="function")throw new Error("Knihovna grafu EnerkomDonutChart se nenačetla.");
+ window.EnerkomDonutChart.render("#settledDonutWidget",{
+  titleLead:"Rozdělení tržeb",
+  titleSuffix:" · vypořádáno do 31.10.2026 · před MARFY · Celkem 18 678,18 Kč",
+  subtitle:"",
+  currency:"Kč",
+  watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",
+  labelDetailsInline:false,
+  rotation:-62,
+  rotationControls:true,
+  rotationMode:"auto",
+  outerRadius:250,
+  innerRadius:125,
+  items:values
+ });
+}
 function renderPie(total,period,loaded){
  const values=[
   {name:"Zdroje",amount:total.sources,color:"#4f8a57"},
@@ -351,6 +374,7 @@ async function load(){
   $("balanceDonutWidget").textContent="Graf nelze načíst: "+String(error.message||error);
  }
 }
+try{renderSettledPie();}catch(error){$("settledDonutWidget").textContent="Historické vypořádání nelze zobrazit: "+String(error.message||error);}
 load();
 
 function selectBalanceDetail(kind){
