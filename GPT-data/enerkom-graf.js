@@ -38,7 +38,10 @@
     const container = typeof selector === "string" ? document.querySelector(selector) : selector;
     if (!container) return;
 
-    const title = config.title || "ENERKOM JABLONECKO";
+    const titleLead = config.titleLead || "";
+    const titleSuffix = config.titleSuffix || "";
+    const title = config.title || (titleLead + titleSuffix) || "ENERKOM JABLONECKO";
+    const titleMarkup = titleLead ? `<strong>${titleLead}</strong>${titleSuffix}` : title;
     const subtitle = config.subtitle || "Sdílení energie v komunitě";
     const currency = config.currency || "Kč";
     const watermark = config.watermark || "";
@@ -116,7 +119,7 @@
 
     container.innerHTML = `
       <header class="enerkom-chart-header">
-        <h2 class="enerkom-chart-title">${title}</h2>
+        <h2 class="enerkom-chart-title">${titleMarkup}</h2>
       </header>
       <div class="enerkom-chart-svg-wrap">
         <svg class="enerkom-chart-svg" viewBox="0 0 900 540" role="img" aria-label="${title} – celkem ${totalText}">
