@@ -795,6 +795,7 @@ function initDocumentPendingBadge(){
  window.addEventListener('enerkom-documents-updated',refresh);
 }
 document.addEventListener('DOMContentLoaded',()=>{
+ if(location.pathname.endsWith('/DATA_WEB/FAKTURACE/faktury-vydane.html')&&new URLSearchParams(location.search).get('embedded')==='1')return;
  if(!document.getElementById('sharedSiteHeader')&&!document.querySelector('.brand-header')) document.body.insertAdjacentHTML('afterbegin',HEADER);
  initDocumentPendingBadge();
  window.ENERKOM_RENDER_FOOTER?.();
