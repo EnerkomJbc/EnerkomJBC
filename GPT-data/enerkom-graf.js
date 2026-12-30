@@ -203,16 +203,25 @@
     if (config.rotationControls === true || config.autoRotate === true) {
       if (!controller.listenersReady) {
         controller.listenersReady = true;
-        container.style.touchAction = "none";
+        const syncRotationControls = () => {
+          container.querySelectorAll("[data-rotation-mode]").forEach((button) => {
+            const active = controller.mode === button.getAttribute("data-rotation-mode");
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
+        };
         container.addEventListener("pointerdown", (event) => {
-          if (controller.mode !== "manual") return;
           const svg = event.target.closest(".enerkom-chart-svg");
           if (!svg) return;
+          if (controller.mode === "auto") {
+            controller.mode = "manual";
+            syncRotationControls();
+          }
+          if (controller.mode !== "manual") return;
           const rect = svg.getBoundingClientRect();
           controller.pointerAngle = Math.atan2(event.clientY - rect.top - rect.height / 2, event.clientX - rect.left - rect.width / 2) * 180 / Math.PI;
           controller.startAngle = controller.angle;
           controller.pointerId = event.pointerId;
-          if (container.setPointerCapture) container.setPointerCapture(event.pointerId);
         });
         container.addEventListener("pointermove", (event) => {
           if (controller.mode !== "manual" || controller.pointerAngle === null || event.pointerId !== controller.pointerId) return;
