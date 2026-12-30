@@ -417,7 +417,8 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>cenove-skupiny.html</strong><p>Měsíční sazby pro dvojice EANd → EANo, dohledání relací bez pravidla a kontrola označení EAN podle MARFY.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>ekonomika-sdileni.html</strong><p>Sestavuje měsíční Ekonomika-report z hodinových EDC dat, cenových pravidel a měsíční evidence Akvizice. Ukládá relace i předpočítané souhrny členů.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>akvizice.html</strong><p>Prohlíží měsíční přiřazení, vztahy, relace, odměny a roční výplaty. Čte Ekonomika-report a měsíční Akvizice JSON; souhrn akvizitorů zatím sčítá z reportových relací v prohlížeči.</p></div></article>
-   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>fakturace.html</strong><p>Pracovní přehled fakturačních částek, MARFY vydaných a přijatých dokladů, číselných řad a stavů připravenosti. Část pracovních stavů se ukládá lokálně v prohlížeči.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>DATA_WEB/FAKTURACE/DATA_WEB/FAKTURACE/fakturace.html</strong><p>Pracovní přehled fakturačních částek, MARFY vydaných a přijatých dokladů, číselných řad a stavů připravenosti. Část pracovních stavů se ukládá lokálně v prohlížeči.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>DATA_WEB/FAKTURACE/faktury-vydane.html</strong><p>Samostatný přehled vydaných a přijatých faktur MARFY za archivovaná období.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>bilance.html</strong><p>Bilance ENERKOMu. Načítá měsíční Ekonomika-reporty a z jejich relací počítá tržby odběratelů, částky zdrojů a akvizice, práci, MARFY a zůstatek ENERKOMu; nabízí souhrnný graf i podrobné rozpisy.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>dokumenty.html</strong><p>Nahrávání originálů do soukromého Google Drive, fronta AI analýzy a administrace členských složek. Přesuny a zatřídění vyžadují potvrzení administrátora.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>topologie.html</strong><p>Technický přehled datových toků, datových struktur, HTML stránek, programových součástí a dohledaných odkazů v repozitáři.</p></div></article>
@@ -453,6 +454,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    <article class="file-group"><h3>DATA_WEB/HOURLY/</h3><p>Hodinové provozní soubory používané moduly ENERKOMu.</p><span class="file-chip"><code>edc_vyroba_YYYY-MM.csv</code></span><span class="file-chip"><code>edc_sdileni_YYYY-MM.csv</code></span><span class="file-chip"><code>spot_YYYY-MM.csv</code></span></article>
    <article class="file-group"><h3>DATA_WEB/2026/ · DATA_WEB/2027/</h3><p>Zdrojové importy podle roku a systému.</p><span class="file-chip"><code>data_edc/</code> · originální dávky EDC</span><span class="file-chip"><code>data_marfy/</code> · sestavy MARFY</span><span class="file-chip"><code>data_spot/</code> · archiv SPOT</span></article>
    <article class="file-group"><h3>Další společná data</h3><p>Konfigurační a prezentační soubory.</p><span class="file-chip"><code>DATA_WEB/manifest.json</code> · katalog CSV souborů</span><span class="file-chip"><code>DATA_WEB/fakturace-nastaveni.json</code> · nastavení fakturace</span><span class="file-chip"><code>DATA_WEB/pribeh/</code> · data a obsah příběhu</span></article>
+   <article class="file-group"><h3>DATA_WEB/FAKTURACE/</h3><p>Stránky fakturačního modulu a měsíční evidence podle roku.</p><span class="file-chip"><code>fakturace.html</code> · pracovní přehled</span><span class="file-chip"><code>faktury-vydane.html</code> · soupisy vydaných a přijatých faktur</span><span class="file-chip"><code>2026/2026-10.json</code> · říjnový stav</span><span class="file-chip"><code>2026/2026-11.json</code> · listopadový stav</span></article>
   </div>
   <p class="topology-footnote">Soubory JSON jsou samostatné zdroje pravdy pro jednotlivé oblasti. Manifest popisuje především CSV soubory; neobsahuje úplnou databázovou strukturu všech modulů. Dynamická mapa níže čte aktuální strom větve <code>main</code>.</p>
  </section>
@@ -735,7 +737,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 (()=> {
  const API='https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
  const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
- const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','fakturace.html','bilance.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
+ const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','DATA_WEB/FAKTURACE/fakturace.html','DATA_WEB/FAKTURACE/faktury-vydane.html','DATA_WEB/FAKTURACE/2026/2026-10.json','DATA_WEB/FAKTURACE/2026/2026-11.json','bilance.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
  const $=id=>document.getElementById(id);
  const status=$('liveMapStatus'),results=$('liveMapResults'),detail=$('liveMapDetail'),summary=$('liveMapSummary'),refresh=$('liveMapRefresh');
  if(!status||!results||!refresh)return;
@@ -745,6 +747,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
   if(p.startsWith('DATA_WEB/CLENOVE/'))return 'Kartotéka · DATA_WEB/CLENOVE';
   if(p.startsWith('DATA_WEB/EKONOMIKA/'))return 'Ekonomika-reporty · DATA_WEB/EKONOMIKA';
   if(p.startsWith('DATA_WEB/AKVIZICE/'))return 'Akvizice · DATA_WEB/AKVIZICE';
+  if(p.startsWith('DATA_WEB/FAKTURACE/'))return 'Fakturace · DATA_WEB/FAKTURACE';
   if(p==='DATA_WEB/fakturace-nastaveni.json')return 'Fakturace';
   if(p==='DATA_WEB/manifest.json')return 'Manifest DATA_WEB';
   if(p.startsWith('DATA_WEB/HOURLY/'))return 'Hodinová data · DATA_WEB/HOURLY';
@@ -901,7 +904,7 @@ allocation:['alokace.html','Stránka ENERKOM','page','Výpočet a úprava sdíle
 members:['clenove.html','Stránka ENERKOM','page','Kartotéka · členové · EAN · fakturace','Kartotéka čte strukturovanou evidenci a předpočítané souhrny člena z měsíčního Ekonomika-reportu.',['DATA_WEB/CLENOVE/','DATA_WEB/EKONOMIKA/report-YYYY-MM.json → memberAcquisitionTotals','DATA_WEB/fakturace-nastaveni.json']],
 economy:['ekonomika-sdileni.html','Stránka ENERKOM','page','Měsíční finanční reporty','Ekonomika načítá hodinová EDC data, cenová pravidla a měsíční Akvizice JSON; vytváří report s relacemi i souhrny členů.',['DATA_WEB/HOURLY/edc_sdileni_YYYY-MM.csv','DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/AKVIZICE/YYYY-MM.json','DATA_WEB/EKONOMIKA/report-YYYY-MM.json']],
 acquisition:['akvizice.html','Stránka ENERKOM','page','Akvizitoři · vztahy · odměny','Akvizice čte měsíční přiřazení a Ekonomika-report. Souhrny akvizitorů zatím sčítá z reportových relací v prohlížeči.',['DATA_WEB/AKVIZICE/YYYY-MM.json','DATA_WEB/EKONOMIKA/report-YYYY-MM.json']],
-finance:['fakturace.html','Stránka ENERKOM','page','Fakturace · doklady · kontrola MARFY','Pracovní přehled fakturačních částek, číselných řad, MARFY dokladů a stavů připravenosti.',['DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/CLENOVE/eany.json','DATA_WEB/CLENOVE/clenove.json','DATA_WEB/fakturace-nastaveni.json']],
+finance:['DATA_WEB/FAKTURACE/fakturace.html','Stránka ENERKOM','page','Fakturace · doklady · kontrola MARFY','Pracovní přehled fakturačních částek, číselných řad, MARFY dokladů a stavů připravenosti.',['DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/CLENOVE/eany.json','DATA_WEB/CLENOVE/clenove.json','DATA_WEB/fakturace-nastaveni.json']],
 balance:['bilance.html','Stránka ENERKOM','page','Bilance tržeb · výdajů · zůstatku','Bilance načítá měsíční Ekonomika-reporty a z reportových relací počítá tržby odběratelů, zdroje, akvizice, práci, MARFY a zůstatek ENERKOMu.',['DATA_WEB/EKONOMIKA/report-YYYY-MM.json','relations[].previous/current','GPT-data/enerkom-graf.js']],
 docs:['dokumenty.html','Stránka ENERKOM','page','Dokumenty · Upload · AI analýza','Stránka komunikuje se samostatnou Apps Script službou; zatřídění a přesuny podléhají potvrzení administrátora.',['ENERKOM-Dokumenty.gs','Google Drive/ENERKOM_DOKUMENTY/Upload']],
 topology:['topologie.html','Stránka ENERKOM','page','Technický přehled webu','Zobrazuje architekturu, datové struktury, stránky, skripty a aktuální textové reference v GitHubu.',['GitHub Trees API · větev main','Zdrojové soubory a datové JSON']],
@@ -1006,7 +1009,7 @@ rootsRender();
  edcExport:{title:'Příprava exportu EDC',sub:'ruční potvrzení a import',kind:'page',x:680,y:606,w:205,h:78,level:3,status:'Výstup modulu · ruční krok',description:'Z vybraného pracovního přepočtu nebo finálu v archivu Alokace připraví kompletní sestavu skupiny pro EDC. Kandidát se ukládá do archivu a administrátor jej výslovně potvrzuje jako finál. Samotný import do EDC provádí obsluha; Alokace jej automaticky neodesílá.'},
  acqRules:{title:'Akvizice – pravidla',sub:'AKVIZICE/YYYY-MM.json',kind:'data',x:390,y:302,w:190,h:78,level:3,status:'Aktivní vstup',description:'Měsíční JSON je zdrojem pravdy pro identitu přímých a případných nepřímých akvizitorů a jejich podíly.'},
  apps:{title:'Apps Script',sub:'uložení reportu',kind:'external',x:390,y:44,w:220,h:78,level:2,status:'Volání v kódu · nasazení ověřit',description:'Serverová operace ukládá měsíční report do DATA_WEB/EKONOMIKA/report-YYYY-MM.json. Zdroj je v repozitáři; nasazenou verzi je nutné ověřit.'},
- billing:{title:'Fakturace',sub:'fakturace.html',kind:'planned',x:1000,y:724,w:190,h:78,level:1,status:'Částečná kontrolní návaznost',description:'Fakturace má vlastní kontrolní výpočty a referenční soupisy MARFY. Přímé převzetí částek z Ekonomika-reportu není dokončeno.'},
+ billing:{title:'Fakturace',sub:'DATA_WEB/FAKTURACE/fakturace.html',kind:'planned',x:1000,y:724,w:190,h:78,level:1,status:'Částečná kontrolní návaznost',description:'Fakturace má vlastní kontrolní výpočty a referenční soupisy MARFY. Přímé převzetí částek z Ekonomika-reportu není dokončeno.'},
  members:{title:'Kartotéka',sub:'clenove.html',kind:'page',x:1060,y:36,w:220,h:78,level:1,status:'Aktivní návaznost',description:'Čte z Ekonomika-reportu hotové memberAcquisitionTotals pro členské karty.'},
  index:{title:'Index ENERKOM',sub:'index.html · hlavní stránka',kind:'page',x:970,y:148,w:210,h:78,level:1,status:'Aktivní hlavní stránka',description:'Hlavní vstupní stránka aplikace. Obsahuje interaktivní mapu sdílení, provozní tabulky, měsíční graf sdílení a hodinový graf výroby, spotřeby a sdílení včetně SPOT.'},
  upload:{title:'Upload / InfoUPLOAD',sub:'společná hlavička · DATA',kind:'page',x:1300,y:338,w:230,h:78,level:2,status:'Aktivní hlavičková funkce',description:'Nejde o samostatnou HTML stránku. Společná hlavička nabízí výběr souboru a panel InfoUPLOAD pro přehled aktuálnosti dat a návaznost na DATA_WEB.'},
@@ -1051,7 +1054,7 @@ rootsRender();
  hourlyGraph:[['assets/js/hourly-graph.js',[],'Čte hodinová EDC CSV, hodinový SPOT sklad a sestavu MARFY pro mapování názvů.']],
  marfySource:[['MARFY – externí systém',[],'Zdroj exportovaných sestav; není součástí repozitáře.']],
  marfyFiles:[['DATA_WEB/2026/data_marfy/',['prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_*.csv','sestava_skupiny_sdileni_sk-EnerkomJBC_01_2026-12.csv'],'Měsíční přehledy sdílení a sestavy skupiny.'],['DATA_WEB/2027/data_marfy/',['sestava_skupiny_sdileni_sk-EnerkomJBC_01_2027-01.csv'],'Sestava skupiny pro další období.']],
- marfyUse:[['fakturace.html',[],'Obsahuje referenční kontrolní soupisy MARFY.'],['assets/js/hourly-graph.js',[],'Načítá sestavu skupiny MARFY pro mapování názvů.'],['ekonomika-sdileni.html',[],'MARFY je označena jako kontrolní zdroj, ne výpočetní vstup.']],
+ marfyUse:[['DATA_WEB/FAKTURACE/fakturace.html',[],'Obsahuje referenční kontrolní soupisy MARFY.'],['assets/js/hourly-graph.js',[],'Načítá sestavu skupiny MARFY pro mapování názvů.'],['ekonomika-sdileni.html',[],'MARFY je označena jako kontrolní zdroj, ne výpočetní vstup.']],
  prices:[['DATA_WEB/EKONOMIKA/',['cenove-skupiny.json'],'Cenová pravidla pro relace EANd→EANo.']],
  acquisition:[['akvizice.html',[],'Zobrazení měsíčních přiřazení a odměn.'],['DATA_WEB/AKVIZICE/',['2026-11.json','2026-12.json'],'Měsíční pravidla a přiřazení.']],
  allocation:[['alokace.html',[],'Hlavní stránka Alokace. Čte manifest DATA_WEB a provozní sestavy MARFY/EDC.'],['allocation-worker-2.1.js',[],'Výpočetní worker pro optimalizaci OPT-2.06.'],['assets/js/enerkom-data-core.js',[],'Společné načítání manifestu a CSV.']],
@@ -1059,7 +1062,7 @@ rootsRender();
  edcExport:[['alokace.html',[],'Sekce Export EDC, archiv kandidátů a potvrzení finálu. Výstup se připravuje ke stažení/importu ruční obsluhou.']],
  acqRules:[['DATA_WEB/AKVIZICE/',['2026-11.json','2026-12.json'],'Měsíční JSON je zdrojem pravdy pro akvizitory a podíly.']],
  apps:[['ENERKOM-Kartoteka.gs',[],'Zdroj serverových operací; nasazená verze není automaticky shodná s repozitářem.']],
- billing:[['fakturace.html',[],'Vlastní výpočetní a kontrolní část; MARFY referenční soupisy jsou v HTML.']],
+ billing:[['DATA_WEB/FAKTURACE/fakturace.html',[],'Vlastní výpočetní a kontrolní část; MARFY referenční soupisy jsou v HTML.']],
  members:[['clenove.html',[],'Čte DATA_WEB/EKONOMIKA/report-YYYY-MM.json a DATA_WEB/CLENOVE/.']],
  index:[['index.html',[],'Hlavní vstupní stránka aplikace a zdroj společné navigace.']],
  upload:[['shared-layout.js',[],'Společná hlavička: výběr souboru, InfoUPLOAD a práce s daty.'],['DATA_WEB/manifest.json',[],'Katalog datových souborů používaný přehledem aktuálnosti.']]
@@ -1126,7 +1129,7 @@ rootsRender();
  {from:'sharedLayout',to:'allocation',label:'Společná hlavička → Alokace',detail:'alokace.html načítá shared-layout.js.'},
  {from:'sharedLayout',to:'members',label:'Společná hlavička → Kartotéka',detail:'clenove.html načítá shared-layout.js.'},
  {from:'sharedLayout',to:'economy',label:'Společná hlavička → Ekonomika',detail:'ekonomika-sdileni.html načítá shared-layout.js.'},
- {from:'sharedLayout',to:'billing',label:'Společná hlavička → Fakturace',detail:'fakturace.html načítá shared-layout.js.'},
+ {from:'sharedLayout',to:'billing',label:'Společná hlavička → Fakturace',detail:'DATA_WEB/FAKTURACE/fakturace.html načítá shared-layout.js.'},
  {from:'sharedLayout',to:'acquisition',label:'Společná hlavička → Akvizice',detail:'akvizice.html načítá shared-layout.js.'},
  {from:'sharedLayout',to:'documents',label:'Společná hlavička → Dokumenty',detail:'dokumenty.html načítá shared-layout.js.'},
  {from:'memberAccess',to:'index',label:'Přístupová práva → Index',detail:'Index načítá member-access.js.'},

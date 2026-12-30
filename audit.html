@@ -61,12 +61,12 @@ body{margin:0;background:#f6f8f6;color:#26352a}
  <h2>Aktuální otevřené nálezy a doporučené kroky</h2>
  <div class="audit-item">
   <strong>P2 · Opakované zpracování hodinových EDC dat napříč moduly</strong>
-  <p><code>hourly-graph.js</code> připravuje hodinové řady pro Index a vložené grafy; <code>clenove-graf-data.js</code> z hodinových CSV skládá denní a měsíční součty podle EAN; hodinový režim v <code>clenove-analyza.js</code> má vlastní načítání a agregaci; <code>fakturace.html</code> znovu načítá <code>edc_sdileni</code> a sčítá dvojice EANd → EANo. Ekonomika naproti tomu používá <code>ENERKOM_DATA_CORE.sharing()</code> a ukládá společný měsíční Ekonomika-report.</p>
+  <p><code>hourly-graph.js</code> připravuje hodinové řady pro Index a vložené grafy; <code>clenove-graf-data.js</code> z hodinových CSV skládá denní a měsíční součty podle EAN; hodinový režim v <code>clenove-analyza.js</code> má vlastní načítání a agregaci; <code>DATA_WEB/FAKTURACE/fakturace.html</code> znovu načítá <code>edc_sdileni</code> a sčítá dvojice EANd → EANo. Ekonomika naproti tomu používá <code>ENERKOM_DATA_CORE.sharing()</code> a ukládá společný měsíční Ekonomika-report.</p>
   <p><strong>Doporučený krok:</strong> dokončit návrh SDS denních, měsíčních a případně ročních agregací podle EAN a relací. Fakturace má následně čerpat společné údaje z uloženého reportu, nikoli znovu sčítat hodinové CSV. Alokace může dál používat hodinový profil tam, kde je nutný pro vlastní optimalizaci. Jde o architektonickou změnu; bez schválení se datové toky nepřesouvají.</p>
  </div>
  <div class="audit-item">
   <strong>P2 · Fakturace – natvrdo zadané členské identifikátory a lokální evidence</strong>
-  <p><code>fakturace.html</code> obsahuje pevnou mapu <code>sourceInvoiceLast</code> s devíti ID členů pro návrh čísel dodavatelských dokladů. Pracovní stavy a přidělená čísla se ukládají do <code>localStorage</code> konkrétního prohlížeče, nikoli do centrální evidence. Nový člen proto nemusí mít ověřený základ pro návrh čísla a stav není sdílen mezi zařízeními.</p>
+  <p><code>DATA_WEB/FAKTURACE/fakturace.html</code> obsahuje pevnou mapu <code>sourceInvoiceLast</code> s devíti ID členů pro návrh čísel dodavatelských dokladů. Pracovní stavy a přidělená čísla se ukládají do <code>localStorage</code> konkrétního prohlížeče, nikoli do centrální evidence. Nový člen proto nemusí mít ověřený základ pro návrh čísla a stav není sdílen mezi zařízeními.</p>
   <p><strong>Doporučený krok:</strong> navázat návrh čísel na centrální fakturační evidenci a odstranit pevnou mapu jednotlivých členů. Je nutné nejprve potvrdit zdroj pravdy a pravidla číselných řad; automatická náhrada by mohla přidělit nesprávné číslo.</p>
  </div>
  <div class="audit-item">
