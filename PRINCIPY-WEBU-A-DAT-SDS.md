@@ -1,7 +1,7 @@
 # Principy webu ENERKOM a Společná datová služba (SDS)
 
 **Stav dokumentu:** architektonický princip a cílový návrh. Popis aktuální implementace je výslovně oddělen od cílového stavu.  
-**Verze aplikace:** V86 – tento dokument nemění verzi aplikace.
+**Verze aplikace:** V93 – průběžně aktualizovaný architektonický princip SDS.
 
 ## 1. Základní princip
 
@@ -111,3 +111,33 @@ Tato pravidla platí pro seznam Členové i pro další evidenční a navigačn�
 10. **Ověřit rozšiřitelnost a regresi.** Před nasazením se kontroluje, že změna funguje nad kolekcí záznamů, ne pouze nad dnešními konkrétními položkami, a že zachovává dosavadní funkce nesouvisejících typů záznamů. Diff musí obsahovat pouze schválený rozsah změny.
 
 **Pracovní pravidlo pro asistenta:** plnit výslovné zadání bez improvizací. Při nejasnosti, dvojznačnosti nebo podezření, že změna odstraní či naruší již nasazenou funkčnost, nejprve upozornit uživatele a vyžádat si upřesnění. Univerzální řešení musí vycházet z ověřených dat a vztahů, nikoli z natvrdo zapsaných současných položek.
+
+
+## 13. Etapa V93 – měsíční sklad SDS
+
+Schválené umístění měsíčních datových výstupů je:
+
+```text
+DATA_WEB/SDS/
+├── 2026/
+│   ├── 2026-01.json
+│   ├── 2026-02.json
+│   └── ...
+└── 2027/
+    ├── 2027-01.json
+    └── ...
+```
+
+Každý kalendářní měsíc má vlastní JSON. Samostatné roční soubory se nezakládají; roční přehled se skládá z měsíčních souborů. Původní zdrojová data a hodinové soubory EDC zůstávají zachovány. ALOKACE nadále pracuje s hodinovými profily, které potřebuje pro svůj specifický optimalizační výpočet.
+
+Před tvorbou prvního měsíčního JSON se musí uzavřít schéma na základě skutečných potřeb všech spotřebitelských modulů a porovnání s existujícími Ekonomika-reporty. SDS má obsahovat společné energetické údaje a agregace (zejména denní a měsíční součty podle EAN a relací EANd → EANo), nikoli bez rozmyslu kopírovat ceny, marže, provize nebo jiné ekonomické výsledky, které patří do Ekonomika-reportu.
+
+Cílový tok je:
+
+`EDC hodinová data → SDS měsíční energetické agregace → Ekonomika-report → Fakturace a Bilance`.
+
+Ekonomika-report přidává k energetickému základu cenová pravidla, částky, marže, akviziční nároky a kumulace. Akvizice a Fakturace mají společné výsledky spotřebovávat, nikoli znovu agregovat stejné hodinové CSV. Jednotlivé moduly se však přepojují postupně a vždy až po ověření datové shody.
+
+Aktivní měsíc lze průběžně přepočítávat. Nová dávka EDC nebo oprava historických zdrojů musí cíleně znovu zpracovat dotčený měsíc a všechny navazující výstupy, které jsou na změně závislé. Kalendářní uzavření měsíce samo o sobě nebrání oprávněné opravě. Každý výstup musí uchovávat původ, období, verzi schématu a kontrolní součty.
+
+Existující `assets/js/enerkom-data-core.js` je pouze výchozí společný načítací modul. Jeho současná klientská agregace a šestihodinová localStorage cache nejsou cílovou podobou SDS. V93 nejprve vymezí datové schéma a vytvoří první ověřený měsíční výstup; následná migrace modulů bude samostatná etapa.
