@@ -1093,7 +1093,7 @@ rootsRender();
  storyCurrentData:{title:'Aktuální stav Příběhu',sub:'aktualni-stav.json',kind:'data',x:1160,y:640,w:220,h:78,level:3,status:'Automaticky aktualizovaný JSON',description:'Výstup automatu Kód.gs. Uchovává aktuální počet zdrojů, odběrných míst, členů a sdílenou energii; stránka jej načítá přímo pomocí fetch() s cache:no-store.'}
 
  };
- const categoryByNode={edc:'L0',spotSource:'L0',marfySource:'L0',edcArchive:'L0-A',spot15:'L0-A',marfyFiles:'L0-B',hourly:'L0-B',spotHourly:'L0-B',billing:'Hx',hourlyGraphPage:'H2',acqHelp:'H2',issuedInvoices:'H2',storyAutomation:'H2',storyPage:'H2',audit:'H2',acqPortal:'H2'};
+ const categoryByNode={edc:'L0',spotSource:'L0',marfySource:'L0',edcArchive:'L0-A',spot15:'L0-A',marfyFiles:'L0-B',hourly:'L0-B',spotHourly:'L0-B',billing:'Hx',edcExport:'H2',hourlyGraphPage:'H2',acqHelp:'H2',issuedInvoices:'H2',storyAutomation:'H2',storyPage:'H2',audit:'H2',acqPortal:'H2'};
  Object.entries(nodes).forEach(([id,n])=>{n.category=categoryByNode[id]||(n.kind==='page'?'H1':null);});
  const storage={
  edc:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv'],'Archiv přijatých EDC exportů; originální exporty obsahují intervalová pole Datum, Čas od a Čas do.']],
