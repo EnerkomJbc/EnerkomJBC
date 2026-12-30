@@ -59,7 +59,7 @@
         .all-history-table-wrap { overflow-x:auto; }
         .all-history-groups { display:flex; flex-wrap:wrap; gap:10px 18px; padding:10px 12px; margin:10px 0; background:#f7faf7; border:1px solid #e2e8e2; border-radius:8px; }
         .all-history-groups label { display:inline-flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; }
-        .all-history-graph tbody tr { transition:background .15s, box-shadow .15s; cursor:default; }
+        .all-history-graph tbody tr { transition:background .15s, box-shadow .15s; }
         .all-history-graph tbody tr:hover, .all-history-graph tbody tr.linked-highlight, .all-history-graph tbody tr.period-selected { background:#e1efe1; box-shadow:inset 4px 0 #3f7543; }
         .all-history-graph tbody tr { cursor:pointer; }
         .chatgpt-link { display:inline-flex; align-items:center; gap:3px; color:#315d37; text-decoration:none; vertical-align:middle; }
@@ -322,7 +322,7 @@
     
         .source-hero-icon { display:block; width:min(620px,100%); height:auto; max-height:460px; object-fit:contain; margin:0 auto 16px; }
         .source-step-logo { display:block; width: min(190px, 85%); height:58px; object-fit:contain; margin:0 auto 10px; }
-        .source-flow { align-items:stretch; }
+        
         
 
         /* Verze 50 – kompaktní seznam odběrných míst bez změny tabulkového layoutu */
@@ -381,7 +381,7 @@
         .cleanup-report-download { flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #b9cbb9; border-radius:7px; background:#fff; color:#315d37; cursor:pointer; }
         .cleanup-report-download svg { width:21px; height:21px; }
         .cleanup-report-download:disabled { opacity:.4; cursor:not-allowed; }
-        @media(max-width:760px) { .upload-info-counts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(max-width:760px) {  }
         @media(min-width:761px) and (max-width:980px) { .upload-info-counts { grid-template-columns:repeat(3,minmax(0,1fr)); } }
         .upload-info-count strong { display:block; font-size:12px; color:#334155; }
         .upload-info-count span { display:block; margin-top:3px; color:#64748b; font-size:11px; }
