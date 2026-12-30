@@ -420,6 +420,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>ekonomika-sdileni.html</strong><p>Sestavuje měsíční Ekonomika-report z hodinových EDC dat, cenových pravidel a měsíční evidence Akvizice. Ukládá relace i předpočítané souhrny členů.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>akvizice.html</strong><p>Prohlíží měsíční přiřazení, vztahy, relace, odměny a roční výplaty. Čte Ekonomika-report a měsíční Akvizice JSON; souhrn akvizitorů zatím sčítá z reportových relací v prohlížeči.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>fakturace.html</strong><p>Pracovní přehled fakturačních částek, MARFY vydaných a přijatých dokladů, číselných řad a stavů připravenosti. Část pracovních stavů se ukládá lokálně v prohlížeči.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>bilance.html</strong><p>Bilance ENERKOMu. Načítá měsíční Ekonomika-reporty a z jejich relací počítá tržby odběratelů, částky zdrojů a akvizice, práci, MARFY a zůstatek ENERKOMu; nabízí souhrnný graf i podrobné rozpisy.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>dokumenty.html</strong><p>Nahrávání originálů do soukromého Google Drive, fronta AI analýzy a administrace členských složek. Přesuny a zatřídění vyžadují potvrzení administrátora.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>topologie.html</strong><p>Technický přehled datových toků, datových struktur, HTML stránek, programových součástí a dohledaných odkazů v repozitáři.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">HTML</div><div><strong>hourly-graph.html</strong><p>Samostatný vložený pohled hodinových dat, který používá společný grafový přepínač.</p></div></article>
@@ -736,7 +737,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 (()=> {
  const API='https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
  const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
- const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','fakturace.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
+ const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','fakturace.html','bilance.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
  const $=id=>document.getElementById(id);
  const status=$('liveMapStatus'),results=$('liveMapResults'),detail=$('liveMapDetail'),summary=$('liveMapSummary'),refresh=$('liveMapRefresh');
  if(!status||!results||!refresh)return;
@@ -903,6 +904,7 @@ members:['clenove.html','Stránka ENERKOM','page','Kartotéka · členové · EA
 economy:['ekonomika-sdileni.html','Stránka ENERKOM','page','Měsíční finanční reporty','Ekonomika načítá hodinová EDC data, cenová pravidla a měsíční Akvizice JSON; vytváří report s relacemi i souhrny členů.',['DATA_WEB/HOURLY/edc_sdileni_YYYY-MM.csv','DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/AKVIZICE/YYYY-MM.json','DATA_WEB/EKONOMIKA/report-YYYY-MM.json']],
 acquisition:['akvizice.html','Stránka ENERKOM','page','Akvizitoři · vztahy · odměny','Akvizice čte měsíční přiřazení a Ekonomika-report. Souhrny akvizitorů zatím sčítá z reportových relací v prohlížeči.',['DATA_WEB/AKVIZICE/YYYY-MM.json','DATA_WEB/EKONOMIKA/report-YYYY-MM.json']],
 finance:['fakturace.html','Stránka ENERKOM','page','Fakturace · doklady · kontrola MARFY','Pracovní přehled fakturačních částek, číselných řad, MARFY dokladů a stavů připravenosti.',['DATA_WEB/EKONOMIKA/cenove-skupiny.json','DATA_WEB/CLENOVE/eany.json','DATA_WEB/CLENOVE/clenove.json','DATA_WEB/fakturace-nastaveni.json']],
+balance:['bilance.html','Stránka ENERKOM','page','Bilance tržeb · výdajů · zůstatku','Bilance načítá měsíční Ekonomika-reporty a z reportových relací počítá tržby odběratelů, zdroje, akvizice, práci, MARFY a zůstatek ENERKOMu.',['DATA_WEB/EKONOMIKA/report-YYYY-MM.json','relations[].previous/current','GPT-data/enerkom-graf.js']],
 docs:['dokumenty.html','Stránka ENERKOM','page','Dokumenty · Upload · AI analýza','Stránka komunikuje se samostatnou Apps Script službou; zatřídění a přesuny podléhají potvrzení administrátora.',['ENERKOM-Dokumenty.gs','Google Drive/ENERKOM_DOKUMENTY/Upload']],
 topology:['topologie.html','Stránka ENERKOM','page','Technický přehled webu','Zobrazuje architekturu, datové struktury, stránky, skripty a aktuální textové reference v GitHubu.',['GitHub Trees API · větev main','Zdrojové soubory a datové JSON']],
 reports:['Ekonomika-report JSON','Měsíční datový výstup','primary','Relace · marže · nároky · souhrny členů','Měsíční report uchovává detailní relace i předpočítané souhrny akvizičních přínosů podle člena.',['relations[]','periodTotals','memberAcquisitionTotals[]']],
@@ -918,6 +920,7 @@ const E=[
 ['acqRules','economy','Měsíční Akvizice → Ekonomika-report','Report přebírá měsíční identitu akvizitorů a podíly.'],
 ['economy','reports','Ekonomika → uložený report','Výstupem je měsíční JSON s relacemi, částkami, marží a souhrny.'],
 ['reports','members','Předpočítané souhrny → Kartotéka','Kartotéka načítá memberAcquisitionTotals; jednotlivé relace znovu nesčítá.'],
+['reports','balance','Ekonomika-report → Bilance','Bilance načítá měsíční reporty a z detailních relací samostatně sestavuje finanční souhrn a rozpisy.'],
 ['reports','acquisition','Ekonomika-report → Akvizice','Akvizice čte relace a rozdělené nároky; vlastní souhrn zatím sčítá v prohlížeči.'],
 ['acqRules','acquisition','Měsíční pravidla → Akvizice','Stránka zobrazuje přiřazení a podíly pro vybraný měsíc.'],
 ['data','members','CLENOVE JSON → Kartotéka','Kartotéka čte členy, energetická místa, EAN a časové vazby.'],
