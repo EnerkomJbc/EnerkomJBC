@@ -104,14 +104,18 @@
       const sideLabels = labelLayouts.filter(label => label.isRight === side).sort((a, b) => a.desiredY - b.desiredY);
       const minLabelY = 105;
       const maxLabelY = 430;
-      const minLabelGap = 82;
+      const minLabelGap = sideLabels.length > 1
+        ? Math.min(82, (maxLabelY - minLabelY) / (sideLabels.length - 1))
+        : 82;
       sideLabels.forEach((label, index) => {
         label.labelY = Math.max(minLabelY, Math.min(maxLabelY, label.desiredY));
         if (index > 0) label.labelY = Math.max(label.labelY, sideLabels[index - 1].labelY + minLabelGap);
       });
       if (sideLabels.length && sideLabels[sideLabels.length - 1].labelY > maxLabelY) {
-        const shiftUp = sideLabels[sideLabels.length - 1].labelY - maxLabelY;
-        sideLabels.forEach(label => label.labelY -= shiftUp);
+        sideLabels[sideLabels.length - 1].labelY = maxLabelY;
+        for (let index = sideLabels.length - 2; index >= 0; index--) {
+          sideLabels[index].labelY = Math.min(sideLabels[index].labelY, sideLabels[index + 1].labelY - minLabelGap);
+        }
       }
     }
 
