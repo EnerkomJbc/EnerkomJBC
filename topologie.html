@@ -237,7 +237,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .process-legend i.external{background:#edf1f5;border-color:#aab8c5}
 .process-legend i.plan{background:#fff5df;border:1px dashed #c49a46}
 .process-expand-toggle{flex:0 0 auto;width:38px;height:36px;border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;font:700 22px/1 Arial,sans-serif;cursor:pointer}.process-section.is-expanded{width:calc(100vw - 12px);max-width:none;margin-left:calc(50% - 50vw + 6px)}.process-section.is-expanded .process-canvas{height:calc(100vh - 205px);min-height:560px}.process-section.is-expanded .process-section-head{padding:0 8px}
-.process-help-toggle,.process-layout-reset,.process-legend-toggle{flex:0 0 auto;padding:8px 11px;border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+ .process-help-toggle,.process-layout-reset,.process-legend-toggle,.process-animation-toggle{flex:0 0 auto;padding:8px 11px;border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .process-layout-reset{background:#fff;border-color:#cbd9cb;color:#526357}
 .process-canvas-wrap{width:100%;min-width:0;border:1px solid #dfe8df;border-radius:8px;background:#fbfdfb;padding:8px;overflow:hidden}
 .process-canvas{display:block;width:100%;max-width:100%;height:clamp(420px,56vw,820px);min-width:0;min-height:0;touch-action:none}
@@ -266,7 +266,11 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .process-edge.is-related{stroke:#477d4d;stroke-width:3.4;opacity:1}
 .process-edge.is-planned{stroke:#c49a46;stroke-dasharray:8 6}
 .process-edge.is-muted{opacity:.13}
-.process-edge-hit{fill:none;stroke:transparent;stroke-width:15;cursor:pointer}
+ .process-edge-hit{fill:none;stroke:transparent;stroke-width:15;cursor:pointer}
+@keyframes processEdgeFlow{to{stroke-dashoffset:-36}}
+.process-section.is-edge-animation .process-edge{stroke-dasharray:7 11;animation:processEdgeFlow 1.6s linear infinite}
+.process-section.is-edge-animation .process-edge.is-planned{stroke-dasharray:8 6}
+@media(prefers-reduced-motion:reduce){.process-section.is-edge-animation .process-edge{animation:none}}
 .process-node{cursor:grab;touch-action:none}
 .process-node:active{cursor:grabbing}
 .process-node rect{fill:#eaf3ea;stroke:#8eae90;stroke-width:1.7;rx:9}
@@ -276,8 +280,10 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 .process-node.planned rect{fill:#fff8e9;stroke:#c49a46;stroke-dasharray:6 4}
 .process-node.category-l0 rect{fill:#183a66;stroke:#10294a}
 .process-node.category-l0 text,.process-node.category-l0 .sub,.process-node.category-l0 .category-tag{fill:#fff}
-.process-node.category-l0a rect{fill:#e5d9f4;stroke:#a98bc8}
-.process-node.category-l0a text,.process-node.category-l0a .sub,.process-node.category-l0a .category-tag{fill:#4b3568}
+ .process-node.category-l0a rect{fill:#4b286d;stroke:#35194f}
+.process-node.category-l0a text,.process-node.category-l0a .sub,.process-node.category-l0a .category-tag{fill:#fff}
+.process-node.category-l0b rect{fill:#e5d9f4;stroke:#a98bc8}
+.process-node.category-l0b text,.process-node.category-l0b .sub,.process-node.category-l0b .category-tag{fill:#4b3568}
 .process-node.category-h1 rect{fill:#245b35;stroke:#19472a}
 .process-node.category-h1 text,.process-node.category-h1 .sub,.process-node.category-h1 .category-tag{fill:#fff}
 .process-node.category-h2 rect{fill:#65946b;stroke:#47794e}
@@ -305,7 +311,7 @@ CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:
 @media(max-width:700px){.process-detail-relations{grid-template-columns:1fr}.process-detail-section{margin-top:8px}}
 @media(max-width:600px){.process-section{padding:10px}.process-section-tools{align-items:stretch}.process-help-toggle,.process-layout-reset,.process-legend-toggle{flex:1 1 auto}.process-help-float{right:8px;left:8px;top:auto;bottom:8px;width:calc(100vw - 16px);height:45vh;max-height:calc(100vh - 100px)}.process-legend-float{left:8px;right:8px;top:86px;width:calc(100vw - 16px);height:38vh;max-height:calc(100vh - 100px)}}
 
-process-category-filter.category-l0,.process-legend-swatch.category-l0{background:#183a66;border-color:#10294a;color:#fff}.process-category-filter.category-l0a,.process-legend-swatch.category-l0a{background:#e5d9f4;border-color:#a98bc8;color:#4b3568}.process-category-filter.category-h1,.process-legend-swatch.category-h1{background:#245b35;border-color:#19472a;color:#fff}.process-category-filter.category-hx,.process-legend-swatch.category-hx{background:#f4f8f4;border:2px solid #c74747;color:#294d2c}.process-category-filter.category-h2,.process-legend-swatch.category-h2{background:#65946b;border-color:#47794e;color:#fff}.process-category-filter[aria-pressed="false"]{background:#e5e8e6;border:1px solid #c4cbc6;color:#78817b;filter:grayscale(1)}.process-node.is-hidden,.process-edge.is-hidden,.process-edge-hit.is-hidden{display:none}.process-node .category-tag{font-size:11px;font-weight:700}
+process-category-filter.category-l0,.process-legend-swatch.category-l0{background:#183a66;border-color:#10294a;color:#fff} .process-category-filter.category-l0a,.process-legend-swatch.category-l0a{background:#4b286d;border-color:#35194f;color:#fff}.process-category-filter.category-l0b,.process-legend-swatch.category-l0b{background:#e5d9f4;border-color:#a98bc8;color:#4b3568}.process-category-filter.category-h1,.process-legend-swatch.category-h1{background:#245b35;border-color:#19472a;color:#fff}.process-category-filter.category-hx,.process-legend-swatch.category-hx{background:#f4f8f4;border:2px solid #c74747;color:#294d2c} .process-category-filter.category-h2,.process-legend-swatch.category-h2{background:#65946b;border-color:#47794e;color:#fff}.process-category-filter[aria-pressed="false"]{background:#e5e8e6;border:1px solid #c4cbc6;color:#78817b;filter:grayscale(1)}.process-node.is-hidden,.process-edge.is-hidden,.process-edge-hit.is-hidden{display:none}.process-node .category-tag{font-size:11px;font-weight:700}
 </style>
 </head>
 <body>
@@ -332,9 +338,10 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
 <section class="process-section" aria-labelledby="processDialogTitle">
   <div class="process-section-head">
    <h2 id="processDialogTitle">Procesní relace ENERKOM</h2>
-   <div class="process-category-filters" role="group" aria-label="Zapínání a vypínání barevných skupin"><span>Skupiny:</span><button type="button" class="process-category-filter category-l0" data-process-category="L0" aria-pressed="true">L0</button><button type="button" class="process-category-filter category-l0a" data-process-category="L0-A" aria-pressed="true">L0-A</button><button type="button" class="process-category-filter category-h1" data-process-category="H1" aria-pressed="true">H1</button><button type="button" class="process-category-filter category-hx" data-process-category="Hx" aria-pressed="true">Hx</button><button type="button" class="process-category-filter category-h2" data-process-category="H2" aria-pressed="true">H2</button></div>
+   <div class="process-category-filters" role="group" aria-label="Zapínání a vypínání barevných skupin"><span>Skupiny:</span><button type="button" class="process-category-filter category-l0" data-process-category="L0" aria-pressed="true">L0</button><button type="button" class="process-category-filter category-l0a" data-process-category="L0-A" aria-pressed="true">L0-A</button><button type="button" class="process-category-filter category-l0b" data-process-category="L0-B" aria-pressed="true">L0-B</button><button type="button" class="process-category-filter category-h1" data-process-category="H1" aria-pressed="true">H1</button><button type="button" class="process-category-filter category-hx" data-process-category="Hx" aria-pressed="true">Hx</button><button type="button" class="process-category-filter category-h2" data-process-category="H2" aria-pressed="true">H2</button></div>
    <div class="process-section-tools">
     <button type="button" class="process-legend-toggle" id="processLegendToggle" aria-expanded="false" aria-controls="processLegendFloat">Legenda</button>
+    <button type="button" class="process-animation-toggle" id="processAnimationToggle" aria-pressed="false" title="Zapnout animaci datových propojení">Animace propojení: vypnuto</button>
     <button type="button" class="process-layout-reset" id="processResetLayout" title="Vrátit uzly na společné výchozí rozložení">Obnovit rozložení</button>
     <button type="button" class="process-expand-toggle" id="processExpandToggle" aria-pressed="false" aria-label="Roztáhnout diagram přes celou šířku stránky" title="Roztáhnout diagram přes celou šířku stránky">⛶</button>
     <button type="button" class="process-help-toggle" id="processHelpToggle" aria-expanded="true" aria-controls="processHelpFloat">Skrýt nápovědu</button>
@@ -344,7 +351,8 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
   <aside class="process-help-float" id="processHelpFloat" aria-label="Podrobná nápověda a detail vybraného prvku"><div class="process-help-float-head" id="processHelpFloatHead" title="Přetažením přesunete okno"><h3>Detail vybraného prvku</h3><button type="button" id="processHelpClose" aria-label="Zavřít podrobnou nápovědu">Zavřít ✕</button></div><div class="process-detail" id="processFloatingDetail"><p>Vyber uzel v diagramu.</p></div></aside>
   <aside class="process-legend-float" id="processLegendFloat" aria-label="Legenda barevného členění procesních relací" hidden><div class="process-legend-float-head" id="processLegendFloatHead" title="Přetažením přesunete okno"><h3>Legenda</h3><button type="button" id="processLegendClose" aria-label="Zavřít legendu">Zavřít ✕</button></div><div class="process-legend-content">
    <div class="process-legend-item"><span class="process-legend-swatch category-l0">L0</span><div><strong>Vnější zdroje dat</strong><p>EDC – původní data · Spotovky.cz · MARFY – ECM</p></div></div>
-   <div class="process-legend-item"><span class="process-legend-swatch category-l0a">L0-A</span><div><strong>Archivy původních dat</strong><p>SKLAD ORIGINÁLŮ EDC · Archiv SPOT · 15 min · Archiv sestav MARFY</p></div></div>
+   <div class="process-legend-item"><span class="process-legend-swatch category-l0a">L0-A</span><div><strong>Archivy původních dat</strong><p>SKLAD ORIGINÁLŮ EDC · Archiv SPOT · 15 min</p></div></div>
+   <div class="process-legend-item"><span class="process-legend-swatch category-l0b">L0-B</span><div><strong>Hodinové a MARFY</strong><p>Archiv sestav MARFY · Hodinový sklad EDC · Hodinový sklad SPOT</p></div></div>
    <div class="process-legend-item"><span class="process-legend-swatch category-h1">H1</span><div><strong>Hlavní HTML stránky</strong><p>Hlavní provozní a funkční stránky ENERKOMu.</p></div></div>
    <div class="process-legend-item"><span class="process-legend-swatch category-hx">Hx</span><div><strong>Fakturace</strong><p>Samostatně zvýrazněná stránka s červeným okrajem.</p></div></div>
    <div class="process-legend-item"><span class="process-legend-swatch category-h2">H2</span><div><strong>Společné moduly a ostatní HTML</strong><p>Automat Příběhu · Samostatný hodinový graf · Nápověda Akvizice · Faktury vydané · Příběh ENERKOMu · Kontrolní audit · Přehled pro akvizitora.</p></div></div>
@@ -1081,7 +1089,7 @@ rootsRender();
  storyCurrentData:{title:'Aktuální stav Příběhu',sub:'aktualni-stav.json',kind:'data',x:535,y:1160,w:220,h:78,level:3,status:'Automaticky aktualizovaný JSON',description:'Výstup automatu Kód.gs. Uchovává aktuální počet zdrojů, odběrných míst, členů a sdílenou energii; stránka jej načítá přímo pomocí fetch() s cache:no-store.'}
 
  };
- const categoryByNode={edc:'L0',spotSource:'L0',marfySource:'L0',edcArchive:'L0-A',spot15:'L0-A',marfyFiles:'L0-A',billing:'Hx',hourlyGraphPage:'H2',acqHelp:'H2',issuedInvoices:'H2',storyAutomation:'H2',storyPage:'H2',audit:'H2',acqPortal:'H2'};
+ const categoryByNode={edc:'L0',spotSource:'L0',marfySource:'L0',edcArchive:'L0-A',spot15:'L0-A',marfyFiles:'L0-B',hourly:'L0-B',spotHourly:'L0-B',billing:'Hx',hourlyGraphPage:'H2',acqHelp:'H2',issuedInvoices:'H2',storyAutomation:'H2',storyPage:'H2',audit:'H2',acqPortal:'H2'};
  Object.entries(nodes).forEach(([id,n])=>{n.category=categoryByNode[id]||(n.kind==='page'?'H1':null);});
  const storage={
  edc:[['DATA_WEB/2026/data_edc/',['Export-dat-*.csv','edc_sestava_sk-EnerkomJBC_01_2026-11.csv'],'Archiv přijatých EDC exportů; originální exporty obsahují intervalová pole Datum, Čas od a Čas do.']],
@@ -1232,9 +1240,10 @@ rootsRender();
 
  ];
  let selected='report';
- const activeCategories=new Set(['L0','L0-A','H1','Hx','H2']);
+ const activeCategories=new Set(['L0','L0-A','L0-B','H1','Hx','H2']);
  const processCanvas=document.getElementById('processCanvas'),resetLayout=document.getElementById('processResetLayout'),categoryFilters=document.querySelectorAll('[data-process-category]');
- const processSection=document.querySelector('.process-section'),expandToggle=document.getElementById('processExpandToggle');
+ const processSection=document.querySelector('.process-section'),expandToggle=document.getElementById('processExpandToggle'),animationToggle=document.getElementById('processAnimationToggle');
+ if(animationToggle&&processSection){animationToggle.addEventListener('click',()=>{const enabled=processSection.classList.toggle('is-edge-animation');animationToggle.setAttribute('aria-pressed',String(enabled));animationToggle.textContent='Animace propojení: '+(enabled?'zapnuto':'vypnuto');animationToggle.title=enabled?'Vypnout animaci datových propojení':'Zapnout animaci datových propojení';});}
  if(expandToggle&&processSection){expandToggle.addEventListener('click',()=>{const expanded=processSection.classList.toggle('is-expanded');expandToggle.setAttribute('aria-pressed',String(expanded));expandToggle.setAttribute('aria-label',expanded?'Vrátit diagram do běžného zobrazení':'Roztáhnout diagram přes celou šířku stránky');expandToggle.title=expanded?'Vrátit diagram do běžného zobrazení':'Roztáhnout diagram přes celou šířku stránky';expandToggle.textContent=expanded?'⤢':'⛶';updateCanvasView();});}
  const defaultPositions=Object.fromEntries(Object.entries(nodes).map(([id,n])=>[id,{x:n.x,y:n.y}]));
  const positionKey='enerkom.topologie.processPositions.v94-reference-organic-20261229';
