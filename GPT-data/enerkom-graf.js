@@ -77,7 +77,7 @@
       const pathData = createDonutSlicePath(cx, cy, outerR, innerR, startAngle, endAngle);
 
       slicesMarkup += `
-        <g class="enerkom-slice">
+        <g class="enerkom-slice" data-item-index="${index}" ${typeof config.onItemClick === "function" ? 'role="button" tabindex="0" style="cursor:pointer"' : ""}>
           <title>${item.name}: ${formatCzechNumber(item.percent, 1)} % (${formatCzechNumber(item.amount, 2)} ${currency})</title>
           <path d="${pathData}" fill="${item.color}" stroke="#ffffff" stroke-width="3" />
         </g>
@@ -133,6 +133,20 @@
         </svg>
       </div>
     `;
+
+    if (typeof config.onItemClick === "function") {
+      container.querySelectorAll(".enerkom-slice[data-item-index]").forEach((slice) => {
+        const item = enriched[Number(slice.getAttribute("data-item-index"))];
+        const activate = () => config.onItemClick(item);
+        slice.addEventListener("click", activate);
+        slice.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
   }
 
   global.EnerkomDonutChart = { render };
