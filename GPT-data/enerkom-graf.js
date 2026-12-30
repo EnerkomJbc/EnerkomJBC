@@ -45,6 +45,7 @@
     const subtitle = config.subtitle || "Sdílení energie v komunitě";
     const currency = config.currency || "Kč";
     const watermark = config.watermark || "";
+    const viewBox = config.viewBox || "0 0 900 540";
     const labelDetailsInline = config.labelDetailsInline === true;
     const items = Array.isArray(config.items) ? config.items : [];
 
@@ -122,7 +123,7 @@
         <h2 class="enerkom-chart-title">${titleMarkup}</h2>
       </header>
       <div class="enerkom-chart-svg-wrap">
-        <svg class="enerkom-chart-svg" viewBox="0 0 900 540" role="img" aria-label="${title} – celkem ${totalText}">
+        <svg class="enerkom-chart-svg" viewBox="${viewBox}" role="img" aria-label="${title} – celkem ${totalText}">
           <defs>
             <filter id="enerkom-center-shadow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
