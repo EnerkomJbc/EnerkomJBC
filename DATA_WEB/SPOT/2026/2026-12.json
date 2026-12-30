@@ -4,13 +4,13 @@
   "period": "2026-12",
   "timezone": "Europe/Prague",
   "unit": "CZK/kWh",
-  "generatedAt": "2026-12-30T21:54:24.484Z",
+  "generatedAt": "2026-12-30T22:19:51.335Z",
   "method": "Aritmetický průměr platných čtvrthodinových cen po deduplikaci podle absolutního časového okamžiku.",
   "source": {
     "provider": "Spotovky.cz",
     "resolution": "PT15M",
     "file": "DATA_WEB/2026/data_spot/spot_2026-12.csv",
-    "sha": "ae06e86f6e43dc7c8108076b71078f0b5f4e3104"
+    "sha": "47247be0147499511a4a8dbb5e94fcc186fe2764"
   },
   "coverage": {
     "daysInMonth": 31,
@@ -221,21 +221,21 @@
     },
     {
       "date": "2026-12-29",
-      "average": 1.793958333,
+      "average": 1.796041667,
       "intervals": 96,
       "expectedIntervals": 96,
       "complete": true
     },
     {
       "date": "2026-12-30",
-      "average": 2.318854167,
+      "average": 2.321666667,
       "intervals": 96,
       "expectedIntervals": 96,
       "complete": true
     }
   ],
   "monthly": {
-    "average": 5.288774306,
+    "average": 5.2889375,
     "intervals": 2880
   }
 }
