@@ -57,7 +57,7 @@ h2{font-size:17px;color:#345a37;margin:0 0 12px}
 .enerkom-chart-title{margin:0;font:700 17px Arial,sans-serif;color:#345a37;line-height:normal}
 .enerkom-chart-subtitle{display:none}
 .enerkom-chart-svg-wrap{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.enerkom-chart-svg{width:100%;height:100%;max-width:860px;max-height:100%;overflow:visible;object-fit:contain}
+.enerkom-chart-svg{width:100%;height:100%;max-width:none;max-height:100%;overflow:visible;object-fit:contain}
 .enerkom-label-line{font-family:inherit;font-size:19px;font-weight:700;fill:#111827}
 .enerkom-center-total{font-family:inherit;font-size:40px;font-weight:800;fill:#0f172a;letter-spacing:-.02em}
 @media(max-width:640px){.enerkom-label-line{font-size:21px}}
@@ -296,7 +296,9 @@ function renderPie(total,period,loaded){
   currency:"Kč",
   watermark:"DATA_WEB/pribeh/assets/ikona-budik.png",
   labelDetailsInline:false,
-  rotation:-102,
+  rotation:-62,
+  outerRadius:202,
+  innerRadius:110,
   items:values,
   onItemClick:item=>{
    const kinds={Zdroje:"sources",Akvizice:"acquisition",Práce:"work",MARFY:"marfy",ENERKOM:"enerkom"};
