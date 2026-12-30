@@ -34,6 +34,8 @@
     ].join(" ");
   }
 
+  const rotationControllers = new WeakMap();
+
   function render(selector, config) {
     const container = typeof selector === "string" ? document.querySelector(selector) : selector;
     if (!container) return;
@@ -178,6 +180,47 @@
           }
         });
       });
+    }
+
+    if (config.autoRotate === true && config.__rotationFrame !== true) {
+      let controller = rotationControllers.get(container);
+      if (!controller) {
+        controller = {angle: rotation, manual: false, pointerAngle: null, startAngle: null};
+        rotationControllers.set(container, controller);
+        container.style.touchAction = "none";
+        container.addEventListener("pointerdown", (event) => {
+          const svg = event.target.closest(".enerkom-chart-svg");
+          if (!svg) return;
+          controller.manual = true;
+          const rect = svg.getBoundingClientRect();
+          controller.pointerAngle = Math.atan2(event.clientY - rect.top - rect.height / 2, event.clientX - rect.left - rect.width / 2) * 180 / Math.PI;
+          controller.startAngle = controller.angle;
+          if (container.setPointerCapture) container.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        container.addEventListener("pointermove", (event) => {
+          if (!controller.manual || controller.pointerAngle === null) return;
+          const svg = container.querySelector(".enerkom-chart-svg");
+          if (!svg) return;
+          const rect = svg.getBoundingClientRect();
+          const pointerAngle = Math.atan2(event.clientY - rect.top - rect.height / 2, event.clientX - rect.left - rect.width / 2) * 180 / Math.PI;
+          let delta = pointerAngle - controller.pointerAngle;
+          if (delta > 180) delta -= 360;
+          if (delta < -180) delta += 360;
+          controller.angle = controller.startAngle + delta;
+          render(container, {...config, rotation: controller.angle, __rotationFrame: true});
+        });
+        const finishRotation = () => { controller.pointerAngle = null; controller.startAngle = null; };
+        container.addEventListener("pointerup", finishRotation);
+        container.addEventListener("pointercancel", finishRotation);
+        global.setInterval(() => {
+          if (controller.manual || document.hidden) return;
+          controller.angle = (controller.angle + 0.15) % 360;
+          render(container, {...config, rotation: controller.angle, __rotationFrame: true});
+        }, 100);
+      } else {
+        controller.angle = rotation;
+      }
     }
   }
 
