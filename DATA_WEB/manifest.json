@@ -229,26 +229,26 @@
       "uploaded_at": "2026-12-22T12:22:13.724Z"
     },
     {
-      "name": "Export-dat-2026-12-22-01-29-report-22_12_2026_13_29.csv",
-      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-29-report-22_12_2026_13_29.csv",
+      "name": "Export-dat-2026-12-31-08-17-report-31_12_2026_08_17.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-31-08-17-report-31_12_2026_08_17.csv",
       "source": "EDC",
       "type": "edc_vyroba",
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-22T12:30:43.074Z",
-      "uploaded_at": "2026-12-22T12:30:43.074Z"
+      "last_confirmed_at": "2026-12-31T07:21:17.569Z",
+      "uploaded_at": "2026-12-31T07:21:17.569Z"
     },
     {
-      "name": "Export-dat-2026-12-23-09-52-report-23_12_2026_09_52.csv",
-      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-23-09-52-report-23_12_2026_09_52.csv",
+      "name": "Export-dat-2026-12-31-08-18-report-31_12_2026_08_18.csv",
+      "path": "DATA_WEB/2026/data_edc/Export-dat-2026-12-31-08-18-report-31_12_2026_08_18.csv",
       "source": "EDC",
       "type": "edc_sdileni",
       "group": "EnerkomJBC_01",
       "period": "2026-12",
       "status": "current",
-      "last_confirmed_at": "2026-12-23T09:08:51.041Z",
-      "uploaded_at": "2026-12-23T09:08:51.041Z"
+      "last_confirmed_at": "2026-12-31T07:21:14.708Z",
+      "uploaded_at": "2026-12-31T07:21:14.708Z"
     },
     {
       "name": "Export-odberovych-EAN-2026-12-12.csv",
@@ -682,6 +682,8 @@
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_21-12-2026.csv",
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_22-12-2026.csv",
     "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_25-12-2026.csv",
-    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_27-12-2026.csv"
+    "DATA_WEB/2026/data_marfy/prehled_sdileni_skupiny_sk-EnerkomJBC_01_za_obdobi_01-12-2026_27-12-2026.csv",
+    "DATA_WEB/2026/data_edc/Export-dat-2026-12-23-09-52-report-23_12_2026_09_52.csv",
+    "DATA_WEB/2026/data_edc/Export-dat-2026-12-22-01-29-report-22_12_2026_13_29.csv"
   ]
 }
