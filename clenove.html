@@ -660,7 +660,21 @@ body.members-analysis-open{overflow:hidden}
  let preferenceArchivePendingStatus=null;
  const acquisitionRulesCache=new Map();
  function activeAcquisitionPeriod(){if(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
- async function loadEanAcquisitionAssignment(ean){const period=activeAcquisitionPeriod();if(!acquisitionRulesCache.has(period)){acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");return r.json();}));}const rules=await acquisitionRulesCache.get(period);if(rules.period!==period)throw Error("Měsíční evidence Akvizice neodpovídá období "+period+".");return {period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
+ async function loadAcquisitionRules(){
+  const requested=activeAcquisitionPeriod(),explicit=!!String(preferenceData.currentPeriod||"");
+  const periods=[requested];
+  if(!explicit){
+   let [year,month]=requested.split("-").map(Number);
+   for(let i=0;i<24;i++){month--;if(month<1){month=12;year--;}periods.push(year+"-"+String(month).padStart(2,"0"));}
+  }
+  let lastError=null;
+  for(const period of periods){
+   if(!acquisitionRulesCache.has(period))acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");const value=await r.json();if(value.period!==period||!Array.isArray(value.assignments))throw Error("Měsíční evidence Akvizice za "+period+" nemá platnou strukturu.");return value;}));
+   try{return await acquisitionRulesCache.get(period);}catch(error){lastError=error;}
+  }
+  throw lastError||Error("Není dostupná žádná měsíční evidence Akvizice.");
+ }
+ async function loadEanAcquisitionAssignment(ean){const rules=await loadAcquisitionRules();return {period:rules.period,assignment:(rules.assignments||[]).find(x=>String(x.ean)===String(ean))||null};}
  function memberHasAcquisition(memberId){return (data.acquisitionAssignments||[]).some(a=>a.directAcquirerMemberId===memberId||a.indirectAcquirerMemberId===memberId);}
  const acquisitionSummaryCache=new Map();
  async function loadMemberAcquisitionSummary(memberId){
@@ -2067,7 +2081,7 @@ body.members-analysis-open{overflow:hidden}
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/energeticka-mista.json",{force:true,cacheBust:true}).then(JSON.parse),
   window.ENERKOM_DATA_CORE.csv("DATA_WEB/CLENOVE/eany.json",{force:true,cacheBust:true}).then(JSON.parse),
   fetch(BILLING_JSON_URL+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fakturace-nastaveni.json (HTTP "+r.status+")");return r.json();}),
-  fetch("DATA_WEB/AKVIZICE/"+activeAcquisitionPeriod()+".json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)
+  loadAcquisitionRules().catch(error=>{console.warn("Kartotéka – měsíční evidence Akvizice není dostupná:",error);return null;})
  ]).then(([members,sites,eans,loadedBillingSettings,loadedAcquisitionRules])=>{
   if(!Array.isArray(members)||!Array.isArray(sites)||!Array.isArray(eans))throw Error("Základní soubory kartotéky nemají očekávanou strukturu.");
   data={members,sites,eans,acquisitionAssignments:Array.isArray(loadedAcquisitionRules?.assignments)?loadedAcquisitionRules.assignments:[]};
