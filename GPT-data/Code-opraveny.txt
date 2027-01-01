@@ -2551,7 +2551,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       var assemblyPrefix = 'DATA_WEB/' + year + '/data_edc/';
       var assemblyCandidates = Object.keys(githubFiles).filter(function (path) {
         return path.indexOf(assemblyPrefix) === 0 &&
-          /^Export-odberovych-EAN-\\d{4}-\\d{2}-\\d{2}\\.csv$/i.test(path.slice(assemblyPrefix.length)) &&
+          /^Export-odberovych-EAN-\d{4}-\d{2}-\d{2}\.csv$/i.test(path.slice(assemblyPrefix.length)) &&
           path.slice(assemblyPrefix.length).indexOf('Export-odberovych-EAN-' + period + '-') === 0;
       });
       if (assemblyCandidates.length > 1) {
