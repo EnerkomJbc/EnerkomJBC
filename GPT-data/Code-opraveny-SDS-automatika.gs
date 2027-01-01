@@ -2459,7 +2459,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
   hourlyFiles.forEach(function (file) { affectedPeriods[file.period] = true; });
   assemblyItems.forEach(function (entry) {
     var period = String(entry.item.monthKey || mesicKlicDavky_(entry.item.period));
-    if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
       throw new Error('Neplatné měsíční období EDC sestavy: ' + period);
     }
     affectedPeriods[period] = true;
@@ -2727,8 +2727,8 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
 // Převede měsíční EDC sestavu na metadata platnosti relací pro SDS.
 // Každá dvojice EANd–EANo se předává právě jednou s přesným intervalem.
 function sdsParseRelationPeriodsUpload_(csvContent, year, month) {
-  var content = String(csvContent || '').replace(/^\\uFEFF/, '');
-  var firstLine = content.split(/\\r?\\n/)[0];
+  var content = String(csvContent || '').replace(/^\uFEFF/, '');
+  var firstLine = content.split(/\r?\n/)[0];
   var delimiter = zjistiOddelovacCSV_(firstLine);
   var rows = Utilities.parseCsv(content, delimiter);
   if (!rows || rows.length < 2) {
@@ -2737,8 +2737,8 @@ function sdsParseRelationPeriodsUpload_(csvContent, year, month) {
 
   function norm(value) {
     return String(value == null ? '' : value).trim().toLowerCase()
-      .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
-      .replace(/\\s+/g, '');
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '');
   }
   var header = rows[0].map(norm);
   var indexes = {};
@@ -2752,12 +2752,12 @@ function sdsParseRelationPeriodsUpload_(csvContent, year, month) {
 
   function isoDate(value, label, rowNumber) {
     var raw = String(value == null ? '' : value).trim();
-    var match = raw.match(/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/);
+    var match = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
     var y, m, d;
     if (match) {
       d = Number(match[1]); m = Number(match[2]); y = Number(match[3]);
     } else {
-      match = raw.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+      match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (match) {
         y = Number(match[1]); m = Number(match[2]); d = Number(match[3]);
       }
@@ -2782,7 +2782,7 @@ function sdsParseRelationPeriodsUpload_(csvContent, year, month) {
     if (!row || !row.some(function(v) { return String(v == null ? '' : v).trim() !== ''; })) return;
 
     var eanO = String(row[indexes.eano] || '').trim();
-    if (!/^\\d{18}$/.test(eanO)) {
+    if (!/^\d{18}$/.test(eanO)) {
       throw new Error('Neplatné EANo v EDC sestavě, řádek ' + rowNumber + ': ' + eanO);
     }
     var dateFrom = isoDate(row[indexes.datumod], 'DatumOd', rowNumber);
@@ -2796,7 +2796,7 @@ function sdsParseRelationPeriodsUpload_(csvContent, year, month) {
       if (column === undefined) continue;
       var eanD = String(row[column] || '').trim();
       if (!eanD) continue;
-      if (!/^\\d{18}$/.test(eanD)) {
+      if (!/^\d{18}$/.test(eanD)) {
         throw new Error('Neplatné EANd' + i + ' v EDC sestavě, řádek ' + rowNumber + ': ' + eanD);
       }
       var key = eanD + '-' + eanO;
