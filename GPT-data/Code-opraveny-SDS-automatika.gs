@@ -2585,6 +2585,24 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
     // Bez něj nelze bezpečně určit, které dny relace skutečně existovala.
     var assemblyPath = 'DATA_WEB/' + year + '/data_edc/edc_sestava_sk-EnerkomJBC_01_' + period + '.csv';
     var assemblyFile = readGitHubBlob(assemblyPath);
+
+    // Starší archivní snapshot EDC může být uložen pouze jako původní
+    // Export-odberovych-EAN-YYYY-MM-DD.csv. Použijeme jej jen tehdy,
+    // když pro období neexistuje měsíční výřez a v archivu je jediný kandidát.
+    if (!assemblyFile) {
+      var exportPrefix = 'DATA_WEB/' + year + '/data_edc/';
+      var exportPaths = Object.keys(githubFiles).filter(function(path) {
+        if (path.indexOf(exportPrefix) !== 0) return false;
+        return /^Export-odberovych-EAN-\\d{4}-\\d{2}-\\d{2}\\.csv$/i.test(path.slice(exportPrefix.length));
+      });
+      if (exportPaths.length === 1) {
+        assemblyPath = exportPaths[0];
+        assemblyFile = readGitHubBlob(assemblyPath);
+      } else if (exportPaths.length > 1 && sharing) {
+        throw new Error('Pro SDS ' + period + ' chybí měsíční EDC sestava a archiv obsahuje více exportních snapshotů; nelze bezpečně vybrat zdroj platnosti relací.');
+      }
+    }
+
     var relationPeriods = [];
     if (assemblyFile) {
       relationPeriods = sdsParseRelationPeriodsUpload_(assemblyFile.content, year, month);
