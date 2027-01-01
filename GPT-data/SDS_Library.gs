@@ -160,52 +160,35 @@ var SDS = (function () {
     });
   }
 
-  function buildSharing(parsed, source, expected) {
-    var relNames = parsed ? parsed.header.slice(4) : [], relMap = Object.create(null);
-    relNames.forEach(function (name) {
-      var m = /^(\d{18})-(\d{18})$/.exec(name);
-      if (!m) fail('Neplatný název sloupce sdílení: ' + name);
-      relMap[name] = { eanD: m[1], eanO: m[2] };
-    });
-    function aggregate(keys) {
-      var relations = [], eanTotals = Object.create(null), missingCells = 0;
-      relNames.forEach(function (name, colIndex) {
-        var totalValues = [], missing = 0, availableCells = 0;
-        keys.forEach(function (key) {
-          var row = source && source.records[key];
-          if (!row) return;
-          var value = parseNumber(row[colIndex + 4]);
-          if (value === null) { missing++; missingCells++; }
-          else { availableCells++; if (value > 0) totalValues.push(value); }
-        });
-        var sum = availableCells ? round2(sumExact(totalValues)) : null;
-        var meta = relMap[name];
-        relations.push({ eanD: meta.eanD, eanO: meta.eanO, kwh: sum, missingIntervals: missing });
-        [meta.eanD, meta.eanO].forEach(function (ean) {
-          if (!eanTotals[ean]) eanTotals[ean] = { sum: 0, available: false };
-          if (sum !== null) { eanTotals[ean].sum += sum; eanTotals[ean].available = true; }
-        });
+
+  function normalizeRelationPeriods(input,sharingParsed,year,month){
+    var map=Object.create(null),names=sharingParsed?sharingParsed.header.slice(4):[];
+    if(!Array.isArray(input)||!input.length){names.forEach(function(n){var m=/^(\d{18})-(\d{18})$/.exec(n);map[n]={eanD:m[1],eanO:m[2],dateFrom:isoDate(year,month,1),dateTo:isoDate(year,month,new Date(Date.UTC(year,month,0)).getUTCDate())};});return map;}
+    input.forEach(function(x){if(!x||!/^\d{18}$/.test(String(x.eanD||''))||!/^\d{18}$/.test(String(x.eanO||'')))fail('Neplatná relace v metadatech platnosti.');var k=x.eanD+'-'+x.eanO;if(map[k])fail('Duplicitní platnost relace '+k+'.');if(!/^\d{4}-\d{2}-\d{2}$/.test(String(x.dateFrom||''))||!/^\d{4}-\d{2}-\d{2}$/.test(String(x.dateTo||''))||x.dateFrom>x.dateTo)fail('Neplatný interval platnosti relace '+k+'.');map[k]={eanD:x.eanD,eanO:x.eanO,dateFrom:x.dateFrom,dateTo:x.dateTo};});
+    if(names.length!==Object.keys(map).length)fail('Počet relací v EDC sestavě nesouhlasí s hodinovým CSV sdílení.');
+    names.forEach(function(n){if(!map[n])fail('V EDC sestavě chybí platnost relace '+n+'.');});Object.keys(map).forEach(function(n){if(names.indexOf(n)<0)fail('EDC sestava obsahuje relaci mimo hodinové CSV: '+n+'.');});return map;
+  }
+  function activeKeysForRelation(keys,r){return keys.filter(function(k){var d=k.slice(0,10);return d>=r.dateFrom&&d<=r.dateTo;});}
+  function activeKeysForEan(keys,ean,role,periods){if(role==='D')return keys.slice();var a=Object.create(null);Object.keys(periods).forEach(function(k){var r=periods[k];if(r.eanO===ean)activeKeysForRelation(keys,r).forEach(function(t){a[t]=true;});});return keys.filter(function(k){return!!a[k];});}
+
+
+  function buildSharing(parsed,source,expected,relationPeriods){
+    var names=parsed?parsed.header.slice(4):[];
+    function aggregate(keys){var relations=[],eans=Object.create(null),missingCells=0;
+      names.forEach(function(n,ci){var m=relationPeriods[n],active=activeKeysForRelation(keys,m);
+        if(!active.length){relations.push({eanD:m.eanD,eanO:m.eanO,kwh:null,missingIntervals:0,active:false,status:'notApplicable'});return;}
+        var values=[],missing=0,available=0;active.forEach(function(k){var row=source&&source.records[k];if(!row)return;var v=parseNumber(row[ci+4]);if(v===null){missing++;missingCells++;}else{available++;if(v>0)values.push(v);}});
+        var sum=available?round2(sumExact(values)):null;relations.push({eanD:m.eanD,eanO:m.eanO,kwh:sum,missingIntervals:missing,active:true,status:'active'});
+        [m.eanD,m.eanO].forEach(function(e){if(!eans[e])eans[e]={sum:0,available:false};if(sum!==null){eans[e].sum+=sum;eans[e].available=true;}});
       });
-      var eans = Object.keys(eanTotals).map(function (ean) {
-        var isProducer = relNames.some(function (n) { return relMap[n].eanD === ean; });
-        return { ean: ean, direction: isProducer ? 'výroba' : 'spotřeba', kwh: eanTotals[ean].available ? round2(eanTotals[ean].sum) : null };
-      });
-      return { relations: relations, eans: eans, missingCells: missingCells };
+      var er=Object.keys(eans).map(function(e){var producer=names.some(function(n){return relationPeriods[n].eanD===e;});return{ean:e,direction:producer?'výroba':'spotřeba',kwh:eans[e].available?round2(eans[e].sum):null};});
+      return{relations:relations,eans:er,missingCells:missingCells};
     }
-    var monthly = aggregate(expected.all), daily = [];
-    Object.keys(expected.byDate).forEach(function (date) {
-      var one = aggregate(expected.byDate[date]);
-      daily.push({ date: date, missingCells: one.missingCells, relations: one.relations, eans: one.eans });
-    });
-    return {
-      monthly: { totalSharedKwh: source && monthly.relations.some(function (r) { return r.kwh !== null; }) ? round2(monthly.relations.reduce(function (a, r) { return a + (r.kwh === null ? 0 : r.kwh); }, 0)) : null, relations: monthly.relations, eans: monthly.eans },
-      daily: daily.map(function (d) { if (!source) d.missingCells = null; return d; }),
-      missingCells: source ? monthly.missingCells : null,
-      relationCount: relNames.length
-    };
+    var monthly=aggregate(expected.all),daily=Object.keys(expected.byDate).map(function(d){var a=aggregate(expected.byDate[d]);return{date:d,missingCells:a.missingCells,relations:a.relations,eans:a.eans};});
+    return{monthly:{totalSharedKwh:source&&monthly.relations.some(function(r){return r.active&&r.kwh!==null;})?round2(monthly.relations.reduce(function(a,r){return a+(r.kwh===null?0:r.kwh);},0)):null,relations:monthly.relations,eans:monthly.eans},daily:daily.map(function(d){if(!source)d.missingCells=null;return d;}),missingCells:source?monthly.missingCells:null,relationCount:names.length};
   }
 
-  function buildEdc(production, sharing, expected) {
+  function buildEdc(production, sharing, expected, relationPeriods) {
     var eanRoles = Object.create(null), productionEans = [];
     function registerEan(ean, role) {
       if (!eanRoles[ean]) { eanRoles[ean] = role; productionEans.push(ean); }
@@ -254,8 +237,8 @@ var SDS = (function () {
       { key: 'consumption', direction: 'spotřeba', col: function (e) { return 'IN-' + e + '-O'; }, transform: function (v) { return Math.abs(v); } },
       { key: 'import', direction: 'spotřeba', col: function (e) { return 'OUT-' + e + '-O'; }, transform: function (v) { return Math.abs(v); } }
     ];
-    function metricValue(ean, metric, keys) {
-      var expectedKeys = keys, cov = sourceCoverage(production, expectedKeys, metric.col(ean));
+    function metricValue(ean, role, metric, keys) {
+      var expectedKeys = activeKeysForEan(keys,ean,role,relationPeriods), cov = sourceCoverage(production, expectedKeys, metric.col(ean));
       if (cov.available) {
         var values = [];
         expectedKeys.forEach(function (key) {
@@ -271,14 +254,14 @@ var SDS = (function () {
     var monthlyEans = productionEans.map(function (ean) {
       var role = eanRoles[ean], item = { ean: ean, direction: role === 'D' ? 'výroba' : 'spotřeba' };
       metrics.filter(function (metric) { return role === 'D' ? (metric.key === 'production' || metric.key === 'export') : (metric.key === 'consumption' || metric.key === 'import'); })
-        .forEach(function (metric) { item[metric.key] = metricValue(ean, metric, expected.all); });
+        .forEach(function (metric) { item[metric.key] = metricValue(ean,role,metric,expected.all); });
       return item;
     });
     var daily = Object.keys(expected.byDate).map(function (date) {
       var dayEans = productionEans.map(function (ean) {
         var role = eanRoles[ean], item = { ean: ean, direction: role === 'D' ? 'výroba' : 'spotřeba' };
         metrics.filter(function (metric) { return role === 'D' ? (metric.key === 'production' || metric.key === 'export') : (metric.key === 'consumption' || metric.key === 'import'); })
-          .forEach(function (metric) { item[metric.key] = metricValue(ean, metric, expected.byDate[date]); });
+          .forEach(function (metric) { item[metric.key] = metricValue(ean,role,metric,expected.byDate[date]); });
         return item;
       });
       return { date: date, eans: dayEans };
@@ -299,38 +282,19 @@ var SDS = (function () {
     };
   }
 
-  function attachBalances(edc, shared, sharingSource, expected) {
-    function findEan(list, ean) {
-      for (var i = 0; i < list.length; i++) if (list[i].ean === ean) return list[i];
-      return null;
+
+  function attachBalances(edc,shared,sharingSource,expected,relationPeriods){
+    function findEan(list,e){for(var i=0;i<list.length;i++)if(list[i].ean===e)return list[i];return null;}
+    function balanceFor(item,period,source,keys){var e=item.ean;if(!source)return{status:'incomplete',edcKwh:null,sharedKwh:null,deltaKwh:null};
+      var rels=period.relations.filter(function(r){return(r.eanD===e||r.eanO===e)&&r.active!==false;});if(!rels.length)return{status:'notApplicable',edcKwh:null,sharedKwh:null,deltaKwh:null};
+      var role=item.direction==='výroba'?'D':'O',active=activeKeysForEan(keys.all,e,role,relationPeriods);if(!active.length)return{status:'notApplicable',edcKwh:null,sharedKwh:null,deltaKwh:null};
+      var se=findEan(period.eans,e),a=role==='D'?item.production:item.consumption,b=role==='D'?item.export:item.import;
+      var rows=sourceLevelCoverage(source,{all:active}).complete,complete=rels.every(function(r){return r.missingIntervals===0;});
+      if(!a||!b||!a.complete||!b.complete||!rows||!complete||!se||se.kwh===null)return{status:'incomplete',edcKwh:a&&b&&a.kwh!==null&&b.kwh!==null?sumExact([a.kwh,-b.kwh]):null,sharedKwh:se?se.kwh:null,deltaKwh:null};
+      var v=sumExact([a.kwh,-b.kwh]),delta=sumExact([v,-se.kwh]);return{status:Math.abs(delta)<=0.000001?'valid':'invalid',edcKwh:v,sharedKwh:se.kwh,deltaKwh:delta};
     }
-    function balanceFor(eanItem, sharedPeriod, sharedSource, expectedKeys) {
-      var ean = eanItem.ean;
-      if (!sharedSource) return { status: 'incomplete', edcKwh: null, sharedKwh: null, deltaKwh: null };
-      var relations = sharedPeriod.relations.filter(function (r) { return r.eanD === ean || r.eanO === ean; });
-      if (!relations.length) return { status: 'notApplicable', edcKwh: null, sharedKwh: null, deltaKwh: null };
-      var sharedEan = findEan(sharedPeriod.eans, ean);
-      var leftA = eanItem.direction === 'výroba' ? eanItem.production : eanItem.consumption;
-      var leftB = eanItem.direction === 'výroba' ? eanItem.export : eanItem.import;
-      var rowsComplete = sourceLevelCoverage(sharedSource, expectedKeys).complete;
-      var relationComplete = relations.every(function (r) { return r.missingIntervals === 0; });
-      if (!leftA || !leftB || !leftA.complete || !leftB.complete || !rowsComplete || !relationComplete || !sharedEan || sharedEan.kwh === null) {
-        return { status: 'incomplete', edcKwh: leftA && leftB && leftA.kwh !== null && leftB.kwh !== null ? sumExact([leftA.kwh, -leftB.kwh]) : null, sharedKwh: sharedEan ? sharedEan.kwh : null, deltaKwh: null };
-      }
-      var edcKwh = sumExact([leftA.kwh, -leftB.kwh]);
-      var delta = sumExact([edcKwh, -sharedEan.kwh]);
-      return { status: Math.abs(delta) <= 0.000001 ? 'valid' : 'invalid', edcKwh: edcKwh, sharedKwh: sharedEan.kwh, deltaKwh: delta };
-    }
-    edc.monthly.eans.forEach(function (item) {
-      item.balance = balanceFor(item, shared.monthly, sharingSource, expected);
-    });
-    edc.daily.forEach(function (day) {
-      var sharedDay = null;
-      for (var i = 0; i < shared.daily.length; i++) if (shared.daily[i].date === day.date) { sharedDay = shared.daily[i]; break; }
-      day.eans.forEach(function (item) {
-        item.balance = sharedDay ? balanceFor(item, sharedDay, sharingSource, { all: Object.keys(sharingSource ? sharingSource.records : {}).filter(function (key) { return key.indexOf(day.date + '|') === 0; }) }) : { status: 'incomplete', edcKwh: null, sharedKwh: null, deltaKwh: null };
-      });
-    });
+    edc.monthly.eans.forEach(function(e){e.balance=balanceFor(e,shared.monthly,sharingSource,expected);});
+    edc.daily.forEach(function(d){var sd=null;for(var i=0;i<shared.daily.length;i++)if(shared.daily[i].date===d.date){sd=shared.daily[i];break;}d.eans.forEach(function(e){e.balance=sd?balanceFor(e,sd,sharingSource,{all:expected.byDate[d.date]}):{status:'incomplete',edcKwh:null,sharedKwh:null,deltaKwh:null};});});
   }
 
   function keyAlignment(production, sharing) {
@@ -372,7 +336,7 @@ var SDS = (function () {
   }
 
 
-  function buildEconomy(shared, pricingPairs, sharingParsed, sharingSource, expected) {
+  function buildEconomy(shared, pricingPairs, sharingParsed, sharingSource, expected, relationPeriods) {
     if (!shared || !shared.monthly || !Array.isArray(shared.monthly.relations)) return null;
     if (!Array.isArray(pricingPairs)) fail('Chybí měsíční cenový snapshot pricingPairs.');
     var rates = Object.create(null);
@@ -396,6 +360,7 @@ var SDS = (function () {
       relations.forEach(function (relation) {
         var key = relation.eanD + '-' + relation.eanO, rate = rates[key];
         if (!rate) fail('Chybí cenové pravidlo pro relaci ' + key + '.');
+        if(relation.active===false){relationRows.push({eanD:relation.eanD,eanO:relation.eanO,kwh:null,sourceRate:rate.sourceRate,consumerRate:rate.consumerRate,sourceAmount:null,consumerAmount:null,margin:null,workKwh:null,workAmount:null,marfyAmount:null,marginGroup:'notApplicable',missingIntervals:0,active:false,status:'notApplicable'});return;}
         var kwh = relation.kwh;
         var sourceAmount = kwh === null ? null : kwh * rate.sourceRate;
         var consumerAmount = kwh === null ? null : kwh * rate.consumerRate;
@@ -404,7 +369,7 @@ var SDS = (function () {
         var workAmount = workKwh === null ? null : workKwh * WORK_RATE_PER_KWH;
         var marfyAmount = kwh === null ? null : kwh * MARFY_RATE_PER_KWH;
         var group = margin === null ? 'incomplete' : (margin > 0 ? 'positiveMargin' : (margin < 0 ? 'negativeMargin' : 'zeroMargin'));
-        relationRows.push({ eanD: relation.eanD, eanO: relation.eanO, kwh: kwh, sourceRate: rate.sourceRate, consumerRate: rate.consumerRate, sourceAmount: sourceAmount, consumerAmount: consumerAmount, margin: margin, workKwh: workKwh, workAmount: workAmount, marfyAmount: marfyAmount, marginGroup: group, missingIntervals: relation.missingIntervals });
+        relationRows.push({ eanD: relation.eanD, eanO: relation.eanO, kwh: kwh, sourceRate: rate.sourceRate, consumerRate: rate.consumerRate, sourceAmount: sourceAmount, consumerAmount: consumerAmount, margin: margin, workKwh: workKwh, workAmount: workAmount, marfyAmount: marfyAmount, marginGroup: group, missingIntervals: relation.missingIntervals, active:true, status:'active' });
         total.relations++;
         if (kwh !== null) { total.kwh += kwh; total.sourceAmount += sourceAmount; total.consumerAmount += consumerAmount; total.margin += margin; total.workKwh += workKwh; total.workAmount += workAmount; total.marfyAmount += marfyAmount; }
         var bucket = groups[group]; bucket.relations++;
@@ -421,8 +386,10 @@ var SDS = (function () {
     function allRelationsForKeys(keys) {
       var names = sharingParsed.header.slice(4);
       return names.map(function (name, colIndex) {
+        var meta=relationPeriods[name],active=activeKeysForRelation(keys,meta);
+        if(!active.length)return{eanD:meta.eanD,eanO:meta.eanO,kwh:null,missingIntervals:0,active:false,status:'notApplicable'};
         var values = [], missing = 0, available = 0;
-        keys.forEach(function (key) {
+        active.forEach(function (key) {
           var row = sharingSource.records[key];
           if (!row) return;
           var value = parseNumber(row[colIndex + 4]);
@@ -430,7 +397,7 @@ var SDS = (function () {
           else { available++; if (value > 0) values.push(value); }
         });
         var match = /^(\d{18})-(\d{18})$/.exec(name);
-        return { eanD: match[1], eanO: match[2], kwh: available ? sumExact(values) : null, missingIntervals: missing };
+        return {eanD:match[1],eanO:match[2],kwh:available?sumExact(values):null,missingIntervals:missing,active:true,status:'active'};
       });
     }
     return {
@@ -465,10 +432,11 @@ var SDS = (function () {
     validateExpectedKeys(sharing, expected, 'Sdílení');
 
     if (sharing && !Array.isArray(input.pricingPairs)) fail('Pro SDS je nutný měsíční cenový snapshot pricingPairs.');
-    var shared = buildSharing(sharingParsed, sharing, expected);
-    var economy = sharing ? buildEconomy(shared, input.pricingPairs, sharingParsed, sharing, expected) : null;
-    var edc = buildEdc(production, sharing, expected);
-    attachBalances(edc, shared, sharing, expected);
+    var relationPeriods=normalizeRelationPeriods(input.relationPeriods,sharingParsed,year,month);
+    var shared=buildSharing(sharingParsed,sharing,expected,relationPeriods);
+    var economy=sharing?buildEconomy(shared,input.pricingPairs,sharingParsed,sharing,expected,relationPeriods):null;
+    var edc=buildEdc(production,sharing,expected,relationPeriods);
+    attachBalances(edc,shared,sharing,expected,relationPeriods);
     var result = {
       schemaVersion: 1,
       period: period,
@@ -573,7 +541,9 @@ var SDS = (function () {
         result.edc.daily.forEach(function (day) {
           var dailyEan = null;
           for (var i = 0; i < day.eans.length; i++) if (day.eans[i].ean === monthlyEan.ean) { dailyEan = day.eans[i]; break; }
-          if (!dailyEan || !dailyEan[metricKey] || !dailyEan[metricKey].complete || dailyEan[metricKey].kwh === null) fail('Měsíční veličina je úplná, ale denní hodnota chybí: ' + monthlyEan.ean + '/' + metricKey + '.');
+          if (!dailyEan || !dailyEan[metricKey]) fail('Měsíční veličina je úplná, ale denní hodnota chybí: ' + monthlyEan.ean + '/' + metricKey + '.');
+          if (dailyEan[metricKey].expectedRows === 0) return;
+          if (!dailyEan[metricKey].complete || dailyEan[metricKey].kwh === null) fail('Měsíční veličina je úplná, ale denní hodnota chybí: ' + monthlyEan.ean + '/' + metricKey + '.');
           dailyValues.push(dailyEan[metricKey].kwh);
         });
         if (Math.abs(sumExact(dailyValues) - monthlyMetric.kwh) > 0.000001) fail('Denní a měsíční EDC součty nesouhlasí: ' + monthlyEan.ean + '/' + metricKey + '.');
