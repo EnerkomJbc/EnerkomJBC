@@ -509,7 +509,18 @@ var SDS = (function () {
       result.economy.monthly.relations.forEach(function (mr) {
         var k = 0, s = 0, c = 0, m = 0, w = 0, f = 0;
         result.economy.daily.forEach(function (day) { day.relations.forEach(function (r) { if (r.eanD === mr.eanD && r.eanO === mr.eanO && r.kwh !== null) { k += r.kwh; s += r.sourceAmount; c += r.consumerAmount; m += r.margin; w += r.workAmount; f += r.marfyAmount; } }); });
-        if (mr.kwh !== null && (Math.abs(round2(k) - round2(mr.kwh)) > 0.000001 || Math.abs(round2(s) - round2(mr.sourceAmount)) > 0.000001 || Math.abs(round2(c) - round2(mr.consumerAmount)) > 0.000001 || Math.abs(round2(m) - round2(mr.margin)) > 0.000001 || Math.abs(round2(w) - round2(mr.workAmount)) > 0.000001 || Math.abs(round2(f) - round2(mr.marfyAmount)) > 0.000001)) fail('Denní a měsíční ekonomická relace nesouhlasí: ' + mr.eanD + '/' + mr.eanO + '.');
+        if (mr.kwh !== null) {
+          var diagnostic = {
+            kWh: { daily: round2(k), monthly: round2(mr.kwh), diff: round2(k) - round2(mr.kwh) },
+            sourceAmount: { daily: round2(s), monthly: round2(mr.sourceAmount), diff: round2(s) - round2(mr.sourceAmount) },
+            consumerAmount: { daily: round2(c), monthly: round2(mr.consumerAmount), diff: round2(c) - round2(mr.consumerAmount) },
+            margin: { daily: round2(m), monthly: round2(mr.margin), diff: round2(m) - round2(mr.margin) },
+            workAmount: { daily: round2(w), monthly: round2(mr.workAmount), diff: round2(w) - round2(mr.workAmount) },
+            marfyAmount: { daily: round2(f), monthly: round2(mr.marfyAmount), diff: round2(f) - round2(mr.marfyAmount) }
+          };
+          var relationMismatch = Object.keys(diagnostic).some(function (key) { return Math.abs(diagnostic[key].diff) > 0.000001; });
+          if (relationMismatch) fail('Denní a měsíční ekonomická relace nesouhlasí: ' + mr.eanD + '/' + mr.eanO + ' | ' + JSON.stringify(diagnostic));
+        }
       });
     }
     result.edc.monthly.eans.forEach(function (e) {
