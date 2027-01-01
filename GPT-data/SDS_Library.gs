@@ -221,6 +221,30 @@ var SDS = (function () {
       if (!m) fail('Neplatný sloupec relace ve sdílení: ' + name);
       registerEan(m[1], 'D'); registerEan(m[2], 'O');
     });
+    /*
+     * Význam dvojice IN/OUT v původním EDC exportu (pro každý EAN):
+     *
+     *   IN-D  = naměřená dodávka výrobního EANd před odečtením sdílení.
+     *   OUT-D = zbytková dodávka EANd do sítě po vyhodnocení sdílení.
+     *   IN-O  = naměřený odběr spotřebního EANo před zohledněním sdílení.
+     *   OUT-O = zbytkový odběr EANo ze sítě po zohlednění sdílení.
+     *
+     * IN a OUT nejsou dvě znaménkové strany jednoho toku. Jsou to dvě
+     * hodnoty pro tentýž EAN před/po zohlednění sdílení. EDC používá
+     * záporné znaménko pro odběr a kladné pro dodávku.
+     *
+     * Kontrola proti běžícímu webu: hourly-graph.js používá IN-D jako
+     * výrobu, IN-O jako spotřebu a sdílení načítá samostatně z relací
+     * EANd-EANo. SDS proto zachovává IN/OUT odděleně:
+     *   EANd: IN-D - OUT-D = součet sdílení z EANd
+     *   EANo: abs(IN-O) - abs(OUT-O) = součet sdílení do EANo
+     *
+     * Poznámka k původu definice: veřejný manuál EDC popisuje naměřené
+     * a sdílením upravené hodnoty i jejich znaménka, ale explicitní
+     * slovníček hlaviček IN/OUT neuvádí. Výše uvedené přiřazení je proto
+     * doloženo strukturou exportu, bilanční shodou na datech a návazností
+     * na živý web; neodvozovat ho pouze z názvů sloupců.
+     */
     var metrics = [
       { key: 'production', direction: 'výroba', col: function (e) { return 'IN-' + e + '-D'; }, transform: function (v) { return v; } },
       { key: 'export', direction: 'výroba', col: function (e) { return 'OUT-' + e + '-D'; }, transform: function (v) { return v; } },
