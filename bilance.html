@@ -472,6 +472,9 @@ async function load(){
     if(sdsShared!==null&&Number.isFinite(sdsShared)){
      sharedByPeriod.set(p,sdsShared);
      applySdsSharing(values,sdsShared);
+     // Finanční rozpad zdrojů, odběratelů, akvizice a Back-office zůstává z Ekonomika-reportu.
+     // MARFY se načítá výhradně ze SDS, aby se nesčítala dvakrát.
+     collectDetails(report,details,memberMap,eanMap,siteMap,false);
      collectSdsDetails(sds,details,memberMap,eanMap,siteMap,report.source?.dateTo||sds.source?.dateTo);
     }else{
      if(sds)sdsCoverageWarnings.push(monthLabel(p)+": SDS nepokrývá stejné období jako Ekonomika-report");
