@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "description": "Seznam CSV souborů uložených v DATA_WEB. Cesty jsou relativní ke kořeni GitHub Pages.",
   "files": [
     {
@@ -632,8 +632,19 @@
       "group": "EnerkomJBC_01",
       "period": "2027-01",
       "status": "current",
-      "last_confirmed_at": "2026-12-13T21:44:13.020Z",
-      "uploaded_at": "2026-12-13T21:44:13.020Z"
+      "last_confirmed_at": "2027-01-01T23:20:34.167Z",
+      "uploaded_at": "2027-01-01T23:20:34.167Z"
+    },
+    {
+      "name": "edc_sestava_sk-EnerkomJBC_01_2027-02.csv",
+      "path": "DATA_WEB/2027/data_edc/edc_sestava_sk-EnerkomJBC_01_2027-02.csv",
+      "source": "EDC",
+      "type": "edc_sestava",
+      "group": "EnerkomJBC_01",
+      "period": "2027-02",
+      "status": "current",
+      "last_confirmed_at": "2027-01-01T23:20:34.167Z",
+      "uploaded_at": "2027-01-01T23:20:34.167Z"
     },
     {
       "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2027-01.csv",
