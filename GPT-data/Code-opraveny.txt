@@ -1,9 +1,9 @@
 // ENERKOM Jablonecko – Apps Script: import dat, hodinová vrstva EDC a aktuální statistiky příběhu
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
- * NAPOSLEDY UPRAVENO VE VERZI WEBU: 80
- * DATUM ÚPRAVY: 18. 12. 2026
- * Poznámka: číslo verze označuje poslední verzi webové aplikace, ve které byl tento Apps Script upraven.
+ * DATUM ÚPRAVY: 1. 1. 2027
+ * VERZE ENERKOMU: V93
+ * BUILD ENERKOMU: 3406
  * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
  * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
  * chybné, nevybrané a neúspěšně synchronizované soubory zůstávají v Upload.
@@ -2368,12 +2368,6 @@ function najdiNeboVytvorPodslozku_(parent, name) {
 // Hodinové soubory se nikdy neukládají na Google Drive.
 // ======================================================
 
-// ======================================================
-// AUTOMATICKÁ HODINOVÁ VRSTVA EDC – PŘÍMÝ ZÁPIS NA GITHUB
-// Zdroj: ověřené čtvrthodinové CSV z DATA_WEB/<rok>/data_edc.
-// Hodinové soubory se nikdy neukládají na Google Drive.
-// ======================================================
-
 /**
  * ENERKOM SDS – integrační náhrada funkce vytvoritASynchronizovatHodinovaEDC_.
  *
@@ -2459,7 +2453,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
   // i tehdy, když se v dávce nenahrává nové čtvrthodinové CSV.
   assemblyItems.forEach(function (item) {
     var period = String(item.monthKey || mesicKlicDavky_(item.period));
-    if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
       throw new Error('Neplatné období EDC sestavy pro SDS: ' + period);
     }
     affectedPeriods[period] = true;
