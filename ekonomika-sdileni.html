@@ -60,7 +60,7 @@ if(!snapshotRule){unpriced.push({...x});continue;}
 if(!Number.isFinite(Number(x.sourceRate))||!Number.isFinite(Number(x.consumerRate)))throw Error("SDS nemá sazby pro relaci "+x.eanD+" → "+x.eanO+".");
 if(Number(snapshotRule.sourceRate)!==Number(x.sourceRate)||Number(snapshotRule.consumerRate)!==Number(x.consumerRate))throw Error("Cenový snapshot neodpovídá sazbám uloženým v SDS pro relaci "+x.eanD+" → "+x.eanO+".");
 const rule={sourceRate:Number(x.sourceRate),consumerRate:Number(x.consumerRate)};
-const source=x.kwh*rule.sourceRate,consumer=x.kwh*rule.consumerRate,margin=consumer-source;
+const source=Number(x.sourceAmount),consumer=Number(x.consumerAmount),margin=Number(x.margin);if(!Number.isFinite(source)||!Number.isFinite(consumer)||!Number.isFinite(margin))throw Error("SDS nemá úplné ekonomické částky pro relaci "+x.eanD+" → "+x.eanO+".");
 currentMap.set(x.eanD+"-"+x.eanO,{...x,sourceRate:rule.sourceRate,consumerRate:rule.consumerRate,sourceExact:source,sourceRounded:ENERKOM_DATA_CORE.round(source),consumerExact:consumer,consumerRounded:ENERKOM_DATA_CORE.round(consumer),marginExact:margin,marginRounded:ENERKOM_DATA_CORE.round(margin)});
 }
 const keys=new Set([...previousMap.keys(),...currentMap.keys()]);
