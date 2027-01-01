@@ -44,7 +44,21 @@
   const chart=make("div",""),note=make("p","members-graph-note",noteText(context.eans,"měsíční součty"));
   card.append(head,chart,note);container.replaceChildren(card);let request=0;
   async function load(){const current=++request;chart.replaceChildren(make("div","members-graph-empty","Načítám hodinová data EDC…"));try{
-   const data=await context.dataApi.loadYear(context.eans,year);if(current!==request)return;const labels=context.dataApi.monthNames.map(x=>x.slice(0,3));const hasMemberData=m=>!!(m&&m.available&&Object.keys(m.eanValues||{}).some(ean=>(context.eans||[]).some(e=>e.ean===ean)));const available=data.map(hasMemberData);const first=available.indexOf(true),last=available.lastIndexOf(true);if(first<0){draw(chart,[],[], "Pro tento rok zatím nejsou dostupná hodinová data EDC pro EANy tohoto člena.",context.eans);return;}draw(chart,data.slice(first,last+1).map(d=>d&&hasMemberData(d)?d:null),labels.slice(first,last+1),"Pro toto období nejsou dostupná hodinová data EDC.",context.eans);
+   const now=new Date(),currentYear=now.getFullYear(),anchorYear=year===currentYear?currentYear:year,anchorMonth=year===currentYear?now.getMonth():11;
+   const periods=Array.from({length:12},(_,i)=>{const date=new Date(anchorYear,anchorMonth-11+i,1);return {year:date.getFullYear(),month:date.getMonth()+1};});
+   const months=await Promise.all(periods.map(p=>context.dataApi.loadMonth(context.eans,p.year,p.month)));if(current!==request)return;
+   const data=months.map((m,i)=>{
+    if(!m)return null;
+    const eanValues={};
+    for(const day of m.days||[])for(const [ean,values] of Object.entries(day.eanValues||{})){const total=eanValues[ean]||(eanValues[ean]={generation:0,consumption:0,consumptionDuringFve:0,sharedIn:0,sharedOut:0});for(const key of Object.keys(total))total[key]+=Number(values[key])||0;}
+    const availableByEan=m.availableByEan||{};
+    const available=(context.eans||[]).some(e=>{const a=availableByEan[e.ean];return !!(a&&(e.direction==="výroba"?(a.generation||a.sharedOut):(a.consumption||a.sharedIn)));});
+    return {month:periods[i].month,year:periods[i].year,eanValues,availableByEan,available};
+   });
+   const labels=periods.map(p=>context.dataApi.monthNames[p.month-1].slice(0,3)+" "+String(p.year).slice(-2));
+   const hasMemberData=m=>!!(m&&m.available&&Object.keys(m.eanValues||{}).some(ean=>(context.eans||[]).some(e=>e.ean===ean)));
+   if(!data.some(hasMemberData)){draw(chart,[],[],"Za posledních 12 měsíců nejsou dostupná hodinová data EDC pro EANy tohoto člena.",context.eans);return;}
+   draw(chart,data.map(d=>d&&hasMemberData(d)?d:null),labels,"Pro toto období nejsou dostupná hodinová data EDC.",context.eans);
   }catch(e){if(current===request)chart.replaceChildren(make("div","members-error","Data grafu se nepodařilo načíst: "+String(e.message||e)));}}
   prev.addEventListener("click",()=>{year--;value.textContent=String(year);load();});next.addEventListener("click",()=>{year++;value.textContent=String(year);load();});
   load();
