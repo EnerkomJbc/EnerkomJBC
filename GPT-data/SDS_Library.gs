@@ -557,11 +557,11 @@ var SDS = (function () {
         if (!m || typeof m.available !== 'boolean' || (m.kwh !== null && typeof m.kwh !== 'number') || (!m.available && m.kwh !== null) || (m.available && typeof m.columnPresent !== 'boolean')) fail('Neplatný stav EDC veličiny ' + e.ean + '/' + k + '.');
       });
       if (!e.balance || ['valid', 'invalid', 'incomplete', 'notApplicable'].indexOf(e.balance.status) < 0) fail('Neplatný stav bilance EAN ' + e.ean + '.');
-      if (e.balance.status === 'invalid') fail('Nesouhlasí energetická bilance EAN ' + e.ean + '.');
+      // Bilance invalid se uloží jako diagnostický stav; nesmí zablokovat agregaci SDS.
     });
     result.edc.daily.forEach(function (day) {
       day.eans.forEach(function (e) {
-        if (!e.balance || ['valid', 'incomplete', 'notApplicable'].indexOf(e.balance.status) < 0) fail('Neplatná denní bilance EAN ' + e.ean + ' dne ' + day.date + '.');
+        if (!e.balance || ['valid', 'invalid', 'incomplete', 'notApplicable'].indexOf(e.balance.status) < 0) fail('Neplatná denní bilance EAN ' + e.ean + ' dne ' + day.date + '.');
       });
     });
     result.edc.monthly.eans.forEach(function (monthlyEan) {
