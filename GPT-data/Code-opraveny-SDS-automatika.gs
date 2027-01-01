@@ -2593,7 +2593,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       var exportPrefix = 'DATA_WEB/' + year + '/data_edc/';
       var exportPaths = Object.keys(githubFiles).filter(function(path) {
         if (path.indexOf(exportPrefix) !== 0) return false;
-        return /^Export-odberovych-EAN-\\d{4}-\\d{2}-\\d{2}\\.csv$/i.test(path.slice(exportPrefix.length));
+        return /^Export-odberovych-EAN-\d{4}-\d{2}-\d{2}\.csv$/i.test(path.slice(exportPrefix.length));
       });
       if (exportPaths.length === 1) {
         assemblyPath = exportPaths[0];
