@@ -51,6 +51,8 @@
     }
     dayMap.set(day.date,day);
    }
+   // Hodinový EDC doplněk slouží pouze pro metriku spotřeby v době výroby FVE.
+   // Výroba, spotřeba a sdílení po dnech i měsících se přebírají z SDS.
    if(production){
     const genCols=producers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-D")})).filter(x=>x.i>3);
     const conCols=consumers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-O")})).filter(x=>x.i>3);
@@ -85,7 +87,7 @@
    return {month:i+1,generation:m.days.reduce((s,d)=>s+d.generation,0),consumption:m.days.reduce((s,d)=>s+d.consumption,0),sharedIn:m.days.reduce((s,d)=>s+d.sharedIn,0),sharedOut:m.days.reduce((s,d)=>s+d.sharedOut,0),eanValues,availableByEan:m.availableByEan||{},available:true};
   });
   const yearRows=result.reduce((n,m)=>n+(m?.dataRowCount||0),0),yearBytes=result.reduce((n,m)=>n+(m?.estimatedBytes||0),0);
-  window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · hodinová data',yearRows,yearBytes,'Roční souhrn '+year);
+  window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · SDS + hodinový doplněk',yearRows,yearBytes,'Roční souhrn '+year);
   window.ENERKOM_SYSTEM_MONITOR?.recordWork('Členové · roční agregace',performance.now()-monitorYearStarted);
   return output;
  }
