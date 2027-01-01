@@ -113,7 +113,11 @@ function SDS_prepoctitHistoriiNaGitHubu() {
     if (sharingFile && (!pricingPeriod || !Array.isArray(pricingPeriod.pairs))) {
       throw new Error('Pro ' + period + ' chybí cenový snapshot relací.');
     }
+    // Starší období bez uložené měsíční sestavy zachovají dosavadní celoměsíční režim.
+    // Pokud sestava existuje, musí projít přesnou kontrolou relací proti oběma zdrojům.
+    var assemblyFile = sharingFile ? readFile('DATA_WEB/' + year + '/data_edc/edc_sestava_sk-EnerkomJBC_01_' + period + '.csv') : null;
 
+    var relationPeriods = sharingFile && assemblyFile ? sdsParseRelationPeriods_(assemblyFile, period, sharingFile.content, pricingPeriod.pairs) : null;
     var input = {
       year: year,
       month: month,
@@ -121,6 +125,7 @@ function SDS_prepoctitHistoriiNaGitHubu() {
       productionCsv: productionFile ? productionFile.content : null,
       sharingCsv: sharingFile ? sharingFile.content : null,
       pricingPairs: sharingFile ? pricingPeriod.pairs : undefined,
+      relationPeriods: relationPeriods || undefined,
       sources: sourceMeta,
       generatedAt: old && old.generatedAt ? old.generatedAt : new Date().toISOString(),
       requireSourceHashes: true
@@ -140,6 +145,7 @@ function SDS_prepoctitHistoriiNaGitHubu() {
       sharing: sharingFile ? result.monthly.totalSharedKwh : null,
       relations: result.monthly.relations.length,
       edcEans: result.edc.monthly.eans.length,
+      relationValidity: sharingFile ? (assemblyFile ? (relationPeriods.diagnostics.reportMatched + ' ze sestavy; ' + relationPeriods.diagnostics.fallbackRelations + ' celoměsíční fallback') : 'bez sestavy – dosavadní celoměsíční režim') : null,
       changed: !oldFile || oldFile.gitSha !== sha
     });
   });
@@ -190,4 +196,29 @@ function SDS_prepoctitHistoriiNaGitHubu() {
   Logger.log('SDS HISTORIE PUBLIKOVÁNA A OVĚŘENA. Změněno souborů: ' + outputFiles.length);
   Logger.log(JSON.stringify(summary));
   return { ok: true, changed: outputFiles.length, commit: commit.sha, periods: summary };
+}
+
+/** Platnosti relací čte z měsíční EDC sestavy podle názvů sloupců. */
+
+function sdsParseRelationPeriods_(file,period,sharingCsv,pricingPairs){
+ if(!file||typeof file.content!=='string')throw new Error('Pro '+period+' chybí měsíční EDC sestava skupiny sdílení.');
+ var lines=file.content.replace(/^\uFEFF/,'').split(/\r?\n/).filter(function(x){return x!=='';});if(lines.length<2)throw new Error('EDC sestava '+period+' neobsahuje datové řádky.');
+ var h=lines[0].split(';');function col(n){var i=h.indexOf(n);if(i<0)throw new Error('EDC sestava '+period+': chybí sloupec '+n+'.');return i;}
+ var io=col('EANo'),ia=col('DatumOd'),ib=col('DatumDo'),dc=[1,2,3,4,5].map(function(n){return col('EANd'+n);}),report=Object.create(null);
+ function date(v){var m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(v||'').trim());if(!m)throw new Error('EDC sestava '+period+': neplatné datum '+v+'.');var d=+m[1],mo=+m[2],y=+m[3],dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)throw new Error('EDC sestava '+period+': neplatné datum '+v+'.');return y+'-'+('0'+mo).slice(-2)+'-'+('0'+d).slice(-2);}
+ lines.slice(1).forEach(function(line,ri){var cells=line.split(';');if(cells.length!==h.length)throw new Error('EDC sestava '+period+': chybný počet sloupců na řádku '+(ri+2)+'.');var eo=String(cells[io]||'').trim();if(!/^\d{18}$/.test(eo))throw new Error('EDC sestava '+period+': neplatný EANo.');var from=date(cells[ia]),to=date(cells[ib]);if(from>to)throw new Error('EDC sestava '+period+': DatumOd je po DatumDo.');dc.forEach(function(ix){var ed=String(cells[ix]||'').trim();if(!ed)return;if(!/^\d{18}$/.test(ed))throw new Error('EDC sestava '+period+': neplatný EANd.');var key=ed+'-'+eo;if(report[key])throw new Error('EDC sestava '+period+': duplicitní relace '+key+'.');report[key]={eanD:ed,eanO:eo,dateFrom:from,dateTo:to};});});
+ var sharing=sharingCsv.split(/\r?\n/)[0].replace(/^\uFEFF/,'').split(';').slice(4),sharingSet=Object.create(null),pricingSet=Object.create(null);
+ sharing.forEach(function(k){sharingSet[k]=true;});(pricingPairs||[]).forEach(function(p){pricingSet[p.eanD+'-'+p.eanO]=true;});
+ var sharingKeys=Object.keys(sharingSet),pricingKeys=Object.keys(pricingSet);
+ if(sharingKeys.length!==pricingKeys.length||sharingKeys.some(function(k){return !pricingSet[k];})||pricingKeys.some(function(k){return !sharingSet[k];}))throw new Error('Hodinové sdílení a cenový snapshot mají rozdílné relace pro '+period+'.');
+ var monthStart=period+'-01',parts=period.split('-'),last=new Date(Date.UTC(+parts[0],+parts[1],0)).getUTCDate(),monthEnd=period+'-'+('0'+last).slice(-2);
+ var matched=0,fallback=0,reportOnly=0;
+ Object.keys(report).forEach(function(k){if(!sharingSet[k])reportOnly++;});
+ var result=sharingKeys.map(function(k){
+   if(report[k]){matched++;return report[k];}
+   fallback++;var p=k.split('-');return{eanD:p[0],eanO:p[1],dateFrom:monthStart,dateTo:monthEnd};
+ });
+ result.diagnostics={reportMatched:matched,fallbackRelations:fallback,reportOnly:reportOnly};
+ if(fallback||reportOnly)Logger.log('SDS '+period+': EDC sestava '+matched+' relací, '+fallback+' relací bez záznamu převzalo celoměsíční platnost, '+reportOnly+' relací ze sestavy nemá hodinový sloupec.');
+ return result;
 }
