@@ -18,7 +18,7 @@ var SDS = (function () {
   function fail(message) { throw new Error('SDS: ' + message); }
   function pad2(n) { return String(n).padStart(2, '0'); }
   function isoDate(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
-  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function round2(n) { return Math.round((n + 1e-9) * 100) / 100; }
   function sumExact(values) {
     // Hodnoty z CSV převádíme na celé mikro-kWh; nezaokrouhlujeme průběžně.
     return values.reduce(function (a, v) { return a + Math.round(v * MICRO); }, 0) / MICRO;
