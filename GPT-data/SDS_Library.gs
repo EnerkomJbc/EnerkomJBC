@@ -238,6 +238,9 @@ var SDS = (function () {
      * EANd-EANo. SDS proto zachovává IN/OUT odděleně:
      *   EANd: IN-D - OUT-D = součet sdílení z EANd
      *   EANo: abs(IN-O) - abs(OUT-O) = součet sdílení do EANo
+     * Tyto bilance platí při shodné verzi a pokrytí obou EDC exportů.
+     * Odchylka se nesmí automaticky tolerovat ani nahrazovat nulou;
+     * musí se dohledat konkrétní zdrojová revize nebo chybějící interval.
      *
      * Poznámka k původu definice: veřejný manuál EDC popisuje naměřené
      * a sdílením upravené hodnoty i jejich znaménka, ale explicitní
