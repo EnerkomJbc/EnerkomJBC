@@ -13,6 +13,8 @@ function SDS_testRunAll() {
   results.push(SDS_testBlankSharing_());
   results.push(SDS_testEconomyPositiveMargin_());
   results.push(SDS_testEconomyZeroMargin_());
+  results.push(SDS_testRelationValidity_());
+  results.push(SDS_testMissingInsideActiveRelation_());
   results.forEach(function (x) {
     Logger.log((x.passed ? 'PASS' : 'FAIL') + ' | ' + x.name);
   });
@@ -81,12 +83,7 @@ function SDS_testBalanceValid_() {
   var statuses = result.edc.monthly.eans.map(function (e) { return e.balance.status; });
   return { name: 'Bilance výroby i spotřeby – valid', passed: statuses.length === 2 && statuses.every(function (s) { return s === 'valid'; }) };
 }
-function SDS_testBalanceInvalid_() {
-  var pair = SDS_testBalancedCsv_(2026, 11, 0.01), blocked = false;
-  try { SDS_buildMonthly({ year: 2026, month: 11, status: 'closed', productionCsv: pair.production, sharingCsv: pair.sharing, pricingPairs: SDS_testPricingPairs_() }); }
-  catch (error) { blocked = String(error.message).indexOf('Nesouhlasí energetická bilance') >= 0; }
-  return { name: 'Odchylka bilance – kritická validace blokuje výstup', passed: blocked };
-}
+function SDS_testBalanceInvalid_(){var p=SDS_testBalancedCsv_(2026,11,0.01),r=SDS_buildMonthly({year:2026,month:11,status:'closed',productionCsv:p.production,sharingCsv:p.sharing,pricingPairs:SDS_testPricingPairs_()}),s=r.edc.monthly.eans.map(function(e){return e.balance.status;});return{name:'Odchylka bilance – zachována jako diagnostika invalid',passed:s.length===2&&s.every(function(x){return x==='invalid';})};}
 function SDS_testBalancedCsv_(year, month, sharedKwh) {
   var productionHeader = ['Datum', 'Hodina', 'Poradi', 'Intervalu', 'IN-859182400407773137-D', 'OUT-859182400407773137-D', 'IN-859182400400035621-O', 'OUT-859182400400035621-O'];
   var sharingHeader = ['Datum', 'Hodina', 'Poradi', 'Intervalu', '859182400407773137-859182400400035621'];
@@ -140,3 +137,6 @@ function SDS_testEconomyZeroMargin_() {
 }
 
 function SDS_testPricingPairs_() { return [{ eanD: '859182400407773137', eanO: '859182400400035621', sourceRate: 0.8, consumerRate: 1.8 }]; }
+function SDS_testRelationValidity_(){var p=SDS_testPartialPeriodCsv_(false),r=SDS_buildMonthly({year:2026,month:6,status:'closed',productionCsv:p.production,sharingCsv:p.sharing,pricingPairs:SDS_testPricingPairs_(),relationPeriods:[{eanD:'859182400407773137',eanO:'859182400400035621',dateFrom:'2026-06-01',dateTo:'2026-06-01'}]}),rel=r.monthly.relations[0],o=r.edc.monthly.eans.filter(function(e){return e.ean==='859182400400035621';})[0],d=r.edc.daily[1].eans.filter(function(e){return e.ean==='859182400400035621';})[0];return{name:'Platnost relace – mimo aktivní období není neúplnost',passed:r.coverage.missingCells===0&&rel.kwh===0.12&&rel.missingIntervals===0&&r.economy.monthly.marginGroups.incomplete.relations===0&&o.consumption.expectedRows===24&&o.consumption.complete&&d.consumption.expectedRows===0&&d.balance.status==='notApplicable'&&o.balance.status==='valid'};}
+function SDS_testMissingInsideActiveRelation_(){var p=SDS_testPartialPeriodCsv_(true),r=SDS_buildMonthly({year:2026,month:6,status:'closed',productionCsv:p.production,sharingCsv:p.sharing,pricingPairs:SDS_testPricingPairs_(),relationPeriods:[{eanD:'859182400407773137',eanO:'859182400400035621',dateFrom:'2026-06-01',dateTo:'2026-06-01'}]});return{name:'Platnost relace – prázdná buňka uvnitř aktivního dne zůstává missing',passed:r.coverage.missingCells===1&&r.monthly.relations[0].missingIntervals===1&&!r.coverage.complete};}
+function SDS_testPartialPeriodCsv_(blank){var ph=['Datum','Hodina','Poradi','Intervalu','IN-859182400407773137-D','OUT-859182400407773137-D','IN-859182400400035621-O','OUT-859182400400035621-O'],sh=['Datum','Hodina','Poradi','Intervalu','859182400407773137-859182400400035621'],p=[ph.join(';')],s=[sh.join(';')];for(var d=1;d<=30;d++)for(var h=0;h<24;h++){var date=SDS_testPad_(d)+'.06.2026',a=d===1;p.push([date,h,1,4,'0.01','0.005',a?'-0.02':'',a?'-0.015':''].join(';'));s.push([date,h,1,4,a&&!(blank&&h===0)?'0.005':''].join(';'));}return{production:p.join('\n'),sharing:s.join('\n')};}
