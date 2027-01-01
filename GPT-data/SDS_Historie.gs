@@ -121,6 +121,7 @@ function SDS_prepoctitHistoriiNaGitHubu() {
       productionCsv: productionFile ? productionFile.content : null,
       sharingCsv: sharingFile ? sharingFile.content : null,
       pricingPairs: sharingFile ? pricingPeriod.pairs : undefined,
+      relationPeriods: sharingFile ? sdsParseRelationPeriods_(readFile('DATA_WEB/' + year + '/data_edc/edc_sestava_sk-EnerkomJBC_01_' + period + '.csv'), period, sharingFile.content, pricingPeriod.pairs) : undefined,
       sources: sourceMeta,
       generatedAt: old && old.generatedAt ? old.generatedAt : new Date().toISOString(),
       requireSourceHashes: true
@@ -190,4 +191,19 @@ function SDS_prepoctitHistoriiNaGitHubu() {
   Logger.log('SDS HISTORIE PUBLIKOVÁNA A OVĚŘENA. Změněno souborů: ' + outputFiles.length);
   Logger.log(JSON.stringify(summary));
   return { ok: true, changed: outputFiles.length, commit: commit.sha, periods: summary };
+}
+
+/** Platnosti relací čte z měsíční EDC sestavy podle názvů sloupců. */
+function sdsParseRelationPeriods_(file,period,sharingCsv,pricingPairs){
+ if(!file||typeof file.content!=='string')throw new Error('Pro '+period+' chybí měsíční EDC sestava skupiny sdílení.');
+ var lines=file.content.replace(/^\uFEFF/,'').split(/\r?\n/).filter(function(x){return x!=='';});if(lines.length<2)throw new Error('EDC sestava '+period+' neobsahuje datové řádky.');
+ var h=lines[0].split(';');function col(n){var i=h.indexOf(n);if(i<0)throw new Error('EDC sestava '+period+': chybí sloupec '+n+'.');return i;}
+ var io=col('EANo'),ia=col('DatumOd'),ib=col('DatumDo'),dc=[1,2,3,4,5].map(function(n){return col('EANd'+n);}),map=Object.create(null);
+ function date(v){var m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(v||'').trim());if(!m)throw new Error('EDC sestava '+period+': neplatné datum '+v+'.');var d=+m[1],mo=+m[2],y=+m[3],dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)throw new Error('EDC sestava '+period+': neplatné datum '+v+'.');return y+'-'+('0'+mo).slice(-2)+'-'+('0'+d).slice(-2);}
+ lines.slice(1).forEach(function(line,ri){var c=line.split(';');if(c.length!==h.length)throw new Error('EDC sestava '+period+': chybný počet sloupců na řádku '+(ri+2)+'.');var eo=String(c[io]||'').trim();if(!/^\d{18}$/.test(eo))throw new Error('EDC sestava '+period+': neplatný EANo.');var from=date(c[ia]),to=date(c[ib]);if(from>to)throw new Error('EDC sestava '+period+': DatumOd je po DatumDo.');dc.forEach(function(ix){var ed=String(c[ix]||'').trim();if(!ed)return;if(!/^\d{18}$/.test(ed))throw new Error('EDC sestava '+period+': neplatný EANd.');var k=ed+'-'+eo;if(map[k])throw new Error('EDC sestava '+period+': duplicitní relace '+k+'.');map[k]={eanD:ed,eanO:eo,dateFrom:from,dateTo:to};});});
+ var sh=sharingCsv.split(/\r?\n/)[0].replace(/^\uFEFF/,'').split(';').slice(4),ss=Object.create(null),ps=Object.create(null);sh.forEach(function(k){ss[k]=true;});(pricingPairs||[]).forEach(function(p){ps[p.eanD+'-'+p.eanO]=true;});
+ var keys=Object.keys(map);if(keys.length!==sh.length||keys.length!==Object.keys(ps).length)throw new Error('EDC sestava, hodinové sdílení a cenový snapshot mají rozdílný počet relací pro '+period+'.');
+ keys.forEach(function(k){if(!ss[k])throw new Error('Relace '+k+' v EDC sestavě chybí v hodinovém CSV.');if(!ps[k])throw new Error('Relace '+k+' v EDC sestavě chybí v cenovém snapshotu.');});
+ Object.keys(ss).forEach(function(k){if(!map[k])throw new Error('Relace '+k+' v hodinovém CSV chybí v EDC sestavě.');});Object.keys(ps).forEach(function(k){if(!map[k])throw new Error('Relace '+k+' v cenovém snapshotu chybí v EDC sestavě.');});
+ return keys.map(function(k){return map[k];});
 }
