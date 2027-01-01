@@ -1,0 +1,2477 @@
+{
+  "schemaVersion": 1,
+  "period": "2026-01",
+  "status": "unknown",
+  "granularity": [
+    "day",
+    "month"
+  ],
+  "source": {
+    "system": "EDC",
+    "file": null,
+    "rows": null,
+    "bytes": null,
+    "dateFrom": null,
+    "dateTo": null,
+    "intervals": null,
+    "columns": null
+  },
+  "generatedAt": "2027-01-01T19:24:20.027Z",
+  "coverage": {
+    "days": 0,
+    "expectedDays": 31,
+    "missingCells": null,
+    "complete": false
+  },
+  "monthly": {
+    "totalSharedKwh": null,
+    "relations": [],
+    "eans": []
+  },
+  "daily": [
+    {
+      "date": "2026-01-01",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-02",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-03",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-04",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-05",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-06",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-07",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-08",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-09",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-10",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-11",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-12",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-13",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-14",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-15",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-16",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-17",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-18",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-19",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-20",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-21",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-22",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-23",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-24",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-25",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-26",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-27",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-28",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-29",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-30",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    },
+    {
+      "date": "2026-01-31",
+      "missingCells": null,
+      "relations": [],
+      "eans": []
+    }
+  ],
+  "economy": null,
+  "edc": {
+    "sources": {
+      "production": {
+        "available": true,
+        "file": "DATA_WEB/HOURLY/2026/edc_vyroba_2026-01.csv",
+        "sha256": "362081412b3ea60f896ae48c2b37772937f5e9a7596677093cef132453abf805",
+        "bytes": 20901,
+        "dateFrom": "2026-01-07",
+        "dateTo": "2026-01-31",
+        "intervals": 2400,
+        "rows": 600,
+        "columns": 8
+      },
+      "sharing": {
+        "available": false,
+        "file": null,
+        "sha256": null,
+        "bytes": null,
+        "dateFrom": null,
+        "dateTo": null,
+        "intervals": null,
+        "rows": null,
+        "columns": null
+      }
+    },
+    "coverage": {
+      "production": {
+        "available": true,
+        "expectedRows": 744,
+        "presentRows": 600,
+        "missingRows": 144,
+        "complete": false
+      },
+      "sharing": {
+        "available": false,
+        "expectedRows": 744,
+        "presentRows": null,
+        "missingRows": null,
+        "complete": false
+      }
+    },
+    "keyAlignment": {
+      "available": false,
+      "matchedRows": null,
+      "productionOnlyRows": null,
+      "sharingOnlyRows": null
+    },
+    "monthly": {
+      "eans": [
+        {
+          "ean": "859182400409369109",
+          "direction": "výroba",
+          "production": {
+            "available": true,
+            "columnPresent": true,
+            "expectedRows": 744,
+            "presentRows": 600,
+            "missingRows": 144,
+            "availableCells": 576,
+            "missingCells": 24,
+            "complete": false,
+            "kwh": 0.65
+          },
+          "export": {
+            "available": true,
+            "columnPresent": true,
+            "expectedRows": 744,
+            "presentRows": 600,
+            "missingRows": 144,
+            "availableCells": 576,
+            "missingCells": 24,
+            "complete": false,
+            "kwh": 0.65
+          },
+          "balance": {
+            "status": "incomplete",
+            "edcKwh": null,
+            "sharedKwh": null,
+            "deltaKwh": null
+          }
+        },
+        {
+          "ean": "859182400409509710",
+          "direction": "výroba",
+          "production": {
+            "available": true,
+            "columnPresent": true,
+            "expectedRows": 744,
+            "presentRows": 600,
+            "missingRows": 144,
+            "availableCells": 600,
+            "missingCells": 0,
+            "complete": false,
+            "kwh": 59.76
+          },
+          "export": {
+            "available": true,
+            "columnPresent": true,
+            "expectedRows": 744,
+            "presentRows": 600,
+            "missingRows": 144,
+            "availableCells": 600,
+            "missingCells": 0,
+            "complete": false,
+            "kwh": 59.76
+          },
+          "balance": {
+            "status": "incomplete",
+            "edcKwh": null,
+            "sharedKwh": null,
+            "deltaKwh": null
+          }
+        }
+      ]
+    },
+    "daily": [
+      {
+        "date": "2026-01-01",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-02",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-03",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-04",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-05",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-06",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 0,
+              "missingRows": 24,
+              "availableCells": 0,
+              "missingCells": 0,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-07",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 0,
+              "missingCells": 24,
+              "complete": false,
+              "kwh": null
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 0,
+              "missingCells": 24,
+              "complete": false,
+              "kwh": null
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-08",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-09",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-10",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-11",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-12",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-13",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-14",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-15",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-16",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-17",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-18",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.09
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.09
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 15.35
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 15.35
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-19",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.07
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.07
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 9.92
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 9.92
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-20",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.09
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.09
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 11.24
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 11.24
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-21",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.25
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.25
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 11.05
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 11.05
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-22",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.08
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.08
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 11.52
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 11.52
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-23",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-24",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-25",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-26",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-27",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-28",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.01
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.5
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.5
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-29",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.11
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.11
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-30",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-01-31",
+        "eans": [
+          {
+            "ean": "859182400409369109",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          },
+          {
+            "ean": "859182400409509710",
+            "direction": "výroba",
+            "production": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.06
+            },
+            "export": {
+              "available": true,
+              "columnPresent": true,
+              "expectedRows": 24,
+              "presentRows": 24,
+              "missingRows": 0,
+              "availableCells": 24,
+              "missingCells": 0,
+              "complete": true,
+              "kwh": 0.06
+            },
+            "balance": {
+              "status": "incomplete",
+              "edcKwh": null,
+              "sharedKwh": null,
+              "deltaKwh": null
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
