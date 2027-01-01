@@ -745,7 +745,7 @@ function loadAllocationHistoryDirectory(){
    const memberName=membersById.get(String(ean.memberId))||String(ean.ownerName||ean.sourceData?.['Člen-majitel']||ean.sourceData?.['Člen - jméno']||'').trim();
    const sourceData=ean.sourceData||{},isSource=String(ean.direction||'').toLowerCase()==='výroba';
    const siteName=isSource?String(sourceData['Označení FVE']||sourceData['Zdroj']||'').trim():String(sourceData['Místo odběru']||sourceData['Výběr NICK (jméno + místo odběru)']||'').trim();
-   const label=(memberName?memberName+' – ':'')+(siteName||'EAN')+' ('+(isSource?'EANd ':'EANo ')+String(ean.ean||'').slice(-4)+')';
+   const suffix='('+(isSource?'EANd ':'EANo ')+String(ean.ean||'').slice(-4)+')',cleanSite=siteName.replace(/\s*\(EAN[do]\s*\d{4}\)\s*$/i,'').trim(),label=(memberName||'Nezařazený člen')+' - '+(cleanSite|| (isSource?'Výrobní zdroj':'Odběrné místo'))+' '+(siteName&&/\(EAN[do]\s*\d{4}\)\s*$/i.test(siteName)?siteName.match(/\(EAN[do]\s*\d{4}\)\s*$/i)[0]:suffix);
    namesByEan.set(canonicalEAN(ean.ean),{memberName,siteName,label});
   });
   return namesByEan;
