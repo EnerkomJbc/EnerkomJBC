@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "service": "ENERKOM SPOT archiv",
+  "period": "2027-01",
+  "timezone": "Europe/Prague",
+  "unit": "CZK/kWh",
+  "generatedAt": "2027-01-01T04:42:21.489Z",
+  "method": "Aritmetický průměr platných čtvrthodinových cen po deduplikaci podle absolutního časového okamžiku.",
+  "source": {
+    "provider": "Spotovky.cz",
+    "resolution": "PT15M",
+    "file": "DATA_WEB/2027/data_spot/spot_2027-01.csv",
+    "sha": "73b9762cb104086a2a26cabb373fab402ef99c31"
+  },
+  "coverage": {
+    "daysInMonth": 31,
+    "daysWithData": 1,
+    "daysMissing": 30,
+    "incompleteDays": 0,
+    "intervals": 96,
+    "duplicateIntervals": 0,
+    "firstDate": "2027-01-01",
+    "lastDate": "2027-01-01"
+  },
+  "daily": [
+    {
+      "date": "2027-01-01",
+      "average": 1.3628125,
+      "intervals": 96,
+      "expectedIntervals": 96,
+      "complete": true
+    }
+  ],
+  "monthly": {
+    "average": 1.3628125,
+    "intervals": 96
+  }
+}
