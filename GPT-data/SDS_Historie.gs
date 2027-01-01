@@ -113,6 +113,9 @@ function SDS_prepoctitHistoriiNaGitHubu() {
     if (sharingFile && (!pricingPeriod || !Array.isArray(pricingPeriod.pairs))) {
       throw new Error('Pro ' + period + ' chybí cenový snapshot relací.');
     }
+    // Starší období bez uložené měsíční sestavy zachovají dosavadní celoměsíční režim.
+    // Pokud sestava existuje, musí projít přesnou kontrolou relací proti oběma zdrojům.
+    var assemblyFile = sharingFile ? readFile('DATA_WEB/' + year + '/data_edc/edc_sestava_sk-EnerkomJBC_01_' + period + '.csv') : null;
 
     var input = {
       year: year,
@@ -121,7 +124,7 @@ function SDS_prepoctitHistoriiNaGitHubu() {
       productionCsv: productionFile ? productionFile.content : null,
       sharingCsv: sharingFile ? sharingFile.content : null,
       pricingPairs: sharingFile ? pricingPeriod.pairs : undefined,
-      relationPeriods: sharingFile ? sdsParseRelationPeriods_(readFile('DATA_WEB/' + year + '/data_edc/edc_sestava_sk-EnerkomJBC_01_' + period + '.csv'), period, sharingFile.content, pricingPeriod.pairs) : undefined,
+      relationPeriods: sharingFile && assemblyFile ? sdsParseRelationPeriods_(assemblyFile, period, sharingFile.content, pricingPeriod.pairs) : undefined,
       sources: sourceMeta,
       generatedAt: old && old.generatedAt ? old.generatedAt : new Date().toISOString(),
       requireSourceHashes: true
@@ -141,6 +144,7 @@ function SDS_prepoctitHistoriiNaGitHubu() {
       sharing: sharingFile ? result.monthly.totalSharedKwh : null,
       relations: result.monthly.relations.length,
       edcEans: result.edc.monthly.eans.length,
+      relationValidity: sharingFile ? (assemblyFile ? 'EDC sestava' : 'bez sestavy – dosavadní celoměsíční režim') : null,
       changed: !oldFile || oldFile.gitSha !== sha
     });
   });
