@@ -1,9 +1,9 @@
 // ENERKOM Jablonecko – Apps Script: import dat, hodinová vrstva EDC a aktuální statistiky příběhu
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
- * DATUM ÚPRAVY: 1. 1. 2027
- * VERZE ENERKOMU: V93
- * BUILD ENERKOMU: 3406
+ * NAPOSLEDY UPRAVENO VE VERZI WEBU: 80
+ * DATUM ÚPRAVY: 18. 12. 2026
+ * Poznámka: číslo verze označuje poslední verzi webové aplikace, ve které byl tento Apps Script upraven.
  * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
  * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
  * chybné, nevybrané a neúspěšně synchronizované soubory zůstávají v Upload.
@@ -2368,6 +2368,12 @@ function najdiNeboVytvorPodslozku_(parent, name) {
 // Hodinové soubory se nikdy neukládají na Google Drive.
 // ======================================================
 
+// ======================================================
+// AUTOMATICKÁ HODINOVÁ VRSTVA EDC – PŘÍMÝ ZÁPIS NA GITHUB
+// Zdroj: ověřené čtvrthodinové CSV z DATA_WEB/<rok>/data_edc.
+// Hodinové soubory se nikdy neukládají na Google Drive.
+// ======================================================
+
 /**
  * ENERKOM SDS – integrační náhrada funkce vytvoritASynchronizovatHodinovaEDC_.
  *
@@ -2390,14 +2396,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
   }).map(function (entry) {
     return { item: entry.item, sourceFile: entry.target };
   });
-  var assemblyItems = (plan || []).filter(function (entry) {
-    return entry && entry.item && entry.item.type === 'EDC_SESTAVA';
-  }).map(function (entry) {
-    return entry.item;
-  });
-  if (!edcItems.length && !assemblyItems.length) {
-    return { created: 0, unchanged: 0, sdsCreated: 0, files: [], skipped: true };
-  }
+  if (!edcItems.length) return { created: 0, unchanged: 0, sdsCreated: 0, files: [], skipped: true };
 
   if (typeof SDS === 'undefined' ||
       typeof SDS.SDS_buildMonthly !== 'function' ||
@@ -2449,15 +2448,6 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
   // aktuální hodinové zdroje – změněný z dávky a druhý z dosavadního GitHubu.
   var affectedPeriods = {};
   hourlyFiles.forEach(function (file) { affectedPeriods[file.period] = true; });
-  // Změna EDC sestavy mění platnost relací, a proto musí obnovit SDS
-  // i tehdy, když se v dávce nenahrává nové čtvrthodinové CSV.
-  assemblyItems.forEach(function (item) {
-    var period = String(item.monthKey || mesicKlicDavky_(item.period));
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
-      throw new Error('Neplatné období EDC sestavy pro SDS: ' + period);
-    }
-    affectedPeriods[period] = true;
-  });
 
   var ref = githubApiDavka_(api + '/git/ref/heads/' + branch, 'get', token);
   var parentCommitSha = ref.object.sha;
@@ -2536,33 +2526,6 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       throw new Error('Pro období ' + period + ' chybí měsíční cenový snapshot v ' + pricingPath + '.');
     }
 
-    // Platnost relací čteme z měsíční EDC sestavy. Pokud standardní
-    // edc_sestava chybí, přijmeme jediný jednoznačný původní export
-    // Export-odberovych-EAN-YYYY-MM-DD.csv ze stejné složky.
-    var assemblyPath = 'DATA_WEB/' + year + '/data_edc/edc_sestava_sk-EnerkomJBC_01_' + period + '.csv';
-    var assemblyFile = readGitHubBlob(assemblyPath);
-    if (!assemblyFile) {
-      var assemblyPrefix = 'DATA_WEB/' + year + '/data_edc/';
-      var assemblyCandidates = Object.keys(githubFiles).filter(function (path) {
-        return path.indexOf(assemblyPrefix) === 0 &&
-          /^Export-odberovych-EAN-\d{4}-\d{2}-\d{2}\.csv$/i.test(path.slice(assemblyPrefix.length)) &&
-          path.slice(assemblyPrefix.length).indexOf('Export-odberovych-EAN-' + period + '-') === 0;
-      });
-      if (assemblyCandidates.length > 1) {
-        throw new Error('Pro SDS ' + period + ' existuje více původních EDC exportů relací; nelze bezpečně vybrat jeden: ' + assemblyCandidates.join(', '));
-      }
-      if (assemblyCandidates.length === 1) {
-        assemblyPath = assemblyCandidates[0];
-        assemblyFile = readGitHubBlob(assemblyPath);
-      }
-    }
-    var relationPeriods = null;
-    if (sharing && assemblyFile) {
-      relationPeriods = sdsParseRelationPeriodsUpload_(
-        assemblyFile.content, period, sharing.content, pricingPeriod.pairs
-      );
-    }
-
     var sdsPath = 'DATA_WEB/SDS/' + year + '/' + period + '.json';
     var oldSdsFile = readGitHubBlob(sdsPath);
     var oldSds = null;
@@ -2609,7 +2572,6 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       productionCsv: production ? production.content : null,
       sharingCsv: sharing ? sharing.content : null,
       pricingPairs: sharing ? pricingPeriod.pairs : undefined,
-      relationPeriods: relationPeriods || undefined,
       sources: sources,
       generatedAt: oldSds && oldSds.generatedAt ? oldSds.generatedAt : new Date().toISOString(),
       requireSourceHashes: true
@@ -2737,90 +2699,6 @@ function sdsSha256_(bytes) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, bytes)
     .map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); })
     .join('');
-}
-
-/**
- * Načte platnosti relací EANd–EANo z měsíční EDC sestavy nebo původního
- * exportu EAN. Vrací relace v přesném pořadí hodinového CSV sdílení.
- * Relace, které v sestavě chybí, zachovají dosavadní celoměsíční režim.
- */
-function sdsParseRelationPeriodsUpload_(csvContent, period, sharingCsv, pricingPairs) {
-  if (typeof csvContent !== 'string' || !csvContent) {
-    throw new Error('Pro SDS ' + period + ' chybí obsah EDC sestavy.');
-  }
-  var rows = Utilities.parseCsv(
-    csvContent.replace(/^\uFEFF/, ''),
-    zjistiOddelovacCSV_(csvContent.replace(/^\uFEFF/, '').split(/\r?\n/)[0])
-  );
-  if (!rows || rows.length < 2) throw new Error('EDC sestava ' + period + ' neobsahuje datové řádky.');
-  var header = rows[0].map(function (x) { return String(x || '').trim(); });
-  function col(name) {
-    var index = header.indexOf(name);
-    if (index < 0) throw new Error('EDC sestava ' + period + ': chybí sloupec ' + name + '.');
-    return index;
-  }
-  var iEanO = col('EANo');
-  var iFrom = col('DatumOd');
-  var iTo = col('DatumDo');
-  var iEanD = [1, 2, 3, 4, 5].map(function (n) { return col('EANd' + n); });
-  var reported = Object.create(null);
-
-  function normalizeDate(value) {
-    var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(value || '').trim());
-    if (!m) throw new Error('EDC sestava ' + period + ': neplatné datum ' + value + '.');
-    var day = Number(m[1]), month = Number(m[2]), year = Number(m[3]);
-    var date = new Date(Date.UTC(year, month - 1, day));
-    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
-      throw new Error('EDC sestava ' + period + ': neplatné datum ' + value + '.');
-    }
-    return year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-  }
-
-  rows.slice(1).forEach(function (row, index) {
-    if (!row || row.every(function (x) { return String(x || '').trim() === ''; })) return;
-    if (row.length !== header.length) {
-      throw new Error('EDC sestava ' + period + ': chybný počet sloupců na řádku ' + (index + 2) + '.');
-    }
-    var eanO = String(row[iEanO] || '').trim();
-    if (!/^\d{18}$/.test(eanO)) throw new Error('EDC sestava ' + period + ': neplatný EANo.');
-    var dateFrom = normalizeDate(row[iFrom]);
-    var dateTo = normalizeDate(row[iTo]);
-    if (dateFrom > dateTo) throw new Error('EDC sestava ' + period + ': DatumOd je po DatumDo.');
-    iEanD.forEach(function (indexD) {
-      var eanD = String(row[indexD] || '').trim();
-      if (!eanD) return;
-      if (!/^\d{18}$/.test(eanD)) throw new Error('EDC sestava ' + period + ': neplatný EANd.');
-      var key = eanD + '-' + eanO;
-      if (reported[key]) throw new Error('EDC sestava ' + period + ': duplicitní relace ' + key + '.');
-      reported[key] = { eanD: eanD, eanO: eanO, dateFrom: dateFrom, dateTo: dateTo };
-    });
-  });
-
-  var sharingHeader = Utilities.parseCsv(
-    String(sharingCsv || '').replace(/^\uFEFF/, '').split(/\r?\n/)[0],
-    zjistiOddelovacCSV_(String(sharingCsv || '').replace(/^\uFEFF/, '').split(/\r?\n/)[0])
-  )[0] || [];
-  var sharingKeys = sharingHeader.slice(4).map(function (x) { return String(x || '').trim(); });
-  var pricingKeys = (pricingPairs || []).map(function (pair) { return pair.eanD + '-' + pair.eanO; });
-  var sharingSet = Object.create(null), pricingSet = Object.create(null);
-  sharingKeys.forEach(function (key) { sharingSet[key] = true; });
-  pricingKeys.forEach(function (key) { pricingSet[key] = true; });
-  if (sharingKeys.length !== pricingKeys.length ||
-      sharingKeys.some(function (key) { return !pricingSet[key]; }) ||
-      pricingKeys.some(function (key) { return !sharingSet[key]; })) {
-    throw new Error('Hodinové sdílení a cenový snapshot mají rozdílné relace pro ' + period + '.');
-  }
-
-  var parts = period.split('-');
-  var year = Number(parts[0]), month = Number(parts[1]);
-  var lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
-  var monthStart = period + '-01';
-  var monthEnd = period + '-' + String(lastDay).padStart(2, '0');
-  return sharingKeys.map(function (key) {
-    if (reported[key]) return reported[key];
-    var pair = key.split('-');
-    return { eanD: pair[0], eanO: pair[1], dateFrom: monthStart, dateTo: monthEnd };
-  });
 }
 
 // Převod EDC čtvrthodin na hodinové součty. Časové pořadí vstupu zachovává
