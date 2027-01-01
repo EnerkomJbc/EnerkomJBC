@@ -49,14 +49,8 @@
 <section class="alokace-panel">
 <nav class="allocation-main-tabs" aria-label="Část stránky Alokace"><button type="button" class="allocation-main-tab" data-allocation-tab="new" aria-selected="true">Nové nastavení</button><button type="button" class="allocation-main-tab" data-allocation-tab="history" aria-selected="false">Aktuální nastavení na EDC</button></nav>
 <section class="allocation-main-panel active" id="allocationNewPanel">
-<div class="alokace-toolbar allocation-period-toolbar"><label for="analysisPeriod" hidden><strong>Období:</strong></label><select id="analysisPeriod" hidden><option value="">Načítám dostupná období…</option></select><span id="analysisStatus" class="alokace-status">Připravuji seznam období…</span><button type="button" class="allocation-vision-button" id="allocationOpt20Open" aria-haspopup="dialog" aria-controls="allocationOpt20Modal" aria-expanded="false">Popis a princip výpočtu 2.06</button></div>
+<div class="alokace-toolbar allocation-period-toolbar"><label for="analysisPeriod"><strong>Období:</strong></label><select id="analysisPeriod"><option value="">Načítám dostupná období…</option></select><span id="analysisStatus" class="alokace-status">Připravuji seznam období…</span><button type="button" class="allocation-vision-button" id="allocationOpt20Open" aria-haspopup="dialog" aria-controls="allocationOpt20Modal" aria-expanded="false">Popis a princip výpočtu 2.06</button></div>
 <div id="allocationCurrentHost"><div id="proposalTables"><div class="alokace-empty">Pracovní návrh se načítá…</div></div></div>
-</section>
-<section class="allocation-main-panel" id="allocationHistoryPanel" hidden>
-<div class="allocation-history-toolbar"><label for="allocationHistoryMonth">Měsíční historie:</label><select id="allocationHistoryMonth"><option value="">Načítám dostupné měsíce…</option></select></div>
-<p class="allocation-history-intro">Zpětný přehled měsíčního nastavení: MARFY nastavení, alokační klíče EDC platné v daném měsíci a skutečné sdílení z exportu. Chybějící údaj zůstává označen pomlčkou, není nahrazován nulou.</p>
-<div id="allocationHistoryHost"></div>
-</section>
 <section class="edc-export-panel" id="edcExportPanel" aria-labelledby="edcExportTitle">
  <div class="edc-export-head"><div><h2 id="edcExportTitle">Export EDC</h2><p id="edcExportPeriodLabel">Kompletní sestava skupiny ENERKOM podle vybraného období.</p></div></div>
  <div class="edc-archive-toolbar">
@@ -83,10 +77,18 @@
  <div class="edc-export-status" id="edcExportStatus" role="status" aria-live="polite">Načítám historii uložených přepočtů.</div>
  <div class="edc-export-downloads" id="edcExportDownloads" hidden><div><strong>Kompletní nulovací CSV</strong><span>Všechna odběrná místa a všechny vazby</span><button type="button" id="edcExportDownloadZero" disabled>Stáhnout nulovací CSV</button></div><div><strong>Kompletní změnový CSV</strong><span>Nové klíče pro celou sestavu</span><button type="button" id="edcExportDownloadChange" disabled>Stáhnout změnový CSV</button></div></div>
 </section>
+<div id="hourlyGraphMount" data-context="allocation"></div>
+</section>
+<section class="allocation-main-panel" id="allocationHistoryPanel" hidden>
+<div class="allocation-history-toolbar"><label for="allocationHistoryMonth">Měsíční historie:</label><select id="allocationHistoryMonth"><option value="">Načítám dostupné měsíce…</option></select></div>
+<p class="allocation-history-intro">Zpětný přehled měsíčního nastavení: MARFY nastavení, alokační klíče EDC platné v daném měsíci a skutečné sdílení z exportu. Chybějící údaj zůstává označen pomlčkou, není nahrazován nulou.</p>
+<div id="allocationHistoryHost"></div>
+</section>
+
 </section>
 <div class="edc-change-modal" id="edcChangeModal" aria-hidden="true"><section class="edc-change-dialog" role="dialog" aria-modal="true" aria-labelledby="edcChangeTitle"><header class="edc-change-head"><div><h3 id="edcChangeTitle">Popis změn sestavy EDC</h3><p id="edcChangeSubtitle">Porovnání původní a nové sestavy</p></div><button type="button" id="edcChangeClose" aria-label="Zavřít">×</button></header><div class="edc-change-body" id="edcChangeBody"></div></section></div>
 <div class="edc-review-modal" id="edcReviewModal" aria-hidden="true"><section class="edc-review-dialog" role="dialog" aria-modal="true" aria-labelledby="edcReviewTitle"><header class="edc-change-head"><div><h3 id="edcReviewTitle">Kontrola plánovaného nastavení odběrů</h3><p id="edcReviewSubtitle">Aktuální EDC sestava vs. vybraný přepočet</p></div><button type="button" id="edcReviewClose" aria-label="Zavřít">×</button></header><div class="edc-review-nav"><button type="button" id="edcReviewPrev">← Předchozí odběr</button><label id="edcReviewPosition">Odběr 0 / 0</label><button type="button" id="edcReviewNext">Další odběr →</button><select id="edcReviewConsumer" aria-label="Vybrat odběrné místo"></select></div><div class="edc-review-body" id="edcReviewBody"></div></section></div>
-<div id="hourlyGraphMount" data-context="allocation"></div>
+
 
 </section>
 </main>
