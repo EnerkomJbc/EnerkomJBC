@@ -237,7 +237,7 @@ function applySdsEconomy(values,economy){
  values.enerkom=values.revenue-values.sources-values.acquisition-values.work-values.marfy;
  return values;
 }
-function collectAcquisitionDetails(report,details,memberMap,eanMap){
+function collectAcquisitionDetails(report,details,memberMap,eanMap,siteMap){
  for(const r of report.relations||[]){
   const sourceSide=r.acquisition?.source||{},consumerSide=r.acquisition?.consumer||{};
   const sourceMember=sourceSide.memberId||eanMap.get(r.eanD)?.memberId||"";
@@ -248,7 +248,7 @@ function collectAcquisitionDetails(report,details,memberMap,eanMap){
     const amount=Number(claim["current"+(role==="direct"?"Direct":"Indirect")+"Amount"]||0);
     if(!acquirer||!(amount>0))continue;
     const key=[acquirer,targetMember,ean,role,side].join("|");
-    addDetailRow(details.acquisition,key,{acquirer:memberLabel(acquirer,memberMap),target:memberLabel(targetMember,memberMap),relation:label+" · "+ean,role:role==="direct"?"Přímá":"Nepřímá"},amount);
+    addDetailRow(details.acquisition,key,{acquirer:memberLabel(acquirer,memberMap),target:memberLabel(targetMember,memberMap),relation:label+" · "+siteLabel(ean,eanMap,siteMap)+" · "+ean,role:role==="direct"?"Přímá":"Nepřímá"},amount);
    }
   }
  }
@@ -500,7 +500,7 @@ async function load(){
      applySdsEconomy(values,sdsEconomy);
      // Energetické a ekonomické částky, Back-office a MARFY pocházejí ze SDS.
      // Akvizice zůstává z Ekonomika-reportu, protože SDS ji neobsahuje.
-     collectAcquisitionDetails(report,details,memberMap,eanMap);
+     collectAcquisitionDetails(report,details,memberMap,eanMap,siteMap);
      collectSdsEconomyDetails(sds,details,memberMap,eanMap,siteMap,report.source?.dateFrom||null,report.source?.dateTo||sds.source?.dateTo);
     }else{
      if(sds)sdsCoverageWarnings.push(monthLabel(p)+": SDS nepokrývá stejné období jako Ekonomika-report");
