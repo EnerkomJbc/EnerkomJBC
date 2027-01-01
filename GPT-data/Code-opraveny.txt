@@ -2552,7 +2552,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       var assemblyCandidates = Object.keys(githubFiles).filter(function (path) {
         return path.indexOf(assemblyPrefix) === 0 &&
           /^Export-odberovych-EAN-\\d{4}-\\d{2}-\\d{2}\\.csv$/i.test(path.slice(assemblyPrefix.length)) &&
-          path.slice(assemblyPrefix.length, assemblyPrefix.length + 25).indexOf('Export-odberovych-EAN-' + period + '-') === 0;
+          path.slice(assemblyPrefix.length).indexOf('Export-odberovych-EAN-' + period + '-') === 0;
       });
       if (assemblyCandidates.length > 1) {
         throw new Error('Pro SDS ' + period + ' existuje více původních EDC exportů relací; nelze bezpečně vybrat jeden: ' + assemblyCandidates.join(', '));
@@ -2755,8 +2755,8 @@ function sdsParseRelationPeriodsUpload_(csvContent, period, sharingCsv, pricingP
     throw new Error('Pro SDS ' + period + ' chybí obsah EDC sestavy.');
   }
   var rows = Utilities.parseCsv(
-    csvContent.replace(/^\\uFEFF/, ''),
-    zjistiOddelovacCSV_(csvContent.replace(/^\\uFEFF/, '').split(/\\r?\\n/)[0])
+    csvContent.replace(/^\uFEFF/, ''),
+    zjistiOddelovacCSV_(csvContent.replace(/^\uFEFF/, '').split(/\r?\n/)[0])
   );
   if (!rows || rows.length < 2) throw new Error('EDC sestava ' + period + ' neobsahuje datové řádky.');
   var header = rows[0].map(function (x) { return String(x || '').trim(); });
@@ -2772,7 +2772,7 @@ function sdsParseRelationPeriodsUpload_(csvContent, period, sharingCsv, pricingP
   var reported = Object.create(null);
 
   function normalizeDate(value) {
-    var m = /^(\\d{2})\\.(\\d{2})\\.(\\d{4})$/.exec(String(value || '').trim());
+    var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(value || '').trim());
     if (!m) throw new Error('EDC sestava ' + period + ': neplatné datum ' + value + '.');
     var day = Number(m[1]), month = Number(m[2]), year = Number(m[3]);
     var date = new Date(Date.UTC(year, month - 1, day));
@@ -2788,14 +2788,14 @@ function sdsParseRelationPeriodsUpload_(csvContent, period, sharingCsv, pricingP
       throw new Error('EDC sestava ' + period + ': chybný počet sloupců na řádku ' + (index + 2) + '.');
     }
     var eanO = String(row[iEanO] || '').trim();
-    if (!/^\\d{18}$/.test(eanO)) throw new Error('EDC sestava ' + period + ': neplatný EANo.');
+    if (!/^\d{18}$/.test(eanO)) throw new Error('EDC sestava ' + period + ': neplatný EANo.');
     var dateFrom = normalizeDate(row[iFrom]);
     var dateTo = normalizeDate(row[iTo]);
     if (dateFrom > dateTo) throw new Error('EDC sestava ' + period + ': DatumOd je po DatumDo.');
     iEanD.forEach(function (indexD) {
       var eanD = String(row[indexD] || '').trim();
       if (!eanD) return;
-      if (!/^\\d{18}$/.test(eanD)) throw new Error('EDC sestava ' + period + ': neplatný EANd.');
+      if (!/^\d{18}$/.test(eanD)) throw new Error('EDC sestava ' + period + ': neplatný EANd.');
       var key = eanD + '-' + eanO;
       if (reported[key]) throw new Error('EDC sestava ' + period + ': duplicitní relace ' + key + '.');
       reported[key] = { eanD: eanD, eanO: eanO, dateFrom: dateFrom, dateTo: dateTo };
@@ -2803,8 +2803,8 @@ function sdsParseRelationPeriodsUpload_(csvContent, period, sharingCsv, pricingP
   });
 
   var sharingHeader = Utilities.parseCsv(
-    String(sharingCsv || '').replace(/^\\uFEFF/, '').split(/\\r?\\n/)[0],
-    zjistiOddelovacCSV_(String(sharingCsv || '').replace(/^\\uFEFF/, '').split(/\\r?\\n/)[0])
+    String(sharingCsv || '').replace(/^\uFEFF/, '').split(/\r?\n/)[0],
+    zjistiOddelovacCSV_(String(sharingCsv || '').replace(/^\uFEFF/, '').split(/\r?\n/)[0])
   )[0] || [];
   var sharingKeys = sharingHeader.slice(4).map(function (x) { return String(x || '').trim(); });
   var pricingKeys = (pricingPairs || []).map(function (pair) { return pair.eanD + '-' + pair.eanO; });
