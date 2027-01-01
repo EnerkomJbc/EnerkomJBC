@@ -2598,7 +2598,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       if (exportPaths.length === 1) {
         assemblyPath = exportPaths[0];
         assemblyFile = readGitHubBlob(assemblyPath);
-      } else if (exportPaths.length > 1 && sharing) {
+      } else if (exportPaths.length > 1 && (production || sharing)) {
         throw new Error('Pro SDS ' + period + ' chybí měsíční EDC sestava a archiv obsahuje více exportních snapshotů; nelze bezpečně vybrat zdroj platnosti relací.');
       }
     }
@@ -2606,7 +2606,7 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
     var relationPeriods = [];
     if (assemblyFile) {
       relationPeriods = sdsParseRelationPeriodsUpload_(assemblyFile.content, year, month);
-    } else if (sharing) {
+    } else if (production || sharing) {
       throw new Error('Pro SDS ' + period + ' chybí měsíční EDC sestava s platností relací: ' + assemblyPath);
     }
 
