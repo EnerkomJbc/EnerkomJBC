@@ -12,33 +12,64 @@
   const key=year+"-"+String(month).padStart(2,"0")+"|"+signature;
   if(cache.has(key))return cache.get(key);
   const task=(async()=>{
-   const mm=String(month).padStart(2,"0"),base="DATA_WEB/HOURLY/"+year+"/";
-   const [productionText,sharingText]=await Promise.all([csv(base+"edc_vyroba_"+year+"-"+mm+".csv"),csv(base+"edc_sdileni_"+year+"-"+mm+".csv")]);
-   const monitorMonthStarted=performance.now();
-   const production=rows(productionText),sharing=rows(sharingText);
-   if(!production&&!sharing)return null;
-   const producers=(eans||[]).filter(e=>e.direction==="výroba"),consumers=(eans||[]).filter(e=>e.direction==="spotřeba"),connectedSourcesByConsumer={};if(sharing){const consumerSet=new Set(consumers.map(e=>e.ean));sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2||!consumerSet.has(pair[1]))return;(connectedSourcesByConsumer[pair[1]]||(connectedSourcesByConsumer[pair[1]]=[])).push(pair[0]);});}
-   const monthStart=year+"-"+String(month).padStart(2,"0")+"-01",monthEnd=year+"-"+String(month).padStart(2,"0")+"-"+String(new Date(year,month,0).getDate()).padStart(2,"0");
+   const mm=String(month).padStart(2,"0"),period=year+"-"+mm,base="DATA_WEB/HOURLY/"+year+"/";
+   const [sdsText,productionText]=await Promise.all([csv("DATA_WEB/SDS/"+year+"/"+period+".json"),csv(base+"edc_vyroba_"+period+".csv")]);
+   if(!sdsText)return null;
+   const sds=JSON.parse(sdsText);
+   if(sds.period!==period||!Array.isArray(sds.edc?.daily)||!Array.isArray(sds.monthly?.relations)||!Array.isArray(sds.edc?.monthly?.eans))throw Error("SDS nemá platnou strukturu za "+period+".");
+   const monitorMonthStarted=performance.now(),production=rows(productionText);
+   const producers=(eans||[]).filter(e=>e.direction==="výroba"),consumers=(eans||[]).filter(e=>e.direction==="spotřeba"),connectedSourcesByConsumer={};
+   sds.monthly.relations.forEach(r=>{if(r.active===false)return;(connectedSourcesByConsumer[r.eanO]||(connectedSourcesByConsumer[r.eanO]=[])).push(r.eanD);});
+   const monthStart=period+"-01",monthEnd=period+"-"+String(new Date(year,month,0).getDate()).padStart(2,"0");
    const overlaps=e=>(!e.validFrom||e.validFrom<=monthEnd)&&(!e.validTo||e.validTo>=monthStart);
-   const availableByEan={};(eans||[]).forEach(e=>availableByEan[e.ean]={generation:false,consumption:false,sharedIn:false,sharedOut:false});
+   const availableByEan={};
+   (eans||[]).forEach(e=>{
+    const item=sds.edc.monthly.eans.find(x=>x.ean===e.ean);
+    const relations=sds.monthly.relations.filter(r=>r.active!==false&&(r.eanD===e.ean||r.eanO===e.ean));
+    availableByEan[e.ean]={
+     generation:e.direction==="výroba"&&!!item?.production?.available&&overlaps(e),
+     consumption:e.direction==="spotřeba"&&!!item?.consumption?.available&&overlaps(e),
+     sharedIn:e.direction==="spotřeba"&&relations.some(r=>r.eanO===e.ean)&&overlaps(e),
+     sharedOut:e.direction==="výroba"&&relations.some(r=>r.eanD===e.ean)&&overlaps(e)
+    };
+   });
    const dayMap=new Map();
-   function getDay(date){let d=dayMap.get(date.key);if(!d){d={date:date.key,day:date.day,generation:0,consumption:0,sharedIn:0,sharedOut:0,eanValues:{}};dayMap.set(date.key,d);}return d;}
-   function getEanDay(day,ean){if(!day.eanValues[ean])day.eanValues[ean]={generation:0,consumption:0,consumptionDuringFve:0,sharedIn:0,sharedOut:0};return day.eanValues[ean];}
+   for(const sourceDay of sds.edc.daily){
+    const dayNumber=Number(sourceDay.date.slice(8,10)),day={date:sourceDay.date,day:dayNumber,generation:0,consumption:0,sharedIn:0,sharedOut:0,eanValues:{}};
+    const valuesByEan=new Map(sourceDay.eans.map(x=>[x.ean,x]));
+    for(const e of eans||[]){
+     const metric=valuesByEan.get(e.ean),entry={generation:0,consumption:0,consumptionDuringFve:0,sharedIn:0,sharedOut:0};
+     if(metric?.direction==="výroba"&&metric.production?.kwh!==null)entry.generation=Number(metric.production.kwh)||0;
+     if(metric?.direction==="spotřeba"&&metric.consumption?.kwh!==null)entry.consumption=Number(metric.consumption.kwh)||0;
+     day.eanValues[e.ean]=entry;day.generation+=entry.generation;day.consumption+=entry.consumption;
+    }
+    for(const relation of (sds.daily.find(x=>x.date===sourceDay.date)?.relations||[])){
+     if(relation.active===false||relation.kwh===null)continue;
+     const value=Number(relation.kwh)||0,source=day.eanValues[relation.eanD],consumer=day.eanValues[relation.eanO];
+     if(source){source.sharedOut+=value;day.sharedOut+=value;}
+     if(consumer){consumer.sharedIn+=value;day.sharedIn+=value;}
+    }
+    dayMap.set(day.date,day);
+   }
    if(production){
     const genCols=producers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-D")})).filter(x=>x.i>3);
     const conCols=consumers.map(e=>({e,i:production.header.indexOf("IN-"+e.ean+"-O")})).filter(x=>x.i>3);
-    genCols.forEach(x=>{if(overlaps(x.e))availableByEan[x.e.ean].generation=true;});
-    conCols.forEach(x=>{if(overlaps(x.e))availableByEan[x.e.ean].consumption=true;});
-    for(const line of production.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date),generationByEan={};for(const x of genCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));generationByEan[x.e.ean]=v;getEanDay(d,x.e.ean).generation+=v;d.generation+=v;}for(const x of conCols)if(active(x.e,date.key)){const v=Math.abs(number(a[x.i])),entry=getEanDay(d,x.e.ean);entry.consumption+=v;d.consumption+=v;if((connectedSourcesByConsumer[x.e.ean]||[]).some(source=>(generationByEan[source]||0)>=0.08))entry.consumptionDuringFve+=v;}}
+    for(const line of production.lines){
+     const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;
+     const day=dayMap.get(date.key);if(!day)continue;
+     const generationByEan={};
+     for(const x of genCols)if(active(x.e,date.key))generationByEan[x.e.ean]=Math.max(0,number(a[x.i]));
+     for(const x of conCols)if(active(x.e,date.key)){
+      const entry=day.eanValues[x.e.ean];if(!entry)continue;
+      const value=Math.abs(number(a[x.i]));
+      if((connectedSourcesByConsumer[x.e.ean]||[]).some(source=>(generationByEan[source]||0)>=0.08))entry.consumptionDuringFve+=value;
+     }
+    }
    }
-   if(sharing){
-    const genByEan=new Map(producers.map(e=>[e.ean,e])),conByEan=new Map(consumers.map(e=>[e.ean,e])),inCols=[],outCols=[];
-    sharing.header.forEach((name,i)=>{if(i<4)return;const pair=name.split("-");if(pair.length!==2)return;const target=conByEan.get(pair[1]),source=genByEan.get(pair[0]);if(target){inCols.push({i,e:target,source:pair[0]});if(overlaps(target))availableByEan[target.ean].sharedIn=true;}if(source){outCols.push({i,e:source,target:pair[1]});if(overlaps(source))availableByEan[source.ean].sharedOut=true;}});
-    for(const line of sharing.lines){const a=line.split(";"),date=dateParts(a[0]);if(!date)continue;const d=getDay(date);for(const x of inCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).sharedIn+=v;d.sharedIn+=v;}for(const x of outCols)if(active(x.e,date.key)){const v=Math.max(0,number(a[x.i]));getEanDay(d,x.e.ean).sharedOut+=v;d.sharedOut+=v;}}
-   }
-   const result={year,month,days:Array.from(dayMap.values()).sort((a,b)=>a.day-b.day),hasProduction:!!production,hasSharing:!!sharing,availableByEan,dataRowCount:(production?.lines.length||0)+(sharing?.lines.length||0),estimatedBytes:((productionText||'').length+(sharingText||'').length)*2};
-   window.ENERKOM_SYSTEM_MONITOR?.registerData('Členové · hodinová data',result.dataRowCount,result.estimatedBytes,year+'-'+mm);
-   window.ENERKOM_SYSTEM_MONITOR?.recordWork('Členové · měsíční agregace',performance.now()-monitorMonthStarted);
+   const days=Array.from(dayMap.values()).sort((a,b)=>a.day-b.day);
+   const sdsBytes=JSON.stringify(sds).length*2,result={year,month,days,hasProduction:!!sds.edc.sources?.production?.available,hasSharing:!!sds.edc.sources?.sharing?.available,availableByEan,dataRowCount:(production?.lines.length||0)+sds.monthly.relations.length,estimatedBytes:(productionText||"").length*2+sdsBytes};
+   window.ENERKOM_SYSTEM_MONITOR?.registerData("Členové · SDS + hodinový doplněk",result.dataRowCount,result.estimatedBytes,period);
+   window.ENERKOM_SYSTEM_MONITOR?.recordWork("Členové · denní agregace SDS",performance.now()-monitorMonthStarted);
    return result;
   })();
   cache.set(key,task);
