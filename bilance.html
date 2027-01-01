@@ -181,10 +181,53 @@ const shiftMonth=(p,delta)=>{const [y,m]=p.split("-").map(Number),d=new Date(y,m
 const currentPeriod=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 async function getReport(period){
  const response=await fetch("DATA_WEB/EKONOMIKA/report-"+period+".json",{cache:"no-store"});
- if(!response.ok)throw new Error("Chybí Ekonomika-report za "+monthLabel(period)+".");
+ if(response.status===404)throw new Error("Chybí Ekonomika-report za "+monthLabel(period)+".");
+ if(!response.ok)throw new Error("Ekonomika-report za "+monthLabel(period)+" nelze načíst (HTTP "+response.status+").");
  const report=await response.json();
  if(report.period!==period||!Array.isArray(report.relations))throw new Error("Ekonomika-report za "+monthLabel(period)+" má neplatnou strukturu.");
  return report;
+}
+async function getLatestAvailableReport(){
+ let period=currentPeriod();
+ for(let i=0;i<24;i++){
+  try{return await getReport(period);}
+  catch(error){
+   if(!String(error.message||error).startsWith("Chybí Ekonomika-report za "))throw error;
+   period=shiftMonth(period,-1);
+  }
+ }
+ throw new Error("Nenašel se žádný dostupný Ekonomika-report za posledních 24 měsíců.");
+}
+async function getSds(period){
+ const response=await fetch("DATA_WEB/SDS/"+period.slice(0,4)+"/"+period+".json",{cache:"no-store"});
+ if(response.status===404)throw new Error("Chybí SDS za "+monthLabel(period)+".");
+ if(!response.ok)throw new Error("SDS za "+monthLabel(period)+" nelze načíst (HTTP "+response.status+").");
+ const sds=await response.json();
+ if(sds.period!==period||!sds.monthly||!Number.isFinite(Number(sds.monthly.totalSharedKwh))||!Array.isArray(sds.monthly.relations)){
+  throw new Error("SDS za "+monthLabel(period)+" má neplatnou strukturu.");
+ }
+ return sds;
+}
+function applySdsSharing(values,sds){
+ values.sharedKwh=Number(sds.monthly.totalSharedKwh);
+ values.marfy=values.sharedKwh*MARFY_RATE;
+ values.enerkom=values.revenue-values.sources-values.acquisition-values.work-values.marfy;
+ return values;
+}
+function collectSdsDetails(sds,details,memberMap,eanMap,siteMap){
+ for(const r of sds.monthly.relations||[]){
+  const kwh=Number(r.kwh||0);
+  if(!(kwh>0))continue;
+  const sourceMember=eanMap.get(r.eanD)?.memberId||"";
+  const consumerMember=eanMap.get(r.eanO)?.memberId||"";
+  const sourceSite=siteLabel(r.eanD,eanMap,siteMap);
+  const consumerSite=siteLabel(r.eanO,eanMap,siteMap);
+  addDetailRow(details.marfy,r.eanD+"|"+r.eanO,{
+   sourceMember:memberLabel(sourceMember,memberMap),
+   consumerMember:memberLabel(consumerMember,memberMap),
+   relation:sourceSite+" → "+consumerSite+" · "+r.eanD+" → "+r.eanO
+  },kwh*MARFY_RATE,kwh);
+ }
 }
 function calculate(report,bucket){
  let revenue=0,sources=0,acquisition=0,sharedKwh=0,eligibleKwh=0;
@@ -216,7 +259,7 @@ function makeDetailMaps(){return {sources:new Map(),consumers:new Map(),acquisit
 function memberLabel(id,memberMap){return memberMap.get(id)||id||"—"}
 function siteLabel(ean,eanMap,siteMap){const e=eanMap.get(ean);return e?.energySiteId?(siteMap.get(e.energySiteId)||ean):ean}
 function addDetailRow(map,key,row,amount,kwh=0){if(!(amount>0))return;let item=map.get(key);if(!item){item={...row,amount:0,kwh:0};map.set(key,item)}item.amount+=amount;item.kwh+=kwh}
-function collectDetails(report,details,memberMap,eanMap,siteMap){
+function collectDetails(report,details,memberMap,eanMap,siteMap,includeMarfy=true){
  for(const r of report.relations||[]){
   const v=r.current||{},kwh=Number(v.kwh||0),margin=Number(v.margin||0);
   const sourceSide=r.acquisition?.source||{},consumerSide=r.acquisition?.consumer||{};
@@ -227,7 +270,7 @@ function collectDetails(report,details,memberMap,eanMap,siteMap){
   addDetailRow(details.sources,r.eanD,{member:sourceName,site:sourceSite,ean:r.eanD},Number(v.source||0),kwh);
   addDetailRow(details.consumers,r.eanO,{member:consumerName,site:consumerSite,ean:r.eanO},Number(v.consumer||0),kwh);
   if(margin>0&&kwh>0)addDetailRow(details.work,r.eanD+"|"+r.eanO,{sourceMember:sourceName,consumerMember:consumerName,relation:sourceSite+" → "+consumerSite+" · "+r.eanD+" → "+r.eanO},kwh*WORK_RATE,kwh);
-  if(kwh>0)addDetailRow(details.marfy,r.eanD+"|"+r.eanO,{sourceMember:sourceName,consumerMember:consumerName,relation:sourceSite+" → "+consumerSite+" · "+r.eanD+" → "+r.eanO},kwh*MARFY_RATE,kwh);
+  if(includeMarfy&&kwh>0)addDetailRow(details.marfy,r.eanD+"|"+r.eanO,{sourceMember:sourceName,consumerMember:consumerName,relation:sourceSite+" → "+consumerSite+" · "+r.eanD+" → "+r.eanO},kwh*MARFY_RATE,kwh);
   for(const [side,label,ean,targetMember,claim] of [["source","Výroba · EANd",r.eanD,sourceMember,sourceSide],["consumer","Odběr · EANo",r.eanO,consumerMember,consumerSide]]){
    for(const role of ["direct","indirect"]){
     const acquirer=claim[role+"AcquirerMemberId"];
@@ -304,7 +347,7 @@ function renderStats(previous,current,total,previousPeriod,period,loaded,missing
  $("sharedPreviousLabel").textContent=monthLabel(previousPeriod);
  $("sharedCurrentLabel").textContent=monthLabel(period);
  const rangeEnd=monthLabel(period);
- $("summaryStatus").textContent="Podklady: "+loaded+" měsíční Ekonomika-reporty · období od 1.11.2026 do "+rangeEnd+(missing.length?" · chybí: "+missing.map(monthLabel).join(", "):"")+". Částky jsou počítány z uložených měsíčních relací; kWh pro práci odpovídají ukazateli „Sdíleno s nenulovou marží“ v Akvizici.";
+ $("summaryStatus").textContent="Podklady: "+loaded+" měsíční Ekonomika-reporty · období od 1.11.2026 do "+rangeEnd+(missing.length?" · chybí reporty: "+missing.map(monthLabel).join(", "):"")+". Sdílené kWh a MARFY přebírá SDS; finanční částky a kWh s kladnou marží vycházejí z Ekonomika-reportů.";
 }
 function renderSettledPie(){
  const values=[
@@ -370,14 +413,14 @@ function renderPie(total,period,loaded){
 
 }
 async function load(){
- const period=currentPeriod(),previousPeriod=shiftMonth(period,-1);
  $("summaryStatus").className="summary-foot";
- $("summaryStatus").textContent="Načítám měsíční Ekonomika-reporty…";
+ $("summaryStatus").textContent="Načítám poslední dostupné Ekonomika-reporty a SDS…";
  try{
-  const currentReport=await getReport(period);
+  const currentReport=await getLatestAvailableReport();
+  const period=currentReport.period,previousPeriod=shiftMonth(period,-1);
   const previous=calculate(currentReport,"previous");
   const current=calculate(currentReport,"current");
-  let total={revenue:0,sources:0,acquisition:0,work:0,marfy:0,enerkom:0,sharedKwh:0,eligibleKwh:0},loaded=0,missing=[];
+  let total={revenue:0,sources:0,acquisition:0,work:0,marfy:0,enerkom:0,sharedKwh:0,eligibleKwh:0},loaded=0,missing=[],missingSds=[],edcWarnings=[];
   const [members,eans,sites]=await Promise.all([
    fetch("DATA_WEB/CLENOVE/clenove.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error("Nelze načíst seznam členů.");return x.json()}),
    fetch("DATA_WEB/CLENOVE/eany.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error("Nelze načíst seznam EAN.");return x.json()}),
@@ -387,12 +430,49 @@ async function load(){
   const eanMap=new Map(eans.map(e=>[e.ean,e]));
   const siteMap=new Map(sites.map(x=>[x.id,x.name||x.id]));
   const details=makeDetailMaps();
-  for(let p=START_PERIOD;p<=period;p=shiftMonth(p,1)){
-   try{const report=p===period?currentReport:await getReport(p);total=add(total,calculate(report,"current"));collectDetails(report,details,memberMap,eanMap,siteMap);loaded++;}
-   catch(e){missing.push(p);}
+  const sdsCache=new Map();
+  async function sdsFor(p){
+   if(sdsCache.has(p))return sdsCache.get(p);
+   try{
+    const sds=await getSds(p);
+    sdsCache.set(p,sds);
+    return sds;
+   }catch(error){
+    if(!missingSds.includes(p))missingSds.push(p);
+    return null;
+   }
   }
+  for(let p=START_PERIOD;p<=period;p=shiftMonth(p,1)){
+   try{
+    const report=p===period?currentReport:await getReport(p);
+    const sds=await sdsFor(p);
+    const values=calculate(report,"current");
+    if(sds){
+     applySdsSharing(values,sds);
+     collectSdsDetails(sds,details,memberMap,eanMap,siteMap);
+     const invalid=(sds.edc?.monthly?.eans||[]).filter(x=>x.balance?.status==="invalid").length;
+     if(invalid)edcWarnings.push(monthLabel(p)+": "+invalid+" EAN");
+     const coverage=sds.edc?.coverage;
+     if(coverage&&(coverage.production?.complete===false||coverage.sharing?.complete===false)){
+      edcWarnings.push(monthLabel(p)+": neúplné hodinové pokrytí");
+     }
+    }
+    total=add(total,values);
+    collectDetails(report,details,memberMap,eanMap,siteMap,!sds);
+    loaded++;
+   }catch(e){missing.push(p);}
+  }
+  const previousSds=await sdsFor(previousPeriod);
+  const currentSds=await sdsFor(period);
+  if(previousSds)applySdsSharing(previous,previousSds);
+  if(currentSds)applySdsSharing(current,currentSds);
   if(!loaded)throw new Error("Není dostupný žádný měsíční report.");
   renderStats(previous,current,total,previousPeriod,period,loaded,missing);
+  const sdsLoaded=Math.max(0,loaded-missingSds.filter(p=>p>=START_PERIOD&&p<=period).length);
+  let status=$("summaryStatus").textContent+" SDS: "+sdsLoaded+" měsíčních souborů načteno";
+  if(missingSds.length)status+=" · chybí SDS: "+missingSds.map(monthLabel).join(", ");
+  if(edcWarnings.length)status+=" · kontrola EDC: "+edcWarnings.join("; ");
+  $("summaryStatus").textContent=status+".";
   renderPie(total,period,loaded);
   window.__balanceDetailState={details,totals:total};
   renderDetail("sources",details,total);
