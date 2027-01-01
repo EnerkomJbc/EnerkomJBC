@@ -4,7 +4,9 @@
  * Výstup: kompletní měsíční SDS JSON. Funkce nemají vedlejší účinky.
  *
  * Veřejné API:
- *   SDS_buildMonthly({year, month, productionCsv, sharingCsv, sources, generatedAt})
+ *   SDS_buildMonthly({year, month, productionCsv, sharingCsv, pricingPairs, relationPeriods, sources, generatedAt})
+ *   relationPeriods: [{eanD, eanO, dateFrom, dateTo}] – aktivní období relací EANd–EANo;
+ *   neuvedené relace se při historickém fallbacku považují za platné celý měsíc.
  *   SDS_validateMonthly(result)
  */
 var SDS = (function () {
