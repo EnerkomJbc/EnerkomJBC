@@ -12,11 +12,15 @@
 .topology-head h1{margin:0;color:#294d2c;font-size:26px}
 .topology-head p{margin:6px 0 0;color:#64748b;font-size:16px}
 .topology-state{font-size:16px;color:#64748b;white-space:nowrap}.topology-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.topology-monitor-btn{border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;padding:8px 11px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.topology-monitor-btn[aria-pressed="true"]{background:#dceedd;border-color:#78a77b}
-.topology-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:6px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:9px}
-.topology-tab{border:1px solid transparent;border-radius:6px;background:transparent;padding:9px 14px;color:#465b49;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
-.topology-tab[aria-selected="true"]{background:#fff;border-color:#cbd9cb;color:#294d2c;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.topology-panel{display:none;background:#fff;border:1px solid #d9e3d9;border-radius:10px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.035)}
-.topology-panel.is-active{display:block}
+.topology-tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:0;border-bottom:1px solid #b9cbb9;padding:0 8px;box-sizing:border-box}
+.topology-tab{appearance:none;position:relative;top:1px;border:1px solid #cbd9cb;border-bottom:1px solid #b9cbb9;border-radius:7px 7px 0 0;background:#edf3ed;color:#405b42;padding:9px 15px 8px;font:600 16px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.topology-tab[aria-selected="true"]{z-index:2;background:#fff;border-color:#b9cbb9;border-bottom-color:#fff;color:#234b28;padding-top:11px}
+.topology-tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#fff;z-index:3}
+.topology-tab:focus-visible{outline:2px solid #2673a8;outline-offset:2px}
+.topology-panel{display:none}
+.topology-panel.is-active{display:block;background:#fff;border:1px solid #b9cbb9;border-top:0;border-radius:0 0 8px 8px;padding:18px;margin:0 0 16px;box-sizing:border-box}
+.topology-panel[hidden]{display:none}
+@media(max-width:600px){.topology-tabs{gap:2px;padding:0 5px}.topology-tab{padding:9px 10px;font-size:16px}}
 .topology-panel h2{margin:0 0 8px;color:#294d2c;font-size:19px}
 .topology-intro{margin:0 0 16px;color:#64748b;font-size:16px;line-height:1.55}
 .topology-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
@@ -314,11 +318,11 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace. Procesní relace ENERKOM slouží také jako mapa dopadů změn: před úpravou projdi vstupy, výstupy a navazující moduly.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V95</div></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · struktura a návaznosti živého webu</div></div>
  </div>
 
- <section class="topology-audit-strip" aria-label="Stav technické revize">
-  <div><strong>Evidence Google Apps Script a přístupových tokenů</strong><span>Revize projektů a oprávnění probíhá · poslední známý stav se ověřuje proti Google Apps Script</span><small>Nejde o automatický test platnosti tokenu. Přehled projektů, účelů, úložišť a posledních kontrol je v záložce Google Apps Script.</small></div>
+ <section class="topology-audit-strip" aria-label="Audit webu a technické revize">
+  <div><strong>Audit ENERKOM</strong><span>Poslední úplný audit webu: 30. 12. 2026</span><small>Probíhá samostatná revize projektů Google Apps Script, jejich oprávnění a přístupových tokenů. Aktuální evidence projektů, účelů, úložišť a kontrol je v záložce Google Apps Script.</small></div>
   <a href="audit.html" class="audit-launch-btn">Otevřít kontrolní audit <span aria-hidden="true">→</span></a>
  </section>
  
@@ -1029,8 +1033,19 @@ rootsRender();
 
 <script>
 (()=>{
- const tabs=[...document.querySelectorAll('.topology-tab')],panels=[...document.querySelectorAll('.topology-panel')];
- tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{tabs.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));panels[i].classList.toggle('is-active',active);panels[i].hidden=!active;});}));
+ const tabs=[...document.querySelectorAll('.topology-tab')];
+ const activateTab=tab=>{
+  const panelId=tab.getAttribute('aria-controls');
+  tabs.forEach(item=>{
+   const active=item===tab;
+   item.setAttribute('aria-selected',String(active));
+   const panel=document.getElementById(item.getAttribute('aria-controls'));
+   if(panel){panel.classList.toggle('is-active',active);panel.hidden=!active;}
+  });
+ };
+ tabs.forEach(tab=>tab.addEventListener('click',()=>activateTab(tab)));
+ const selected=tabs.find(tab=>tab.getAttribute('aria-selected')==='true')||tabs[0];
+ if(selected)activateTab(selected);
  const subTabs=[...document.querySelectorAll('.live-map-tab')],subPanels=[...document.querySelectorAll('.live-map-subpanel')];
  subTabs.forEach((tab,index)=>tab.addEventListener('click',()=>{subTabs.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));subPanels[i].classList.toggle('is-active',active);subPanels[i].hidden=!active;});}));
 })();
