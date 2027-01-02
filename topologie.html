@@ -320,7 +320,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V92</div></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V94</div></div>
  </div>
 
  <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
@@ -331,7 +331,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
    <p class="token-expiry-note">Datum se ukládá pouze v tomto prohlížeči na tomto počítači. Po výměně tokenu datum aktualizuj.</p>
   </div>
   <div class="audit-launch">
-   <div><strong>Kontrolní audit</strong><span>Poslední zaznamenaný průchod: 28. 12. 2026</span><small>Výsledky, otevřené body a zadání pro příští audit.</small></div>
+   <div><strong>Kontrolní audit</strong><span>Poslední dokončený audit: 2. 1. 2027</span><small>Výsledky, otevřené body a zadání pro příští audit.</small></div>
    <a href="audit.html" class="audit-launch-btn">Otevřít audit <span aria-hidden="true">→</span></a>
   </div>
  </section>
@@ -1106,7 +1106,7 @@ rootsRender();
  memberAccess:{title:'Přístupová práva',sub:'member-access.js',kind:'data',x:543,y:799,w:205,h:78,level:2,status:'Aktivní společný modul',description:'Společná kontrola přístupů a rolí pro stránky, které ji načítají.'},
  story:{title:'Příběh ENERKOMu',sub:'DATA_WEB/pribeh/rozcestnik.js',kind:'data',x:781,y:242,w:220,h:78,level:2,status:'Aktivní společný modul',description:'Rozcestník a informační panel načítaný napříč webem; obsah a grafické podklady má ve složce DATA_WEB/pribeh/.'},
  topology:{title:'Topologie',sub:'topologie.html',kind:'page',x:1036,y:143,w:205,h:78,level:1,status:'Aktivní diagnostický modul',description:'Načítá aktuální strom GitHub repozitáře a prohledává vybrané živé zdrojové soubory. Zobrazuje inventář a textově nalezené reference; dynamické cesty vyžadují kontrolu.'},
- audit:{title:'Kontrolní audit',sub:'audit.html',kind:'page',x:976,y:47,w:205,h:78,level:1,status:'Aktivní diagnostická stránka',description:'Kontrolní audit otevřený z Topologie. Sleduje datové zdroje, výpočty a provozní body; načítá společný datový modul a hodinový graf.'},
+ audit:{title:'Kontrolní audit',sub:'audit.html',kind:'page',x:976,y:47,w:205,h:78,level:1,status:'Aktivní diagnostická stránka',description:'Kontrolní audit otevřený z Topologie. Sleduje datové zdroje, výpočty a provozní body; načítá společnou hlavičku a styly. Vlastní kontrola je statická nad zdrojovým kódem; vizuální a externí provozní ověření se eviduje samostatně.'},
  acqHelp:{title:'Nápověda Akvizice',sub:'akvizice-napoveda.html',kind:'page',x:1491,y:556,w:205,h:78,level:2,status:'Aktivní podpůrná stránka',description:'Samostatná nápověda k pravidlům a práci s měsíční evidencí Akvizice.'},
  acqPortal:{title:'Přehled pro akvizitora',sub:'akvizice-pro-akvizitora.html',kind:'page',x:1491,y:414,w:220,h:78,level:1,status:'Aktivní stránka',description:'Zjednodušený přehled pro akvizitora; navazuje na hlavní Akvizici a její nápovědu.'},
  hourlyGraphPage:{title:'Samostatný hodinový graf',sub:'hourly-graph.html',kind:'page',x:733,y:47,w:220,h:78,level:2,status:'Aktivní podpůrná stránka',description:'Samostatná stránka pro zobrazení společného modulu hodinového grafu.'},
@@ -1263,8 +1263,6 @@ rootsRender();
  {from:'storyAutomation',to:'storyCurrentData',label:'Apps Script → aktuální JSON Příběhu',detail:'Po úspěšném importu Kód.gs sestaví statistiky a zapíše DATA_WEB/pribeh/aktualni-stav.json přes GitHub Contents API. Google Drive se jako zdroj nepoužívá.'},
  {from:'storyCurrentData',to:'storyPage',label:'Aktuální stav JSON → Příběh',detail:'DATA_WEB/pribeh/index.html volá fetch("aktualni-stav.json",{cache:"no-store"}) a z JSON aktualizuje milník „Současnost“ i spodní statistiky.'},
  {from:'storyData',to:'storyPage',label:'Historie Příběhu → stránka Příběhu',detail:'DATA_WEB/pribeh/data.js dodává pevné historické milníky, jejich statistiky a nastavení budíku. Aktuální JSON nenačítá.'},
- {from:'audit',to:'dataCore',label:'Audit → DATA_CORE',detail:'Kontrolní stránka načítá společný datový modul.'},
- {from:'audit',to:'hourlyGraph',label:'Audit → hodinový graf',detail:'Kontrolní stránka používá sdílený modul hodinového grafu.'},
  {from:'dataCore',to:'allocation',label:'DATA_CORE → Alokace',detail:'Alokace načítá společný datový modul pro sdílené datové funkce.'}
 
  ,
@@ -1274,6 +1272,7 @@ rootsRender();
  {from:'acqPortal',to:'acqHelp',label:'Přehled akvizitora → nápověda',detail:'Stránka pro akvizitora odkazuje na samostatnou nápovědu.'},
  {from:'sharedLayout',to:'acqHelp',label:'Společná hlavička → nápověda Akvizice',detail:'akvizice-napoveda.html načítá shared-layout.js.'},
  {from:'sharedLayout',to:'acqPortal',label:'Společná hlavička → přehled akvizitora',detail:'akvizice-pro-akvizitora.html načítá shared-layout.js.'},
+ {from:'sharedLayout',to:'audit',label:'Společná hlavička → Kontrolní audit',detail:'audit.html načítá shared-layout.js a shared-layout.css.'},
  {from:'memberAccess',to:'acqHelp',label:'Přístupová práva → nápověda Akvizice',detail:'Nápověda Akvizice načítá member-access.js.'},
  {from:'memberAccess',to:'acqPortal',label:'Přístupová práva → přehled akvizitora',detail:'Přehled pro akvizitora načítá member-access.js.'}
 
