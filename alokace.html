@@ -408,7 +408,7 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
   return '\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
  };
  const nextAllocationReportNumber=async()=>{
-  // Čítač je součástí centrální historie Alokace, nikoli předávací složky GPT-data.
+  // Čítač se odvozuje z posledního uloženého výsledku a historie Alokace.
   if(allocationRepositoryLoadPromise)await allocationRepositoryLoadPromise;
   const values=[allocationRemoteCurrent?.reportNumber,...allocationRemoteHistory.map(record=>record?.reportNumber)]
    .map(Number).filter(value=>Number.isSafeInteger(value)&&value>0);
