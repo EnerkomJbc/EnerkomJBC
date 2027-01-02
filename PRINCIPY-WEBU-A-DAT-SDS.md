@@ -131,3 +131,17 @@ Předávací soubory pro asistenta se předávají přímo v konverzaci nebo jin
 ## 12. Vztah k historickým auditům
 
 `docs/archiv/SDS-AUDIT-DATOVYCH-ZDROJU.md` zachycuje průzkum před implementací SDS. Je užitečný pro původní strukturu EDC a SPOT, ale jeho tehdejší závěry o chybějící SDS nejsou aktuálním stavem. Aktuální implementaci popisuje tento dokument a `DATA_WEB/SDS/README.md`.
+
+
+## 13. Apps Script – audit projektu Enerkom – Historie sdílení
+
+Projekt `Enerkom – Historie sdílení` má dvě odlišné role, které se nesmějí zaměňovat:
+
+- **Běžný provoz webu:** nasazení „Enerkom sestava“ obsluhuje Úklid dat přes `process`, `progress` a `report`. Po EDC uploadu navazuje hodinové zpracování a aktualizace SDS.
+- **Historická údržba:** ruční funkce `SDS_prepoctitHistoriiNaGitHubu()` přepočítává historické měsíce z uložených hodinových EDC CSV, cenového snapshotu a případné měsíční EDC sestavy. Výstupem je pouze `DATA_WEB/SDS/{rok}/{rrrr-mm}.json`; původní ani hodinové CSV neupravuje.
+
+Historický přepočet používá knihovnu `SDS` a funkce `SDS.SDS_buildMonthly()` a `SDS.SDS_validateMonthly()`. Je to údržbový nástroj pro obnovu historických výstupů, nikoli paralelní výpočet nebo pravidelná provozní cesta. Projekt byl 2. 1. 2027 auditován: nemá spouštěče, knihovna byla potvrzena ve verzi 6, webová aplikace „Enerkom sestava“ ve verzi 24 a historický přepočet má tři úspěšné běhy z 1. 1. 2027.
+
+Aktuální Index už nepoužívá staré routy `list/get` pro historii CSV; čte manifest a CSV přímo z GitHub Pages. Routy však zůstávají, dokud nebude ověřeno, že je nepoužívá jiný klient. Detailní audit je v `docs/APP-SCRIPT-HISTORIE-SDILENI.md` a v rozbalitelném detailu projektu v Topologii.
+
+Při každém dalším auditu Apps Scriptu je nutné oddělit běžnou provozní cestu od historických/údržbových nástrojů a ověřit, zda některé staré cesty nebyly nahrazeny SDS. Zachovávat je pouze s doloženým účelem a známými spotřebiteli.
