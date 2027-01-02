@@ -1388,5 +1388,275 @@
     "validTo": null,
     "recordedAt": "2027-01-02T00:51:20.149Z",
     "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400401061391-member-site",
+    "fromEntity": "member-martin-bernklau",
+    "toEntity": "site-failed-401061391",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400401061391-member-ean",
+    "fromEntity": "member-martin-bernklau",
+    "toEntity": "ean-859182400401061391",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400401061391-site-ean",
+    "fromEntity": "site-failed-401061391",
+    "toEntity": "ean-859182400401061391",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402015751-member-site",
+    "fromEntity": "member-skelná",
+    "toEntity": "site-failed-402015751",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402015751-member-ean",
+    "fromEntity": "member-skelná",
+    "toEntity": "ean-859182400402015751",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402015751-site-ean",
+    "fromEntity": "site-failed-402015751",
+    "toEntity": "ean-859182400402015751",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400705410796-member-site",
+    "fromEntity": "member-7e6ac0952e9a",
+    "toEntity": "site-failed-705410796",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400705410796-member-ean",
+    "fromEntity": "member-7e6ac0952e9a",
+    "toEntity": "ean-859182400705410796",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400705410796-site-ean",
+    "fromEntity": "site-failed-705410796",
+    "toEntity": "ean-859182400705410796",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400104486064-member-site",
+    "fromEntity": "member-70aab52a4d99",
+    "toEntity": "site-failed-104486064",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400104486064-member-ean",
+    "fromEntity": "member-70aab52a4d99",
+    "toEntity": "ean-859182400104486064",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400104486064-site-ean",
+    "fromEntity": "site-failed-104486064",
+    "toEntity": "ean-859182400104486064",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402361070-member-site",
+    "fromEntity": "member-vaclav-hlavicka",
+    "toEntity": "site-failed-402361070",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402361070-member-ean",
+    "fromEntity": "member-vaclav-hlavicka",
+    "toEntity": "ean-859182400402361070",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402361070-site-ean",
+    "fromEntity": "site-failed-402361070",
+    "toEntity": "ean-859182400402361070",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402156096-member-site",
+    "fromEntity": "member-martin-bubla",
+    "toEntity": "site-failed-402156096",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402156096-member-ean",
+    "fromEntity": "member-martin-bubla",
+    "toEntity": "ean-859182400402156096",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402156096-site-ean",
+    "fromEntity": "site-failed-402156096",
+    "toEntity": "ean-859182400402156096",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400407617523-member-site",
+    "fromEntity": "member-michal-hochman",
+    "toEntity": "site-failed-407617523",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400407617523-member-ean",
+    "fromEntity": "member-michal-hochman",
+    "toEntity": "ean-859182400407617523",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400407617523-site-ean",
+    "fromEntity": "site-failed-407617523",
+    "toEntity": "ean-859182400407617523",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402375138-member-site",
+    "fromEntity": "member-520b2bbee380",
+    "toEntity": "site-failed-402375138",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402375138-member-ean",
+    "fromEntity": "member-520b2bbee380",
+    "toEntity": "ean-859182400402375138",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400402375138-site-ean",
+    "fromEntity": "site-failed-402375138",
+    "toEntity": "ean-859182400402375138",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400607480897-member-site",
+    "fromEntity": "member-96ede74ce966",
+    "toEntity": "site-failed-607480897",
+    "role": "člen – fyzické místo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400607480897-member-ean",
+    "fromEntity": "member-96ede74ce966",
+    "toEntity": "ean-859182400607480897",
+    "role": "člen – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
+  },
+  {
+    "id": "rel-failed-859182400607480897-site-ean",
+    "fromEntity": "site-failed-607480897",
+    "toEntity": "ean-859182400607480897",
+    "role": "fyzické místo – odběrný EANo",
+    "validFrom": null,
+    "validTo": null,
+    "recordedAt": "2027-01-02T00:00:00.000Z",
+    "source": "Uživatelem doplněná evidence neúspěšných žádostí EDC"
   }
 ]
