@@ -1,4 +1,4 @@
-# SDS – historický audit datových zdrojů a agregací
+# SDS – historický audit datových zdrojů a agregací\n\n> **POZOR – historický snímek před SDS.** Následující nálezy a doporučení popisují stav při auditu V86, nikoli aktuální stav V94. SDS je nyní implementována, napojena na uploadovací tok a měsíční soubory jsou uloženy v `DATA_WEB/SDS/YYYY/YYYY-MM.json`. Pro aktuální rozhodování používej `DATA_WEB/SDS/README.md` a `PRINCIPY-WEBU-A-DAT-SDS.md`.
 
 **Účel:** ověřený technický podklad pro návrh a implementaci SDS.  
 **Stav:** průzkum repozitáře; nejde o tvrzení, že SDS je již dokončena.  
