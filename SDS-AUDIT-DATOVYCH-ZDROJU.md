@@ -1,4 +1,4 @@
-# SDS – audit současných datových zdrojů a agregací
+# SDS – historický audit datových zdrojů a agregací
 
 **Účel:** ověřený technický podklad pro návrh a implementaci SDS.  
 **Stav:** průzkum repozitáře; nejde o tvrzení, že SDS je již dokončena.  
@@ -167,7 +167,7 @@ Z toho vyplývá konkrétní pořadí sjednocení:
 4. Publikovat všechny výstupy do trvalé struktury SDS a ověřit je proti zdrojovým hodinovým souborům.
 5. Postupně přesměrovat Index, Alokace, Členy a Ekonomiku na stejné předpočítané soubory. Prohlížeč pak nebude opakovaně stahovat a sčítat stejné hodinové řádky.
 
-**Důležité:** současný stav ještě není SDS. Hodinová data jsou společná, ale měsíční/roční a vztahové souhrny zatím nejsou jednotným centrálním výstupem. Cache v prohlížeči není náhradou za tuto vrstvu.
+**Historická poznámka:** tato formulace zachycuje stav před implementací SDS a již neplatí pro V94. Aktuální měsíční soubory a datové větve jsou popsány v `DATA_WEB/SDS/README.md`.
 
 ## 9. Ověřená struktura hodinových EDC CSV – základ SDS
 
@@ -245,3 +245,4 @@ Současný `assets/js/enerkom-data-core.js` stále stahuje hodinové sdílení p
 5. Teprve po porovnání výsledků přesměrovat Ekonomiku, Členy, Alokace a Index na připravené soubory SDS. Původní klientské načítání odstranit až po ověření shody.
 
 Tento oddíl doplňuje a v otázce zdrojového kódu nahrazuje starší poznámky, že převodní kód nebyl v repozitáři dohledán. Stále však nerozhoduje o tom, zda je tato přesná kopie totožná s aktuálně nasazeným Apps Scriptem.
+\n\n## Dodatek V94 – aktuální stav\n\nPůvodní auditní nálezy o chybějících měsíčních a vztahových agregacích byly následnou implementací SDS vyřešeny. V repozitáři jsou měsíční soubory 2026-01 až 2026-12. Původní části tohoto dokumentu zůstávají zachovány jako historický záznam tehdejšího průzkumu; při rozhodování o současném datovém toku se používá V94 dokumentace SDS.\n
