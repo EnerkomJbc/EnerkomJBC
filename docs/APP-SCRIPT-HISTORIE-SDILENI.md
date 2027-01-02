@@ -87,7 +87,7 @@ Zásadní datové pravidlo: `0` je platná naměřená nula; `null` znamená chy
 
 ## 5. Knihovna, nastavení a provozní ověření
 
-- Knihovna: identifikátor `SDS`, vybraná verze **6**.
+- Knihovna: identifikátor `SDS`, vybraná verze **8** v obou projektech `Enerkom SDS` a `Enerkom – Historie sdílení`.
 - Script Properties: `GITHUB_TOKEN` je přítomen; jeho hodnota se nikam nekopíruje.
 - Spouštěče projektu: žádné.
 - Nasazení „Enerkom sestava“: webová aplikace, verze **24**.
@@ -102,4 +102,4 @@ Otevřeným bodem zůstává pouze ověření, zda nějaký další klient použ
 
 ## 7. Pravidlo pro další úpravy
 
-Při každé další implementaci aktualizovat hlavičku zdrojového skriptu podle aktuálního data, verze webu a buildu ENERKOMU. Tato auditní změna sama o sobě nemění funkčnost, datový tok ani schéma SDS. Další změny funkcí se budou dokumentovat až při jejich skutečné implementaci.
+Dne 2. 1. 2027 byla publikována knihovna SDS verze **8** a tato verze byla vybrána v obou projektech `Enerkom SDS` a `Enerkom – Historie sdílení`. Testy `SDS_testRunAll()` proběhly s výsledkem **17/17 PASS**. Následný běh `SDS_prepoctitHistoriiNaGitHubu()` v projektu Historie sdílení byl dokončen úspěšně; protokol uvedl, že všechny dostupné měsíce odpovídají aktuálním zdrojům a žádný měsíc nebyl změněn. Tato auditní aktualizace nemění funkčnost, datový tok ani schéma SDS.
