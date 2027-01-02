@@ -60,9 +60,9 @@ body{margin:0;background:#f6f8f6;color:#26352a}
 <section class="audit-card">
  <h2>Aktuální otevřené nálezy a doporučené kroky</h2>
  <div class="audit-item">
-  <strong>P2 · Opakované zpracování hodinových EDC dat napříč moduly</strong>
-  <p><code>hourly-graph.js</code> připravuje hodinové řady pro Index a vložené grafy; <code>clenove-graf-data.js</code> z hodinových CSV skládá denní a měsíční součty podle EAN; hodinový režim v <code>clenove-analyza.js</code> má vlastní načítání a agregaci; <code>DATA_WEB/FAKTURACE/fakturace.html</code> znovu načítá <code>edc_sdileni</code> a sčítá dvojice EANd → EANo. Ekonomika naproti tomu používá <code>ENERKOM_DATA_CORE.sharing()</code> a ukládá společný měsíční Ekonomika-report.</p>
-  <p><strong>Doporučený krok:</strong> dokončit návrh SDS denních, měsíčních a případně ročních agregací podle EAN a relací. Fakturace má následně čerpat společné údaje z uloženého reportu, nikoli znovu sčítat hodinové CSV. Alokace může dál používat hodinový profil tam, kde je nutný pro vlastní optimalizaci. Jde o architektonickou změnu; bez schválení se datové toky nepřesouvají.</p>
+  <strong>P2 · Zbytkové hodinové zpracování – rozlišit specializované profily od společných agregací</strong>
+  <p>Po zavedení SDS již <code>clenove-graf-data.js</code> načítá denní a měsíční výrobu, spotřebu a sdílení ze SDS; z hodinového EDC souboru výroby si ponechává pouze doplňkovou metriku spotřeby v době výroby FVE. <code>clenove-analyza.js</code> a <code>hourly-graph.js</code> nadále pracují s hodinovými CSV pro hodinové analýzy a časové profily. Ekonomika a Fakturace čtou relace z SDS, nikoli vlastním opakovaným součtem hodinového sdílení.</p>
+  <p><strong>Aktuální pravidlo:</strong> hodinové zpracování ponechat tam, kde je skutečně potřeba časové rozlišení (OPT, hodinové grafy a souběh spotřeby s výrobou FVE). Pokud některá stránka znovu počítá denní nebo měsíční souhrn, který již SDS poskytuje, je to kandidát na napojení na SDS; před změnou ověřit konkrétní spotřebitele a zachovat jejich specializované metriky.</p>
  </div>
  <div class="audit-item">
   <strong>P2 · Fakturace – natvrdo zadané členské identifikátory a lokální evidence</strong>
