@@ -13,7 +13,7 @@ SDS je centrální datový archiv a služba připravených dat. Není to cache p
 1. **Původní zdroje:** EDC exporty, SPOT 15min exporty a kontrolní podklady MARFY. Původní zdroje se zachovávají.
 2. **Hodinová vrstva:** normalizované hodinové EDC a SPOT soubory. Hodinová EDC data zůstávají důležitá pro Alokaci/OPT a specializované hodinové analýzy.
 3. **SDS:** měsíční připravené energetické agregace podle EAN a relací EANd → EANo, včetně denních a měsíčních souhrnů a samostatných EDC hodnot.
-4. **Navazující ekonomické výstupy:** ceny, marže, provize, akviziční nároky a kumulace se zpracovávají v ekonomické vrstvě a uložených Ekonomika-reportech podle odpovědnosti jednotlivých modulů.
+4. **Ekonomická větev SDS a navazující reporty:** SDS připravuje ocenění relací v `economy` podle měsíčního cenového snapshotu včetně částek a marže. Ekonomika-report navazuje dalšími reportovými souhrny, kumulacemi a údaji pro Akvizici a další moduly.
 5. **Spotřebitelské stránky:** načítají připravené hodnoty ze SDS nebo z navazujících reportů; vlastní doménovou logiku si ponechávají, ale nesmějí znovu vytvářet stejné společné agregace.
 
 ## 3. Umístění a granularita SDS
@@ -41,7 +41,7 @@ Jeden soubor odpovídá jednomu kalendářnímu měsíci. Samostatný roční JS
 
 - `monthly` a `daily` zachovávají připravené agregace sdílení, včetně relací EANd → EANo.
 - `edc` obsahuje samostatné hodnoty výroby EANd, dodávky ven, spotřeby EANo a odběru zvenku. Sdílení se sem nekopíruje.
-- `economy` obsahuje připravené ekonomické hodnoty tam, kde jsou součástí konkrétního výstupu; nesmí se zaměňovat s fyzickým měřením EDC.
+- `economy` obsahuje připravené ekonomické hodnoty relací podle cenových pravidel, včetně částek a marže; nesmí se zaměňovat s fyzickým měřením EDC.
 
 **SDS je jedna zpětně kompatibilní struktura.** Nezavádí se SDS V1/V2 ani paralelní sklad. Budoucí moduly a propojení, která dnes ještě nejsou implementována, lze doplňovat aditivně novými větvemi, poli a funkcemi. Při rozšíření se musí:
 - zachovat stávající větve a význam všech používaných polí;
