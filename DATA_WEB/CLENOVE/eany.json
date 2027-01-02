@@ -5778,5 +5778,33 @@
         "value": "neúspěšně připojeno"
       }
     ]
+  },
+  {
+    "id": "ean-859182400409338136",
+    "ean": "859182400409338136",
+    "direction": "výroba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-provisional-859182400409338136",
+    "energySiteId": null,
+    "meteringPointId": null,
+    "customAttributes": [],
+    "sourceData": {},
+    "provisional": true,
+    "provisionalSources": [
+      "EDC"
+    ],
+    "provisionalAllocations": [
+      {
+        "consumerEan": "859182400408264436",
+        "sourceEan": "859182400409338136",
+        "priority": 2,
+        "percent": 10,
+        "validFrom": "2027-02-01",
+        "validTo": "9999-12-31",
+        "source": "EDC"
+      }
+    ],
+    "provisionalCreatedAt": "2027-01-02T19:04:46.864Z"
   }
 ]

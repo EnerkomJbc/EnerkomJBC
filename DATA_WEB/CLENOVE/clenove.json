@@ -1175,5 +1175,29 @@
     "aliasName": "Michal Hochman",
     "active": false,
     "memberSince": null
+  },
+  {
+    "id": "member-provisional-859182400409338136",
+    "kind": "osoba",
+    "name": "859182400409338136",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "aliasName": "859182400409338136",
+    "active": true,
+    "showInMainList": true,
+    "provisional": true,
+    "provisionalStatus": "pending",
+    "provisionalCreatedAt": "2027-01-02T19:04:46.864Z",
+    "provisionalSources": [
+      "EDC"
+    ]
   }
 ]
