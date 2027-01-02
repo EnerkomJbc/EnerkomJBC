@@ -1956,7 +1956,7 @@ body.members-analysis-open{overflow:hidden}
   }
   return svg;
  }
- function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId,includeFailedIcon=true){
+ function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId,includeFailedIcon=true,failedGroupOnly=false){
   const wrap=make("div","members-tree-entry");
   const row=make("div","members-tree-node"+(variant?" members-tree-node-"+variant:""));
   const toggle=make("button","members-tree-toggle"+(!children.length&&kind!=="member"?" members-tree-toggle-empty":""),"›");
@@ -1968,15 +1968,19 @@ body.members-analysis-open{overflow:hidden}
    const hasAcquisition=item.edcGroupOwner===true||memberHasAcquisition(item.id);
    const hasFailedConnection=data.eans.some(e=>isFailedConnectionEan(e)&&(e.memberId===item.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(item.id))));
    const iconItems=[];
-   if(hasConsumption&&hasProduction&&hasAcquisition){
-    const historicalInactive=item.active===false;
-    iconItems.push(memberRoleIcon("#269b72",item.active!==false,historicalInactive),memberRoleIcon("#ed963b",item.active!==false,historicalInactive),memberRoleIcon("#1672c5",true));
+   if(failedGroupOnly){
+    iconItems.push(memberRoleIcon("#9ca3af",true,false));
    }else{
-    const peopleIcon=memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false,item.active===false&&(hasConsumption||hasProduction));
-    if(peopleIcon)iconItems.push(peopleIcon);
-    if(hasAcquisition)iconItems.push(memberAcquisitionIcon(item.edcGroupOwner===true));
+    if(hasConsumption&&hasProduction&&hasAcquisition){
+     const historicalInactive=item.active===false;
+     iconItems.push(memberRoleIcon("#269b72",item.active!==false,historicalInactive),memberRoleIcon("#ed963b",item.active!==false,historicalInactive),memberRoleIcon("#1672c5",true));
+    }else{
+     const peopleIcon=memberPeopleIcon(memberCounts?.consumption||0,memberCounts?.production||0,item.active!==false,item.active===false&&(hasConsumption||hasProduction));
+     if(peopleIcon)iconItems.push(peopleIcon);
+     if(hasAcquisition)iconItems.push(memberAcquisitionIcon(item.edcGroupOwner===true));
+    }
+    if(hasFailedConnection&&includeFailedIcon)iconItems.push(memberRoleIcon("#9ca3af",true,false));
    }
-   if(hasFailedConnection&&includeFailedIcon)iconItems.push(memberRoleIcon("#9ca3af",true,false));
    iconItems.forEach(icon=>icons.append(icon));
    if(iconItems.length===2)icons.classList.add("members-tree-member-icons-stack-2");
    if(iconItems.length===3)icons.classList.add("members-tree-member-icons-stack-3");
@@ -2109,7 +2113,7 @@ body.members-analysis-open{overflow:hidden}
    failedPeople.forEach(member=>{
     const failedEans=failedEansFor(member);
     const failedNodes=failedEans.map(e=>buildEanNode(member,e));
-    const failedMember=node(memberDisplayName(member)||member.name,"member",member,failedNodes,"member",{production:0,consumption:0},null,null,true);
+    const failedMember=node(memberDisplayName(member)||member.name,"member",member,failedNodes,"member",{production:0,consumption:0},null,null,true,true);
     failedList.append(failedMember);
    });
    const toggleFailed=()=>{
