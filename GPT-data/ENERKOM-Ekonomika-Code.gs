@@ -139,7 +139,9 @@ function ensureAcquisitionPeriod_(period) {
     const tierRates = [0.07, 0.08, 0.09, 0.10];
     const assignments = activeEans.map(function (ean) {
       const old = previousByEan.get(ean.ean) || {};
-      const directAcquirer = old.directAcquirerMemberId || ean.acquisitionMemberId || null;
+      const directAcquirer = Object.prototype.hasOwnProperty.call(old, 'directAcquirerMemberId')
+        ? (old.directAcquirerMemberId || null)
+        : (ean.acquisitionMemberId || null);
       const indirectAcquirer = old.indirectAcquirerMemberId || null;
       const branchEanCount = directAcquirer ? (branchCounts[directAcquirer] || 0) : 0;
       const branchStage = Math.min(4, Math.max(1, branchEanCount));
