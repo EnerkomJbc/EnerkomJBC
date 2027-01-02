@@ -1,9 +1,9 @@
 // ENERKOM Jablonecko – Apps Script: import dat, hodinová vrstva EDC a aktuální statistiky příběhu
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
- * DATUM ÚPRAVY: 2. 1. 2027
- * VERZE ENERKOMU: V94
- * BUILD ENERKOMU: 3406
+ * DATUM ÚPRAVY: 02.01.2027
+ * VERZE ENERKOMU: V95
+ * BUILD ENERKOMU: 3676
  */
 
 
@@ -1684,6 +1684,214 @@ function testAktualizovatAktualniStavPribehu() {
   return aktualizovatAktualniStavPribehu_();
 }
 
+// ======================================================
+// SYNCHRONIZACE NOVÝCH EANŮ DO KARTOTÉKY
+// Spouští se po ověřeném zápisu původních CSV na GitHub.
+// Z MARFY se nikdy nepřebírá jméno/alias jako identita vlastníka.
+// ======================================================
+
+const KARTOTEKA_SYNC_ENDPOINT_ = 'https://script.google.com/macros/s/AKfycbxv_e24U6npEcQOS0b9PNAzZ2MqXA1Kv_wcEH7m0afOl-yVXe2C4DI1O5RrKrLCtlDN/exec';
+
+function synchronizovatProvizorniEanyKartoteka_(plan) {
+  const byEan = {};
+  const normalize = function(value) {
+    return String(value == null ? '' : value).trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '');
+  };
+  const parseRows = function(content, name) {
+    const clean = String(content || '').replace(/^\uFEFF/, '');
+    const firstLine = clean.split(/\r?\n/)[0] || '';
+    const delimiter = zjistiOddelovacCSV_(firstLine);
+    const rows = Utilities.parseCsv(clean, delimiter);
+    if (!rows || rows.length < 2) throw new Error('CSV pro synchronizaci EAN neobsahuje datové řádky: ' + name);
+    return rows;
+  };
+  const parseDate = function(value, label) {
+    const raw = String(value == null ? '' : value).trim();
+    let m = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    let y, mo, d;
+    if (m) { d = Number(m[1]); mo = Number(m[2]); y = Number(m[3]); }
+    else {
+      m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) { y = Number(m[1]); mo = Number(m[2]); d = Number(m[3]); }
+    }
+    if (!m) throw new Error('Neplatné datum ' + label + ' při synchronizaci Kartotéky: ' + raw);
+    const check = new Date(Date.UTC(y, mo - 1, d));
+    if (mo < 1 || mo > 12 || d < 1 ||
+        check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) {
+      throw new Error('Neplatné kalendářní datum ' + label + ' při synchronizaci Kartotéky: ' + raw);
+    }
+    return String(y).padStart(4, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  };
+  const parsePercent = function(value, multiplier) {
+    const raw = String(value == null ? '' : value).trim().replace(/%/g, '').replace(',', '.');
+    if (!raw) return null;
+    const number = Number(raw);
+    if (!Number.isFinite(number)) throw new Error('Neplatné procento alokace: ' + value);
+    return number * (multiplier || 1);
+  };
+  const add = function(ean, direction, source, allocation) {
+    ean = String(ean || '').trim();
+    if (!ean) return;
+    if (!/^\d{18}$/.test(ean)) throw new Error('Neplatný EAN při synchronizaci Kartotéky: ' + ean);
+    if (direction !== 'výroba' && direction !== 'spotřeba') throw new Error('Neplatný směr EAN ' + ean);
+    let item = byEan[ean];
+    if (!item) item = byEan[ean] = { ean: ean, direction: direction, sources: [], allocations: [] };
+    else if (item.direction !== direction) throw new Error('Rozporný směr stejného EAN v importní dávce: ' + ean);
+    if (item.sources.indexOf(source) < 0) item.sources.push(source);
+    if (allocation) {
+      const key = JSON.stringify(allocation);
+      if (!item.allocations.some(function(existing) { return JSON.stringify(existing) === key; })) {
+        item.allocations.push(allocation);
+      }
+    }
+  };
+  const addRelation = function(consumerEan, sourceEan, priority, percent, validFrom, validTo, source) {
+    const relation = {
+      consumerEan: consumerEan,
+      sourceEan: sourceEan,
+      priority: priority == null ? null : Number(priority),
+      percent: percent == null ? null : Number(percent),
+      validFrom: validFrom || null,
+      validTo: validTo || null,
+      source: source
+    };
+    add(consumerEan, 'spotřeba', source, relation);
+    add(sourceEan, 'výroba', source, relation);
+  };
+
+  (plan || []).forEach(function(entry) {
+    const item = entry && entry.item;
+    if (!item || !item.content) return;
+    const type = item.type;
+    if (type !== 'EDC_SESTAVA' && type !== 'EDC_SDILENI' &&
+        type !== 'EDC_VYROBA' && type !== 'MARFY_SESTAVA' &&
+        type !== 'MARFY_PREHLED') return;
+
+    const rows = parseRows(item.content, item.name);
+    const header = rows[0] || [];
+    const indexes = {};
+    header.forEach(function(value, index) {
+      const key = normalize(value);
+      if (indexes[key] === undefined) indexes[key] = index;
+    });
+
+    if (type === 'EDC_SESTAVA') {
+      ['eano', 'datumod', 'datumdo'].forEach(function(key) {
+        if (indexes[key] === undefined) throw new Error('V EDC_SESTAVA chybí sloupec ' + key + '.');
+      });
+      const eanDIndexes = [];
+      for (let i = 1; i <= 5; i++) {
+        const eanIndex = indexes['eand' + i];
+        if (eanIndex !== undefined) eanDIndexes.push({ slot: i, eanIndex: eanIndex, keyIndex: indexes['alokacniklic' + i] });
+      }
+      if (!eanDIndexes.length) throw new Error('V EDC_SESTAVA chybí sloupce EANd.');
+      rows.slice(1).forEach(function(row, rowIndex) {
+        if (!row || !row.some(function(v) { return String(v || '').trim() !== ''; })) return;
+        const rowNo = rowIndex + 2;
+        const consumer = String(row[indexes.eano] || '').trim();
+        if (!/^\d{18}$/.test(consumer)) throw new Error('Neplatné EANo v EDC_SESTAVA, řádek ' + rowNo + ': ' + consumer);
+        const from = parseDate(row[indexes.datumod], 'DatumOd, řádek ' + rowNo);
+        const to = parseDate(row[indexes.datumdo], 'DatumDo, řádek ' + rowNo);
+        add(consumer, 'spotřeba', 'EDC', null);
+        eanDIndexes.forEach(function(column) {
+          const producer = String(row[column.eanIndex] || '').trim();
+          if (!producer) return;
+          if (!/^\d{18}$/.test(producer)) throw new Error('Neplatné EANd' + column.slot + ' v EDC_SESTAVA, řádek ' + rowNo + ': ' + producer);
+          if (column.keyIndex === undefined) throw new Error('Chybí AlokacniKlic' + column.slot + ' pro EANd ' + producer + '.');
+          const percent = parsePercent(row[column.keyIndex], 100);
+          if (percent == null) throw new Error('Chybí alokační klíč pro EANd ' + producer + ', řádek ' + rowNo + '.');
+          addRelation(consumer, producer, column.slot, percent, from, to, 'EDC');
+        });
+      });
+      return;
+    }
+
+    if (type === 'EDC_SDILENI') {
+      header.slice(3).forEach(function(value) {
+        const match = String(value || '').trim().match(/^(\d{18})-(\d{18})$/);
+        if (!match) return;
+        addRelation(match[2], match[1], null, null, null, null, 'EDC');
+      });
+      return;
+    }
+
+    if (type === 'EDC_VYROBA') {
+      header.slice(3).forEach(function(value) {
+        const match = String(value || '').trim().match(/^(?:IN|OUT)-(\d{18})-([DO])$/);
+        if (match) add(match[1], 'výroba', 'EDC', null);
+      });
+      return;
+    }
+
+    if (type === 'MARFY_SESTAVA') {
+      if (normalize(header[0]) !== 'ean' || normalize(header[1]) !== 'typ' ||
+          normalize(header[4]) !== 'ean' || normalize(header[5]) !== 'typ' ||
+          normalize(header[8]) !== 'priorita' || normalize(header[9]) !== 'procentosdileni') {
+        throw new Error('Neočekávaná struktura MARFY_SESTAVA: ' + item.name);
+      }
+      rows.slice(1).forEach(function(row, rowIndex) {
+        if (!row || !row.some(function(v) { return String(v || '').trim() !== ''; })) return;
+        const rowNo = rowIndex + 2;
+        const consumer = String(row[0] || '').trim();
+        const consumerType = normalize(row[1]);
+        const producer = String(row[4] || '').trim();
+        const producerType = normalize(row[5]);
+        if (!/^\d{18}$/.test(consumer) || !/^\d{18}$/.test(producer)) {
+          throw new Error('Neplatná dvojice EAN v MARFY_SESTAVA, řádek ' + rowNo + '.');
+        }
+        if (consumerType !== 'spotrebni' || producerType !== 'vyrobni') {
+          throw new Error('Neočekávaný směr EAN v MARFY_SESTAVA, řádek ' + rowNo + '.');
+        }
+        const priority = Number(String(row[8] || '').trim());
+        if (!Number.isFinite(priority)) throw new Error('Neplatná priorita v MARFY_SESTAVA, řádek ' + rowNo + '.');
+        const percent = parsePercent(row[9], 1);
+        if (percent == null) throw new Error('Chybí procento sdílení v MARFY_SESTAVA, řádek ' + rowNo + '.');
+        addRelation(consumer, producer, priority, percent, null, null, 'MARFY');
+      });
+      return;
+    }
+
+    if (type === 'MARFY_PREHLED') {
+      if (indexes.eand === undefined || indexes.eano === undefined) {
+        throw new Error('V MARFY_PŘEHLED chybí sloupce EANd/EANo: ' + item.name);
+      }
+      rows.slice(1).forEach(function(row, rowIndex) {
+        if (!row || !row.some(function(v) { return String(v || '').trim() !== ''; })) return;
+        const rowNo = rowIndex + 2;
+        const producerMatch = String(row[indexes.eand] || '').match(/(\d{18})/);
+        const consumerMatch = String(row[indexes.eano] || '').match(/(\d{18})/);
+        if (!producerMatch || !consumerMatch) throw new Error('Nelze přečíst EANd/EANo v MARFY_PŘEHLED, řádek ' + rowNo + '.');
+        add(consumerMatch[1], 'spotřeba', 'MARFY', null);
+        add(producerMatch[1], 'výroba', 'MARFY', null);
+      });
+    }
+  });
+
+  const records = Object.keys(byEan).sort().map(function(ean) { return byEan[ean]; });
+  if (!records.length) return { skipped: true, processed: 0, created: 0, enriched: 0, existingKnown: 0, unchanged: 0 };
+
+  const response = UrlFetchApp.fetch(KARTOTEKA_SYNC_ENDPOINT_, {
+    method: 'post',
+    contentType: 'text/plain;charset=utf-8',
+    payload: JSON.stringify({ action: 'syncProvisionalEans', role: 'ADMIN', records: records }),
+    muteHttpExceptions: true,
+    followRedirects: true
+  });
+  const status = response.getResponseCode();
+  let result;
+  try { result = JSON.parse(response.getContentText()); }
+  catch (error) { throw new Error('Kartotéka nevrátila platnou JSON odpověď (HTTP ' + status + '): ' + response.getContentText().slice(0, 500)); }
+  if (status < 200 || status >= 300 || !result || result.ok !== true) {
+    throw new Error('Synchronizace provizorních EANů do Kartotéky selhala (HTTP ' + status + '): ' +
+      (result && result.error ? result.error : response.getContentText().slice(0, 500)));
+  }
+  Logger.log('KARTOTÉKA – PROVIZORNÍ EANY: ' + JSON.stringify(result.result || {}));
+  return result.result || {};
+}
+
+
 function zpracovatUpload() {
   ulozitPrubehUklidu_('running', 'Kontroluji cílové složky DATA_WEB…', 'Kontrola cílové struktury DATA_WEB.');
   // Nejdřív ověříme a případně obnovíme strukturu DATA_WEB/2026.
@@ -2019,6 +2227,7 @@ function zpracovatUpload() {
   // 4. Provedeme změny v DATA_WEB. Původní obsah uchováme pro návrat.
   ulozitPrubehUklidu_('running', 'Zapisuji a ověřuji změny v DATA_WEB…', 'Začíná zápis nových nebo aktualizovaných souborů.');
   const provedene = [];
+  let zdrojovaDataNaGitHubuPotvrzena = false;
 
   try {
     plan.forEach(function(p) {
@@ -2101,7 +2310,15 @@ function zpracovatUpload() {
       });
     });
     synchronizovatRokyNaGitHubu_(foldersByYear, false, renamedPaths, confirmationByPath);
-    ulozitPrubehUklidu_('running', 'Původní CSV jsou ověřeny na GitHubu. Vytvářím hodinová EDC data…', 'Synchronizace původních dat DATA_WEB dokončena a ověřena.');
+    zdrojovaDataNaGitHubuPotvrzena = true;
+    ulozitPrubehUklidu_('running', 'Původní CSV jsou ověřeny na GitHubu. Synchronizuji nové EANy do Kartotéky…', 'Synchronizace původních dat DATA_WEB dokončena a ověřena.');
+    const kartotekaResult = synchronizovatProvizorniEanyKartoteka_(plan);
+    if (kartotekaResult.skipped) {
+      ulozitPrubehUklidu_('running', 'V dávce nebyly nalezeny nové podklady EANů.', 'Synchronizace Kartotéky přeskočena – žádné EANy v importních podkladech.');
+    } else {
+      ulozitPrubehUklidu_('running', 'EANy byly synchronizovány do Kartotéky.', 'Kartotéka: ' + JSON.stringify(kartotekaResult));
+    }
+    ulozitPrubehUklidu_('running', 'Původní CSV jsou ověřeny. Vytvářím hodinová EDC data…', 'Synchronizace Kartotéky dokončena.');
 
     // Hodinovou vrstvu vytváříme až po ověření původních čtvrthodinových CSV
     // na GitHubu, ale ještě před odstraněním kteréhokoli vstupu z Upload.
@@ -2126,7 +2343,8 @@ function zpracovatUpload() {
   } catch (e) {
     // Pokud GitHub už přijal commit a selhalo až následné ověření,
     // ponecháme Drive v novém stavu a vstupy nesmažeme.
-    if (e.githubCommitted) {
+    if (e.githubCommitted || zdrojovaDataNaGitHubuPotvrzena) {
+      e.githubCommitted = true;
       throw e;
     }
 
