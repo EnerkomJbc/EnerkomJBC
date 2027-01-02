@@ -466,5 +466,113 @@
       "sheet": null,
       "firstRow": null
     }
+  },
+  {
+    "id": "site-failed-401061391",
+    "name": "odběr Mšenská",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: Rozváděč s krytem. Datum zamítnutí: 11.09.2025.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-402015751",
+    "name": "odběr Skelná_65",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: K.O. z ČEZd email. Datum zamítnutí: 18.07.2025.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-705410796",
+    "name": "odběr Dobré",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: Rozváděč s krytem. Datum zamítnutí: 04.07.2025.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-104486064",
+    "name": "Greko-Lužnice",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: dřevěný EM. Datum zamítnutí: 04.03.2026.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-402361070",
+    "name": "Václav Hlavička",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: neuzavřená smlouva. Datum zamítnutí: 17.03.2026.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-402156096",
+    "name": "Martin Bubla",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: neuzavřená smlouva / HDO. Datum zamítnutí: 24.03.2026.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-407617523",
+    "name": "odběr Na Mlýnku_782",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: neuzavřená smlouva. Datum zamítnutí: 30.03.2026.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-402375138",
+    "name": "odběr Bedřichov_1679 Bajama",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: neuzavřená smlouva / dekl na elektroměráku. Datum zamítnutí: 08.07.2026.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
+  },
+  {
+    "id": "site-failed-607480897",
+    "name": "odběr 17. listopadu 1376",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: není smlouva, chyba ČEZ. Datum zamítnutí: 25.08.2026.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
   }
 ]
