@@ -96,37 +96,53 @@ Po změně:
 
 Při každém novém auditu se vychází ze všech předchozích auditů: otevřené body se znovu ověří, vyřešené se nepřenášejí jako závady, nové nálezy se doplní a aktuální seznam se udržuje nahoře. Historie auditů zůstává dole jako stručný, sbalený záznam. Datum auditu a jeho stav v Topologii se mění společně.
 
-## 10. Google Apps Script – správa knihovny SDS a předávací soubory
+## 10. Předávání zdrojových souborů a práce asistenta
 
-`GPT-data/` nikdy nebyl součástí živého webu ani běhového prostředí. Šlo pouze o dočasný předávací adresář pro textové kopie zdrojových kódů, `.gs` skriptů, testů, exportů a screenshotů, které uživatel předával asistentovi nebo z nich kopíroval obsah do Google Apps Script. Obsah této složky není autoritativní, nemusí odpovídat skutečně publikovanému kódu a po předání může zastarat. Složka byla z repozitáře odstraněna. Do živého repozitáře se takové pracovní RAW/TXT kopie ani dočasné skripty neukládají.
+Závazný a nepřekročitelný pracovní protokol je popsán v `docs/PRAVIDLA-SPOLUPRACE-A-PREDAVANI-ZDROJU.md`. Platí pro veškerou práci na ENERKOMu a má přednost před staršími poznámkami nebo historickými pracovními postupy.
+
+Základní pravidlo:
+
+**`GPT-data` JE JEDNOSMĚRNÁ CESTA OD UŽIVATELE K ASISTENTOVI.**
+
+- Uživatel nahrává do `GPT-data` zdrojové soubory, které má asistent číst a upravovat.
+- Asistent do `GPT-data` nikdy neukládá upravené ani nové výstupní soubory. Nikdy z této složky nedělá výstupní místo.
+- Upravený zdroj se ukládá přímo do jeho skutečného cílového umístění v repozitáři nebo do odpovídajícího cílového systému.
+- Každý upravený nebo nový zdroj předávaný uživateli musí mít přímý odkaz na `raw.githubusercontent.com`, pokud je uložen v GitHubu.
+- Pokud je třeba aktualizovat Google Apps Script, asistent předá celý příslušný zdroj přes RAW; uživatel jej vloží do správného Apps Script projektu, pokud není výslovně dohodnut jiný postup.
+- U každého kroku se výslovně rozlišuje: zdroj uložený v GitHubu, zdroj vložený do Apps Scriptu, publikovaná verze knihovny, nasazení webové aplikace a ověřený provozní výsledek. Jedno nikdy automaticky neznamená druhé.
+- Vývoj webu probíhá přímo v hlavní větvi `main`. Nevytvářejí se pracovní větve ani Pull Requesty, pokud o ně uživatel výslovně nepožádá.
+- Před změnou se načte aktuální soubor z `main`; zápis se provede do skutečného cílového souboru v `main`. Při předání se uvede přesná cesta, commit a RAW odkaz.
+
+Toto pravidlo se vztahuje na HTML, CSS, JavaScript, JSON, Markdown, Google Apps Script, testy, dokumentaci i další zdrojové a provozní soubory ENERKOMu.
+
+## 11. Google Apps Script – správa knihovny SDS
 
 Provozní SDS knihovna žije přímo v Google Apps Script:
 
 - Zdrojový projekt knihovny: `Enerkom SDS`.
 - Identifikátor knihovny: `SDS`.
-- Poslední potvrzená publikovaná verze: **6**, potvrzeno 1. 1. 2027.
+- Poslední historicky potvrzená publikovaná verze: **6**, potvrzeno 1. 1. 2027. Aktuální stav se musí ověřit v Apps Scriptu; historický údaj není automatickým potvrzením současné konfigurace.
 - Potvrzený konzument knihovny: `Enerkom – Historie sdílení`; při posledním auditu měl vybranou knihovní verzi **6**.
-- Evidence uvádí pouze uživatelem potvrzené Apps Script projekty; konzumentem knihovny je doložen pouze projekt `Enerkom – Historie sdílení`.
 
 Při změně knihovny se postupuje v tomto pořadí:
-1. Upravit zdrojový projekt `Enerkom SDS` přímo v Google Apps Script.
-2. Spustit knihovní testy `SDS_testRunAll()` a vyhodnotit jejich výsledek.
-3. Publikovat novou číslovanou verzi knihovny.
-4. Ověřit a uložit aktuální výběr knihovní verze v projektech `Enerkom SDS` a `Enerkom – Historie sdílení`; oba projekty musí odpovídat právě publikované verzi.
-5. Pokud se mění samostatná webová aplikace Apps Script, provést její nové nasazení přes **Nasadit → Spravovat nasazení → Upravit → Nová verze** a ověřit, že URL zůstala správná.
-6. Ověřit provozní běh a zapsat datum, publikovanou verzi knihovny, vybrané verze ve spotřebitelích, verzi nasazení webové aplikace a výsledek testu.
+1. Připravit celý zdrojový soubor a uložit jej do skutečného cílového umístění; nikdy do `GPT-data`.
+2. Předat uživateli přímý RAW odkaz na celý zdroj.
+3. Upravit zdrojový projekt `Enerkom SDS` v Google Apps Script.
+4. Spustit knihovní testy `SDS_testRunAll()` a vyhodnotit jejich výsledek.
+5. Výslovně provést **vydání nové verze knihovny SDS**.
+6. Ověřit a uložit aktuální výběr knihovní verze v projektech, které knihovnu používají.
+7. Pokud se mění samostatná webová aplikace Apps Script, provést její nové nasazení přes **Nasadit → Spravovat nasazení → Upravit → Nová verze** a ověřit, že URL zůstala správná.
+8. Ověřit provozní běh a zapsat výsledek.
 
-Číslo knihovní verze, číslo nasazení Apps Script webové aplikace, verze webu ENERKOM (např. V94) a JSON `schemaVersion` jsou čtyři různé údaje. Poslední potvrzená verze 6 je historicky doložený stav, nikoli automatické živé ověření aktuální konfigurace Google Apps Script.
+Číslo knihovní verze, číslo nasazení Apps Script webové aplikace, verze webu ENERKOM a JSON `schemaVersion` jsou různé údaje. Nikdy je nezaměňovat.
 
-## 11. Struktura kořene repozitáře
+## 12. Struktura kořene repozitáře
 
 - `DATA_WEB/` – autoritativní provozní data webu, včetně SDS.
-- `ALOKACE/` – aktivní úložiště výsledků Alokace a EDC archivu; stránky jej přímo čtou, proto patří do kořene a nesmí se považovat za historický balast.
-- `docs/EDC/` – uživatelské návody a referenční podklady k EDC; nejde o běhové součásti webu.
-- `docs/archiv/` – historické a nepoužívané podklady uchované mimo kořen.
-- `GPT-data/` – odstraněno; nepoužívat jako cestu, zdroj kódu ani úložiště webu.
-
-Předávací soubory pro asistenta se předávají přímo v konverzaci nebo jiným výslovně dohodnutým kanálem. Pokud je nutné dočasně sdílet zdroj Google Apps Script, musí být označen jako pracovní kopie s datem a nesmí se zaměňovat za publikovaný zdroj v Google Apps Script.
+- `ALOKACE/` – aktivní úložiště výsledků Alokace a EDC archivu.
+- `docs/` – technická dokumentace, pracovní postupy a uživatelské návody.
+- `GPT-data/` – jednosměrná vstupní složka od uživatele k asistentovi; není výstupním ani publikačním místem. Pokud je ve stromu repozitáře přítomna, asistent ji smí pouze číst jako vstup. Asistent do ní nesmí zapisovat.
+- Dočasné kopie zdrojů, exporty nebo pracovní soubory se nesmějí ukládat do `GPT-data` jako výstup asistenta ani do jiného náhodného místa v repozitáři. Výstup patří do skutečné cílové cesty.
 
 ## 12. Vztah k historickým auditům
 
