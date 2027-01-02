@@ -63,10 +63,24 @@ SDS obsahuje energetická a navazující strukturovaná data. SPOT obsahuje ceno
 - Identifikátor knihovny: `SDS`.
 - Poslední potvrzená publikovaná verze: **6** (1. 1. 2027).
 - Potvrzený konzument knihovny: `Enerkom – Historie sdílení`, kde byla při posledním potvrzení vybrána verze **6**.
-- `Enerkom SDS` je zdrojový projekt knihovny, nikoli další konzument.
-- V tomto seznamu se uvádějí pouze potvrzené projekty. Žádný projekt `ENERKOM UPLOAD` není součástí potvrzeného seznamu Apps Script projektů ENERKOM.
-- Úprava knihovny: změnit zdrojový projekt, spustit `SDS_testRunAll()`, publikovat novou verzi a ověřit výběr aktuální verze v potvrzeném konzumentovi.
+- Při vydání nové verze knihovny se musí ověřit a uložit aktuální výběr verze v projektech `Enerkom SDS` a `Enerkom – Historie sdílení`, podle jejich skutečného nastavení v Apps Scriptu.
+- Úprava knihovny: změnit zdrojový projekt, spustit `SDS_testRunAll()`, publikovat novou verzi a ověřit napojení obou uvedených projektů.
 - Nasazení samostatné Apps Script webové aplikace se aktualizuje zvlášť a nesmí se zaměňovat s knihovní verzí.
+
+### Potvrzený seznam Apps Script projektů ENERKOM
+
+1. `Enerkom SDS`
+2. `Enerkom – Historie sdílení`
+3. `UPLOAD_BACKUP_PRED_SDS`
+4. `ENERKOM – SPOT archiv`
+5. `ENERKOM – Kartotéka`
+6. `ENERKOM-Dokumenty`
+7. `Pribeh`
+8. `EnerkomAlokace`
+9. `ENERKOM – počítadlo návštěv`
+10. `EDC-export ENERKOM`
+
+Tento seznam je evidencí potvrzených projektů, nikoli tvrzením, že každý z nich používá knihovnu SDS. Projekt `ENERKOM UPLOAD` v potvrzeném seznamu není a nesmí být uváděn jako existující projekt.
 
 Tyto údaje zachycují poslední potvrzený stav, nikoli živé ověření Google Apps Scriptu. `GPT-data/` byla pouze dočasná předávací složka a není součástí běhu webu; pracovní kopie skriptů se zde již neukládají.
 
