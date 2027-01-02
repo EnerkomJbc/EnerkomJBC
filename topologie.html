@@ -821,6 +821,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
  }
  function matches(text){
   const tests=[
+   ['SDS · DATA_WEB/SDS',/DATA_WEB\/SDS\/|SDS_buildMonthly|SDS_validateMonthly/i],
    ['Kartotéka · DATA_WEB/CLENOVE',/DATA_WEB\/CLENOVE\/|clenove\.json|eany\.json|energeticka-mista\.json|vazby\.json|opravneni\.json|zvyhodneni\.json/i],
    ['Ekonomika-reporty · DATA_WEB/EKONOMIKA',/DATA_WEB\/EKONOMIKA\/|report-\d{4}-\d{2}\.json|cenove-skupiny\.json/i],
    ['Akvizice · DATA_WEB/AKVIZICE',/DATA_WEB\/AKVIZICE\/|AKVIZICE\/\d{4}-\d{2}\.json/i],
@@ -885,6 +886,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
     const found=matches(s.text);
     found.forEach(g=>{
      const patterns={
+      'SDS · DATA_WEB/SDS':/DATA_WEB\/SDS\/|SDS_buildMonthly|SDS_validateMonthly/gi,
       'Kartotéka · DATA_WEB/CLENOVE':/DATA_WEB\/CLENOVE\/|clenove\.json|eany\.json|energeticka-mista\.json|vazby\.json|opravneni\.json|zvyhodneni\.json/gi,
       'Ekonomika-reporty · DATA_WEB/EKONOMIKA':/DATA_WEB\/EKONOMIKA\/|report-\d{4}-\d{2}\.json|cenove-skupiny\.json/gi,
       'Akvizice · DATA_WEB/AKVIZICE':/DATA_WEB\/AKVIZICE\/|AKVIZICE\/\d{4}-\d{2}\.json/gi,
