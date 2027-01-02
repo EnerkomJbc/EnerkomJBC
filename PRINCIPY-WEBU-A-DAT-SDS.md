@@ -77,6 +77,25 @@ SDS a SPOT jsou nezávislé služby: nemají společný import, datové vstupy, 
 6. Aktualizovat nápovědu dotčené stránky, tuto architekturu, SDS README a Topologii.
 7. Ověřit syntaxi, datové součty, pokrytí a úspěšné GitHub Pages nasazení.
 
-## 9. Vztah k historickým auditům
+## 9. Řízení změn podle Procesních relací ENERKOM
+
+Procesní relace v Topologii jsou povinnou pracovní mapou dopadů změn. Nejde pouze o ilustraci architektury. Pomáhají určit, co dalšího může změna ovlivnit, a brání tomu, aby se upravila jen první viditelná část systému.
+
+Před změnou:
+1. Najít dotčený uzel v části **Procesní relace ENERKOM**.
+2. Projít jeho přímé vstupy a výstupy a následně všechny navazující moduly až k výsledným stránkám, reportům nebo úložištím.
+3. U každé vazby ověřit skutečný směr a význam v aktuálním kódu: čtení, zápis, agregace, spuštění nebo pouze zobrazení.
+4. Pokud Topologie chybí nebo nesprávně popisuje hranu, považovat to za součást úkolu a mapu opravit. Topologie je pracovní mapa, ale její tvrzení se vždy ověřují proti zdrojům.
+
+Po změně:
+1. Znovu projít celý přímý i nepřímý dopad změněného uzlu.
+2. Ověřit všechny dotčené spotřebitele, zdroje, cache, datové struktury, výpočty, nápovědy, dokumentaci a testy.
+3. Aktualizovat procesní uzly a hrany, datové propojení, datový model a seznam úložišť v Topologii podle skutečného výsledného stavu.
+4. Ověřit, že žádný modul nepoužívá starý zdroj, opakovaně nepočítá společnou agregaci nebo neobsahuje zastaralý popis.
+5. Změnu uzavřít až po kontrole celého souvisejícího řetězce a úspěšném nasazení.
+
+Při každém novém auditu se vychází ze všech předchozích auditů: otevřené body se znovu ověří, vyřešené se nepřenášejí jako závady, nové nálezy se doplní a aktuální seznam se udržuje nahoře. Historie auditů zůstává dole jako stručný, sbalený záznam. Datum auditu a jeho stav v Topologii se mění společně.
+
+## 10. Vztah k historickým auditům
 
 `SDS-AUDIT-DATOVYCH-ZDROJU.md` zachycuje průzkum před implementací SDS. Je užitečný pro původní strukturu EDC a SPOT, ale jeho tehdejší závěry o chybějící SDS nejsou aktuálním stavem. Aktuální implementaci popisuje tento dokument a `DATA_WEB/SDS/README.md`.
