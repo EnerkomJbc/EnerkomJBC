@@ -1984,6 +1984,7 @@ body.members-analysis-open{overflow:hidden}
     const directionColor=provisionalEan?.direction==="výroba"?"#269b72":"#ed963b";
     const directionIcon=memberRoleIcon(directionColor,true,true);
     directionIcon.classList.add("members-provisional-direction-icon");
+    directionIcon.style.color=directionColor;
     iconItems.push(directionIcon);
    }else if(failedGroupOnly){
     const failedIcon=memberRoleIcon("#9ca3af",true,false);
