@@ -5175,7 +5175,602 @@
       "Překážka připojení": "Rozváděč s krytem",
       "Poznámka k datu": "Datum zamítnutí na EDC: 29.10.2025; žádost zadána DavidEva 17.9.",
       "Datum zamítnutí na EDC": "29.10.2025",
-      "Poznámka k zadání žádosti": "DavidEva zadáno 17.9."
+      "Poznámka k zadání žádosti": "DavidEva zadáno 17.9. (rok nepotvrzen)",
+      "Datum zamítnutí EDC": "29.10.2025"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400401061391",
+    "ean": "859182400401061391",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-martin-bernklau",
+    "memberIds": [
+      "member-martin-bernklau"
+    ],
+    "energySiteId": "site-failed-401061391",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "Rozváděč s krytem",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2025-09-11",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400401061391",
+      "Člen - jméno": "Martin Bernklau",
+      "Místo odběru": "odběr Mšenská",
+      "Překážka připojení": "Rozváděč s krytem",
+      "Datum zamítnutí EDC": "11.09.2025"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400402015751",
+    "ean": "859182400402015751",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-skelná",
+    "memberIds": [
+      "member-skelná"
+    ],
+    "energySiteId": "site-failed-402015751",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "K.O. z ČEZd email",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2025-07-18",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400402015751",
+      "Člen - jméno": "Skelná",
+      "Místo odběru": "odběr Skelná_65",
+      "Překážka připojení": "K.O. z ČEZd email",
+      "Datum zamítnutí EDC": "18.07.2025"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400705410796",
+    "ean": "859182400705410796",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-7e6ac0952e9a",
+    "memberIds": [
+      "member-7e6ac0952e9a"
+    ],
+    "energySiteId": "site-failed-705410796",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "Rozváděč s krytem",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2025-07-04",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400705410796",
+      "Člen - jméno": "Petr Smrček",
+      "Místo odběru": "odběr Dobré",
+      "Překážka připojení": "Rozváděč s krytem",
+      "Datum zamítnutí EDC": "04.07.2025"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400104486064",
+    "ean": "859182400104486064",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-70aab52a4d99",
+    "memberIds": [
+      "member-70aab52a4d99"
+    ],
+    "energySiteId": "site-failed-104486064",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "dřevěný EM",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2026-03-04",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400104486064",
+      "Člen - jméno": "Greko-elektro",
+      "Místo odběru": "Greko-Lužnice",
+      "Překážka připojení": "dřevěný EM",
+      "Datum zamítnutí EDC": "04.03.2026"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400402361070",
+    "ean": "859182400402361070",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-vaclav-hlavicka",
+    "memberIds": [
+      "member-vaclav-hlavicka"
+    ],
+    "energySiteId": "site-failed-402361070",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "neuzavřená smlouva",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2026-03-17",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400402361070",
+      "Člen - jméno": "Václav Hlavička",
+      "Místo odběru": "Václav Hlavička",
+      "Překážka připojení": "neuzavřená smlouva",
+      "Datum zamítnutí EDC": "17.03.2026"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400402156096",
+    "ean": "859182400402156096",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-martin-bubla",
+    "memberIds": [
+      "member-martin-bubla"
+    ],
+    "energySiteId": "site-failed-402156096",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "neuzavřená smlouva / HDO",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2026-03-24",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400402156096",
+      "Člen - jméno": "Martin Bubla",
+      "Místo odběru": "Martin Bubla",
+      "Překážka připojení": "neuzavřená smlouva / HDO",
+      "Datum zamítnutí EDC": "24.03.2026"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400407617523",
+    "ean": "859182400407617523",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-michal-hochman",
+    "memberIds": [
+      "member-michal-hochman"
+    ],
+    "energySiteId": "site-failed-407617523",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "neuzavřená smlouva",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2026-03-30",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400407617523",
+      "Člen - jméno": "Michal Hochman",
+      "Místo odběru": "odběr Na Mlýnku_782",
+      "Překážka připojení": "neuzavřená smlouva",
+      "Datum zamítnutí EDC": "30.03.2026"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400402375138",
+    "ean": "859182400402375138",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-520b2bbee380",
+    "memberIds": [
+      "member-520b2bbee380"
+    ],
+    "energySiteId": "site-failed-402375138",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "neuzavřená smlouva / dekl na elektroměráku",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2026-07-08",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400402375138",
+      "Člen - jméno": "Tomáš Hofman",
+      "Místo odběru": "odběr Bedřichov_1679 Bajama",
+      "Překážka připojení": "neuzavřená smlouva / dekl na elektroměráku",
+      "Datum zamítnutí EDC": "08.07.2026"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
+  },
+  {
+    "id": "ean-859182400607480897",
+    "ean": "859182400607480897",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-96ede74ce966",
+    "memberIds": [
+      "member-96ede74ce966"
+    ],
+    "energySiteId": "site-failed-607480897",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "není smlouva, chyba ČEZ",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2026-08-25",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400607480897",
+      "Člen - jméno": "Jiří Fiala",
+      "Místo odběru": "odběr 17. listopadu 1376",
+      "Překážka připojení": "není smlouva, chyba ČEZ",
+      "Datum zamítnutí EDC": "25.08.2026"
     },
     "sourceMarkers": [
       {
