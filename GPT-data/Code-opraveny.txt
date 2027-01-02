@@ -3,7 +3,7 @@
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
  * DATUM ÚPRAVY: 02.01.2027
  * VERZE ENERKOMU: V95
- * BUILD ENERKOMU: 3682
+ * BUILD ENERKOMU: 3693
  */
 
 
@@ -2767,20 +2767,24 @@ function vytvoritASynchronizovatHodinovaEDC_(plan) {
       catch (parseError) { throw new Error('Existující SDS JSON nelze načíst: ' + sdsPath + ' – ' + parseError.message); }
     }
 
-    // Stav období přebíráme z měsíčního Ekonomika-reportu.
-    // Status cenového snapshotu popisuje snapshot cen, nikoli stav období SDS.
-    // Starý SDS soubor není autoritativní: může obsahovat historicky chybný status.
-    var reportPath = 'DATA_WEB/EKONOMIKA/report-' + period + '.json';
-    var reportFile = readGitHubBlob(reportPath);
-    if (!reportFile) throw new Error('Pro SDS ' + period + ' chybí měsíční Ekonomika-report: ' + reportPath);
-    var reportDocument;
-    try { reportDocument = JSON.parse(reportFile.content); }
-    catch (reportParseError) { throw new Error('Ekonomika-report nelze načíst: ' + reportPath + ' – ' + reportParseError.message); }
-    if (!reportDocument || reportDocument.period !== period ||
-        ['open', 'closed'].indexOf(reportDocument.status) < 0) {
-      throw new Error('Ekonomika-report nemá platný stav období pro SDS: ' + period);
+    // SDS je primární energetická agregace; Ekonomika-report se sestavuje až z něj.
+    // Report proto nesmí být podmínkou vytvoření SDS (jinak vzniká kruhová závislost).
+    // Pokud report již existuje, jeho stav respektujeme. Při prvním vytvoření SDS
+    // použijeme open; při opakovaném importu bez reportu zachováme stav starého SDS.
+    var reportPath = 'DATA_WEB/EKONOMIKA/' + year + '/ekonomika-' + period.slice(2) + '.json';
+    var legacyReportPath = 'DATA_WEB/EKONOMIKA/report-' + period + '.json';
+    var reportFile = readGitHubBlob(reportPath) || readGitHubBlob(legacyReportPath);
+    var status = oldSds && ['open', 'closed'].indexOf(oldSds.status) >= 0 ? oldSds.status : 'open';
+    if (reportFile) {
+      var reportDocument;
+      try { reportDocument = JSON.parse(reportFile.content); }
+      catch (reportParseError) { throw new Error('Ekonomika-report nelze načíst: ' + (githubFiles[reportPath] ? reportPath : legacyReportPath) + ' – ' + reportParseError.message); }
+      if (!reportDocument || reportDocument.period !== period ||
+          ['open', 'closed'].indexOf(reportDocument.status) < 0) {
+        throw new Error('Ekonomika-report nemá platný stav období pro SDS: ' + period);
+      }
+      status = reportDocument.status;
     }
-    var status = reportDocument.status;
 
     var sources = {};
     if (production) {
