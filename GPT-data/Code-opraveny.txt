@@ -1,8 +1,8 @@
 // ENERKOM Jablonecko – Apps Script: import dat, hodinová vrstva EDC a aktuální statistiky příběhu
 /**
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
- * DATUM ÚPRAVY: 1. 1. 2027
- * VERZE ENERKOMU: V93
+ * DATUM ÚPRAVY: 2. 1. 2027
+ * VERZE ENERKOMU: V94
  * BUILD ENERKOMU: 3406
  * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
  * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
