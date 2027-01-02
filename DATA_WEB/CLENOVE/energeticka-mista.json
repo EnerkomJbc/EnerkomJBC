@@ -454,5 +454,17 @@
       "sheet": "List1",
       "firstRow": 58
     }
+  },
+  {
+    "id": "site-rynnovice-407520465",
+    "name": "odběr Rýnovice",
+    "address": null,
+    "description": "Neúspěšný pokus o připojení do skupiny EDC. Překážka: rozváděč s krytem.",
+    "customAttributes": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    }
   }
 ]
