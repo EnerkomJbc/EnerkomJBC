@@ -41,168 +41,118 @@ body{margin:0;background:#f6f8f6;color:#26352a}
 <body>
 <main class="audit-page">
 <header class="audit-head">
- <div><h1>Kontrolní audit ENERKOM</h1><p>Jeden aktuální přehled. Starší průchody jsou níže oddělené od aktuálních nálezů; souhrnná historie je sbalená.</p><p>Otevření auditu nespouští automaticky Příběh ENERKOM; ten lze otevřít ručně kliknutím na logo.</p></div>
+ <div><h1>Kontrolní audit ENERKOM</h1><p>Jeden aktuální stav. Každý nový průchod znovu prověřuje všechny dřívější nálezy a návaznosti; uzavřené body se nepřenášejí jako otevřené.</p><p>Auditní datum a stav v Topologii se aktualizují společně. Historické průchody zůstávají dole v přehledu.</p></div>
  <a class="audit-back" href="topologie.html">← Zpět na topologii</a>
 </header>
 
 <section class="audit-card">
- <h2>Aktuální audit – 30. 12. 2026 · kontrola celého webu</h2>
- <p><strong>Kontrolovaný stav:</strong> větev <code>main</code>, commit <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/0e9f6b286c34756c022442b87e6921eba2714254">0e9f6b2</a>. GitHub Pages build <a href="https://github.com/EnerkomJbc/EnerkomJBC/actions/runs/52747277524">#3345</a> skončil <strong>success</strong> a jeho <code>head_sha</code> přesně odpovídá kontrolovanému commitu.</p>
- <p>Tento snímek popisuje stav k uvedenému commitu. Nejde o vizuální proklik všech stránek ani o úplný bezpečnostní audit; kontrola proběhla staticky nad aktuálním zdrojovým kódem a datovými soubory.</p>
- <div class="audit-meta"><span class="pill">15 aktivních HTML stránek</span><span class="pill">13 aktivních JS souborů</span><span class="pill">Bez chyb syntaxe</span><span class="pill warn">Architektonické nálezy zůstávají</span></div>
- <p><strong>Kontrolní výsledky:</strong> všechny prověřené inline skripty a aktivní JS soubory prošly syntaktickou kontrolou. Nebyly nalezeny duplicitně načítané skripty ani CSS soubory. Manifest obsahuje 63 cest a všechny existují; všech 34 cest v <code>purged_paths</code> je skutečně odstraněno. V prověřených aktivních stránkách je jeden nefunkční interní cíl: <code>navod-registrace-edc.html</code>.</p>
- <p><strong>Ověření dat:</strong> hodinové EDC CSV a uložené Ekonomika-reporty se za listopad 2026 shodují na 281,59 kWh a za prosinec na 48,87 kWh. Kontrola hodnot kWh u všech relací v obou reportech nenašla žádný rozdíl proti součtům zdrojových CSV. Předpočítané <code>memberAcquisitionTotals</code> odpovídají původnímu součtu akvizičních relací; nejvyšší rozdíl je pouze plovoucí numerická odchylka 2,85 × 10⁻¹⁴, bez dopadu na zobrazené hodnoty.</p>
- <p><strong>Archiv a pohrobky:</strong> historická <code>sestava.html</code> a starší alokační workery zůstávají v archivní složce <code>SMAZAT</code>; aktivní stránky na ně neodkazují. <code>hourly-graph.html</code> naopak není pohrobek – používá jej <code>graph-tabs.js</code> jako vložený graf.</p>
- <p><strong>CSS a vizuální záplaty:</strong> odstraněny pouze prokazatelně přepsané nebo duplicitní deklarace v Indexu, Kartotéce, Topologii, Akvizici a Fakturaci. Zbývající kaskádu nebylo bezpečné hromadně slučovat: <code>alokace.css</code> obsahuje 351 výskytů <code>!important</code>, <code>graph-tabs.css</code> 27 a <code>shared-layout.css</code> 15. Část patří k responzivním stavům, tabulkám a vloženým grafům; bez vizuální regresní kontroly by plošné odstranění mohlo změnit vzhled nebo ovládání.</p>
- <p><strong>Provedené bezpečné opravy:</strong> opravena syntaktická chyba EDC exportu v Alokaci; odstraněn redundantní posluchač přístupu do Kartotéky; zápisy pomocné cache SDS do <code>localStorage</code> jsou ošetřené; Akvizice používá uložené předpočítané souhrny členů z Ekonomika-reportu s fallbackem pro starší reporty; vyčištěny bezpečně přepsané CSS deklarace a viditelné štítky verze nápovědy sjednoceny na V92.</p>
+ <h2>Aktuální audit – 2. 1. 2027 · celý web, datové vazby a návaznosti</h2>
+ <p><strong>Kontrolovaný základ:</strong> větev <code>main</code>, commit <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/3aefb566dbf5ccce6023bff5f2aedcf9b8b239a6">3aefb56</a>. Poslední předchozí GitHub Pages build <a href="https://github.com/EnerkomJbc/EnerkomJBC/actions/runs/53287635318">#3578</a> skončil <strong>success</strong> a jeho <code>head_sha</code> odpovídal tomuto commitu. Následující commit obsahuje auditní opravy popsané níže.</p>
+ <p><strong>Rozsah:</strong> aktivní hlavní a podpůrné HTML stránky, společné <code>shared-layout.js</code>/<code>shared-layout.css</code>, Topologie a její procesní hrany, klíčové moduly pro SDS/Kartotéku/hodinové grafy, SDS knihovna a testy, Fakturace, Akvizice, Dokumenty a související nápovědy a architektonická dokumentace. Předchozí nálezy z 30. 12., 28. 12. a 24. 12. byly znovu posouzeny.</p>
+ <div class="audit-meta"><span class="pill">V94</span><span class="pill">Statická kontrola zdrojů</span><span class="pill">Návaznosti Topologie prověřeny</span><span class="pill warn">Zbývají architektonické úkoly</span></div>
+ <p><strong>Omezení ověření:</strong> tento průchod je statická kontrola zdrojového kódu a datových vazeb. Interaktivní vizuální proklik všech stránek ani provozní test externích Apps Script projektů nebyl proveden; tyto části proto nejsou označeny jako vizuálně nebo provozně ověřené. V kontrolovaném zdrojovém průřezu nebyl potvrzen kritický nález P1.</p>
+ <p><strong>Bezpečné opravy provedené v rámci auditu:</strong> Topologie nyní zobrazuje V94 a datum tohoto auditu; v procesních relacích byla odstraněna nepravdivá vazba Kontrolní audit → DATA_CORE/hodinový graf a doplněna skutečná závislost na společné hlavičce. Odkazy na <code>shared-layout.js</code> ve stránce auditu a obou podpůrných stránkách Akvizice byly sjednoceny na V94. Nápověda Alokace a viditelné štítky Fakturace byly opraveny z V93 na V94. Nápověda Akvizice byla opravena podle skutečné implementace: Fakturace čte ekonomické relace z SDS, neprovádí vlastní hodinovou agregaci a MARFY používá jako kontrolní vstup.</p>
+ <p><strong>Cache společných souborů:</strong> dříve jsem chybně označil <code>shared-layout.css?v=91-headerfix2</code> za zastaralý parametr. Není to chyba: poslední změna samotného CSS je z 28. 12. 2026 a jeho parametr odpovídá této revizi. Naopak tři stránky měly skutečně zastaralý JavaScript <code>shared-layout.js?v=93</code>; ty byly opraveny na V94. Parametry CSS a JS se nadále řídí skutečnou revizí konkrétního souboru, ne automaticky číslem hlavní verze.</p>
+ <p><strong>Datový základ SDS:</strong> v kódu je potvrzeno čtení měsíčních souborů SDS v Ekonomice, Fakturaci, Bilanci a grafových datech Kartotéky. Hodinové EDC soubory zůstávají záměrně pro OPT a detailní časové analýzy. V tomto průchodu nebyl znovu proveden úplný numerický přepočet všech měsíců EDC proti SDS; dřívější protokoly bilancí zůstávají samostatným důkazem pro kontrolovaná období.</p>
 </section>
 
 <section class="audit-card">
  <h2>Aktuální otevřené nálezy a doporučené kroky</h2>
  <div class="audit-item">
-  <strong>P2 · Zbytkové hodinové zpracování – rozlišit specializované profily od společných agregací</strong>
-  <p>Po zavedení SDS již <code>clenove-graf-data.js</code> načítá denní a měsíční výrobu, spotřebu a sdílení ze SDS; z hodinového EDC souboru výroby si ponechává pouze doplňkovou metriku spotřeby v době výroby FVE. <code>clenove-analyza.js</code> a <code>hourly-graph.js</code> nadále pracují s hodinovými CSV pro hodinové analýzy a časové profily. Ekonomika a Fakturace čtou relace z SDS, nikoli vlastním opakovaným součtem hodinového sdílení.</p>
-  <p><strong>Aktuální pravidlo:</strong> hodinové zpracování ponechat tam, kde je skutečně potřeba časové rozlišení (OPT, hodinové grafy a souběh spotřeby s výrobou FVE). Pokud některá stránka znovu počítá denní nebo měsíční souhrn, který již SDS poskytuje, je to kandidát na napojení na SDS; před změnou ověřit konkrétní spotřebitele a zachovat jejich specializované metriky.</p>
- </div>
- <div class="audit-item">
-  <strong>P2 · Fakturace – natvrdo zadané členské identifikátory a lokální evidence</strong>
-  <p><code>DATA_WEB/FAKTURACE/fakturace.html</code> obsahuje pevnou mapu <code>sourceInvoiceLast</code> s devíti ID členů pro návrh čísel dodavatelských dokladů. Pracovní stavy a přidělená čísla se ukládají do <code>localStorage</code> konkrétního prohlížeče, nikoli do centrální evidence. Nový člen proto nemusí mít ověřený základ pro návrh čísla a stav není sdílen mezi zařízeními.</p>
-  <p><strong>Doporučený krok:</strong> navázat návrh čísel na centrální fakturační evidenci a odstranit pevnou mapu jednotlivých členů. Je nutné nejprve potvrdit zdroj pravdy a pravidla číselných řad; automatická náhrada by mohla přidělit nesprávné číslo.</p>
- </div>
- <div class="audit-item">
   <strong>P2 · Hodinové grafy – pevně zadaný rok a skupina sdílení</strong>
-  <p><code>assets/js/hourly-graph.js</code> používá <code>HOURLY_YEAR=2026</code> a soubor mapování názvů pro konkrétní skupinu <code>EnerkomJBC_01</code>. To omezuje automatické rozšíření na další rok nebo další skupiny, i když ostatní datové struktury mají být univerzální.</p>
-  <p><strong>Doporučený krok:</strong> navázat výběr roku a skupin na manifest a dostupná data. Před změnou je třeba určit, zda má graf zobrazovat aktuální rok, vybraný rok, nebo více let.</p>
+  <p><code>assets/js/hourly-graph.js</code> stále obsahuje <code>HOURLY_YEAR=2026</code>, pevnou cestu <code>DATA_WEB/HOURLY/2026/</code> a mapování skupiny <code>EnerkomJBC_01</code>. To brání přirozenému přechodu mezi roky a rozšíření na další dostupné skupiny.</p>
+  <p><strong>Doporučený krok:</strong> navázat výběr na skutečně dostupné roky a skupiny; výchozí rok má být aktuální, pokud pro něj data existují, jinak nejnovější dostupný. Umožnit volbu dostupných let a vlastní rozsah přes hranici roku. Zachovat stávající specializované hodinové výpočty a vizuální podobu grafu.</p>
  </div>
  <div class="audit-item">
-  <strong>P2 · Chybějící návod registrace EDC</strong>
-  <p><code>index.html</code> odkazuje na neexistující <code>navod-registrace-edc.html</code>. Náhradní cíl nebyl odhadnut ani přesměrován.</p>
-  <p><strong>Doporučený krok:</strong> potvrdit správný návod nebo rozhodnout o odstranění odkazu.</p>
+  <strong>P2 · Fakturace – číslování dodavatelských dokladů a lokální stav</strong>
+  <p><code>DATA_WEB/FAKTURACE/fakturace.html</code> stále obsahuje pevnou mapu <code>sourceInvoiceLast</code> s devíti ID členů. Pracovní stavy a přidělená čísla jsou ukládány do <code>localStorage</code> konkrétního prohlížeče. Navíc větev pro rok 2027 vrací pro dodavatele stejný návrh <code>202700001</code>, takže bez dalšího pravidla nelze považovat návrh za bezpečně unikátní.</p>
+  <p><strong>Doporučený krok:</strong> nejprve určit centrální zdroj pravdy a pravidla dodavatelských číselných řad včetně souběhu zařízení a skutečně vystavených dokladů. Teprve poté odstranit pevnou mapu a lokální evidenci; automatická náhrada bez pravidel by mohla vytvořit duplicity.</p>
  </div>
  <div class="audit-item">
-  <strong>P3 · Doba platnosti cache SDS</strong>
-  <p><code>eans()</code> a <code>sharing()</code> používají šestihodinovou platnost lokální cache. Zápis cache je nyní odolný vůči chybě úložiště, ale šestihodinová platnost může po opravě nebo novém importu EDC ponechat starší hodnoty, pokud modul nevyvolá nucené obnovení.</p>
-  <p><strong>Doporučený krok:</strong> potvrdit požadovanou dobu platnosti a pravidla invalidace při novém importu. Samotnou dobu cache jsem bez schválení neměnil.</p>
+  <strong>P2 · Dokumenty – nabídka založení složky po obecné chybě načtení</strong>
+  <p>V <code>dokumenty.html</code> funkce <code>loadClassificationFolders()</code> při jakékoli chybě načtení stromu nabídne založení chybějící složky. Tím se nerozlišuje skutečně chybějící složka od síťové, přístupové nebo serverové chyby. Samotná akce používá <code>fetch</code> v režimu <code>no-cors</code>, takže nelze přímo ověřit její odpověď.</p>
+  <p><strong>Doporučený krok:</strong> rozlišit potvrzený stav „složka neexistuje“ od obecné chyby a nabídnout založení pouze v prvním případě. Serverová operace má vracet ověřitelný výsledek; po akci ověřit existenci složky před zatříděním.</p>
  </div>
  <div class="audit-item">
-  <strong>P2 / P3 · Dřívější otevřené úkoly z Dokumentů, importu EDC a navigace</strong>
-  <p>Stále platí dříve zaznamenaná rizika: obecná chyba načtení stromu Dokumentů může nabídnout založení chybějící složky; skutečné nasazení Apps Scriptu nelze potvrdit z GitHubu; workflow EDC je ruční; navigační historie není sjednocena napříč moduly. Tyto body vyžadují provozní ověření nebo samostatný návrh, nikoli bezpečnou kosmetickou opravu.</p>
- </div>
-</section>
-
- <h2>Předchozí audit – 28. 12. 2026 · opakovaný průchod</h2>
- <p><strong>Kontrolovaný stav:</strong> větev <code>main</code>, commit <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/c29880d64234d29fd0f752eeb37dcbbbb5f30218">c29880d</a>. </p>
- <p>Tento audit je snímek repozitáře v uvedeném okamžiku. Pozdější změny, buildy ani nasazení jeho závěry zpětně nemění. Pro rozhodování o nových pracích platí vždy pouze nejnovější dokončený audit.</p>
- <div class="audit-meta"><span class="pill">Nový kontrolní průchod</span><span class="pill neutral">Bez změn aplikačního kódu</span><span class="pill warn">Nálezy čekají na rozhodnutí správce</span></div>
- <p><strong>Rozsah:</strong> porovnání 12 commitů od předchozího auditu; změny se týkaly souborů <code>ENERKOM-Dokumenty.gs</code>, <code>dokumenty.html</code>, <code>shared-layout.js</code> a tohoto auditu. Znovu byly prověřeny předchozí nálezy, datové jádro SDS, odkazy, workflow EDC, sdílení hodinových CSV a aktuální tok nahrávání a analýzy dokumentů. Nejde o úplný bezpečnostní audit ani o provozní test všech funkcí.</p>
- <p><strong>Datové kontroly:</strong> 37 členů (31 hlavních, 6 skrytých), 46 EAN, 38 energetických míst a 136 vazeb; bez nalezených neplatných odkazů v kontrolovaných vazbách. Cenová evidence: 11 období, 1&nbsp;035 dvojic EANd → EANo; bez duplicitních dvojic a bez odkazů na neexistující EAN. Manifest: 63 evidovaných cest, všechny existují v repozitáři; 33 cest je odděleně vedeno jako odstraněné.</p>
-</section>
-
-<section class="audit-card">
- <h2>Předchozí závěry – kontrolní seznam z 28. 12. 2026</h2>
- <p><strong>Priorita:</strong> P1 = kritické / bezodkladné, P2 = střední dopad, P3 = dlouhodobý nebo architektonický úkol. V tomto průchodu nebyl potvrzen nález P1.</p>
- <div class="audit-item">
-  <strong>P2 · ENERKOM-Dokumenty – dlouhé analýzy, výsledkové stavy a opakování</strong>
-  <p>Původní pevný limit 10 sekund, který označoval dosud běžící analýzu jako chybu, byl v aktuálním zdrojovém kódu odstraněn. Worker nyní kontroluje Gemini přibližně po 10 sekundách; po 60 sekundách pouze změní stavovou zprávu na upozornění, že analýza trvá déle než minutu. Úloha se tím automaticky neukončuje.</p>
-  <p><strong>Pravidlo zobrazení výsledku:</strong> zelená vždy označuje úspěšnou analýzu a musí být k dispozici její náhled; vedle ní je oranžová akce „Opakovat analýzu“. Nový úspěšný pokus nahradí předchozí výsledek. Červená označuje neúspěšnou analýzu. Pokud je příčinou vyčerpání denního limitu Gemini, zobrazí se hláška o čekání na obnovení limitu a opakování se do té doby nenabízí; u ostatních opakovatelných chyb je vedle červeného stavu oranžová akce „Opakovat analýzu“. Oranžová tedy vždy znamená možnost spustit nový pokus, zelená/červená popisují výsledek.</p>
-  <p>Velikost souboru se ukládá v <code>fileSizeBytes</code> a doba od odeslání do Gemini do zjištění dokončení v <code>analysisDurationMs</code>; obě hodnoty se zobrazují v seznamu Upload. Změny jsou v commitech <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/b3ba6e3185f085e9b5bacec4bdc90c56e1c14843">b3ba6e3</a> a <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/c29880d64234d29fd0f752eeb37dcbbbb5f30218">c29880d</a>.</p>
-  <p><strong>Zbývající rizika:</strong> obecná chyba při dotazu na Gemini se stále zachytí jako fatální chyba a worker při ní maže Gemini interakci; dočasný síťový/API výpadek tak může ukončit i jinak běžící úlohu. Při opakovaném spuštění se navíc stará hodnota <code>analysisDurationMs</code> výslovně nemaže, takže se může krátce zobrazovat čas předchozího pokusu.</p>
-  <p><strong>Doporučený krok:</strong> provozně ověřit dokončení původního 2,8MB PDF a dalších několika souborů, sbírat velikost a dobu zpracování. Následně řešit pouze bezpečné opakování dočasných chyb a reset metriky při novém pokusu. Změna je potvrzena ve zdrojovém kódu, nikoli zatím v samostatném nasazení Apps Scriptu.</p>
+  <strong>P3 · Cache EAN a hodinového sdílení – šestihodinová platnost</strong>
+  <p><code>assets/js/enerkom-data-core.js</code> ukládá EAN evidenci a hodinové sdílení do <code>localStorage</code> s platností šesti hodin. Zápisy jsou již ošetřené proti chybě úložiště. Zůstává otázka, zda po novém uploadu nebo opravě historického měsíce všechny spotřebitelské stránky vždy vynutí obnovení příslušných hodnot.</p>
+  <p><strong>Doporučený krok:</strong> navrhnout jednotnou invalidaci cache při úspěšném importu a určit, které zdroje mohou mít časově omezenou cache. Samotnou dobu platnosti nyní neměním bez potvrzení pravidla.</p>
  </div>
  <div class="audit-item">
-  <strong>P2 · Úkol č. 2 – Historické zadání auditu opakovaných výpočtů a agregací SDS (SDS implementována ve V93/V94)</strong>
-  <p><strong>Rozsah:</strong> celý ENERKOM bez výjimky – všechny stránky, datové moduly, grafy, přehledy, výpočty a datové toky. Nejde pouze o SPOT, EDC ani jeden konkrétní graf. Prověřit, kde aplikace opakovaně načítá a zpracovává stejná podkladová data a kde prohlížeč zbytečně znovu sčítá, seskupuje nebo agreguje hodnoty, které by bylo možné připravit předem.</p>
-  <p><strong>Postup auditu:</strong> skutečně projít zdrojové soubory a datové toky, sledovat odkud se data načítají, jaké výpočty nad nimi probíhají a zda se stejné součty nevytvářejí opakovaně při každém otevření stránky, změně pohledu nebo překreslení grafu. U každého nálezu uvést konkrétní stránku/modul, soubor a výpočet, která data se opakovaně zpracovávají, jak často a jaký je přínos jejich předpočítání.</p>
-  <p><strong>Historický výstup auditu:</strong> původním cílem bylo navrhnout, které výsledky má SDS počítat při importu nebo aktualizaci zdrojových dat a ukládat jako hotové agregace – podle potřeby hodinové, denní, měsíční, roční nebo jiné opakovaně využívané součty. Návrh má vycházet ze skutečně zjištěného provozu kódu, ne z předpokladů. U každého doporučení popsat vhodnou úroveň agregace, zdrojová data, okamžik aktualizace a moduly, které ji mají následně pouze načítat.</p>
-  <p><strong>Cílový princip SDS:</strong> výpočty společné pro více stránek nebo opakovaně používané výpočty se připraví a uloží centrálně. Prohlížeč při běžném zobrazení načte již hotové výsledné hodnoty a zobrazí je; nemá znovu procházet rozsáhlá hodinová či denní data a dopočítávat běžné denní, měsíční nebo roční pohledy. Výjimkou může být součet již hotových agregovaných hodnot pro uživatelem zvolené vlastní období nebo výpočet, který nelze rozumně předem připravit.</p>
-  <p><strong>Očekávaný přínos:</strong> méně opakovaného zpracování a přenosu dat, nižší zatížení procesoru a paměti prohlížeče, rychlejší načítání a překreslování stránek a jednotné výsledky napříč moduly. SDS není browser cache; jde o centrální datovou vrstvu s připravenými a uloženými výsledky.</p>
-  <p><strong>Aktualizace dat:</strong> určit, jak se mají agregace obnovovat při novém importu, opravě nebo změně zdrojových dat. Aktivní a poslední období mohou být průběžně přepočítávána; uzavřená historická období mají zůstat stabilní, pokud nedojde k oprávněné opravě zdrojových dat.</p>
-  <p><strong>Hranice úkolu:</strong> tento bod je nejprve pouze audit a návrh. Výsledkem má být konkrétní seznam zjištěných zbytečných výpočtů a doporučených SDS agregací včetně jejich přínosu. Žádné přesouvání výpočtů, vytváření souborů, změny datových toků ani úpravy aplikace se neprovádějí bez předchozího schválení správce.</p>
+  <strong>P2 · Externí Apps Script – provozní verze není doložena GitHubem</strong>
+  <p>Zdrojové skripty a knihovna SDS jsou v repozitáři, ale GitHub Pages neprokazuje, jaká verze samostatného Apps Script projektu je skutečně nasazena. Platí to pro uploadovací tok, Dokumenty a navazující serverové operace.</p>
+  <p><strong>Doporučený krok:</strong> při nejbližší provozní kontrole porovnat nasazenou verzi každého dotčeného Apps Script projektu s aktuálním zdrojovým kódem a zaznamenat výsledek. Do té doby nelze tvrdit, že externí backend byl ověřen.</p>
  </div>
  <div class="audit-item">
-  <strong>P2 · Založení členské složky se nabízí i při obecné chybě načtení</strong>
-  <p>V <code>dokumenty.html</code> vede jakákoli chyba načtení stromu členských složek k nabídce „Založit chybějící složku“. Samotné založení používá požadavek <code>fetch</code> v režimu <code>no-cors</code>, takže frontend neověří odpověď Apps Scriptu; po krátkém čekání pouze zkouší složku znovu načíst. Síťová nebo přístupová chyba se tak může tvářit jako chybějící složka.</p>
-  <p><strong>Doporučený krok:</strong> nabídku zakládání zobrazovat pouze při jednoznačně potvrzeném chybějícím cíli a ověřit výsledek akce před automatickým zatříděním. Zatím neopravováno.</p>
- </div>
- <div class="audit-item">
-  <strong>P2 · Chyba odolnosti cache SDS – zápis do localStorage</strong>
-  <p>V <code>assets/js/enerkom-data-core.js</code> funkce <code>eans()</code> a <code>sharing()</code> zapisují přes <code>localStorage.setItem()</code> mimo ochranný blok. Pokud je úložiště zakázané nebo plné, může funkce skončit chybou, přestože síťová data byla načtena.</p>
-  <p><strong>Doporučený krok:</strong> ošetřit pouze zápis cache tak, aby načtená data zůstala použitelná. Zatím neopravováno.</p>
- </div>
- <div class="audit-item">
-  <strong>P2 · Nefunkční odkaz na návod registrace EDC</strong>
-  <p><code>index.html</code> odkazuje na <code>navod-registrace-edc.html</code>, ale tento soubor v aktuální větvi <code>main</code> neexistuje. Cíl odkazu byl ověřen přímo v repozitáři.</p>
-  <p><strong>Doporučený krok:</strong> potvrdit správný cílový návod nebo rozhodnout o odstranění odkazu. Náhradní stránku nelze vytvořit odhadem.</p>
- </div>
- <div class="audit-item">
-  <strong>P3 · SDS – historický nález z auditu 30. 12. 2026, vyřešeno ve V93/V94</strong> <p>V původním kontrolovaném commitu ještě nebyla centrální SDS dokončena a část měsíčních relací se skládala v prohlížeči. Následně byla SDS implementována, připojena k uploadovacímu toku a měsíční soubory byly vytvořeny v <code>DATA_WEB/SDS/YYYY/YYYY-MM.json</code>. Tento bod je historickým záznamem auditu, nikoli aktuálním otevřeným úkolem.</p> <p><strong>Aktuální pravidlo:</strong> před další úpravou se ověřuje konkrétní spotřebitel a větev SDS; nové společné agregace se doplňují do stávající zpětně kompatibilní struktury.</p> </div>
- <div class="audit-item">
-  <strong>P3 · Automatický import EDC není zaveden</strong>
-  <p><code>.github/workflows/main.yml</code> má pouze ruční spuštění <code>workflow_dispatch</code> a kontroluje dostupnost portálu a možnost přihlášení. Nejde o plánovaný import dat do ENERKOMu.</p>
-  <p><strong>Doporučený krok:</strong> případný import řešit jako samostatný průzkumný úkol včetně podmínek EDC, zabezpečení údajů a provozní spolehlivosti. Zatím bez implementace.</p>
- </div>
- <div class="audit-item">
-  <strong>P3 · Sjednocení navigační historie Zpět/Vpřed napříč ENERKOMem</strong>
-  <p>Aktuální kontrola zdrojového kódu ukázala, že Kartotéka členů má vlastní obnovu navigačního stavu pomocí <code>history.pushState</code>, <code>replaceState</code> a <code>popstate</code>. Ostatní moduly používají převážně běžné přechody mezi stránkami, ale nemají jednotně vyřešenou obnovu vnitřního pracovního kontextu. Společná hlavička navíc některé akce směruje přes Index pomocí parametru <code>?open=...</code>.</p>
-  <p><strong>Cíl:</strong> dosáhnout předvídatelného chování tlačítek Zpět a Vpřed v celém ENERKOMu. Návrat má obnovit předchozí stránku a tam, kde to odpovídá pracovnímu kontextu, také vybraný záznam, období, otevřenou kartu nebo detail. Vpřed má obnovit stav, ze kterého se uživatel vrátil.</p>
-  <p><strong>Pravidla historie:</strong> přechod na jinou stránku je standardní navigační krok; přechod na jiného člena nebo související záznam má zachovat návrat k původnímu záznamu a jeho kartě; změny záložek a filtrů zapisovat pouze tehdy, když uživatel oprávněně očekává návrat; pomocná okna, rozbalení seznamů a pouhé změny zobrazení bez změny kontextu do historie nepřidávat.</p>
-  <p><strong>Rozsah budoucího auditu:</strong> projít všechny aktivní stránky a moduly, zejména Index, Alokaci, Kartotéku, Topologii, Dokumenty, Fakturaci, Akvizici, Cenové skupiny a Ekonomiku-reporty. Zmapovat interní odkazy, přechody mezi stránkami, otevírání detailů, záložky, filtry a současné zacházení s URL a historií prohlížeče. U každého modulu určit, jaký stav je nutné obnovit a které akce naopak nemají vytvářet samostatný krok historie.</p>
-  <p><strong>Doporučený postup:</strong> nejprve dokončit mapu navigace a připravit jednotný návrh chování a technického řešení. Teprve po schválení správce postupně napojovat moduly a ověřit scénáře Zpět/Vpřed včetně přechodů mezi stránkami. Nezavádět samostatné nesourodé opravy v jednotlivých modulech.</p>
-  <p><strong>Hranice úkolu:</strong> jde o dlouhodobý architektonický úkol s nižší prioritou P3. Tento zápis nic nemění na aktuálním chování aplikace; žádný kód navigace, URL ani pracovních stavů se v rámci tohoto bodu neupravuje.</p>
+  <strong>P3 · Akvizice – automatické založení měsíčního přiřazení pro nového člena/EAN</strong>
+  <p>Nápověda Akvizice stále uvádí, že automatické doplnění nového člena/EAN do měsíční evidence není napojeno. Stávající měsíční JSON a výpočty jsou oddělené; chybí automatická návaznost při skutečném přidání nového člena.</p>
+  <p><strong>Doporučený krok:</strong> při příštím rozšíření členské evidence definovat bezpečné převzetí předchozího měsíčního přiřazení, výchozího akvizitora a okamžik platnosti nového EAN. Zachovat historická období a neodvozovat akvizitora bez potvrzeného pravidla.</p>
  </div>
 </section>
 
 <section class="audit-card">
- <h2>Předchozí stav vyřešených bodů – 28. 12. 2026</h2>
+ <h2>Uzavřené nebo nevedené jako závada</h2>
  <div class="audit-item">
-  <strong>Vyřešeno v kódu · Opakované načítání hodinových CSV pro graf a OPT</strong>
-  <p><code>assets/js/hourly-graph.js</code> ukládá načtené texty CSV do společné paměťové cache a <code>alokace.html</code> je při přípravě OPT znovu využívá. Změny jsou v commitech <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/5d6c66f60b9f3c3a8921f97945e2ab45fd3d08b2">5d6c66f</a> a <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/c0076375e064efc17971f0bdc7e5255692b0c5de">c007637</a>. Tento bod se proto již nevede jako otevřená implementační závada.</p>
-  <p><strong>Zbývá:</strong> provozní test OPT nebyl proveden. Není tedy potvrzeno chování při skutečném výpočtu; uživatel zatím test nepožaduje.</p>
+  <strong>Vyřešeno · SDS a společné denní/měsíční agregace</strong>
+  <p>SDS je implementována a napojena na uploadovací tok. <code>clenove-graf-data.js</code> čte denní a měsíční hodnoty ze SDS; hodinové soubory zůstávají pro OPT, hodinové grafy a specializované časové analýzy. V kontrolovaném průřezu nebylo nalezeno opakované sestavování stejných běžných denních a měsíčních souhrnů v těchto modulech.</p>
  </div>
  <div class="audit-item">
-  <strong>Provozní stav ENERKOM-Dokumenty – nelze potvrdit z GitHubu</strong>
-  <p>Zdrojový backend a frontend jsou v repozitáři, ale GitHub sám nepotvrzuje, jaká verze backendu je právě nasazena v samostatném Google Apps Script projektu. Tento audit proto neoznačuje aktuální backend za nasazený ani za nenasazený.</p>
-  <p><strong>Zbývá:</strong> aktuální zdroj obsahuje průběžné pollování bez pevného 10sekundového ukončení, evidenci velikosti a dobu analýzy. Je nutné porovnat nasazenou verzi Apps Scriptu s commitem <code>c29880d</code> a ověřit skutečné dokončení analýzy i přesun dokumentu na Drive.</p>
+  <strong>Vyřešeno · odkaz na návod registrace EDC</strong>
+  <p>Dřívější nález o odkazu na <code>navod-registrace-edc.html</code> je zastaralý: tento cíl se v aktuálním <code>index.html</code> již nevyskytuje a stránka nabízí přímý odkaz na oficiální manuál EDC. Není důvod vytvářet náhradní stránku.</p>
  </div>
- <div class="audit-note"><strong>Mimo seznam závad:</strong> <code>sestava.html</code> v repozitáři zůstává, ale v provedeném hledání nebyl nalezen odkaz na ni. Není důvod ji v rámci tohoto auditu mazat. Historické workery se rovněž nemažou bez samostatného ověření a souhlasu.</div>
+ <div class="audit-item">
+  <strong>Nejde o závadu · ruční import EDC</strong>
+  <p>Import EDC přes Úklid dat zůstává současným dohodnutým pracovním postupem. Tento audit nezakládá úkol na automatické kontrole nových dat ani na změně importního režimu.</p>
+ </div>
+ <div class="audit-item">
+  <strong>Nejde o závadu · cache parametr společného CSS</strong>
+  <p><code>shared-layout.css?v=91-headerfix2</code> odpovídá poslední změně samotného CSS z 28. 12. 2026. Číslo revize souboru nemusí být stejné jako hlavní verze webu.</p>
+ </div>
 </section>
 
 <section class="audit-card">
- <h2>Pravidla dalšího auditu</h2>
+ <h2>Pravidla dalšího auditu a každé změny webu</h2>
  <ol>
-  <li>Vzít poslední dokončený audit pouze jako kontrolní seznam k novému prověření; jeho nálezy nepovažovat automaticky za stále platné.</li>
-  <li>Prověřit aktuální commit, soubory, datové toky, výpočty, odkazy a dostupné provozní důkazy; zohlednit všechny relevantní změny od posledního auditu.</li>
-  <li>Vyřadit prokazatelně vyřešené body, stále platné znovu potvrdit, změněné upravit a neověřitelné výslovně označit. Shodné a související nálezy sloučit.</li>
-  <li>Doplnit nové nálezy, znovu určit priority a vytvořit jeden stručný aktuální přehled s doporučeným krokem. Starší audit uzavřít do sbalené historie a zachovat jej beze změny.</li>
-  <li>Platnost nového auditu vztáhnout výhradně ke konkrétnímu kontrolovanému commitu a okamžiku dokončení; pozdější buildy ani změny jej zpětně nepřepisují.</li>
+  <li><strong>Začít posledním dokončeným auditem:</strong> projít všechny jeho otevřené i uzavřené body. Každý znovu ověřit proti aktuálnímu <code>main</code>; nic nepřenášet automaticky jako stále platné a nevracet se k již vyřešeným věcem bez nového důkazu.</li>
+  <li><strong>Nejdřív Procesní relace ENERKOM:</strong> u změněného uzlu projít přímé vstupy, výstupy a všechny navazující moduly. Zjistit, které stránky data čtou, zapisují, agregují nebo spouštějí další zpracování. Při širším dopadu pokračovat po hranách až k výsledným stránkám a reportům.</li>
+  <li><strong>Ověřit mapu proti skutečnému kódu:</strong> Topologie je pracovní mapa dopadů, nikoli neomylný zdroj. Pokud hrana chybí, je nepravdivá nebo popis neodpovídá aktuálnímu kódu, opravit Topologii současně s implementací.</li>
+  <li><strong>Opravit celý související celek:</strong> změna zdroje nebo společného modulu vyžaduje kontrolu všech spotřebitelů, nápověd, dokumentace, cache parametrů, testů a datových návazností. Nestačí upravit pouze první viditelnou stránku.</li>
+  <li><strong>Bezpečné drobnosti opravit rovnou:</strong> v rámci auditu lze bez změny schváleného vzhledu a funkce odstranit prokazatelné zastaralé štítky, chybné odkazy, nepravdivé popisy, osiřelé vazby a duplicitní či neaktivní části. Zásahy do chování, vizuálního návrhu, datových pravidel a číselných řad vyžadují samostatné rozhodnutí.</li>
+  <li><strong>Ověřit konečný stav:</strong> zkontrolovat změněné soubory i všechny dotčené závislosti, syntaxi, data, odkazy, Topologii a úspěšný Pages build se shodným <code>head_sha</code>. Vizuální a externí provozní kontrolu označit jako provedenou pouze tehdy, když skutečně proběhla.</li>
+  <li><strong>Udržovat jediný aktuální audit:</strong> nahoře uvést skutečné datum průchodu, kontrolovaný commit, rozsah a omezení. Otevřené úkoly přepsat podle nového zjištění. Předchozí audity přesunout do stručné sbalené historie dole; zachovat, co objevily a co se z nich následně vyřešilo.</li>
+  <li><strong>Synchronizovat orientační údaje:</strong> datum posledního auditu a hlavní verzi aktualizovat současně v této stránce a v Topologii. Cache parametr každého CSS/JS souboru měnit podle skutečné revize daného souboru, nikoli mechanicky podle čísla webu.</li>
  </ol>
- <p><strong>Audit nic sám neschvaluje.</strong> U každého otevřeného bodu je uveden doporučený krok; o jeho provedení rozhoduje správce ENERKOMu.</p>
+ <p><strong>Audit nic sám neschvaluje.</strong> Bezpečné opravy bez dopadu na schválené chování provádí přímo; komplexní změny předkládá jako konkrétní úkol s popisem dopadu a návazností.</p>
 </section>
 
 <section class="audit-card audit-history">
  <h2>Historie auditů</h2>
- <p>Historické záznamy jsou záměrně sbalené. Popisují tehdejší stav, nikoli současné závady.</p>
+ <p>Stručný přehled předchozích průchodů. Historické závěry popisují tehdejší stav, nikoli automaticky současné závady.</p>
  <details>
-  <summary>28. 12. 2026 · Předchozí technický průchod</summary>
+  <summary>30. 12. 2026 · kontrola celého webu</summary>
   <div class="history-body">
-   <p><strong>Rozsah:</strong> 12 hlavních a obslužných HTML stránek, navazující JavaScriptové moduly pro Alokaci, Členy, hodinové grafy a SDS, klíčové JSON evidence a workflow GitHub Actions.</p>
-   <p><strong>Potvrzené kontroly:</strong> 37 členských záznamů (31 v hlavním seznamu), 46 EAN, 38 energetických míst, 136 vazeb; všech 63 evidovaných cest v manifestu existovalo; cenová evidence obsahovala 1 035 dvojic za 11 období. GitHub Pages workflow pro frontendový commit <code>33fa49c</code> skončil úspěšně.</p>
-   <p><strong>Tehdejší otevřené body:</strong> sdílení hodinových CSV mezi grafem a OPT; odolnost zápisu cache SDS; chybějící cíl odkazu na návod EDC; klientské sčítání měsíčních relací SDS; ruční režim workflow EDC; provozní ověření ENERKOM-Dokumenty. Při tomto novém průchodu byly znovu posouzeny a rozděleny výše podle aktuálního stavu.</p>
-   <p><strong>Tehdejší oprava:</strong> sdílení načtených hodinových CSV bylo následně implementováno v commitech <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/5d6c66f60b9f3c3a8921f97945e2ab45fd3d08b2">5d6c66f</a> a <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/c0076375e064efc17971f0bdc7e5255692b0c5de">c007637</a>. Provozní test OPT zůstal neproveden.</p>
-   <p><a href="https://github.com/EnerkomJbc/EnerkomJBC/blob/02d53fa28744dd20bace9e47db4b7af910cbdbe7/audit.html">Otevřít úplný původní audit včetně tehdejších podrobných poznámek</a>.</p>
+   <p><strong>Rozsah a zjištění:</strong> statická kontrola 15 aktivních HTML stránek, JavaScriptu, manifestu, datových souborů a CSS. Ověřeny tehdejší součty EDC a Ekonomika-reportů za listopad a prosinec; zaznamenány zbytkové hodinové výpočty, pevné číslování Fakturace, pevný rok hodinového grafu, chybějící odkaz EDC, cache a provozní rizika Dokumentů.</p>
+   <p><strong>Návaznost:</strong> SDS byla následně dokončena a integrována ve V93/V94. Při auditu 2. 1. 2027 byly staré nálezy znovu posouzeny; část byla uzavřena, část zůstává výše v aktuálním seznamu.</p>
+   <p><a href="https://github.com/EnerkomJbc/EnerkomJBC/blob/0e9f6b286c34756c022442b87e6921eba2714254/audit.html">Otevřít auditní snímek z 30. 12. 2026</a>.</p>
   </div>
  </details>
  <details>
-  <summary>24. 12. 2026 · První technické kolo</summary>
+  <summary>28. 12. 2026 · opakovaný technický průchod</summary>
   <div class="history-body">
-   <p><strong>Rozsah:</strong> vybrané aktivní HTML, JavaScript a CSS části repozitáře; nešlo o úplný audit.</p>
-   <p><strong>Dokumentační opravy:</strong> v Topologii byl upřesněn aktivní worker <code>allocation-worker-2.1.js</code> a do inventáře aktivních stránek byly doplněny <code>cenove-skupiny.html</code> a <code>ekonomika-sdileni.html</code>. Záznamy byly uloženy v commitech <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/f0edac15181d36a692243d0c2e98cd0617c16429">f0edac1</a> a <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/7ec5e7b79522cd0ee1c28ab0e2ec96a45beb91de">7ec5e7b</a>.</p>
-   <p><strong>Další oprava:</strong> export MARFY byl upraven tak, aby sloupec aplikované marže za kWh vyjadřoval rozdíl sazby odběratele a zdroje. Commit <a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/0da6038bee980157dd66beb439721773f5addf94">0da6038</a>.</p>
-   <p><strong>Tehdejší doporučení:</strong> ověřit nasazení, zaokrouhlování finančních souhrnů, odkaz na návod EDC, pomocnou stránku sestava.html, historické workery, odolnost localStorage, inventář systému, tokeny, datové toky SDS a možnosti automatického importu EDC. Tento seznam již není aktuálním seznamem úkolů; platnost jednotlivých bodů byla posouzena v novějších průchodech.</p>
+   <p><strong>Rozsah a zjištění:</strong> porovnání 12 commitů; kontrola Dokumentů, importu EDC, SDS, odkazů, manifestu a členské evidence. Potvrzeno 37 členů, 46 EAN, 38 energetických míst, 136 vazeb a 1 035 cenových dvojic v 11 obdobích. Řešilo se sdílení hodinových CSV, odolnost cache a provozní ověření Dokumentů.</p>
+   <p><strong>Návaznost:</strong> sdílení hodinových CSV bylo následně implementováno; provozní ověření OPT a Apps Scriptů zůstalo samostatným úkolem.</p>
+   <p><a href="https://github.com/EnerkomJbc/EnerkomJBC/blob/c29880d64234d29fd0f752eeb37dcbbbb5f30218/audit.html">Otevřít tehdejší auditní záznam</a>.</p>
+  </div>
+ </details>
+ <details>
+  <summary>24. 12. 2026 · první technické kolo</summary>
+  <div class="history-body">
+   <p><strong>Rozsah a zjištění:</strong> vybrané aktivní HTML, JavaScript a CSS části. Upřesněn aktivní worker OPT, doplněn inventář stránek a opraven výpočet aplikované marže v exportu MARFY. Otevřené body zahrnovaly odkazy, historické soubory, cache, tokeny a datové toky.</p>
+   <p><a href="https://github.com/EnerkomJbc/EnerkomJBC/commit/0da6038bee980157dd66beb439721773f5addf94">Commit opravy exportu MARFY</a>.</p>
   </div>
  </details>
 </section>
 </main>
-<script src="shared-layout.js?v=93"></script>
+<script src="shared-layout.js?v=94"></script>
 </body>
 </html>
