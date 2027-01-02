@@ -1,6 +1,6 @@
 # Principy webu ENERKOM a Společná datová služba (SDS)
 
-**Aktuální stav: V94.** Tento dokument popisuje platnou architekturu a pravidla dalšího vývoje. Starší návrhové pasáže, které uvádějí SDS jako nedokončenou nebo pouze plánovanou, jsou překonané tímto aktuálním zněním.
+**Aktuální stav: V95.** Tento dokument popisuje platnou architekturu a pravidla dalšího vývoje. Starší návrhové pasáže, které uvádějí SDS jako nedokončenou nebo pouze plánovanou, jsou překonané tímto aktuálním zněním.
 
 ## 1. Základní princip
 
