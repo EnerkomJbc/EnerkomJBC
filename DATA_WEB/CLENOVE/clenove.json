@@ -1083,5 +1083,97 @@
     "aliasName": "David Balcar",
     "active": false,
     "memberSince": null
+  },
+  {
+    "id": "member-skelná",
+    "kind": "osoba",
+    "name": "Skelná",
+    "firstName": null,
+    "lastName": null,
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    },
+    "aliasName": "Skelná",
+    "active": false,
+    "memberSince": null
+  },
+  {
+    "id": "member-vaclav-hlavicka",
+    "kind": "osoba",
+    "name": "Václav Hlavička",
+    "firstName": "Václav",
+    "lastName": "Hlavička",
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    },
+    "aliasName": "Václav Hlavička",
+    "active": false,
+    "memberSince": null
+  },
+  {
+    "id": "member-martin-bubla",
+    "kind": "osoba",
+    "name": "Martin Bubla",
+    "firstName": "Martin",
+    "lastName": "Bubla",
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    },
+    "aliasName": "Martin Bubla",
+    "active": false,
+    "memberSince": null
+  },
+  {
+    "id": "member-michal-hochman",
+    "kind": "osoba",
+    "name": "Michal Hochman",
+    "firstName": "Michal",
+    "lastName": "Hochman",
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    },
+    "aliasName": "Michal Hochman",
+    "active": false,
+    "memberSince": null
   }
 ]
