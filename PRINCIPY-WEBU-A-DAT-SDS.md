@@ -105,14 +105,14 @@ Provozní SDS knihovna žije přímo v Google Apps Script:
 - Zdrojový projekt knihovny: `Enerkom SDS`.
 - Identifikátor knihovny: `SDS`.
 - Poslední potvrzená publikovaná verze: **6**, potvrzeno 1. 1. 2027.
-- Spotřebitelské projekty: `Enerkom – Historie sdílení` a `ENERKOM UPLOAD`; v obou byla při posledním potvrzení vybrána knihovní verze **6**.
-- `ENERKOM UPLOAD` volá SDS v návaznosti na zpracování EDC uploadu: hodinová konverze → aktualizace měsíční SDS.
+- Potvrzený konzument knihovny: `Enerkom – Historie sdílení`; při posledním auditu měl vybranou knihovní verzi **6**.
+- Projekt `ENERKOM UPLOAD` není v uživatelem potvrzeném seznamu Apps Script projektů a nesmí být uváděn jako existující projekt ani jako konzument SDS.
 
 Při změně knihovny se postupuje v tomto pořadí:
 1. Upravit zdrojový projekt `Enerkom SDS` přímo v Google Apps Script.
 2. Spustit knihovní testy `SDS_testRunAll()` a vyhodnotit jejich výsledek.
 3. Publikovat novou číslovanou verzi knihovny.
-4. V každém spotřebitelském projektu (`Enerkom – Historie sdílení`, `ENERKOM UPLOAD`) přepnout identifikátor `SDS` na novou publikovanou verzi a uložit projekt.
+4. Ověřit a uložit aktuální výběr knihovní verze v projektech `Enerkom SDS` a `Enerkom – Historie sdílení`; oba projekty musí odpovídat právě publikované verzi.
 5. Pokud se mění samostatná webová aplikace Apps Script, provést její nové nasazení přes **Nasadit → Spravovat nasazení → Upravit → Nová verze** a ověřit, že URL zůstala správná.
 6. Ověřit provozní běh a zapsat datum, publikovanou verzi knihovny, vybrané verze ve spotřebitelích, verzi nasazení webové aplikace a výsledek testu.
 
