@@ -4,18 +4,6 @@
  * DATUM ÚPRAVY: 2. 1. 2027
  * VERZE ENERKOMU: V94
  * BUILD ENERKOMU: 3406
- * Pravidlo Upload: vstupní CSV se odstraní až po zápisu do DATA_WEB,
- * úspěšné synchronizaci s GitHubem a ověření zveřejněných dat. Neznámé,
- * chybné, nevybrané a neúspěšně synchronizované soubory zůstávají v Upload.
- * MARFY přehled se rozpoznává podle hlavičky a datových řádků, ne názvu.
- * Jeden aktuální soubor se udržuje pro typ + skupinu + kalendářní měsíc.
- * EDC SESTAVA se rozděluje podle měsíce DatumOd; DatumDo se ignoruje.
- * Datum v názvu vstupního EDC exportu slouží pouze k identifikaci staženého snapshotu.
- * Starší měsíční revize se odstraňují až po ověření jejich odstranění z GitHubu.
- * Čas posledního úspěšného nahrání nebo potvrzení aktuálnosti se ukládá do popisu souboru a manifestu.
- * Po ověřené synchronizaci původního EDC CSV vzniká hodinový soubor přímo na GitHubu v DATA_WEB/HOURLY/YYYY/.
- * Hodinové soubory se neukládají na Google Drive a nejsou součástí manifestu pěti hlavních typů exportů.
- * Určeno jako úplná náhrada kódu stávajícího projektu Apps Script.
  */
 
 
