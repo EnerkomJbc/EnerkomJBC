@@ -435,8 +435,8 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
   </section>
  </section>
  <section class="topology-panel" id="topology-er" role="tabpanel" hidden>
-  <h2>ER model kartotéky</h2>
-  <p class="topology-intro">Model vychází z aktuálních polí JSON souborů v <code>DATA_WEB/CLENOVE/</code>. Zobrazuje doložené identifikátory a přímé odkazy; nevymýšlí samostatné databázové klíče, které v datech nejsou.</p>
+  <h2>Datový model Kartotéky a SDS</h2>
+  <p class="topology-intro">Model vychází z aktuálních polí členských JSON souborů a z měsíčního SDS objektu. Členské entity zobrazují doložené identifikátory a přímé odkazy; SDS je samostatná agregovaná datová vrstva s energetickými a ekonomickými větvemi, nikoli členská tabulka.</p>
   <div class="entity-grid">
    <button type="button" class="entity entity-open" data-entity="members" aria-haspopup="dialog"><h3>ČLENOVÉ · clenove.json</h3><div class="entity-sub">39 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>kind, name, firstName, lastName, companyName</li><li>ico, dic, birthDate, address</li><li>contacts[], customAttributes[], credentials[]</li><li>aliasName, source</li></ul></button>
    <button type="button" class="entity entity-open" data-entity="sites" aria-haspopup="dialog"><h3>ENERGETICKÁ MÍSTA · energeticka-mista.json</h3><div class="entity-sub">38 záznamů · PK: id</div><ul><li><span class="key">id</span></li><li>name, address, description</li><li>customAttributes[], source</li></ul></button>
@@ -798,14 +798,15 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
 (()=> {
  const API='https://api.github.com/repos/EnerkomJbc/EnerkomJBC';
  const RAW='https://raw.githubusercontent.com/EnerkomJbc/EnerkomJBC/main/';
- const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','DATA_WEB/FAKTURACE/fakturace.html','DATA_WEB/FAKTURACE/faktury-vydane.html','DATA_WEB/FAKTURACE/2026/2026-10.json','DATA_WEB/FAKTURACE/2026/2026-11.json','bilance.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
+ const sourceCandidates=['index.html','alokace.html','clenove.html','cenove-skupiny.html','ekonomika-sdileni.html','DATA_WEB/FAKTURACE/fakturace.html','DATA_WEB/FAKTURACE/faktury-vydane.html','DATA_WEB/FAKTURACE/2026/2026-10.json','DATA_WEB/FAKTURACE/2026/2026-11.json','bilance.html','akvizice.html','dokumenty.html','hourly-graph.html','topologie.html','DATA_WEB/pribeh/rozcestnik.js','graph-tabs.js','shared-layout.js','shared-layout.css','member-access.js','allocation-worker-2.1.js','assets/js/enerkom-data-core.js','assets/js/clenove-graf-data.js','assets/js/clenove-analyza.js','GPT-data/SDS_Library.gs','GPT-data/SDS_Tests.gs','ENERKOM-Kartoteka.gs','ENERKOM-Dokumenty.gs'];
  const $=id=>document.getElementById(id);
  const status=$('liveMapStatus'),results=$('liveMapResults'),detail=$('liveMapDetail'),summary=$('liveMapSummary'),refresh=$('liveMapRefresh');
  if(!status||!results||!refresh)return;
  let nodeData=new Map();
  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function groupPath(p){
-  if(p.startsWith('DATA_WEB/CLENOVE/'))return 'Kartotéka · DATA_WEB/CLENOVE';
+  if(p.startsWith('DATA_WEB/SDS/'))return 'SDS · DATA_WEB/SDS';
+   if(p.startsWith('DATA_WEB/CLENOVE/'))return 'Kartotéka · DATA_WEB/CLENOVE';
   if(p.startsWith('DATA_WEB/EKONOMIKA/'))return 'Ekonomika-reporty · DATA_WEB/EKONOMIKA';
   if(p.startsWith('DATA_WEB/AKVIZICE/'))return 'Akvizice · DATA_WEB/AKVIZICE';
   if(p.startsWith('DATA_WEB/FAKTURACE/'))return 'Fakturace · DATA_WEB/FAKTURACE';
@@ -984,7 +985,7 @@ const E=[
 ['sds','finance','SDS → Fakturace','Fakturace čte ekonomické relace SDS a aplikuje vlastní fakturační pravidla.'],
 ['sds','balance','SDS → Bilance','Bilance používá SDS pro energetické a připravené ekonomické souhrny; reporty doplňují akviziční a další reportové údaje.'],
 ['sds','reports','SDS → Ekonomika-report','SDS je vstupní datový základ; Ekonomika-report je samostatný navazující výstup.'],
-['data','economy','Hodinová EDC data → Ekonomika','Ekonomika neagreguje hodinová EDC data přímo; zdrojové hodinové soubory zpracovává SDS.'],
+['data','sds','DATA_WEB → SDS','Měsíční SDS se aktualizuje po importu EDC a hodinové konverzi.'],
 ['priceRules','economy','Cenové skupiny → Ekonomika','Sazby oceňují zdrojovou a odběratelskou stranu relace.'],
 ['acqRules','economy','Měsíční Akvizice → Ekonomika-report','Report přebírá měsíční identitu akvizitorů a podíly.'],
 ['economy','reports','Ekonomika → uložený report','Výstupem je měsíční JSON s relacemi, částkami, marží a souhrny.'],
