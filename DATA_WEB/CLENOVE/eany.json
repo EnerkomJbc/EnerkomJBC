@@ -5115,5 +5115,60 @@
     },
     "acquisitionMemberId": "member-88be2a25154e",
     "edcGroupId": "0000036406"
+  },
+  {
+    "id": "ean-859182400407520465",
+    "ean": "859182400407520465",
+    "direction": "spotřeba",
+    "validFrom": null,
+    "validTo": null,
+    "memberId": "member-david-balcar",
+    "memberIds": [
+      "member-david-balcar"
+    ],
+    "energySiteId": "site-rynnovice-407520465",
+    "meteringPointId": null,
+    "customAttributes": [
+      {
+        "key": "connectionStatus",
+        "label": "Stav připojení EDC",
+        "value": "Neúspěšně připojeno",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      },
+      {
+        "key": "connectionObstacle",
+        "label": "Překážka připojení",
+        "value": "Rozváděč s krytem",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
+      }
+    ],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "row": null
+    },
+    "sourceData": {
+      "EANo": "859182400407520465",
+      "Člen - jméno": "David Balcar",
+      "Místo odběru": "odběr Rýnovice",
+      "Překážka připojení": "Rozváděč s krytem",
+      "Poznámka k datu": "DavidEva zadáno 17.9.; 29.10.2025 – význam obou údajů zatím nepotvrzen"
+    },
+    "sourceMarkers": [
+      {
+        "column": "",
+        "value": "neúspěšně připojeno"
+      }
+    ]
   }
 ]
