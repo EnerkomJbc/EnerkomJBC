@@ -408,10 +408,11 @@ function buildAnalysis(actualText,configText,edcConsumptionText,edcStructureText
   return '\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
  };
  const nextAllocationReportNumber=async()=>{
-  const counter=await loadAllocationJson('GPT-data/report-counter.json',{lastReportNumber:0});
-  const last=Number(counter&&counter.lastReportNumber);
-  if(!Number.isSafeInteger(last)||last<0)throw Error('Soubor report-counter.json obsahuje neplatné pořadové číslo.');
-  return last+1;
+  // Čítač je součástí centrální historie Alokace, nikoli předávací složky GPT-data.
+  if(allocationRepositoryLoadPromise)await allocationRepositoryLoadPromise;
+  const values=[allocationRemoteCurrent?.reportNumber,...allocationRemoteHistory.map(record=>record?.reportNumber)]
+   .map(Number).filter(value=>Number.isSafeInteger(value)&&value>0);
+  return (values.length?Math.max(...values):0)+1;
  };
  const triggerAllocationCsvDownload=(csv,fileName)=>{
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;

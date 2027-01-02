@@ -96,6 +96,38 @@ Po změně:
 
 Při každém novém auditu se vychází ze všech předchozích auditů: otevřené body se znovu ověří, vyřešené se nepřenášejí jako závady, nové nálezy se doplní a aktuální seznam se udržuje nahoře. Historie auditů zůstává dole jako stručný, sbalený záznam. Datum auditu a jeho stav v Topologii se mění společně.
 
-## 10. Vztah k historickým auditům
+## 10. Google Apps Script – správa knihovny SDS a předávací soubory
 
-`SDS-AUDIT-DATOVYCH-ZDROJU.md` zachycuje průzkum před implementací SDS. Je užitečný pro původní strukturu EDC a SPOT, ale jeho tehdejší závěry o chybějící SDS nejsou aktuálním stavem. Aktuální implementaci popisuje tento dokument a `DATA_WEB/SDS/README.md`.
+`GPT-data/` nikdy nebyl součástí živého webu ani běhového prostředí. Šlo pouze o dočasný předávací adresář pro textové kopie zdrojových kódů, `.gs` skriptů, testů, exportů a screenshotů, které uživatel předával asistentovi nebo z nich kopíroval obsah do Google Apps Script. Obsah této složky není autoritativní, nemusí odpovídat skutečně publikovanému kódu a po předání může zastarat. Složka byla z repozitáře odstraněna. Do živého repozitáře se takové pracovní RAW/TXT kopie ani dočasné skripty neukládají.
+
+Provozní SDS knihovna žije přímo v Google Apps Script:
+
+- Zdrojový projekt knihovny: `Enerkom SDS`.
+- Identifikátor knihovny: `SDS`.
+- Poslední potvrzená publikovaná verze: **6**, potvrzeno 1. 1. 2027.
+- Spotřebitelské projekty: `Enerkom – Historie sdílení` a `ENERKOM UPLOAD`; v obou byla při posledním potvrzení vybrána knihovní verze **6**.
+- `ENERKOM UPLOAD` volá SDS v návaznosti na zpracování EDC uploadu: hodinová konverze → aktualizace měsíční SDS.
+
+Při změně knihovny se postupuje v tomto pořadí:
+1. Upravit zdrojový projekt `Enerkom SDS` přímo v Google Apps Script.
+2. Spustit knihovní testy `SDS_testRunAll()` a vyhodnotit jejich výsledek.
+3. Publikovat novou číslovanou verzi knihovny.
+4. V každém spotřebitelském projektu (`Enerkom – Historie sdílení`, `ENERKOM UPLOAD`) přepnout identifikátor `SDS` na novou publikovanou verzi a uložit projekt.
+5. Pokud se mění samostatná webová aplikace Apps Script, provést její nové nasazení přes **Nasadit → Spravovat nasazení → Upravit → Nová verze** a ověřit, že URL zůstala správná.
+6. Ověřit provozní běh a zapsat datum, publikovanou verzi knihovny, vybrané verze ve spotřebitelích, verzi nasazení webové aplikace a výsledek testu.
+
+Číslo knihovní verze, číslo nasazení Apps Script webové aplikace, verze webu ENERKOM (např. V94) a JSON `schemaVersion` jsou čtyři různé údaje. Poslední potvrzená verze 6 je historicky doložený stav, nikoli automatické živé ověření aktuální konfigurace Google Apps Script.
+
+## 11. Struktura kořene repozitáře
+
+- `DATA_WEB/` – autoritativní provozní data webu, včetně SDS.
+- `ALOKACE/` – aktivní úložiště výsledků Alokace a EDC archivu; stránky jej přímo čtou, proto patří do kořene a nesmí se považovat za historický balast.
+- `docs/EDC/` – uživatelské návody a referenční podklady k EDC; nejde o běhové součásti webu.
+- `docs/archiv/` – historické a nepoužívané podklady uchované mimo kořen.
+- `GPT-data/` – odstraněno; nepoužívat jako cestu, zdroj kódu ani úložiště webu.
+
+Předávací soubory pro asistenta se předávají přímo v konverzaci nebo jiným výslovně dohodnutým kanálem. Pokud je nutné dočasně sdílet zdroj Google Apps Script, musí být označen jako pracovní kopie s datem a nesmí se zaměňovat za publikovaný zdroj v Google Apps Script.
+
+## 12. Vztah k historickým auditům
+
+`docs/archiv/SDS-AUDIT-DATOVYCH-ZDROJU.md` zachycuje průzkum před implementací SDS. Je užitečný pro původní strukturu EDC a SPOT, ale jeho tehdejší závěry o chybějící SDS nejsou aktuálním stavem. Aktuální implementaci popisuje tento dokument a `DATA_WEB/SDS/README.md`.
