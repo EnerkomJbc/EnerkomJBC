@@ -59,6 +59,9 @@
 body.members-compact-mode .contact-footer{position:fixed!important;left:50%;bottom:8px;transform:translateX(-50%);width:min(1440px,calc(100vw - 40px));box-sizing:border-box;margin:0;z-index:1000}
 #membersTree.is-compact{box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 
+
+.members-failed-section{margin-top:12px;padding-top:9px;border-top:1px solid #e5e7eb}.members-failed-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:5px 8px;border:1px solid #e1e4e8;border-radius:6px;background:#fafafa;color:#68717c;text-align:left;font:inherit;font-size:16px;cursor:pointer}.members-failed-toggle:hover{background:#f1f3f5;border-color:#cbd0d6}.members-failed-plus{width:18px;flex:0 0 18px;text-align:center;font-size:21px;font-weight:650;line-height:1}.members-failed-person-icon{position:static!important;width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-failed-label{font-weight:600}.members-failed-count{margin-left:auto;color:#8a929c;font-size:14px}.members-failed-list{padding:5px 0 0 25px;border-left:1px solid #e1e4e8;margin:5px 0 0 16px}.members-failed-list[hidden]{display:none}
+
 /* Strom kartotéky – vizuální hierarchie podle seznamu MARFY; data zůstávají beze změny */
 .members-tree-entry{min-width:0}.members-tree-label{min-width:0;overflow-wrap:anywhere}.members-tree-member-icon{width:27px;height:23px;flex:0 0 27px;display:block;overflow:visible}.members-tree-member-icons{position:relative;display:block;width:34px;height:25px;flex:0 0 34px}.members-tree-member-icons>.members-tree-member-icon{position:absolute;left:0;top:1px}.members-tree-member-icons-two{width:40px;flex-basis:40px}.members-tree-member-icons-three{width:47px;flex-basis:47px}.members-tree-member-icons-three>.members-tree-role-icon{position:absolute;top:1px;width:27px;height:23px;display:block;overflow:visible}.members-tree-member-icons-three>.members-tree-role-icon:nth-child(1){left:0}.members-tree-member-icons-three>.members-tree-role-icon:nth-child(2){left:10px}.members-tree-member-icons-three>.members-tree-role-icon:nth-child(3){left:20px}.members-tree-member-icons>.members-tree-role-icon{width:27px;height:23px;display:block;overflow:visible}.members-tree-member-icons-stack-2{width:40px;flex-basis:40px}.members-tree-member-icons-stack-3{width:47px;flex-basis:47px}.members-tree-member-icons-stack-4{width:57px;flex-basis:57px}.members-tree-member-icons-stack-2>*,.members-tree-member-icons-stack-3>*,.members-tree-member-icons-stack-4>*{position:absolute;top:1px;left:0}.members-tree-member-icons-stack-2>*:nth-child(2),.members-tree-member-icons-stack-3>*:nth-child(2),.members-tree-member-icons-stack-4>*:nth-child(2){left:10px}.members-tree-member-icons-stack-3>*:nth-child(3),.members-tree-member-icons-stack-4>*:nth-child(3){left:20px}.members-tree-member-icons-stack-4>*:nth-child(4){left:30px}.members-tree-member-icons-stack-2>*:nth-child(n+3),.members-tree-member-icons-stack-3>*:nth-child(n+4){display:none}.members-tree-member-icons-two .members-tree-acquisition-icon{left:13px;right:auto}.members-tree-acquisition-icon{position:absolute;left:0;top:1px;width:27px;height:23px;display:block;overflow:visible}.members-tree-map-pin{width:21px;height:21px;flex:0 0 21px;display:block;overflow:visible}.members-tree-socket{width:27px;height:27px;flex:0 0 27px;display:block;overflow:visible}.members-tree-ean-label{font-variant-numeric:tabular-nums}
 .members-record-tabs{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:8px 12px 0;margin:0;background:#f5f8f5;border-bottom:1px solid #b9cbb9;scrollbar-width:none}
@@ -1953,7 +1956,7 @@ body.members-analysis-open{overflow:hidden}
   }
   return svg;
  }
- function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId){
+ function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId,includeFailedIcon=true){
   const wrap=make("div","members-tree-entry");
   const row=make("div","members-tree-node"+(variant?" members-tree-node-"+variant:""));
   const toggle=make("button","members-tree-toggle"+(!children.length&&kind!=="member"?" members-tree-toggle-empty":""),"›");
@@ -1973,7 +1976,7 @@ body.members-analysis-open{overflow:hidden}
     if(peopleIcon)iconItems.push(peopleIcon);
     if(hasAcquisition)iconItems.push(memberAcquisitionIcon(item.edcGroupOwner===true));
    }
-   if(hasFailedConnection)iconItems.push(memberRoleIcon("#9ca3af",true,false));
+   if(hasFailedConnection&&includeFailedIcon)iconItems.push(memberRoleIcon("#9ca3af",true,false));
    iconItems.forEach(icon=>icons.append(icon));
    if(iconItems.length===2)icons.classList.add("members-tree-member-icons-stack-2");
    if(iconItems.length===3)icons.classList.add("members-tree-member-icons-stack-3");
@@ -2046,50 +2049,81 @@ body.members-analysis-open{overflow:hidden}
   organizationBand.addEventListener("click",renderOrganizationGroupWorkspace);
   organizationBand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();renderOrganizationGroupWorkspace();}});
   const summary=document.getElementById("membersEdcSummary");
-  if(summary){
-   summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
-  }
+  if(summary)summary.replaceChildren(make("span","","EDC 0000036406"),make("span","","Limit 100 jedinečných EAN"),make("span","",productionCount+" zdrojů"),make("span","",consumptionCount+" odběrů"));
   const memberList=make("div","members-edc-members");
   tree.append(organizationBand,memberList);
   requestAnimationFrame(sizeCompactTree);
   if(!visibleMembers.length){memberList.append(make("div","members-tree-empty","V evidenci nebyli nalezeni žádní členové."));return;}
   const shortEan=ean=>String(ean||"").slice(-4);
-  const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\s*/i,"").replace(/\s*\/.*$/,"").replace(/\s*\(EANd.*$/i,"").trim();
+  const cleanSiteName=site=>(site?.name||"Energetické místo").replace(/^odběr\\s*/i,"").replace(/\\s*\\/.*$/,"").replace(/\\s*\\(EANd.*$/i,"").trim();
   const ownEansFor=member=>data.eans.filter(e=>e.memberId===member.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(member.id)));
   const acquisitionOrGroupOwner=member=>member.edcGroupOwner===true||memberHasAcquisition(member.id);
-  visibleMembers.slice().sort((a,b)=>{
+  const failedEansFor=member=>ownEansFor(member).filter(isFailedConnectionEan);
+  const successfulEansFor=member=>ownEansFor(member).filter(e=>!isFailedConnectionEan(e));
+  const failedOnlyMembers=visibleMembers.filter(member=>failedEansFor(member).length>0&&successfulEansFor(member).length===0&&!acquisitionOrGroupOwner(member));
+  const failedOnlyIds=new Set(failedOnlyMembers.map(member=>member.id));
+  const regularMembers=visibleMembers.filter(member=>!failedOnlyIds.has(member.id));
+  const buildEanNode=(member,e)=>{
+   const site=byId(data.sites,e.energySiteId);
+   const isProduction=e.direction==="výroba";
+   const source=e.sourceData||{};
+   const base=cleanSiteName(site);
+   const eanName=eanDisplayName(e,site)||(isProduction?("FVE, "+base+" (EANd "+shortEan(e.ean)+")"):base);
+   const ownerId=ownerMemberIdFor(e)||member.id;
+   const owner=byId(data.members,ownerId);
+   const ownerDiff=ownerId!==member.id&&!!owner;
+   const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\\s+/)[0]:"";
+   const ownerDisplayMark=e.ownerDisplayLabel||ownerFirstName;
+   const socketName=isProduction?(source["Označení FVE"]||("FVE "+base+" (EANd "+shortEan(e.ean)+")"))+" · Výrobní":"odběr "+base;
+   const socketNode=node(socketName,"site",site||{id:e.energySiteId,name:socketName},[],isProduction?"production":"consumption",null,null,e.id);
+   return node(eanName,"ean",e,[socketNode],isProduction?"production":"consumption",null,ownerDisplayMark);
+  };
+  regularMembers.slice().sort((a,b)=>{
    const aOwn=ownEansFor(a),bOwn=ownEansFor(b);
    const aRole=acquisitionOrGroupOwner(a),bRole=acquisitionOrGroupOwner(b);
    const aPriority=aRole?(aOwn.length?0:1):(a.active===false?2:0);
    const bPriority=bRole?(bOwn.length?0:1):(b.active===false?2:0);
    if(aPriority!==bPriority)return aPriority-bPriority;
-   const aSource=aOwn.some(e=>e.direction==="výroba"),bSource=bOwn.some(e=>e.direction==="výroba");
+   const aSource=successfulEansFor(a).some(e=>e.direction==="výroba"),bSource=successfulEansFor(b).some(e=>e.direction==="výroba");
    if(sourceFirstSort&&aSource!==bSource)return aSource?-1:1;
    return (a.name||"").localeCompare(b.name||"","cs");
   }).forEach(member=>{
-   const memberEans=ownEansFor(member);
-   const eanNodes=memberEans.map(e=>{
-    const site=byId(data.sites,e.energySiteId);
-    const isProduction=e.direction==="výroba";
-    const source=e.sourceData||{};
-    const base=cleanSiteName(site);
-    const eanName=eanDisplayName(e,site)||(isProduction?("FVE, "+base+" (EANd "+shortEan(e.ean)+")"):base);
-    const ownerId=ownerMemberIdFor(e)||member.id;
-    const owner=byId(data.members,ownerId);
-    const ownerDiff=ownerId!==member.id&&!!owner;
-    const ownerFirstName=ownerDiff?memberDisplayName(owner).trim().split(/\s+/)[0]:"";
-    const ownerDisplayMark=e.ownerDisplayLabel||ownerFirstName;
-    const socketName=isProduction
-     ?(source["Označení FVE"]||("FVE "+base+" (EANd "+shortEan(e.ean)+")"))+" · Výrobní"
-     :"odběr "+base;
-    const socketNode=node(socketName,"site",site||{id:e.energySiteId,name:socketName},[],isProduction?"production":"consumption",null,null,e.id);
-    return node(eanName,"ean",e,[socketNode],isProduction?"production":"consumption",null,ownerDisplayMark);
-   });
-   const successfulMemberEans=memberEans.filter(e=>!isFailedConnectionEan(e));
-   const memberProductionCount=new Set(successfulMemberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
-   const memberConsumptionCount=new Set(successfulMemberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
-   memberList.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount}));
+   const memberEans=successfulEansFor(member);
+   const eanNodes=memberEans.map(e=>buildEanNode(member,e));
+   const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
+   const memberConsumptionCount=new Set(memberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
+   memberList.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount},null,null,false));
   });
+  if(failedOnlyMembers.length||regularMembers.some(member=>failedEansFor(member).length)){
+   const failedSection=make("section","members-failed-section");
+   const failedToggle=make("button","members-failed-toggle","");
+   failedToggle.type="button";failedToggle.setAttribute("aria-expanded","false");
+   const failedIcon=memberRoleIcon("#9ca3af",true,false);
+   failedIcon.classList.add("members-failed-person-icon");
+   const plus=make("span","members-failed-plus","+");
+   failedToggle.append(plus,failedIcon,make("span","members-failed-label","Zamítnuto na EDC"));
+   const failedCount=failedOnlyMembers.reduce((n,m)=>n+failedEansFor(m).length,0)+regularMembers.reduce((n,m)=>n+failedEansFor(m).length,0);
+   failedToggle.append(make("span","members-failed-count",String(failedCount)));
+   const failedList=make("div","members-failed-list");failedList.hidden=true;
+   const failedPeople=[...failedOnlyMembers,...regularMembers.filter(member=>failedEansFor(member).length>0)].sort((a,b)=>(a.name||"").localeCompare(b.name||"","cs"));
+   failedPeople.forEach(member=>{
+    const failedEans=failedEansFor(member);
+    const failedNodes=failedEans.map(e=>buildEanNode(member,e));
+    const failedMember=node(memberDisplayName(member)||member.name,"member",member,failedNodes,"member",{production:0,consumption:0},null,null,true);
+    failedList.append(failedMember);
+   });
+   const toggleFailed=()=>{
+    failedList.hidden=!failedList.hidden;
+    failedToggle.setAttribute("aria-expanded",String(!failedList.hidden));
+    plus.textContent=failedList.hidden?"+":"−";
+    failedToggle.classList.toggle("is-expanded",!failedList.hidden);
+    updateGlobalTreeToggle();
+   };
+   failedToggle.addEventListener("click",toggleFailed);
+   failedIcon.style.cursor="pointer";
+   failedSection.append(failedToggle,failedList);
+   memberList.append(failedSection);
+  }
  }
  // Základní evidence se načte nezávisle na pomocných souborech.
  // Pomalá oprávnění nebo zvýhodnění tak nemohou blokovat celý strom členů.
