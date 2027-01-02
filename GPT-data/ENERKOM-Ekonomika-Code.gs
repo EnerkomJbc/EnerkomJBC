@@ -327,7 +327,7 @@ function shiftPeriod_(period, delta) {
 }
 
 function isValidIsoDate_(value) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ''))) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
   const parts = String(value).split('-').map(Number);
   const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
   return date.getUTCFullYear() === parts[0] &&
