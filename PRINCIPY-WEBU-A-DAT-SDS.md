@@ -145,3 +145,33 @@ Historický přepočet používá knihovnu `SDS` a funkce `SDS.SDS_buildMonthly(
 Aktuální Index už nepoužívá staré routy `list/get` pro historii CSV; čte manifest a CSV přímo z GitHub Pages. Routy však zůstávají, dokud nebude ověřeno, že je nepoužívá jiný klient. Detailní audit je v `docs/APP-SCRIPT-HISTORIE-SDILENI.md` a v rozbalitelném detailu projektu v Topologii.
 
 Při každém dalším auditu Apps Scriptu je nutné oddělit běžnou provozní cestu od historických/údržbových nástrojů a ověřit, zda některé staré cesty nebyly nahrazeny SDS. Zachovávat je pouze s doloženým účelem a známými spotřebiteli.
+
+## 14. Hlavičky zdrojových souborů a evidence poslední úpravy
+
+Každý předávaný nebo upravovaný zdrojový soubor ENERKOM, včetně HTML, CSS, JavaScriptu a Google Apps Scriptů, musí mít hlavičku, která popisuje **aktuální výsledný celek a jeho poslední úpravu**. Nejde o historii jednotlivých kroků.
+
+Používané údaje:
+- `DATUM ÚPRAVY` – datum poslední změny zdrojového souboru; počítá se i změna hlavičky, auditní úprava a příprava nového nasazení.
+- `VERZE ENERKOMU` – aktuální verze webu ENERKOM, ke které soubor patří.
+- `BUILD ENERKOMU` – aktuální build ENERKOMU odpovídající poslední úpravě.
+
+Pravidla:
+1. Při každé úpravě aktualizovat datum, verzi a build na aktuální hodnoty výsledného vydání. Samotné přepsání hlavičky nebo příprava nasazení je také úprava.
+2. Staré datum, starou verzi ani starý build v aktuální hlavičce neponechávat.
+3. Neuvádět historii kroků, předchozí verze, samostatné `VERZE SLUŽBY` ani `BUILD SLUŽBY`.
+4. Název služby lze uvést jako identifikaci souboru nebo služby, nikoli jako další číslování.
+5. Hlavička musí umožnit jednoznačně zjistit, kdy byl aktuální zdroj naposledy upraven a ke které verzi a buildu ENERKOMU patří.
+
+Standardní podoba:
+
+```js
+/**
+ * ENERKOM – [název služby]
+ * DATUM ÚPRAVY: DD.MM.RRRR
+ * VERZE ENERKOMU: VNN
+ * BUILD ENERKOMU: NNNN
+ */
+```
+
+Toto pravidlo platí pro celý aktuální zdrojový soubor. Při předání kompletního kódu se nesmí vracet původní hlavička ani původní údaje z doby, kdy služba vznikla.
+
