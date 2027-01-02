@@ -10,3 +10,9 @@
 Tyto údaje zachycují poslední potvrzený stav, nikoli živé ověření Google Apps Scriptu. `GPT-data/` byla pouze dočasná předávací složka a není součástí běhu webu; pracovní kopie skriptů se zde již neukládají.
 
 ## Historie a dokumentace\n\nStarší návrhové dokumenty a audity popisují stav v době svého vzniku. Pro aktuální stav platí tento README a `PRINCIPY-WEBU-A-DAT-SDS.md`; historický checkpoint `docs/SDS-ROZPRACOVANO.md` je uzavřen a nahrazen stavem V94.\n
+
+## Historický přepočet SDS – Apps Script
+
+Historické měsíce lze cíleně obnovit ruční funkcí `SDS_prepoctitHistoriiNaGitHubu()` v projektu Google Apps Script `Enerkom – Historie sdílení`. Funkce používá stejnou knihovnu `SDS` a stejné měsíční JSON jako běžný provoz; nevytváří paralelní sklad ani druhou verzi SDS. Čte hodinová EDC CSV, měsíční cenový snapshot a případně měsíční EDC sestavu s platnostmi relací. Zapisuje pouze dotčené soubory `DATA_WEB/SDS/{rok}/{rrrr-mm}.json`; originální a hodinová CSV ponechává beze změny. Pokud výstup není změněn, nový GitHub commit nevytváří.
+
+Tento nástroj je určen pro historickou údržbu, nikoli jako běžná cesta aktualizace po uploadu. Audit projektu z 2. 1. 2027 je v `docs/APP-SCRIPT-HISTORIE-SDILENI.md`.
