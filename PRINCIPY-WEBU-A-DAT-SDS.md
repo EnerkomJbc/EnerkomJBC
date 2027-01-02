@@ -106,7 +106,7 @@ Provozní SDS knihovna žije přímo v Google Apps Script:
 - Identifikátor knihovny: `SDS`.
 - Poslední potvrzená publikovaná verze: **6**, potvrzeno 1. 1. 2027.
 - Potvrzený konzument knihovny: `Enerkom – Historie sdílení`; při posledním auditu měl vybranou knihovní verzi **6**.
-- Projekt `ENERKOM UPLOAD` není v uživatelem potvrzeném seznamu Apps Script projektů a nesmí být uváděn jako existující projekt ani jako konzument SDS.
+- Evidence uvádí pouze uživatelem potvrzené Apps Script projekty; konzumentem knihovny je doložen pouze projekt `Enerkom – Historie sdílení`.
 
 Při změně knihovny se postupuje v tomto pořadí:
 1. Upravit zdrojový projekt `Enerkom SDS` přímo v Google Apps Script.
