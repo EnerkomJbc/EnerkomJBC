@@ -5150,6 +5150,17 @@
         "observedAt": "2027-01-02",
         "source": "Uživatel",
         "documentRef": null
+      },
+      {
+        "key": "rejectionDate",
+        "label": "Datum zamítnutí žádosti EDC",
+        "value": "2025-10-29",
+        "unit": null,
+        "validFrom": null,
+        "validTo": null,
+        "observedAt": "2027-01-02",
+        "source": "Uživatel",
+        "documentRef": null
       }
     ],
     "source": {
@@ -5162,7 +5173,9 @@
       "Člen - jméno": "David Balcar",
       "Místo odběru": "odběr Rýnovice",
       "Překážka připojení": "Rozváděč s krytem",
-      "Poznámka k datu": "DavidEva zadáno 17.9.; 29.10.2025 – význam obou údajů zatím nepotvrzen"
+      "Poznámka k datu": "Datum zamítnutí na EDC: 29.10.2025; žádost zadána DavidEva 17.9.",
+      "Datum zamítnutí na EDC": "29.10.2025",
+      "Poznámka k zadání žádosti": "DavidEva zadáno 17.9."
     },
     "sourceMarkers": [
       {
