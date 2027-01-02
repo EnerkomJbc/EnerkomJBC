@@ -7,7 +7,7 @@
 - SDS je jedna zpětně kompatibilní společná datová struktura.
 - Zdrojový projekt knihovny je `Enerkom SDS` v Google Apps Script; identifikátor knihovny je `SDS`.
 - Poslední potvrzená publikovaná verze knihovny je **6** (potvrzeno 1. 1. 2027).
-- Spotřebitelské projekty `Enerkom – Historie sdílení` a `ENERKOM UPLOAD` měly při posledním potvrzení vybranou knihovní verzi **6**.
+- Doložený spotřebitel knihovny: `Enerkom – Historie sdílení`, kde byla při posledním potvrzení vybrána verze **6**. Samotný seznam ostatních Apps Script projektů nedokládá jejich použití knihovny.
 - Nahrání EDC přes Úklid dat navazuje na hodinové zpracování a aktualizaci SDS.
 - Měsíční soubory jsou verzované v `DATA_WEB/SDS/YYYY/YYYY-MM.json`.
 - Původní EDC exporty a hodinová CSV zůstávají zachovány.
