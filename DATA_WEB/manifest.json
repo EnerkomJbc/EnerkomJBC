@@ -632,8 +632,8 @@
       "group": "EnerkomJBC_01",
       "period": "2027-01",
       "status": "current",
-      "last_confirmed_at": "2027-01-02T19:03:56.348Z",
-      "uploaded_at": "2027-01-02T19:03:56.348Z"
+      "last_confirmed_at": "2027-01-02T21:21:14.267Z",
+      "uploaded_at": "2027-01-02T21:21:14.267Z"
     },
     {
       "name": "edc_sestava_sk-EnerkomJBC_01_2027-01.csv",
@@ -643,8 +643,8 @@
       "group": "EnerkomJBC_01",
       "period": "2027-01",
       "status": "current",
-      "last_confirmed_at": "2027-01-02T19:03:55.834Z",
-      "uploaded_at": "2027-01-02T19:03:55.834Z"
+      "last_confirmed_at": "2027-01-02T21:21:13.310Z",
+      "uploaded_at": "2027-01-02T21:21:13.310Z"
     },
     {
       "name": "edc_sestava_sk-EnerkomJBC_01_2027-02.csv",
@@ -654,8 +654,8 @@
       "group": "EnerkomJBC_01",
       "period": "2027-02",
       "status": "current",
-      "last_confirmed_at": "2027-01-02T19:03:55.834Z",
-      "uploaded_at": "2027-01-02T19:03:55.834Z"
+      "last_confirmed_at": "2027-01-02T21:21:13.310Z",
+      "uploaded_at": "2027-01-02T21:21:13.310Z"
     },
     {
       "name": "sestava_skupiny_sdileni_sk-EnerkomJBC_01_2027-01.csv",
