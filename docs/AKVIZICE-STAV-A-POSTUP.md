@@ -8,6 +8,7 @@
 - Po získání dalšího EANu se nový stupeň použije od následujícího měsíce pro celou větev. Větve jsou nezávislé.
 - Základ pouze z relací EANd→EANo s kladnou marží v uloženém Ekonomika-reportu. Akvizice nesmí znovu agregovat hodinová EDC data ani přepočítávat marži.
 - Každý měsíc má vlastní soubor Akvizice JSON v DATA_WEB/AKVIZICE/; je jediným zdrojem pravdy pro akvizitory a podíly daného měsíce.
+- Nové měsíční soubory automaticky zakládá workflow `.github/workflows/acquisition-monthly.yml` první den měsíce. Převezme identitu přímých/nepřímých akvizitorů z předchozího měsíce, podle `validFrom` v kartotéce přepočítá počet EAN ve větvi, stupeň a sazby/podíly. Existující měsíční soubor nikdy nepřepisuje. Ruční spuštění je možné přes `workflow_dispatch` s obdobím `RRRR-MM`.
 - Identita přímého i nepřímého akvizitora je pevná a běžným přechodem měsíce se nemění. Mění se počet EAN v celé větvi a z něj odvozený stupeň a podíly.
 - Nový měsíc převezme pravidla předchozího. Nově získaný EAN zvýší počet EAN v celé větvi a od následujícího měsíce změní stupeň a podíly všech EAN této větve; jiné větve zůstávají beze změny. Výrobní a odběrné EANy se počítají společně.
 - Při určeném nepřímém akvizitorovi platí sazby přímý/nepřímý: 1 EAN 0,07/0,05; 2 EAN 0,08/0,04; 3 EAN 0,09/0,03; 4 a více EAN 0,10/0,02 Kč/kWh. Pokud nepřímý akvizitor není určen, má 0 % a přímý má 100 % fondu 0,12 Kč/kWh. Výrobní a odběrná strana mají každá vlastní fond 0,12 Kč/kWh.
