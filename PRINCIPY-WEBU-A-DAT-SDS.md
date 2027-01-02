@@ -37,7 +37,7 @@ Jeden soubor odpovídá jednomu kalendářnímu měsíci. Samostatný roční JS
 - Naměřená nula je platná hodnota `0`; chybějící nebo nedoložená hodnota je `null`. Nikdy je nezaměňovat.
 - Kontrolní bilance se vyhodnocují pouze v rozsahu odpovídajících a úplných zdrojových dat.
 
-## 5. Větve SDS a zpětná kompatibilita
+Pole `schemaVersion` v JSON je technické označení schématu pro validaci a kompatibilitu. Neznamená samostatnou produktovou řadu SDS V1/V2; ENERKOM udržuje jednu průběžně rozšiřovanou SDS.\n\n## 5. Větve SDS a zpětná kompatibilita
 
 - `monthly` a `daily` zachovávají připravené agregace sdílení, včetně relací EANd → EANo.
 - `edc` obsahuje samostatné hodnoty výroby EANd, dodávky ven, spotřeby EANo a odběru zvenku. Sdílení se sem nekopíruje.
@@ -61,7 +61,7 @@ SDS a SPOT jsou nezávislé služby: nemají společný import, datové vstupy, 
 - **Index:** používá připravené provozní a grafové zdroje; hodinové grafy mohou číst hodinovou vrstvu.
 - **Alokace:** pro OPT a práci s hodinovými profily nadále používá hodinová EDC data. SDS nenahrazuje detailní hodinový vstup optimalizace.
 - **Členové:** čte členskou evidenci a uložené souhrny z navazujících reportů; nemá znovu agregovat stejné společné relace.
-- **Ekonomika:** čte SDS a připravuje ekonomické ocenění a uložené Ekonomika-reporty.
+- **Ekonomika:** předává cenový snapshot do SDS a zpracovává její připravené ekonomické relace; ukládá navazující Ekonomika-reporty, kumulace a souhrny.
 - **Akvizice:** používá uložené ekonomické reporty a vlastní měsíční přiřazení akvizitorů; znovu nesčítá hodinová EDC data.
 - **Fakturace:** načítá měsíční ekonomické relace a hodnoty SDS a připojuje fakturační pravidla; nesmí vytvářet druhý výpočet společných relací.
 - **Bilance:** používá SDS pro energetické a ekonomické souhrny a Ekonomika-report pro specializované údaje, které SDS neobsahuje.
