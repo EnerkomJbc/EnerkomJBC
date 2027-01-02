@@ -42,7 +42,7 @@ th:first-child,td:first-child{text-align:left}th{background:#f3f8f3}
 <p>Pokud přímého akvizitora nikdo nezískal, nepřímý akvizitor se neuvede a jeho podíl je nulový. Přímým akvizitorem může být také ENERKOM Jablonecko – je to běžný účastník akviziční sítě, nikoli automatická náhradní možnost.</p>
 
 <h2>3. Jaká je sazba</h2>
-<p>Fond činí <strong>0,12 Kč za kvalifikovanou sdílenou kWh na každé straně relace</strong> – samostatně za výrobní EANd i odběrný EANo, maximálně 0,24 Kč/kWh za obě strany. Stupeň určuje počet EAN v celé větvi jednoho přímého akvizitora; výrobní a odběrné EANy se počítají společně. Při přiřazeném nepřímém akvizitorovi se fond rozdělí takto:</p>
+<p>Cena činí <strong>0,12 Kč za kvalifikovanou sdílenou kWh na každé straně relace</strong> – samostatně za výrobní EANd i odběrný EANo, maximálně 0,24 Kč/kWh za obě strany. Stupeň určuje počet EAN v celé větvi jednoho přímého akvizitora; výrobní a odběrné EANy se počítají společně. Při přiřazeném nepřímém akvizitorovi se cena rozdělí takto:</p>
 <table>
 <thead><tr><th>Počet EAN v celé větvi</th><th>Přímý akvizitor</th><th>Nepřímý akvizitor</th><th>Celkem</th></tr></thead>
 <tbody>
@@ -51,7 +51,7 @@ th:first-child,td:first-child{text-align:left}th{background:#f3f8f3}
 <tr><td>3 EAN</td><td>0,09 Kč/kWh</td><td>0,03 Kč/kWh</td><td>0,12 Kč/kWh</td></tr>
 <tr><td>4 a více EAN</td><td>0,10 Kč/kWh</td><td>0,02 Kč/kWh</td><td>0,12 Kč/kWh</td></tr>
 </tbody></table>
-<p>Dosažený stupeň a sazba platí pro všechny EAN dané větve, nikoli pouze pro naposledy přidaný EAN. Nový EAN posouvá stupeň od následujícího měsíce. Počet EAN se určuje podle data <code>validFrom</code> v kartotéce; výrobní a odběrné EANy se počítají společně. Není-li nepřímý akvizitor určen, dostává přímý celý fond 0,12 Kč/kWh. Každá větev se posuzuje samostatně.</p>
+<p>Dosažený stupeň a sazba platí pro všechny EAN dané větve, nikoli pouze pro naposledy přidaný EAN. Nový EAN posouvá stupeň od následujícího měsíce. Počet EAN se určuje podle data <code>validFrom</code> v kartotéce; výrobní a odběrné EANy se počítají společně. Není-li nepřímý akvizitor určen, přímému akvizitorovi náleží celá cena 0,12 Kč/kWh. Každá větev se posuzuje samostatně.</p>
 
 <h2>4. Za co odměnu dostáváš</h2>
 <p>Odměna se počítá pouze ze skutečně sdílené energie na konkrétní relaci <strong>výrobní EAN (EANd) → odběrný EAN (EANo)</strong>, pokud má tato relace kladnou marži.</p>
