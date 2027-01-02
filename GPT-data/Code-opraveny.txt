@@ -3,7 +3,7 @@
  * ENERKOM Jablonecko – ÚKLID DAT / Apps Script
  * DATUM ÚPRAVY: 02.01.2027
  * VERZE ENERKOMU: V95
- * BUILD ENERKOMU: 3681
+ * BUILD ENERKOMU: 3682
  */
 
 
@@ -1729,7 +1729,9 @@ function synchronizovatProvizorniEanyKartoteka_(plan) {
     if (!raw) return null;
     const number = Number(raw);
     if (!Number.isFinite(number)) throw new Error('Neplatné procento alokace: ' + value);
-    return number * (multiplier || 1);
+    const percent = number * (multiplier || 1);
+    if (percent < 0 || percent > 100) throw new Error('Procento alokace je mimo rozsah 0–100 %: ' + value);
+    return percent;
   };
   const add = function(ean, direction, source, allocation) {
     ean = String(ean || '').trim();
@@ -1844,11 +1846,20 @@ function synchronizovatProvizorniEanyKartoteka_(plan) {
         if (consumerType !== 'spotrebni' || producerType !== 'vyrobni') {
           throw new Error('Neočekávaný směr EAN v MARFY_SESTAVA, řádek ' + rowNo + '.');
         }
-        const priority = Number(String(row[8] || '').trim());
-        if (!Number.isFinite(priority)) throw new Error('Neplatná priorita v MARFY_SESTAVA, řádek ' + rowNo + '.');
+        const priorityRaw = String(row[8] || '').trim();
+        const priority = Number(priorityRaw);
+        if (!priorityRaw || !Number.isInteger(priority) || priority < 1) throw new Error('Neplatná priorita v MARFY_SESTAVA, řádek ' + rowNo + '.');
         const percent = parsePercent(row[9], 1);
         if (percent == null) throw new Error('Chybí procento sdílení v MARFY_SESTAVA, řádek ' + rowNo + '.');
-        addRelation(consumer, producer, priority, percent, null, null, 'MARFY');
+        let validFrom = null, validTo = null;
+        const periodMatch = String(item.monthKey || '').match(/^(\d{4})-(\d{2})$/);
+        if (periodMatch) {
+          const year = Number(periodMatch[1]), month = Number(periodMatch[2]);
+          if (month < 1 || month > 12) throw new Error('Neplatné období MARFY_SESTAVA: ' + item.monthKey);
+          validFrom = periodMatch[1] + '-' + periodMatch[2] + '-01';
+          validTo = periodMatch[1] + '-' + periodMatch[2] + '-' + String(new Date(Date.UTC(year, month, 0)).getUTCDate()).padStart(2, '0');
+        }
+        addRelation(consumer, producer, priority, percent, validFrom, validTo, 'MARFY');
       });
       return;
     }
