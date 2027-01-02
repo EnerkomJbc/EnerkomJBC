@@ -1,6 +1,11 @@
 name: Měsíční založení evidence Akvizice
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/create_monthly_acquisition.py"
+      - ".github/workflows/acquisition-monthly.yml"
   schedule:
     - cron: "10 0 1 * *"
   workflow_dispatch:
