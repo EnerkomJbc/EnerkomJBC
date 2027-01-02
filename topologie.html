@@ -483,7 +483,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
    <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>graph-tabs.js</strong><p>Přepínání měsíčního a hodinového grafu; samostatný hodinový pohled vkládá jako stránku.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>allocation-worker-2.1.js</strong><p>Aktivní výpočetní worker stránky Alokace; starší varianty workerů jsou historické.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">JS</div><div><strong>DATA_WEB/pribeh/rozcestnik.js</strong><p>Společný rozcestník a lokální FAQ chatbot; není napojen na externí AI model.</p></div></article>
-   <article class="catalog-item"><div class="catalog-kind">GS</div><div><strong>ENERKOM-Kartoteka.gs</strong><p>Serverové operace Kartotéky: změny evidence, zvýhodnění, fakturační nastavení, cenová pravidla a uložení Ekonomika-reportu. Skutečné nasazení a aktuální build je nutné ověřovat odděleně.</p></div></article>
+   <article class="catalog-item"><div class="catalog-kind">GS</div><div><strong>ENERKOM – Kartotéka</strong><p>Samostatný Apps Script pro serverové operace členské evidence, změny aliasů a rolí, správu měsíčních zvýhodnění, poznámek EAN a archivaci období. Čte a zapisuje JSON soubory v repozitáři GitHub přes Contents API; používá ScriptLock. Nasazení webové aplikace: verze 13; bez triggerů.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">GS</div><div><strong>ENERKOM-Dokumenty.gs</strong><p>Samostatná serverová služba pro příjem dokumentů, analýzu, frontu a administraci souborů na Google Drive. Nasazení posledního zdrojového stavu není potvrzeno.</p></div></article>
    <article class="catalog-item"><div class="catalog-kind">CSS</div><div><strong>alokace.css · graph-tabs.css</strong><p>Samostatné vzhledové vrstvy alokačního a grafového rozhraní.</p></div></article>
   </div>
@@ -520,7 +520,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
     <tr><td><strong>Enerkom SDS</strong></td><td>Zdrojový projekt knihovny SDS.</td><td>2. 1. 2027; publikovaná knihovna SDS verze 8; testy <code>SDS_testRunAll()</code> 17/17 PASS; verze 8 vybraná také v projektu Historie sdílení.</td><td><span class="gas-status-live">Verze a testy ověřeny</span></td></tr>
 
     <tr><td><strong>ENERKOM – SPOT archiv</strong></td><td>Samostatná služba pro import a archivaci spotových cen ze Spotovky.cz do GitHubu.</td><td>2. 1. 2027; nasazení webové aplikace aktualizováno na V94 / build 3407; denní trigger <code>refreshSpotArchive</code> zůstává mezi 5:00 a 6:00 beze změny.</td><td><span class="gas-status-live">Audit provozu uzavřen</span></td></tr>
-    <tr><td><strong>ENERKOM – Kartotéka</strong></td><td>Serverové operace členské evidence, oprávnění a ekonomických nastavení.</td><td>29. 12. 2026; historicky se řešil token GitHub pro čtení/zápis.</td><td><span class="gas-status-review">Ověřit GITHUB_TOKEN a nasazení</span></td></tr>
+    <tr><td><strong>ENERKOM – Kartotéka</strong></td><td>Serverové operace členské evidence, oprávnění a měsíčních zvýhodnění; čte a zapisuje členské JSON soubory v GitHubu.</td><td>2. 1. 2027; webová aplikace nasazena ve verzi 13; časové a událostní spouštěče nejsou nastaveny.</td><td><span class="gas-status-live">Provozní audit uzavřen</span></td></tr>
     <tr><td><strong>ENERKOM-Dokumenty</strong></td><td>Soukromé úložiště dokumentů, příjem souborů a jejich zpracování.</td><td>28. 12. 2026.</td><td><span class="gas-status-review">Ověřit OAuth, Drive scopes a triggery</span></td></tr>
     <tr><td><strong>Pribeh</strong></td><td>Projekt související s daty a rozcestníkem Příběhu ENERKOM.</td><td>26. 12. 2026.</td><td><span class="gas-status-review">Ověřit volající a aktivitu</span></td></tr>
     <tr><td><strong>EnerkomAlokace</strong></td><td>Ukládání aktuálního výsledku a historie Alokace do GitHub repozitáře.</td><td>20. 12. 2026; dříve evidován token bez expirace.</td><td><span class="gas-status-review">Ověřit token a zápis</span></td></tr>
@@ -529,7 +529,7 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
    </tbody>
   </table></div>
 
-  <div class="gas-review-note"><strong>Pravidlo evidence:</strong> inventura obsahuje deset Apps Script projektů potvrzených uživatelem. Role jednotlivých projektů se uvádějí pouze podle ověřeného zdrojového kódu a provozního nastavení.</div>
+  
 
   <h3>Knihovna SDS a její spotřebitelé</h3>
   <div class="gas-table-wrap"><table class="gas-table">
