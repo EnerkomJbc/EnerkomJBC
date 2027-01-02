@@ -1060,5 +1060,28 @@
     "edcGroupId": "0000036406",
     "edcGroupCode": "EnerkomJBC-01",
     "edcGroupName": "EnerkomJBC_01"
+  },
+  {
+    "id": "member-david-balcar",
+    "kind": "osoba",
+    "name": "David Balcar",
+    "firstName": "David",
+    "lastName": "Balcar",
+    "companyName": null,
+    "ico": null,
+    "dic": null,
+    "birthDate": null,
+    "address": null,
+    "contacts": [],
+    "customAttributes": [],
+    "credentials": [],
+    "source": {
+      "file": "Uživatelem doplněná evidence neúspěšných žádostí EDC",
+      "sheet": null,
+      "firstRow": null
+    },
+    "aliasName": "David Balcar",
+    "active": false,
+    "memberSince": null
   }
 ]
