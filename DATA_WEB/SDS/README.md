@@ -1,15 +1,78 @@
-# SDS – Společná datová služba ENERKOM\n\n**Aktuální stav: V94 – implementováno a používáno.** SDS je centrální zpětně kompatibilní datová vrstva ENERKOMu. Není to návrh ani browser cache. Její měsíční výstupy jsou trvale verzované v GitHub repozitáři.\n\n## Umístění a granularita\n\n```text\nDATA_WEB/SDS/\n├── 2026/\n│   ├── 2026-01.json\n│   ├── 2026-02.json\n│   ├── ...\n│   └── 2026-12.json\n└── 2027/\n    └── YYYY-MM.json\n```\n\nJeden soubor představuje jeden kalendářní měsíc. Roční JSON se nezakládá; roční pohled se skládá z měsíčních souborů. Autoritativní SDS data jsou v GitHubu, nikoli na Google Drive.\n\n## Datové vrstvy\n\n- `monthly` a `daily`: připravené agregace sdílení, včetně relací EANd → EANo.\n- `edc`: samostatné fyzické hodnoty EDC – výroba EANd, dodávka ven, spotřeba EANo a odběr zvenku. Sdílení se zde neduplikuje; zůstává ve své stávající větvi.\n- `economy`: oddělené připravené ekonomické hodnoty, pokud jsou součástí konkrétního výstupu SDS. Ekonomická data se nesmějí vydávat za fyzické měření EDC.\n\nEANd označuje výrobní EAN, EANo odběrný EAN. Ne všechna výroba se sdílí a ne všechna spotřeba pochází ze sdílení. Výroba a sdílení mohou mít rozdílná koncová data, protože pocházejí ze samostatných EDC souborů.\n\n## Úplnost a validace\n\n- `0` znamená platnou naměřenou nulu.\n- `null` znamená chybějící, nedostupnou nebo nedoloženou hodnotu.\n- Nesmí se zaměnit chybějící údaj za nulu.\n- Kontrolují se bilance `výroba − dodávka ven = sdílení` a `spotřeba − odběr zvenku = sdílení` v rozsahu úplných a odpovídajících zdrojových dat.\n- Časové řady respektují délku měsíce a přechody letního/zimního času.\n\n## Zdrojový tok a odpovědnosti\n\n1. Původní EDC exporty se zachovávají v `DATA_WEB/{rok}/data_edc/`.\n2. Hodinové EDC soubory v `DATA_WEB/HOURLY/{rok}/` zůstávají zachovány jako vstup pro SDS a pro specializované hodinové výpočty, zejména Alokaci/OPT.\n3. Upload EDC přes Úklid dat navazuje na hodinové zpracování a aktualizaci SDS.\n4. SDS poskytuje připravené energetické agregace dalším modulům. Moduly nemají znovu sčítat stejné společné relace z hodinových CSV.\n5. Ekonomika a navazující reporty přidávají ocenění, ceny, marže a ekonomické souhrny podle své odpovědnosti.\n\nPole `schemaVersion` v JSON je technické označení datového schématu pro validaci a kompatibilitu. Nejde o samostatnou produktovou řadu SDS V1/V2; ENERKOM udržuje jednu průběžně rozšiřovanou SDS.\n\n## Zpětná kompatibilita a rozšiřitelnost\n\nSDS je **jedna rozšiřitelná struktura**, nikoli sada verzí V1/V2. Budoucí propojení, která dnes ještě nejsou implementována, lze doplnit aditivně: novou větví, novými poli nebo novou funkcí knihovny. Při rozšíření platí:\n\n- zachovat existující větve a význam všech používaných polí;\n- nové položky přidávat tak, aby je starší spotřebitelé mohli bezpečně ignorovat;\n- zachovat validaci, jednotky, časové pokrytí a rozlišení `null`/`0`;\n- aktualizovat všechny relevantní nápovědy, README a Topologii;\n- nevytvářet duplicitní výpočty ani paralelní sklad.\n\n## Nezávislost na SPOT\n\nSDS obsahuje energetická a navazující strukturovaná data. SPOT obsahuje cenová data. Nemají společný import, datové vstupy, výpočty ani vzájemné závislosti. Spotřebitelský modul může obě služby načíst samostatně.\n\n## Google Apps Script – provozní knihovna
+# SDS – Společná datová služba ENERKOM
 
-- Zdrojový projekt: `Enerkom SDS`.
+**Aktuální stav: V94 – implementováno a používáno.** SDS je centrální zpětně kompatibilní datová vrstva ENERKOMu. Není to návrh ani browser cache. Její měsíční výstupy jsou trvale verzované v GitHub repozitáři.
+
+## Umístění a granularita
+
+```text
+DATA_WEB/SDS/
+├── 2026/
+│   ├── 2026-01.json
+│   ├── 2026-02.json
+│   ├── ...
+│   └── 2026-12.json
+└── 2027/
+    └── YYYY-MM.json
+```
+
+Jeden soubor představuje jeden kalendářní měsíc. Roční JSON se nezakládá; roční pohled se skládá z měsíčních souborů. Autoritativní SDS data jsou v GitHubu, nikoli na Google Drive.
+
+## Datové vrstvy
+
+- `monthly` a `daily`: připravené agregace sdílení, včetně relací EANd → EANo.
+- `edc`: samostatné fyzické hodnoty EDC – výroba EANd, dodávka ven, spotřeba EANo a odběr zvenku. Sdílení se zde neduplikuje; zůstává ve své stávající větvi.
+- `economy`: oddělené připravené ekonomické hodnoty, pokud jsou součástí konkrétního výstupu SDS. Ekonomická data se nesmějí vydávat za fyzické měření EDC.
+
+EANd označuje výrobní EAN, EANo odběrný EAN. Ne všechna výroba se sdílí a ne všechna spotřeba pochází ze sdílení. Výroba a sdílení mohou mít rozdílná koncová data, protože pocházejí ze samostatných EDC souborů.
+
+## Úplnost a validace
+
+- `0` znamená platnou naměřenou nulu.
+- `null` znamená chybějící, nedostupnou nebo nedoloženou hodnotu.
+- Nesmí se zaměnit chybějící údaj za nulu.
+- Kontrolují se bilance `výroba − dodávka ven = sdílení` a `spotřeba − odběr zvenku = sdílení` v rozsahu úplných a odpovídajících zdrojových dat.
+- Časové řady respektují délku měsíce a přechody letního/zimního času.
+
+## Zdrojový tok a odpovědnosti
+
+1. Původní EDC exporty se zachovávají v `DATA_WEB/{rok}/data_edc/`.
+2. Hodinové EDC soubory v `DATA_WEB/HOURLY/{rok}/` zůstávají zachovány jako vstup pro SDS a pro specializované hodinové výpočty, zejména Alokaci/OPT.
+3. Upload EDC přes Úklid dat navazuje na hodinové zpracování a aktualizaci SDS.
+4. SDS poskytuje připravené energetické agregace dalším modulům. Moduly nemají znovu sčítat stejné společné relace z hodinových CSV.
+5. Ekonomika a navazující reporty přidávají ocenění, ceny, marže a ekonomické souhrny podle své odpovědnosti.
+
+Pole `schemaVersion` v JSON je technické označení datového schématu pro validaci a kompatibilitu. Nejde o samostatnou produktovou řadu SDS V1/V2; ENERKOM udržuje jednu průběžně rozšiřovanou SDS.
+
+## Zpětná kompatibilita a rozšiřitelnost
+
+SDS je **jedna rozšiřitelná struktura**, nikoli sada verzí V1/V2. Budoucí propojení, která dnes ještě nejsou implementována, lze doplnit aditivně: novou větví, novými poli nebo novou funkcí knihovny. Při rozšíření platí:
+
+- zachovat existující větve a význam všech používaných polí;
+- nové položky přidávat tak, aby je starší spotřebitelé mohli bezpečně ignorovat;
+- zachovat validaci, jednotky, časové pokrytí a rozlišení `null`/`0`;
+- aktualizovat všechny relevantní nápovědy, README a Topologii;
+- nevytvářet duplicitní výpočty ani paralelní sklad.
+
+## Nezávislost na SPOT
+
+SDS obsahuje energetická a navazující strukturovaná data. SPOT obsahuje cenová data. Nemají společný import, datové vstupy, výpočty ani vzájemné závislosti. Spotřebitelský modul může obě služby načíst samostatně.
+
+## Google Apps Script – provozní knihovna
+
+- Zdrojový projekt knihovny: `Enerkom SDS`.
 - Identifikátor knihovny: `SDS`.
 - Poslední potvrzená publikovaná verze: **6** (1. 1. 2027).
-- Spotřebitelé: `Enerkom – Historie sdílení` a `ENERKOM UPLOAD`; v obou byla při posledním potvrzení vybrána verze **6**.
-- Úprava knihovny: změnit zdrojový projekt, spustit `SDS_testRunAll()`, publikovat novou verzi a přepnout ji ve všech spotřebitelích.
+- Potvrzený konzument knihovny: `Enerkom – Historie sdílení`, kde byla při posledním potvrzení vybrána verze **6**.
+- `Enerkom SDS` je zdrojový projekt knihovny, nikoli další konzument.
+- V tomto seznamu se uvádějí pouze potvrzené projekty. Žádný projekt `ENERKOM UPLOAD` není součástí potvrzeného seznamu Apps Script projektů ENERKOM.
+- Úprava knihovny: změnit zdrojový projekt, spustit `SDS_testRunAll()`, publikovat novou verzi a ověřit výběr aktuální verze v potvrzeném konzumentovi.
 - Nasazení samostatné Apps Script webové aplikace se aktualizuje zvlášť a nesmí se zaměňovat s knihovní verzí.
 
 Tyto údaje zachycují poslední potvrzený stav, nikoli živé ověření Google Apps Scriptu. `GPT-data/` byla pouze dočasná předávací složka a není součástí běhu webu; pracovní kopie skriptů se zde již neukládají.
 
-## Historie a dokumentace\n\nStarší návrhové dokumenty a audity popisují stav v době svého vzniku. Pro aktuální stav platí tento README a `PRINCIPY-WEBU-A-DAT-SDS.md`; historický checkpoint `docs/SDS-ROZPRACOVANO.md` je uzavřen a nahrazen stavem V94.\n
+## Historie a dokumentace
+
+Starší návrhové dokumenty a audity popisují stav v době svého vzniku. Pro aktuální stav platí tento README a `PRINCIPY-WEBU-A-DAT-SDS.md`; historický checkpoint `docs/SDS-ROZPRACOVANO.md` je uzavřen a nahrazen stavem V94.
 
 ## Historický přepočet SDS – Apps Script
 
