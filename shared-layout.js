@@ -192,7 +192,7 @@ if(isAlokace){
 
 // Globální evidence: hlavní verze se mění pouze po výslovném potvrzení; build je úspěšný Pages workflow run.
 const APP_VERSION=94;
-const APP_VERSION_PREVIOUS_BUILD_END=3406;
+const APP_VERSION_PREVIOUS_BUILD_END=3405;
 const APP_VERSION_BASE_COMMIT='62122536e3cc46c99bc35e03ef15349a148f3a91';
 const updatePagesBuildInfo=async()=>{
   const headerBuild=document.getElementById('pagesBuildHeader');
