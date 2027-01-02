@@ -89,27 +89,21 @@
 @media(max-width:900px){.topology-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.entity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.file-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.topology-page{padding:92px 9px 28px}.topology-head{align-items:flex-start;flex-direction:column}.topology-state{white-space:normal}.topology-flow,.entity-grid,.catalog-grid,.file-groups,.gas-list{grid-template-columns:1fr}.topology-panel{padding:12px}.topology-tab{flex:1 1 auto;padding:9px 8px}}
 
-.token-expiry{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.9fr);gap:16px;margin:0 0 16px;padding:12px 14px;border:1px solid #d8e2d8;border-radius:8px;background:#fff}
-.token-expiry-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
-.audit-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 4px 16px;border-left:1px solid #e1e9e1;min-width:0}
-.audit-launch strong,.audit-launch span,.audit-launch small{display:block}
-.audit-launch strong{color:#294d2c;font-size:17px;margin-bottom:4px}
-.audit-launch span{color:#526357;font-size:15px;font-weight:700}
-.audit-launch small{color:#7b8790;font-size:14px;margin-top:4px;line-height:1.4}
+.topology-audit-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:0 0 16px;padding:13px 15px;border:1px solid #d8e2d8;border-radius:8px;background:#fff}
+.topology-audit-strip strong,.topology-audit-strip span,.topology-audit-strip small{display:block}
+.topology-audit-strip strong{color:#294d2c;font-size:17px;margin-bottom:4px}
+.topology-audit-strip span{color:#526357;font-size:15px;font-weight:700}
+.topology-audit-strip small{color:#7b8790;font-size:14px;margin-top:4px;line-height:1.4}
 .audit-launch-btn{display:inline-block;flex:0 0 auto;padding:9px 12px;border:1px solid #9fbea1;border-radius:6px;background:#edf5ed;color:#294d2c;text-decoration:none;font:inherit;font-size:16px;font-weight:700;white-space:nowrap}
-.token-expiry-alert{display:flex;align-items:center;gap:8px;color:#b42318;font-weight:800;font-size:16px}
-.token-expiry-alert .mark{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fee4e2;font-size:17px}
-.token-expiry-alert.is-blinking .mark{animation:tokenExpiryBlink 1s steps(2,start) infinite}
-.token-expiry-alert.is-ok{color:#35633a}
-.token-expiry-alert.is-ok .mark{background:#eaf4ea}
-.token-expiry-detail{flex:1;min-width:180px;color:#526357;font-size:16px;line-height:1.45}
-.token-expiry-editor{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.token-expiry-editor label{font-size:16px;font-weight:700;color:#526357}
-.token-expiry-editor input{padding:7px 8px;border:1px solid #cbd9cb;border-radius:5px;font:inherit;font-size:16px}
-.token-expiry-editor button{padding:7px 10px;border:1px solid #9fbea1;border-radius:5px;background:#edf5ed;color:#294d2c;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.token-expiry-note{width:100%;margin:0;color:#7b8790;font-size:16px}
-@keyframes tokenExpiryBlink{to{visibility:hidden}}
-@media(max-width:760px){.token-expiry{grid-template-columns:1fr}.audit-launch{border-left:0;border-top:1px solid #e1e9e1;padding:12px 0 0}.token-expiry-editor{width:100%}}
+.gas-table-wrap{overflow-x:auto;margin:12px 0 18px}
+.gas-table{width:100%;border-collapse:collapse;font-size:16px;min-width:850px}
+.gas-table th,.gas-table td{padding:9px 10px;border:1px solid #dfe6df;text-align:left;vertical-align:top}
+.gas-table th{background:#f2f5f2;color:#344b38;font-weight:800}
+.gas-table td small{display:block;color:#69766d;font-size:14px;margin-top:3px;line-height:1.4}
+.gas-review-note{padding:11px 13px;border-left:3px solid #c58a27;background:#fff9ed;color:#5f4b2a;font-size:15px;line-height:1.55;margin:12px 0}
+.gas-token-table{min-width:900px}
+.gas-status-review{display:inline-block;padding:3px 7px;border-radius:4px;background:#fff1d6;color:#80520a;font-weight:700;font-size:14px}
+@media(max-width:760px){.topology-audit-strip{grid-template-columns:1fr}.topology-audit-strip .audit-launch-btn{justify-self:start}}
 
 
 CSS modálního oknalive-map-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0;padding:7px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:8px}.live-map-view{padding:9px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#465b49;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.live-map-view.is-active{background:#fff;border-color:#cbd9cb;color:#294d2c}.live-map-flow-note{padding:9px 11px;margin:0 0 10px;background:#fff9eb;border:1px solid #ead9b5;border-radius:7px;color:#795b22;font-size:13px}@media(max-width:600px){.live-map-overlay{padding:0}.live-map-window{height:100vh;border-radius:0;padding:0 10px}.live-map-window-top{margin:0 -10px}}.live-map-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0;padding:6px;background:#edf3ed;border:1px solid #d5e2d5;border-radius:8px}
@@ -320,20 +314,12 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
 <main class="topology-page">
  <div class="topology-head">
   <div><h1>Topologie ENERKOM</h1><p>Jak spolu souvisejí stránky, datové zdroje, soubory a programové části aplikace. Procesní relace ENERKOM slouží také jako mapa dopadů změn: před úpravou projdi vstupy, výstupy a navazující moduly.</p></div>
-  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V94</div></div>
+  <div class="topology-tools"><div class="topology-state">Technický přehled · stav podle repozitáře main · V95</div></div>
  </div>
 
- <section class="token-expiry" id="tokenExpiryPanel" aria-live="polite">
-  <div class="token-expiry-side">
-   <div class="token-expiry-alert is-blinking" id="tokenExpiryAlert"><span class="mark">!</span><span id="tokenExpiryStatus">EXPIRACE TOKENU – DATUM NENÍ ZADÁNO</span></div>
-   <div class="token-expiry-detail" id="tokenExpiryDetail">Zadej datum expirace GitHub tokenu. Upozornění zmizí, pokud do expirace zbývá více než 30 dní.</div>
-   <div class="token-expiry-editor"><label for="tokenExpiryDate">Expirace tokenu</label><input id="tokenExpiryDate" type="date"><button type="button" id="tokenExpirySave">Uložit datum</button></div>
-   <p class="token-expiry-note">Datum se ukládá pouze v tomto prohlížeči na tomto počítači. Po výměně tokenu datum aktualizuj.</p>
-  </div>
-  <div class="audit-launch">
-   <div><strong>Kontrolní audit</strong><span>Poslední dokončený audit: 2. 1. 2027</span><small>Výsledky, otevřené body a zadání pro příští audit.</small></div>
-   <a href="audit.html" class="audit-launch-btn">Otevřít audit <span aria-hidden="true">→</span></a>
-  </div>
+ <section class="topology-audit-strip" aria-label="Stav technické revize">
+  <div><strong>Evidence Google Apps Script a přístupových tokenů</strong><span>Revize projektů a oprávnění probíhá · poslední známý stav se ověřuje proti Google Apps Script</span><small>Nejde o automatický test platnosti tokenu. Přehled projektů, účelů, úložišť a posledních kontrol je v záložce Google Apps Script.</small></div>
+  <a href="audit.html" class="audit-launch-btn">Otevřít kontrolní audit <span aria-hidden="true">→</span></a>
  </section>
  
  
@@ -510,28 +496,55 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
    <div class="process-detail" id="processDetail" aria-live="polite"><h3>Procesní relace</h3><p>Vyber uzel v diagramu výše.</p></div>
   </section>
   <section class="topology-panel" id="topology-gas" role="tabpanel" hidden>
-  <h2>Google Apps Script – evidence služeb a napojení</h2>
-  <p class="topology-intro">Přehled samostatných serverových projektů Google Apps Script. Záznamy rozlišují skutečně nasazené služby, připravované služby a vazby, které zatím nejsou ověřené v aktuálním zdrojovém kódu. Samotný JavaScript vložený v HTML sem nepatří.</p>
-  <div class="gas-list">
-   <article class="gas-item">
-    <div class="gas-item-head"><div><strong>Enerkom SDS – knihovna</strong><p>Výpočetní knihovna připojená k uploadovacímu toku; nejde o samostatný veřejný endpoint.</p></div><span class="gas-status gas-status-live">Knihovna integrována</span></div>
-    <dl><div><dt>Zdrojový projekt</dt><dd><code>Enerkom SDS</code> v Google Apps Script. Zdroj knihovny spravuješ přímo v Google Apps Script; v GitHubu není provozní zdroj.</dd></div><div><dt>Identifikátor knihovny</dt><dd><code>SDS</code>.</dd></div><div><dt>Poslední potvrzená publikovaná verze</dt><dd><strong>6</strong> (potvrzeno 1. 1. 2027).</dd></div><div><dt>Spotřebitelské projekty</dt><dd><code>Enerkom – Historie sdílení</code> a <code>ENERKOM UPLOAD</code>; v obou byla naposledy potvrzena vybraná knihovní verze <strong>6</strong>.</dd></div><div><dt>API</dt><dd><code>SDS.SDS_buildMonthly(input)</code> a <code>SDS.SDS_validateMonthly(result)</code>.</dd></div><div><dt>Výstup</dt><dd>Jeden zpětně kompatibilní měsíční JSON do <code>DATA_WEB/SDS/YYYY/YYYY-MM.json</code>; upload EDC navazuje hodinovou konverzí a aktualizací SDS.</dd></div><div><dt>Kompatibilita</dt><dd>Budoucí datové vazby se přidávají aditivně do stávající struktury. <code>schemaVersion</code> je metadata schématu, nikoli SDS V2.</dd></div><div><dt>Nasazení webové aplikace</dt><dd>Je samostatná verze, nesmí se zaměňovat s verzí knihovny ani verzí webu ENERKOM. Aktuální nasazení není touto evidencí automaticky ověřeno.</dd></div></dl>
-   </article>
-   <article class="gas-item">
-    <div class="gas-item-head"><div><strong>ENERKOM – hlavní Apps Script / Kartotéka</strong><p>Serverové operace pro správu evidence a ukládání ekonomických podkladů.</p></div><span class="gas-status gas-status-live">Zdroj v repozitáři</span></div>
-    <dl><div><dt>Volající stránky</dt><dd><code>clenove.html</code>, <code>ekonomika-sdileni.html</code> a související administrativní operace.</dd></div><div><dt>Operace ve zdroji</dt><dd><code>saveAlias</code>, <code>setMemberRoles</code>, zvýhodnění, <code>saveBillingSettings</code>, <code>saveEconomicPricing</code> a <code>saveEconomicReport</code>.</dd></div><div><dt>Data</dt><dd><code>DATA_WEB/CLENOVE/</code>, <code>DATA_WEB/EKONOMIKA/cenove-skupiny.json</code>, měsíční Ekonomika-reporty a <code>DATA_WEB/fakturace-nastaveni.json</code>.</dd></div><div><dt>Nasazení</dt><dd>Zdrojový soubor a volající endpoint jsou v repozitáři. Shodu aktuálního nasazení s tímto zdrojem je nutné ověřit v Google Apps Script.</dd></div></dl>
-   </article>
-   <article class="gas-item">
-    <div class="gas-item-head"><div><strong>ENERKOM – Dokumenty</strong><p>Samostatný Apps Script pro soukromé úložiště dokumentů a jejich zpracování.</p></div><span class="gas-status gas-status-plan">Nasazení neověřeno</span></div>
-    <dl><div><dt>Volající stránka</dt><dd><code>dokumenty.html</code> – nahrávání, fronta analýzy a správa členských souborů.</dd></div><div><dt>Operace ve zdroji</dt><dd>Příjem originálu, spuštění analýzy, schválení zatřídění, vytvoření složek a řízené přesuny/smazání.</dd></div><div><dt>Úložiště</dt><dd>Soukromá složka Google Drive <code>ENERKOM_DOKUMENTY/Upload</code> a navazující členské složky.</dd></div><div><dt>Nasazení</dt><dd>Zdrojový kód i endpoint jsou evidovány; aktuální nasazení, trigger a oprávnění je nutné ověřit samostatně. Bez potvrzení administrátora se dokumenty nepřesouvají ani nezakládají složky.</dd></div></dl>
-   </article>
-   <article class="gas-item">
-    <div class="gas-item-head"><div><strong>ENERKOM – SPOT</strong><p>Samostatná služba pro aktualizaci archivu spotových cen.</p></div><span class="gas-status gas-status-plan">Zdroj / build neověřen</span></div>
-    <dl><div><dt>Účel</dt><dd>Aktualizace měsíčních a hodinových podkladů SPOT používaných v grafových pohledech.</dd></div><div><dt>Data</dt><dd><code>DATA_WEB/2026/data_spot/</code> a <code>DATA_WEB/HOURLY/{rok}/spot_YYYY-MM.csv</code>.</dd></div><div><dt>Nasazení</dt><dd>Historická evidence služby existuje, ale její aktuální zdrojový kód a nasazený build nejsou v tomto repozitáři potvrzeny.</dd></div></dl>
-   </article>
-  </div>
-  <div class="gas-relations"><strong>Pravidlo evidence:</strong> rozlišujeme zdrojový kód, nakonfigurovaný endpoint a skutečně nasazenou verzi. Stav „existuje v repozitáři“ není potvrzením funkčního nasazení. Každé volání musí mít doložený účel, čtená/zapisovaná data a ověřený stav služby.</div>
-  <p class="topology-footnote">Topologie vychází z aktuálních souborů větve <code>main</code> a dříve zaznamenaných provozních kontrol. Google Apps Script projekty a jejich nasazené verze nejsou automaticky synchronizovány s GitHubem.</p>
+  <h2>Google Apps Script – projekty, knihovny a přístupové tokeny</h2>
+  <p class="topology-intro">Inventura projektů podle aktuálního seznamu předaného 2. 1. 2027. Účely jsou doplněny podle dosavadního provozního kontextu; stav zdrojového kódu, triggerů, nasazení a tokenů se musí potvrdit přímo v Google Apps Script. Tajné hodnoty tokenů se do Topologie nikdy nevypisují.</p>
+
+  <h3>Projekty Google Apps Script</h3>
+  <div class="gas-table-wrap"><table class="gas-table">
+   <thead><tr><th>Projekt</th><th>Účel / známá role</th><th>Poslední známý stav</th><th>Revize</th></tr></thead>
+   <tbody>
+    <tr><td><strong>Enerkom – Historie sdílení</strong></td><td>Historický přepočet měsíčních dat a doplnění SDS.</td><td>1. 1. 2027; knihovna SDS naposledy potvrzena ve verzi 6.</td><td><span class="gas-status-review">Ověřit zdroj, běhy a knihovnu</span></td></tr>
+    <tr><td><strong>Enerkom SDS</strong></td><td>Zdrojový projekt knihovny SDS.</td><td>1. 1. 2027; poslední potvrzená publikovaná verze knihovny 6.</td><td><span class="gas-status-review">Ověřit verzi a testy</span></td></tr>
+    <tr><td><strong>UPLOAD_BACKUP_PRED_SDS</strong></td><td>Záloha uploadovacího skriptu před integrací SDS; kandidát na archivaci, nikoli automaticky ke smazání.</td><td>31. 12. 2026.</td><td><span class="gas-status-review">Porovnat s aktivním uploadem</span></td></tr>
+    <tr><td><strong>ENERKOM – SPOT archiv</strong></td><td>Samostatná služba pro import a archivaci spotových cen.</td><td>30. 12. 2026.</td><td><span class="gas-status-review">Ověřit triggery a tokeny</span></td></tr>
+    <tr><td><strong>ENERKOM – Kartotéka</strong></td><td>Serverové operace členské evidence, oprávnění a ekonomických nastavení.</td><td>29. 12. 2026; historicky se řešil token GitHub pro čtení/zápis.</td><td><span class="gas-status-review">Ověřit GITHUB_TOKEN a nasazení</span></td></tr>
+    <tr><td><strong>ENERKOM-Dokumenty</strong></td><td>Soukromé úložiště dokumentů, příjem souborů a jejich zpracování.</td><td>28. 12. 2026.</td><td><span class="gas-status-review">Ověřit OAuth, Drive scopes a triggery</span></td></tr>
+    <tr><td><strong>Pribeh</strong></td><td>Projekt související s daty a rozcestníkem Příběhu ENERKOM.</td><td>26. 12. 2026.</td><td><span class="gas-status-review">Ověřit volající a aktivitu</span></td></tr>
+    <tr><td><strong>EnerkomAlokace</strong></td><td>Ukládání aktuálního výsledku a historie Alokace do GitHub repozitáře.</td><td>20. 12. 2026; dříve evidován token bez expirace.</td><td><span class="gas-status-review">Ověřit token a zápis</span></td></tr>
+    <tr><td><strong>ENERKOM – počítadlo návštěv</strong></td><td>Samostatné počítání návštěv webu.</td><td>12. 12. 2026.</td><td><span class="gas-status-review">Ověřit, zda je stále voláno</span></td></tr>
+    <tr><td><strong>EDC-export ENERKOM</strong></td><td>Podle názvu export EDC; nelze zatím potvrdit, zda jde o dříve používaný aktivní projekt ENERKOM UPLOAD.</td><td>Datum poslední změny v seznamu nebylo uvedeno.</td><td><span class="gas-status-review">Porovnat s ENERKOM UPLOAD</span></td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="gas-review-note"><strong>Důležitá nesrovnalost:</strong> v předchozím provozním postupu z 1. 1. 2027 vystupoval také projekt <code>ENERKOM UPLOAD</code>, který volá knihovnu <code>SDS</code> verze 6 a po EDC uploadu spouští hodinovou konverzi a aktualizaci SDS. V nyní předaném seznamu deseti projektů pod tímto názvem není. Nesmí se proto bez porovnání zdrojového kódu předpokládat, že jde o <code>EDC-export ENERKOM</code>.</div>
+
+  <h3>Knihovna SDS a její spotřebitelé</h3>
+  <div class="gas-table-wrap"><table class="gas-table">
+   <thead><tr><th>Položka</th><th>Poslední potvrzený údaj</th><th>Co se musí ověřit</th></tr></thead>
+   <tbody>
+    <tr><td>Zdroj knihovny</td><td><strong>Enerkom SDS</strong> · identifikátor <code>SDS</code> · publikovaná verze <strong>6</strong>.</td><td>Aktuální nejvyšší publikovaná verze a obsah zdroje.</td></tr>
+    <tr><td>Historický spotřebitel</td><td><strong>Enerkom – Historie sdílení</strong> · vybraná verze 6.</td><td>Aktuálně vybraná verze, zda je projekt ještě potřebný a kdy naposledy běžel.</td></tr>
+    <tr><td>Upload spotřebitel</td><td><strong>ENERKOM UPLOAD</strong> · vybraná verze 6 při posledním potvrzení.</td><td>Identita projektu v aktuálním seznamu a verze knihovny v něm.</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Evidence tokenů a oprávnění</h3>
+  <p class="topology-intro">Evidence obsahuje pouze název tokenu, jeho účel, místo uložení, rozsah oprávnění, expiraci a výsledek posledního testu. Samotné tokeny, klíče, hesla ani OAuth refresh tokeny sem nepatří.</p>
+  <div class="gas-table-wrap"><table class="gas-table gas-token-table">
+   <thead><tr><th>Token / přístup</th><th>Vazba a účel</th><th>Poslední doložený stav</th><th>Nutná kontrola</th></tr></thead>
+   <tbody>
+    <tr><td><strong>ENERKOM ALOKACE</strong></td><td>Zápis historie Alokace do <code>EnerkomJbc/EnerkomJBC</code>.</td><td>8. 12. 2026 vytvořen náhradní token bez expirace; funkčnost nebyla potvrzena.</td><td>Ověřit, zda jej používá <code>EnerkomAlokace</code>, jeho oprávnění a skutečný zápis.</td></tr>
+    <tr><td><strong>ENERKOM Kartotéka</strong></td><td>Historicky zamýšlen jako <code>GITHUB_TOKEN</code> v Script Properties projektu Kartotéka.</td><td>Původní token byl evidován s expirací 20. 1. 2027; náhrada bez expirace nebyla potvrzena.</td><td>Ověřit existenci, úložiště, repo scope a funkční čtení/zápis.</td></tr>
+    <tr><td><strong>ENERKOM-SPOT-ARCHIV</strong></td><td>Historicky spojován s archivem SPOT.</td><td>Poslední evidovaná expirace 16. 3. 2027.</td><td>Ověřit, zda je stále používán, v jakém projektu a zda byl nahrazen.</td></tr>
+    <tr><td><strong>ENERKOM Apps Script</strong></td><td>Historicky evidovaný GitHub přístup pro Apps Script integrace.</td><td>Poslední evidovaná expirace 2. 3. 2027.</td><td>Najít konkrétního konzumenta, úložiště a potřebná oprávnění.</td></tr>
+    <tr><td><strong>Google Apps Script OAuth</strong></td><td>Autorizace běhů vůči Google službám, Drive a dalším API podle scopes.</td><td>Nejde o jeden ručně spravovaný GitHub PAT; OAuth přístupové tokeny jsou součástí autorizace Google.</td><td>Projít scopes, uživatelská oprávnění, triggery a případné externí OAuth klienty.</td></tr>
+    <tr><td><strong>GitHub Actions secrets</strong></td><td>Oprávnění workflow v repozitáři; tajné hodnoty nejsou v kódu.</td><td>Obsah a expiraci secretů nelze z veřejného stromu repozitáře zjistit.</td><td>Ověřit názvy, workflow konzumenty, oprávnění a rotaci v nastavení GitHubu.</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="gas-review-note"><strong>Pravidlo pro expiraci:</strong> datum expirace samo o sobě neověřuje platnost tokenu. Token je funkční až po úspěšném testu konkrétní operace. Preferovaný cílový stav je token bez pevné expirace, s nejmenšími nutnými oprávněními a evidovaným testem; dlouhodobý token ale musí být bezpečně uložen a jeho použití pravidelně kontrolováno. Nikdy nekopíruj hodnotu tokenu do Topologie, GitHubu jako textový soubor ani do chatu.</div>
+
+  <div class="gas-relations"><strong>Plán revize v Google Apps Script:</strong> u každého projektu zkontrolovat zdrojové soubory, aktivní deploymenty, URL volající z webu, knihovny a jejich verze, Script Properties bez vypisování tajných hodnot, OAuth scopes, instalovatelné triggery, poslední běhy a chyby. Testovací funkce a záložní projekty odstranit až po porovnání s produkčním zdrojem a ověření, že na ně neodkazuje žádná stránka, trigger ani jiný skript. Záloha <code>UPLOAD_BACKUP_PRED_SDS</code> je zatím pouze kandidát na archivaci.</div>
  </section>
 
 
@@ -1023,30 +1036,7 @@ rootsRender();
 })();
 </script>
 
-<script>
-(()=> {
- const key='enerkom.githubTokenExpiry.v1';
- const input=document.getElementById('tokenExpiryDate');
- const alert=document.getElementById('tokenExpiryAlert');
- const status=document.getElementById('tokenExpiryStatus');
- const detail=document.getElementById('tokenExpiryDetail');
- const save=document.getElementById('tokenExpirySave');
- if(!input||!alert||!save)return;
- const render=()=>{
-  let raw='';try{raw=localStorage.getItem(key)||''}catch(_){}
-  input.value=raw;
-  if(!raw){alert.classList.remove('is-ok');alert.classList.add('is-blinking');status.textContent='EXPIRACE TOKENU – DATUM NENÍ ZADÁNO';detail.textContent='Je nutné doplnit datum expirace GitHub tokenu.';return;}
-  const expiry=new Date(raw+'T23:59:59');
-  if(Number.isNaN(expiry.getTime())){alert.classList.remove('is-ok');alert.classList.add('is-blinking');status.textContent='NEPLATNÉ DATUM EXPIRACE';detail.textContent='Zadej platné datum expirace.';return;}
-  const today=new Date();today.setHours(0,0,0,0);
-  const days=Math.ceil((expiry.getTime()-today.getTime())/86400000);
-  if(days>30){alert.classList.add('is-ok');alert.classList.remove('is-blinking');status.textContent='EXPIRACE TOKENU V POŘÁDKU';detail.textContent='Do expirace zbývá '+days+' dní ('+expiry.toLocaleDateString('cs-CZ')+').';}
-  else{alert.classList.remove('is-ok');alert.classList.add('is-blinking');status.textContent=days<0?'TOKEN JE PO EXPIRACI':'POZOR – EXPIRACE TOKENU';detail.textContent=days<0?'Token měl vypršet před '+Math.abs(days)+' dny ('+expiry.toLocaleDateString('cs-CZ')+'). Vytvoř nový token.':days===0?'Token expiruje dnes.': 'Do expirace zbývá '+days+' dní ('+expiry.toLocaleDateString('cs-CZ')+'). Včas vytvoř nový token.';}
- };
- save.addEventListener('click',()=>{const value=input.value;if(!value){try{localStorage.removeItem(key)}catch(_){}render();return;}const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime()))return;try{localStorage.setItem(key,value)}catch(_){detail.textContent='Prohlížeč nedovolil datum uložit. Zkontroluj nastavení úložiště.';return;}render();});
- render();
-})();
-</script>
+
 
 <script src="shared-layout.js?v=94"></script>
 <script src="member-access.js?v=90-process-layout"></script>
