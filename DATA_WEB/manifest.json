@@ -625,6 +625,17 @@
       "uploaded_at": "2026-12-06T18:50:29.580Z"
     },
     {
+      "name": "Export-dat-2027-01-02-06-59-report-02_01_2027_18_59.csv",
+      "path": "DATA_WEB/2027/data_edc/Export-dat-2027-01-02-06-59-report-02_01_2027_18_59.csv",
+      "source": "EDC",
+      "type": "edc_sdileni",
+      "group": "EnerkomJBC_01",
+      "period": "2027-01",
+      "status": "current",
+      "last_confirmed_at": "2027-01-02T18:39:15.552Z",
+      "uploaded_at": "2027-01-02T18:39:15.552Z"
+    },
+    {
       "name": "edc_sestava_sk-EnerkomJBC_01_2027-01.csv",
       "path": "DATA_WEB/2027/data_edc/edc_sestava_sk-EnerkomJBC_01_2027-01.csv",
       "source": "EDC",
