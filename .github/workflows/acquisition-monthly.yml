@@ -1,0 +1,48 @@
+name: Měsíční založení evidence Akvizice
+
+on:
+  schedule:
+    - cron: "10 0 1 * *"
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Období RRRR-MM (prázdné = aktuální měsíc)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acquisition-monthly
+  cancel-in-progress: false
+
+jobs:
+  create-month:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Načíst main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Připravit Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Založit měsíční evidenci a přepočítat přímé i nepřímé podíly
+        run: python scripts/create_monthly_acquisition.py "${{ github.event.inputs.period || '' }}"
+
+      - name: Uložit novou měsíční evidenci do main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DATA_WEB/AKVIZICE
+          if git diff --cached --quiet; then
+            echo "Měsíční evidence již existuje; nic se nemění."
+          else
+            git commit -m "Založit měsíční evidenci Akvizice"
+            git push origin main
+          fi
