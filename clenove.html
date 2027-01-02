@@ -2111,7 +2111,7 @@ body.members-analysis-open{overflow:hidden}
    const eanNodes=memberEans.map(e=>buildEanNode(member,e));
    const memberProductionCount=new Set(memberEans.filter(e=>e.direction==="výroba").map(e=>e.energySiteId)).size;
    const memberConsumptionCount=new Set(memberEans.filter(e=>e.direction==="spotřeba").map(e=>e.energySiteId)).size;
-   memberList.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount},null,null,false));
+   memberList.append(node(memberDisplayName(member)||member.name,"member",member,eanNodes,"member",{production:memberProductionCount,consumption:memberConsumptionCount},null,null,true));
   });
   if(failedOnlyMembers.length||regularMembers.some(member=>failedEansFor(member).length)){
    const failedSection=make("section","members-failed-section");
