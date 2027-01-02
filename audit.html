@@ -135,10 +135,7 @@ body{margin:0;background:#f6f8f6;color:#26352a}
   <p><strong>Doporučený krok:</strong> potvrdit správný cílový návod nebo rozhodnout o odstranění odkazu. Náhradní stránku nelze vytvořit odhadem.</p>
  </div>
  <div class="audit-item">
-  <strong>P3 · SDS stále počítá měsíční relace v prohlížeči</strong>
-  <p><code>ENERKOM_DATA_CORE.sharing()</code> načte hodinové EDC CSV a sčítá relace EANd → EANo v klientském JavaScriptu. Cílová centrální vrstva předpočítaných agregací tím není dokončena. Jde o architektonický dluh, nikoli nově zjištěnou chybu výpočtu.</p>
-  <p><strong>Doporučený krok:</strong> nejprve zmapovat datový tok a připravit návrh centrálních agregací. Bez schválení nic nepřesouvat ani nepřepočítávat.</p>
- </div>
+  <strong>P3 · SDS – historický nález z auditu 30. 12. 2026, vyřešeno ve V93/V94</strong> <p>V původním kontrolovaném commitu ještě nebyla centrální SDS dokončena a část měsíčních relací se skládala v prohlížeči. Následně byla SDS implementována, připojena k uploadovacímu toku a měsíční soubory byly vytvořeny v <code>DATA_WEB/SDS/YYYY/YYYY-MM.json</code>. Tento bod je historickým záznamem auditu, nikoli aktuálním otevřeným úkolem.</p> <p><strong>Aktuální pravidlo:</strong> před další úpravou se ověřuje konkrétní spotřebitel a větev SDS; nové společné agregace se doplňují do stávající zpětně kompatibilní struktury.</p> </div>
  <div class="audit-item">
   <strong>P3 · Automatický import EDC není zaveden</strong>
   <p><code>.github/workflows/main.yml</code> má pouze ruční spuštění <code>workflow_dispatch</code> a kontroluje dostupnost portálu a možnost přihlášení. Nejde o plánovaný import dat do ENERKOMu.</p>
