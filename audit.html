@@ -102,7 +102,11 @@ body{margin:0;background:#f6f8f6;color:#26352a}
   <p>SDS je implementována a napojena na uploadovací tok. <code>clenove-graf-data.js</code> čte denní a měsíční hodnoty ze SDS; hodinové soubory zůstávají pro OPT, hodinové grafy a specializované časové analýzy. V kontrolovaném průřezu nebylo nalezeno opakované sestavování stejných běžných denních a měsíčních souhrnů v těchto modulech.</p>
  </div>
  <div class="audit-item">
-  <strong>Vyřešeno · odkaz na návod registrace EDC</strong>
+  <div class="audit-item">
+  <strong>Vyřešeno · audit Apps Scriptu „Enerkom – Historie sdílení“</strong>
+  <p>Projekt byl prověřen jako funkční. Běžný webový tok používá nasazení „Enerkom sestava“ verze 24 pro <code>process</code>, <code>progress</code> a <code>report</code>. Samostatná ruční funkce <code>SDS_prepoctitHistoriiNaGitHubu()</code> je ponechána jako historický nástroj; tři běhy 1. 1. 2027 skončily úspěšně. Knihovna SDS byla potvrzena ve verzi 6, spouštěče nejsou nastaveny. Staré routy <code>list/get</code> aktuální Index nepoužívá, ale zůstávají do prověření všech dalších klientů. Detailní dokumentace: <code>docs/APP-SCRIPT-HISTORIE-SDILENI.md</code>.</p>
+ </div>
+ <strong>Vyřešeno · odkaz na návod registrace EDC</strong>
   <p>Dřívější nález o odkazu na <code>navod-registrace-edc.html</code> je zastaralý: tento cíl se v aktuálním <code>index.html</code> již nevyskytuje a stránka nabízí přímý odkaz na oficiální manuál EDC. Není důvod vytvářet náhradní stránku.</p>
  </div>
  <div class="audit-item">
