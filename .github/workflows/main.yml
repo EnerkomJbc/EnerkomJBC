@@ -39,4 +39,4 @@ jobs:
           EDC_USERNAME: ${{ secrets.EDC_USERNAME }}
           EDC_PASSWORD: ${{ secrets.EDC_PASSWORD }}
         run: |
-          python EDC/test_edc_login.py
+          python docs/EDC/test_edc_login.py
