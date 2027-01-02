@@ -106,6 +106,11 @@
 .gas-table td small{display:block;color:#69766d;font-size:14px;margin-top:3px;line-height:1.4}
 .gas-review-note{padding:11px 13px;border-left:3px solid #c58a27;background:#fff9ed;color:#5f4b2a;font-size:15px;line-height:1.55;margin:12px 0}
 .gas-token-table{min-width:900px}
+.token-term-ok,.token-term-warning,.token-term-na{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:700}
+.token-term-ok{color:#24733b}.token-term-ok>span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#278344;color:#fff;font-size:13px;line-height:1}
+.token-term-warning{color:#9a5a00}.token-term-warning>span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#e8a12b;color:#fff;font-size:13px;line-height:1}
+.token-term-na{color:#68736b;font-weight:600}
+
 .gas-status-review{display:inline-block;padding:3px 7px;border-radius:4px;background:#fff1d6;color:#80520a;font-weight:700;font-size:14px}
 @media(max-width:760px){.topology-audit-strip{grid-template-columns:1fr}.topology-audit-strip .audit-launch-btn{justify-self:start}}
 
@@ -535,14 +540,14 @@ process-category-filter.category-l0,.process-legend-swatch.category-l0{backgroun
   <h3>Evidence tokenů a oprávnění</h3>
   <p class="topology-intro">Evidence obsahuje pouze název tokenu, jeho účel, místo uložení, rozsah oprávnění, expiraci a výsledek posledního testu. Samotné tokeny, klíče, hesla ani OAuth refresh tokeny sem nepatří.</p>
   <div class="gas-table-wrap"><table class="gas-table gas-token-table">
-   <thead><tr><th>Token / přístup</th><th>Vazba a účel</th><th>Poslední doložený stav</th><th>Nutná kontrola</th></tr></thead>
+   <thead><tr><th>Token / přístup</th><th>Vazba a účel</th><th>Poslední doložený stav</th><th>Termín</th><th>Nutná kontrola</th></tr></thead>
    <tbody>
-    <tr><td><strong>ENERKOM ALOKACE</strong></td><td>Zápis historie Alokace do <code>EnerkomJbc/EnerkomJBC</code>.</td><td>8. 12. 2026 vytvořen náhradní token bez expirace; funkčnost nebyla potvrzena.</td><td>Ověřit, zda jej používá <code>EnerkomAlokace</code>, jeho oprávnění a skutečný zápis.</td></tr>
-    <tr><td><strong>ENERKOM Kartotéka</strong></td><td>Historicky zamýšlen jako <code>GITHUB_TOKEN</code> v Script Properties projektu Kartotéka.</td><td>Původní token byl evidován s expirací 20. 1. 2027; náhrada bez expirace nebyla potvrzena.</td><td>Ověřit existenci, úložiště, repo scope a funkční čtení/zápis.</td></tr>
-    <tr><td><strong>ENERKOM-SPOT-ARCHIV</strong></td><td>Historicky spojován s archivem SPOT.</td><td>Poslední evidovaná expirace 16. 3. 2027.</td><td>Ověřit, zda je stále používán, v jakém projektu a zda byl nahrazen.</td></tr>
-    <tr><td><strong>ENERKOM Apps Script</strong></td><td>Historicky evidovaný GitHub přístup pro Apps Script integrace.</td><td>Poslední evidovaná expirace 2. 3. 2027.</td><td>Najít konkrétního konzumenta, úložiště a potřebná oprávnění.</td></tr>
-    <tr><td><strong>Google Apps Script OAuth</strong></td><td>Autorizace běhů vůči Google službám, Drive a dalším API podle scopes.</td><td>Nejde o jeden ručně spravovaný GitHub PAT; OAuth přístupové tokeny jsou součástí autorizace Google.</td><td>Projít scopes, uživatelská oprávnění, triggery a případné externí OAuth klienty.</td></tr>
-    <tr><td><strong>GitHub Actions secrets</strong></td><td>Oprávnění workflow v repozitáři; tajné hodnoty nejsou v kódu.</td><td>Obsah a expiraci secretů nelze z veřejného stromu repozitáře zjistit.</td><td>Ověřit názvy, workflow konzumenty, oprávnění a rotaci v nastavení GitHubu.</td></tr>
+    <tr><td><strong>ENERKOM ALOKACE</strong></td><td>Zápis historie Alokace do <code>EnerkomJbc/EnerkomJBC</code>.</td><td>8. 12. 2026 vytvořen náhradní token bez expirace; funkčnost nebyla potvrzena.</td><td><span class="token-term-ok" title="Bez expirace – termínově v pořádku"><span aria-hidden="true">✓</span> Bez expirace</span></td><td>Ověřit, zda jej používá <code>EnerkomAlokace</code>, jeho oprávnění a skutečný zápis.</td></tr>
+    <tr><td><strong>ENERKOM Kartotéka</strong></td><td>Historicky zamýšlen jako <code>GITHUB_TOKEN</code> v Script Properties projektu Kartotéka.</td><td>Původní token byl evidován s expirací 20. 1. 2027; náhrada bez expirace nebyla potvrzena.</td><td><span class="token-term-warning" title="Expirace do 30 dnů"><span aria-hidden="true">!</span> 20. 1. 2027</span></td><td>Ověřit existenci, úložiště, repo scope a funkční čtení/zápis.</td></tr>
+    <tr><td><strong>ENERKOM-SPOT-ARCHIV</strong></td><td>Historicky spojován s archivem SPOT.</td><td>Poslední evidovaná expirace 16. 3. 2027.</td><td><span class="token-term-ok" title="Expirace za více než 30 dnů"><span aria-hidden="true">✓</span> 16. 3. 2027</span></td><td>Ověřit, zda je stále používán, v jakém projektu a zda byl nahrazen.</td></tr>
+    <tr><td><strong>ENERKOM Apps Script</strong></td><td>Historicky evidovaný GitHub přístup pro Apps Script integrace.</td><td>Poslední evidovaná expirace 2. 3. 2027.</td><td><span class="token-term-ok" title="Expirace za více než 30 dnů"><span aria-hidden="true">✓</span> 2. 3. 2027</span></td><td>Najít konkrétního konzumenta, úložiště a potřebná oprávnění.</td></tr>
+    <tr><td><strong>Google Apps Script OAuth</strong></td><td>Autorizace běhů vůči Google službám, Drive a dalším API podle scopes.</td><td>Nejde o jeden ručně spravovaný GitHub PAT; OAuth přístupové tokeny jsou součástí autorizace Google.</td><td><span class="token-term-na">— Nehodnotí se</span></td><td>Projít scopes, uživatelská oprávnění, triggery a případné externí OAuth klienty.</td></tr>
+    <tr><td><strong>GitHub Actions secrets</strong></td><td>Oprávnění workflow v repozitáři; tajné hodnoty nejsou v kódu.</td><td>Obsah a expiraci secretů nelze z veřejného stromu repozitáře zjistit.</td><td><span class="token-term-na">— Neznámý stav</span></td><td>Ověřit názvy, workflow konzumenty, oprávnění a rotaci v nastavení GitHubu.</td></tr>
    </tbody>
   </table></div>
 
