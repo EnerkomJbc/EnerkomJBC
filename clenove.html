@@ -664,12 +664,12 @@ body.members-analysis-open{overflow:hidden}
  const acquisitionRulesCache=new Map();
  function activeAcquisitionPeriod(){if(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(preferenceData.currentPeriod||"")))return preferenceData.currentPeriod;const now=new Date();return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");}
  async function loadAcquisitionRules(){
-  const requested=activeAcquisitionPeriod(),explicit=!!String(preferenceData.currentPeriod||"");
+  const requested=activeAcquisitionPeriod();
+  // Akviziční přiřazení platí dál, dokud není vydána novější měsíční evidence.
+  // Chybějící soubor aktuálního období proto znamená převzetí posledního dostupného měsíce.
   const periods=[requested];
-  if(!explicit){
-   let [year,month]=requested.split("-").map(Number);
-   for(let i=0;i<24;i++){month--;if(month<1){month=12;year--;}periods.push(year+"-"+String(month).padStart(2,"0"));}
-  }
+  let [year,month]=requested.split("-").map(Number);
+  for(let i=0;i<24;i++){month--;if(month<1){month=12;year--;}periods.push(year+"-"+String(month).padStart(2,"0"));}
   let lastError=null;
   for(const period of periods){
    if(!acquisitionRulesCache.has(period))acquisitionRulesCache.set(period,fetch("DATA_WEB/AKVIZICE/"+period+".json",{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Měsíční evidence Akvizice za "+period+" není dostupná.");const value=await r.json();if(value.period!==period||!Array.isArray(value.assignments))throw Error("Měsíční evidence Akvizice za "+period+" nemá platnou strukturu.");return value;}));
@@ -1956,7 +1956,7 @@ body.members-analysis-open{overflow:hidden}
   }
   return svg;
  }
- function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId,includeFailedIcon=true,failedGroupOnly=false){
+ function node(label,kind,item,children,variant,memberCounts,ownerFirstName,relatedEanId,includeFailedIcon=true,failedGroupOnly=false,failedTargetEanId=null){
   const wrap=make("div","members-tree-entry");
   const row=make("div","members-tree-node"+(variant?" members-tree-node-"+variant:""));
   const toggle=make("button","members-tree-toggle"+(!children.length&&kind!=="member"?" members-tree-toggle-empty":""),"›");
@@ -1968,8 +1968,19 @@ body.members-analysis-open{overflow:hidden}
    const hasAcquisition=item.edcGroupOwner===true||memberHasAcquisition(item.id);
    const hasFailedConnection=data.eans.some(e=>isFailedConnectionEan(e)&&(e.memberId===item.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(item.id))));
    const iconItems=[];
+   const failedTargetEan=failedTargetEanId?byId(data.eans,failedTargetEanId):data.eans.find(e=>isFailedConnectionEan(e)&&(e.memberId===item.id||(Array.isArray(e.memberIds)&&e.memberIds.includes(item.id))));
+   const bindFailedIcon=icon=>{
+    if(!failedTargetEan)return;
+    icon.style.cursor="pointer";
+    icon.setAttribute("role","link");
+    icon.setAttribute("aria-label","Otevřít neúspěšné odběrné místo "+(byId(data.sites,failedTargetEan.energySiteId)?.name||failedTargetEan.ean));
+    icon.setAttribute("title","Otevřít neúspěšné odběrné místo");
+    icon.addEventListener("click",event=>{event.stopPropagation();renderDetail("ean",failedTargetEan.id);});
+   };
    if(failedGroupOnly){
-    iconItems.push(memberRoleIcon("#9ca3af",true,false));
+    const failedIcon=memberRoleIcon("#9ca3af",true,false);
+    bindFailedIcon(failedIcon);
+    iconItems.push(failedIcon);
    }else{
     if(hasConsumption&&hasProduction&&hasAcquisition){
      const historicalInactive=item.active===false;
@@ -1979,7 +1990,11 @@ body.members-analysis-open{overflow:hidden}
      if(peopleIcon)iconItems.push(peopleIcon);
      if(hasAcquisition)iconItems.push(memberAcquisitionIcon(item.edcGroupOwner===true));
     }
-    if(hasFailedConnection&&includeFailedIcon)iconItems.push(memberRoleIcon("#9ca3af",true,false));
+    if(hasFailedConnection&&includeFailedIcon){
+     const failedIcon=memberRoleIcon("#9ca3af",true,false);
+     bindFailedIcon(failedIcon);
+     iconItems.push(failedIcon);
+    }
    }
    iconItems.forEach(icon=>icons.append(icon));
    if(iconItems.length===2)icons.classList.add("members-tree-member-icons-stack-2");
@@ -2113,7 +2128,7 @@ body.members-analysis-open{overflow:hidden}
    failedPeople.forEach(member=>{
     const failedEans=failedEansFor(member);
     const failedNodes=failedEans.map(e=>buildEanNode(member,e));
-    const failedMember=node(memberDisplayName(member)||member.name,"member",member,failedNodes,"member",{production:0,consumption:0},null,null,true,true);
+    const failedMember=node(memberDisplayName(member)||member.name,"member",member,failedNodes,"member",{production:0,consumption:0},null,null,true,true,failedEans[0]?.id||null);
     failedList.append(failedMember);
    });
    const toggleFailed=()=>{
