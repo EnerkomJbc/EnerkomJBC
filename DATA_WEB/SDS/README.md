@@ -80,7 +80,7 @@ SDS obsahuje energetická a navazující strukturovaná data. SPOT obsahuje ceno
 9. `ENERKOM – počítadlo návštěv`
 10. `EDC-export ENERKOM`
 
-Tento seznam je evidencí potvrzených projektů, nikoli tvrzením, že každý z nich používá knihovnu SDS. Projekt `ENERKOM UPLOAD` v potvrzeném seznamu není a nesmí být uváděn jako existující projekt.
+Tento seznam obsahuje deset uživatelem potvrzených Apps Script projektů. Samotné uvedení projektu v seznamu neznamená, že používá knihovnu SDS.
 
 Tyto údaje zachycují poslední potvrzený stav, nikoli živé ověření Google Apps Scriptu. `GPT-data/` byla pouze dočasná předávací složka a není součástí běhu webu; pracovní kopie skriptů se zde již neukládají.
 
