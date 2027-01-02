@@ -1150,7 +1150,7 @@ rootsRender();
  {from:'marfyFiles',to:'allocation',label:'Provozní a konfigurační sestavy MARFY → Alokace',detail:'Alokace z MARFY načítá skutečné sdílení, konfiguraci skupiny, priority a nastavená procenta vazeb.'},
  {from:'allocation',to:'allocationStore',label:'Výsledky OPT → sklad Alokace',detail:'Ukládá aktuální výsledek a historii do ALOKACE/aktualni.json a ALOKACE/historie.json přes Apps Script.'},
  {from:'allocation',to:'edcExport',label:'Vybraný OPT / finál → příprava EDC',detail:'Z přepočtu lze připravit exportní sestavu. Potvrzení finálu a vlastní import do EDC jsou ruční kroky.'},
- {from:'report',to:'billing',label:'Ekonomika-report → Fakturace',detail:'Cílová návaznost; integrace zatím není dokončena.',planned:true},
+ {from:'report',to:'billing',label:'SDS → Fakturace',detail:'Fakturace čte měsíční ekonomické relace a hodnoty přímo z SDS; vlastní pravidla a návrhy částek zpracovává samostatně.'},
  {from:'spotSource',to:'spotService',label:'Spotovky.cz → automat SPOT',detail:'Samostatná služba ověřuje a doplňuje aktuální ceny; její nasazený projekt není z repozitáře potvrzen.'},
  {from:'spotService',to:'spot15',label:'Aktualizace → archiv 15 min',detail:'Měsíční archiv původních čtvrthodinových cen je uložen v data_spot.'},
  {from:'spot15',to:'spotHourly',label:'15min ceny → hodinové a denní hodnoty',detail:'Repozitář obsahuje oddělené měsíční soubory původních cen a připravených hodinových/denních hodnot.'},
